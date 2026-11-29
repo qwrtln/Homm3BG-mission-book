@@ -306,18 +306,14 @@ msgstr ""
 
 #. type: multicols*
 #: clash/force_of_will.tex:60
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Defeat Conditions}}\n"
-#| "At the end of the \\nth{12} Round, if there is no winner, all players lose the Scenario.\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Defeat Conditions}}\n"
 "At the end of the \\nth{10} Round, if there is no winner, all players lose the Scenario.\n"
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Podmínky Porážky}}\n"
-"Na konci 12. Kola, pokud není žádný vítěz, všichni hráči prohrávají tento Scénář.\n"
+"Na konci 10. Kola, pokud není žádný vítěz, všichni hráči prohrávají tento Scénář.\n"
 "\n"
 
 #. type: multicols*

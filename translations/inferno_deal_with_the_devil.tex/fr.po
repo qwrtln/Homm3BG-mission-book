@@ -511,7 +511,7 @@ msgstr ""
 "\\begin{itemize}\n"
 "  \\item Vous perdez un Combat avec votre Héros Principal.\n"
 "    Se Rendre n'est pas une option.\n"
-"  \\item Le Clan Kreelah échoue à défendre Klessive contre les Héros Ennemis Attaquants tentant de secourir notre prisonnier King Roland.\n"
+"  \\item Le Clan Kreelah échoue à défendre Kleesive contre les Héros Ennemis Attaquants tentant de secourir notre prisonnier King Roland.\n"
 "\\end{itemize}\n"
 "\n"
 

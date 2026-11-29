@@ -501,14 +501,7 @@ msgstr ""
 
 #. type: multicols
 #: campaigns/inferno_deal_with_the_devil.tex:95
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\begin{itemize}\n"
-#| "  \\item You lose one Combat encounter with your Main Hero.\n"
-#| "    Surrender is not an option.\n"
-#| "  \\item Clan Kreelah fails to defend Klessive against the Enemy Charging Heros attempting to rescue your captive King Roland.\n"
-#| "\\end{itemize}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\begin{itemize}\n"
 "  \\item You lose one Combat encounter with your Main Hero.\n"
@@ -519,7 +512,7 @@ msgid ""
 msgstr ""
 "\\begin{itemize}\n"
 "  \\item Przegrywasz Walkę swoim Bohaterem Głównym. Poddanie się nie jest opcją.\n"
-"  \\item Klan Kreelah nie zdoła obronić Klessive przed Szarżującymi Bohaterami, którzy próbują uwolnić twojego jeńca Króla Rolanda.\n"
+"  \\item Klan Kreelah nie zdoła obronić Kleesive przed Szarżującymi Bohaterami, którzy próbują uwolnić twojego jeńca Króla Rolanda.\n"
 "\\end{itemize}\n"
 "\n"
 
@@ -830,7 +823,7 @@ msgid ""
 msgstr ""
 "Królowa Katarzyna Ironfist odrzuca nasze żądanie okupu i gromadzi armie do operacji ratunkowej.\n"
 "Klanie Kreelah, przygotuj nasze obrony!\n"
-"Chroń Klessive za wszelką cenę.\n"
+"Chroń Kleesive za wszelką cenę.\n"
 "Mamy przewagę.\n"
 "\n"
 
@@ -853,7 +846,7 @@ msgid ""
 msgstr ""
 "Armie Zamku i AvLee będą wkrótce u naszych bram.\n"
 "Muszą przejść przez wulkaniczny korytarz na wschodzie.\n"
-"Nie możemy stawać z nimi do walki w polu, musimy bronić się wewnątrz Klessive, gdzie ich magia jest osłabiona na tej przeklętej ziemi.\n"
+"Nie możemy stawać z nimi do walki w polu, musimy bronić się wewnątrz Kleesive, gdzie ich magia jest osłabiona na tej przeklętej ziemi.\n"
 "\n"
 
 #. type: multicols
