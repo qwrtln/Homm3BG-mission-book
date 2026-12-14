@@ -61,16 +61,12 @@ msgstr ""
 #.  !TeX spellcheck = en_US
 #. type: Plain text
 #: clash/mystical_foreland.tex:3
-#, fuzzy
-#| msgid ""
-#| "\\addscenariosection{1}{Clash/Alliance Scenario}{Astral Run}{\\images/"
-#| "astral.png}"
 msgid ""
 "\\addscenariosection{1}{Clash/Alliance Scenario}{Mystical Foreland}{\\images/"
 "pathfinding.png}"
 msgstr ""
-"\\addscenariosection{1}{Scénario Affrontement/Alliance}{Course Astrale}"
-"{\\images/astral.png}"
+"\\addscenariosection{1}{Scénario Affrontement/Alliance}{Promontoire Mystique}"
+"{\\images/pathfinding.png}"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:6
@@ -80,18 +76,19 @@ msgid ""
 "\\enlargethispage{\\baselineskip}\n"
 "\n"
 msgstr ""
+"{2}\n"
+"\\small\\setlist{itemsep=1pt,parsep=0pt,topsep=2pt}\n"
+"\\enlargethispage{\\baselineskip}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:8
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\textbf{Author:} NeuroN\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\textbf{Author:} BoberL\n"
 "\n"
 msgstr ""
-"\\textbf{Auteur :} NeuroN\n"
+"\\textbf{Auteur :} BoberL\n"
 "\n"
 
 #. type: multicols
@@ -103,74 +100,58 @@ msgid ""
 "Double the nightguard and move out at dawn.}  % no-check-caps\n"
 "\n"
 msgstr ""
+"\\textit{La colonisation des terres inexplorées se passait bien, jusqu'à ce que vos éclaireurs signalent des traces inconnues de chevaux près du lac voisin.\n"
+"Vous n'êtes pas les seuls à chercher le Promontoire Mystique.\n"
+"Doublez la garde de nuit et partez à l'aube.}  % no-check-caps\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:15
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Scenario Length}}\n"
-#| "12 Rounds\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Scenario Length}}\n"
 "16 Rounds\n"
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Durée du Scénario}}\n"
-"12 manches\n"
+"16 manches\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:18
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Player Setup}}\n"
-#| "\\textbf{Player Count:} 2\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Player Setup}}\n"
 "\\textbf{Player Count:} 4\n"
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Préparation des Joueurs}}\n"
-"\\textbf{Nombre de Joueurs :} 2\n"
+"\\textbf{Nombre de Joueurs :} 4\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:20
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\textbf{Starting Resources:} 10~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\textbf{Starting Resources:} 14~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables}\n"
 "\n"
 msgstr ""
-"\\textbf{Ressources de départ :} 10~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables}\n"
+"\\textbf{Ressources de départ :} 14~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:22
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\textbf{Starting Income:} 10~\\svg{gold}, 0~\\svg{building_materials}, 0~\\svg{valuables}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\textbf{Starting Income:} 15~\\svg{gold}, 0~\\svg{building_materials}, 0~\\svg{valuables}\n"
 "\n"
 msgstr ""
-"\\textbf{Revenus de Départ :} 10~\\svg{gold}, 0~\\svg{building_materials}, 0~\\svg{valuables}\n"
+"\\textbf{Revenus de Départ :} 15~\\svg{gold}, 0~\\svg{building_materials}, 0~\\svg{valuables}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:29
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\begin{itemize}\n"
-#| "  \\item A ``Pack'' of the cheapest \\svg{bronze} Units\n"
-#| "  \\item A ``Few'' of the most expensive \\svg{bronze} Units\n"
-#| "\\end{itemize}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\begin{itemize}\n"
 "  \\item Search~(2) the \\svg{bronze} Neutral Deck\n"
@@ -179,22 +160,14 @@ msgid ""
 "\n"
 msgstr ""
 "\\begin{itemize}\n"
-"  \\item «Groupe» d'unités \\svg{bronze} les moins chères\n"
-"  \\item «Quelques» unités \\svg{bronze} les plus chères\n"
+"  \\item Fouillez~(2) le Deck d'Unités Neutres \\svg{bronze}\n"
+"  \\item «Quelques» Unités \\svg{bronze} au choix\n"
 "\\end{itemize}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:41
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\begin{itemize}\n"
-#| "  \\item P × Starting (I) Map Tile\n"
-#| "  \\item P × Far (II--III) Map Tile\n"
-#| "  \\item P × Near (IV--V) Map Tile, all of which must contain an Obelisk\n"
-#| "  \\item 1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia\n"
-#| "\\end{itemize}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\begin{itemize}\n"
 "  \\item 4 × Starting (I) Map Tiles\n"
@@ -205,10 +178,10 @@ msgid ""
 "\n"
 msgstr ""
 "\\begin{itemize}\n"
-"  \\item J × Tuile de Départ (I)\n"
-"  \\item J × Tuile Lointaine (II--III)\n"
-"  \\item J × Tuile Proche (IV--V), toute avec un Obélisque\n"
-"  \\item 1 × Tuile Centre (VI--VII) qui doit avoir des Terres Désolées\n"
+"  \\item 4 × Tuiles de Départ (I)\n"
+"  \\item 8 × Tuiles Lointaines (II--III)\n"
+"  \\item 14 × Tuiles Proches (IV--V) (6 Terre, 6 Mer, 2 Souterrain). Ces Tuiles ne doivent contenir aucun Obélisque.\n"
+"  \\item 3 × Tuiles Centrales (VI--VII) (1 Graal, 1 Mer, 1 Souterrain)\n"
 "\\end{itemize}\n"
 "\n"
 
@@ -219,14 +192,12 @@ msgid ""
 "Green-tinted Tiles in the Scenario map layout contain \\textbf{Creature Banks}.\n"
 "\n"
 msgstr ""
+"Les Tuiles teintées en vert sur le schéma du Scénario contiennent des \\textbf{Colonies de Créatures}.\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:49
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Victory Conditions}}\n"
-#| "To win the Scenario, a Hero must obtain the Grail Token and bring it to their Faction Town.\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Victory Conditions}}\n"
 "\\begin{itemize}\n"
@@ -236,23 +207,22 @@ msgid ""
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Conditions de Victoire}}\n"
-"Pour gagner, un Héros doit obtenir le Jeton Graal et le transporter dans sa Ville de Faction.\n"
+"\\begin{itemize}\n"
+"  \\item Obtenez le Jeton Graal et rapportez-le dans votre Ville de Faction, OU\n"
+"  \\item Éliminez tous vos adversaires.\n"
+"\\end{itemize}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:52
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Defeat Conditions}}\n"
-#| "If the Dragon Boss still lives at the end of the \\nth{14} Round, all players lose the Scenario.\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Defeat Conditions}}\n"
 "If no player brings the Grail Token to their Town, all players lose the Scenario.\n"
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Conditions de Défaite}}\n"
-"Si le Boss Dragon est encore en vie à la fin de la Manche 14.\n"
+"Si aucun Joueur ne rapporte le Jeton Graal dans sa Ville, tous les Joueurs perdent le Scénario.\n"
 "\n"
 
 #. type: multicols
@@ -294,18 +264,50 @@ msgid ""
 "\\subsection*{\\MakeUppercase{Additional Rules}}\n"
 "\n"
 msgstr ""
+"\\subsection*{\\MakeUppercase{Événements programmés}}\n"
+"\\textbf{Manche 4 :}\n"
+"\\begin{itemize}\n"
+"  \\item Chaque Joueur peut immédiatement \\svg{reinforce} gratuitement une Unité \\svg{bronze} de son choix, ou une Unité \\svg{silver} de son choix pour un coût réduit de 4~\\svg{gold}.\n"
+"\\end{itemize}\n"
+"\\textbf{Manche 6 :}\n"
+"\\begin{itemize}\n"
+"  \\item Retirez tous les Cubes Noirs du plateau, sauf ceux sur les Pierres de Savoir.\n"
+"\\end{itemize}\n"
+"\\textbf{Manche 8 :}\n"
+"\\begin{itemize}\n"
+"  \\item Augmentez une fois votre revenu de \\svg{gold}, \\svg{building_materials} ou \\svg{valuables}.\n"
+"\\end{itemize}\n"
+"\\textbf{Manche 9 :}\n"
+"\\begin{itemize}\n"
+"  \\item Piochez et résolvez une Carte Événement supplémentaire.\n"
+"    Le Joueur qui pioche change ensuite, dans le sens horaire.\n"
+"\\end{itemize}\n"
+"\\textbf{Manche 10 :}\n"
+"\\begin{itemize}\n"
+"  \\item Répétez les Événements programmés de la Manche 6.\n"
+"  \\item À partir de maintenant, la \\textbf{Règle de Combat spéciale} s'applique (voir les Règles Additionnelles ci-dessous).\n"
+"\\end{itemize}\n"
+"\\textbf{Manche 12 :}\n"
+"\\begin{itemize}\n"
+"  \\item Chaque Joueur peut \\svg{pay} 5~\\svg{gold} pour Fouiller~(2) le Deck \\svg{artifact}, \\svg{skill} ou \\svg{spellpower}.\n"
+"    Un Joueur peut le faire jusqu'à 3 fois, en payant 5~\\svg{gold} à chaque fois.\n"
+"\\end{itemize}\n"
+"\\vfill\\null\\columnbreak\n"
+"\\textbf{Manche 14 :}\n"
+"\\begin{itemize}\n"
+"  \\item Répétez les Événements programmés de la Manche 6.\n"
+"\\end{itemize}\n"
+"\\subsection*{\\MakeUppercase{Règles Additionnelles}}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:88
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{Campaign}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Setup Changes}\n"
 "\n"
 msgstr ""
-"\\subsection*{Campagne}\n"
+"\\subsubsection*{Changements de Mise en Place}\n"
 "\n"
 
 #. type: multicols
@@ -327,18 +329,29 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Avant la partie, retirez les Compétences \\textbf{Diplomatie} et \\textbf{Orientation}, les Événements \\textbf{Guilde des Voleurs}, \\textbf{Camp de Mercenaires} et \\textbf{Prison}, ainsi que les Artefacts \\textbf{Écharpe d'Ambassadeur} et \\textbf{Anneau du Diplomate}.\n"
+"  \\item Avant la partie, séparez le Deck \\svg{artifact} par rareté en 3 Decks distincts : \\textbf{Relique}, \\textbf{Majeur} et \\textbf{Mineur}.\n"
+"  \\item Les Combats contre des Unités Neutres de Niveau VII ne peuvent pas être évités.\n"
+"  \\item Si vous battez un Héros ennemi, gagnez 1~\\svg{experience} et Fouillez~(2) le Deck Compétence ou \\svg{artifact}.\n"
+"  \\item Selon la difficulté, les Joueurs peuvent choisir leur bonus de départ :\n"
+"  \\begin{itemize}\n"
+"    \\item \\textbf{Facile} : lancez 2~\\svg{resource} ou 2~\\svg{treasure} et gagnez les deux bonus \\textbf{OU} Fouillez~(4) n'importe quel Deck \\svg{artifact}.\n"
+"    \\item \\textbf{Normal} : lancez 2~\\svg{resource} ou 2~\\svg{treasure} et gagnez un bonus au choix \\textbf{OU} Fouillez~(3) le Deck \\svg{artifact} \\textbf{Majeur} ou \\textbf{Mineur}.\n"
+"    \\item \\textbf{Difficile} : lancez 2~\\svg{resource} et gagnez un bonus au choix \\textbf{OU} Fouillez~(2) le Deck \\svg{artifact} \\textbf{Majeur} ou \\textbf{Mineur}.\n"
+"    \\item \\textbf{Impossible} : lancez 1~\\svg{resource} et gagnez son bonus \\textbf{OU} Fouillez~(2) le Deck \\svg{artifact} \\textbf{Mineur}.\n"
+"  \\end{itemize}\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:104
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{General Recommendations}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Gameplay Rule Adjustments}\n"
 "\n"
 msgstr ""
-"\\subsection*{Recommandations Générales}\n"
+"\\subsubsection*{Ajustements des Règles de Jeu}\n"
 "\n"
 
 #. type: multicols
@@ -353,18 +366,22 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Quand vous Fouillez le Deck \\svg{artifact}, lancez 2 dés d'Attaque pour déterminer dans quel Deck \\svg{artifact} piocher.\n"
+"    Le résultat dépend de la Tuile sur laquelle se trouve votre Héros, comme indiqué dans le tableau ci-dessous.\n"
+"  \\item En mode Alliance, l'équipe attaquée peut \\svg{pay} 10~\\svg{gold} pour déplacer l'un de ses Joueurs dans la Ville défendue et lui permettre d'utiliser son Deck.\n"
+"  \\item Marcher sur une Tuile Sanctuaire vous permet de Fouiller (2) votre Deck.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:113
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{Campaign}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Map Constraints}\n"
 "\n"
 msgstr ""
-"\\subsection*{Campagne}\n"
+"\\subsubsection*{Contraintes du Plateau}\n"
 "\n"
 
 #. type: multicols
@@ -379,18 +396,22 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Un Héros ne peut franchir par aucun moyen une \\textbf{Frontière Rouge}, tracée par une ligne rouge entre deux Tuiles sur le schéma du Scénario.\n"
+"  \\item La Tuile Graal et les deux Tuiles Mer qui lui sont adjacentes sont aussi des Tuiles Souterrain, comme indiqué sur le schéma du Scénario.\n"
+"  \\item Entrer sur une Tuile Mer ou en sortir ne coûte que 1~\\svg{movement} supplémentaire.\n"
+"  \\item En mode Alliance, alternez le placement des Tuiles de Départ pour que les alliés ne commencent pas côte à côte.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:122
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{Trading Post}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Grail Rules}\n"
 "\n"
 msgstr ""
-"\\subsection*{Comptoir}\n"
+"\\subsubsection*{Règles du Graal}\n"
 "\n"
 
 #. type: multicols
@@ -414,18 +435,31 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Pour conquérir le Graal (VII), les Joueurs combattent l'\\textbf{Armée du Graal} au lieu de l'armée Neutre habituelle.\n"
+"    Elle contient les Unités Neutres habituelles, plus 1 Unité \\svg{azure} et 1 Unité \\svg{golden} supplémentaires.\n"
+"    Les Unités ennemies reçoivent un \\textbf{jeton Unités nombreuses} permanent selon la difficulté :\n"
+"    \\begin{itemize}\n"
+"      \\item \\textbf{Facile} : 1~\\textbf{jeton Unités nombreuses} placé sur une Unité \\svg{golden}.\n"
+"      \\item \\textbf{Normal} : 1~\\textbf{jeton Unités nombreuses} placé sur une Unité \\svg{azure}.\n"
+"      \\item \\textbf{Difficile} : 2~\\textbf{jetons Unités nombreuses} placés sur 1~Unité \\svg{golden} et 1~Unité \\svg{azure}.\n"
+"      \\item \\textbf{Impossible} : 2~\\textbf{jetons Unités nombreuses} placés sur des Unités \\svg{azure}.\n"
+"    \\end{itemize}\n"
+"  \\item Un Joueur vaincu au Combat ou qui se Rend laisse le Jeton Graal sur la Case où son Héros a été vaincu ou s'est Rendu.\n"
+"  \\item Un Joueur qui détient le Graal gagne 1~\\svg{movement} supplémentaire à chaque Tour.\n"
+"  \\item La limite de \\svg{hand} d'un Joueur qui détient le Jeton Graal augmente de 2.\n"
+"  \\item Si un Héros qui détient le Jeton Graal utilise les Ailes d'Ange pour survoler des Tuiles infranchissables, Porte Dimensionnelle, Vol ou Portail de Ville, le Jeton Graal est posé sur la Case que le Héros occupait avant le déplacement.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:140
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{General Recommendations}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Neutral Unit Recruitment}\n"
 "\n"
 msgstr ""
-"\\subsection*{Recommandations Générales}\n"
+"\\subsubsection*{Recrutement d'Unités Neutres}\n"
 "\n"
 
 #. type: multicols
@@ -446,18 +480,28 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Une fois pendant votre Tour, vous pouvez \\svg{pay} l'un des coûts suivants pour Fouiller~(2) le Deck d'Unités Neutres.\n"
+"    Chaque option requiert les Bâtiments indiqués devant elle.\n"
+"    Vous ne pouvez pas utiliser l'Exploration renforcée pour cette Fouille.\n"
+"    \\begin{itemize}\n"
+"      \\item Demeure \\svg{bronze} : 3~\\svg{gold}, 1~\\svg{building_materials} pour \\svg{bronze}\n"
+"      \\item Demeure \\svg{silver} : 4~\\svg{gold}, 2~\\svg{building_materials} pour \\svg{silver}\n"
+"      \\item Demeure \\svg{golden} : 6~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables} pour \\svg{golden}\n"
+"      \\item Demeure \\svg{golden}, \\textbf{Citadelle} : 8~\\svg{gold}, 4~\\svg{building_materials}, 2~\\svg{valuables} pour \\svg{azure}\n"
+"    \\end{itemize}\n"
+"    Vous pouvez ensuite choisir une de ces Unités et \\svg{pay} son coût complet pour la Recruter.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:155
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{More Scenarios}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Field Rewards}\n"
 "\n"
 msgstr ""
-"\\subsection*{Autres Scénarios}\n"
+"\\subsubsection*{Récompenses des Cases}\n"
 "\n"
 
 #. type: multicols
@@ -474,31 +518,34 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item \\textbf{Temple de la Mer} : 15~\\svg{gold}.\n"
+"    Fouillez~(3) le Deck \\svg{artifact} \\textbf{deux fois}.\n"
+"    Vous pouvez retirer 2 Cartes Caractéristique de votre Deck ou de votre Défausse et prendre à la place leurs versions renforcées dans votre main. \\columnbreak\n"
+"  \\item \\textbf{Ville de Niveau VII :} vous pouvez \\svg{recruit} et \\svg{reinforce} une des Unités de la Ville défendue pour la moitié de son coût, hors \\svg{valuables} (arrondi à l'inférieur). \\textit{Exemple : après avoir vaincu une armée du Château, vous pouvez \\svg{recruit} et \\svg{reinforce} des Archanges pour 25~\\svg{gold} et 3~\\svg{valuables}.}\n"
+"  \\item \\textbf{Réserve Cyclope} : 10~\\svg{building_materials}, 5~\\svg{valuables}. Vos Unités gagnent de façon permanente +1~\\svg{attack} et +1~\\svg{initiative}, y compris les Unités que vous Recruterez plus tard.\n"
+"  \\item Marcher sur une Tuile Sanctuaire vous permet de Fouiller~(2) votre Deck.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:167
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{Cooperative Mode}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Custom Combat Rule}\n"
 "\n"
 msgstr ""
-"\\subsection*{\\MakeUppercase{Mode Coopératif}}\n"
+"\\subsubsection*{Règle de Combat spéciale}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:169
-#, fuzzy, no-wrap
-#| msgid ""
-#| "During this Castle campaign Scenario, the following rules apply:\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "Starting in the \\nth{10} Round, the following rules apply:\n"
 "\n"
 msgstr ""
-"Pendant ce Scénario Campagne Château, les règles suivantes s'appliquent:\n"
+"À partir de la Manche 10, les règles suivantes s'appliquent :\n"
 "\n"
 
 #. type: multicols
@@ -512,6 +559,12 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Placez un \\textbf{jeton Unités nombreuses} supplémentaire sur chaque Unité Neutre \\svg{golden} ennemie. N'en placez pas lors d'un Combat contre l'\\textbf{Armée du Graal} ou contre un autre Joueur.\n"
+"  \\item Pour chaque \\textbf{jeton Unités nombreuses} supplémentaire, le Héros gagne +1~\\svg{movement} de plus.\n"
+"  \\item Pour chaque Unité \\svg{golden} vaincue lors d'un Combat contre des Neutres, gagnez 5~\\svg{gold} et soit 2~\\svg{building_materials}, soit 1~\\svg{valuables}.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: center
 #: clash/mystical_foreland.tex:240
@@ -542,6 +595,31 @@ msgid ""
 "\\end{tabular}} & \\lightcell[1.8]{\\textbf{--1}, \\textbf{--1}} "
 "\\end{tabularx} }"
 msgstr ""
+"\\hommtable[]{19}{ \\centering \\medskip \\textbf{Jets d'Artefact}\\\\ "
+"\\bigskip \\begin{tabularx}{0.95\\linewidth}{p{0.18\\linewidth}XXX} "
+"\\darkcell[1.25]{Type} & \\darkcell[1.25]{Départ (I)\\linebreak Lointaine "
+"(II--III)} & \\darkcell[1.25]{Proche (IV--V)} & \\darkcell[1.25]{Centrale "
+"(VI--VII)} \\\\ \\darkcell[1.8]{Relique} & \\lightcell[1.8]{\\textbf{+1}, "
+"\\textbf{+1}} & \\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}l} \\textbf{+1} "
+"& \\textbf{+1} \\\\ \\phantom{\\textbf{+}}\\textbf{0} & \\textbf{+1} "
+"\\end{tabular}} & \\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}l} "
+"\\textbf{+1} & \\textbf{+1} \\\\ \\phantom{\\textbf{+}}\\textbf{0} & "
+"\\textbf{+1} \\\\ \\phantom{\\textbf{+}}\\textbf{0} & \\phantom{\\textbf{+}}"
+"\\textbf{0} \\end{tabular}} \\\\ \\darkcell[1.8]{Majeur} & \\lightcell[1.8]"
+"{\\begin{tabular}{r@{,\\;\\;}l} \\phantom{\\textbf{+}}\\textbf{0} & "
+"\\textbf{+1} \\\\ \\phantom{\\textbf{+}}\\textbf{0} & \\phantom{\\textbf{+}}"
+"\\textbf{0} \\end{tabular}} & \\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}"
+"l} \\phantom{\\textbf{+}}\\textbf{0} & \\phantom{\\textbf{+}}\\textbf{0} \\"
+"\\ \\textbf{--1} & \\textbf{+1} \\end{tabular}} & \\lightcell[1.8]"
+"{\\begin{tabular}{r@{,\\;\\;}l} \\phantom{\\textbf{+}}\\textbf{0} & "
+"\\textbf{--1} \\\\ \\textbf{--1} & \\textbf{+1} \\end{tabular}} \\\\ "
+"\\darkcell[1.8]{Mineur} & \\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}l} "
+"\\textbf{--1} & \\textbf{--1} \\\\ \\textbf{--1} & \\phantom{\\textbf{+}}"
+"\\textbf{0} \\\\ \\textbf{--1} & \\textbf{+1} \\\\ \\end{tabular}} & "
+"\\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}l} \\textbf{--1} & "
+"\\textbf{--1} \\\\ \\textbf{--1} & \\phantom{\\textbf{+}}\\textbf{0} "
+"\\end{tabular}} & \\lightcell[1.8]{\\textbf{--1}, \\textbf{--1}} "
+"\\end{tabularx} }"
 
 #. type: tikzpicture
 #: clash/mystical_foreland.tex:258
@@ -564,6 +642,22 @@ msgid ""
 "  \\coordinate (subterstart) at (6.4, 5.6);\n"
 "\n"
 msgstr ""
+"[remember picture, overlay, shift={(current page.center)}]\n"
+"  \\node(bg)[opacity=0.1] at (0, 0) {\n"
+"    \\includegraphics[width=1.1\\paperwidth, keepaspectratio]{\\art/implosion.png}\n"
+"  };\n"
+"  \\node (map) at (0, 0) {\n"
+"    \\includegraphics[scale=0.35]{\\maps/mystical_foreland.png}\n"
+"  };\n"
+"  {\n"
+"    \\iftoggle{noartbackground}{\\def\\mapcolor{white}\\def\\opacity{0.5}}{\\def\\mapcolor{deepskyblue}\\def\\opacity{0.3}}\n"
+"    \\color{\\mapcolor}\n"
+"    \\draw (6.44, 2.0) node [fill=black, fill opacity=\\opacity, text opacity=1, inner sep=2pt] {\\footnotesize\\textbf{Graal}};\n"
+"  }\n"
+"  \\node(subter) at (5.8, 6.6) {\\large{{\\textbf{\\textcolor{darkcandyapplered}{Tuiles}}}}};\n"
+"  \\node at (5.8, 6.1) {\\large{{\\textbf{\\textcolor{darkcandyapplered}{Souterrain}}}}};\n"
+"  \\coordinate (subterstart) at (6.4, 5.6);\n"
+"\n"
 
 #. type: tikzpicture
 #: clash/mystical_foreland.tex:262
@@ -574,6 +668,10 @@ msgid ""
 "  \\draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=300, in=60] (7.9, 0.6) to[out=240, in=0] (6, -0.2);\n"
 "\n"
 msgstr ""
+"  \\draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=250, in=30] (5, 3.3);\n"
+"  \\draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=270, in=90] (6.4, 2.5);\n"
+"  \\draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=300, in=60] (7.9, 0.6) to[out=240, in=0] (6, -0.2);\n"
+"\n"
 
 #. type: tikzpicture
 #: clash/mystical_foreland.tex:269
@@ -587,3 +685,10 @@ msgid ""
 "  };\n"
 "\n"
 msgstr ""
+"  \\node at ($(map.south) + (0, -1.2)$) {\n"
+"    \\begin{minipage}{0.6\\paperwidth}\n"
+"      \\centering\n"
+"      \\captionof{figure}{\\textbf{SCHÉMA DU SCÉNARIO}}\n"
+"    \\end{minipage}\n"
+"  };\n"
+"\n"
