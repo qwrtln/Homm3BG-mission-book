@@ -62,16 +62,12 @@ msgstr ""
 #.  !TeX spellcheck = en_US
 #. type: Plain text
 #: clash/mystical_foreland.tex:3
-#, fuzzy
-#| msgid ""
-#| "\\addscenariosection{1}{Clash/Alliance Scenario}{Astral Run}{\\images/"
-#| "astral.png}"
 msgid ""
 "\\addscenariosection{1}{Clash/Alliance Scenario}{Mystical Foreland}{\\images/"
 "pathfinding.png}"
 msgstr ""
-"\\addscenariosection{1}{Starcie/Tryb Sojuszu}{Astralny Bieg}{\\images/"
-"astral.png}"
+"\\addscenariosection{1}{Starcie/Tryb Sojuszu}{Tajemne Rubieże}{\\images/"
+"pathfinding.png}"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:6
@@ -81,18 +77,18 @@ msgid ""
 "\\enlargethispage{\\baselineskip}\n"
 "\n"
 msgstr ""
+"{2}\n"
+"\\enlargethispage{\\baselineskip}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:8
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\textbf{Author:} NeuroN\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\textbf{Author:} BoberL\n"
 "\n"
 msgstr ""
-"\\textbf{Autor:} NeuroN\n"
+"\\textbf{Autor:} BoberL\n"
 "\n"
 
 #. type: multicols
@@ -104,74 +100,58 @@ msgid ""
 "Double the nightguard and move out at dawn.}  % no-check-caps\n"
 "\n"
 msgstr ""
+"\\textit{Kolonizacja nieznanych ziem szła dobrze, dopóki twoi zwiadowcy nie przynieśli wieści o~nieznanych śladach koni nad pobliskim jeziorem.\n"
+"Nie tylko ty szukasz Tajemnych Rubieży.\n"
+"Podwój nocną straż i~wyrusz o~świcie.}  % no-check-caps\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:15
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Scenario Length}}\n"
-#| "12 Rounds\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Scenario Length}}\n"
 "16 Rounds\n"
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Długość Scenariusza}}\n"
-"12 Rund\n"
+"16 Rund\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:18
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Player Setup}}\n"
-#| "\\textbf{Player Count:} 2\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Player Setup}}\n"
 "\\textbf{Player Count:} 4\n"
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Przygotowanie Graczy}}\n"
-"\\textbf{Liczba Graczy:} 2\n"
+"\\textbf{Liczba Graczy:} 4\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:20
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\textbf{Starting Resources:} 10~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\textbf{Starting Resources:} 14~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables}\n"
 "\n"
 msgstr ""
-"\\textbf{Zasoby Początkowe:} 10~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables}\n"
+"\\textbf{Zasoby Początkowe:} 14~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:22
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\textbf{Starting Income:} 10~\\svg{gold}, 0~\\svg{building_materials}, 0~\\svg{valuables}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\textbf{Starting Income:} 15~\\svg{gold}, 0~\\svg{building_materials}, 0~\\svg{valuables}\n"
 "\n"
 msgstr ""
-"\\textbf{Początkowy Przychód:} 10~\\svg{gold}, 0~\\svg{building_materials}, 0~\\svg{valuables}\n"
+"\\textbf{Początkowy Przychód:} 15~\\svg{gold}, 0~\\svg{building_materials}, 0~\\svg{valuables}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:29
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\begin{itemize}\n"
-#| "  \\item A ``Pack'' of the cheapest \\svg{bronze} Units\n"
-#| "  \\item A ``Few'' of the most expensive \\svg{bronze} Units\n"
-#| "\\end{itemize}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\begin{itemize}\n"
 "  \\item Search~(2) the \\svg{bronze} Neutral Deck\n"
@@ -180,22 +160,14 @@ msgid ""
 "\n"
 msgstr ""
 "\\begin{itemize}\n"
-"  \\item ,,Grupa'' najtańszych \\svg{bronze} Jednostek\n"
-"  \\item ,,Garstka'' najdroższych \\svg{bronze} Jednostek\n"
+"  \\item Przeszukaj~(2) Neutralną Talię \\svg{bronze}\n"
+"  \\item ,,Garstka'' wybranych \\svg{bronze} Jednostek\n"
 "\\end{itemize}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:41
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\begin{itemize}\n"
-#| "  \\item P × Starting (I) Map Tile\n"
-#| "  \\item P × Far (II--III) Map Tile\n"
-#| "  \\item P × Near (IV--V) Map Tile, all of which must contain an Obelisk\n"
-#| "  \\item 1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia\n"
-#| "\\end{itemize}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\begin{itemize}\n"
 "  \\item 4 × Starting (I) Map Tiles\n"
@@ -206,10 +178,10 @@ msgid ""
 "\n"
 msgstr ""
 "\\begin{itemize}\n"
-"  \\item G × Początkowy (I) Kafelek Mapy\n"
-"  \\item G × Daleki (II--III) Kafelek Mapy\n"
-"  \\item G × Bliski (IV--V) Kafelek Mapy, wszystkie muszą zawierać Obelisk\n"
-"  \\item 1 × Centralny (VI--VII) Kafelek Mapy ze Smoczą Utopią\n"
+"  \\item 4 × Początkowy (I) Kafelek Mapy\n"
+"  \\item 8 × Daleki (II--III) Kafelek Mapy\n"
+"  \\item 14 × Bliski (IV--V) Kafelek Mapy (6 Lądu, 6 Morza, 2 Podziemi). Kafelki te nie powinny zawierać Obelisków.\n"
+"  \\item 3 × Centralny (VI--VII) Kafelek Mapy (1 Graala, 1 Morza, 1 Podziemi)\n"
 "\\end{itemize}\n"
 "\n"
 
@@ -220,14 +192,12 @@ msgid ""
 "Green-tinted Tiles in the Scenario map layout contain \\textbf{Creature Banks}.\n"
 "\n"
 msgstr ""
+"Kafelki zabarwione na zielono na mapie Scenariusza zawierają \\textbf{Banki Stworzeń}.\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:49
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Victory Conditions}}\n"
-#| "To win the Scenario, a Hero must obtain the Grail Token and bring it to their Faction Town.\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Victory Conditions}}\n"
 "\\begin{itemize}\n"
@@ -237,23 +207,22 @@ msgid ""
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Warunki Zwycięstwa}}\n"
-"Zdobądź Żeton Graala i przynieść go do Miasta swojej Frakcji.\n"
+"\\begin{itemize}\n"
+"  \\item Zdobądź Żeton Graala i~przynieś go do Miasta swojej Frakcji, LUB\n"
+"  \\item Wyeliminuj wszystkich przeciwników.\n"
+"\\end{itemize}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:52
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{\\MakeUppercase{Defeat Conditions}}\n"
-#| "If the Dragon Boss still lives at the end of the \\nth{14} Round, all players lose the Scenario.\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Defeat Conditions}}\n"
 "If no player brings the Grail Token to their Town, all players lose the Scenario.\n"
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Warunki Przegranej}}\n"
-"Jeśli Smoczy Władca nadal żyje na koniec 14. Rundy, wszyscy gracze przegrywają Scenariusz.\n"
+"Jeśli żaden gracz nie przyniesie Graala do swojego Miasta, wszyscy przegrywają Scenariusz.\n"
 "\n"
 
 #. type: multicols
@@ -295,18 +264,49 @@ msgid ""
 "\\subsection*{\\MakeUppercase{Additional Rules}}\n"
 "\n"
 msgstr ""
+"\\subsection*{\\MakeUppercase{Wydarzenia Czasowe}}\n"
+"\\textbf{4. Runda:}\n"
+"\\begin{itemize}\n"
+"  \\item Natychmiast \\svg{reinforce} jedną wybraną \\svg{bronze} Jednostkę za darmo, albo \\svg{silver} Jednostkę ze zniżką 4~\\svg{gold}.\n"
+"\\end{itemize}\n"
+"\\textbf{6. Runda:}\n"
+"\\begin{itemize}\n"
+"  \\item Usuń z~mapy wszystkie Czarne Kostki z~wyjątkiem tych na Kamieniach Wiedzy.\n"
+"\\end{itemize}\n"
+"\\textbf{8. Runda:}\n"
+"\\begin{itemize}\n"
+"  \\item Zwiększ swój przychód \\svg{gold}, \\svg{building_materials} albo \\svg{valuables}.\n"
+"\\end{itemize}\n"
+"\\textbf{9. Runda:}\n"
+"\\begin{itemize}\n"
+"  \\item Dobierz i~rozpatrz dodatkową Kartę Wydarzenia.\n"
+"    Po każdej z~nich zmieniaj dobierającego zgodnie z~ruchem wskazówek zegara.\n"
+"\\end{itemize}\n"
+"\\textbf{10. Runda:}\n"
+"\\begin{itemize}\n"
+"  \\item Powtórz Wydarzenia Czasowe z~6. Rundy.\n"
+"  \\item Od tej chwili obowiązuje \\textbf{Specjalna Zasada Walki} (patrz Dodatkowe Zasady poniżej).\n"
+"\\end{itemize}\n"
+"\\textbf{12. Runda:}\n"
+"\\begin{itemize}\n"
+"  \\item \\svg{pay} 5~\\svg{gold}, aby Przeszukać~(2) Talię \\svg{artifact}, \\svg{skill} lub \\svg{spellpower}.\n"
+"    Możesz to zrobić maksymalnie 3 razy, za każdym razem płacąc 5~\\svg{gold}.\n"
+"\\end{itemize}\n"
+"\\textbf{14. Runda:}\n"
+"\\begin{itemize}\n"
+"  \\item Powtórz Wydarzenia Czasowe z~6. Rundy.\n"
+"\\end{itemize}\n"
+"\\subsection*{\\MakeUppercase{Dodatkowe Zasady}}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:88
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{Campaign}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Setup Changes}\n"
 "\n"
 msgstr ""
-"\\subsection*{Kampania}\n"
+"\\subsubsection*{Zmiany w~Przygotowaniu}\n"
 "\n"
 
 #. type: multicols
@@ -328,18 +328,29 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Przed grą usuń Zdolności \\textbf{Dyplomacja} i~\\textbf{Znajdowanie Drogi}, Wydarzenia \\textbf{Zbójecka Kryjówka}, \\textbf{Obóz Najemników} i~\\textbf{Więzienie} oraz Artefakty \\textbf{Szarfa Ambasadora} i~\\textbf{Pierścień Dyplomaty}.\n"
+"  \\item Przed grą podziel Talię \\svg{artifact} według rzadkości na 3 osobne Talie: \\textbf{Relikty}, \\textbf{Mocne} i~\\textbf{Słabe}.\n"
+"  \\item Walk z~Jednostkami Neutralnymi VII Poziomu nie można pominąć.\n"
+"  \\item Jeśli pokonasz wrogiego Bohatera, zyskaj 1~\\svg{experience} i~Przeszukaj~(2) Talię Zdolności lub \\svg{artifact}.\n"
+"  \\item W~zależności od poziomu trudności gracze mogą wybrać swoją premię początkową:\n"
+"  \\begin{itemize}\n"
+"    \\item \\textbf{Łatwy:} Rzuć 2~\\svg{resource} lub 2~\\svg{treasure} i~zyskaj obie premie \\textbf{ALBO} Przeszukaj~(4) dowolną Talię \\svg{artifact}.\n"
+"    \\item \\textbf{Normalny:} Rzuć 2~\\svg{resource} lub 2~\\svg{treasure} i~zyskaj wybraną premię \\textbf{ALBO} Przeszukaj~(3) Talię \\textbf{Mocnych} lub \\textbf{Słabych} \\svg{artifact}.\n"
+"    \\item \\textbf{Trudny:} Rzuć 2~\\svg{resource} i~zyskaj wybraną premię \\textbf{ALBO} Przeszukaj~(2) Talię \\textbf{Mocnych} albo \\textbf{Słabych} \\svg{artifact}.\n"
+"    \\item \\textbf{Niemożliwy:} Rzuć 1~\\svg{resource} i~zyskaj jej premię \\textbf{ALBO} Przeszukaj~(2) Talię \\textbf{Słabych} \\svg{artifact}.\n"
+"  \\end{itemize}\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:104
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{General Recommendations}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Gameplay Rule Adjustments}\n"
 "\n"
 msgstr ""
-"\\subsection*{Ogólne Zalecenia}\n"
+"\\subsubsection*{Zmiany w~Zasadach Rozgrywki}\n"
 "\n"
 
 #. type: multicols
@@ -350,22 +361,24 @@ msgid ""
 "  \\item When you Search the \\svg{artifact} Deck, roll 2 Attack Dice to determine which \\svg{artifact} Deck to draw from.\n"
 "    The result depends on the Tile your Hero stands on, as shown in the table below.\n"
 "  \\item If playing Alliance mode, the team that's being attacked may \\svg{pay} 10~\\svg{gold} to move either Player to the defending town and allow them to use their Deck.\n"
-"  \\item Stepping on a Sanctuary Tile lets you Search(2) your Deck.\n"
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Przeszukując Talię \\svg{artifact}, rzuć 2 Kośćmi Ataku, aby ustalić, z~której Talii \\svg{artifact} dobierasz.\n"
+"    Wynik zależy od Kafelka, na którym stoi twój Bohater, zgodnie z~tabelą poniżej.\n"
+"  \\item W~trybie Sojuszu atakowana drużyna może \\svg{pay} 10~\\svg{gold}, aby przenieść dowolnego ze swoich graczy do bronionego Miasta i~pozwolić mu użyć swojej Talii.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:113
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{Campaign}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Map Constraints}\n"
 "\n"
 msgstr ""
-"\\subsection*{Kampania}\n"
+"\\subsubsection*{Ograniczenia Mapy}\n"
 "\n"
 
 #. type: multicols
@@ -380,18 +393,22 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Bohater nie może w~żaden sposób przekroczyć \\textbf{Czerwonej Granicy}, oznaczonej na mapie Scenariusza czerwoną linią między dwoma Kafelkami.\n"
+"  \\item Kafelek Graala i~dwa sąsiadujące z~nim Kafelki Morza są Kafelkami Podziemi.\n"
+"  \\item Wejście na Kafelek Morza lub zejście z~niego kosztuje tylko dodatkowy 1~\\svg{movement}.\n"
+"  \\item W~trybie Sojuszu rozmieszczajcie początkowe Kafelki naprzemiennie tak, by sojusznicy nie zaczynali obok siebie.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:122
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{Trading Post}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Grail Rules}\n"
 "\n"
 msgstr ""
-"\\subsection*{Punkt Handlowy}\n"
+"\\subsubsection*{Zasady Graala}\n"
 "\n"
 
 #. type: multicols
@@ -411,22 +428,35 @@ msgid ""
 "  \\item A player who is defeated in Combat or surrenders drops the Grail Token on the Field where the Hero was defeated or surrendered.\n"
 "  \\item A player holding the Grail gains extra 1~\\svg{movement} every Turn.\n"
 "  \\item A player holding the Grail Token has their \\svg{hand} Limit increased by 2.\n"
-"  \\item If a Hero holding the Grail Token uses Angel Wings to fly over impassable Tiles, Dimension Door, Fly or Town Portal, the Grail Token is placed on the Field the Hero occupied before the move.\n"
+"  \\item If a Hero holding the Grail Token uses Angel Wings to fly over Blocked Fields, Dimension Door, Fly or Town Portal, the Grail Token is placed on the Field the Hero occupied before the move.\n"
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Aby zdobyć Graala (VII), gracze walczą z~\\textbf{Armią Graala} zamiast ze zwykłą armią Neutralną.\n"
+"    Składa się ona ze zwykłych Jednostek Neutralnych oraz dodatkowej 1~\\svg{azure} Jednostki i~1~\\svg{golden} Jednostki.\n"
+"    Wrogie Jednostki otrzymują stałe \\textbf{Żetony Ulepszonej Jednostki} zależnie od poziomu trudności:\n"
+"    \\begin{itemize}\n"
+"      \\item \\textbf{Łatwy:} 1~\\textbf{Żeton Ulepszonej Jednostki} na dowolnej \\svg{golden} Jednostce.\n"
+"      \\item \\textbf{Normalny:} 1~\\textbf{Żeton Ulepszonej Jednostki} na dowolnej \\svg{azure} Jednostce.\n"
+"      \\item \\textbf{Trudny:} 2~\\textbf{Żetony Ulepszonej Jednostki} na 1~\\svg{golden} i~1~\\svg{azure} Jednostce.\n"
+"      \\item \\textbf{Niemożliwy:} 2~\\textbf{Żetony Ulepszonej Jednostki} na \\svg{azure} Jednostkach.\n"
+"    \\end{itemize}\n"
+"  \\item Pokonany lub poddający się Bohater zostawia Żeton Graala na swoim Polu.\n"
+"  \\item Gracz posiadający Graala zyskuje w~każdej Turze dodatkowy 1~\\svg{movement}.\n"
+"  \\item Gracz posiadający Żeton Graala ma limit \\svg{hand} zwiększony o~2.\n"
+"  \\item Jeśli Bohater z~Żetonem Graala użyje Skrzydeł Anioła (nad Zablokowanymi Polami), Wrót Wymiarów, Lotu lub Magicznego Portalu, Żeton zostaje na Polu sprzed ruchu.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:140
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{General Recommendations}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Neutral Unit Recruitment}\n"
 "\n"
 msgstr ""
-"\\subsection*{Ogólne Zalecenia}\n"
+"\\subsubsection*{Rekrutacja Neutrali}\n"
 "\n"
 
 #. type: multicols
@@ -447,18 +477,27 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Raz na Turę możesz \\svg{pay} jeden z~poniższych kosztów, aby Przeszukać~(2) Talię Jednostek Neutralnych.\n"
+"    Każda opcja wymaga podanych Budynków. Nie możesz użyć Ulepszonego Odkrywania.\n"
+"    \\begin{itemize}\n"
+"      \\item \\svg{bronze} \\textbf{Siedlisko:} 3~\\svg{gold}, 1~\\svg{building_materials} za \\svg{bronze}\n"
+"      \\item \\svg{silver} \\textbf{Siedlisko:} 4~\\svg{gold}, 2~\\svg{building_materials} za \\svg{silver}\n"
+"      \\item \\svg{golden} \\textbf{Siedlisko:} 6~\\svg{gold}, 3~\\svg{building_materials}, 1~\\svg{valuables} za \\svg{golden}\n"
+"      \\item \\svg{golden} \\textbf{Siedlisko}, \\textbf{Cytadela:} 8~\\svg{gold}, 4~\\svg{building_materials}, 2~\\svg{valuables} za \\svg{azure}\n"
+"    \\end{itemize}\n"
+"    Możesz \\svg{recruit} jedną z~nich za pełny koszt.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:155
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{More Scenarios}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Field Rewards}\n"
 "\n"
 msgstr ""
-"\\subsection*{Więcej Scenariuszy}\n"
+"\\subsubsection*{Efekty Pól}\n"
 "\n"
 
 #. type: multicols
@@ -469,37 +508,40 @@ msgid ""
 "  \\item \\textbf{Temple of the Sea}: 15~\\svg{gold}.\n"
 "    Search~(3) the \\svg{artifact} Deck \\textbf{twice}.\n"
 "    You may remove 2 Statistic Cards from your Deck or Discard Pile and take their Empowered counterparts into your hand in their stead. \\columnbreak\n"
-"  \\item \\textbf{Level VII Town:} You may \\svg{recruit} and \\svg{reinforce} one of the Units from the defending Town for half its cost, excluding \\svg{valuables} (rounded down). \\textit{Example: After defeating a Castle Army, you may now \\svg{recruit} and \\svg{reinforce} Archangels for 25~\\svg{gold} and 3~\\svg{valuables}.}\n"
+"  \\item \\textbf{Random Town:} You may \\svg{recruit} and \\svg{reinforce} one of the Units from the defending Town for half its cost, excluding \\svg{valuables} (rounded down). \\textit{Example: After defeating a Castle Army, you may now \\svg{recruit} and \\svg{reinforce} Archangels for 25~\\svg{gold} and 3~\\svg{valuables}.}\n"
 "  \\item \\textbf{Cyclops Stockpile}: 10~\\svg{building_materials}, 5~\\svg{valuables}. Your Units gain a permanent +1~\\svg{attack} and +1~\\svg{initiative}, including Units you Recruit later.\n"
-"  \\item Stepping on a Sanctuary Tile lets you Search~(2) your Deck.\n"
+"  \\item Stepping on a Sanctuary Field lets you Search~(2) your Deck.\n"
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item \\textbf{Świątynia Morza:} 15~\\svg{gold}.\n"
+"    \\textbf{Dwukrotnie} Przeszukaj~(3) Talię \\svg{artifact}.\n"
+"    Możesz usunąć 2 Karty Statystyk z~Talii lub stosu kart odrzuconych i~wziąć na rękę ich Ulepszone odpowiedniki. \\columnbreak\n"
+"  \\item \\textbf{Losowe Miasto:} Możesz \\svg{recruit} i~\\svg{reinforce} jedną z~Jednostek bronionego Miasta za połowę kosztu (w~dół), bez \\svg{valuables}. \\textit{Przykład: Po pokonaniu Armii Zamku możesz \\svg{recruit} i~\\svg{reinforce} Archanioły za 25~\\svg{gold} i~3~\\svg{valuables}.}\n"
+"  \\item \\textbf{Kryjówka Cyklopów:} 10~\\svg{building_materials}, 5~\\svg{valuables}. Twoje Jednostki otrzymują stałe +1~\\svg{attack} i~+1~\\svg{initiative}, także zrekrutowane później.\n"
+"  \\item Wejście na Pole Sanktuarium pozwala Przeszukać~(2) swoją Talię.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:167
-#, fuzzy, no-wrap
-#| msgid ""
-#| "\\subsection*{Cooperative Mode}\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "\\subsubsection*{Custom Combat Rule}\n"
 "\n"
 msgstr ""
-"\\subsection*{Tryb Kooperacyjny}\n"
+"\\subsubsection*{Specjalna Zasada Walki}\n"
 "\n"
 
 #. type: multicols
 #: clash/mystical_foreland.tex:169
-#, fuzzy, no-wrap
-#| msgid ""
-#| "During this Castle campaign Scenario, the following rules apply:\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "Starting in the \\nth{10} Round, the following rules apply:\n"
 "\n"
 msgstr ""
-"W trakcie tego Scenariusza kampanii Zamku obowiązują następujące zasady:\n"
+"Od 10. Rundy obowiązują następujące zasady:\n"
 "\n"
 
 #. type: multicols
@@ -513,6 +555,12 @@ msgid ""
 "\\end{itemize}\n"
 "\n"
 msgstr ""
+"\\begin{itemize}\n"
+"  \\item Umieść dodatkowy \\textbf{Żeton Ulepszonej Jednostki} na każdej wrogiej Neutralnej \\svg{golden} Jednostce (poza Walką z~\\textbf{Armią Graala} lub graczem).\n"
+"  \\item Za każdy dodatkowy \\textbf{Żeton Ulepszonej Jednostki} Bohater zyskuje +1~\\svg{movement}.\n"
+"  \\item Za każdą \\svg{golden} Jednostkę pokonaną w~Neutralnej Walce zyskaj 5~\\svg{gold} i~2~\\svg{building_materials} albo 1~\\svg{valuables}.\n"
+"\\end{itemize}\n"
+"\n"
 
 #. type: center
 #: clash/mystical_foreland.tex:240
@@ -543,6 +591,31 @@ msgid ""
 "\\end{tabular}} & \\lightcell[1.8]{\\textbf{--1}, \\textbf{--1}} "
 "\\end{tabularx} }"
 msgstr ""
+"\\hommtable[]{19}{ \\centering \\medskip \\textbf{Rzuty na Artefakty}\\\\ "
+"\\bigskip \\begin{tabularx}{0.95\\linewidth}{p{0.18\\linewidth}XXX} "
+"\\darkcell[1.25]{Typ} & \\darkcell[1.25]{Początkowy (I)\\linebreak Daleki "
+"(II--III)} & \\darkcell[1.25]{Bliski (IV--V)} & \\darkcell[1.25]{Centralny "
+"(VI--VII)} \\\\ \\darkcell[1.8]{Relikty} & \\lightcell[1.8]{\\textbf{+1}, "
+"\\textbf{+1}} & \\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}l} \\textbf{+1} "
+"& \\textbf{+1} \\\\ \\phantom{\\textbf{+}}\\textbf{0} & \\textbf{+1} "
+"\\end{tabular}} & \\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}l} "
+"\\textbf{+1} & \\textbf{+1} \\\\ \\phantom{\\textbf{+}}\\textbf{0} & "
+"\\textbf{+1} \\\\ \\phantom{\\textbf{+}}\\textbf{0} & \\phantom{\\textbf{+}}"
+"\\textbf{0} \\end{tabular}} \\\\ \\darkcell[1.8]{Mocne} & \\lightcell[1.8]"
+"{\\begin{tabular}{r@{,\\;\\;}l} \\phantom{\\textbf{+}}\\textbf{0} & "
+"\\textbf{+1} \\\\ \\phantom{\\textbf{+}}\\textbf{0} & \\phantom{\\textbf{+}}"
+"\\textbf{0} \\end{tabular}} & \\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}"
+"l} \\phantom{\\textbf{+}}\\textbf{0} & \\phantom{\\textbf{+}}\\textbf{0} \\"
+"\\ \\textbf{--1} & \\textbf{+1} \\end{tabular}} & \\lightcell[1.8]"
+"{\\begin{tabular}{r@{,\\;\\;}l} \\phantom{\\textbf{+}}\\textbf{0} & "
+"\\textbf{--1} \\\\ \\textbf{--1} & \\textbf{+1} \\end{tabular}} \\\\ "
+"\\darkcell[1.8]{Słabe} & \\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}l} "
+"\\textbf{--1} & \\textbf{--1} \\\\ \\textbf{--1} & \\phantom{\\textbf{+}}"
+"\\textbf{0} \\\\ \\textbf{--1} & \\textbf{+1} \\\\ \\end{tabular}} & "
+"\\lightcell[1.8]{\\begin{tabular}{r@{,\\;\\;}l} \\textbf{--1} & "
+"\\textbf{--1} \\\\ \\textbf{--1} & \\phantom{\\textbf{+}}\\textbf{0} "
+"\\end{tabular}} & \\lightcell[1.8]{\\textbf{--1}, \\textbf{--1}} "
+"\\end{tabularx} }"
 
 #. type: tikzpicture
 #: clash/mystical_foreland.tex:258
@@ -560,11 +633,27 @@ msgid ""
 "    \\color{\\mapcolor}\n"
 "    \\draw (6.44, 2.0) node [fill=black, fill opacity=\\opacity, text opacity=1, inner sep=2pt] {\\footnotesize\\textbf{Grail}};\n"
 "  }\n"
-"  \\node(subter) at (5.8, 6.6) {\\large{{\\textbf{\\textcolor{darkcandyapplered}{Subterranean}}}}};\n"
-"  \\node at (5.8, 6.1) {\\large{{\\textbf{\\textcolor{darkcandyapplered}{Tiles}}}}};\n"
+"  \\node(subter) at (6.4, 6.6) {\\large{{\\textbf{\\textcolor{darkcandyapplered}{Subterranean}}}}};\n"
+"  \\node at (6.4, 6.1) {\\large{{\\textbf{\\textcolor{darkcandyapplered}{Tiles}}}}};\n"
 "  \\coordinate (subterstart) at (6.4, 5.6);\n"
 "\n"
 msgstr ""
+"[remember picture, overlay, shift={(current page.center)}]\n"
+"  \\node(bg)[opacity=0.1] at (0, 0) {\n"
+"    \\includegraphics[width=1.1\\paperwidth, keepaspectratio]{\\art/implosion.png}\n"
+"  };\n"
+"  \\node (map) at (0, 0) {\n"
+"    \\includegraphics[scale=0.35]{\\maps/mystical_foreland.png}\n"
+"  };\n"
+"  {\n"
+"    \\iftoggle{noartbackground}{\\def\\mapcolor{white}\\def\\opacity{0.5}}{\\def\\mapcolor{deepskyblue}\\def\\opacity{0.3}}\n"
+"    \\color{\\mapcolor}\n"
+"    \\draw (6.44, 2.0) node [fill=black, fill opacity=\\opacity, text opacity=1, inner sep=2pt] {\\footnotesize\\textbf{Graal}};\n"
+"  }\n"
+"  \\node(subter) at (6.4, 6.6) {\\large{{\\textbf{\\textcolor{darkcandyapplered}{Kafelki}}}}};\n"
+"  \\node at (6.4, 6.1) {\\large{{\\textbf{\\textcolor{darkcandyapplered}{Podziemi}}}}};\n"
+"  \\coordinate (subterstart) at (6.4, 5.6);\n"
+"\n"
 
 #. type: tikzpicture
 #: clash/mystical_foreland.tex:262
@@ -575,6 +664,10 @@ msgid ""
 "  \\draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=300, in=60] (7.9, 0.6) to[out=240, in=0] (6, -0.2);\n"
 "\n"
 msgstr ""
+"  \\draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=250, in=30] (5, 3.3);\n"
+"  \\draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=270, in=90] (6.4, 2.5);\n"
+"  \\draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=300, in=60] (7.9, 0.6) to[out=240, in=0] (6, -0.2);\n"
+"\n"
 
 #. type: tikzpicture
 #: clash/mystical_foreland.tex:269
@@ -588,3 +681,10 @@ msgid ""
 "  };\n"
 "\n"
 msgstr ""
+"  \\node at ($(map.south) + (0, -1.2)$) {\n"
+"    \\begin{minipage}{0.6\\paperwidth}\n"
+"      \\centering\n"
+"      \\captionof{figure}{\\textbf{UKŁAD MAPY SCENARIUSZA}}\n"
+"    \\end{minipage}\n"
+"  };\n"
+"\n"

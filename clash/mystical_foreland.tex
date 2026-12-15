@@ -106,7 +106,6 @@ If no player brings the Grail Token to their Town, all players lose the Scenario
   \item When you Search the \svg{artifact} Deck, roll 2 Attack Dice to determine which \svg{artifact} Deck to draw from.
     The result depends on the Tile your Hero stands on, as shown in the table below.
   \item If playing Alliance mode, the team that's being attacked may \svg{pay} 10~\svg{gold} to move either Player to the defending town and allow them to use their Deck.
-  \item Stepping on a Sanctuary Tile lets you Search(2) your Deck.
 \end{itemize}
 
 \subsubsection*{Map Constraints}
@@ -133,7 +132,7 @@ If no player brings the Grail Token to their Town, all players lose the Scenario
   \item A player who is defeated in Combat or surrenders drops the Grail Token on the Field where the Hero was defeated or surrendered.
   \item A player holding the Grail gains extra 1~\svg{movement} every Turn.
   \item A player holding the Grail Token has their \svg{hand} Limit increased by 2.
-  \item If a Hero holding the Grail Token uses Angel Wings to fly over impassable Tiles, Dimension Door, Fly or Town Portal, the Grail Token is placed on the Field the Hero occupied before the move.
+  \item If a Hero holding the Grail Token uses Angel Wings to fly over Blocked Fields, Dimension Door, Fly or Town Portal, the Grail Token is placed on the Field the Hero occupied before the move.
 \end{itemize}
 
 \subsubsection*{Neutral Unit Recruitment}
@@ -157,9 +156,9 @@ If no player brings the Grail Token to their Town, all players lose the Scenario
   \item \textbf{Temple of the Sea}: 15~\svg{gold}.
     Search~(3) the \svg{artifact} Deck \textbf{twice}.
     You may remove 2 Statistic Cards from your Deck or Discard Pile and take their Empowered counterparts into your hand in their stead. \columnbreak
-  \item \textbf{Level VII Town:} You may \svg{recruit} and \svg{reinforce} one of the Units from the defending Town for half its cost, excluding \svg{valuables} (rounded down). \textit{Example: After defeating a Castle Army, you may now \svg{recruit} and \svg{reinforce} Archangels for 25~\svg{gold} and 3~\svg{valuables}.}
+  \item \textbf{Random Town:} You may \svg{recruit} and \svg{reinforce} one of the Units from the defending Town for half its cost, excluding \svg{valuables} (rounded down). \textit{Example: After defeating a Castle Army, you may now \svg{recruit} and \svg{reinforce} Archangels for 25~\svg{gold} and 3~\svg{valuables}.}
   \item \textbf{Cyclops Stockpile}: 10~\svg{building_materials}, 5~\svg{valuables}. Your Units gain a permanent +1~\svg{attack} and +1~\svg{initiative}, including Units you Recruit later.
-  \item Stepping on a Sanctuary Tile lets you Search~(2) your Deck.
+  \item Stepping on a Sanctuary Field lets you Search~(2) your Deck.
 \end{itemize}
 
 
@@ -252,8 +251,8 @@ Starting in the \nth{10} Round, the following rules apply:
     \color{\mapcolor}
     \draw (6.44, 2.0) node [fill=black, fill opacity=\opacity, text opacity=1, inner sep=2pt] {\footnotesize\textbf{Grail}};
   }
-  \node(subter) at (5.8, 6.6) {\large{{\textbf{\textcolor{darkcandyapplered}{Subterranean}}}}};
-  \node at (5.8, 6.1) {\large{{\textbf{\textcolor{darkcandyapplered}{Tiles}}}}};
+  \node(subter) at (6.4, 6.6) {\large{{\textbf{\textcolor{darkcandyapplered}{Subterranean}}}}};
+  \node at (6.4, 6.1) {\large{{\textbf{\textcolor{darkcandyapplered}{Tiles}}}}};
   \coordinate (subterstart) at (6.4, 5.6);
 
   \draw[-Triangle, line width=2.5pt, darkcandyapplered] (subterstart) to[out=250, in=30] (5, 3.3);
