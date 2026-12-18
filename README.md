@@ -33,7 +33,39 @@ If your intention is to **print in black and white**, download the **monochrome*
 
 These builds are officially released, with a specific cutoff point in time, to give translators time to create localized versions.
 
-#### ⭐ Version 2.0 <sub>(30.09.2026)</sub>
+#### ⭐ Version 2.1 <sub>(18.12.2026)</sub>
+
+<table>
+    <thead>
+        <tr>
+            <th>🌍 Language</th>
+            <th align="center">🎨<br>Full color</th>
+            <th align="center">🖨️<br>Monochrome</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>🇬🇧 English</td>
+            <td align="center"><a href="https://github.com/qwrtln/Homm3BG-mission-book/releases/download/v2.1/Heroes3_English_Fan_Made_Mission_Book_2_1.pdf">download</a></td>
+            <td align="center"><a href="https://github.com/qwrtln/Homm3BG-mission-book/releases/download/v2.1/Heroes3_English_Fan_Made_Mission_Book_2_1-monochrome.pdf">download</a></td>
+        </tr>
+        <tr>
+            <td>🇵🇱 Polski</td>
+            <td align="center"><a href="https://github.com/qwrtln/Homm3BG-mission-book/releases/download/v2.1/Heroes3_Polski_Fan_Made_Mission_Book_2_1.pdf">pobierz</a></td>
+            <td align="center"><a href="https://github.com/qwrtln/Homm3BG-mission-book/releases/download/v2.1/Heroes3_Polski_Fan_Made_Mission_Book_2_1-monochrome.pdf">pobierz</a></td>
+        </tr>
+        <tr>
+            <td>🇫🇷 Français</td>
+            <td align="center"><a href="https://github.com/qwrtln/Homm3BG-mission-book/releases/download/v2.1/Heroes3_Francais_Fan_Made_Mission_Book_2_1.pdf">télécharger</a></td>
+            <td align="center"><a href="https://github.com/qwrtln/Homm3BG-mission-book/releases/download/v2.1/Heroes3_Francais_Fan_Made_Mission_Book_2_1-monochrome.pdf">télécharger</a></td>
+        </tr>
+    </tbody>
+</table>
+
+<details>
+<summary>🗄️ Click to see older releases</summary>
+
+#### Version 2.0 <sub>(30.09.2026)</sub>
 
 <table>
     <thead>
@@ -56,9 +88,6 @@ These builds are officially released, with a specific cutoff point in time, to g
         </tr>
     </tbody>
 </table>
-
-<details>
-<summary>🗄️ Click to see older releases</summary>
 
 #### Version 1.2 <sub>(01.04.2025)</sub>
 

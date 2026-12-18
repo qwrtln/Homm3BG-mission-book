@@ -11,6 +11,7 @@ declare -A languages=(
   ["en"]="English"
   ["pl"]="Polski"
   ["cs"]="Cestina"
+  ["fr"]="Francais"
 )
 
 echo "Building release ${VERSION} for ${languages[$LANGUAGE]}..."
