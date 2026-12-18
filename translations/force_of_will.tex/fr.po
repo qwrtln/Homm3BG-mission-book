@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-09-30 11:56+0000\n"
+"POT-Creation-Date: 2026-11-26 11:43+0000\n"
 "PO-Revision-Date: 2025-06-30 13:27+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -62,12 +62,12 @@ msgid ""
 "\\subsection*{\\MakeUppercase{Timed Events}}\n"
 "\n"
 msgstr ""
-"\\subsection*{\\MakeUppercase{Évènements programmés}}\n"
+"\\subsection*{\\MakeUppercase{Événements programmés}}\n"
 "\n"
 
 #. type: multicols
 #: coops/sentinels.tex:85 coops/emerald_island.tex:60
-#: coops/close_to_enemies.tex:110 coops/stand_united.tex:74
+#: coops/close_to_enemies.tex:102 coops/stand_united.tex:74
 #: clash/force_of_will.tex:74 clash/arcane_artillery.tex:79
 #: clash/the_hunt.tex:69 campaigns/inferno_devilish_plan.tex:176
 #: campaigns/inferno_steadwicks_fall.tex:194
@@ -267,7 +267,7 @@ msgstr ""
 "  \\item 2 × Tuiles de Départ (I)\n"
 "  \\item 2 × Tuiles Proches (IV--V)\n"
 "  \\item 4 × Tuiles Lointaines (II--III)\n"
-"  \\item 1 × Tuiles Centre (VI--VII), avec une Case Terres Désolées\n"
+"  \\item 1 × Tuile Centrale (VI--VII), avec une Case Terres Désolées\n"
 "\\end{itemize}\n"
 "\n"
 
@@ -289,7 +289,7 @@ msgstr ""
 "  \\item 3 × Tuiles de Départ (I)\n"
 "  \\item 3 × Tuiles Proches (IV--V)\n"
 "  \\item 6 × Tuiles Lointaines (II--III)\n"
-"  \\item 1 × Tuiles Centre (VI--VII), avec une Case Terres Désolées\n"
+"  \\item 1 × Tuile Centrale (VI--VII), avec une Case Terres Désolées\n"
 "\\end{itemize}\n"
 "\n"
 
@@ -310,11 +310,11 @@ msgstr ""
 #, no-wrap
 msgid ""
 "\\subsection*{\\MakeUppercase{Defeat Conditions}}\n"
-"At the end of the \\nth{12} Round, if there is no winner, all players lose the Scenario.\n"
+"At the end of the \\nth{10} Round, if there is no winner, all players lose the Scenario.\n"
 "\n"
 msgstr ""
 "\\subsection*{\\MakeUppercase{Conditions de Défaite}}\n"
-"À la fin de la Manche 12, s'il n'y a pas de gagnant, chaque Joueur perd le Scénario.\n"
+"À la fin de la Manche 10, s'il n'y a pas de gagnant, chaque Joueur perd le Scénario.\n"
 "\n"
 
 #. type: multicols*
