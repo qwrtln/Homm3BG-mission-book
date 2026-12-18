@@ -32,6 +32,7 @@ assets/glyphs-inkscape/glyph-usage.json
 .wrangler/
 node_modules/
 playwright-report/
+.playwright-cli/
 test-results/
 
 # Editors and local environment
