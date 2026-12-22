@@ -297,6 +297,8 @@
 }
 #let stretching-heading(above, below, body) = {
   v(above, weak: true)
+  // From here on everything moves to the next column together with the heading.
+  block(above: 0pt, below: 0pt, height: 0pt, sticky: true)
   stretch(5)
   block(above: 0pt, below: 0pt, sticky: true, body)
   stretch(1)
@@ -323,6 +325,10 @@
     }
   }
 }
+
+// Put  #show: no-single-lines  at the top of a file to keep the first and the last line of
+// a paragraph from standing alone at the foot or the top of a column.
+#let no-single-lines(body) = { set text(costs: (widow: 100%, orphan: 100%)); body }
 
 // The line of the credits that names the translators of this language.
 #let translators(body) = if body != [Translators placeholder] { body }
@@ -553,7 +559,7 @@
     columns: 1,
   )
   set text(
-    font: book-font, size: body-size, lang: language, hyphenate: true, overhang: true, costs: (hyphenation: 20%, runt: 0%),
+    font: book-font, size: body-size, lang: language, hyphenate: true, overhang: true, costs: (hyphenation: 20%, runt: 0%, widow: 0%, orphan: 0%),
     top-edge: line-top, bottom-edge: line-bottom, number-width: "proportional",
   )
   set par(
