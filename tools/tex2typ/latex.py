@@ -344,13 +344,14 @@ def unwrap(tex, commands):
         return tex, names
 
 
-def label_text(tex):
+def label_text(tex, options=""):
     """The text of a TikZ node: (text, facts)."""
     facts = {}
     m = re.search(r"\\textcolor\{([^}]*)\}", tex)
     if m:
         facts["color"] = m.group(1)
     facts["small"] = "\\footnotesize" in tex
+    facts["patch"] = "fill=black" in options
     facts["bold"] = "\\textbf" in tex
     while True:
         new, names = unwrap(tex, {"large", "footnotesize", "textbf", "MakeUppercase"})
@@ -477,6 +478,8 @@ def events(tex):
             flush()
             _, args, j = arguments(tex, j, 1, optional=False)
             text, names = unwrap(args[0], {"MakeUppercase"})
+            if name == "subsubsection*" and "MakeUppercase" in names:
+                text = text.upper()
             out.append(("heading", 2 if name == "subsection*" else 3, "MakeUppercase" in names, text))
             i = j
             continue

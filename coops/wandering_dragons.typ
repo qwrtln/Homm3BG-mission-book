@@ -96,12 +96,12 @@
   - *Obelisk:* Roll :treasure: and :resource: and resolve both.
 ]
 
-#backdrop("art/fireball.png", x: 50%, y: 50%, width: 17.85cm, opacity: 7%)
+#backdrop("art/fireball.png", x: 10.73cm, y: 20.16cm, width: 17.85cm, opacity: 7%)
 
 #map("wandering_dragons_2p.png", width: 12.03cm, at: (13cm, 15.49cm))[
-  #caption-at(70.79%, 103.69%)[2-PLAYER SCENARIO]
+  #caption-at(70.79%, 103.68%)[2-PLAYER SCENARIO]
 ]
 
 #map("wandering_dragons_3p.png", width: 10.62cm, at: (7.2cm, 21.99cm))[
-  #caption-at(95.2%, 58.52%)[3-PLAYER SCENARIO]
+  #caption-at(95.2%, 58.51%)[3-PLAYER SCENARIO]
 ]

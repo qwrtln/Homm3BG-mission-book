@@ -64,6 +64,8 @@
   - All Heroes gain +1~:movement:
 ]
 
+#pagebreak()
+
 #columns(2)[
   == Additional Rules
 

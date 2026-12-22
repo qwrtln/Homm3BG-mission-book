@@ -114,6 +114,12 @@
 // The caption under a picture.
 #let caption(body) = align(center, text(weight: "bold", body))
 
+// A tall framed picture on the left, with text next to it.
+#let beside(path, width: 169pt, body) = grid(
+  columns: (width, 1fr), column-gutter: 13pt,
+  framed(picture(path, width: 100%)), body,
+)
+
 // An example picture with a line in italics under it.
 #let picture-with-text(path, body) = block(width: 183.7pt, breakable: false, {
   picture(path, width: 100%)
@@ -149,8 +155,16 @@
   )),
 )
 
-// The same in plain black and in the size of the text.
-#let caption-at(x, y, body) = label(x, y, color: black, size: body-size, body)
+// The same in small black letters: the name of a map that does not fit right below it.
+#let caption-at(x, y, size: 9.96pt, body) = label(x, y, color: black, size: size, body)
+
+// The name of a place on a map: small blue letters on a dark patch.
+#let tag(x, y, body) = label(x, y, color: sky-blue, size: 9.96pt, background: rgb(0, 0, 0, 30%), body)
+
+// Maps next to each other, two in a row.
+#let map-grid(columns: 2, ..maps) = grid(
+  columns: (1fr,) * columns, align: center + bottom, row-gutter: 14pt, column-gutter: 0pt, ..maps,
+)
 
 #let outer-gold = rgb("#dbca86")
 #let middle-gold = rgb("#6f6749")
@@ -158,7 +172,8 @@
 
 // The triple golden frame around pictures and tables. `behind` is drawn under the body and cut at the frame.
 #let gold-frame(behind: none, body) = layout(area => {
-  let size = measure(width: area.width, body)
+  let body = box(width: area.width, body)
+  let size = measure(body)
   let line(inset, color) = place(top + left, dx: inset, dy: inset, rect(
     width: size.width - 2 * inset, height: size.height - 2 * inset, stroke: 1.3pt + color,
   ))
@@ -222,12 +237,13 @@
 }
 
 // The full-page picture that opens a group of Scenarios.
+#let plain-paper = image("/assets/layout/tausta.png", width: 100%, height: 100%, fit: "stretch")
 #let scenario-group(title, picture-file) = {
-  set page(footer: none)
+  set page(footer: none, background: plain-paper)
   on-page(picture(picture-file, height: 29.7cm))
   on-page(image("/assets/layout/grouping_heading.png", width: text-width))
   on-page(box(width: text-width, align(center, {
-    show heading: it => text(font: display-font, size: 20.7pt, weight: "bold", fill: bistre, upper(it.body))
+    show heading: it => text(font: display-font, size: 24.79pt, weight: "bold", fill: bistre, upper(it.body))
     heading(level: 1, outlined: true, title)
   })))
   pagebreak()
@@ -236,55 +252,74 @@
 // ---------------------------------------------------------------- Tables
 #let table-text = text.with(font: display-font, size: body-size, top-edge: 11.955pt, bottom-edge: -2.491pt)
 
+// A table cell stretched over the rows below it is followed there by the word `above`:
+//   [1], [This cell is two rows high],
+//   [2], above,
+#let above = metadata("above")
+
+#let row-gap = 5.3pt
 #let dark-cell(height, body, side: center) = block(
-  width: 100%, height: height, inset: (x: 4pt), stroke: 1pt + rgb("#634831"), fill: rgb(32, 22, 12, 50%),
-  align(side + horizon, text(weight: "bold", body)),
+  width: 100%, height: height, stroke: 1pt + rgb("#634831"), fill: rgb(32, 22, 12, 50%),
+  inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, text(weight: "bold", body)),
 )
 #let light-cell(height, body, side: center) = block(
-  width: 100%, height: height, inset: (x: 4pt), stroke: 1pt + rgb("#77543e"), fill: rgb(32, 22, 12, 25%),
-  align(side + horizon, text(fill: white, body)),
+  width: 100%, height: height, stroke: 1pt + rgb("#77543e"), fill: rgb(32, 22, 12, 25%),
+  inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, text(fill: white, body)),
 )
 #let table-title(body) = block(below: 14pt, text(weight: "bold", body))
 
 // The frame and the brown background of a table. Several parts get a line between them.
-#let table-frame(narrow: false, padding: 30pt, ..parts) = {
+#let table-frame(narrow: false, height: auto, ..parts) = {
   let background = "/assets/layout/table-background" + (if narrow { "-multicol" }) + ".jpg"
-  gold-frame(behind: image(background, width: 100%), block(width: 100%, inset: (x: 5%, y: padding), {
-    show: table-text.with(fill: parchment-yellow)
-    show link: set text(fill: amber)
-    set par(justify: false)
-    set align(center)
-    glyph-size.update(12pt)
-    parts.pos().join(block(above: 14pt, below: 14pt, line(length: 100%, stroke: 0.5pt + rgb("#bf9900"))))
-    glyph-size.update(10pt)
-  }))
+  gold-frame(behind: image(background, width: 100%), block(
+    width: 100%, height: height, inset: (x: 2.97% + 10pt, y: if height == auto { 24pt } else { 0pt }),
+    align(center + horizon, {
+      show: table-text.with(fill: parchment-yellow, hyphenate: false)
+      show link: set text(fill: amber)
+      set par(justify: false)
+      glyph-size.update(12pt)
+      parts.pos().join(block(above: 14pt, below: 14pt, line(length: 100%, stroke: 0.5pt + rgb("#bf9900"))))
+      glyph-size.update(10pt)
+    }),
+  ))
 }
 
 // The rows of a table, without the frame. Takes the same settings as #game-table.
-#let table-rows(title: none, columns: 1, header: (), heights: 0.9cm, header-height: 0.9cm, dark-column: true, align-cells: center, ..cells) = {
+#let table-rows(title: none, title-cell: none, columns: 1, header: (), heights: 0.9cm, header-height: 0.9cm, dark-column: true, align-cells: center, align-dark: center, ..cells) = {
   let widths = if std.type(columns) == int { (1fr,) * columns } else if std.type(columns) == array { columns } else { (columns,) }
   let count = widths.len()
   let header = if std.type(header) == content { (header,) } else { header }
   let height-of(row) = if std.type(heights) == array { heights.at(calc.min(row, heights.len() - 1)) } else { heights }
+  let cells = cells.pos()
   if title != none { table-title(title) }
   grid(
-    columns: widths, column-gutter: 7pt, row-gutter: 5pt,
+    columns: widths, column-gutter: 12pt, row-gutter: row-gap,
+    ..if title-cell != none { (grid.cell(colspan: count, dark-cell(header-height, title-cell)),) },
     ..header.map(cell => if cell == [] { [] } else { dark-cell(header-height, cell) }),
-    ..cells.pos().enumerate().map(((i, cell)) => {
-      let height = height-of(calc.quo(i, count))
-      if dark-column and calc.rem(i, count) == 0 { dark-cell(height, cell) } else { light-cell(height, cell, side: align-cells) }
-    }),
+    ..for (i, cell) in cells.enumerate() {
+      if cell == above { continue }
+      let row = calc.quo(i, count)
+      let height = height-of(row)
+      let rows = 1
+      while cells.at(i + rows * count, default: none) == above {
+        height += height-of(row + rows) + row-gap
+        rows += 1
+      }
+      let dark = dark-column and calc.rem(i, count) == 0
+      (grid.cell(rowspan: rows, if dark { dark-cell(height, cell, side: align-dark) } else { light-cell(height, cell, side: align-cells) }),)
+    },
   )
 }
 
 // A brown framed table.
-//   title: the line above it
+//   title: the line above it (title-cell: the same, in a dark cell)
 //   columns: the widths of the columns
 //   header: the cells of the top row, if there is one
 //   heights: the height of the rows below it: one length for all, or a list
+//   height: the height of the whole frame; leave it out to fit the rows
 //   narrow: true for a table inside a column of text
 //   Every other cell goes in brackets, row by row; the first cell of a row is its dark label.
-#let game-table(narrow: false, padding: 30pt, ..rows) = table-frame(narrow: narrow, padding: padding, table-rows(..rows))
+#let game-table(narrow: false, height: auto, ..rows) = table-frame(narrow: narrow, height: height, table-rows(..rows))
 
 // A numbered mark in a table, and the note below the table that explains it.
 #let mark(number) = super(typographic: false, size: 8pt, baseline: -4.3pt, number)
@@ -293,7 +328,7 @@
 // ---------------------------------------------------------------- Front matter
 // The full-page picture on the outside of the book.
 #let cover(picture-file, title: none, subtitle: none) = {
-  set page(footer: none)
+  set page(footer: none, background: plain-paper)
   on-page(picture(picture-file, height: 29.7cm))
   if title != none { on-page(y: 119.6pt, picture(title, width: 357.1pt)) }
   if subtitle != none { on-page(y: 698.5pt, picture(subtitle, width: 357.2pt)) }
@@ -324,7 +359,7 @@
 
 // The page after the cover. The three texts at the end go under the QR codes.
 #let inside-cover(title: none, author: none, version: none, unreleased: none, about, form, discord, github) = {
-  set page(footer: none, background: image("/assets/layout/tausta.png", width: 100%, height: 100%, fit: "stretch"))
+  set page(footer: none, background: plain-paper)
   on-page(y: 734.3pt, picture("layout/rampart_background.png", width: 601.3pt))
   set align(center)
   set par(justify: false)
@@ -396,7 +431,7 @@
     paper: "a4",
     margin: (top: 68.88pt, bottom: 74.5pt, x: 42.52pt),
     background: {
-      image("/assets/layout/tausta.png", width: 100%, height: 100%, fit: "stretch")
+      plain-paper
       place(bottom + left, image("/assets/layout/bottom.png", width: 100%, height: 5%, fit: "stretch"))
     },
     footer-descent: 0pt,
@@ -413,21 +448,31 @@
   )
   set columns(gutter: 1cm)
   set block(spacing: gap)
-  set footnote.entry(gap: 0pt)
+  set footnote.entry(gap: 0pt, clearance: 4pt, separator: line(length: 40%, stroke: 0.4pt))
+  show footnote.entry: it => {
+    set text(size: 9.96pt, top-edge: 8.4pt, bottom-edge: -3.4pt)
+    grid(columns: (10pt, 1fr), mark(numbering(it.note.numbering, ..counter(footnote).at(it.note.location()))), it.note.body)
+  }
 
   set list(
     indent: 11.95pt, body-indent: 5.6pt, spacing: gap,
     marker: (
       box(baseline: 3.1pt, height: 12.1pt, image("/assets/layout/listdot.png", width: 11.95pt)),
-      text(size: 14pt, sym.triangle.r.stroked.small),
+      box(baseline: 1.3pt, text(size: 14pt, sym.triangle.r.stroked.small)),
     ),
   )
   // Lists inside lists start closer to the text above them.
   show list: it => { set list(indent: 3.5pt, body-indent: 4pt); it }
-  set enum(indent: 11.95pt, body-indent: 5.6pt, spacing: gap, numbering: "1.a.i.")
+  set enum(indent: 11.95pt, body-indent: 5.6pt, spacing: gap, numbering: "1.")
+  show enum: it => { set enum(indent: 0pt, numbering: "(a)"); it }
 
   set heading(offset: 1, outlined: false, bookmarked: false)
-  show heading: it => context block(
+  // Headings with === are smaller and stay as they are written.
+  show heading.where(level: 4): it => block(
+    above: 14pt, below: 7.8pt, sticky: true,
+    text(size: body-size, weight: "bold", hyphenate: false, par(justify: false, it.body)),
+  )
+  show heading.where(level: 3): it => context block(
     above: 20.75pt, below: 7.85pt, sticky: true,
     text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body })),
   )

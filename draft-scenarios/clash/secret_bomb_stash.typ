@@ -116,14 +116,14 @@
 
 #pagebreak()
 
-#backdrop("art/implosion.png", x: 50%, y: 50%, width: 23.1cm, opacity: 10%)
+#backdrop("art/implosion.png", x: 10.5cm, y: 12.85cm, width: 23.1cm, opacity: 10%)
 
 #map("secret-bomb-stash-2p.png", width: 6.83cm, at: (6cm, 6.85cm))[
-  #caption-at(50%, 115.54%)[2-PLAYER SCENARIO]
+  #caption-at(50%, 115.53%)[2-PLAYER SCENARIO]
 ]
 
 #map("secret-bomb-stash-3p.png", width: 7.96cm, at: (15cm, 6.85cm))[
-  #caption-at(43.72%, 112.03%)[3-PLAYER SCENARIO]
+  #caption-at(43.72%, 112.02%)[3-PLAYER SCENARIO]
 ]
 
 #map("secret-bomb-stash-4p.png", width: 6.83cm, at: (5.5cm, 19.85cm))[
@@ -131,5 +131,5 @@
 ]
 
 #map("secret-bomb-stash-6p.png", width: 9.1cm, at: (14.5cm, 18.85cm))[
-  #caption-at(50%, 113.12%)[6-PLAYER SCENARIO]
+  #caption-at(50%, 113.11%)[6-PLAYER SCENARIO]
 ]

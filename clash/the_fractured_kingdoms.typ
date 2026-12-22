@@ -82,8 +82,8 @@
 
 #backdrop("images/movement_token_shadow.png", x: 13.92cm, y: 21.78cm, width: 1.23cm, opacity: 50%)
 
-#backdrop("art/two_way_monolith.png", x: 50%, y: 50%, width: 25.2cm, opacity: 7%)
+#backdrop("art/two_way_monolith.png", x: 11.34cm, y: 18.86cm, width: 25.2cm, opacity: 7%)
 
 #map("the_fractured_kingdoms.png", width: 18.9cm, at: (10.5cm, 18.01cm))[
-  #label(15.61%, 4.2%, color: green)[Green borders mean adjacent Tiles.]
+  #label(15.61%, 4.2%, color: green, size: 9.96pt)[Green borders mean adjacent Tiles.]
 ]

@@ -153,6 +153,7 @@
 
 #game-table(
   title: [Artifact Rolls],
+  height: 9.68cm,
   columns: (18%, 1fr, 1fr, 1fr),
   header: ([Type], [Starting (I) \ Far (II--III)], [Near (IV--V)], [Center (VI--VII)]),
   heights: 1.8cm,
@@ -163,11 +164,11 @@
 
 #pagebreak()
 
-#backdrop("art/implosion.png", x: 50%, y: 50%, width: 23.1cm, opacity: 10%)
+#backdrop("art/implosion.png", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 10%)
 
 #map("mystical_foreland.png", width: 15.29cm, at: (10.5cm, 14.85cm))[
-  #caption-at(92.13%, 38.32%)[Grail]
-  #label(91.87%, 11.46%)[Subterranean]
+  #tag(92.13%, 38.32%)[Grail]
+  #label(91.87%, 11.45%)[Subterranean]
   #label(91.87%, 14.38%)[Tiles]
-  #caption-at(50%, 50%)[SCENARIO MAP LAYOUT]
+  #caption-at(50%, 106.59%, size: 11.96pt)[SCENARIO MAP LAYOUT]
 ]

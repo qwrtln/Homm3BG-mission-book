@@ -151,21 +151,21 @@
     If the AI Skill Card advises to "do it again", the Artifacts are not played again immediately, but instead are played as soon as the next Unit is able to use them.
 ]
 
-#backdrop("art/inferno.png", x: 50%, y: 50%, width: 17.85cm, opacity: 17%)
+#backdrop("art/inferno.png", x: 10.5cm, y: 18.31cm, width: 17.85cm, opacity: 17%)
 
 #map("inferno_deal_with_the_devil.png", width: 18cm, at: (10.5cm, 18.49cm))[
   #label(8.33%, 5.64%)[S4]
-  #label(38.89%, 5.64%)[\#F4]
-  #label(70%, 23.39%)[F17]
-  #label(83.33%, 31.52%)[Kleesive]
-  #label(83.33%, 37.43%)[S6]
-  #label(88.33%, 85.49%)[N12]
-  #label(68.89%, 94.36%)[F16]
-  #label(51.67%, 76.61%)[F18]
-  #label(33.33%, 94.36%)[F12]
-  #label(11.11%, 101.75%)[S3]
-  #label(0.55%, 59.61%)[F3]
-  #label(23.89%, 37.43%)[F6]
+  #label(38.89%, 5.29%)[\#F4]
+  #label(70%, 23.35%)[F17]
+  #label(83.34%, 31.51%)[Kleesive]
+  #label(83.34%, 37.42%)[S6]
+  #label(88.34%, 85.48%)[N12]
+  #label(68.89%, 94.32%)[F16]
+  #label(51.67%, 76.57%)[F18]
+  #label(33.33%, 94.34%)[F12]
+  #label(11.11%, 101.74%)[S3]
+  #label(0.56%, 59.57%)[F3]
+  #label(23.89%, 37.39%)[F6]
 ]
 
 #pagebreak()
@@ -196,6 +196,7 @@
 
 #game-table(
   title: [AI Hero Setup],
+  height: 19.11cm,
   columns: (12%, 25%, 1fr, 28%),
   header: ([Enemy], [Units], [AI Deck], [Artifacts/Abilities]),
   heights: (2.8cm, 2.8cm, 2.8cm, 2.8cm, 4.4cm),

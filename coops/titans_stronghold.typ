@@ -61,7 +61,7 @@
 
   There are undefeated Units left in the Titans' Stronghold at the end of Round 16 (15 on Impossible difficulty).
 
-  #backdrop("art/shackles_of_war.png", x: 3.94cm, y: 3.32cm, width: 2.43cm, opacity: 20%)
+  #backdrop("art/shackles_of_war.png", x: 11cm, y: 25.56cm, width: 6.38cm, opacity: 20%)
 
   == Timed Events
 
@@ -101,6 +101,7 @@
 
 #game-table(
   title: [Strength of Titans' Stronghold Armies],
+  height: 14.27cm,
   columns: (12%, 1fr, 1fr, 1fr, 1fr),
   header: ([], [Easy], [Normal], [Hard], [Impossible]),
   heights: (1.2cm, 1.2cm, 1.8cm, 1.8cm, 1.8cm, 1.8cm),
@@ -142,24 +143,15 @@
 
 #pagebreak()
 
-#backdrop("art/hellstorm_helmet.png", x: 50%, y: 50%, width: 21cm, opacity: 7%)
+#backdrop("art/hellstorm_helmet.png", x: 10.5cm, y: 14.85cm, width: 21cm, opacity: 7%)
 
 #v(-3em)
 
-#map("titans-1.png", width: 3.78cm, caption: [1-PLAYER SCENARIO])
-
-#map("titans-2.png", width: 6.3cm, caption: [2-PLAYER SCENARIO])
-
-#v(1em)
-
-#map("titans-3.png", width: 7.98cm, caption: [3-PLAYER SCENARIO])
-
-#map("titans-4.png", width: 7.98cm, caption: [4-PLAYER SCENARIO])
-
-#v(1em)
-
-#map("titans-5.png", width: 9.24cm, caption: [5-PLAYER SCENARIO])
-
-#v(1em)
-
-#map("titans-6.png", width: 9.24cm, caption: [6-PLAYER SCENARIO])
+#map-grid(
+  map("titans-1.png", width: 3.78cm, caption: [1-PLAYER SCENARIO]),
+  map("titans-2.png", width: 6.3cm, caption: [2-PLAYER SCENARIO]),
+  map("titans-3.png", width: 7.98cm, caption: [3-PLAYER SCENARIO]),
+  map("titans-4.png", width: 7.98cm, caption: [4-PLAYER SCENARIO]),
+  map("titans-5.png", width: 9.24cm, caption: [5-PLAYER SCENARIO]),
+  map("titans-6.png", width: 9.24cm, caption: [6-PLAYER SCENARIO]),
+)

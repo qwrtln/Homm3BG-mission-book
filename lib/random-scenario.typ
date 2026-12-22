@@ -1,25 +1,7 @@
-// The drawings of the Random Scenario chapter: the table of central Tiles and
-// the example of building a map. Only sections/random_scenario.typ uses them.
+// The drawings of the Random Scenario chapter: the example of building a map. Only sections/random_scenario.typ uses them.
 #import "/lib/book.typ": *
 
 #let tile(name, width: 75%) = picture("maps/" + name, width: width)
-
-// The table of central Map Tiles. The middle and right columns are one cell each.
-#let central-tiles(title: none, header: (), small: [S], medium: [M], large: [XL], hill: none, grail: none) = table-frame(
-  narrow: true,
-  {
-    table-title(title)
-    grid(
-      columns: (1.9em, 1fr, 1fr, 1fr), column-gutter: 7pt, row-gutter: 5pt,
-      [], ..header.map(cell => dark-cell(1.4cm, cell)),
-      dark-cell(1.8cm, small), light-cell(1.8cm, tile("near-tile.png")),
-      grid.cell(rowspan: 3, light-cell(6.15cm, tile("center-tile.png") + hill)),
-      grid.cell(rowspan: 3, light-cell(6.15cm, tile("center-tile.png") + grail)),
-      dark-cell(2.2cm, medium), light-cell(2.2cm, tile("medium.png", width: 95%)),
-      dark-cell(1.8cm, large), light-cell(1.8cm, tile("center-tile.png")),
-    )
-  },
-)
 
 // An arrow in a Faction's color. x and y say where its tip is on the picture.
 #let arrow(x, y, angle, color) = place(top + left, dx: x, dy: y, rotate(-angle, origin: top + left, {

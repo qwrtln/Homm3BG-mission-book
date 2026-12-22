@@ -113,6 +113,7 @@
 
 #game-table(
   title: [Enemy Clan Armies],
+  height: 9.17cm,
   columns: (20%, 1fr, 1fr, 1fr, 1fr),
   header: ([], [Easy], [Normal], [Hard], [Impossible]),
   heights: 1.2cm,
@@ -146,7 +147,7 @@
 
 #pagebreak()
 
-#backdrop("art/ballista.png", x: 50%, y: 50%, width: 23.1cm, opacity: 7%)
+#backdrop("art/ballista.png", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)
 
 #v(1fr)
 

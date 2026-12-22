@@ -72,20 +72,15 @@
     - Capture a Mine or Settlement that is already Flagged.
 ]
 
-#backdrop("art/ammo_cart.png", x: 50%, y: 50%, width: 25.2cm, opacity: 7%)
+#backdrop("art/ammo_cart.png", x: 11.16cm, y: 18.49cm, width: 25.2cm, opacity: 7%)
 
 #v(1fr)
 
-#map("emerald-1.png", width: 4.2cm, caption: [1-PLAYER SCENARIO])
-
-#map("emerald-2.png", width: 5.25cm, caption: [2-PLAYER SCENARIO])
-
-#v(1fr)
-
-#map("emerald-3.png", width: 7.35cm, caption: [3-PLAYER SCENARIO])
-
-#v(1em)
-
-#map("emerald-4.png", width: 9.66cm, caption: [4-PLAYER SCENARIO])
+#map-grid(
+  map("emerald-1.png", width: 4.2cm, caption: [1-PLAYER SCENARIO]),
+  map("emerald-2.png", width: 5.25cm, caption: [2-PLAYER SCENARIO]),
+  map("emerald-3.png", width: 7.35cm, caption: [3-PLAYER SCENARIO]),
+  map("emerald-4.png", width: 9.66cm, caption: [4-PLAYER SCENARIO]),
+)
 
 #v(1fr)

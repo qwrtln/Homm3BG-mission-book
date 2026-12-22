@@ -63,7 +63,7 @@
 
   == Additional Rules
 
-  === Evoker Spells
+  === EVOKER SPELLS
 
   - At the beginning of Round 1, before placing Starting Map Tiles, Search (4) the Spell Deck _P_ times. Players collectively decide which of the revealed Spells to keep as *Evoker Spells*, then place the chosen Spells next to the Map, spread out and face up.
   - After drafting the Evoker Spells, each player places their Starting Map Tile and their Main Hero on it.
@@ -75,7 +75,7 @@
     Evoker Spells do not count towards the Spell limit.
   - Whenever a player would Search (X) the Spell Deck, they may instead take any one Evoker Spell into their hand and Search (X) for its replacement.
 
-  === Combat on Obelisk Fields
+  === COMBAT ON OBELISK FIELDS
 
   - Combat on an Obelisk Field is fought against 1~:azure: Unit, plus 1 additional :azure: Unit for every Black Cube already placed on that Field.
   - Combat on an Obelisk Field can be fought multiple times.
@@ -84,7 +84,7 @@
   - Extending Combat on an Obelisk Field does not require :movement:, but the Hero loses all remaining :movement: after the Combat ends.
   - Winning Combat on an Obelisk Field rewards 1~:experience: and 1 Gem for every Unit and Stack Token defeated.
 
-  === Other Rules
+  === OTHER RULES
 
   - Use Faction Cubes of a Faction not in play to track Gems.
   - Combat on a Level V Field cannot be resolved with Quick Combat, and rewards 1 Gem in addition to :experience:.
@@ -94,6 +94,7 @@
   #game-table(
     title: [Difficulty Settings],
     narrow: true,
+    height: 11.21cm,
     columns: (30%, 1fr),
     header: ([Difficulty], [Scenario Changes]),
     heights: (1.6cm, 1.6cm, 2.2cm, 1.8cm),

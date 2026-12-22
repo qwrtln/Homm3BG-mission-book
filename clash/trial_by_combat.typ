@@ -74,6 +74,7 @@
   #game-table(
     title: [Battlefield Conditions],
     narrow: true,
+    height: 16.31cm,
     columns: (15%, 1fr),
     heights: (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),
     [-1/-1], [Dense Fog – All :unit_ranged-yellow: Units gain disadvantage.],

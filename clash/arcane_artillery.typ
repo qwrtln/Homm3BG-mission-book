@@ -88,6 +88,7 @@
 
   #game-table(
     narrow: true,
+    height: 8.15cm,
     columns: (24%, 66%),
     header: [Arcane Artillery],
     heights: 1.8cm,
@@ -109,18 +110,12 @@
 
 #pagebreak()
 
-#backdrop("art/astrologers.png", x: 50%, y: 50%, width: 21cm, opacity: 7%)
+#backdrop("art/astrologers.png", x: 10.5cm, y: 13.58cm, width: 21cm, opacity: 7%)
 
-#map("arcane_artillery_2p.png", width: 7.56cm, caption: [2-PLAYER SCENARIO])
-
-#v(1em)
-
-#map("arcane_artillery_3p.png", width: 7.98cm, caption: [3-PLAYER SCENARIO])
-
-#map("arcane_artillery_4p.png", width: 7.98cm, caption: [4-PLAYER SCENARIO])
-
-#v(1em)
-
-#map("arcane_artillery_5p.png", width: 7.98cm, caption: [5-PLAYER SCENARIO])
-
-#map("arcane_artillery_6p.png", width: 7.98cm, caption: [6-PLAYER SCENARIO])
+#map-grid(
+  map("arcane_artillery_2p.png", width: 7.56cm, caption: [2-PLAYER SCENARIO]),
+  map("arcane_artillery_3p.png", width: 7.98cm, caption: [3-PLAYER SCENARIO]),
+  map("arcane_artillery_4p.png", width: 7.98cm, caption: [4-PLAYER SCENARIO]),
+  map("arcane_artillery_5p.png", width: 7.98cm, caption: [5-PLAYER SCENARIO]),
+  map("arcane_artillery_6p.png", width: 7.98cm, caption: [6-PLAYER SCENARIO]),
+)

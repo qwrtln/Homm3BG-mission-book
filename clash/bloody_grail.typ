@@ -112,10 +112,12 @@
   #align(center, picture("art/bless.png", width: 50%, opacity: 20%))
 ]
 
-#backdrop("art/quiet_eye_of_the_dragon.png", x: 50%, y: 50%, width: 25.2cm, opacity: 7%)
+#pagebreak()
+
+#backdrop("art/quiet_eye_of_the_dragon.png", x: 12cm, y: 13.4cm, width: 25.2cm, opacity: 7%)
 
 #map("bloody-grail-2p.png", width: 9.01cm, at: (6cm, 7.85cm))[
-  #caption-at(50%, 112.07%)[2-PLAYER SCENARIO]
+  #caption-at(50%, 112.06%)[2-PLAYER SCENARIO]
 ]
 
 #map("bloody-grail-4p.png", width: 11.64cm, at: (13.6cm, 16.85cm))[

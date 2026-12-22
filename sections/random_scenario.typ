@@ -1,5 +1,5 @@
 #import "/lib/book.typ": *
-#import "/lib/random-scenario.typ": central-tiles, last-steps, steps-by-player
+#import "/lib/random-scenario.typ": last-steps, steps-by-player, tile
 
 #chapter(title: [Random Scenario], image: "images/random.png", capitals: true) <random-scenario>
 
@@ -47,14 +47,17 @@
   - 2 × Far (II--III) Map Tile
   - 2 × Near (IV--V) Map Tile
 
-  #central-tiles(
+  #game-table(
     title: [Central Map Tile(s)],
-    header: ([Free-for-All], [King of the Hill], [Capture the Grail]),
-    small: [S],
-    medium: [M],
-    large: [XL],
-    hill: [with a Dragon Utopia (C1 or C3)],
-    grail: [with a \ Grail \ (C2 or C4)],
+    narrow: true,
+    height: 9.68cm,
+    columns: (1.7em, 1fr, 1fr, 1fr),
+    header: ([], [Free-for-All], [King of the Hill], [Capture the Grail]),
+    header-height: 1.4cm,
+    heights: (1.8cm, 2.2cm, 1.8cm),
+    [S], tile("near-tile.png"), tile("center-tile.png") + [with a Dragon Utopia (C1 or C3)], tile("center-tile.png") + [with a \ Grail \ (C2 or C4)],
+    [M], tile("medium.png", width: 95%), above, above,
+    [XL], tile("center-tile.png"), above, above,
   )
 ]
 
@@ -87,6 +90,7 @@ Then, keeping the same order, place Far (II--III) Map Tiles, and finally Startin
 Choose your *starting conditions* and *Town strength*.
 
 #table-frame(
+  height: 13.76cm,
   table-rows(
     title: [Starting Conditions],
     columns: (12%, 1fr, 1fr, 1fr),

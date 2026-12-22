@@ -79,6 +79,8 @@
   - You run out of time at the end of the 8th Round
 ]
 
+#pagebreak()
+
 #columns(2)[
   == Timed Events
 

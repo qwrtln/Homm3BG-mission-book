@@ -87,10 +87,10 @@
     - The enemy player controlling the Neutral Units places each Neutral Unit in each of the 4 corners of the Combat Board.
 
   #map("force-of-will-2p.png", width: 8.5cm, at: (15.5cm, 9.71cm))[
-    #caption-at(50%, 107.35%)[2-PLAYER SCENARIO]
+    #caption-at(50%, 107.34%)[2-PLAYER SCENARIO]
   ]
 
   #map("force-of-will-3p.png", width: 11.47cm, at: (8.5cm, 20.71cm))[
-    #caption-at(50%, 104.24%)[3-PLAYER SCENARIO]
+    #caption-at(50%, 104.23%)[3-PLAYER SCENARIO]
   ]
 ]

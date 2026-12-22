@@ -96,11 +96,11 @@
 ]
 
 #map("rise-from-exile.png", width: 9cm, at: (6.1cm, 21.79cm))[
-  #label(16.67%, 22.97%, color: sky-blue)[S]
-  #label(91.89%, 38.71%, color: sky-blue)[S]
-  #label(8.55%, 69.58%, color: sky-blue)[S]
-  #label(83.67%, 84.84%, color: sky-blue)[S]
-  #caption-at(51.11%, 112.47%)[2- or 4-PLAYER SCENARIO]
+  #label(16.67%, 22.96%, color: sky-blue)[S]
+  #label(91.89%, 38.7%, color: sky-blue)[S]
+  #label(8.56%, 69.58%, color: sky-blue)[S]
+  #label(83.67%, 84.83%, color: sky-blue)[S]
+  #caption-at(51.11%, 112.46%, size: 11.96pt)[2- or 4-PLAYER SCENARIO]
 ]
 
 #map("rise-from-exile-6p.png", width: 8.1cm, at: (15cm, 21.99cm))[
@@ -109,8 +109,8 @@
   #label(41.85%, 95.99%, color: sky-blue)[S]
   #label(8.64%, 67.67%, color: sky-blue)[S]
   #label(58.27%, 11.39%, color: sky-blue)[S]
-  #label(83.58%, 81.71%, color: sky-blue)[S]
-  #caption-at(48.77%, 114.14%)[3-, 5- or 6-PLAYER SCENARIO]
+  #label(83.58%, 81.7%, color: sky-blue)[S]
+  #caption-at(48.76%, 113.67%, size: 11.96pt)[3-, 5- or 6-PLAYER SCENARIO]
 ]
 
 #pagebreak()
@@ -157,5 +157,5 @@
   #label(10.55%, 25.71%, color: sky-blue)[S]
   #label(90%, 31.54%, color: sky-blue)[S]
   #label(45.11%, 94.58%, color: sky-blue)[S]
-  #caption-at(-105.56%, 56.48%)[10 ROUND SCENARIO]
+  #caption-at(50%, 103.97%, size: 11.96pt)[10 ROUND SCENARIO]
 ]

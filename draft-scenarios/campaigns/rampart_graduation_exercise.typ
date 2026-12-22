@@ -136,24 +136,27 @@
     Gelu is then defeated.
 ]
 
+#pagebreak()
+
 #v(-3em)
 
 #map("rampart_graduation_exercise.png", width: 18cm, at: (10.64cm, 7.16cm))[
-  #label(7.22%, 23.53%)[S4]
-  #label(17.78%, 7.3%)["Pack" of]
+  #label(7.22%, 23.52%)[S4]
+  #label(17.78%, 7.29%)["Pack" of]
   #label(18.33%, 11.57%)[Medusas]
-  #label(86.67%, 23.53%)[F10]
-  #label(19.45%, 58.54%)[N3]
-  #label(86.67%, 58.54%)[N5]
-  #label(32.78%, 94.41%)[S1]
-  #label(80.55%, 94.41%)[S2]
-  #label(66.11%, 94.41%)[S6]
+  #label(86.66%, 23.48%)[F10]
+  #label(19.44%, 58.51%)[N3]
+  #label(86.66%, 58.51%)[N5]
+  #label(32.78%, 94.4%)[S1]
+  #label(80.55%, 94.4%)[S2]
+  #label(66.11%, 94.4%)[S6]
 ]
 
 #v(1fr)
 
 #game-table(
   title: [AI Hero Setup],
+  height: 12.23cm,
   columns: (15%, 1fr, 1fr, 1fr),
   header: ([Faction], [Units], [AI Deck], [Spells]),
   heights: (2.8cm, 2.8cm, 3.2cm),

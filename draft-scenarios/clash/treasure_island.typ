@@ -85,7 +85,9 @@
   #framed(picture("art/arrow_tower_short.jpg", width: 100%))
 ]
 
-#backdrop("art/scholar.png", x: 50%, y: 50%, width: 18.9cm, opacity: 7%)
+#pagebreak()
+
+#backdrop("art/scholar.png", x: 10.5cm, y: 14.85cm, width: 18.9cm, opacity: 7%)
 
 #v(1fr)
 

@@ -4,7 +4,7 @@ import json
 import pathlib
 import re
 
-from latex import Inline, events, label_text, slug, tikz_nodes, unwrap
+from latex import COLORS, Inline, events, label_text, slug, tikz_nodes, unwrap
 
 PAPER_WIDTH = 21.0
 TEXT_WIDTH = 18.0
@@ -32,11 +32,34 @@ def width_of(options):
     return m.group(1) if m else None
 
 
+def images_of(page):
+    """(width, height, box) of every image. PyMuPDF's own list leaves out faint ones."""
+    import pymupdf
+
+    sizes = {i[7]: (i[2], i[3]) for i in page.get_images(full=True)}
+    matrix, stack = pymupdf.Matrix(1, 1), []
+    number = rb"(-?[\d.]+)\s+"
+    pattern = re.compile(rb"(?<![\w/])(?:(q|Q)(?=\s|$)|" + number * 6 + rb"cm\b|/(\w+)\s+Do\b)")
+    for m in pattern.finditer(page.read_contents()):
+        if m.group(1) == b"q":
+            stack.append(matrix)
+        elif m.group(1) == b"Q":
+            matrix = stack.pop() if stack else matrix
+        elif m.group(8):
+            name = m.group(8).decode()
+            if name in sizes:
+                corners = pymupdf.Rect(0, 0, 1, 1) * matrix
+                top = page.mediabox.height
+                yield *sizes[name], [corners.x0, top - corners.y1, corners.x1, top - corners.y0]
+        else:
+            matrix = pymupdf.Matrix(*(float(v) for v in m.groups()[1:7])) * matrix
+
+
 class Pictures:
-    """Finds where the pictures of a LaTeX-built PDF ended up."""
+    """Finds where the pictures and labels of a LaTeX-built PDF ended up."""
 
     def __init__(self, pdf, assets):
-        self.found = {}
+        self.found, self.texts = {}, {}
         if not pdf:
             return
         import pymupdf
@@ -46,21 +69,31 @@ class Pictures:
         self.assets, self.open = assets, Image.open
         # Reading a whole book takes a while, so the positions are kept next to the PDF.
         pdf = pathlib.Path(pdf)
-        cache = pdf.with_suffix(".pictures.json")
+        cache = pdf.with_suffix(".positions.json")
         if cache.exists() and cache.stat().st_mtime > pdf.stat().st_mtime:
             entries = json.loads(cache.read_text())
         else:
-            entries = [
-                [info["width"], info["height"], [v / 72 * 2.54 for v in info["bbox"]]]
-                for page in pymupdf.open(pdf)
-                for info in page.get_image_info()
-            ]
+            cm = lambda box: [v / 72 * 2.54 for v in box]
+            entries = {"images": [], "texts": []}
+            for number, page in enumerate(pymupdf.open(pdf)):
+                for width, height, box in images_of(page):
+                    entries["images"].append([width, height, cm(box) + [number]])
+                for block in page.get_text("dict")["blocks"]:
+                    for line in block.get("lines", []):
+                        spans = [s for s in line["spans"] if s["text"].strip()]
+                        if spans and all("Bold" in s["font"] for s in spans):
+                            base, size = spans[0]["origin"][1], spans[0]["size"]
+                            box = [line["bbox"][0], base - 0.69 * size, line["bbox"][2], base]
+                            text = re.sub(r"\s", "", "".join(s["text"] for s in spans)).lower()
+                            entries["texts"].append([number, text, cm(box)])
             cache.write_text(json.dumps(entries))
-        for width, height, bbox in entries:
-            self.found.setdefault((width, height), []).append(bbox)
+        for width, height, box in entries["images"]:
+            self.found.setdefault((width, height), []).append(box)
+        for number, text, box in entries["texts"]:
+            self.texts.setdefault((number, text), []).append(box)
 
     def box(self, path):
-        """[x0, y0, x1, y1] in cm, or None."""
+        """[x0, y0, x1, y1, page] in cm, or None."""
         if not self.found:
             return None
         try:
@@ -69,6 +102,14 @@ class Pictures:
         except OSError:
             return None
         return boxes[0] if boxes else None
+
+    def label(self, page, text):
+        """The middle of a bold text that occurs once on a page, in cm."""
+        boxes = self.texts.get((page, re.sub(r"[\\\s]", "", text).lower()), [])
+        if len(boxes) != 1:
+            return None
+        x0, y0, x1, y1 = boxes[0]
+        return (x0 + x1) / 2, (y0 + y1) / 2
 
 
 class Writer:
@@ -111,12 +152,37 @@ class Writer:
             call = f"scale(x: -100%, {call})"
         return call, False
 
+    def neighbours(self, stream, i):
+        """Maps that stand next to each other in the PDF: ([(call, caption)], next index)."""
+        calls, boxes, j, last = [], [], i, i
+        while j < len(stream):
+            event = stream[j]
+            if event[0] == "image" and asset(event[2]).startswith("maps/"):
+                call, _ = self.image(event)
+                calls.append([call, ""])
+                boxes.append(self.pictures.box(asset(event[2])))
+                last = j
+            elif event[0] == "caption" and calls and not calls[-1][1]:
+                calls[-1][1] = f", caption: [{self.caption(event[1])}]"
+                last = j
+            elif not (event[0] == "space" or event[0] in ("begin", "end") and event[1] in ("minipage", "center", "figure")):
+                break
+            j += 1
+        side = any(a and b and a[4] == b[4] and a[0] > b[2] - 1 and a[1] < b[3] - 1 for a, b in zip(boxes[1:], boxes))
+        return (calls, last + 1) if side else (None, i)
+
     def write(self, stream):
         previous = None
         i = 0
         while i < len(stream):
             event = stream[i]
             kind = event[0]
+            if kind == "image" or kind == "begin" and event[1] in ("minipage", "center", "figure"):
+                calls, after = self.neighbours(stream, i)
+                if calls:
+                    self.put("#map-grid(\n" + "".join(f"  {call}{caption}),\n" for call, caption in calls) + ")")
+                    i = after
+                    continue
             if kind in ("par", "item", "item-plain"):
                 _, depth, environment, tex = event
                 text = self.text(tex)
@@ -182,6 +248,10 @@ class Writer:
                         self.lines.pop()
                     self.level = max(0, self.level - 1)
                     self.put("]", tight=True)
+                    rest = [e for e in stream[i + 1 :] if e[0] not in ("space", "end")]
+                    if event[1] == "multicols*" and rest and rest[0][0] != "break" and not self.level:
+                        # multicols* fills its page, so what follows starts a new one.
+                        self.put("#pagebreak()")
             elif kind in ("image", "framed"):
                 call, is_map = self.image(event)
                 caption = ""
@@ -251,7 +321,7 @@ class Writer:
         self.put(f"#scenario(\n{body}) <{self.title_slug or slug(title)}>")
 
     def table(self, event):
-        _, name, _, inside = event
+        _, name, lines, inside = event
         title, spec, rows = "", "", []
         for e in inside:
             if e[0] == "par" and not title:
@@ -268,6 +338,8 @@ class Writer:
             out.append(f"  title: [{self.text(title)}],")
         if name.endswith("multicol"):
             out.append("  narrow: true,")
+        if re.fullmatch(r"[\d.]+", lines or ""):
+            out.append(f"  height: {number(float(lines) * 14.446 / 72 * 2.54)}cm,")
         out.append(f"  columns: ({', '.join(columns)})," if count > 1 else f"  columns: {columns[0]},")
         header = None
         if rows and all(k in ("empty", "darkcell") for k, _, _ in rows[0]) and count > 1:
@@ -299,41 +371,61 @@ class Writer:
     def tikz(self, event):
         nodes = tikz_nodes(event[2])
         maps, others = [], []
+        shared = re.search(r"(?m)^\s*\\color\{(\\?\w+)\}", event[2])
+        shared = shared and {"\\mapcolor": "deepskyblue"}.get(shared.group(1), shared.group(1))
         for node in nodes:
             if "image" in node:
                 path = asset(node["image"])
                 box = self.pictures.box(path)
                 node.update(path=path, box=box, labels=[])
                 (maps if path.startswith("maps/") else others).append(node)
+        # Labels that occur once tell where the origin of the drawing is on the page.
+        shifts = []
+        for node in nodes:
+            text = node.get("text") or node.get("caption")
+            if text and maps and maps[0]["box"] and node["x"] is not None and "relcoords" not in event[2]:
+                spot = self.pictures.label(maps[0]["box"][4], label_text(text)[0])
+                if spot:
+                    shifts.append((spot[0] - node["x"], spot[1] + node["y"]))
+        shift = sorted(shifts)[len(shifts) // 2] if shifts else None
         for node in nodes:
             text = node.get("text") or node.get("caption")
             if not text or not maps:
                 continue
             x, y = node["x"] or 0, node["y"] or 0
             home = min(maps, key=lambda m: abs((m["x"] or 0) - x) + abs((m["y"] or 0) - y))
-            content, facts = label_text(text)
+            content, facts = label_text(text, node["options"])
+            color = facts.get("color") or ("text" in node and shared)
             if home["box"]:
-                x0, y0, x1, y1 = home["box"]
+                x0, y0, x1, y1, page = home["box"]
                 w, h = x1 - x0, y1 - y0
+                middle = self.pictures.label(page, content)
             else:
                 w = h = 10
-            if "current bounding box" in event[2] or "relcoords" in event[2] or 0 < x <= 1 and 0 < y <= 1:
-                left, top = x, 1 - y
+                middle = None
+            if not middle and shift:
+                middle = x + shift[0], shift[1] - y
+            if middle:
+                left, top = (middle[0] - x0) / w, (middle[1] - y0) / h
             else:
                 left = 0.5 + (x - (home["x"] or 0)) / w
                 top = 0.5 - (y - (home["y"] or 0)) / h
+            content = content.upper() if facts.get("upper") and "\\" not in content else content
             place = f"{number(left * 100)}%, {number(top * 100)}%"
-            if facts.get("color"):
-                color = Inline("en").convert("\\textcolor{%s}{x}" % facts["color"]).split("(")[1].split(")")[0]
-                extra = "" if color == "dark-red" else f", color: {color}"
-                home["labels"].append(f"#label({place}{extra})[{self.text(content)}]")
+            if facts["patch"]:
+                call = f"#tag({place})"
+            elif color:
+                name = COLORS.get(color, color)
+                extra = "" if name == "dark-red" else f", color: {name}"
+                call = f"#label({place}{extra}{', size: 9.96pt' if facts['small'] else ''})"
             else:
-                home["labels"].append(f"#caption-at({place})[{self.text(content)}]")
+                call = f"#caption-at({place}{'' if facts['small'] else ', size: 11.96pt'})"
+            home["labels"].append(f"{call}[{self.text(content)}]")
         for node in others + maps:
             box = node["box"]
             opacity = re.search(r"opacity=([\d.]+)", node["options"])
             if box:
-                x0, y0, x1, y1 = box
+                x0, y0, x1, y1, _ = box
                 width, x, y = (number(v) + "cm" for v in (x1 - x0, (x0 + x1) / 2, (y0 + y1) / 2))
             else:
                 width, x, y = width_of(node["image-options"]) or "10cm", "50%", "50%"

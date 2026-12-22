@@ -92,7 +92,7 @@
   *2-PLAYER SCENARIO*
 
   #map("the-hunt-3.png", width: 12.23cm, at: (11cm, 20.34cm))[
-    #caption-at(50%, 153.02%)[3-PLAYER SCENARIO]
+    #caption-at(50%, 104.08%)[3-PLAYER SCENARIO]
   ]
 ]
 
@@ -127,6 +127,7 @@ It is said those standing face-to-face with an Azure Dragon tend to freeze from 
 - Buffs and enhancements cast on player's Units remain effective.
 
 #game-table(
+  height: 4.59cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
   heights: 1.8cm,
@@ -164,6 +165,7 @@ Used frequently as a training tool for young dragon slayers, many wizards also c
 - The Crystal Dragon _retaliates twice_ per battle Round.
 
 #game-table(
+  height: 5.61cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
   heights: 2.8cm,
@@ -206,6 +208,7 @@ This acid is capable of eating through the strongest armor, lowering the defense
 #v(5em)
 
 #game-table(
+  height: 5.1cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
   heights: 2.5cm,
@@ -249,6 +252,7 @@ Some say Magic Mirror is one of their natural defensive traits._
   When there are no Dendroids left, the dragon loses the ability to cast Spells.
 
 #game-table(
+  height: 4.08cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
   heights: 1.6cm,

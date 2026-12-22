@@ -82,7 +82,7 @@
   #map("stand_united_2p.png", width: 70%, caption: [2-PLAYER SCENARIO])
 ]
 
-#backdrop("art/cove_part.png", x: 50%, y: 50%, width: 10.5cm, opacity: 15%)
+#backdrop("art/cove_part.png", x: 15.8cm, y: 18.17cm, width: 10.5cm, opacity: 15%)
 
 #map("stand_united_3p.png", width: 8.87cm, at: (15cm, 16.61cm))[
   #caption-at(50%, 109.31%)[3-PLAYER SCENARIO]

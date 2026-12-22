@@ -121,6 +121,7 @@
 
 #game-table(
   title: [Strength of Enemy Armies],
+  height: 10.19cm,
   columns: (15%, 1fr, 1fr, 1fr),
   header: ([], [Rounds 6 + 7], [Rounds 8 + 9], [Round 10]),
   heights: 1.4cm,

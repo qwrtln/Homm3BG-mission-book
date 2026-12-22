@@ -46,6 +46,7 @@
   == Additional Rules
 
   #game-table(
+    height: 11.72cm,
     columns: (25%, 71%),
     header: ([Tile and Location], [Additional Rules]),
     heights: (1cm, 1cm, 2cm, 1.3cm, 2cm, 1.3cm),
@@ -95,6 +96,7 @@
   #game-table(
     title: [Tranches depending on the variant],
     narrow: true,
+    height: 7.13cm,
     columns: (1fr, 1fr, 1fr, 1fr),
     header: ([Round], [Solo], [1v1], [2v2]),
     heights: 0.9cm,
@@ -111,25 +113,25 @@
   #v(1fr)
 
   #map("gold_rush-solo.png", width: 5.1cm, at: (15.25cm, 5.14cm))[
-    #label(69.61%, 73.39%, color: sky-blue)[N1]
-    #label(74.9%, 42.2%, color: sky-blue)[\#C1]
-    #label(80.59%, 9.06%, color: sky-blue)[C2]
-    #caption-at(50%, 110.43%)[SOLO VARIANT]
+    #label(69.61%, 73.38%, color: sky-blue)[N1]
+    #label(74.9%, 42.19%, color: sky-blue)[\#C1]
+    #label(80.59%, 9.05%, color: sky-blue)[C2]
+    #caption-at(50%, 110.42%)[SOLO VARIANT]
   ]
 
   #v(1fr)
 
   #map("gold_rush-1v1.png", width: 7.82cm, at: (15.25cm, 12.58cm))[
-    #label(46.8%, 73.27%, color: sky-blue)[N1]
-    #label(50%, 42.37%, color: sky-blue)[\#C1]
-    #label(54.48%, 8.99%, color: sky-blue)[C2]
-    #caption-at(50%, 112.94%)[1v1 VARIANT]
+    #label(46.81%, 73.26%, color: sky-blue)[N1]
+    #label(50%, 42.36%, color: sky-blue)[\#C1]
+    #label(54.48%, 8.98%, color: sky-blue)[C2]
+    #caption-at(50%, 112.93%)[1v1 VARIANT]
   ]
 
   #v(1fr)
 
   #map("gold_rush-2v2.png", width: 8.5cm, at: (15.39cm, 21.36cm))[
-    #label(3%, 55%, color: sky-blue)[N1]
+    #label(50.35%, 44%, color: sky-blue)[N1]
     #caption-at(50%, 108.57%)[2v2 VARIANT]
   ]
 ]

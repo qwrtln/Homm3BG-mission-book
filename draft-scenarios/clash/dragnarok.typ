@@ -84,7 +84,7 @@
   - Remove "Astrologers proclaim week of the Magic Tortoise" from the Astrologers Proclaim Deck.
 ]
 
-#backdrop("art/meteor_shower.png", x: 50%, y: 50%, width: 23.1cm, opacity: 7%)
+#backdrop("art/meteor_shower.png", x: 9.23cm, y: 16.96cm, width: 23.1cm, opacity: 7%)
 
 #v(1fr)
 

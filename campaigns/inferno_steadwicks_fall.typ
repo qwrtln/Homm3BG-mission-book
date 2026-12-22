@@ -210,21 +210,23 @@
   #text(dark-red)[If Steadwick has not been captured, the Scenario is lost!]
 ]
 
-#backdrop("art/fire_shield.png", x: 50%, y: 50%, width: 17.85cm, opacity: 7%)
+#pagebreak()
+
+#backdrop("art/fire_shield.png", x: 10.5cm, y: 14.1cm, width: 17.85cm, opacity: 7%)
 
 #map("inferno_steadwicks_fall.png", width: 18cm, at: (10.5cm, 14.85cm))[
-  #label(66.67%, 125.12%)[N3]
-  #label(74.45%, 171.5%)[\#F1]
-  #label(133.34%, 83.97%)[F10]
-  #label(146.11%, 125.12%)[S6]
-  #label(98.89%, 172.81%)[F3]
-  #label(138.34%, 172.81%)[F2]
-  #label(61.11%, 79.4%)[Steadwick]
-  #label(61.11%, 83.97%)[S3]
-  #label(91.67%, 85.27%)[Rampart]
-  #label(91.67%, 89.85%)[Map Tiles]
-  #label(118.89%, 166.28%)[Necropolis]
-  #label(118.89%, 170.85%)[Map Tiles]
-  #label(61.11%, 130.35%)[Castle]
-  #label(61.11%, 134.92%)[Map Tiles]
+  #label(16.67%, 46.72%)[N3]
+  #label(24.45%, 92.81%)[\#F1]
+  #label(83.34%, 5.56%)[F10]
+  #label(96.11%, 46.74%)[S6]
+  #label(48.89%, 94.4%)[F3]
+  #label(88.34%, 94.42%)[F2]
+  #label(11.11%, 1.01%)[Steadwick]
+  #label(11.11%, 5.58%)[S3]
+  #label(41.67%, 6.57%)[Rampart]
+  #label(41.67%, 11.46%)[Map Tiles]
+  #label(68.89%, 87.58%)[Necropolis]
+  #label(68.89%, 92.46%)[Map Tiles]
+  #label(11.11%, 51.96%)[Castle]
+  #label(11.11%, 56.54%)[Map Tiles]
 ]

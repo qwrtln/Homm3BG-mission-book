@@ -93,15 +93,15 @@
 ]
 
 #map("king_of_the_hill-3p.png", width: 9cm, at: (15cm, 21.61cm))[
-  #label(94.44%, 11.28%)[C1/C3]
+  #label(94.44%, 11.27%)[C1/C3]
   #caption-at(48.11%, 56.17%)[The]
   #caption-at(48.11%, 59.68%)[Hill]
-  #caption-at(48.89%, 116.55%)[3-PLAYER SCENARIO]
+  #caption-at(48.89%, 116.55%, size: 11.96pt)[3-PLAYER SCENARIO]
 ]
 
 #map("king_of_the_hill-2p.png", width: 9cm, at: (6.1cm, 21.41cm))[
   #label(74.44%, 95.13%)[C1/C3]
-  #caption-at(50.11%, 43.86%)[The]
+  #caption-at(50.11%, 43.85%)[The]
   #caption-at(50.11%, 47.49%)[Hill]
-  #caption-at(50%, 115.19%)[2-PLAYER SCENARIO]
+  #caption-at(50%, 115.19%, size: 11.96pt)[2-PLAYER SCENARIO]
 ]

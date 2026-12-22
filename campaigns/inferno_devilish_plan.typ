@@ -107,7 +107,7 @@
   - You lose one Combat encounter.
   - You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of the Round 13.
 
-  #backdrop("art/fire_magic.png", x: 50%, y: 50%, width: 45%, opacity: 20%)
+  #backdrop("art/fire_magic.png", x: 5cm, y: 25.32cm, width: 3.82cm, opacity: 20%)
 
   #colbreak()
 
@@ -143,13 +143,15 @@
   - If your Hero Visits an Obelisk, you may Search (2) the Ability Deck, the Artifact Deck, or the Spell Deck.
 ]
 
+#pagebreak()
+
 #v(-2em)
 
 #map("inferno_devilish_plan.png", width: 18cm, at: (10.64cm, 7.89cm))[
-  #label(11.11%, 4.58%)[N8]
-  #label(72.22%, 6.2%)[N7]
-  #label(27.78%, 95.42%)[Inferno]
-  #label(27.78%, 101.1%)[Map Tiles]
+  #label(11.11%, 4.55%)[N8]
+  #label(72.22%, 6.17%)[N7]
+  #label(27.78%, 95.43%)[Inferno]
+  #label(27.78%, 100.71%)[Map Tiles]
 ]
 
 #columns(2)[

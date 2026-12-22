@@ -141,21 +141,23 @@
   They can move again in the next Resource Round.
 ]
 
+#pagebreak()
+
 #v(-1em)
 
 #map("rampart_cutthroats.png", width: 18cm, at: (11cm, 9.14cm))[
-  #label(21.67%, 6.35%)[S4]
-  #label(66.11%, 93.65%)[S1]
-  #label(82.78%, 57.87%)[F1]
-  #label(75%, 6.35%)[\#F4]
-  #label(20.56%, 41.41%)[F10]
-  #label(0.56%, 50%)[F12]
-  #label(62.78%, 50%)[N2]
-  #label(25%, 85.78%)[N5]
+  #label(21.67%, 6.34%)[S4]
+  #label(66.11%, 93.64%)[S1]
+  #label(82.78%, 57.85%)[F1]
+  #label(75%, 6.01%)[\#F4]
+  #label(20.56%, 41.38%)[F10]
+  #label(0.56%, 49.98%)[F12]
+  #label(62.78%, 49.99%)[N2]
+  #label(25%, 85.75%)[N5]
   #label(6.67%, 77.19%)[Man in the]
-  #label(6.67%, 80.77%)[Southwest]
-  #label(93.89%, 32.83%)[Feredor]
-  #label(93.89%, 36.4%)[the Seer]
+  #label(6.67%, 80.76%)[Southwest]
+  #label(93.89%, 32.82%)[Feredor]
+  #label(93.89%, 36.39%)[the Seer]
 ]
 
 #columns(2)[

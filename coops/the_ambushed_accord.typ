@@ -72,7 +72,7 @@
 
   == Additional Rules
 
-  === Timed Event Fights
+  === TIMED EVENT FIGHTS
 
   - For games with 1--3 players, only one player needs to fight each Timed Event Fight. The players may decide which eligible player will fight.
   - For games with 4 or more players, *two players* must each fight a Timed Event Fight when the event occurs.
@@ -80,7 +80,7 @@
   - Defeating a Timed Event Fight grants a free :morale_positive:.
   - If a player is defeated in a Timed Event Fight, their Hero is sent back to their Town with no Units. The remaining Units must be defeated by another player. If no player is eligible to fight, players lose the Scenario.
 
-  === Other Rules
+  === OTHER RULES
 
   - Collaboratively pay _P_~×~5~:gold:, _P_~×~3~:building_materials: and _P_~×~:valuables: to reveal the Center Map Tile (_P_ stands for the number of players), e.g., 4 players must pay 20~:gold:, 12~:building_materials:, and 4~:valuables:.
   - At the end of every Astrologers Round, players must decide which player gets a free :morale_positive:.
@@ -91,6 +91,7 @@
   #game-table(
     title: [Difficulty Settings],
     narrow: true,
+    height: 11.21cm,
     columns: (28%, 1fr),
     header: ([Difficulty], [Changes to #box[Timed] Event Fights]),
     heights: (1.6cm, 1.6cm, 2.2cm, 1.8cm),
@@ -104,10 +105,10 @@
 ]
 
 #map("the_ambushed_accord_px.png", width: 6.41cm, at: (10.5cm, 23.8cm))[
-  #caption-at(74.95%, 65.51%)[P1]
-  #caption-at(81.18%, 34.49%)[P2]
-  #caption-at(56.24%, 12.78%)[P3]
-  #caption-at(25.05%, 23.63%)[P4]
-  #caption-at(18.82%, 54.65%)[P5]
-  #caption-at(43.76%, 76.37%)[P6]
+  #label(74.95%, 65.5%, color: sky-blue, size: 9.96pt)[P1]
+  #label(81.18%, 34.48%, color: sky-blue, size: 9.96pt)[P2]
+  #label(56.23%, 12.74%, color: sky-blue, size: 9.96pt)[P3]
+  #label(25.05%, 23.62%, color: sky-blue, size: 9.96pt)[P4]
+  #label(18.81%, 54.61%, color: sky-blue, size: 9.96pt)[P5]
+  #label(43.76%, 76.33%, color: sky-blue, size: 9.96pt)[P6]
 ]

@@ -89,9 +89,9 @@
   - :unit_attack: After the first attack, attack all other adjacent Units with 2~:attack:.
 ]
 
-#backdrop("art/air_magic.png", x: 50%, y: 50%, width: 18.27cm, opacity: 10%)
+#backdrop("art/air_magic.png", x: 10.73cm, y: 18.12cm, width: 18.27cm, opacity: 10%)
 
 #map("race-for-the-dragon-isle.png", width: 16.8cm, at: (10.5cm, 18.95cm))[
-  #caption-at(36.31%, 107.16%)[Dragon Isle]
-  #caption-at(80.36%, 107.16%)[Players' Starting Tiles]
+  #caption-at(36.31%, 107.15%)[DRAGON ISLE]
+  #caption-at(80.36%, 107.15%)[PLAYERS' STARTING TILES]
 ]

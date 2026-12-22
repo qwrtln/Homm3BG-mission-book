@@ -106,7 +106,7 @@
 ]
 
 #map("castle_greek_gift.png", width: 18cm, at: (10.1cm, 21.59cm))[
-  #label(57.78%, 9.75%)[F3]
+  #label(57.78%, 9.68%)[F3]
 ]
 
 #pagebreak()
