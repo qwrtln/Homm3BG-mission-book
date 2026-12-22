@@ -27,7 +27,8 @@ def letters(page):
     """The text of a page without spaces and hyphens, which line breaks change."""
     # The dots between a title and its page number in the table of contents go too.
     text = re.sub(r"(\s*\.){5,}", " ", page.get_text())
-    return re.sub(r"[\s\-]+", "", plain(text)).replace("LATEX", "LaTeX")
+    # LaTeX writes the inner bullets of a list as a sign, Typst draws them.
+    return re.sub(r"[\s\->]+", "", plain(text)).replace("LATEX", "LaTeX")
 
 def styles(page):
     """The bold and the italic letters of a page."""

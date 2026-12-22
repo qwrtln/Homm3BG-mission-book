@@ -626,7 +626,6 @@
 }
 
 
-// The line above the footnotes, shorter on a page with columns.
 // The short line above the first footnote of a page.
 #let footnote-rule(note) = {
   let first = query(footnote).find(it => it.location().page() == note.location().page())
@@ -661,9 +660,15 @@
     set text(font: font-for(9.96pt), size: 9.96pt, top-edge: 8.6pt, bottom-edge: -3.36pt)
     set par(leading: 0pt, spacing: 0pt)
     footnote-rule(it.note)
-    grid(columns: (10pt, 1fr), move(dy: 1pt, raised(numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))), par(it.note.body))
+    let number = numbering(it.note.numbering, ..counter(footnote).at(it.note.location()))
+    if language == "fr" {
+      // French sets the number like a word of the text: "5. Pour le..."
+      par(first-line-indent: (amount: 13.3pt, all: true), [#number.#h(5pt)#it.note.body])
+    } else {
+      grid(columns: (10pt, 1fr), move(dy: 1pt, raised(number)), par(it.note.body))
+    }
   }
-  show footnote: it => raised(link(it.location(), text(fill: golden-brown, numbering(it.numbering, ..counter(footnote).at(it.location())))))
+  show footnote: it => if language == "fr" { h(1.6pt) } + raised(link(it.location(), text(fill: golden-brown, numbering(it.numbering, ..counter(footnote).at(it.location())))))
 
   set list(
     indent: 11.95pt, body-indent: 5.6pt, spacing: gap,
