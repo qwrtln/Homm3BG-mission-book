@@ -406,25 +406,25 @@ msgstr "Katarzyna skrzyżowała ramiona i oparła się o łęk siodła, spogląd
 #: campaigns/castle_sicilian_dragon.typ:130
 #, no-wrap
 msgid "Rion pulled up next to her as he finished gulping the last contents of a water pouch. He wiped the dribble and sweat from his face before saying anything. \"Not the best place to do any fighting. Besides the poor conditions, I've heard the locals are known for their particular… ferocity.\""
-msgstr "Rion podjechał do niej, dopijając ostatnie krople z bukłaka. Otarł z twarzy resztki wody i pot, zanim się odezwał. \\ Kiepskie miejsce na bitwę. Pomijając fatalne warunki, słyszałem, że tubylcy są dość… dzicy."
+msgstr "Rion podjechał do niej, dopijając ostatnie krople z bukłaka. Otarł z twarzy resztki wody i pot, zanim się odezwał. \\ -- Kiepskie miejsce na bitwę. Pomijając fatalne warunki, słyszałem, że tubylcy są dość… dzicy."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:135
 #, no-wrap
 msgid "\"Well then, we'll just have to bring them to heel,\" Catherine replied coldly. The truth was she was more worried about that possibility than she let on, but she had to maintain her composure to protect the image of her strength."
-msgstr "W takim razie będziemy musieli ich poskromić -- odparła chłodno Katarzyna. W rzeczywistości martwiła się tym o wiele bardziej, niż okazywała, ale musiała zachować zimną krew, by nie zachwiać wizerunku swojej siły."
+msgstr "-- W takim razie będziemy musieli ich poskromić -- odparła chłodno Katarzyna. W rzeczywistości martwiła się tym o wiele bardziej, niż okazywała, ale musiała zachować zimną krew, by nie zachwiać wizerunku swojej siły."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:138
 #, no-wrap
 msgid "\"You think they'll fight for us?\" Rion asked with a raised eyebrow."
-msgstr "Myślisz, że będą dla nas walczyć? -- Rion uniósł brwi."
+msgstr "-- Myślisz, że będą dla nas walczyć? -- Rion uniósł brwi."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:140
 #, no-wrap
 msgid "Catherine tightly gripped a heavy sack of coin by her side and heaved it into her lap so the contents jingled like tiny bells to emphasize her point. \"I think generous arrangements can be made. For the rest, the sword will do.\""
-msgstr "Katarzyna chwyciła mocno ciężki mieszek złota wiszący u jej boku i położyła go sobie na kolanach. Monety zabrzęczały głośno, podkreślając jej intencje. \\ Odrobina hojności zdziała cuda. A tam, gdzie nie zdziała, zdziała miecz."
+msgstr "Katarzyna chwyciła mocno ciężki mieszek złota wiszący u jej boku i położyła go sobie na kolanach. Monety zabrzęczały głośno, podkreślając jej intencje. \\ -- Odrobina hojności zdziała cuda. A tam, gdzie nie zdziała, zdziała miecz."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:144
@@ -448,25 +448,25 @@ msgstr "Kleryk zbliżył się. Zdjął rękawicę, by dotknąć nagą dłonią z
 #: campaigns/castle_sicilian_dragon.typ:154
 #, no-wrap
 msgid "After a moment, he turned to Catherine. \"It's a transport beacon,\" he said. \"Like a monolith, but with a shorter range. At least… it was. It's damaged, and where the magic in the runes should be strong, even glowing, they're dark, and any power is long decayed.\""
-msgstr "Po chwili zwrócił się do Katarzyny. \\ To kamień transportowy -- powiedział -- Jak monolit, ale o mniejszym zasięgu. Przynajmniej… kiedyś tak było. Jest uszkodzony, a runy, które powinny pulsować silną magią i świecić, są teraz ciemne i pozbawione jakiejkolwiek mocy."
+msgstr "Po chwili zwrócił się do Katarzyny. \\ -- To kamień transportowy -- powiedział -- Jak monolit, ale o mniejszym zasięgu. Przynajmniej… kiedyś tak było. Jest uszkodzony, a runy, które powinny pulsować silną magią i świecić, są teraz ciemne i pozbawione jakiejkolwiek mocy."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:160
 #, no-wrap
 msgid "Catherine dismounted and slowly inspected the area before saying anything. \"Some of the damage is recent. I can still feel residual heat; the Archangels were here.\""
-msgstr "Katarzyna zeskoczyła z wierzchowca i dokładnie obejrzała okolicę, zanim się odezwała. Część zniszczeń jest świeża. Jeszcze czuć ciepło; były tu Archanioły."
+msgstr "Katarzyna zeskoczyła z wierzchowca i dokładnie obejrzała okolicę, zanim się odezwała. \\ -- Część zniszczeń jest świeża. Jeszcze czuć ciepło; były tu Archanioły."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:164
 #, no-wrap
 msgid "\"How can you be sure? Surely, some would have found us by now and notified us of their progress.\""
-msgstr "Skąd ta pewność? Myślę, że któryś z nich już by nas znalazł i powiadomił o ich postępach."
+msgstr "-- Skąd ta pewność? Myślę, że któryś z nich już by nas znalazł i powiadomił o ich postępach."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:166
 #, no-wrap
 msgid "\"They've never let me down,\" Catherine grunted. \"Come, let's see if other such beacons exist.\""
-msgstr "Nigdy mnie nie zawiedli -- mruknęła Katarzyna -- Lepiej sprawdźmy, czy istnieją inne takie kamienie."
+msgstr "-- Nigdy mnie nie zawiedli -- mruknęła Katarzyna -- Lepiej sprawdźmy, czy istnieją inne takie kamienie."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:169
@@ -496,13 +496,13 @@ msgstr "Zbliżając się pędem, Katarzyna uniosła pięść, aby zasalutować �
 #: campaigns/castle_sicilian_dragon.typ:178
 #, no-wrap
 msgid "\"Queen Catherine, you've saved us the trouble of finding you,\" the lead angel said in his deep voice. He gestured to the Obelisk with an open palm as the sounds of battle finally died. \"The foes meant to keep us from these structures by destroying them. We barely managed to intercept them in time to preserve this one.\""
-msgstr "Królowo Katarzyno, oszczędziłaś nam trudu szukania ciebie -- powiedział przywódca aniołów swoim głębokim głosem. Wskazał na Obelisk, gdy odgłosy bitwy w końcu ucichły. -- Wrogowie chcieli zniszczyć te budowle, abyśmy sami nie mogli ich użyć. Ledwo zdążyliśmy przybyć na czas, by ocalić tę jedyną."
+msgstr "-- Królowo Katarzyno, oszczędziłaś nam trudu szukania ciebie -- powiedział przywódca aniołów swoim głębokim głosem. Wskazał na Obelisk, gdy odgłosy bitwy w końcu ucichły. -- Wrogowie chcieli zniszczyć te budowle, abyśmy sami nie mogli ich użyć. Ledwo zdążyliśmy przybyć na czas, by ocalić tę jedyną."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:183
 #, no-wrap
 msgid "Rion trotted past them as they spoke, intent on inspecting the intact Obelisk. As before, he began to place his hand on the cold stone, but recoiled before making contact. \"It's active!\" he said excitedly. \"This may be the break we need. With luck, this will take us directly to the enemy stronghold.\""
-msgstr "Rion przegalopował obok nich, skupiony na zbadaniu ocalałego Obelisku. Jak poprzednio, chciał położyć rękę na zimnym kamieniu, ale cofnął ją przed dotknięciem. \\ Jest aktywny! -- powiedział podekscytowany -- To może być nasz przełom. Przy odrobinie szczęścia zabierze nas prosto do twierdzy wroga."
+msgstr "Rion przegalopował obok nich, skupiony na zbadaniu ocalałego Obelisku. Jak poprzednio, chciał położyć rękę na zimnym kamieniu, ale cofnął ją przed dotknięciem. \\ -- Jest aktywny! -- powiedział podekscytowany -- To może być nasz przełom. Przy odrobinie szczęścia zabierze nas prosto do twierdzy wroga."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:189
@@ -550,31 +550,31 @@ msgstr "Katarzyna odwróciła się, by spojrzeć na pole bitwy z góry. Straty z
 #: campaigns/castle_sicilian_dragon.typ:210
 #, no-wrap
 msgid "\"It's done,\" Rion said through panting breaths."
-msgstr "To już koniec -- powiedział Rion w zadyszce."
+msgstr "-- To już koniec -- powiedział Rion w zadyszce."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:212
 #, no-wrap
 msgid "\"No. The necromancer lives, and he flees north.\""
-msgstr "Nie. Nekromanta przeżył i ucieka na północ."
+msgstr "-- Nie. Nekromanta przeżył i ucieka na północ."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:215
 #, no-wrap
 msgid "\"But… our forces. The Archangels are too few to continue; what hope do we have?\""
-msgstr "Ale… nasze siły. Archaniołów jest zbyt mało, by ruszyć dalej; na co możemy liczyć?"
+msgstr "-- Ale… nasze siły. Archaniołów jest zbyt mało, by ruszyć dalej; na co możemy liczyć?"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:218
 #, no-wrap
 msgid "\"There is always hope, my friend. We'll use this castle as a base to resupply, and then we need to give chase before the fiend regains his strength. Steadwick will never be safe otherwise!\""
-msgstr "Zawsze jest nadzieja, przyjacielu. Użyjemy tego zamku jako bazy do uzupełnienia zapasów, a potem musimy rozpocząć pościg, zanim ten łotr odzyska siły. W przeciwnym razie Steadwick nigdy nie będzie bezpieczne!"
+msgstr "-- Zawsze jest nadzieja, przyjacielu. Użyjemy tego zamku jako bazy do uzupełnienia zapasów, a potem musimy rozpocząć pościg, zanim ten łotr odzyska siły. W przeciwnym razie Steadwick nigdy nie będzie bezpieczne!"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:222
 #, no-wrap
 msgid "\"This is foolish,\" Rion sighed. \"We don't need to fight this hard; Vhidhax is not your father, Catherine…\""
-msgstr "To głupota -- westchnął Rion -- Nie musimy walczyć tak zaciekle. Vhidhax nie jest twoim ojcem, Katarzyno…"
+msgstr "-- To głupota -- westchnął Rion -- Nie musimy walczyć tak zaciekle. Vhidhax nie jest twoim ojcem, Katarzyno…"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:224

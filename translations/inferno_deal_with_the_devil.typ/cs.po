@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/inferno_deal_with_the_devil.typ:4
 #, no-wrap
 msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampan \"Peklo\" − Kobky a Ďáblové"
+msgstr "Kampaň \"Peklo\" − Kobky a Ďáblové"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:5

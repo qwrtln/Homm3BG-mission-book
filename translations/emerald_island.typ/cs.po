@@ -22,7 +22,7 @@ msgstr ""
 #: coops/emerald_island.typ:4
 #, no-wrap
 msgid "Cooperative Scenario"
-msgstr "Kooperativní Scénár"
+msgstr "Kooperativní Scénář"
 
 #. type: text
 #: coops/emerald_island.typ:5

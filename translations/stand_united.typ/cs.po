@@ -22,7 +22,7 @@ msgstr ""
 #: coops/stand_united.typ:4
 #, no-wrap
 msgid "Cooperative Scenario"
-msgstr "Kooperativní Scénár"
+msgstr "Kooperativní Scénář"
 
 #. type: text
 #: coops/stand_united.typ:5

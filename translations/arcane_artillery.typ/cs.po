@@ -28,7 +28,7 @@ msgstr "Střet"
 #, fuzzy, no-wrap
 #| msgid "Force of Will"
 msgid "Arcane Artillery"
-msgstr "Síla Vule"
+msgstr "Síla Vůle"
 
 #. type: text
 #: clash/arcane_artillery.typ:10

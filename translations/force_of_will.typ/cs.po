@@ -28,7 +28,7 @@ msgstr "Střet"
 #: clash/force_of_will.typ:5
 #, no-wrap
 msgid "Force of Will"
-msgstr "Síla Vule"
+msgstr "Síla Vůle"
 
 #. type: text
 #: clash/force_of_will.typ:10

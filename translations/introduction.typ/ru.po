@@ -47,7 +47,7 @@ msgstr "Ты можешь рассчитать *минимальное* игро
 #: sections/introduction.typ:15
 #, no-wrap
 msgid "Play Time = *_P_×_R_×5* [min]"
-msgstr "Время игры = *И × Р × 5* [мин]"
+msgstr "Время игры = И×Р×5 [мин]"
 
 #. type: text
 #: sections/introduction.typ:17

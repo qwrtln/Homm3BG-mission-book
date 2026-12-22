@@ -391,8 +391,7 @@ msgstr "Défenseurs d'Enclave"
 
 #. type: text
 #: coops/close_to_enemies.typ:105
-#, fuzzy, no-wrap
-#| msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
+#, no-wrap
 msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
 msgstr "La force des Défenseurs d'Enclave est déterminée par le tableau _Armée des Clans Ennemis_ (dernière ligne)."
 

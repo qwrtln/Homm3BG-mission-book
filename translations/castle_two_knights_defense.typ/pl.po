@@ -370,13 +370,13 @@ msgstr "Ku jej zaskoczeniu dziedziniec nekropolii tętnił życiem. Oparła dło
 #: campaigns/castle_two_knights_defense.typ:136
 #, no-wrap
 msgid "Rion came rushing up to her a moment later, intent on delivering news of their new guests. \"Queen Catherine!\" he said excitedly. \"Lordships around Steadwick heard of the tragedy and have sent their champions to aid us. The knights spent days tracking and catching up to us, and they mean to join us and see the campaign through.\""
-msgstr "Chwilę później Rion podbiegł do niej, chcąc przekazać wieści o nowych gościach. \\ Królowo Katarzyno! -- zawołał podekscytowany -- Lordowie z okolic Steadwick dowiedzieli się o tragedii i przysłali nam swoich czempionów na pomoc. Rycerze spędzili dni tropiąc i próbując nas dogonić, by do nas dołączyć i towarzyszyć do końca kampanii."
+msgstr "Chwilę później Rion podbiegł do niej, chcąc przekazać wieści o nowych gościach. \\ -- Królowo Katarzyno! -- zawołał podekscytowany -- Lordowie z okolic Steadwick dowiedzieli się o tragedii i przysłali nam swoich czempionów na pomoc. Rycerze spędzili dni tropiąc i próbując nas dogonić, by do nas dołączyć i towarzyszyć do końca kampanii."
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:141
 #, no-wrap
 msgid "Catherine smiled wide. \"Then tell them to get ready; the race is on.\""
-msgstr "Katarzyna uśmiechnęła się szeroko. \\ W takim razie powiedz im, żeby się przygotowali; wyścig się zaczyna."
+msgstr "Katarzyna uśmiechnęła się szeroko. \\ -- W takim razie powiedz im, żeby się przygotowali; wyścig się zaczyna."
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:144
@@ -478,13 +478,13 @@ msgstr "Katarzyna zbliżała się powoli, a resztki jej skołotanych sił ostro�
 #: campaigns/castle_two_knights_defense.typ:190
 #, no-wrap
 msgid "His steed at a trot, Rion quickly approached. \"Well? Are we going inside?\" he asked curiously."
-msgstr "Rion szybko podjechał, jadąc kłusem na swoim wierzchowcu. \\ I co? Wchodzimy do środka? -- zapytał."
+msgstr "Rion szybko podjechał, jadąc kłusem na swoim wierzchowcu. \\ -- I co? Wchodzimy do środka? -- zapytał."
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:193
 #, no-wrap
 msgid "\"There's no need,\" Catherine replied. \"I saw it in her eyes; the dragon knows what we did today. We have their thanks and perhaps a favor to call on in the future. Gods know we need it…\""
-msgstr "Nie ma takiej potrzeby -- odparła Katarzyna -- Widziałam to w jej oczach; smoczyca wie, co dziś zrobiliśmy. Mamy ich wdzięczność, a być może i przysługę do wykorzystania w przyszłości. Bogowie raczą wiedzieć, że jej potrzebujemy…"
+msgstr "-- Nie ma takiej potrzeby -- odparła Katarzyna -- Widziałam to w jej oczach; smoczyca wie, co dziś zrobiliśmy. Mamy ich wdzięczność, a być może i przysługę do wykorzystania w przyszłości. Bogowie raczą wiedzieć, że jej potrzebujemy…"
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:198

@@ -390,8 +390,7 @@ msgstr "Obrońcy Osad"
 
 #. type: text
 #: coops/close_to_enemies.typ:105
-#, fuzzy, no-wrap
-#| msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
+#, no-wrap
 msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
 msgstr "Siła Obrońców Osad jest określana przez tabelę _Armii Wrogich Klanów_ (ostatni wiersz)."
 

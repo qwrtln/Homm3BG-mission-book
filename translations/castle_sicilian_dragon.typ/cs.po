@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/castle_sicilian_dragon.typ:4
 #, no-wrap
 msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Kampan \"Hradu\" − Dámský Gambit"
+msgstr "Kampaň \"Hradu\" − Dámský Gambit"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:5

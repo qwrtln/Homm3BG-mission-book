@@ -22,7 +22,7 @@ msgstr ""
 #: coops/titans_stronghold.typ:4
 #, no-wrap
 msgid "Cooperative Scenario"
-msgstr "Kooperativní Scénár"
+msgstr "Kooperativní Scénář"
 
 #. type: text
 #: coops/titans_stronghold.typ:5

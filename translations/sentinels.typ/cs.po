@@ -25,7 +25,7 @@ msgstr ""
 #: coops/the_ambushed_accord.typ:4
 #, no-wrap
 msgid "Cooperative Scenario"
-msgstr "Kooperativní Scénár"
+msgstr "Kooperativní Scénář"
 
 #. type: text
 #: coops/sentinels.typ:5
