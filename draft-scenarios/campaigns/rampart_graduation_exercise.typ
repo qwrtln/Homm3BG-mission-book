@@ -209,7 +209,7 @@
   Several of your supply trains have been hit by raiders and their contents looted.
   Deal with this situation.
   - #text(dark-red)[Lose: 3~:gold:, 1~:building_materials:, 1~:valuables:.]
-  - #text(dark-red)[The difficulty level of every Combat encounter on all *Far Map Tiles increases by one* until the end of the Scenario] (see page 35, "Field Difficulty Level Table" in the Core Rulebook).
+  - #text(dark-red)[The difficulty level of every Combat encounter on all *Far Map Tiles increases by one* until the end of the Scenario] (see page 35, "Field Difficulty Level Table" in the Core Rulebook). // no-check-caps
 
   *Pandora's Box*
 

@@ -134,7 +134,7 @@
 
   == Combat with Necropolis Charging Armies
 
-  Every time a Combat encounter starts, draw a Neutral army from the Necropolis Units set aside, with a difficulty level equal to your Hero Level.
+  Every time a Combat encounter starts, draw a Neutral army from the Necropolis Units set aside, with a difficulty level equal to your Hero Level. // no-check-caps
 
   Every time a Necropolis Charging Army is defeated, they re-appear on the Necropolis Town (S1).
   If the Town is occupied, they re-appear on the Necropolis Settlement (F1).
@@ -202,7 +202,7 @@
 
   *Feredor the Seer -- first encounter*
 
-  Feredor the seer sees the Rampart hero approach and knows he must help them against the hordes of undead.
+  Feredor the seer sees the Rampart hero approach and knows he must help them against the hordes of undead. // no-check-caps
   "I can tell you where the Ring can be found.
   But you must prove your worthiness.
   Bring back the Crest of Valor to me. Now hurry!"

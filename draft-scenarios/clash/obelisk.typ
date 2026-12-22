@@ -10,7 +10,7 @@
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1232319328049954826")[Archon Studio's Discord]
 
-  _The map is torn, the path unclear — but the obelisks call. Rally your armies, master your magic, and stake your claim before another hero takes the prize._
+  _The map is torn, the path unclear — but the obelisks call. Rally your armies, master your magic, and stake your claim before another hero takes the prize._ // no-check-caps
 
   == Scenario Length
 

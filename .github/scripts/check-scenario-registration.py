@@ -1,8 +1,8 @@
 """Check that every scenario is registered in README.md and scenario-authors.json.
 
 - README.md must link the scenario's build artifact, `en-<file name>-color/`.
-- scenario-authors.json must list the exact \\addscenariosection title.
-  Campaign scenarios (\\addscenariosection[subsection]) are skipped here,
+- scenario-authors.json must list the exact title given to #scenario(...).
+  Campaign scenarios (in a campaigns/ folder) are skipped here,
   because their entries use the feedback form names, not the titles.
 """
 
@@ -14,14 +14,13 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCENARIO_DIRS = ("clash/", "coops/", "campaigns/", "draft-scenarios/")
-SECTION = re.compile(
-    r"^\\addscenariosection(\[[^\]]*\])?\{[^}]*\}\{[^}]*\}\{([^}]*)\}", re.MULTILINE
-)
+SCENARIO = re.compile(r"^#scenario\((.*?)^\)", re.MULTILINE | re.DOTALL)
+TITLE = re.compile(r"^\s*title: \[(.*)\],?$", re.MULTILINE)
 
 
 def scenario_files():
     files = subprocess.run(
-        ["git", "ls-files", "*.tex"],
+        ["git", "ls-files", "*.typ"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -41,12 +40,17 @@ def main():
 
     errors = []
     for path in scenario_files():
-        match = SECTION.search((ROOT / path).read_text(encoding="utf-8"))
+        match = SCENARIO.search((ROOT / path).read_text(encoding="utf-8"))
         if not match:
             continue
         stem = pathlib.Path(path).stem
-        is_campaign = match.group(1) is not None
-        title = match.group(2)
+        is_campaign = "campaigns/" in path
+        title = TITLE.search(match.group(1))
+        if not title:
+            errors.append(f"{path}: #scenario(...) needs a line such as title: [Sentinels],")
+            continue
+        # A backslash only tells Typst to print the next character as it is.
+        title = title.group(1).replace("\\", "")
 
         if f"en-{stem}-color/" not in readme:
             errors.append(

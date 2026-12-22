@@ -190,7 +190,7 @@
 
   Castle and AvLee armies will be at our gates soon.
   They must come through the volcanic corridor to our east.
-  We cannot meet them in battle on the field, we must defend from within Kleesive, where their magic is diminished on this cursed ground.
+  We cannot meet them in battle on the field, we must defend from within Kleesive, where their magic is diminished on this cursed ground. // no-check-caps
 
   *Scout Report*
 

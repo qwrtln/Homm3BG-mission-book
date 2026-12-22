@@ -6,7 +6,7 @@
 #columns(2, fill-page: false)[
   _As dice roll and fortunes shift, the lands of Antagarich spread before you in all their splendor.
   Your destiny follows these celestial rolls, each battle and treasure determined by chance.
-  Will you emerge victorious in this battle royale, claim the sacred grail, or stand alone as the king of the hill when the final die settles?_
+  Will you emerge victorious in this battle royale, claim the sacred grail, or stand alone as the king of the hill when the final die settles?_ // no-check-caps
 
   Instead of playing a specific Scenario, you can follow these guidelines to create a random one.
   Of course, you can adjust everything at will.

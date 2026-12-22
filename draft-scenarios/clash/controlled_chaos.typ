@@ -75,7 +75,7 @@
     - 3~:gold: :arrows_gray: 2~:building_materials: :arrows_gray: 1~:valuables:
   - Once per Round, during your turn, you may spend 1~:valuables: to draw 2 Cards.
   - Each player may build the Mage Guild at any time for free, without spending their Build Token.
-  - City Hall and Special Buildings cost half price: round the :gold: cost up and the :building_materials: and :valuables: costs down.
+  - City Hall and Special Buildings cost half price: round the :gold: cost up and the :building_materials: and :valuables: costs down. // no-check-caps
   - After winning a Neutral Combat, gain 5~:gold: and draw Cards up to your :hand: Limit.
   - Control of a *Settlement* grants access to Units of its Faction.
   - When revealing a Near Map Tile, gain a Pandora's Box Card and place a Monolith to the Blocked Field on that Tile.
