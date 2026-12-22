@@ -84,7 +84,7 @@
 
   #v(1fr)
 
-  #colbreak()
+  #next-column()
 
   - *Grail Token:* When gained, draw Cards up to your :hand: limit. If you start your turn with the Grail Token, gain :morale_positive:, 10~:gold:, and 2~:valuables:. If a Hero carrying the Grail Token is defeated, the Grail Token is given to the winner of that Combat.
   - If a Hero with the Grail Token uses Dimension Door, Fly, or Town Portal, the Grail Token is dropped on the origin Field before the Hero moves.

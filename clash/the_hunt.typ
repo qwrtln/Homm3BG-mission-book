@@ -44,7 +44,7 @@
   - 2 × Near (IV--V) Map Tile
   - 1 × Center (VI--VII) Map Tile
 
-  #colbreak()
+  #next-column(spread: true)
 
   *For a 3-player Scenario:*
   - 3 × Starting (I) Map Tile
@@ -72,7 +72,7 @@
     You can choose randomly by picking one of the four shuffled Statistic Cards: _Attack_ -- Azure, _Defense_ -- Crystal, _Knowledge_ -- Rust, _Power_ -- Faerie.
   - Place a Black Cube or a Miniature representing the Dragon in the center of the Center Map Tile.
 
-  #colbreak()
+  #next-column(spread: true)
 
   During this Scenario:
   - Only a Main Hero can kill the Dragon.
@@ -85,7 +85,7 @@
     Afterwards, they must place their Faction Cube on the Field.
   - In the boss encounter, there is no battle Round limit.
 
-  #colbreak()
+  #next-column(spread: true)
 
   #map("the-hunt-2.png", width: 100%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)
 

@@ -6,7 +6,7 @@
   image: "images/interference.png",
 ) <stand-united>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* NeuroN
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1332731339614453802/1332731339614453802")[Archon Studio Discord]
@@ -77,7 +77,7 @@
   - During Combat at the Dragon Utopia, one of the Neutral :azure: Units is always the Azure Dragon and the Neutral army uses the AI Deck. Reshuffle the AI Deck and AI Spell Deck at the end of Combat.
   - After winning Combat at the Dragon Utopia, no Faction Cube is placed on the Dragon Utopia Field. The victorious player puts one of their surviving Faction Units into the shared army and can redistribute their remaining Resources among other players, after which that player gets removed from the game.
 
-  #colbreak()
+  #next-column(spread: true)
 
   #map("stand_united_2p.png", width: 70%, caption: [2-PLAYER SCENARIO])
 ]

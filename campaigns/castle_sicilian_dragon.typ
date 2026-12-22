@@ -6,7 +6,7 @@
   image: "images/catherine.png",
 ) <castle-sicilian-dragon>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* Tyson Heckert
 
   *Source:* #link("https://travelledtales.com")[travelledtales.com]
@@ -100,7 +100,7 @@
   == Additional rules
 
   During this Castle campaign Scenario, the following rules apply:
-  #colbreak()
+  #next-column()
 
   - The enemy army does not move.
   - Your Hero's maximum Level is 6.

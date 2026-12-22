@@ -107,7 +107,7 @@
   *If you obtain the Crest of Valor or enter N2 or N5 Tile:*
   - Place Necropolis Heroes on Necropolis Town (S1) and Necropolis Settlement (F1).
 
-  #colbreak()
+  #next-column(spread: true)
 
   *7th Round:*
   - Read "Terrible Dreams" section.
@@ -181,7 +181,7 @@
   Be wary!
   The necromancers are also looking for the Ring.
 
-  #colbreak()
+  #next-column()
 
   *Second Scout Report*
 
@@ -198,7 +198,7 @@
   He is said to issue a test to those who seek the Ring.
   Perform whatever task he asks, for you must obtain that Ring.
 
-  #colbreak()
+  #next-column()
 
   *Feredor the Seer -- first encounter*
 
@@ -238,7 +238,7 @@
   You are worthy.
   Here, I give you the Ring of Vitality!"
 
-  #colbreak()
+  #next-column()
 
   *Bandits*
 

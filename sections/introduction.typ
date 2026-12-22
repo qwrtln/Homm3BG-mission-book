@@ -33,7 +33,7 @@
   It makes for a relaxed game, where you strategize together how to achieve the victory conditions.
   Every cooperative Scenario in this book brings its own unique mechanics to the game.
 
-  #colbreak()
+  #next-column(spread: true)
 
   If you're new to the game and want to try *learning the rules*, start with a gentle treasure hunt in #link(<emerald-island>)[Emerald Island].
   In #link(<close-to-enemies>)[Close to Enemies], enemy Settlements regularly besiege every player's Town, and you must conquer all of them before time runs out.
@@ -75,7 +75,7 @@
   It collects new Scenarios that wait for playtests before they graduate into this book.
   Play them and share your feedback to help them get here.
 
-  #colbreak()
+  #next-column(spread: true)
 
   == General Recommendations
 

@@ -77,7 +77,7 @@
 
 #pagebreak()
 
-#columns(2)[
+#columns(2, fill-page: false)[
   == Timed Events
 
   *1st Round:*
@@ -100,7 +100,7 @@
   - The Glory of Erathia building is unavailable
   - The Settlement on F3 does not have neutral enemies
 
-  #colbreak()
+  #next-column(spread: true)
 
   #picture("art/griffin.png", width: 100%, opacity: 20%)
 ]
@@ -236,7 +236,7 @@
   - #text(dark-red)[Keep the rest of your forces and resources for the next Scenario.]
   - #text(dark-red)[Reset your Hero per the normal campaign rules.]
 
-  #colbreak()
+  #next-column(spread: true)
 
   #align(center, framed(picture("art/ghost_dragon.jpg", width: 80%)))
 ]

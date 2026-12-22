@@ -109,7 +109,7 @@
 
   #backdrop("art/fire_magic.png", x: 5cm, y: 25.32cm, width: 3.82cm, opacity: 20%)
 
-  #colbreak()
+  #next-column()
 
   == Timed Events
 

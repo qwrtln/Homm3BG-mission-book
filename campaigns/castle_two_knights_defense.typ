@@ -81,7 +81,7 @@
 
 #pagebreak()
 
-#columns(2)[
+#columns(2, fill-page: false)[
   == Timed Events
 
   *1st Round:*
@@ -94,7 +94,7 @@
 
   During this Castle campaign Scenario, the following rules apply:
   - The Glory of Erathia building is unavailable.
-  #colbreak()
+  #next-column()
 
   - Each time you visit a Trading Post, draw the top Cards from the :bronze: bronze, :silver: silver, and :golden: golden neutral enemy Decks.
     You may recruit any, or all of them by paying their cost.

@@ -86,7 +86,7 @@
 
   #map("dragon-valley-2p.png", width: 78%, caption: [2-PLAYER SCENARIO])
 
-  #colbreak()
+  #next-column()
 
   - When a *Secondary Hero* is recruited, you gain an additional Empowerment and one of each: Attack, Defense, and Power Statistic Cards, and a Magic Arrow. These may only be used by your Secondary Hero.
   - When a Secondary Hero starts their turn on a I or II--III Map Tile, they gain +1~:movement:.

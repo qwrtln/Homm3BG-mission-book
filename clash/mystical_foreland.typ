@@ -6,7 +6,7 @@
   image: "images/pathfinding.png",
 ) <mystical-foreland>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* BoberL
 
   _Colonization of the unseen lands went well, until your scouts brought news of unknown horse trails by the nearby lake.
@@ -135,7 +135,7 @@
     Search~(3) the :artifact: Deck *twice*.
     You may remove 2 Statistic Cards from your Deck or Discard Pile and take their Empowered counterparts into your hand in their stead.
 
-  #colbreak()
+  #next-column()
 
   - *Random Town:* You may :recruit: and :reinforce: one of the Units from the defending Town for half its cost, excluding :valuables: (rounded down). _Example: After defeating a Castle Army, you may now :recruit: and :reinforce: Archangels for 25~:gold: and 3~:valuables:._
   - *Cyclops Stockpile*: 10~:building_materials:, 5~:valuables:. Your Units gain a permanent +1~:attack: and +1~:initiative:, including Units you Recruit later.

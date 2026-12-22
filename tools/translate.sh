@@ -25,7 +25,7 @@ rest=$(grep -v '^\[type:' po4a.cfg)
 number=0
 while read -r line; do
   number=$((number + 1))
-  printf '%s\n%s\n' "$line" "$rest" > "$configs/$(printf '%03d' $number).cfg"
+  printf '%s\n\n%s\n' "$rest" "$line" > "$configs/$(printf '%03d' $number).cfg"
 done < <(grep '^\[type:' po4a.cfg | grep -F "$search")
 
 if [[ $number -eq 0 ]]; then

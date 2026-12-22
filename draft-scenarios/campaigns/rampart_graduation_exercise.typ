@@ -41,7 +41,7 @@
 
   *Town Buildings:* :bronze: Dwelling, :silver: Dwelling, Mystic Pond
 
-  #colbreak()
+  #next-column(spread: true)
 
   *Bonus:*
   - One player adds the Speculum Artifact to their hand.
@@ -113,7 +113,7 @@
   *When you complete the Scenario:*
   - Read: "Congratulations! You have passed the Trial! Victory is yours!"
 
-  #colbreak()
+  #next-column(spread: true)
 
   == Additional Rules
 

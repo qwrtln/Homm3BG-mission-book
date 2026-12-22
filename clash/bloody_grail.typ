@@ -61,7 +61,7 @@
 
   If the Grail Token has been obtained, the players gain additional time (until the end of the 16th Round) to bring the Grail to their Faction's Town. Otherwise, all players lose the Scenario.
 
-  #colbreak()
+  #next-column(spread: true)
 
   == Timed Events
 

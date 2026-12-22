@@ -177,7 +177,7 @@ sub paragraph_end {
         if ($c eq '[') { $i = $self->group_end($i); next }
         if ($self->comment_at($i)) { $i = $self->line_end($i); next }
         if ($c eq "\n") {
-            return $i if substr($$t, $i, $end - $i) =~ m{^\n[ \t]*(?:\n|$|//|\#(?:colbreak|pagebreak|v)\(|=+ |[-+] |/ [^:\n]*: )};
+            return $i if substr($$t, $i, $end - $i) =~ m{^\n[ \t]*(?:\n|$|//|\#(?:colbreak|next-column|pagebreak|v)\(|=+ |[-+] |/ [^:\n]*: )};
         }
         $i++;
     }

@@ -53,7 +53,7 @@
   - When defeating an enemy Main Hero, the victorious player may, instead of taking #box[5~:gold:], choose and take one Artifact from the opponent's Discard Pile.
   - A Hero carrying the Grail Token is not protected by the _Sanctuary_ effect.
   - If a Hero carrying the Grail Token surrenders or is defeated by an enemy Hero, they give the Token to the opponent.
-  #colbreak()
+  #next-column()
 
   - If a Hero carrying the Grail Token is defeated by a Neutral Army, the Grail Token is placed on the Field where the Hero was defeated. Any Hero visiting this Field takes the Token and loses all remaining~:movement:.
 
@@ -86,7 +86,7 @@
     #text(size: 9.96pt)[#super[\*\*] For example: if you choose increasing :valuables: production, you increase it by two and get 2~:valuables: if you are first player to Flag this settlement. If you choose reinforcement, you may reinforce two Units.]
   ])
 
-  #colbreak()
+  #next-column()
 
   == Defeat Conditions
 

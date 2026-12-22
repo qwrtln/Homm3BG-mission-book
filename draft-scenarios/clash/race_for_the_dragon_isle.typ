@@ -7,7 +7,7 @@
   shift: 0.25em,
 ) <race-for-the-dragon-isle>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* Game kNight Plays
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1248684870696304660")[Archon Studios Discord]
@@ -76,7 +76,7 @@
   - Players may teleport from \#F10 only to their own Town.
   - Draw only Dragons for :golden: and :azure: Units in Combats on the Dragon Isle.
 
-  #colbreak()
+  #next-column(spread: true)
 
   - Add 1 × :bronze: and 1 × :silver: Special Dragon Unit to all Level VII Combats.
 

@@ -37,7 +37,7 @@
 
   #align(center, picture("art/vision.png", width: 100%, opacity: 20%))
 
-  #colbreak()
+  #next-column()
 
   == Map Setup
 
@@ -66,7 +66,7 @@
 
 #pagebreak()
 
-#columns(2)[
+#columns(2, fill-page: false)[
   == Additional Rules
 
   During this Scenario:
@@ -79,9 +79,9 @@
   - The first player to Visit the Dragon Utopia (after defeating the defending :azure: Unit(s)) draws Cards from the Neutral Units :azure: Deck until a Dragon not associated with any Faction is drawn.
     The player may immediately Recruit that Dragon for free.
 
-  #colbreak()
+  #next-column(spread: true)
 
-  #v(1fr)
+  #v(63pt)
 
   #align(center, picture("images/earthquake.png", width: 100%, opacity: 20%))
 ]

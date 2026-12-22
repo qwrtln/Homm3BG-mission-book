@@ -17,7 +17,7 @@
   - Players can *swap Units and War Machines if their Heroes are adjacent to each other* on the map.
     If a Unit swap occurs, players must still maintain having half of all recruited Units (with one player having one more if an odd number are recruited).
 
-  #colbreak()
+  #next-column(spread: true)
 
   - Whenever players *Recruit* Units using the Population Token :population_token:, players decide which player the Unit will go to for this Round.
     This is the only time the "half" rule does not need to be followed.

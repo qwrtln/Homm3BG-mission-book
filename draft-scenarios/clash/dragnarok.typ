@@ -6,7 +6,7 @@
   image: "images/blind.png",
 ) <dragnarok>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* Da
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1161571991732625468")[Archon Studios Discord]
@@ -78,7 +78,7 @@
   - Players may use their M&M Deck while paying to defend their Town.
   - If a Hero stands on a removed Tile, move them to the nearest revealed Field and reduce their lowest :initiative: Unit's :health_points: to 0.
     That player suffers -1~:movement: this Round.
-  #colbreak()
+  #next-column()
 
   - *Obelisk:* Roll 1~:resource: or :treasure:.
   - *Dragon Utopia:* Draw Cards up to :hand: Limit, gain 10~:gold:, 1~:valuables: and Search (2) :artifact: twice.

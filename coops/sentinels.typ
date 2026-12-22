@@ -6,7 +6,7 @@
   image: "images/sentinel.png",
 ) <sentinels>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* silence70011
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1233112440322002964/1233112440322002964")[Archon Studio Discord]
@@ -37,7 +37,7 @@
 
   *Additional Bonus:* Search (2) the Artifact Deck
 
-  #colbreak()
+  #next-column()
 
   == Map Setup
 

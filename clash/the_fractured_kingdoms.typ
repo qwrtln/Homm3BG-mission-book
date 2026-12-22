@@ -6,7 +6,7 @@
   image: "images/two_way_monolith.png",
 ) <the-fractured-kingdoms>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* mopo
 
   _A terrible Armageddon has struck the lands. Five rulers have found their kingdoms broken and torn apart, but after some time has passed, they discovered their lands had drifted in the magic-laden space of this universe to collide with one another. All five recognize that their first priority must be to rebuild and regrow, and they form a five-kingdom alliance. However, each also knows in the back of their minds that whoever breaks the alliance first, would gain a sharp first-strike advantage..._
@@ -61,14 +61,14 @@
     Any Hero on the Field an :movement_token_green: points away from can pay 1~:movement: to go to the Field that :movement_token_green: is pointing to.
   - You can defend your Town with your Hero if you have your Main Hero on your Starting (I) Map Tile.
 
-  #colbreak()
+  #next-column(spread: true)
 
   Victory Points are counted in accordance to the Tournament book. Additionally, you get:
   - 2 VP for flagging a Dragon Utopia for the first time
   - 2 VP for having the Dragon Utopia flagged at the end of the game
   - 5 VP for bringing the Grail to your Faction Town OR 3 VP for being in possession of the Grail at the end of the game
 
-  #colbreak()
+  #next-column(spread: true)
 
   == Optional Rules
 
@@ -83,7 +83,7 @@
 #backdrop("art/two_way_monolith.png", x: 11.34cm, y: 18.86cm, width: 25.2cm, opacity: 7%)
 
 #map("the_fractured_kingdoms.png", width: 18.9cm, at: (10.5cm, 18.01cm))[
-  #label(18%, 4.2%, color: green, size: 9.96pt, box(width: 4cm, align(left)[Green borders mean adjacent Tiles.]))
+  #label(15.8%, 4%, color: green, size: 9.96pt, box(width: 4cm, align(left)[Green borders mean adjacent Tiles.]))
   #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (39.4%, 44.6%))
   #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (50.0%, 36.5%))
 

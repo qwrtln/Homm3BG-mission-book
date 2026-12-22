@@ -6,7 +6,7 @@
   image: "images/exile.png",
 ) <rise-from-exile>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* Laamakala
 
   _Cast out and crownless, Heroes wander the ruined frontier, seeking strength, allies, and the road back to their stolen throne._
@@ -66,7 +66,7 @@
   *6th Round:*
   - Remove all Black Cubes from the map.
 
-  #colbreak()
+  #next-column(spread: true)
 
   == Additional Rules
 
@@ -79,7 +79,7 @@
   - Players may not use/build Buildings or recruit Units from their Starting Town until they have captured it.
   - Extending Starting Town Combat costs 0~:movement:.
 
-  #colbreak()
+  #next-column(spread: true)
 
   - *Starting Towns* are guarded by:
     - 2 × A "Pack" of the cheapest :bronze: Units
@@ -115,7 +115,7 @@
 
 #pagebreak()
 
-#columns(2)[
+#columns(2, fill-page: false)[
   == Setup options
 
   You may use any Near and Center Tiles.
@@ -140,7 +140,7 @@
   - :health_points: -- 5~:gold:
   - :initiative: -- 2~:gold:
 
-  #colbreak()
+  #next-column(spread: true)
 
   *Optional Rule: Unit Specialty Hero*
   - If a player's starting Hero has a Unit Specialty, that player may choose their starting :bronze: Unit to match that Specialty. _If that Unit is the most expensive :bronze: Unit of its Faction, their starting :silver: Unit must cost 10~:gold: or less._

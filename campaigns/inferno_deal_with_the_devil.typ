@@ -6,7 +6,7 @@
   image: "images/firewall.png",
 ) <inferno-deal-with-the-devil>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* Tm335
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1253923753981902939/1253923753981902939")[Archon Studios Discord]
@@ -138,13 +138,13 @@
     Cubes on all of their Mines.
   - Your Walls, Gates, and Arrow Tower in Kleesive are rebuilt after each battle.
 
-  #colbreak()
+  #next-column(spread: true)
 
   - Enemy :unit_flying: Units will fly over Walls and Gates to attack your Units whenever possible.
   - Enemy :unit_ranged: Units will always attack the Arrow Tower once there are no other :unit_ranged: Units to attack.
   - Enemy Units will always attack your Units if possible. Only when that is not possible, then the Gate,
     and then Walls will be attacked.
-  #colbreak()
+  #next-column(spread: true)
 
   - During Combat with AI, treat Artifacts in Skill Decks just like Abilities.
     The "Sword of Hellfire" will be used in attacks and retaliation attacks.

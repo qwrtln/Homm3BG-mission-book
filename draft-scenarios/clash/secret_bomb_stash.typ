@@ -6,7 +6,7 @@
   image: "images/implosion.png",
 ) <secret-bomb-stash>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* NeuroN
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1278750250722525203/1278750250722525203")[Archon Studios Discord]
@@ -65,7 +65,7 @@
   - If no one scores 3 VPs by the end of the 8th Round, the player/alliance with the most VPs wins the Scenario.
   - If VPs are tied, the Scenario goes into sudden death. The first player/alliance to score a VP during the next 4 Rounds (9--12) wins the Scenario.
 
-  #colbreak()
+  #next-column(spread: true)
 
   - In any other situation, the game ends in a tie between the players with the most VPs.
 

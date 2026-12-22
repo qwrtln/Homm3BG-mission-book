@@ -6,7 +6,7 @@
   image: "images/logistics.png",
 ) <emerald-island>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* Invoceusse
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1222679455261261986")[Archon Studio Discord]
@@ -63,11 +63,11 @@
     - In another player's Town.
     - Next to another player's Hero.
   - If you have no Units in your Unit Deck (after a battle or if you do not keep at least one Unit), return all your Units to your Faction's Unit pool (even if another player has one or more of your Units). This includes Units you've previously given to another player.
-  #colbreak()
+  #next-column()
 
   - When in another player's Town, you may Recruit or Reinforce their Units, either for them or for yourself. You need the other player's permission for it. Corresponding Dwellings or Citadel must be built to do so.
   - For the last Mine/Settlement battle, add a :golden: Neutral Unit. You have unlimited Turns for this battle. You can't use Expert Diplomacy to skip this battle!
-  #colbreak()
+  #next-column()
 
   - The first time you reach Level IV, gain your second specialty.
   - When you reach Level IV, move your Token on the Level tracker to Level III.

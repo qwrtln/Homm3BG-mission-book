@@ -6,7 +6,7 @@
   image: "images/precision.png",
 ) <arcane-artillery>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* NeuroN
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1279029213839626313")[Archon Studios Discord]

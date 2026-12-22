@@ -39,7 +39,7 @@
 
   *Additional Bonus:* None
 
-  #colbreak()
+  #next-column()
 
   == Map Setup
 
@@ -68,7 +68,7 @@
   *4th, 8th and 12th Rounds:*
   - Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map.
 
-  #colbreak()
+  #next-column()
 
   == Additional Rules
 

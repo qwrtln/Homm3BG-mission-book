@@ -82,7 +82,7 @@
 
   #map("astral_run.png", width: 116%, caption: [SCENARIO MAP LAYOUT])
 
-  #colbreak()
+  #next-column()
 
   - *Grail Token:* When gained, Search~(4) :artifact:. Your :hand: Limit is increased by 3.
   - *Level VII Settlement:* Reinforce one :silver: Unit for free and increase two incomes by 1 space.

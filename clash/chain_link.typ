@@ -64,9 +64,9 @@
   - After winning a combat on the Grail Field, you may recruit one of the Units you just defeated for free.
 
   #map("chain_link.png", width: 9.35cm, at: (15cm, 24.57cm))[
-    #tag(10.9%, -8.64%)[Obelisk]
-    #tag(15.02%, -11.2%)[Settlement]
-    #tag(10.1%, -2.66%)[Settlement]
-    #tag(14.17%, -5.22%)[Obelisk]
+    #tag(34.5%, 38%)[Obelisk]
+    #tag(73%, 20%)[Settlement]
+    #tag(27%, 80%)[Settlement]
+    #tag(65%, 62%)[Obelisk]
   ]
 ]

@@ -6,7 +6,7 @@
   image: "images/ballistics.png",
 ) <close-to-enemies>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* Kelghor
 
   _"Sir! The raiders are at our gates!"_

@@ -21,7 +21,7 @@
 
   *Artwork borrowed from the official release was made by*: Tomasz Badalski, Yoann Boissonnet, Shen Fei, Viviane Tybusch Souza, Iana Vengerova, Bartosz Winkler
 
-  #colbreak()
+  #next-column(spread: true)
 
   #v(1fr)
 

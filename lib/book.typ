@@ -70,7 +70,8 @@
   }
   let plain-name = name.trim("-yellow", at: end).trim("-red", at: end)
   let drop = if plain-name in glyphs-on-the-line { 0% } else if name in tier-glyphs { 10% } else { 15% }
-  let draw(size) = box(baseline: drop, image("/assets/glyphs/" + name + ".svg", height: size, alt: name))
+  // The box is lower than the picture, so that a glyph does not push its line down.
+  let draw(size) = box(inset: (y: -2pt), baseline: drop * size - 2pt, image("/assets/glyphs/" + name + ".svg", height: size, alt: name))
   if size != auto { draw(size) } else if name in tier-glyphs { context draw(glyph-size.get()) } else { draw(10pt) }
 }
 
@@ -124,8 +125,9 @@
 
 // The triple golden frame around pictures and tables. `behind` is drawn under the body and cut at the frame.
 #let gold-frame(behind: none, body) = layout(area => {
+  // As wide as the picture in it, which can be narrower than the text.
+  let size = measure(width: area.width, body)
   let body = box(width: area.width, body)
-  let size = measure(body)
   let line(inset, color) = place(top + left, dx: inset, dy: inset, rect(
     width: size.width - 2 * inset, height: size.height - 2 * inset, stroke: 1.3pt + color,
   ))
@@ -241,7 +243,7 @@
 #let banner(kicker, title, icon, lines: 1, rating: none, shift: 0pt, outline-level: 2) = {
   let height = if lines == 1 { 122.4pt } else { 159pt }
   let display = text.with(font: display-font, weight: "bold", fill: antique-white, hyphenate: false)
-  block(width: 100%, height: if lines == 1 { 101.8pt } else { 120pt }, below: 0pt, {
+  block(width: 100%, height: (if lines == 1 { 101.8pt } else { 120pt }) - (if kicker == none { 7.8pt } else { 0pt }), below: 0pt, {
     place(top + left, dx: -10.1pt, dy: -36pt, image("/assets/layout/section_heading.png", width: 538.3pt, height: height, fit: "stretch"))
     place(top + left, dx: 34.7pt, dy: -36pt, box(width: 68.9pt, height: height, align(center + horizon, picture(icon, width: 68.9pt))))
     place(top + left, dx: 90pt + shift, dy: -36pt, box(width: 408pt, height: height, align(center + horizon, {
@@ -259,12 +261,68 @@
   })
 }
 
+// Columns of text:  #columns(2)[ ... ]
+// They go down to the foot of the page. If something follows them on their last page, use
+//   #columns(2, fill-page: false)[ ... ]
+// and they end where their text ends.
+//
+// In a column that is full, the space around the headings grows until the text reaches the
+// foot of the page: five parts above a heading and one part below it.
+#let column-top = state("column-top", 0pt)
+#let column-kind = state("column-kind", none)
+
+// Whether the columns fill the page we are on.
+#let page-is-filled() = {
+  if column-kind.get() == "natural" {
+    let ends = query(selector(<columns-end>).after(here()))
+    ends.len() > 0 and ends.first().location().page() > here().page()
+  } else { column-kind.get() == "filled" }
+}
+#let columns(count, gutter: 1cm, fill-page: true, body) = {
+  context column-top.update(here().position().y)
+  column-kind.update(if fill-page { "filled" } else { "natural" })
+  std.columns(count, gutter: gutter, {
+    body
+    if fill-page { v(1fr) }
+    [#metadata("end") <columns-end>]
+  })
+  column-kind.update(none)
+}
+
+#let stretch(parts) = context {
+  let y = here().position().y
+  if page-is-filled() and (parts == 1 or (calc.abs((y - column-top.get()).pt()) > 1 and y > 69.5pt)) {
+    block(above: 0pt, below: 0pt, height: parts * 0.001fr, sticky: true)
+  }
+}
+#let stretching-heading(above, below, body) = {
+  v(above, weak: true)
+  stretch(5)
+  block(above: 0pt, below: 0pt, sticky: true, body)
+  stretch(1)
+  v(below, weak: true)
+}
+
 // Two columns of the same height, for text with something below it on the same page.
 // In a longer text use  #columns(2)[...]  with a  #colbreak()  where the second column starts.
 #let balanced-columns(body) = layout(area => {
   let whole = measure(block(width: (area.width - 1cm) / 2, body)).height
-  block(height: whole / 2 + 1.3 * 14.446pt, columns(2, body))
+  block(height: whole / 2 + 1.3 * 14.446pt, std.columns(2, body))
 })
+
+// Starts the next column, unless the text has already run into it. A translation is
+// often longer than the English text, and a #colbreak() would then leave a column empty.
+// With  spread: true  the space around the headings grows until the text fills the column.
+#let next-column(spread: false) = {
+  [#block(height: 0pt, spacing: 0pt) <text-end>]
+  context {
+    let end = query(selector(<text-end>).before(here())).last().location().position()
+    if end.y > 0.17 * page.height {
+      if not spread and page-is-filled() { v(1fr) }
+      colbreak()
+    }
+  }
+}
 
 // The line of the credits that names the translators of this language.
 #let translators(body) = if body != [Translators placeholder] { body }
@@ -485,26 +543,25 @@
   set document(title: title)
   set page(
     paper: "a4",
-    margin: (top: 68.88pt, bottom: 74.5pt, x: 42.52pt),
+    margin: (top: 68.88pt, bottom: 81.5pt, x: 42.52pt),
     background: {
       plain-paper
       place(bottom + left, image("/assets/layout/bottom.png", width: 100%, height: 5%, fit: "stretch"))
     },
     footer-descent: 0pt,
-    footer: context place(top + center, dy: 35.7pt, text(size: body-size, counter(page).display())),
+    footer: context place(top + center, dy: 42.7pt, text(size: body-size, counter(page).display())),
     columns: 1,
   )
   set text(
-    font: book-font, size: body-size, lang: language, hyphenate: true, overhang: true,
+    font: book-font, size: body-size, lang: language, hyphenate: true, overhang: true, costs: (hyphenation: 20%, runt: 0%),
     top-edge: line-top, bottom-edge: line-bottom, number-width: "proportional",
   )
   set par(
     justify: true, leading: 0pt, spacing: gap,
-    justification-limits: (tracking: (min: -0.007em, max: 0.01em), spacing: (min: 66%, max: 150%)),
+    justification-limits: (tracking: (min: -0.01em, max: 0.01em), spacing: (min: 66%, max: 150%)),
   )
-  set columns(gutter: 1cm)
   set block(spacing: gap)
-  set footnote.entry(gap: 0pt, clearance: 4pt, separator: line(length: 40%, stroke: 0.4pt))
+  set footnote.entry(gap: 0pt, clearance: 8pt, separator: block(below: 4pt, line(length: 204.1pt, stroke: 0.4pt)))
   show footnote.entry: it => {
     set text(size: 9.96pt, top-edge: 8.6pt, bottom-edge: -3.36pt)
     set par(leading: 0pt, spacing: 0pt)
@@ -514,8 +571,8 @@
   set list(
     indent: 11.95pt, body-indent: 5.6pt, spacing: gap,
     marker: (
-      box(baseline: 3.1pt, height: 12.1pt, image("/assets/layout/listdot.png", width: 11.95pt)),
-      box(baseline: 1.3pt, text(size: 14pt, sym.triangle.r.stroked.small)),
+      box(width: 11.95pt, height: 6pt, place(top, dy: -3pt, image("/assets/layout/listdot.png", width: 11.95pt, height: 12.1pt))),
+      box(width: 6.7pt, height: 6.4pt, place(top, polygon(stroke: 0.5pt, (0.6pt, 0pt), (0.6pt, 6pt), (5.8pt, 3pt)))),
     ),
   )
   // Lists inside lists start closer to the text above them.
@@ -528,12 +585,12 @@
 
   set heading(offset: 1, outlined: false, bookmarked: false)
   // Headings with === are smaller and stay as they are written.
-  show heading.where(level: 4): it => block(
-    above: 14pt, below: 7.8pt, sticky: true,
+  show heading.where(level: 4): it => stretching-heading(
+    14pt, 7.8pt,
     text(size: body-size, weight: "bold", hyphenate: false, par(justify: false, it.body)),
   )
-  show heading.where(level: 3): it => context block(
-    above: 20.75pt, below: 7.85pt, sticky: true,
+  show heading.where(level: 3): it => context stretching-heading(
+    19.75pt, 7.7pt,
     text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body })),
   )
   // The body font has no letters that are both bold and slanted; its smaller sister has them.
@@ -546,6 +603,16 @@
     let number = it.text.slice(0, -2)
     number + super(typographic: false, size: 8pt, baseline: -4.3pt, it.text.slice(-2))
   }
+  // French puts a space before these marks and inside its quotes.
+  show: body => if language == "fr" {
+    show regex("[\\p{L}\\d)\\]] ?[:;!?](\\s|$)"): it => {
+      let mark = it.text.trim().last()
+      it.text.trim().slice(0, -1).trim() + (if mark == ":" { sym.space.nobreak } else { sym.space.nobreak.narrow }) + mark
+      if it.text.ends-with(regex("\\s")) { " " }
+    }
+    show regex("« ?| ?»"): it => if "«" in it.text { "«" + sym.space.nobreak } else { sym.space.nobreak + "»" }
+    body
+  } else { body }
   show glyph-pattern: it => glyph(it.text.slice(1, -1))
   show: style-links
   body

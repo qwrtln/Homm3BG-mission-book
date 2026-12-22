@@ -6,7 +6,7 @@
   image: "images/kingofthehill.png",
 ) <king-of-the-hill>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* KABLAMIO & Cantila
 
   *Source:* #link("https://discord.com/channels/1275490124301467799/1284428969369665631")[KABLAMIO's Discord]
@@ -79,7 +79,7 @@
   - *Obelisks:* Search (2) :artifact:.
   - *Dragon Utopias:* On Center Map Tile a Hero can spend 1~:movement: to teleport to Dragon Utopia. After Flagging Dragon Utopia, gain 10~:gold: and resolve all rewards from adjacent Fields. You may also recruit one defeated Neutral Unit for free.
 
-  #colbreak()
+  #next-column(spread: true)
 
   == Optional Rules
 

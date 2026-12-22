@@ -36,7 +36,7 @@
 
   *Additional Bonus:* Each player may gain a War Machine of their choice at no cost.
 
-  #colbreak()
+  #next-column()
 
   == Map Setup
 

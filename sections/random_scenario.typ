@@ -3,7 +3,7 @@
 
 #chapter(title: [Random Scenario], image: "images/random.png", capitals: true) <random-scenario>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   _As dice roll and fortunes shift, the lands of Antagarich spread before you in all their splendor.
   Your destiny follows these celestial rolls, each battle and treasure determined by chance.
   Will you emerge victorious in this battle royale, claim the sacred grail, or stand alone as the king of the hill when the final die settles?_
@@ -29,7 +29,7 @@
   *Capture the Grail* -- Start a map with the Grail in the middle.
   Standard Grail rules apply: spend 2~:movement: to dig it up, and bring it to your Town.
 
-  #colbreak()
+  #next-column()
 
   == Map Size
 
@@ -125,7 +125,7 @@ Choose your *starting conditions* and *Town strength*.
 
 #v(12pt)
 
-#columns(2)[
+#columns(2, fill-page: false)[
   == Timed Events
 
   *1st Round:*
@@ -140,7 +140,7 @@ Choose your *starting conditions* and *Town strength*.
   *12th Round:*
   - Repeat event of Round 6.
 
-  #colbreak()
+  #next-column(spread: true)
 
   == Additional Rules
 

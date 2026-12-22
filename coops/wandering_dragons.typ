@@ -6,7 +6,7 @@
   image: "images/quiet_eye_of_the_dragon.png",
 ) <wandering-dragons>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Authors:* Niilo Salonen, Juhani Salonen
 
   _The dragons of this region have grown increasingly erratic and dangerous.
@@ -75,7 +75,7 @@
   - DU: 3 × :azure:, 1 × :golden:
   - WD: 2 × :azure:, 1 × :golden: (+1~:golden: if 3 players)
 
-  #colbreak()
+  #next-column(spread: true)
 
   - The WD start at the center of the undiscovered Center Map Tile and are marked with a :morale_negative: token.
   - The WD *do not discover* Map Tiles they move through.
@@ -84,7 +84,7 @@
     - *0*, the WD stay in place.
     - *--1*, the WD move one Field toward the DU.
 
-  #colbreak()
+  #next-column(spread: true)
 
   - If two or more player assets are equidistant, the WD prioritize 1)~Heroes, 2)~Towns and 3)~Settlements.
     If this does not resolve which direction the WD should move, roll a die to determine the target.

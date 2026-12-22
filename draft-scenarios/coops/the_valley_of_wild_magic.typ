@@ -6,7 +6,7 @@
   image: "images/magic_mirror.png",
 ) <the-valley-of-wild-magic>
 
-#columns(2)[
+#columns(2, fill-page: false)[
   *Author:* Wololoeren
 
   _The old ley-lines in the Valley of Wild Magic have ruptured.
@@ -88,7 +88,7 @@
 
   - Use Faction Cubes of a Faction not in play to track Gems.
   - Combat on a Level V Field cannot be resolved with Quick Combat, and rewards 1 Gem in addition to :experience:.
-  #colbreak()
+  #next-column()
 
   - Players may exchange Artifacts and Spells from their hands, as well as Units and Resources, if their Main Heroes are standing on adjacent Fields or both are standing in their own Town or Settlement.
   - A player standing on a Trading Post may send Resources to any other player.

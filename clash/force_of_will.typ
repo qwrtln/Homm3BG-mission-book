@@ -45,7 +45,7 @@
   - 4 × Far (II--III) Map Tile
   - 1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field
 
-  #colbreak()
+  #next-column(spread: true)
 
   *For a 3-player Scenario:*
   - 3 × Starting (I) Map Tile
@@ -75,7 +75,7 @@
   - When a player Visits an Obelisk, they roll 2~:treasure: and choose one to resolve.
   - A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia Field.
 
-  #colbreak()
+  #next-column(spread: true)
 
   - When a Hero moves to the Dragon Utopia Field, they must fight, depending on chosen difficulty, the following number of Neutral Units:
     - *Easy:* 1 × :azure:, 2 × :silver:, 1 × :bronze:
