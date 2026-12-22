@@ -90,6 +90,8 @@ Then, keeping the same order, place Far (II--III) Map Tiles, and finally Startin
 
 Choose your *starting conditions* and *Town strength*.
 
+#v(4pt)
+
 #table-frame(
   height: 13.76cm,
   table-rows(
@@ -125,6 +127,8 @@ Choose your *starting conditions* and *Town strength*.
       [:bronze: Dwelling \ City Hall \ Citadel],
   ),
 )
+
+#v(11pt)
 
 #columns(2, fill-page: false)[
   == Timed Events
