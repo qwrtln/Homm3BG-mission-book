@@ -2,7 +2,7 @@
   <h1>Heroes of Might & Magic III: The Board Game<br>Fan-Made Mission Book</h1>
 
   <p align="center">
-    <img src="https://img.shields.io/badge/latex-%23008080.svg?style=for-the-badge&logo=latex&logoColor=white">
+    <img src="https://img.shields.io/badge/typst-%23239DAD.svg?style=for-the-badge&logo=typst&logoColor=white">
     <a href="https://discord.gg/nMbawQkj9R"><img src="https://dcbadge.limes.pink/api/server/nMbawQkj9R"></a>
   </p>
 
@@ -817,12 +817,12 @@ Your language is missing? Let us know on [our Discord server](https://discord.gg
 #### 🗺️ Scenarios
 
 Write your scenario in the [**Scenario Builder**](https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=github.com&utm_medium=referral&utm_content=readme) and send it to the Draft Scenarios from there.
-If you know your way around LaTeX and git, you can also open a pull request yourself.
+If you know your way around git, you can write it in [Typst](https://qwrtln.github.io/Homm3BG-mission-book/typst/) and open a pull request yourself.
 Questions? Reach out to us on [our Discord server](https://discord.gg/nMbawQkj9R).
 
 #### 💻 Code
 
-Do you have an idea on how to improve the LaTeX code, document layout and design, or GitHub workflows?
+Do you have an idea on how to improve the Typst code, document layout and design, or GitHub workflows?
 Great! Please reach out. We'd love to hear from you.
 
 ### 🛡️ Other Community Projects
