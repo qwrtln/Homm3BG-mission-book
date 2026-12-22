@@ -78,15 +78,17 @@
 
   #next-column(spread: true)
 
+  #v(per-language(0pt, pl: 55pt))
+
   #map("stand_united_2p.png", width: 70%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)
 ]
 
-#backdrop("art/cove_part.png", x: 15.8cm, y: 18.17cm, width: 10.5cm, opacity: 15%)
+#backdrop("art/cove_part.png", x: 15.8cm, y: per-language(18.17cm, pl: 18.68cm, fr: 17.66cm, cs: 18.9cm, de: 17.66cm, ru: 16.14cm), width: 10.5cm, opacity: 15%)
 
-#map("stand_united_3p.png", width: 8.87cm, at: (15cm, 16.61cm))[
+#map("stand_united_3p.png", width: 8.87cm, at: (15cm, per-language(16.61cm, pl: 17.12cm, fr: 15.6cm, cs: 16.33cm, de: 16.1cm, ru: 14.57cm)))[
   #caption-at(50%, 109.31%)[3-PLAYER SCENARIO]
 ]
 
-#map("stand_united_4p.png", width: 9.56cm, at: (6.5cm, 23.11cm))[
+#map("stand_united_4p.png", width: 9.56cm, at: (6.5cm, per-language(23.11cm, fr: 22.6cm, cs: 22.83cm, de: 22.6cm, ru: 21.07cm)))[
   #caption-at(50%, 109.31%)[4-PLAYER SCENARIO]
 ]

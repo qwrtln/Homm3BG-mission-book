@@ -693,7 +693,7 @@
   )
   show heading.where(level: 3): it => context stretching-heading(
     19.75pt, 7.7pt,
-    pad(right: -5pt, text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body }))),
+    pad(right: -9pt, text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body }))),
   )
   // The body font has no letters that are both bold and slanted; its smaller sister has them.
   let slanted = if language == "ru" { display-font } else { "Latin Modern Roman" }

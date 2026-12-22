@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finds text that a Scenario map covers:  covered.py <book.pdf>...
+"""Finds text that a Scenario map or a framed picture covers:  covered.py <book.pdf>...
 
 Only the visible part of a map counts, not the empty corners of its picture. Labels that belong
 on a map are colored or bold, so only plain black words are looked at. Exit code 1 if any is covered.
@@ -12,9 +12,16 @@ MAPS = {}
 for file in (Path(__file__).parents[2] / "assets/maps").glob("*.png"):
     MAPS.setdefault(pymupdf.Pixmap(str(file)).irect[2:], file)
 
+FRAMED = {pymupdf.Pixmap(str(f)).irect[2:] for f in (Path(__file__).parents[2] / "assets/art").glob("*.jpg")}
+
 
 def covered(page):
     for info in page.get_image_info():
+        frame = pymupdf.Rect(info["bbox"])
+        if (info["width"], info["height"]) in FRAMED and 75 < frame.width < 300:
+            for x0, y0, x1, y1, word, *_ in page.get_text("words"):
+                if frame.contains(pymupdf.Point((x0 + x1) / 2, (y0 + y1) / 2)):
+                    yield "a framed picture", word
         file = MAPS.get((info["width"], info["height"]))
         if not file or info["bbox"][2] - info["bbox"][0] < 75:
             continue

@@ -157,7 +157,7 @@
 
 #backdrop("art/inferno.png", x: 10.5cm, y: 18.31cm, width: 17.85cm, opacity: 17%)
 
-#map("inferno_deal_with_the_devil.png", width: 18cm, at: (10.5cm, 18.49cm))[
+#map("inferno_deal_with_the_devil.png", width: 18cm, at: (10.5cm, per-language(18.49cm, pl: 18.62cm, fr: 20.36cm, cs: 15.96cm, ru: 18.11cm)))[
   #label(8.33%, 5.64%)[S4]
   #label(38.89%, 5.29%)[\#F4]
   #label(70%, 23.35%)[F17]

@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/castle_sicilian_dragon.typ:4
 #, no-wrap
 msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Kampaň \"Hradu\" − Dámský Gambit"
+msgstr "Kampaň Hradu − Dámský Gambit"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:5
@@ -340,7 +340,7 @@ msgstr "Dodatečná Pravidla"
 #: campaigns/castle_sicilian_dragon.typ:102
 #, no-wrap
 msgid "During this Castle campaign Scenario, the following rules apply:"
-msgstr "Během tohoto Scénáře Kampaně Hradu platí následující pravidla:"
+msgstr "Během tohoto Scénáře Kampaně \"Hradu\" platí následující pravidla:"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:105

@@ -4,9 +4,10 @@
   type: [Clash Scenario],
   title: [The Fractured Kingdoms],
   image: "images/two_way_monolith.png",
+  lines: per-language(1, de: 2),
 ) <the-fractured-kingdoms>
 
-#show: closer.with(pl: 90%, de: 90%)
+#show: closer.with(pl: 90%, cs: 90%)
 
 #columns(2, fill-page: false)[
   *Author:* mopo
@@ -70,7 +71,7 @@
   - 2 VP for having the Dragon Utopia flagged at the end of the game
   - 5 VP for bringing the Grail to your Faction Town OR 3 VP for being in possession of the Grail at the end of the game
 
-  #next-column(spread: true)
+  #per-language(next-column(spread: true), de: none)
 
   == Optional Rules
 
@@ -84,7 +85,7 @@
 
 #backdrop("art/two_way_monolith.png", x: 11.34cm, y: 18.86cm, width: 25.2cm, opacity: 7%)
 
-#map("the_fractured_kingdoms.png", width: 18.9cm, at: (10.5cm, 18.01cm))[
+#map("the_fractured_kingdoms.png", width: 18.9cm, at: (10.5cm, per-language(18.01cm, pl: 18.14cm, cs: 18.56cm, de: 23.94cm, ru: 17.49cm)))[
   #label(15.8%, 4%, color: green, size: 9.96pt, box(width: per-language(4cm, pl: 4.2cm), align(left)[Green borders mean adjacent Tiles.]))
   #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (39.4%, 44.6%))
   #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (50.0%, 36.5%))

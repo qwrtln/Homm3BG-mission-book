@@ -102,7 +102,7 @@
     columns: (28%, 1fr),
     header: ([Difficulty], [Changes to #box[Timed] Event Fights]),
     header-height: 1.6cm,
-    heights: per-language((1.6cm, 1.6cm, 2.2cm, 1.8cm), pl: (1.6cm, 1.2cm, 2.2cm, 2.2cm)),
+    heights: per-language((1.6cm, 1.6cm, 2.2cm, 1.8cm), pl: (1.7cm, 1.3cm, 2.2cm, 2.2cm)),
     [Easy], [Remove a Unit from every Timed Event Fight.],
     [Normal], [No Change],
     [Hard], [Add an Initiative Stack Token#mark to a #box[random] Unit of the fights on Rounds 4, 7 and 9.],
@@ -112,7 +112,7 @@
   #marked-note[See Naval-Battles Mission Book for details.]
 ]
 
-#map("the_ambushed_accord_px.png", width: 6.41cm, at: (10.5cm, 23.8cm))[
+#map("the_ambushed_accord_px.png", width: 6.41cm, at: (10.5cm, per-language(23.8cm, pl: 23.42cm, cs: 24.14cm, ru: 23.42cm)))[
   #label(74.95%, 65.5%, color: sky-blue, size: 9.96pt)[P1]
   #label(81.18%, 34.48%, color: sky-blue, size: 9.96pt)[P2]
   #label(56.23%, 12.74%, color: sky-blue, size: 9.96pt)[P3]

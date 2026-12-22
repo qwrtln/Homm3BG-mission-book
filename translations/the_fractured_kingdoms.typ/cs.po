@@ -166,7 +166,7 @@ msgstr "Ignorujte všechny žluté hranice na Startovních (I) Dílcích Mapy a�
 #: clash/the_fractured_kingdoms.typ:48
 #, no-wrap
 msgid "*6th, 9th and 12th Rounds:*"
-msgstr "*6., 9. a12. Kolo:*"
+msgstr "*6., 9. a 12. Kolo:*"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:49

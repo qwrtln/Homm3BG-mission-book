@@ -160,13 +160,13 @@ msgstr "Zdobądź Graal"
 #: sections/random_scenario.typ:58
 #, no-wrap
 msgid "with a Dragon Utopia #box[(C1 or C3)]"
-msgstr "ze Smoczą Utopią #box[(C1 albo C3)]"
+msgstr "ze Smoczą Utopią (C1 albo C3)"
 
 #. type: text
 #: sections/random_scenario.typ:58
 #, no-wrap
 msgid "with a \\ Grail \\ #box[(C2 or C4)]"
-msgstr "z Graalem \\ #box[(C2 albo C4)]"
+msgstr "z Graalem \\ (C2 albo C4)"
 
 #. type: text
 #: sections/random_scenario.typ:66

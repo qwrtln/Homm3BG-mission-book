@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/inferno_deal_with_the_devil.typ:4
 #, no-wrap
 msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampaň \"Peklo\" − Kobky a Ďáblové"
+msgstr "Kampaň Peklo − Kobky a Ďáblové"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:5
@@ -407,7 +407,7 @@ msgstr "Dodatečná Pravidla"
 #: campaigns/inferno_deal_with_the_devil.typ:122
 #, no-wrap
 msgid "During this \"Inferno\" Campaign Scenario, the following rules apply:"
-msgstr "Během tohoto Scénáře Kampaně Peklo platí následující pravidla:"
+msgstr "Během tohoto Scénáře Kampaně \"Peklo\" platí následující pravidla:"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:123

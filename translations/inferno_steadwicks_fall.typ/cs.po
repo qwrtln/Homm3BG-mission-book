@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/inferno_steadwicks_fall.typ:4
 #, no-wrap
 msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampaň \"Peklo\" − Kobky a Ďáblové"
+msgstr "Kampaň Peklo − Kobky a Ďáblové"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:5
@@ -588,7 +588,7 @@ msgstr "Dodatečná Pravidla"
 #: campaigns/inferno_steadwicks_fall.typ:152
 #, no-wrap
 msgid "During this \"Inferno\" Campaign Scenario, the following rules apply:"
-msgstr "Během tohoto Scénáře Kampaně Peklo platí následující pravidla:"
+msgstr "Během tohoto Scénáře Kampaně \"Peklo\" platí následující pravidla:"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:153
