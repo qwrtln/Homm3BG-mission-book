@@ -576,7 +576,7 @@ msgstr "„Garstka” Jednorożców \\ „Grupa” Pegazów \\ „Grupa” Elfó
 #: campaigns/inferno_deal_with_the_devil.typ:211
 #, no-wrap
 msgid "3~×~Might :might-yellow-12: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._"
-msgstr "3~×~Karta Mocy :might-yellow-12: \\ 2~×~Karta Umiejętności :skill-yellow: \\ \\ _Armie używają tej samej Talii. Tasuj po każdej Walce._"
+msgstr "3~×~Karta Mocy :might-yellow-12: \\ 2~×~Karta Umiejętności~:skill-yellow: \\ \\ _Armie używają tej samej Talii. Tasuj po każdej Walce._"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:212
@@ -636,7 +636,7 @@ msgstr "„Garstka” Archaniołów \\ „Grupa” Jednorożców \\ „Grupa” 
 #: campaigns/inferno_deal_with_the_devil.typ:224
 #, no-wrap
 msgid "3~×~Might :might-yellow-12: Card \\ 3~×~Skill :skill-yellow: Card"
-msgstr "3~×~Karta Mocy :might-yellow-12: \\ 3~×~Karta Umiejętności :skill-yellow:"
+msgstr "3~×~Karta Mocy :might-yellow-12: \\ 3~×~Karta Umiejętności~:skill-yellow:"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:225

@@ -266,4 +266,4 @@ msgstr "Bohaterowie mogą niszczyć monolity, płacąc 1~:movement:. Odwróć zn
 #: clash/the_fractured_kingdoms.typ:86
 #, no-wrap
 msgid "Green borders mean adjacent Tiles."
-msgstr "Zielone linie #box[oznaczają] #box[sąsiadujące] #box[Kafelki]."
+msgstr "Zielone linie \\ oznaczają sąsiadujące \\ Kafelki."

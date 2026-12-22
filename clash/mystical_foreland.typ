@@ -44,6 +44,8 @@
 
   Green-tinted Tiles in the Scenario map layout contain *Creature Banks*.
 
+  #per-language(none, pl: next-column(spread: true))
+
   == Victory Conditions
 
   - Obtain the Grail Token and bring it to your Faction Town, OR

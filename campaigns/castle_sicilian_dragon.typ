@@ -221,6 +221,9 @@
 
   "This is foolish," Rion sighed.
   "We don't need to fight this hard; Vhidhax is not your father, Catherine…"
+
+  #per-language(none, pl: next-column(spread: true))
+
   - #text(dark-red)[Remove Archangels from your army, if possible.]
   - #text(dark-red)[Keep the rest of your army and resources for the next Scenario.]
   - #text(dark-red)[Reset your Hero per the normal campaign rules.]

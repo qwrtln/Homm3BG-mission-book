@@ -7,7 +7,7 @@
   lines: per-language(1, pl: 2),
 ) <castle-two-knights-defense>
 
-#show: closer.with(pl: 90%)
+#show: closer.with(pl: 95%)
 
 #columns(2)[
   *Author:* Tyson Heckert
@@ -162,6 +162,8 @@
   - #text(dark-red)[If the enemy army reached the Dragon Utopia before being defeated, read "A Queen's Lament"]
   - #text(dark-red)[If you reached the Dragon Utopia and defeated the dragons within before defeating the enemy, read "A Queen's Fury"]
 
+  #per-language(none, pl: colbreak())
+
   *A Queen's Fury*
 
   Catherine's hard eyes scanned the badlands from a window high on the Dragon Utopia.
@@ -198,6 +200,8 @@
 
   Catherine drew her sword and reared her own steed high, presenting herself before her remaining forces with the dragon silhouetted behind her.
   After a rousing speech that stirred the hearts of man and beast alike, she galloped to the rear lines to turn the formation toward home.
+
+  #per-language(none, cs: colbreak())
 
   *A Queen's Lament*
 

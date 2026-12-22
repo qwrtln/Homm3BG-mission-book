@@ -253,7 +253,7 @@
     let edge = if kicker == none { -3.9pt } else { 0pt }
     place(top + left, dx: edge - 10.1pt, dy: -36pt, image("/assets/layout/section_heading.png", width: 538.3pt, height: height, fit: "stretch"))
     place(top + left, dx: edge + 34.7pt, dy: -36pt, box(width: 68.9pt, height: height, align(center + horizon, picture(icon, width: 68.9pt))))
-    place(top + left, dx: edge + 96pt + shift + if kicker == none { -1pt } else { 1pt } + if lines == 2 { 3pt }, dy: if kicker == none { -33.9pt } else if lines == 2 { -41pt } else { -38pt }, box(width: 396pt, height: height, align(center + horizon, {
+    place(top + left, dx: edge + (if lines == 1 { 96pt } else { 108pt }) + shift + if kicker == none { -1pt } else { 1pt } + if lines == 2 { 3pt }, dy: if kicker == none { -33.9pt } else if lines == 2 { -41pt } else { -38pt }, box(width: if lines == 1 { 396pt } else { 372pt }, height: height, align(center + horizon, {
       set par(justify: false, leading: 4.2pt, spacing: 0pt)
       if kicker != none {
         block(display(size: 10.9pt, tracking: 0.2em, spacing: 160%, upper(kicker)))
@@ -409,7 +409,7 @@
 )
 #let light-cell(height, body, side: center) = block(
   width: 100%, height: height, stroke: 1pt + rgb("#77543e"), fill: rgb(32, 22, 12, 25%),
-  inset: if side == left { (left: 4.8pt, right: 0pt) } else { 0pt }, align(side + horizon, if side == center { balanced(text(fill: white, body)) } else { text(fill: white, body) }),
+  inset: if side == left { (left: 4.8pt, right: 0pt) } else { 0pt }, align(side + horizon, if side == center { balanced(text(fill: white, body)) } else { text(fill: white, hyphenate: false, body) }),
 )
 #let table-title(gap, body) = block(below: gap, text(weight: "bold", body))
 
@@ -681,6 +681,8 @@
   )
   // The body font has no letters that are both bold and slanted; its smaller sister has them.
   let slanted = if language == "ru" { display-font } else { "Latin Modern Roman" }
+  // A line of its own in bold, like *4th Round:*, stays with what comes after it.
+  show par: it => if it.body.func() == strong { block(sticky: true, it) } else { it }
   show strong: it => { show emph: set text(font: slanted); it }
   show heading: it => { show emph: set text(font: slanted); it }
   show emph: it => { show strong: set text(font: slanted); it }

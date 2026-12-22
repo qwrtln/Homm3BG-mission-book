@@ -6,7 +6,7 @@
   image: "images/firewall.png",
 ) <inferno-steadwicks-fall>
 
-#show: closer.with(fr: 90%)
+#show: closer.with(pl: 90%, fr: 90%)
 
 #columns(2)[
   *Author:* Tm335
@@ -142,6 +142,8 @@
 
   *15th Round:*
   - Read "Second Warning" section.
+
+  #per-language(none, pl: next-column(spread: true))
 
   *16th Round:*
   - Read "The Ending" section *at the end of the Round*.
