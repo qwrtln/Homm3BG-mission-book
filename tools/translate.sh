@@ -69,6 +69,13 @@ missing=0
 while read -r _ _ source _; do
   for language in $languages; do
     output="$(dirname "$source")/translated/$language/$(basename "$source")"
+    # po4a writes nothing if there is nothing to translate, as on the title page (its .po file
+    # has only the header), or no .po file yet. The English file takes its place.
+    strings=$(grep -c '^msgid ' "translations/$(basename "$source")/$language.po" 2>/dev/null || true)
+    if [[ "${strings:-0}" -le 1 ]]; then
+      mkdir -p "$(dirname "$output")"
+      cp "$source" "$output"
+    fi
     if [[ ! -f "$output" ]]; then
       echo "Not written: $output" >&2
       missing=1
