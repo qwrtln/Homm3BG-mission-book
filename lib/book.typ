@@ -23,6 +23,9 @@
 #let form-url = "https://docs.google.com/forms/d/e/1FAIpQLSceRQ8iWucXIyB_2GsCm0_du6rq_wU8iKay2R1dedJ0q7XPVw/viewform"
 
 // ---------------------------------------------------------------- Colors
+// The tool that looks for line breaks builds the book many times, with empty boxes for pictures.
+#let image(..args) = if "line-fit" in sys.inputs { layout(area => box(..measure(..area, std.image(..args)))) } else { std.image(..args) }
+
 #let antique-white = rgb("#faebd7")
 #let parchment-yellow = rgb("#f5e394")
 #let bistre = rgb("#3d2b1f")
@@ -72,7 +75,7 @@
   let drop = if plain-name in glyphs-on-the-line { 0% } else if name in tier-glyphs { 10% } else { 15% }
   // The box is lower than the picture, so that a glyph does not push its line down.
   let draw(size) = box(inset: (y: -2pt), baseline: drop * size - 2pt, image("/assets/glyphs/" + name + ".svg", height: size, alt: name))
-  if size != auto { draw(size) } else if name in tier-glyphs { context draw(glyph-size.get()) } else { draw(10pt) }
+  if size != auto { draw(size) } else if name.starts-with("movement_token") { draw(12pt) } else if name in tier-glyphs { context draw(glyph-size.get()) } else { draw(10pt) }
 }
 
 // ---------------------------------------------------------------- Pictures
@@ -145,7 +148,7 @@
 // A tall framed picture on the left, with text next to it.
 #let beside(path, width: 169pt, body) = grid(
   columns: (width, 1fr), column-gutter: 13pt,
-  framed(picture(path, width: 100%)), body,
+  pad(top: 2.5pt, framed(picture(path, width: 100%))), body,
 )
 
 // An example picture with a line in italics under it.
@@ -234,6 +237,45 @@
 ))
 #let green-border(x, y, angle) = on-field(x, y, angle, line(length: 0.6cm, stroke: (paint: green, thickness: 5pt, cap: "round")))
 
+// ---------------------------------------------------------------- Line breaks
+// Typst and LaTeX do not always break a paragraph at the same words. line-fit.json lists
+// the paragraphs where this shows, with slightly wider or narrower spaces that bring the
+// old breaks back. A tool writes that file: see docs/typst.md. A paragraph is known by its
+// first letters and its length, so once its text changes, the entry no longer applies.
+#let plain-text(it) = {
+  if type(it) != content { return "" }
+  if it.has("text") { return if type(it.text) == str { it.text } else { "" } }
+  if it.has("children") { return it.children.map(plain-text).join() }
+  if it.has("body") { return plain-text(it.body) }
+  if it.has("child") { return plain-text(it.child) }
+  ""
+}
+#let letters-of(body) = {
+  let letters = plain-text(body)
+  if letters == none { return "" }
+  letters.replace(regex(":[a-z][a-z0-9_-]*:"), "").replace(regex("[^\p{L}\p{N}]"), "")
+}
+#let fit-key(body) = {
+  let letters = letters-of(body).clusters()
+  letters.slice(0, calc.min(letters.len(), 40)).join("") + "/" + str(letters.len())
+}
+#let fit-of-language = json("line-fit.json").at(language, default: (:))
+#let fit-for-all = sys.inputs.at("line-fit", default: none) // only used by the tool
+#let fit-lines(body) = {
+  show list: it => if it.tight { list(tight: false, ..it.children) } else { it }
+  show enum: it => if it.tight { enum(tight: false, ..it.children) } else { it }
+  show par: it => {
+    let key = fit-key(it.body)
+    let fit = if fit-for-all != none { fit-for-all.split(",").map(int) } else { fit-of-language.at(key, default: none) }
+    if fit == none { return it }
+    let (spaces, hyphens) = fit
+    if "line-fit-keys" in sys.inputs [#metadata((key, letters-of(it.body))) <fit-key>]
+    set text(spacing: spaces * 1%, costs: (hyphenation: hyphens * 1%))
+    it
+  }
+  body
+}
+
 // ---------------------------------------------------------------- Banners
 // A line in the table of contents without a heading of its own.
 #let toc-entry(body) = place(hide[#heading(level: 1, outlined: true, bookmarked: true, offset: 0, body) <campaign>])
@@ -244,9 +286,11 @@
   let height = if lines == 1 { 122.4pt } else { 159pt }
   let display = text.with(font: display-font, weight: "bold", fill: antique-white, hyphenate: false)
   block(width: 100%, height: (if lines == 1 { 101.8pt } else { 120pt }) - (if kicker == none { 7.8pt } else { 0pt }), below: 0pt, {
-    place(top + left, dx: -10.1pt, dy: -36pt, image("/assets/layout/section_heading.png", width: 538.3pt, height: height, fit: "stretch"))
-    place(top + left, dx: 34.7pt, dy: -36pt, box(width: 68.9pt, height: height, align(center + horizon, picture(icon, width: 68.9pt))))
-    place(top + left, dx: 90pt + shift, dy: -36pt, box(width: 408pt, height: height, align(center + horizon, {
+    // Chapters have their banner a little further to the left, and their title lower.
+    let edge = if kicker == none { -3.9pt } else { 0pt }
+    place(top + left, dx: edge - 10.1pt, dy: -36pt, image("/assets/layout/section_heading.png", width: 538.3pt, height: height, fit: "stretch"))
+    place(top + left, dx: edge + 34.7pt, dy: -36pt, box(width: 68.9pt, height: height, align(center + horizon, picture(icon, width: 68.9pt))))
+    place(top + left, dx: edge + 90pt + shift + if kicker == none { -1pt } else { 1pt }, dy: if kicker == none { -33.9pt } else { -38pt }, box(width: 408pt, height: height, align(center + horizon, {
       set par(justify: false, leading: 0pt, spacing: 0pt)
       if kicker != none {
         block(display(size: 10.9pt, tracking: 0.2em, spacing: 160%, upper(kicker)))
@@ -283,7 +327,7 @@
   column-kind.update(if fill-page { "filled" } else { "natural" })
   std.columns(count, gutter: gutter, {
     body
-    if fill-page { v(1fr) }
+    if fill-page { v(0.01fr) }
     [#metadata("end") <columns-end>]
   })
   column-kind.update(none)
@@ -292,7 +336,7 @@
 #let stretch(parts) = context {
   let y = here().position().y
   if page-is-filled() and (parts == 1 or (calc.abs((y - column-top.get()).pt()) > 1 and y > 69.5pt)) {
-    block(above: 0pt, below: 0pt, height: parts * 0.001fr, sticky: true)
+    block(above: 0pt, below: 0pt, height: parts * 0.00001fr, sticky: true)
   }
 }
 #let stretching-heading(above, below, body) = {
@@ -320,7 +364,7 @@
   context {
     let end = query(selector(<text-end>).before(here())).last().location().position()
     if end.y > 0.17 * page.height {
-      if not spread and page-is-filled() { v(1fr) }
+      if not spread and page-is-filled() { v(0.01fr) }
       colbreak()
     }
   }
@@ -331,7 +375,10 @@
 #let no-single-lines(body) = { set text(costs: (widow: 100%, orphan: 100%)); body }
 
 // The line of the credits that names the translators of this language.
-#let translators(body) = if body != [Translators placeholder] { body }
+#let translators(body) = if body != [Translators placeholder] { body } else { hide(body) }
+
+// An ordinal without the raised ending: #plain("2nd")
+#let plain(ordinal) = ordinal.slice(0, -2) + h(0pt) + ordinal.slice(-2)
 
 // Scenarios have their headings in capitals.
 #let uppercase-headings = state("uppercase-headings", true)
@@ -376,26 +423,41 @@
 #let above = metadata("above")
 
 #let row-gap = 5.3pt
+#let column-gap = 7.15pt
+
+// Makes the lines of a centered cell about equally long, instead of a full line and a short one.
+#let balanced(body) = layout(area => {
+  let height(width) = measure(block(width: width, body)).height
+  let full = height(area.width)
+  let (low, high) = (area.width * 0.4, area.width)
+  if full > 20pt {
+    while high - low > 2pt {
+      let middle = (low + high) / 2
+      if height(middle) <= full { high = middle } else { low = middle }
+    }
+  }
+  block(width: high, body)
+})
 #let dark-cell(height, body, side: center) = block(
   width: 100%, height: height, stroke: 1pt + rgb("#634831"), fill: rgb(32, 22, 12, 50%),
-  inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, text(weight: "bold", body)),
+  inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, if side == center { balanced(text(weight: "bold", body)) } else { text(weight: "bold", body) }),
 )
 #let light-cell(height, body, side: center) = block(
   width: 100%, height: height, stroke: 1pt + rgb("#77543e"), fill: rgb(32, 22, 12, 25%),
-  inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, text(fill: white, body)),
+  inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, if side == center { balanced(text(fill: white, body)) } else { text(fill: white, body) }),
 )
-#let table-title(body) = block(below: 14pt, text(weight: "bold", body))
+#let table-title(body) = block(below: 19.5pt, text(weight: "bold", body))
 
 // The frame and the brown background of a table. Several parts get a line between them.
-#let table-frame(narrow: false, height: auto, ..parts) = {
+#let table-frame(narrow: false, height: auto, tier-size: 12pt, ..parts) = {
   let background = "/assets/layout/table-background" + (if narrow { "-multicol" }) + ".jpg"
   gold-frame(behind: image(background, width: 100%), block(
-    width: 100%, height: height, inset: (x: 2.97% + 10pt, y: if height == auto { 24pt } else { 0pt }),
+    width: 100%, height: height, inset: (y: if height == auto { 24pt } else { 0pt }),
     align(center + horizon, {
-      show: table-text.with(fill: parchment-yellow, hyphenate: false)
+      show: table-text.with(fill: parchment-yellow, hyphenate: true)
       show link: set text(fill: amber)
       set par(justify: false)
-      glyph-size.update(12pt)
+      glyph-size.update(tier-size)
       parts.pos().join(block(above: 14pt, below: 14pt, line(length: 100%, stroke: 0.5pt + rgb("#bf9900"))))
       glyph-size.update(10pt)
     }),
@@ -403,15 +465,18 @@
 }
 
 // The rows of a table, without the frame. Takes the same settings as #game-table.
-#let table-rows(title: none, title-cell: none, columns: 1, header: (), heights: 0.9cm, header-height: 0.9cm, dark-column: true, align-cells: center, align-dark: center, ..cells) = {
+#let table-rows(width: 95%, title: none, title-cell: none, columns: 1, header: (), heights: 0.9cm, header-height: 0.9cm, dark-column: true, align-cells: center, align-dark: center, ..cells) = {
   let widths = if std.type(columns) == int { (1fr,) * columns } else if std.type(columns) == array { columns } else { (columns,) }
   let count = widths.len()
   let header = if std.type(header) == content { (header,) } else { header }
   let height-of(row) = if std.type(heights) == array { heights.at(calc.min(row, heights.len() - 1)) } else { heights }
   let cells = cells.pos()
   if title != none { table-title(title) }
-  grid(
-    columns: widths, column-gutter: 12pt, row-gutter: row-gap,
+  layout(area => {
+    let line = 0.95 * area.width
+    let has-rest = widths.any(w => std.type(w) == fraction)
+    move(dx: 1.8pt, box(width: if has-rest { width * line - column-gap } else { auto }, grid(
+    columns: widths.map(w => if std.type(w) == ratio { w * line } else { w }), column-gutter: column-gap, row-gutter: row-gap,
     ..if title-cell != none { (grid.cell(colspan: count, dark-cell(header-height, title-cell)),) },
     ..header.map(cell => if cell == [] { [] } else { dark-cell(header-height, cell) }),
     ..for (i, cell) in cells.enumerate() {
@@ -426,30 +491,39 @@
       let dark = dark-column and calc.rem(i, count) == 0
       (grid.cell(rowspan: rows, if dark { dark-cell(height, cell, side: align-dark) } else { light-cell(height, cell, side: align-cells) }),)
     },
-  )
+    )))
+  })
+  if title != none { v(6pt) }
 }
 
 // A brown framed table.
 //   title: the line above it (title-cell: the same, in a dark cell)
-//   columns: the widths of the columns
+//   columns: the widths of the columns, as a part of the width of the text; 1fr takes what is left
+//   width: the width of all of them together
 //   header: the cells of the top row, if there is one
 //   heights: the height of the rows below it: one length for all, or a list
 //   height: the height of the whole frame; leave it out to fit the rows
 //   narrow: true for a table inside a column of text
+//   tier-size: the size of the :bronze:, :silver:, :golden: and :azure: glyphs in it
 //   Every other cell goes in brackets, row by row; the first cell of a row is its dark label.
-#let game-table(narrow: false, height: auto, ..rows) = table-frame(narrow: narrow, height: height, table-rows(..rows))
+#let game-table(narrow: false, height: auto, tier-size: 12pt, ..rows) = table-frame(narrow: narrow, height: height, tier-size: tier-size, table-rows(..rows))
 
-// A numbered mark in a table, and the note below the table that explains it.
-#let mark(number) = super(typographic: false, size: 8pt, baseline: -4.3pt, number)
-#let marked-note(number, body) = text(size: 9.96pt, [#mark(number) #body])
+// A note for a mark that stands several times in a table: put #mark in the table, and
+// #marked-note[Text of the note] below the table. The note goes to the foot of the page.
+#let raised(body) = super(typographic: false, size: 8pt, baseline: -4.3pt, body)
+#let mark = context raised(str(counter(footnote).get().first() + 1))
+#let marked-note(body) = {
+  show footnote: box(width: 0pt)
+  footnote(body)
+}
 
 // ---------------------------------------------------------------- Front matter
 // The full-page picture on the outside of the book.
-#let cover(picture-file, title: none, subtitle: none) = {
+#let cover(picture-file, title: none, subtitle: none, subtitle-width: 357.2pt) = {
   set page(footer: none, background: plain-paper)
   on-page(picture(picture-file, height: 29.7cm))
   if title != none { on-page(y: 119.6pt, picture(title, width: 357.1pt)) }
-  if subtitle != none { on-page(y: 698.5pt, picture(subtitle, width: 357.2pt)) }
+  if subtitle != none { on-page(y: 698.5pt, picture(subtitle, width: subtitle-width)) }
 }
 
 #let months = (
@@ -471,7 +545,7 @@
   set par(justify: false)
   grid(
     columns: (1fr,) * codes.pos().len(), column-gutter: 1cm, align: center,
-    ..codes.pos().map(((file, body)) => { picture("qr-codes/" + file, width: 121pt); block(above: 7pt, body) }),
+    ..codes.pos().map(((file, body)) => { picture("qr-codes/" + file, width: 121pt); block(above: 2pt, body) }),
   )
 }
 
@@ -484,44 +558,46 @@
   set text(hyphenate: false)
   v(36.8pt)
   picture("images/title.png", width: 6cm)
-  block(above: 10pt, text(font: ("Latin Modern Roman 17", ..book-font), size: 20.66pt, title))
-  block(above: 25pt, text(size: 14.35pt, author))
-  block(above: 19pt, text(size: 14.35pt, today))
+  block(above: 13pt, text(font: ("Latin Modern Roman 17", ..book-font), size: 20.66pt, title))
+  block(above: 27.4pt, text(size: 14.35pt, author))
+  block(above: 19.8pt, text(size: 14.35pt, today))
   let commit = sys.inputs.at("commit", default: none)
-  block(above: 17pt, if commit != none [
+  block(above: 18pt, if commit != none [
     #unreleased #link(repository-url + "/commit/" + commit)[#commit.slice(0, 7)].
   ] else [
     #version #read("/.version").trim()
-    #if license [~#text(font: "CCIcons", size: 14.35pt, if language in ("fr", "de") { "cbea" } else { "cbna" })]
+    #if license [~~#text(font: "CCIcons", size: 14.35pt, tracking: 1.3pt, if language in ("fr", "de") { "cbea" } else { "cbna" })]
   ])
-  block(above: 17.5pt, about)
-  v(12pt)
+  block(above: 17.9pt, about)
+  v(18.4pt)
   qr-codes(("form.png", form), ("discord.png", discord), ("github.png", github))
 }
 
 #let contents-titles = (en: "Contents", pl: "Spis treści", fr: "Table des matières", cs: "Obsah", de: "Inhaltsverzeichnis", ru: "Содержание")
 
 // The table of contents, with a tall picture next to it.
-#let contents(image: none) = {
+// fill: whether the lines move apart to reach the foot of the page.
+#let contents(image: none, fill: false) = {
   place(top + right, box(height: 712.3pt, picture(image, width: 241pt)))
-  show: block.with(width: 241pt)
+  show: block.with(width: 241pt, height: if fill { 690.6pt } else { auto })
+  let room(parts) = if fill { v(parts * 1fr) }
   show outline: set heading(offset: 0)
   show outline.entry: it => {
     let strong = it.level == 1
     let campaign = it.element.at("label", default: none) == <campaign>
-    let dots = box(width: 1fr, repeat(gap: 0.4pt)[.])
-    block(above: if strong { 17.3pt } else { 1.15pt }, below: 0pt, inset: (left: if campaign { 13.5pt } else if strong { 0pt } else { 17.6pt }), link(
+    if strong { v(12pt) + room(5) }
+    room(1)
+    block(above: 0pt, below: 0pt, inset: (left: if campaign { 13.5pt } else if strong { 0pt } else { 17.6pt }), link(
       it.element.location(),
       {
-        set text(weight: if strong { "bold" } else { "regular" })
-        it.element.body + h(2pt)
+        text(weight: if strong { "bold" } else { "regular" }, it.element.body)
         set text(fill: black)
-        dots + box(width: 20pt, align(right, text(weight: "bold", it.page())))
+        box(width: 1fr, repeat[.]) + box(width: 20pt, align(right, text(weight: "bold", it.page())))
       },
     ))
   }
+  set par(justify: false, spacing: 0pt)
   block(above: 0pt, below: 0pt, text(size: 17.22pt, weight: "bold", contents-titles.at(language)))
-  set par(justify: false)
   outline(title: none, depth: 2)
 }
 
@@ -545,6 +621,13 @@
 }
 
 
+// The line above the footnotes, shorter on a page with columns.
+#let footnote-rule = context {
+  let notes = query(footnote).filter(it => it.location().page() == here().page())
+  let in-columns = notes.len() > 0 and column-kind.at(notes.first().location()) == "filled"
+  box(height: 3.4pt, width: 100%, place(top, line(length: if in-columns { 96.4pt } else { 204.1pt }, stroke: 0.4pt)))
+}
+
 #let mission-book(title: none, body) = {
   set document(title: title)
   set page(
@@ -567,24 +650,26 @@
     justification-limits: (tracking: (min: -0.01em, max: 0.01em), spacing: (min: 66%, max: 150%)),
   )
   set block(spacing: gap)
-  set footnote.entry(gap: 0pt, clearance: 8pt, separator: block(below: 4pt, line(length: 204.1pt, stroke: 0.4pt)))
+  set footnote.entry(gap: 0pt, clearance: 5pt, separator: footnote-rule)
   show footnote.entry: it => {
     set text(size: 9.96pt, top-edge: 8.6pt, bottom-edge: -3.36pt)
     set par(leading: 0pt, spacing: 0pt)
-    grid(columns: (10pt, 1fr), mark(numbering(it.note.numbering, ..counter(footnote).at(it.note.location()))), it.note.body)
+    grid(columns: (10pt, 1fr), move(dy: 1pt, raised(numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))), it.note.body)
   }
+  show footnote: it => raised(link(it.location(), text(fill: golden-brown, numbering(it.numbering, ..counter(footnote).at(it.location())))))
 
   set list(
     indent: 11.95pt, body-indent: 5.6pt, spacing: gap,
     marker: (
       box(width: 11.95pt, height: 6pt, place(top, dy: -3pt, image("/assets/layout/listdot.png", width: 11.95pt, height: 12.1pt))),
-      box(width: 6.7pt, height: 6.4pt, place(top, polygon(stroke: 0.5pt, (0.6pt, 0pt), (0.6pt, 6pt), (5.8pt, 3pt)))),
+      box(width: 6.7pt, height: 6.4pt, place(top, polygon(stroke: 0.45pt, (0.6pt, 0.4pt), (0.6pt, 5.7pt), (5.2pt, 3.05pt)))),
     ),
   )
   // Lists inside lists start closer to the text above them.
-  show list: it => { set list(indent: 3.5pt, body-indent: 4pt); it }
+  show list: it => { set list(indent: 3.5pt, body-indent: 5pt); it }
   set enum(indent: 11.95pt, body-indent: 5.6pt, spacing: gap, numbering: "1.")
-  show enum: it => { set enum(indent: 0pt, numbering: "(a)"); it }
+  show list: it => { set enum(indent: 0pt, body-indent: 6pt); it }
+  show enum: it => { set enum(indent: -6.3pt, body-indent: 6pt, numbering: "(a)"); it }
 
   // Lines like  / +1: text  with the bold part standing before the text.
   set terms(separator: h(5pt), indent: 6pt, hanging-indent: 18pt, spacing: gap)
@@ -619,7 +704,19 @@
     show regex("« ?| ?»"): it => if "«" in it.text { "«" + sym.space.nobreak } else { sym.space.nobreak + "»" }
     body
   } else { body }
+  show "LaTeX": box({
+    "L"
+    h(-0.36em)
+    text(size: 0.7em, baseline: -0.29em, "A")
+    h(-0.15em)
+    "T"
+    h(-0.17em)
+    text(baseline: 0.22em, "E")
+    h(-0.125em)
+    "X"
+  })
   show glyph-pattern: it => glyph(it.text.slice(1, -1))
+  show: fit-lines
   show: style-links
   body
 }

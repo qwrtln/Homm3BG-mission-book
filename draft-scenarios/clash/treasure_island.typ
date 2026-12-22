@@ -89,8 +89,4 @@
 
 #backdrop("art/scholar.png", x: 10.5cm, y: 14.85cm, width: 18.9cm, opacity: 7%)
 
-#v(1fr)
-
-#map("TreasureIsland_6p.png", width: 100%, caption: [2+ PLAYER SCENARIO])
-
-#v(1fr)
+#map("TreasureIsland_6p.png", width: 18cm, at: (10.5cm, 14.47cm), caption: [2+ PLAYER SCENARIO])

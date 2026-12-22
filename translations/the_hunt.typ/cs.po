@@ -9,8 +9,7 @@ msgstr ""
 "POT-Creation-Date: 2026-12-22 22:14+0100\n"
 "PO-Revision-Date: 2025-05-04 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
-"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
-"mission-book/clash-scenarios/the_hunt/cs/>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-mission-book/clash-scenarios/the_hunt/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -39,14 +38,24 @@ msgstr "*Autor:* Mateusz MATMOT Motyka"
 #. type: text
 #: clash/the_hunt.typ:12
 #, no-wrap
-msgid "*Source:* #link(\"https://boardgamegeek.com/filepage/277736/clash-scenario-the-hunt-v10\")[BoardGameGeek]"
-msgstr "*Zdroj:* #link(\"https://boardgamegeek.com/filepage/277736/clash-scenario-the-hunt-v10\")[BoardGameGeek]"
+msgid ""
+"*Source:* #link(\"https://boardgamegeek.com/filepage/277736/clash-scenario-"
+"the-hunt-v10\")[BoardGameGeek]"
+msgstr ""
+"*Zdroj:* #link(\"https://boardgamegeek.com/filepage/277736/clash-scenario-"
+"the-hunt-v10\")[BoardGameGeek]"
 
 #. type: text
 #: clash/the_hunt.typ:14
 #, no-wrap
-msgid "_The land quivers under the reign of the fearsome Dragon. The one who dares to slay this monstrous beast shall ascend to the throne, crowned as the rightful ruler of the shattered kingdom._"
-msgstr "_Země se chvěje pod vládou hrůzostrašného Draka. Ten, kdo se odváží zabít toto monstrum, se dostane na trůn, korunován jako právoplatný vládce roztříštěného království._"
+msgid ""
+"_The land quivers under the reign of the fearsome Dragon. The one who dares "
+"to slay this monstrous beast shall ascend to the throne, crowned as the "
+"rightful ruler of the shattered kingdom._"
+msgstr ""
+"_Země se chvěje pod vládou hrůzostrašného Draka. Ten, kdo se odváží zabít "
+"toto monstrum, se dostane na trůn, korunován jako právoplatný vládce "
+"roztříštěného království._"
 
 #. type: text
 #: clash/the_hunt.typ:17
@@ -112,7 +121,9 @@ msgstr "*Budovy ve Městě:* :bronze: Obydlí, Radnice"
 #: clash/the_hunt.typ:35
 #, no-wrap
 msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile"
-msgstr "*Dílky Mapy na ruce:* Každý hráč si vezme 1 náhodný Vzdálený (II--III) Dílek Mapy"
+msgstr ""
+"*Dílky Mapy na ruce:* Každý hráč si vezme 1 náhodný Vzdálený (II--III) Dílek "
+"Mapy"
 
 #. type: text
 #: clash/the_hunt.typ:37
@@ -123,8 +134,11 @@ msgstr "Příprava Mapy"
 #. type: text
 #: clash/the_hunt.typ:39
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout."
-msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
+msgid ""
+"Take the following Map Tiles and arrange them as shown in the Scenario map "
+"layout."
+msgstr ""
+"Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
 
 #. type: text
 #: clash/the_hunt.typ:41
@@ -201,8 +215,12 @@ msgstr "Podmínky Porážky"
 #. type: text
 #: clash/the_hunt.typ:61
 #, no-wrap
-msgid "If the Dragon Boss still lives at the end of the 14th Round, all players lose the Scenario."
-msgstr "Pokud Dračí Boss stále žije na konci 14. Kola, všichni hráči prohrávají Scénář."
+msgid ""
+"If the Dragon Boss still lives at the end of the 14th Round, all players lose"
+" the Scenario."
+msgstr ""
+"Pokud Dračí Boss stále žije na konci 14. Kola, všichni hráči prohrávají "
+"Scénář."
 
 #. type: text
 #: clash/the_hunt.typ:63
@@ -219,8 +237,12 @@ msgstr "*4., 8. a 12. Kolo:*"
 #. type: text
 #: clash/the_hunt.typ:66
 #, no-wrap
-msgid "Remove all Black Cubes from all the Water Wheels, Windmills and Mystical Gardens on the map."
-msgstr "Odstraňte všechny Černé Kostičky ze všech Vodních Kol, Větrných Mlýnů a Mystických Zahrad na mapě."
+msgid ""
+"Remove all Black Cubes from all the Water Wheels, Windmills and Mystical "
+"Gardens on the map."
+msgstr ""
+"Odstraňte všechny Černé Kostičky ze všech Vodních Kol, Větrných Mlýnů a "
+"Mystických Zahrad na mapě."
 
 #. type: text
 #: clash/the_hunt.typ:68
@@ -237,14 +259,25 @@ msgstr "Před začátkem tohoto Scénáře:"
 #. type: text
 #: clash/the_hunt.typ:71
 #, no-wrap
-msgid "Select one of the Dragons from the boss list: Azure Dragon, Crystal Dragon, Rust Dragon, or Faerie Dragon. You can choose randomly by picking one of the four shuffled Statistic Cards: _Attack_ -- Azure, _Defense_ -- Crystal, _Knowledge_ -- Rust, _Power_ -- Faerie."
-msgstr "Vyberte jednoho z Draků ze seznamu bossů: Azurový Drak, Krystalový Drak, Rezavý Drak nebo Pohádkový Drak. Můžete si vybrat náhodně tím, že si vyberete jednu ze čtyř promíchaných Karet Statistik: _Útok_ -- Azurový, _Obrana_ -- Krystalový, _Znalosti_ -- Rezavý, _Síla_ -- Pohádkový."
+msgid ""
+"Select one of the Dragons from the boss list: Azure Dragon, Crystal Dragon, "
+"Rust Dragon, or Faerie Dragon. You can choose randomly by picking one of the "
+"four shuffled Statistic Cards: _Attack_ -- Azure, _Defense_ -- Crystal, "
+"_Knowledge_ -- Rust, _Power_ -- Faerie."
+msgstr ""
+"Vyberte jednoho z Draků ze seznamu bossů: Azurový Drak, Krystalový Drak, "
+"Rezavý Drak nebo Pohádkový Drak. Můžete si vybrat náhodně tím, že si vyberete"
+" jednu ze čtyř promíchaných Karet Statistik: _Útok_ -- Azurový, _Obrana_ -- "
+"Krystalový, _Znalosti_ -- Rezavý, _Síla_ -- Pohádkový."
 
 #. type: text
 #: clash/the_hunt.typ:73
 #, no-wrap
-msgid "Place a Black Cube or a Miniature representing the Dragon in the center of the Center Map Tile."
-msgstr "Položte Černou Kostičku nebo Figurku Draka do středu Středového Dílu Mapy."
+msgid ""
+"Place a Black Cube or a Miniature representing the Dragon in the center of "
+"the Center Map Tile."
+msgstr ""
+"Položte Černou Kostičku nebo Figurku Draka do středu Středového Dílu Mapy."
 
 #. type: text
 #: clash/the_hunt.typ:77
@@ -261,8 +294,13 @@ msgstr "Pouze Hlavní Hrdina může zabít Draka."
 #. type: text
 #: clash/the_hunt.typ:79
 #, no-wrap
-msgid "The final battle with the Dragon occurs at the center Field of the Center Map Tile. Please refer to the encounter rules specified in the rules of the selected Dragon Boss."
-msgstr "Závěrečná bitva s Drakem se odehrává na středovém Poli Středového Dílku mapy. Prosím, odkažte se na pravidla setkání uvedená u vybraného Dračího Bosse."
+msgid ""
+"The final battle with the Dragon occurs at the center Field of the Center Map"
+" Tile. Please refer to the encounter rules specified in the rules of the "
+"selected Dragon Boss."
+msgstr ""
+"Závěrečná bitva s Drakem se odehrává na středovém Poli Středového Dílku mapy."
+" Prosím, odkažte se na pravidla setkání uvedená u vybraného Dračího Bosse."
 
 #. type: text
 #: clash/the_hunt.typ:81
@@ -279,14 +317,22 @@ msgstr "Hrdinové nemohou ustoupit z bitev s Dračím Bossem."
 #. type: text
 #: clash/the_hunt.typ:83
 #, no-wrap
-msgid "When each player Visits an Obelisk, they can choose to roll a Treasure Die or receive 1~:experience:."
-msgstr "Když každý hráč navštíví Obelisk, může si vybrat, zda hodí Kostkou Pokladu nebo získá 1~:experience:."
+msgid ""
+"When each player Visits an Obelisk, they can choose to roll a Treasure Die or"
+" receive 1~:experience:."
+msgstr ""
+"Když každý hráč navštíví Obelisk, může si vybrat, zda hodí Kostkou Pokladu "
+"nebo získá 1~:experience:."
 
 #. type: text
 #: clash/the_hunt.typ:84
 #, no-wrap
-msgid "Players can Visit each Obelisk only once. Afterwards, they must place their Faction Cube on the Field."
-msgstr "Hráči mohou každý Obelisk navštívit pouze jednou. Poté musí na Pole umístit svou Kostičku Frakce."
+msgid ""
+"Players can Visit each Obelisk only once. Afterwards, they must place their "
+"Faction Cube on the Field."
+msgstr ""
+"Hráči mohou každý Obelisk navštívit pouze jednou. Poté musí na Pole umístit "
+"svou Kostičku Frakce."
 
 #. type: text
 #: clash/the_hunt.typ:86
@@ -315,8 +361,18 @@ msgstr "*BOSS: AZUROVÝ DRAK*"
 #. type: text
 #: clash/the_hunt.typ:102
 #, no-wrap
-msgid "_Little is known of the Azure Dragon. It is both rare and mighty, thus few have seen it, and fewer still have survived its attacks. This powerful creature is not much bigger than most dragons, but is said to be capable of enduring prolonged physical attack. It is said those standing face-to-face with an Azure Dragon tend to freeze from pure fear._"
-msgstr "_O Azurovém Drakovi se ví jen velmi málo. Je vzácný a mocný, takže ho vidělo jen pár lidí a ještě méně jich přežilo jeho útoky. Toto mocné stvoření není o moc větší než většina draků, ale říká se, že je schopné vydržet dlouhodobý fyzický útok. Říká se, že ti, kdo stojí tváří v tvář Azurovému Drakovi, mají tendenci zamrznout čistým strachem._"
+msgid ""
+"_Little is known of the Azure Dragon. It is both rare and mighty, thus few "
+"have seen it, and fewer still have survived its attacks. This powerful "
+"creature is not much bigger than most dragons, but is said to be capable of "
+"enduring prolonged physical attack. It is said those standing face-to-face "
+"with an Azure Dragon tend to freeze from pure fear._"
+msgstr ""
+"_O Azurovém Drakovi se ví jen velmi málo. Je vzácný a mocný, takže ho vidělo "
+"jen pár lidí a ještě méně jich přežilo jeho útoky. Toto mocné stvoření není o"
+" moc větší než většina draků, ale říká se, že je schopné vydržet dlouhodobý "
+"fyzický útok. Říká se, že ti, kdo stojí tváří v tvář Azurovému Drakovi, mají "
+"tendenci zamrznout čistým strachem._"
 
 #. type: text
 #: clash/the_hunt.typ:107
@@ -327,8 +383,10 @@ msgstr "*Souboj s Azurovým Drakem:*"
 #. type: text
 #: clash/the_hunt.typ:108
 #, no-wrap
-msgid "Place the Azure Dragon Miniature/Card on the battlefield. Ignore its ability."
-msgstr "Umístěte Figurku/Kartu Azurového Draka na Bojiště. Ignorujte jeho schopnost."
+msgid ""
+"Place the Azure Dragon Miniature/Card on the battlefield. Ignore its ability."
+msgstr ""
+"Umístěte Figurku/Kartu Azurového Draka na Bojiště. Ignorujte jeho schopnost."
 
 #. type: text
 #: clash/the_hunt.typ:110
@@ -346,26 +404,48 @@ msgstr "*Pravidla:*"
 #. type: text
 #: clash/the_hunt.typ:113
 #, no-wrap
-msgid "_Hoarding Tendency:_ At the start of each Turn, randomly choose a Card from the shuffled pile of discarded Artifacts. If the Artifact is:"
-msgstr "_Shromažďovací Tendence:_ Na začátku každého tahu náhodně vyberte Kartu z promíchané hromádky odhozených artefaktů. Pokud je artefakt:"
+msgid ""
+"_Hoarding Tendency:_ At the start of each Turn, randomly choose a Card from "
+"the shuffled pile of discarded Artifacts. If the Artifact is:"
+msgstr ""
+"_Shromažďovací Tendence:_ Na začátku každého tahu náhodně vyberte Kartu z "
+"promíchané hromádky odhozených artefaktů. Pokud je artefakt:"
 
 #. type: text
 #: clash/the_hunt.typ:115
 #, no-wrap
-msgid "A weapon: The Dragon gains one Breath attack that targets three creatures in a row. The Unit directly hit in the middle suffers full damage, while the Units on both sides suffer 3~:damage: less."
-msgstr "Zbraň: Drak získá jeden Dechový útok, který zasáhne tři Jednotky v řadě. Jednotka přímo zasažená uprostřed utrpí plné poškození, zatímco Jednotky po obou stranách utrpí o 3~:damage: méně."
+msgid ""
+"A weapon: The Dragon gains one Breath attack that targets three creatures in "
+"a row. The Unit directly hit in the middle suffers full damage, while the "
+"Units on both sides suffer 3~:damage: less."
+msgstr ""
+"Zbraň: Drak získá jeden Dechový útok, který zasáhne tři Jednotky v řadě. "
+"Jednotka přímo zasažená uprostřed utrpí plné poškození, zatímco Jednotky po "
+"obou stranách utrpí o 3~:damage: méně."
 
 #. type: text
 #: clash/the_hunt.typ:117
 #, no-wrap
-msgid "A piece of armor, shield, or clothing: The Dragon gains 3~:defense:, represented with spare Faction Cubes. Remove them after they have absorbed damage."
-msgstr "Kus brnění, štítu nebo oblečení: Drak získá 3~:defense:, což je znázorněno náhradními Kostičkami Frakce. Odstraňte je poté, co absorbují poškození."
+msgid ""
+"A piece of armor, shield, or clothing: The Dragon gains 3~:defense:, "
+"represented with spare Faction Cubes. Remove them after they have absorbed "
+"damage."
+msgstr ""
+"Kus brnění, štítu nebo oblečení: Drak získá 3~:defense:, což je znázorněno "
+"náhradními Kostičkami Frakce. Odstraňte je poté, co absorbují poškození."
 
 #. type: text
 #: clash/the_hunt.typ:119
 #, no-wrap
-msgid "A trinket: The Azure Dragon roars and summons an ice storm, causing all creatures to freeze in fear. This results in every Unit moving only 1 Field per Round, while the Azure Dragon can fly to any Field on the Combat Board."
-msgstr "Cetka: Azurový Drak zařve a přivolá ledovou bouři, která způsobí, že všechny bytosti zamrznou strachem. To má za následek, že každá Jednotka se pohybuje pouze o 1 Pole za Kolo, zatímco Azurový Drak může letět na jakékoliv Pole na Desce Bojiště."
+msgid ""
+"A trinket: The Azure Dragon roars and summons an ice storm, causing all "
+"creatures to freeze in fear. This results in every Unit moving only 1 Field "
+"per Round, while the Azure Dragon can fly to any Field on the Combat Board."
+msgstr ""
+"Cetka: Azurový Drak zařve a přivolá ledovou bouři, která způsobí, že všechny "
+"bytosti zamrznou strachem. To má za následek, že každá Jednotka se pohybuje "
+"pouze o 1 Pole za Kolo, zatímco Azurový Drak může letět na jakékoliv Pole na "
+"Desce Bojiště."
 
 #. type: text
 #: clash/the_hunt.typ:121
@@ -423,8 +503,16 @@ msgstr "*BOSS: KRYSTALOVÝ DRAK*"
 #. type: text
 #: clash/the_hunt.typ:141
 #, no-wrap
-msgid "_Made entirely from red crystal and brought to life through magical means, the Crystal Dragon is literally semitransparent, lit from the center by its magical heart. Used frequently as a training tool for young dragon slayers, many wizards also create these creatures for the crystal they shed._"
-msgstr "_Krystalový Drak je celý vyroben z červeného krystalu a oživen magickými prostředky. Je doslova poloprůhledný, osvětlený ze středu svým magickým srdcem. Často se používá jako výcvikový nástroj pro mladé zabijáky draků a mnoho kouzelníků také vytváří tato stvoření kvůli krystalu, který vylučují._"
+msgid ""
+"_Made entirely from red crystal and brought to life through magical means, "
+"the Crystal Dragon is literally semitransparent, lit from the center by its "
+"magical heart. Used frequently as a training tool for young dragon slayers, "
+"many wizards also create these creatures for the crystal they shed._"
+msgstr ""
+"_Krystalový Drak je celý vyroben z červeného krystalu a oživen magickými "
+"prostředky. Je doslova poloprůhledný, osvětlený ze středu svým magickým "
+"srdcem. Často se používá jako výcvikový nástroj pro mladé zabijáky draků a "
+"mnoho kouzelníků také vytváří tato stvoření kvůli krystalu, který vylučují._"
 
 #. type: text
 #: clash/the_hunt.typ:144
@@ -435,8 +523,12 @@ msgstr "*Souboj s Krystalovým Drakem:*"
 #. type: text
 #: clash/the_hunt.typ:145
 #, no-wrap
-msgid "Place the Crystal Dragon Miniature/Card on the battlefield. Ignore its ability."
-msgstr "Umístěte Figurku/Kartu Krystalového Draka na bojiště. Ignorujte jeho schopnost."
+msgid ""
+"Place the Crystal Dragon Miniature/Card on the battlefield. Ignore its "
+"ability."
+msgstr ""
+"Umístěte Figurku/Kartu Krystalového Draka na bojiště. Ignorujte jeho "
+"schopnost."
 
 #. type: text
 #: clash/the_hunt.typ:147
@@ -447,14 +539,28 @@ msgstr "Umístěte dva Zlaté Golemy a dva Diamantové Golemy na bojiště."
 #. type: text
 #: clash/the_hunt.typ:150
 #, no-wrap
-msgid "At the start of every battle Round, check if any of the Golems were removed in the previous Round. If so, spawn one new Diamond or Gold Golem (chosen randomly) in the last row of the battlefield."
-msgstr "Na začátku každého Kola Souboje zkontrolujte, zda byli v předchozím Kole odstraněni nějací Golemové. Pokud ano, vyvolejte jednoho nového Diamantového nebo Zlatého Golema (vybraného náhodně) do poslední řady bojiště."
+msgid ""
+"At the start of every battle Round, check if any of the Golems were removed "
+"in the previous Round. If so, spawn one new Diamond or Gold Golem (chosen "
+"randomly) in the last row of the battlefield."
+msgstr ""
+"Na začátku každého Kola Souboje zkontrolujte, zda byli v předchozím Kole "
+"odstraněni nějací Golemové. Pokud ano, vyvolejte jednoho nového Diamantového "
+"nebo Zlatého Golema (vybraného náhodně) do poslední řady bojiště."
 
 #. type: text
 #: clash/the_hunt.typ:152
 #, no-wrap
-msgid "_Golem Devour:_ The Crystal Dragon can consume Golems to regain health. During its Turn, if the Crystal Dragon is adjacent to a Golem, it can choose to consume it, removing a certain amount of :damage: based on the type of Golem consumed:"
-msgstr "_Požírání Golemů:_ Krystalový Drak může žrát Golemy, aby si obnovil zdraví. Během svého tahu, pokud je Krystalový Drak vedle Golema, může se rozhodnout ho sežrat, čímž odstraní určité množství :damage: podle typu sežraného Golema:"
+msgid ""
+"_Golem Devour:_ The Crystal Dragon can consume Golems to regain health. "
+"During its Turn, if the Crystal Dragon is adjacent to a Golem, it can choose "
+"to consume it, removing a certain amount of :damage: based on the type of "
+"Golem consumed:"
+msgstr ""
+"_Požírání Golemů:_ Krystalový Drak může žrát Golemy, aby si obnovil zdraví. "
+"Během svého tahu, pokud je Krystalový Drak vedle Golema, může se rozhodnout "
+"ho sežrat, čímž odstraní určité množství :damage: podle typu sežraného "
+"Golema:"
 
 #. type: text
 #: clash/the_hunt.typ:154
@@ -472,13 +578,21 @@ msgstr "Diamantový Golem: Odstraňte 4~:damage:."
 #: clash/the_hunt.typ:157
 #, no-wrap
 msgid "*Note:* The Crystal Dragon can only consume one Golem per Turn."
-msgstr "*Poznámka:* Krystalový Drak může během svého tahu sežrat pouze jednoho Golema."
+msgstr ""
+"*Poznámka:* Krystalový Drak může během svého tahu sežrat pouze jednoho "
+"Golema."
 
 #. type: text
 #: clash/the_hunt.typ:158
 #, no-wrap
-msgid "Golem Abilities: Gold and Diamond Golems do not possess any additional abilities beyond those specified on their Cards. They primarily serve as fodder for the Crystal Dragon's health regeneration."
-msgstr "Schopnosti Golemů: Zlatí a Diamantoví Golemové nemají žádné další schopnosti nad rámec těch, které jsou uvedeny na jejich kartách. Slouží především jako potrava pro regeneraci zdraví Krystalového Draka."
+msgid ""
+"Golem Abilities: Gold and Diamond Golems do not possess any additional "
+"abilities beyond those specified on their Cards. They primarily serve as "
+"fodder for the Crystal Dragon's health regeneration."
+msgstr ""
+"Schopnosti Golemů: Zlatí a Diamantoví Golemové nemají žádné další schopnosti "
+"nad rámec těch, které jsou uvedeny na jejich kartách. Slouží především jako "
+"potrava pro regeneraci zdraví Krystalového Draka."
 
 #. type: text
 #: clash/the_hunt.typ:160
@@ -495,8 +609,12 @@ msgstr ":hp: 26 \\ +1 Odvetný útok"
 #. type: text
 #: clash/the_hunt.typ:174
 #, no-wrap
-msgid ":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by consuming Golems"
-msgstr ":hp: 32 \\ +1 Odvetný útok \\ Odstraňte dalších 2~:damage-yellow: sežráním Golemů"
+msgid ""
+":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by consuming"
+" Golems"
+msgstr ""
+":hp: 32 \\ +1 Odvetný útok \\ Odstraňte dalších 2~:damage-yellow: sežráním "
+"Golemů"
 
 #. type: text
 #: clash/the_hunt.typ:180
@@ -507,8 +625,16 @@ msgstr "*BOSS: REZAVÝ DRAK #text(size: 8pt)[VYŽADUJE ROZŠÍŘENÍ PEVNOST]*"
 #. type: text
 #: clash/the_hunt.typ:182
 #, no-wrap
-msgid "_Rust Dragons are known to hunt Gorgons, and live and feed in sulfur mines. With this appetite, Rust Dragons spew a concentrated acid as their primary attack. This acid is capable of eating through the strongest armor, lowering the defense of its target while inflicting further damage._"
-msgstr "_Rezaví Draci jsou známí tím, že loví Gorgony a žijí a krmí se v sirných dolech. S tímto apetitem Rezaví Draci jako svůj hlavní útok vypouštějí koncentrovanou kyselinu. Tato kyselina je schopna prokousat se nejsilnějším brněním, snížit obranu svého cíle a zároveň způsobit další poškození._"
+msgid ""
+"_Rust Dragons are known to hunt Gorgons, and live and feed in sulfur mines. "
+"With this appetite, Rust Dragons spew a concentrated acid as their primary "
+"attack. This acid is capable of eating through the strongest armor, lowering "
+"the defense of its target while inflicting further damage._"
+msgstr ""
+"_Rezaví Draci jsou známí tím, že loví Gorgony a žijí a krmí se v sirných "
+"dolech. S tímto apetitem Rezaví Draci jako svůj hlavní útok vypouštějí "
+"koncentrovanou kyselinu. Tato kyselina je schopna prokousat se nejsilnějším "
+"brněním, snížit obranu svého cíle a zároveň způsobit další poškození._"
 
 #. type: text
 #: clash/the_hunt.typ:186
@@ -519,8 +645,10 @@ msgstr "*Souboj s Rezavým Drakem:*"
 #. type: text
 #: clash/the_hunt.typ:187
 #, no-wrap
-msgid "Place the Rust Dragon Miniature/Card on the battlefield. Ignore its ability."
-msgstr "Umístěte Figurku/Kartu Rezavého Draka na bojiště. Ignorujte jeho schopnost."
+msgid ""
+"Place the Rust Dragon Miniature/Card on the battlefield. Ignore its ability."
+msgstr ""
+"Umístěte Figurku/Kartu Rezavého Draka na bojiště. Ignorujte jeho schopnost."
 
 #. type: text
 #: clash/the_hunt.typ:189
@@ -537,26 +665,50 @@ msgstr "Rezavý Drak je imunní vůči bežným Kouzlům."
 #. type: text
 #: clash/the_hunt.typ:193
 #, no-wrap
-msgid "_Corrosive Vomit:_ The Rust Dragon has a powerful crowd control ability that allows it to spew four pools of sulfuric acid onto the battlefield _at the beginning_ of each Combat Round. Use M&M Deck Cards placed face down to mark their locations."
-msgstr "_Korozivní Zvratky:_ Rezavý Drak má mocnou schopnost kontroly davu, která mu umožňuje vypustit čtyři kaluže sirné kyseliny na bojiště _na začátku_ každého Kola Souboje. Použijte Karty Balíčku M&M umístěné lícem dolů k označení jejich poloh."
+msgid ""
+"_Corrosive Vomit:_ The Rust Dragon has a powerful crowd control ability that "
+"allows it to spew four pools of sulfuric acid onto the battlefield _at the "
+"beginning_ of each Combat Round. Use M&M Deck Cards placed face down to mark "
+"their locations."
+msgstr ""
+"_Korozivní Zvratky:_ Rezavý Drak má mocnou schopnost kontroly davu, která mu "
+"umožňuje vypustit čtyři kaluže sirné kyseliny na bojiště _na začátku_ každého"
+" Kola Souboje. Použijte Karty Balíčku M&M umístěné lícem dolů k označení "
+"jejich poloh."
 
 #. type: text
 #: clash/the_hunt.typ:195
 #, no-wrap
-msgid "The Rust Dragon cannot place pools on the same Fields as in the previous Round. Mark the Fields with spare Faction Cubes to indicate where the pools were located."
-msgstr "Rezavý Drak nemůže umístit kaluže na stejná Pole jako v předchozím Kole. Označte Pole náhradními Kostičkami Frakce, abyste označili, kde byly kaluže umístěny."
+msgid ""
+"The Rust Dragon cannot place pools on the same Fields as in the previous "
+"Round. Mark the Fields with spare Faction Cubes to indicate where the pools "
+"were located."
+msgstr ""
+"Rezavý Drak nemůže umístit kaluže na stejná Pole jako v předchozím Kole. "
+"Označte Pole náhradními Kostičkami Frakce, abyste označili, kde byly kaluže "
+"umístěny."
 
 #. type: text
 #: clash/the_hunt.typ:197
 #, no-wrap
-msgid "The pools of sulfuric acid block battlefield Fields and impede movement for one Round only. They serve as Obstacles for both players and the Dragon."
-msgstr "Kaluže sirné kyseliny blokují Pole bojiště a brání pohybu pouze na jedno Kolo. Slouží jako překážky jak pro hráče, tak pro Draka."
+msgid ""
+"The pools of sulfuric acid block battlefield Fields and impede movement for "
+"one Round only. They serve as Obstacles for both players and the Dragon."
+msgstr ""
+"Kaluže sirné kyseliny blokují Pole bojiště a brání pohybu pouze na jedno "
+"Kolo. Slouží jako překážky jak pro hráče, tak pro Draka."
 
 #. type: text
 #: clash/the_hunt.typ:199
 #, no-wrap
-msgid "The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to indicate this effect. Corrosion stacks up to -4~:defense:."
-msgstr "Pasivní schopnost Rezavého Draka, _Koroze_, snižuje brnění nepřátelské Jednotky o 2 při každém útoku. Na Kartu Jednotky umístěte náhradní Kostičku Frakce, abyste označili tento efekt. Koroze se kumuluje až do -4~:defense:."
+msgid ""
+"The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's "
+"armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to"
+" indicate this effect. Corrosion stacks up to -4~:defense:."
+msgstr ""
+"Pasivní schopnost Rezavého Draka, _Koroze_, snižuje brnění nepřátelské "
+"Jednotky o 2 při každém útoku. Na Kartu Jednotky umístěte náhradní Kostičku "
+"Frakce, abyste označili tento efekt. Koroze se kumuluje až do -4~:defense:."
 
 #. type: text
 #: clash/the_hunt.typ:214
@@ -573,8 +725,19 @@ msgstr "*BOSS: POHÁDKOVÝ DRAK #text(size: 8pt)[VYŽADUJE ROZŠÍŘENÍ BAŠTA]
 #. type: text
 #: clash/the_hunt.typ:222
 #, no-wrap
-msgid "_Faerie Dragons are deceptively cute, but in truth, are mischievous tricksters. Little is known about these notorious troublemakers. What is known is found more in storybooks than magical tomes. Some say they are invisible. Some say they can cast spells. Some say Magic Mirror is one of their natural defensive traits._"
-msgstr "_Pohádkoví Draci jsou klamně roztomilí, ale ve skutečnosti jsou to zlomyslní šprýmaři. O těchto proslulých výtržnících je známo jen málo. To, co je známo, se nachází spíše v pohádkových knížkách než v magických spisech. Někteří říkají, že jsou neviditelní. Někteří říkají, že umí sesílat kouzla. Někteří říkají, že Zrcadlo kouzel je jednou z jejich přirozených obranných vlastností._"
+msgid ""
+"_Faerie Dragons are deceptively cute, but in truth, are mischievous "
+"tricksters. Little is known about these notorious troublemakers. What is "
+"known is found more in storybooks than magical tomes. Some say they are "
+"invisible. Some say they can cast spells. Some say Magic Mirror is one of "
+"their natural defensive traits._"
+msgstr ""
+"_Pohádkoví Draci jsou klamně roztomilí, ale ve skutečnosti jsou to zlomyslní "
+"šprýmaři. O těchto proslulých výtržnících je známo jen málo. To, co je známo,"
+" se nachází spíše v pohádkových knížkách než v magických spisech. Někteří "
+"říkají, že jsou neviditelní. Někteří říkají, že umí sesílat kouzla. Někteří "
+"říkají, že Zrcadlo kouzel je jednou z jejich přirozených obranných "
+"vlastností._"
 
 #. type: text
 #: clash/the_hunt.typ:229
@@ -586,13 +749,19 @@ msgstr "*Souboj s Pohádkovým Drakem:*"
 #: clash/the_hunt.typ:230
 #, no-wrap
 msgid "Place 2 Faerie Dragon Cards on the battlefield. Ignore their abilities."
-msgstr "Umístěte 2 Karty Pohádkového Draka na bojiště. Ignorujte jejich schopnosti."
+msgstr ""
+"Umístěte 2 Karty Pohádkového Draka na bojiště. Ignorujte jejich schopnosti."
 
 #. type: text
 #: clash/the_hunt.typ:232
 #, no-wrap
-msgid "Place 1 Dendroid Card from the :silver: Neutral Units Deck onto the battlefield, and place 3 additional Cards face down to represent the other 3 Dendroids."
-msgstr "Umístěte 1 Kartu Dendroida z :silver: Balíčku neutrálních Jednotek na bojiště a umístěte 3 další Karty lícem dolů, aby představovaly další 3 Dendroidy."
+msgid ""
+"Place 1 Dendroid Card from the :silver: Neutral Units Deck onto the "
+"battlefield, and place 3 additional Cards face down to represent the other 3 "
+"Dendroids."
+msgstr ""
+"Umístěte 1 Kartu Dendroida z :silver: Balíčku neutrálních Jednotek na bojiště"
+" a umístěte 3 další Karty lícem dolů, aby představovaly další 3 Dendroidy."
 
 #. type: text
 #: clash/the_hunt.typ:235
@@ -627,20 +796,44 @@ msgstr "Druhé Kouzlo je _Léčení_."
 #. type: text
 #: clash/the_hunt.typ:240
 #, no-wrap
-msgid "For the third Spell, the Faerie Dragon randomly picks an expert Spell from the Spell Deck, excluding Map :map: Spells. If a Map :map: Spell is picked, draw another Spell."
-msgstr "Pro třetí Kouzlo Pohádkový Drak náhodně vybere Pokročilé Kouzlo z Balíčku Kouzel, s výjimkou Kouzel Mapa :map:. Pokud je vybráno Kouzlo Mapa :map:, vytáhněte další Kouzlo."
+msgid ""
+"For the third Spell, the Faerie Dragon randomly picks an expert Spell from "
+"the Spell Deck, excluding Map :map: Spells. If a Map :map: Spell is picked, "
+"draw another Spell."
+msgstr ""
+"Pro třetí Kouzlo Pohádkový Drak náhodně vybere Pokročilé Kouzlo z Balíčku "
+"Kouzel, s výjimkou Kouzel Mapa :map:. Pokud je vybráno Kouzlo Mapa :map:, "
+"vytáhněte další Kouzlo."
 
 #. type: text
 #: clash/the_hunt.typ:242
 #, no-wrap
-msgid "_Trickster:_ In the first Round of the battle, the first targeted Faerie Dragon is a mere mirage. It inflicts damage, but disappears from the battlefield when hit by an enemy."
-msgstr "_Šprýmař:_ V prvním Kole bitvy je první zacílený Pohádkový Drak pouhým Přeludem. Způsobuje poškození, ale zmizí z bojiště, když je zasažen nepřítelem."
+msgid ""
+"_Trickster:_ In the first Round of the battle, the first targeted Faerie "
+"Dragon is a mere mirage. It inflicts damage, but disappears from the "
+"battlefield when hit by an enemy."
+msgstr ""
+"_Šprýmař:_ V prvním Kole bitvy je první zacílený Pohádkový Drak pouhým "
+"Přeludem. Způsobuje poškození, ale zmizí z bojiště, když je zasažen "
+"nepřítelem."
 
 #. type: text
 #: clash/the_hunt.typ:244
 #, no-wrap
-msgid "Dendroids' Ability: Each Dendroid holds a key to the Faerie Dragon's power. After the second Dendroid dies, start removing one Spell from the Faerie Dragon's spellbook, beginning with the third Spell. Decrease the dragon's Spell Empowerment :empower: by one (starting from its maximum) upon vanquishing the 2nd, 3rd, and 4th Dendroids. When there are no Dendroids left, the dragon loses the ability to cast Spells."
-msgstr "Schopnost Dendroidů: Každý Dendroid drží klíč k síle Pohádkového Draka. Po smrti 2. Dendroida začněte odebírat jedno Kouzlo z Knihy Kouzel Pohádkového Draka, počínaje třetím Kouzlem. Snižte posílení Kouzel draka :empower: o 1 (počínaje maximálním) po poražení 2., 3. a 4. Dendroida. Po zabití všech Dendroidů ztratí drak schopnost sesílat Kouzla."
+msgid ""
+"Dendroids' Ability: Each Dendroid holds a key to the Faerie Dragon's power. "
+"After the second Dendroid dies, start removing one Spell from the Faerie "
+"Dragon's spellbook, beginning with the third Spell. Decrease the dragon's "
+"Spell Empowerment :empower: by one (starting from its maximum) upon "
+"vanquishing the #plain(\"2nd\"), #plain(\"3rd\"), and #plain(\"4th\") "
+"Dendroids. When there are no Dendroids left, the dragon loses the ability to "
+"cast Spells."
+msgstr ""
+"Schopnost Dendroidů: Každý Dendroid drží klíč k síle Pohádkového Draka. Po "
+"smrti 2. Dendroida začněte odebírat jedno Kouzlo z Knihy Kouzel Pohádkového "
+"Draka, počínaje třetím Kouzlem. Snižte posílení Kouzel draka :empower: o 1 "
+"(počínaje maximálním) po poražení 2., 3. a 4. Dendroida. Po zabití všech "
+"Dendroidů ztratí drak schopnost sesílat Kouzla."
 
 #. type: text
 #: clash/the_hunt.typ:258

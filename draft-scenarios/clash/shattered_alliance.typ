@@ -97,4 +97,6 @@
   #v(1fr)
 
   #map("shattered_alliance_alt-6p.png", width: 105%, caption: [ALTERNATIVE MAP LAYOUT])
+
+  #v(1fr)
 ]

@@ -159,6 +159,8 @@
 
   == The Story
 
+  #v(15pt)
+
   #on-page(x: 15.9cm, y: 17.27cm, picture("art/efreet.jpg", width: 7.23cm))
 
   *Introduction*

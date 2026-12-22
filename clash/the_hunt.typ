@@ -99,15 +99,21 @@
 #beside("art/azure_dragon.jpg", width: 5.92cm)[
   *BOSS: AZURE DRAGON*
 
+  #v(6pt)
+
   _Little is known of the Azure Dragon.
   It is both rare and mighty, thus few have seen it, and fewer still have survived its attacks.
   This powerful creature is not much bigger than most dragons, but is said to be capable of enduring prolonged physical attack.
   It is said those standing face-to-face with an Azure Dragon tend to freeze from pure fear._
 
+  #v(6pt)
+
   *Fighting the Azure Dragon:*
   + Place the Azure Dragon Miniature/Card on the battlefield.
     Ignore its ability.
   + Prepare a pile of discarded Artifacts and shuffle it.
+
+  #v(6pt)
 
   *Rules:*
   - _Hoarding Tendency:_ At the start of each Turn, randomly choose a Card from the shuffled pile of discarded Artifacts.
@@ -122,29 +128,35 @@
   - Buffs and enhancements cast on player's Units remain effective.
 ]
 
-#v(8pt)
+#v(18pt)
 
-#game-table(
+#pad(bottom: -12pt, game-table(
   height: 4.59cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
   heights: 1.8cm,
   dark-column: false,
   [No additional \ changes], [:hp: 22], [:hp: 30], [:hp: 40 \ +2~:attack-yellow: \ +2~:defense-yellow:],
-)
+))
 
 #pagebreak()
 
 #beside("art/crystal_dragon.jpg", width: 5.92cm)[
   *BOSS: CRYSTAL DRAGON*
 
+  #v(6pt)
+
   _Made entirely from red crystal and brought to life through magical means, the Crystal Dragon is literally semitransparent, lit from the center by its magical heart.
   Used frequently as a training tool for young dragon slayers, many wizards also create these creatures for the crystal they shed._
+
+  #v(6pt)
 
   *Fighting the Crystal Dragon:*
   + Place the Crystal Dragon Miniature/Card on the battlefield.
     Ignore its ability.
   + Place two Gold Golems and two Diamond Golems on the battlefield.
+
+  #v(6pt)
 
   *Rules:*
   - At the start of every battle Round, check if any of the Golems were removed in the previous Round.
@@ -160,9 +172,9 @@
   - The Crystal Dragon _retaliates twice_ per battle Round.
 ]
 
-#v(8pt)
+#v(18.5pt)
 
-#game-table(
+#pad(bottom: -12pt, game-table(
   height: 5.61cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
@@ -172,21 +184,27 @@
     [:hp: 22],
     [:hp: 26 \ +1 Retaliation],
     [:hp: 32 \ +1 Retaliation \ Remove additional 2~:damage-yellow: by consuming Golems],
-)
+))
 
 #pagebreak()
 
 #beside("art/rust_dragon.jpg", width: 5.92cm)[
   *BOSS: RUST DRAGON #text(size: 8pt)[REQUIRES FORTRESS EXPANSION]*
 
+  #v(6pt)
+
   _Rust Dragons are known to hunt Gorgons, and live and feed in sulfur mines.
   With this appetite, Rust Dragons spew a concentrated acid as their primary attack.
   This acid is capable of eating through the strongest armor, lowering the defense of its target while inflicting further damage._
+
+  #v(6pt)
 
   *Fighting the Rust Dragon:*
   + Place the Rust Dragon Miniature/Card on the battlefield.
     Ignore its ability.
   + Prepare four spare M&M Deck Cards to mark pools of acid.
+
+  #v(6pt)
 
   *Rules:*
   - The Rust Dragon is immune to basic Spells.
@@ -205,19 +223,21 @@
 
 #v(8pt)
 
-#game-table(
+#pad(bottom: -12pt, game-table(
   height: 5.1cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
   heights: 2.5cm,
   dark-column: false,
   [No additional \ changes], [:hp: 20], [:hp: 32], [:hp: 40 \ +1 to Corrosion armor decrease],
-)
+))
 
 #pagebreak()
 
-#beside("art/faerie_dragon.jpg", width: 5.92cm)[
+#beside("art/faerie_dragon.jpg", width: 5.54cm)[
   *BOSS: FAERIE DRAGON #text(size: 8pt)[REQUIRES RAMPART EXPANSION]*
+
+  #v(6pt)
 
   _Faerie Dragons are deceptively cute, but in truth, are mischievous tricksters.
   Little is known about these notorious troublemakers.
@@ -226,10 +246,14 @@
   Some say they can cast spells.
   Some say Magic Mirror is one of their natural defensive traits._
 
+  #v(6pt)
+
   *Fighting the Faerie Dragon:*
   + Place 2 Faerie Dragon Cards on the battlefield.
     Ignore their abilities.
   + Place 1 Dendroid Card from the :silver: Neutral Units Deck onto the battlefield, and place 3 additional Cards face down to represent the other 3 Dendroids.
+
+  #v(6pt)
 
   *Rules:*
   - The Faerie Dragon is immune to basic Spells.
@@ -243,17 +267,17 @@
     It inflicts damage, but disappears from the battlefield when hit by an enemy.
   - Dendroids' Ability: Each Dendroid holds a key to the Faerie Dragon's power.
     After the second Dendroid dies, start removing one Spell from the Faerie Dragon's spellbook, beginning with the third Spell.
-    Decrease the dragon's Spell Empowerment :empower: by one (starting from its maximum) upon vanquishing the 2nd, 3rd, and 4th Dendroids.
+    Decrease the dragon's Spell Empowerment :empower: by one (starting from its maximum) upon vanquishing the #plain("2nd"), #plain("3rd"), and #plain("4th") Dendroids.
     When there are no Dendroids left, the dragon loses the ability to cast Spells.
 ]
 
-#v(8pt)
+#v(15.5pt)
 
-#game-table(
+#pad(bottom: -12pt, game-table(
   height: 4.08cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
   heights: 1.6cm,
   dark-column: false,
   [No additional \ changes], [:hp: 18], [:hp: 26], [:hp: 32 \ +1 Mirage],
-)
+))

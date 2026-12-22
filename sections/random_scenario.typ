@@ -51,6 +51,7 @@
     title: [Central Map Tile(s)],
     narrow: true,
     height: 9.68cm,
+    width: 99%,
     columns: (1.7em, 1fr, 1fr, 1fr),
     header: ([], [Free-for-All], [King of the Hill], [Capture the Grail]),
     header-height: 1.4cm,
@@ -93,6 +94,7 @@ Choose your *starting conditions* and *Town strength*.
   height: 13.76cm,
   table-rows(
     title: [Starting Conditions],
+    width: 99%,
     columns: (12%, 1fr, 1fr, 1fr),
     header: ([], [Stingy], [Fair], [Generous]),
     heights: (1.8cm, 1.4cm),
@@ -108,6 +110,7 @@ Choose your *starting conditions* and *Town strength*.
   ),
   table-rows(
     title: [Town Strength],
+    width: 99%,
     columns: (12%, 1fr, 1fr, 1fr),
     header: ([], [Settlement], [City], [Capitol]),
     heights: (1.4cm, 2.0cm),

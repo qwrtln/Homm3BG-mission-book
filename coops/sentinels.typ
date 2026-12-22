@@ -128,21 +128,21 @@
   [Easy],
     [:bronze::silver::silver::silver::golden:],
     [:silver::silver::silver::golden::golden:],
-    [:silver::silver::golden::azure:#mark[1] \ (2:bronze:, 4:silver:, 3:golden:, 1:azure:)],
+    [:silver::silver::golden::azure:#mark \ (2:bronze:, 4:silver:, 3:golden:, 1:azure:)],
   [Normal],
     [:silver::silver::silver::golden::golden:],
     [:silver::silver::silver::golden::azure:],
-    [:golden::golden::golden::azure:#mark[1] \ (2:silver:, 7:golden:, 1:azure:)],
+    [:golden::golden::golden::azure:#mark \ (2:silver:, 7:golden:, 1:azure:)],
   [Hard],
     [:silver::silver::golden::golden::golden:],
     [:silver::silver::golden::golden::azure:],
-    [:golden::golden::azure::azure:#mark[1] \ (2:silver:, 6:golden:, 2:azure:)],
+    [:golden::golden::azure::azure:#mark \ (2:silver:, 6:golden:, 2:azure:)],
   [Impossible],
     [:silver::golden::golden::golden::golden:],
     [:golden::golden::golden::golden::azure:],
-    [:golden::azure::azure::azure:#mark[1] \ (7:golden:, 3:azure:)],
+    [:golden::azure::azure::azure:#mark \ (7:golden:, 3:azure:)],
 )
 
 #v(1fr)
 
-#marked-note[1][Always 1 Unit of Azure Dragons (starting Units of Boss Army). The rest is random.]
+#marked-note[Always 1 Unit of Azure Dragons (starting Units of Boss Army). The rest is random.]

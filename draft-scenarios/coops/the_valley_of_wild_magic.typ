@@ -80,7 +80,7 @@
   - Combat on an Obelisk Field is fought against 1~:azure: Unit, plus 1 additional :azure: Unit for every Black Cube already placed on that Field.
   - Combat on an Obelisk Field can be fought multiple times.
   - After winning Combat on an Obelisk Field, place a Black Cube on that Field, then move the Hero back to the last Field they visited before the Combat.
-  - If Combat on an Obelisk Field would have 6 or more Units, replace every Unit above the 5th with an Initiative Stack Token.
+  - If Combat on an Obelisk Field would have 6 or more Units, replace every Unit above the #plain("5th") with an Initiative Stack Token.
   - Extending Combat on an Obelisk Field does not require :movement:, but the Hero loses all remaining :movement: after the Combat ends.
   - Winning Combat on an Obelisk Field rewards 1~:experience: and 1 Gem for every Unit and Stack Token defeated.
 
@@ -97,8 +97,10 @@
     title: [Difficulty Settings],
     narrow: true,
     height: 11.21cm,
+    width: 93%,
     columns: (30%, 1fr),
     header: ([Difficulty], [Scenario Changes]),
+    header-height: 1.6cm,
     heights: (1.6cm, 1.6cm, 2.2cm, 1.8cm),
     [Easy], [Obelisk Fights have :golden: Units instead of :azure: Units.],
     [Normal], [No Change.],

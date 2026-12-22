@@ -88,8 +88,4 @@
 
 #backdrop("art/meteor_shower.png", x: 9.23cm, y: 16.96cm, width: 23.1cm, opacity: 7%)
 
-#v(1fr)
-
-#map("dragnarok.png", width: 75%)
-
-#v(1fr)
+#map("dragnarok.png", width: 13.5cm, at: (10.43cm, 18.2cm))

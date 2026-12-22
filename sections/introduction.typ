@@ -90,5 +90,7 @@
 
   #v(1fr)
 
-  #align(center, picture("art/hourglass.png", width: 90%, opacity: 20%))
+  #align(right, picture("art/hourglass.png", width: 90%, opacity: 20%))
+
+  #v(1fr)
 ]

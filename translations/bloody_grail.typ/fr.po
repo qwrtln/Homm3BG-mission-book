@@ -38,14 +38,26 @@ msgstr "*Auteur :* Re4XN"
 #. type: text
 #: clash/bloody_grail.typ:12
 #, no-wrap
-msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1239631918643941509\")[Archon Studios Discord]"
-msgstr "*Source:* #link(\"https://discord.com/channels/740870068178649108/1239631918643941509\")[Archon Studios Discord]"
+msgid ""
+"*Source:* "
+"#link(\"https://discord.com/channels/740870068178649108/1239631918643941509\")[Archon"
+" Studios Discord]"
+msgstr ""
+"*Source:* "
+"#link(\"https://discord.com/channels/740870068178649108/1239631918643941509\")[Archon"
+" Studios Discord]"
 
 #. type: text
 #: clash/bloody_grail.typ:14
 #, no-wrap
-msgid "_A lady clad in dark robes visits you in your dreams, offering you a golden chalice filled with blood-red wine. Waking up in a cold sweat, you decide to embark on a quest to find this unholy artifact._"
-msgstr "_Une Dame de noir vêtue vous rend visite en rêve, vous offrant un calice d'or rempli d'un vin rouge sang. Après un réveil en sueur, vous décidez de vous embarquer dans la quête de cet artefact impie._"
+msgid ""
+"_A lady clad in dark robes visits you in your dreams, offering you a golden "
+"chalice filled with blood-red wine. Waking up in a cold sweat, you decide to "
+"embark on a quest to find this unholy artifact._"
+msgstr ""
+"_Une Dame de noir vêtue vous rend visite en rêve, vous offrant un calice d'or"
+" rempli d'un vin rouge sang. Après un réveil en sueur, vous décidez de vous "
+"embarquer dans la quête de cet artefact impie._"
 
 #. type: text
 #: clash/bloody_grail.typ:16
@@ -75,7 +87,8 @@ msgstr "*Nombre de Joueurs :* 2 ou 4"
 #: clash/bloody_grail.typ:24
 #, no-wrap
 msgid "*Starting Resources:* 13~:gold:, 2~:building_materials:, 1~:valuables:"
-msgstr "*Ressources de Départ :* 13~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr ""
+"*Ressources de Départ :* 13~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
 #: clash/bloody_grail.typ:26
@@ -110,8 +123,12 @@ msgstr "*Bâtiments de Départ:* Demeure :bronze:"
 #. type: text
 #: clash/bloody_grail.typ:34
 #, no-wrap
-msgid "*Map Tile Pool:* Each player takes 2 random Far (II--III) Map Tiles, one of which must contain a Settlement"
-msgstr "*Réserve de Tuiles:* Chaque Joueur prend au hasard 2 Tuiles Lointaines (II--III), une doit contenir une Enclave"
+msgid ""
+"*Map Tile Pool:* Each player takes 2 random Far (II--III) Map Tiles, one of "
+"which must contain a Settlement"
+msgstr ""
+"*Réserve de Tuiles:* Chaque Joueur prend au hasard 2 Tuiles Lointaines (II--"
+"III), une doit contenir une Enclave"
 
 #. type: text
 #: clash/bloody_grail.typ:36
@@ -122,8 +139,12 @@ msgstr "Préparation du Plateau"
 #. type: text
 #: clash/bloody_grail.typ:38
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
-msgstr "Prenez les Tuiles suivantes et placez-les comme indiqué dans les images de la Préparation du Plateau:"
+msgid ""
+"Take the following Map Tiles and arrange them as shown in the Scenario map "
+"layout:"
+msgstr ""
+"Prenez les Tuiles suivantes et placez-les comme indiqué dans les images de la"
+" Préparation du Plateau:"
 
 #. type: text
 #: clash/bloody_grail.typ:40
@@ -182,8 +203,14 @@ msgstr "8 × Tuiles Lointaines (II--III), dont 4 avec une Enclave"
 #. type: text
 #: clash/bloody_grail.typ:52
 #, no-wrap
-msgid "*NOTE:* Before placing the Near Tiles, separate them into 2 piles (with and without an Obelisk). Place them alternately so that the Tiles with an Obelisk are not placed adjacent to each other."
-msgstr "*NOTE:* Avant de placer les Tuiles Proches, séparez-les en 2 piles (avec et sans Obélisque). Placez-les alternativement pour que deux Tuiles Obélisques ne soient jamais adjacentes."
+msgid ""
+"*NOTE:* Before placing the Near Tiles, separate them into 2 piles (with and "
+"without an Obelisk). Place them alternately so that the Tiles with an Obelisk"
+" are not placed adjacent to each other."
+msgstr ""
+"*NOTE:* Avant de placer les Tuiles Proches, séparez-les en 2 piles (avec et "
+"sans Obélisque). Placez-les alternativement pour que deux Tuiles Obélisques "
+"ne soient jamais adjacentes."
 
 #. type: text
 #: clash/bloody_grail.typ:54
@@ -194,8 +221,12 @@ msgstr "Conditions de Victoire"
 #. type: text
 #: clash/bloody_grail.typ:56
 #, no-wrap
-msgid "To win the Scenario, a Hero must obtain the Grail Token and bring it to their Faction Town."
-msgstr "Pour gagner, un Héros doit obtenir le Jeton Graal et le transporter dans sa Ville de Faction."
+msgid ""
+"To win the Scenario, a Hero must obtain the Grail Token and bring it to their"
+" Faction Town."
+msgstr ""
+"Pour gagner, un Héros doit obtenir le Jeton Graal et le transporter dans sa "
+"Ville de Faction."
 
 #. type: text
 #: clash/bloody_grail.typ:58
@@ -206,14 +237,24 @@ msgstr "Conditions de Défaite"
 #. type: text
 #: clash/bloody_grail.typ:60
 #, no-wrap
-msgid "If the Grail is not obtained at least once by the end of the 13th Round, the game ends, and all players lose the Scenario."
-msgstr "Si le Graal n'a pas été obtenu au moins une fois à la fin de la Manche 13, la partie prend fin et tous les Joueurs perdent le Scénario."
+msgid ""
+"If the Grail is not obtained at least once by the end of the 13th Round, the "
+"game ends, and all players lose the Scenario."
+msgstr ""
+"Si le Graal n'a pas été obtenu au moins une fois à la fin de la Manche 13, la"
+" partie prend fin et tous les Joueurs perdent le Scénario."
 
 #. type: text
 #: clash/bloody_grail.typ:62
 #, no-wrap
-msgid "If the Grail Token has been obtained, the players gain additional time (until the end of the 16th Round) to bring the Grail to their Faction's Town. Otherwise, all players lose the Scenario."
-msgstr "Si le Graal est obtenu, les Joueurs obtiennent des Manches supplémentaires (jusqu'à la Manche 16) pour apporter le Graal dans leur Ville de Faction. Sinon tous les Joueurs perdent le Scénario."
+msgid ""
+"If the Grail Token has been obtained, the players gain additional time (until"
+" the end of the 16th Round) to bring the Grail to their Faction's Town. "
+"Otherwise, all players lose the Scenario."
+msgstr ""
+"Si le Graal est obtenu, les Joueurs obtiennent des Manches supplémentaires "
+"(jusqu'à la Manche 16) pour apporter le Graal dans leur Ville de Faction. "
+"Sinon tous les Joueurs perdent le Scénario."
 
 #. type: text
 #: clash/bloody_grail.typ:66
@@ -231,13 +272,19 @@ msgstr "*Manches 6, 9, 12 :*"
 #: clash/bloody_grail.typ:69
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
-msgstr "Retirez tous les cubes noirs des Moulins à Eau, Moulins à Vent et Jardins Mystiques sur le plateau."
+msgstr ""
+"Retirez tous les cubes noirs des Moulins à Eau, Moulins à Vent et Jardins "
+"Mystiques sur le plateau."
 
 #. type: text
 #: clash/bloody_grail.typ:70
 #, no-wrap
-msgid "All players possessing the title of \"#text(cobalt)[Grail Knight]\" gain :morale_positive:."
-msgstr "Chaque Joueur ayant le titre «#text(cobalt)[Chevalier du Graal]» gagne :morale_positive:."
+msgid ""
+"All players possessing the title of \"#text(cobalt)[Grail Knight]\" gain "
+":morale_positive:."
+msgstr ""
+"Chaque Joueur ayant le titre «#text(cobalt)[Chevalier du Graal]» gagne "
+":morale_positive:."
 
 #. type: text
 #: clash/bloody_grail.typ:71
@@ -260,8 +307,16 @@ msgstr "Avant ce Scénario:"
 #. type: text
 #: clash/bloody_grail.typ:76
 #, no-wrap
-msgid "Split the Artifact Deck by rarity into 3 separate Decks (Minor, Major, and Relic). A player may gain only Minor Artifacts on Starting or Far Tiles, Minor or Major Artifacts on Near Tiles, and Major or Relic Artifacts on Center Tiles."
-msgstr "Séparez le Deck Artefact par rareté en 3 Decks (Mineur, Majeur et Relique). Un Joueur ne peut gagner qu'un Artefact Mineur sur une Tuile de Départ ou Lointaine, Mineur ou Majeur sur une Tuile Proche, et Majeur ou Relique sur une Tuile Centrale."
+msgid ""
+"Split the Artifact Deck by rarity into 3 separate Decks (Minor, Major, and "
+"Relic). A player may gain only Minor Artifacts on Starting or Far Tiles, "
+"Minor or Major Artifacts on Near Tiles, and Major or Relic Artifacts on "
+"Center Tiles."
+msgstr ""
+"Séparez le Deck Artefact par rareté en 3 Decks (Mineur, Majeur et Relique). "
+"Un Joueur ne peut gagner qu'un Artefact Mineur sur une Tuile de Départ ou "
+"Lointaine, Mineur ou Majeur sur une Tuile Proche, et Majeur ou Relique sur "
+"une Tuile Centrale."
 
 #. type: text
 #: clash/bloody_grail.typ:78
@@ -272,86 +327,171 @@ msgstr "Pendant ce Scénario:"
 #. type: text
 #: clash/bloody_grail.typ:79
 #, no-wrap
-msgid "When a player Visits an Obelisk, they _must_ resolve one of the following effects:"
-msgstr "Lors de la visite d'un Obélisque, le Joueur _doit_ résoudre un des effets suivants:"
+msgid ""
+"When a player Visits an Obelisk, they _must_ resolve one of the following "
+"effects:"
+msgstr ""
+"Lors de la visite d'un Obélisque, le Joueur _doit_ résoudre un des effets "
+"suivants:"
 
 #. type: text
 #: clash/bloody_grail.typ:80
 #, no-wrap
-msgid "*[Cleanse]* The player receives one of the following boons, depending on how many Obelisks they have Visited:"
-msgstr "*[Purifier]* Le Joueur reçoit une des bénédictions suivantes, en fonction du nombre d'Obélisques Visités:"
+msgid ""
+"*[Cleanse]* The player receives one of the following boons, depending on how "
+"many Obelisks they have Visited:"
+msgstr ""
+"*[Purifier]* Le Joueur reçoit une des bénédictions suivantes, en fonction du "
+"nombre d'Obélisques Visités:"
 
 #. type: text
 #: clash/bloody_grail.typ:81
 #, no-wrap
-msgid "*[1st Obelisk]* You gain a Secondary Hero. Place their model on this Field. If you already have one, gain 6~:gold: instead. Then, choose one enemy player to discard 1 random Card from their hand."
-msgstr "*[1er Obélisque]* Vous gagnez un Héros Secondaire. Placez sa figurine sur cette Case. Si vous l'avez déjà, gagnez 6~:gold: à la place. Puis choisissez un Joueur ennemi qui défausse une carte au hasard de sa main."
+msgid ""
+"*[#plain(\"1st\") Obelisk]* You gain a Secondary Hero. Place their model on "
+"this Field. If you already have one, gain 6~:gold: instead. Then, choose one "
+"enemy player to discard 1 random Card from their hand."
+msgstr ""
+"*[1er Obélisque]* Vous gagnez un Héros Secondaire. Placez sa figurine sur "
+"cette Case. Si vous l'avez déjà, gagnez 6~:gold: à la place. Puis choisissez "
+"un Joueur ennemi qui défausse une carte au hasard de sa main."
 
 #. type: text
 #: clash/bloody_grail.typ:82
 #, no-wrap
-msgid "*[2nd Obelisk]* Increase your :gold:, :building_materials:, or :valuables: income by 1 step."
-msgstr "*[2e Obélisque]* Augmentez vos revenus :gold:, :building_materials:, ou :valuables: d'un niveau."
+msgid ""
+"*[#plain(\"2nd\") Obelisk]* Increase your :gold:, :building_materials:, or "
+":valuables: income by 1 step."
+msgstr ""
+"*[2e Obélisque]* Augmentez vos revenus :gold:, :building_materials:, ou "
+":valuables: d'un niveau."
 
 #. type: text
 #: clash/bloody_grail.typ:83
 #, no-wrap
-msgid "*[3rd Obelisk]* Roll 2~:treasure: and choose 1 to resolve; then, gain :morale_positive: and :movement:."
-msgstr "*[3e Obélisque]* Lancez 2~:treasure: et résolvez-en 1 ; puis, gagnez :morale_positive: et :movement:."
+msgid ""
+"*[#plain(\"3rd\") Obelisk]* Roll 2~:treasure: and choose 1 to resolve; then, "
+"gain :morale_positive: and :movement:."
+msgstr ""
+"*[3e Obélisque]* Lancez 2~:treasure: et résolvez-en 1 ; puis, gagnez "
+":morale_positive: et :movement:."
 
 #. type: text
 #: clash/bloody_grail.typ:84
 #, no-wrap
-msgid "*[4th Obelisk]* Remove up to 4 Cards from your hand, except Statistic Cards; then, search each corresponding Deck for a Card of your choice and put it in your hand."
-msgstr "*[4e Obélisque]* Retirez jusqu'à 4 Cartes de votre main, sauf Carte Caractéristique; puis, fouillez chaque deck correspondant pour une carte de votre choix."
+msgid ""
+"*[#plain(\"4th\") Obelisk]* Remove up to 4 Cards from your hand, except "
+"Statistic Cards; then, search each corresponding Deck for a Card of your "
+"choice and put it in your hand."
+msgstr ""
+"*[4e Obélisque]* Retirez jusqu'à 4 Cartes de votre main, sauf Carte "
+"Caractéristique; puis, fouillez chaque deck correspondant pour une carte de "
+"votre choix."
 
 #. type: text
 #: clash/bloody_grail.typ:85
 #, no-wrap
-msgid "*[Sacrifice]* Remove a \\* Faction Unit Card from your Unit Deck in exchange for:"
-msgstr "*[Sacrifier]* Retirez une Unité de Faction \\* depuis votre Deck d'Unité pour:"
+msgid ""
+"*[Sacrifice]* Remove a \\* Faction Unit Card from your Unit Deck in exchange "
+"for:"
+msgstr ""
+"*[Sacrifier]* Retirez une Unité de Faction \\* depuis votre Deck d'Unité "
+"pour:"
 
 #. type: text
 #: clash/bloody_grail.typ:86
 #, no-wrap
-msgid "\\*:bronze:: Gain 6~:gold:, 3~:building_materials:, and 1~:valuables:. Additionally, if the Unit Card was on the \"Pack\" side, *Search (4)* the Minor Artifact Deck."
-msgstr "Gagner \\*:bronze:: 6~:gold:, 3~:building_materials:, et 1~:valuables:. De plus, si l'Unité est sur la face «Groupe», *Fouillez (4)* le Deck Artefact Mineur."
+msgid ""
+"\\*:bronze:: Gain 6~:gold:, 3~:building_materials:, and 1~:valuables:. "
+"Additionally, if the Unit Card was on the \"Pack\" side, *Search (4)* the "
+"Minor Artifact Deck."
+msgstr ""
+"Gagner \\*:bronze:: 6~:gold:, 3~:building_materials:, et 1~:valuables:. De "
+"plus, si l'Unité est sur la face «Groupe», *Fouillez (4)* le Deck Artefact "
+"Mineur."
 
 #. type: text
 #: clash/bloody_grail.typ:87
 #, no-wrap
-msgid "\\*:silver:: Gain 12~:gold:, 6~:building_materials:, and 2~:valuables:. Additionally, if the Unit Card was on the \"Pack\" side, *Search (3)* the Major Artifact Deck."
-msgstr "Gagner \\*:silver:: 12~:gold:, 6~:building_materials:, et 2~:valuables:. De plus, si l'Unité est sur la face «Groupe», *Fouillez (3)* le Deck Artefact Majeur."
+msgid ""
+"\\*:silver:: Gain 12~:gold:, 6~:building_materials:, and 2~:valuables:. "
+"Additionally, if the Unit Card was on the \"Pack\" side, *Search (3)* the "
+"Major Artifact Deck."
+msgstr ""
+"Gagner \\*:silver:: 12~:gold:, 6~:building_materials:, et 2~:valuables:. De "
+"plus, si l'Unité est sur la face «Groupe», *Fouillez (3)* le Deck Artefact "
+"Majeur."
 
 #. type: text
 #: clash/bloody_grail.typ:88
 #, no-wrap
-msgid "\\*:golden:: Gain 18~:gold:, 9~:building_materials:, and 3~:valuables:. Additionally, *Search (2)* the Relic Card Deck. Finally, if the Unit Card was on the \"Pack\" side, *Search (2)* the :azure: Unit Deck; you may Recruit one of these Units for half the cost (rounded down)."
-msgstr "Gagner \\*:golden:: 18~:gold:, 9~:building_materials:, et 3~:valuables:. De plus, *Fouillez (2)* le Deck Relique. Enfin, si l'Unité est sur la face «Groupe», *Fouillez (2)* le Deck d'Unité :azure:; vous pouvez en recruter une pour la moitié du coût (arrondi à l'inférieur)."
+msgid ""
+"\\*:golden:: Gain 18~:gold:, 9~:building_materials:, and 3~:valuables:. "
+"Additionally, *Search (2)* the Relic Card Deck. Finally, if the Unit Card was"
+" on the \"Pack\" side, *Search (2)* the :azure: Unit Deck; you may Recruit "
+"one of these Units for half the cost (rounded down)."
+msgstr ""
+"Gagner \\*:golden:: 18~:gold:, 9~:building_materials:, et 3~:valuables:. De "
+"plus, *Fouillez (2)* le Deck Relique. Enfin, si l'Unité est sur la face "
+"«Groupe», *Fouillez (2)* le Deck d'Unité :azure:; vous pouvez en recruter une"
+" pour la moitié du coût (arrondi à l'inférieur)."
 
 #. type: text
 #: clash/bloody_grail.typ:89
 #, no-wrap
-msgid "A player that chooses *Sacrifice* at an Obelisk gains the title of \"#text(dark-red)[Blood Knight].\" Place a red Faction Cube on their Hero portrait to mark this effect. A #text(dark-red)[Blood Knight] may never choose the *Cleanse* option when Visiting an Obelisk."
-msgstr "Un Joueur qui choisit *Sacrifier* gagne le titre «#text(dark-red)[Chevalier Sanglant]». Placez un Cube de Faction rouge sur le portrait du Héros pour indiquer cet effet. Un #text(dark-red)[Chevalier Sanglant] ne peut jamais *Purifier* en visitant un Obélisque."
+msgid ""
+"A player that chooses *Sacrifice* at an Obelisk gains the title of "
+"\"#text(dark-red)[Blood Knight].\" Place a red Faction Cube on their Hero "
+"portrait to mark this effect. A #text(dark-red)[Blood Knight] may never "
+"choose the *Cleanse* option when Visiting an Obelisk."
+msgstr ""
+"Un Joueur qui choisit *Sacrifier* gagne le titre «#text(dark-red)[Chevalier "
+"Sanglant]». Placez un Cube de Faction rouge sur le portrait du Héros pour "
+"indiquer cet effet. Un #text(dark-red)[Chevalier Sanglant] ne peut jamais "
+"*Purifier* en visitant un Obélisque."
 
 #. type: text
 #: clash/bloody_grail.typ:90
 #, no-wrap
-msgid "A player that chooses *Cleanse* at an Obelisk gains the title of \"#text(cobalt)[Grail Knight].\" Place a blue Faction Cube on their Hero portrait to mark this effect. A #text(cobalt)[Grail Knight] may never choose the *Sacrifice* option when Visiting an Obelisk."
-msgstr "Un Joueur qui choisit *Purifier* gagne le titre «#text(cobalt)[Chevalier du Graal]». Placez un cube de Faction bleu sur le portrait du Héros pour indiquer cet effet. Un #text(cobalt)[Chevalier du Graal] ne peut jamais *Sacrifier* en visitant un Obélisque."
+msgid ""
+"A player that chooses *Cleanse* at an Obelisk gains the title of "
+"\"#text(cobalt)[Grail Knight].\" Place a blue Faction Cube on their Hero "
+"portrait to mark this effect. A #text(cobalt)[Grail Knight] may never choose "
+"the *Sacrifice* option when Visiting an Obelisk."
+msgstr ""
+"Un Joueur qui choisit *Purifier* gagne le titre «#text(cobalt)[Chevalier du "
+"Graal]». Placez un cube de Faction bleu sur le portrait du Héros pour "
+"indiquer cet effet. Un #text(cobalt)[Chevalier du Graal] ne peut jamais "
+"*Sacrifier* en visitant un Obélisque."
 
 #. type: text
 #: clash/bloody_grail.typ:91
 #, no-wrap
-msgid "When a player chooses *Sacrifice* at an Obelisk, place a number of Faction Cubes on the sacrificed Unit Card and on the Obelisk Field equivalent to the number of times the player has chosen the *Sacrifice* option. For example, if the player is sacrificing for the second time, place 2 Faction Cubes on the Unit Card and 2 Faction Cubes on the Obelisk Field."
-msgstr "Quand un Joueur choisit *Sacrifier*, placez un nombre de Cubes de Faction sur l'Unité sacrifiée et sur l'Obélisque égal au nombre de fois où le Joueur a choisi de *Sacrifier*. Par exemple, si le Joueur sacrifie pour la 2e fois, placez 2 Cubes de Faction sur la Carte d'Unité et 2 sur l'Obélisque."
+msgid ""
+"When a player chooses *Sacrifice* at an Obelisk, place a number of Faction "
+"Cubes on the sacrificed Unit Card and on the Obelisk Field equivalent to the "
+"number of times the player has chosen the *Sacrifice* option. For example, if"
+" the player is sacrificing for the second time, place 2 Faction Cubes on the "
+"Unit Card and 2 Faction Cubes on the Obelisk Field."
+msgstr ""
+"Quand un Joueur choisit *Sacrifier*, placez un nombre de Cubes de Faction sur"
+" l'Unité sacrifiée et sur l'Obélisque égal au nombre de fois où le Joueur a "
+"choisi de *Sacrifier*. Par exemple, si le Joueur sacrifie pour la 2e fois, "
+"placez 2 Cubes de Faction sur la Carte d'Unité et 2 sur l'Obélisque."
 
 #. type: text
 #: clash/bloody_grail.typ:92
 #, no-wrap
-msgid "A player who possesses the title of \"#text(cobalt)[Grail Knight]\" may, after Visiting an Obelisk, Recruit an enemy Unit sacrificed at that Obelisk for half the cost (rounded down); if a \"Pack\" was sacrificed, the player may choose to Recruit \"Few\" instead."
-msgstr "Un Joueur qui possède le titre «#text(cobalt)[Chevalier du Graal]» peut, après la visite d'un Obélisque, Recruter une Unité ennemie sacrifiée à cet Obélisque pour la moitié du coût (arrondi à l'inférieur); si un «Groupe» est sacrifié, le joueur peut choisir de recruter «Quelques» à la place."
+msgid ""
+"A player who possesses the title of \"#text(cobalt)[Grail Knight]\" may, "
+"after Visiting an Obelisk, Recruit an enemy Unit sacrificed at that Obelisk "
+"for half the cost (rounded down); if a \"Pack\" was sacrificed, the player "
+"may choose to Recruit \"Few\" instead."
+msgstr ""
+"Un Joueur qui possède le titre «#text(cobalt)[Chevalier du Graal]» peut, "
+"après la visite d'un Obélisque, Recruter une Unité ennemie sacrifiée à cet "
+"Obélisque pour la moitié du coût (arrondi à l'inférieur); si un «Groupe» est "
+"sacrifié, le joueur peut choisir de recruter «Quelques» à la place."
 
 #. type: text
 #: clash/bloody_grail.typ:93
@@ -362,26 +502,48 @@ msgstr "Si une Unité Recrutée à un Obélisque est battue, retirez-la du jeu."
 #. type: text
 #: clash/bloody_grail.typ:94
 #, no-wrap
-msgid "A player who possesses no title or the title of \"#text(dark-red)[Blood Knight]\" may not use the Diplomacy Ability Card. If a player who possesses no title or the title of \"#text(dark-red)[Blood Knight]\" draws the Diplomacy Ability Card, they may show it to the other players, then discard it and draw a new Ability Card in its stead."
-msgstr "Un Joueur sans titre ou avec le titre «#text(dark-red)[Chevalier Sanglant]» ne peut pas utiliser la Carte Diplomatie. Si un Joueur sans titre ou avec le titre «#text(dark-red)[Chevalier Sanglant]» pioche Diplomatie, il peut la révéler, la défausser et piocher une autre Compétence à la place."
+msgid ""
+"A player who possesses no title or the title of \"#text(dark-red)[Blood "
+"Knight]\" may not use the Diplomacy Ability Card. If a player who possesses "
+"no title or the title of \"#text(dark-red)[Blood Knight]\" draws the "
+"Diplomacy Ability Card, they may show it to the other players, then discard "
+"it and draw a new Ability Card in its stead."
+msgstr ""
+"Un Joueur sans titre ou avec le titre «#text(dark-red)[Chevalier Sanglant]» "
+"ne peut pas utiliser la Carte Diplomatie. Si un Joueur sans titre ou avec le "
+"titre «#text(dark-red)[Chevalier Sanglant]» pioche Diplomatie, il peut la "
+"révéler, la défausser et piocher une autre Compétence à la place."
 
 #. type: text
 #: clash/bloody_grail.typ:95
 #, no-wrap
-msgid "A player who possesses the title of \"#text(cobalt)[Grail Knight]\" may not use the Diplomacy Ability Card to Recruit Neutral :azure: Units."
-msgstr "Un Joueur avec le titre «#text(cobalt)[Chevalier du Graal]» ne peut pas utiliser Diplomatie pour Recruter une Unité Neutre :azure:."
+msgid ""
+"A player who possesses the title of \"#text(cobalt)[Grail Knight]\" may not "
+"use the Diplomacy Ability Card to Recruit Neutral :azure: Units."
+msgstr ""
+"Un Joueur avec le titre «#text(cobalt)[Chevalier du Graal]» ne peut pas "
+"utiliser Diplomatie pour Recruter une Unité Neutre :azure:."
 
 #. type: text
 #: clash/bloody_grail.typ:96
 #, no-wrap
-msgid "Whenever an Astrologers Proclaim or Event Card that allows you to Recruit Neutral Units is drawn, ignore it and draw a new Astrologers Proclaim or Event Card."
-msgstr "Quand une Proclamation des Astrologues ou une Carte Événement qui permet de Recruter une Unité Neutre est piochée, ignorez-la et piochez-en une nouvelle."
+msgid ""
+"Whenever an Astrologers Proclaim or Event Card that allows you to Recruit "
+"Neutral Units is drawn, ignore it and draw a new Astrologers Proclaim or "
+"Event Card."
+msgstr ""
+"Quand une Proclamation des Astrologues ou une Carte Événement qui permet de "
+"Recruter une Unité Neutre est piochée, ignorez-la et piochez-en une nouvelle."
 
 #. type: text
 #: clash/bloody_grail.typ:97
 #, no-wrap
-msgid "Players can use their Deck of Might & Magic when paying gold to defend their Faction Town."
-msgstr "Un Joueur peut utiliser son Deck de Might & Magic en payant pour défendre sa Ville de Faction."
+msgid ""
+"Players can use their Deck of Might & Magic when paying gold to defend their "
+"Faction Town."
+msgstr ""
+"Un Joueur peut utiliser son Deck de Might & Magic en payant pour défendre sa "
+"Ville de Faction."
 
 #. type: text
 #: clash/bloody_grail.typ:98
@@ -392,62 +554,122 @@ msgstr "Ignorez les Combats sur la case du Graal."
 #. type: text
 #: clash/bloody_grail.typ:99
 #, no-wrap
-msgid "Players may not Visit the Field with the Grail Token unless they have already Visited at least two Obelisks or the Grail Token has been taken by any Hero at least once."
-msgstr "Un Joueur ne peut pas Visiter le Graal à moins d'avoir Visité au moins deux Obélisques ou que le Jeton Graal a été pris par un autre Joueur au moins une fois."
+msgid ""
+"Players may not Visit the Field with the Grail Token unless they have already"
+" Visited at least two Obelisks or the Grail Token has been taken by any Hero "
+"at least once."
+msgstr ""
+"Un Joueur ne peut pas Visiter le Graal à moins d'avoir Visité au moins deux "
+"Obélisques ou que le Jeton Graal a été pris par un autre Joueur au moins une "
+"fois."
 
 #. type: text
 #: clash/bloody_grail.typ:100
 #, no-wrap
-msgid "To obtain the Grail Token, a player’s Hero must spend 2~:movement: on the Field with the Grail."
-msgstr "Pour obtenir le Jeton Graal, un Héros doit dépenser 2~:movement: sur la case avec le Graal."
+msgid ""
+"To obtain the Grail Token, a player’s Hero must spend 2~:movement: on the "
+"Field with the Grail."
+msgstr ""
+"Pour obtenir le Jeton Graal, un Héros doit dépenser 2~:movement: sur la case "
+"avec le Graal."
 
 #. type: text
 #: clash/bloody_grail.typ:101
 #, no-wrap
-msgid "If a player does not possess the title of \"#text(dark-red)[Blood Knight],\" they must Remove a Faction Unit Card from their Unit Deck immediately after obtaining the Grail Token. This effect can only occur once per player."
-msgstr "Un Joueur sans le titre «#text(dark-red)[Chevalier Sanglant]» doit immédiatement Retirer une Carte Unité de Faction de son Deck d'Unité après avoir obtenu le Graal. Cet effet ne s'applique qu'une fois par Joueur."
+msgid ""
+"If a player does not possess the title of \"#text(dark-red)[Blood Knight],\" "
+"they must Remove a Faction Unit Card from their Unit Deck immediately after "
+"obtaining the Grail Token. This effect can only occur once per player."
+msgstr ""
+"Un Joueur sans le titre «#text(dark-red)[Chevalier Sanglant]» doit "
+"immédiatement Retirer une Carte Unité de Faction de son Deck d'Unité après "
+"avoir obtenu le Graal. Cet effet ne s'applique qu'une fois par Joueur."
 
 #. type: text
 #: clash/bloody_grail.typ:102
 #, no-wrap
-msgid "If another Hero defeats the Hero with the Grail Token, they also take the Grail Token."
-msgstr "Si un autre Héros bat le Héros avec le Graal, il lui prend le Jeton Graal."
+msgid ""
+"If another Hero defeats the Hero with the Grail Token, they also take the "
+"Grail Token."
+msgstr ""
+"Si un autre Héros bat le Héros avec le Graal, il lui prend le Jeton Graal."
 
 #. type: text
 #: clash/bloody_grail.typ:103
 #, no-wrap
-msgid "If a Hero with the Grail Token Surrenders, the Grail Token is placed on the hex where the Hero Surrendered."
-msgstr "Si un Joueur avec le Graal se Rend, le Jeton Graal est posé sur la case du Héros qui s'est Rendu."
+msgid ""
+"If a Hero with the Grail Token Surrenders, the Grail Token is placed on the "
+"hex where the Hero Surrendered."
+msgstr ""
+"Si un Joueur avec le Graal se Rend, le Jeton Graal est posé sur la case du "
+"Héros qui s'est Rendu."
 
 #. type: text
 #: clash/bloody_grail.typ:104
 #, no-wrap
-msgid "If a Neutral army defeats the Hero with the Grail Token, the Grail Token is placed on the Field where the Hero was defeated."
-msgstr "Si une Armée Neutre bat le Héros avec le Graal, le Jeton est posé sur la case où le Héros a été battu."
+msgid ""
+"If a Neutral army defeats the Hero with the Grail Token, the Grail Token is "
+"placed on the Field where the Hero was defeated."
+msgstr ""
+"Si une Armée Neutre bat le Héros avec le Graal, le Jeton est posé sur la case"
+" où le Héros a été battu."
 
 #. type: text
 #: clash/bloody_grail.typ:105
 #, no-wrap
-msgid "If a Hero with the Grail Token casts Town Portal or uses the Inferno Faction Castle Gate building, the Grail Token is placed on the hex where the Spell was cast or the building used."
-msgstr "Si un Héros avec le Graal lance Portail de Ville ou utilise le Bâtiment de Faction Hadès, le Jeton est placé sur la case où le Sort a été lancé ou le Bâtiment utilisé."
+msgid ""
+"If a Hero with the Grail Token casts Town Portal or uses the Inferno Faction "
+"Castle Gate building, the Grail Token is placed on the hex where the Spell "
+"was cast or the building used."
+msgstr ""
+"Si un Héros avec le Graal lance Portail de Ville ou utilise le Bâtiment de "
+"Faction Hadès, le Jeton est placé sur la case où le Sort a été lancé ou le "
+"Bâtiment utilisé."
 
 #. type: text
 #: clash/bloody_grail.typ:106
 #, no-wrap
-msgid "The Grail Token behaves like a Permanent Card that does not count towards your hand limit and cannot be discarded; it grants the following effect when played: \"∞ Once during each Combat, if the Hero is a #text(dark-red)[Blood Knight], discard a Card to remove up to 2~:damage: from your Units and assign it to enemy Units.\""
-msgstr "Le Graal agit comme une Carte Permanente qui ne compte pas dans la limite de main et ne peut être défaussé; il donne l'effet suivant si joué: «∞ Une fois durant un Combat, si le Héros est #text(dark-red)[Chevalier Sanglant], défaussez une Carte pour retirer jusqu'à 2~:damage: d'une de vos Unités et les assigner aux Unités ennemies.»"
+msgid ""
+"The Grail Token behaves like a Permanent Card that does not count towards "
+"your hand limit and cannot be discarded; it grants the following effect when "
+"played: \"∞ Once during each Combat, if the Hero is a #text(dark-red)[Blood "
+"Knight], discard a Card to remove up to 2~:damage: from your Units and assign"
+" it to enemy Units.\""
+msgstr ""
+"Le Graal agit comme une Carte Permanente qui ne compte pas dans la limite de "
+"main et ne peut être défaussé; il donne l'effet suivant si joué: «∞ Une fois "
+"durant un Combat, si le Héros est #text(dark-red)[Chevalier Sanglant], "
+"défaussez une Carte pour retirer jusqu'à 2~:damage: d'une de vos Unités et "
+"les assigner aux Unités ennemies.»"
 
 #. type: text
 #: clash/bloody_grail.typ:107
 #, no-wrap
-msgid "A Hero with the Grail Token who possesses the title of \"#text(cobalt)[Grail Knight]\" may pay 10~:gold: or 3~:valuables: at any Temple map location to cleanse the Grail. Place a blue Faction Cube on the Grail Token to mark this effect."
-msgstr "Un Héros avec le Graal et le titre «#text(cobalt)[Chevalier du Graal]» peut payer 10~:gold: ou 3~:valuables: à un Temple pour purifier le Graal. Placez un Cube de Faction bleu sur le Jeton Graal pour indiquer cet effet."
+msgid ""
+"A Hero with the Grail Token who possesses the title of \"#text(cobalt)[Grail "
+"Knight]\" may pay 10~:gold: or 3~:valuables: at any Temple map location to "
+"cleanse the Grail. Place a blue Faction Cube on the Grail Token to mark this "
+"effect."
+msgstr ""
+"Un Héros avec le Graal et le titre «#text(cobalt)[Chevalier du Graal]» peut "
+"payer 10~:gold: ou 3~:valuables: à un Temple pour purifier le Graal. Placez "
+"un Cube de Faction bleu sur le Jeton Graal pour indiquer cet effet."
 
 #. type: text
 #: clash/bloody_grail.typ:108
 #, no-wrap
-msgid "Once cleansed, the Grail Token behaves like a Permanent Card that does not count towards your hand limit and cannot be discarded; it grants the following effect when played: \"∞ Once during each Combat Round, if the Hero is a #text(cobalt)[Grail Knight], discard a Card to remove up to 2~:damage: from your Units.\""
-msgstr "Une fois purifié, le Graal agit comme une Carte Permanente qui ne compte pas dans la limite de main et ne peut être défaussé; il donne l'effet suivant si joué: «∞ Une fois par Tour de Combat, si le Héros est #text(cobalt)[Chevalier du Graal], défaussez une Carte pour retirer jusqu'à 2~:damage: de vos Unités.»"
+msgid ""
+"Once cleansed, the Grail Token behaves like a Permanent Card that does not "
+"count towards your hand limit and cannot be discarded; it grants the "
+"following effect when played: \"∞ Once during each Combat Round, if the Hero "
+"is a #text(cobalt)[Grail Knight], discard a Card to remove up to 2~:damage: "
+"from your Units.\""
+msgstr ""
+"Une fois purifié, le Graal agit comme une Carte Permanente qui ne compte pas "
+"dans la limite de main et ne peut être défaussé; il donne l'effet suivant si "
+"joué: «∞ Une fois par Tour de Combat, si le Héros est #text(cobalt)[Chevalier"
+" du Graal], défaussez une Carte pour retirer jusqu'à 2~:damage: de vos "
+"Unités.»"
 
 #. type: text
 #: clash/bloody_grail.typ:120

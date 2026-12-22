@@ -78,10 +78,10 @@
   During this Scenario:
   - When a player Visits an Obelisk, they _must_ resolve one of the following effects:
     + *[Cleanse]* The player receives one of the following boons, depending on how many Obelisks they have Visited:
-      + *[1st Obelisk]* You gain a Secondary Hero. Place their model on this Field. If you already have one, gain 6~:gold: instead. Then, choose one enemy player to discard 1 random Card from their hand.
-      + *[2nd Obelisk]* Increase your :gold:, :building_materials:, or :valuables: income by 1 step.
-      + *[3rd Obelisk]* Roll 2~:treasure: and choose 1 to resolve; then, gain :morale_positive: and :movement:.
-      + *[4th Obelisk]* Remove up to 4 Cards from your hand, except Statistic Cards; then, search each corresponding Deck for a Card of your choice and put it in your hand.
+      + *[#plain("1st") Obelisk]* You gain a Secondary Hero. Place their model on this Field. If you already have one, gain 6~:gold: instead. Then, choose one enemy player to discard 1 random Card from their hand.
+      + *[#plain("2nd") Obelisk]* Increase your :gold:, :building_materials:, or :valuables: income by 1 step.
+      + *[#plain("3rd") Obelisk]* Roll 2~:treasure: and choose 1 to resolve; then, gain :morale_positive: and :movement:.
+      + *[#plain("4th") Obelisk]* Remove up to 4 Cards from your hand, except Statistic Cards; then, search each corresponding Deck for a Card of your choice and put it in your hand.
     + *[Sacrifice]* Remove a \* Faction Unit Card from your Unit Deck in exchange for:
       + \*:bronze:: Gain 6~:gold:, 3~:building_materials:, and 1~:valuables:. Additionally, if the Unit Card was on the "Pack" side, *Search (4)* the Minor Artifact Deck.
       + \*:silver:: Gain 12~:gold:, 6~:building_materials:, and 2~:valuables:. Additionally, if the Unit Card was on the "Pack" side, *Search (3)* the Major Artifact Deck.
@@ -110,6 +110,8 @@
   #v(1fr)
 
   #align(center, picture("art/bless.png", width: 50%, opacity: 20%))
+
+  #v(1fr)
 ]
 
 #pagebreak()

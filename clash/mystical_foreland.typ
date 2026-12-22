@@ -156,6 +156,7 @@
   height: 9.68cm,
   columns: (18%, 1fr, 1fr, 1fr),
   header: ([Type], [Starting (I) \ Far (II--III)], [Near (IV--V)], [Center (VI--VII)]),
+  header-height: 1.25cm,
   heights: 1.8cm,
   [Relic], [*+1*, *+1*], [*+1*, *+1* \ *0*, *+1*], [*+1*, *+1* \ *0*, *+1* \ *0*, *0*],
   [Major], [*0*, *+1* \ *0*, *0*], [*0*, *0* \ *--1*, *+1*], [*0*, *--1* \ *--1*, *+1*],

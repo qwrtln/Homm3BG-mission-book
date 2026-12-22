@@ -108,11 +108,13 @@
   - After winning a combat, gain 2~:experience:.
 ]
 
-#map("close_to_enemies_p1.png", width: 50%, caption: [1-PLAYER SCENARIO | EXAMPLE])
+#pagebreak()
 
-#map("close_to_enemies_p2.png", width: 75%, caption: [2-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_p1.png", width: 9cm, at: (10.5cm, 4.61cm), caption: [1-PLAYER SCENARIO | EXAMPLE])
 
-#v(1fr)
+#map("close_to_enemies_p2.png", width: 13.5cm, at: (10.5cm, 10.78cm), caption: [2-PLAYER SCENARIO | EXAMPLE])
+
+#v(14.56cm)
 
 #game-table(
   title: [Enemy Clan Armies],
@@ -140,26 +142,14 @@
 
 #pagebreak()
 
-#v(1fr)
+#map("close_to_enemies_p3.png", width: 15.75cm, at: (10.5cm, 8.28cm), caption: [3-PLAYER SCENARIO | EXAMPLE])
 
-#map("close_to_enemies_p3.png", width: 15.75cm, caption: [3-PLAYER SCENARIO | EXAMPLE])
-
-#v(1fr)
-
-#map("close_to_enemies_p4.png", width: 17.85cm, caption: [4-PLAYER SCENARIO | EXAMPLE])
-
-#v(1fr)
+#map("close_to_enemies_p4.png", width: 17.85cm, at: (10.5cm, 20.59cm), caption: [4-PLAYER SCENARIO | EXAMPLE])
 
 #pagebreak()
 
 #backdrop("art/ballista.png", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)
 
-#v(1fr)
+#map("close_to_enemies_p5.png", width: 15.75cm, at: (10.5cm, 8.22cm), caption: [5-PLAYER SCENARIO | EXAMPLE])
 
-#map("close_to_enemies_p5.png", width: 15.75cm, caption: [5-PLAYER SCENARIO | EXAMPLE])
-
-#v(1fr)
-
-#map("close_to_enemies_p6.png", width: 15.75cm, caption: [6-PLAYER SCENARIO | EXAMPLE])
-
-#v(1fr)
+#map("close_to_enemies_p6.png", width: 15.75cm, at: (10.5cm, 19.08cm), caption: [6-PLAYER SCENARIO | EXAMPLE])

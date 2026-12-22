@@ -112,10 +112,8 @@
 
 #backdrop("art/astrologers.png", x: 10.5cm, y: 13.58cm, width: 21cm, opacity: 7%)
 
-#map-grid(
-  map("arcane_artillery_2p.png", width: 7.56cm, caption: [2-PLAYER SCENARIO]), [],
-  map("arcane_artillery_3p.png", width: 7.98cm, caption: [3-PLAYER SCENARIO]),
-  map("arcane_artillery_4p.png", width: 7.98cm, caption: [4-PLAYER SCENARIO]),
-  map("arcane_artillery_5p.png", width: 7.98cm, caption: [5-PLAYER SCENARIO]),
-  map("arcane_artillery_6p.png", width: 7.98cm, caption: [6-PLAYER SCENARIO]),
-)
+#map("arcane_artillery_2p.png", width: 7.56cm, at: (5.7cm, 5.57cm), caption: [2-PLAYER SCENARIO])
+#map("arcane_artillery_3p.png", width: 7.98cm, at: (5.7cm, 12.88cm), caption: [3-PLAYER SCENARIO])
+#map("arcane_artillery_4p.png", width: 7.98cm, at: (14.7cm, 12.88cm), caption: [4-PLAYER SCENARIO])
+#map("arcane_artillery_5p.png", width: 7.98cm, at: (5.7cm, 21.55cm), caption: [5-PLAYER SCENARIO])
+#map("arcane_artillery_6p.png", width: 7.98cm, at: (14.24cm, 21.55cm), caption: [6-PLAYER SCENARIO])

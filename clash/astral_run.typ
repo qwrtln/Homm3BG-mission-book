@@ -78,9 +78,7 @@
   - *Astral Gate:* Cannot be entered from a different Map Tile. When a Hero enters an Astral Gate, they are teleported to the Astral Gate on the Near Tile directly opposite the Center Tile. If that Tile is undiscovered, that player immediately discovers it.
   - Gain 1~:experience: after a Combat against an enemy Main Hero, unless one of the players surrenders or retreats.
 
-  #v(1fr)
-
-  #map("astral_run.png", width: 116%, caption: [SCENARIO MAP LAYOUT])
+  #map("astral_run.png", width: 9.84cm, at: (6.44cm, 21.06cm), caption: [SCENARIO MAP LAYOUT])
 
   #next-column()
 
@@ -90,5 +88,5 @@
   - *Dragon Utopia:* Take any Card from your Discard Pile. You may recruit one dragon you defeated for half its recruitment cost or gain 10~:gold:.
   - *11-Round game:* Remove _P_~×~Near #box[(IV--V)] Map Tiles and replace the Center #box[(VI--VII)] Tile with a Near #box[(IV--V)] Map Tile without an Obelisk.
 
-  #map("astral_run_short.png", width: 112%, caption: [SHORT GAME MAP LAYOUT])
+  #map("astral_run_short.png", width: 9.53cm, at: (15.35cm, 16.49cm), caption: [SHORT GAME MAP LAYOUT])
 ]

@@ -349,7 +349,7 @@ msgstr ""
 #. type: text
 #: coops/the_ambushed_accord.typ:102
 #, no-wrap
-msgid "Add an Initiative Stack Token#mark[1] to a random Unit of the fights on Rounds 4, 7 and 9."
+msgid "Add an Initiative Stack Token#mark to a random Unit of the fights on Rounds 4, 7 and 9."
 msgstr ""
 
 #. type: text
@@ -361,7 +361,7 @@ msgstr ""
 #. type: text
 #: coops/the_ambushed_accord.typ:103
 #, no-wrap
-msgid "Add two random Stack Tokens#mark[1] to two Units in all fights."
+msgid "Add two random Stack Tokens#mark to two Units in all fights."
 msgstr ""
 
 #. type: text

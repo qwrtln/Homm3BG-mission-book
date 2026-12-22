@@ -350,8 +350,8 @@ msgstr "Trudny"
 #. type: text
 #: coops/the_ambushed_accord.typ:102
 #, no-wrap
-msgid "Add an Initiative Stack Token#mark[1] to a random Unit of the fights on Rounds 4, 7 and 9."
-msgstr "Dodaj Żeton Ulepszenia Inicjatywy#mark[1] losowej Jednostce w walkach w Rundach 4., 7. i 9."
+msgid "Add an Initiative Stack Token#mark to a random Unit of the fights on Rounds 4, 7 and 9."
+msgstr "Dodaj Żeton Ulepszenia Inicjatywy#mark losowej Jednostce w walkach w Rundach 4., 7. i 9."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:103
@@ -362,8 +362,8 @@ msgstr "Niemożliwy"
 #. type: text
 #: coops/the_ambushed_accord.typ:103
 #, no-wrap
-msgid "Add two random Stack Tokens#mark[1] to two Units in all fights."
-msgstr "Dodaj dwa losowe Żetony Ulepszonych Jednostek#mark[1] dwóm Jednostkom we wszystkich walkach."
+msgid "Add two random Stack Tokens#mark to two Units in all fights."
+msgstr "Dodaj dwa losowe Żetony Ulepszonych Jednostek#mark dwóm Jednostkom we wszystkich walkach."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:106

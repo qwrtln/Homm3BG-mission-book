@@ -3,6 +3,8 @@
 #chapter(title: [Credits], image: "images/experience.png") <credits>
 
 #columns(2)[
+  #v(12pt)
+
   This project shamelessly borrows best practices from the #link("https://github.com/Heegu-sama/Homm3BG")[*Rule Book Rewrite Project*], including LaTeX code, GitHub engineering, and translation framework.
   You should check it out if you haven't seen it yet.
 

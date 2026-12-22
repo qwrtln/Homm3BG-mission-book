@@ -349,8 +349,8 @@ msgstr "Difficile"
 #. type: text
 #: coops/the_ambushed_accord.typ:102
 #, no-wrap
-msgid "Add an Initiative Stack Token#mark[1] to a random Unit of the fights on Rounds 4, 7 and 9."
-msgstr "Un jeton Unités nombreuses d'Initiative#mark[1] sur une Unité aléatoire (manches 4, 7, 9)."
+msgid "Add an Initiative Stack Token#mark to a random Unit of the fights on Rounds 4, 7 and 9."
+msgstr "Un jeton Unités nombreuses d'Initiative#mark sur une Unité aléatoire (manches 4, 7, 9)."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:103
@@ -361,8 +361,8 @@ msgstr "Impossible"
 #. type: text
 #: coops/the_ambushed_accord.typ:103
 #, no-wrap
-msgid "Add two random Stack Tokens#mark[1] to two Units in all fights."
-msgstr "2 jetons Unités nombreuses#mark[1] sur 2 Unités aléatoires par combat."
+msgid "Add two random Stack Tokens#mark to two Units in all fights."
+msgstr "2 jetons Unités nombreuses#mark sur 2 Unités aléatoires par combat."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:106

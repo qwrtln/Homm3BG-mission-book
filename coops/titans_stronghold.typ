@@ -63,6 +63,8 @@
 
   #backdrop("art/shackles_of_war.png", x: 11cm, y: 25.56cm, width: 6.38cm, opacity: 20%)
 
+  #v(18pt)
+
   == Timed Events
 
   *4th, 8th and 12th Rounds:*
@@ -95,6 +97,8 @@
   #v(1fr)
 
   #align(center, picture("art/dimension_door.png", width: 100%, opacity: 20%))
+
+  #v(1fr)
 ]
 
 #pagebreak()
@@ -102,6 +106,7 @@
 #game-table(
   title: [Strength of Titans' Stronghold Armies],
   height: 14.27cm,
+  width: 98%,
   columns: (12%, 1fr, 1fr, 1fr, 1fr),
   header: ([], [Easy], [Normal], [Hard], [Impossible]),
   heights: (1.2cm, 1.2cm, 1.8cm, 1.8cm, 1.8cm, 1.8cm),
@@ -147,11 +152,9 @@
 
 #v(-3em)
 
-#map-grid(
-  map("titans-1.png", width: 3.78cm, caption: [1-PLAYER SCENARIO]),
-  map("titans-2.png", width: 6.3cm, caption: [2-PLAYER SCENARIO]),
-  map("titans-3.png", width: 7.98cm, caption: [3-PLAYER SCENARIO]),
-  map("titans-4.png", width: 7.98cm, caption: [4-PLAYER SCENARIO]),
-  map("titans-5.png", width: 9.24cm, caption: [5-PLAYER SCENARIO]),
-  map("titans-6.png", width: 9.24cm, caption: [6-PLAYER SCENARIO]),
-)
+#map("titans-1.png", width: 3.78cm, at: (5.7cm, 5.17cm), caption: [1-PLAYER SCENARIO])
+#map("titans-2.png", width: 6.3cm, at: (14.7cm, 5.17cm), caption: [2-PLAYER SCENARIO])
+#map("titans-3.png", width: 7.98cm, at: (5.7cm, 12.52cm), caption: [3-PLAYER SCENARIO])
+#map("titans-4.png", width: 7.98cm, at: (14.7cm, 12.52cm), caption: [4-PLAYER SCENARIO])
+#map("titans-5.png", width: 9.24cm, at: (6.12cm, 21.14cm), caption: [5-PLAYER SCENARIO])
+#map("titans-6.png", width: 9.24cm, at: (14.66cm, 21.35cm), caption: [6-PLAYER SCENARIO])

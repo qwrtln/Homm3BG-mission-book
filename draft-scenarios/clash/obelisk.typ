@@ -54,4 +54,6 @@
   #v(1fr)
 
   #map("obelisk.png", width: 100%, caption: [SCENARIO MAP LAYOUT])
+
+  #v(1fr)
 ]

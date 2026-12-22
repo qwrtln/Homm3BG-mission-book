@@ -62,7 +62,7 @@
   Deposit bombs (Grail) into the enemy Town to score Victory Points (VPs).
   The game lasts for 8 Rounds:
   - A player/alliance wins when they score 3 VPs. The Scenario ends immediately after a single player/alliance deposits their third bomb.
-  - If no one scores 3 VPs by the end of the 8th Round, the player/alliance with the most VPs wins the Scenario.
+  - If no one scores 3 VPs by the end of the #plain("8th") Round, the player/alliance with the most VPs wins the Scenario.
   - If VPs are tied, the Scenario goes into sudden death. The first player/alliance to score a VP during the next 4 Rounds (9--12) wins the Scenario.
 
   #next-column(spread: true)

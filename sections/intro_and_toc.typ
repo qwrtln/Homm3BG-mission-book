@@ -10,7 +10,7 @@
   It is community-driven, and has a #link(repository-url)[GitHub repository].
   Everyone is welcome to contribute Scenarios, make changes, and fix errors.
 ][
-  Scan to open Scenario *feedback form*. \ #link(form-url)[https:/\/docs.google.com/forms/..\.]
+  Scan to open Scenario *feedback form*. \ #link(form-url)[#box[https:/\/docs.google.com/forms/..\.]]
 ][
   Scan to join the Heroes III Board Game community *Discord* server. \ #link(discord-url)[#discord-url]
 ][
@@ -19,4 +19,4 @@
 
 #pagebreak()
 
-#contents(image: "art/elf.jpg")
+#contents(image: "art/elf.jpg", fill: true)

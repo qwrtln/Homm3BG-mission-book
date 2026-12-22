@@ -94,16 +94,18 @@
     title: [Difficulty Settings],
     narrow: true,
     height: 11.21cm,
+    width: 93%,
     columns: (28%, 1fr),
     header: ([Difficulty], [Changes to #box[Timed] Event Fights]),
+    header-height: 1.6cm,
     heights: (1.6cm, 1.6cm, 2.2cm, 1.8cm),
     [Easy], [Remove a Unit from every Timed Event Fight.],
     [Normal], [No Change],
-    [Hard], [Add an Initiative Stack Token#mark[1] to a random Unit of the fights on Rounds 4, 7 and 9.],
-    [Impossible], [Add two random Stack Tokens#mark[1] to two Units in all fights.],
+    [Hard], [Add an Initiative Stack Token#mark to a random Unit of the fights on Rounds 4, 7 and 9.],
+    [Impossible], [Add two random Stack Tokens#mark to two Units in all fights.],
   )
 
-  #marked-note[1][See Naval-Battles Mission Book for details.]
+  #marked-note[See Naval-Battles Mission Book for details.]
 ]
 
 #map("the_ambushed_accord_px.png", width: 6.41cm, at: (10.5cm, 23.8cm))[
