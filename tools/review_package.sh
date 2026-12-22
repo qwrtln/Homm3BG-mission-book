@@ -10,16 +10,13 @@ latex=$1 typst=$2 folder=$3 name=${4:-en}
 mkdir -p "$folder"
 cp "$latex" "$folder/latex.pdf"
 cp "$typst" "$folder/typst.pdf"
-work=$(mktemp -d)
 pages=$(pdfinfo "$folder/typst.pdf" | awk '/^Pages/ {print $2}')
 
 page() {
-  local n
-  n=$(printf %02d "$1")
-  pdftoppm -png -singlefile -f "$1" -l "$1" "$2/latex.pdf" "$3/a-$n"
-  pdftoppm -png -singlefile -f "$1" -l "$1" "$2/typst.pdf" "$3/b-$n"
-  magick montage "$3/a-$n.png" "$3/b-$n.png" -tile 2x1 -geometry +0+0 "$2/$4-$n.png"
+  render() { pdftoppm -png -singlefile -f "$1" -l "$1" "$2"; }
+  magick montage png:<(render "$1" "$2/latex.pdf") png:<(render "$1" "$2/typst.pdf") \
+    -tile 2x1 -geometry +0+0 "$2/$3-$(printf %02d "$1").png"
 }
 export -f page
-seq "$pages" | xargs -P 4 -I{} bash -c 'page "$@"' _ {} "$folder" "$work" "$name"
+seq "$pages" | xargs -P 4 -I{} bash -c 'page "$@"' _ {} "$folder" "$name"
 echo "$pages pages in $folder"
