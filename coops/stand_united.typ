@@ -78,7 +78,7 @@
 
   #next-column(spread: true)
 
-  #map("stand_united_2p.png", width: 70%, caption: [2-PLAYER SCENARIO])
+  #map("stand_united_2p.png", width: 70%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)
 ]
 
 #backdrop("art/cove_part.png", x: 15.8cm, y: 18.17cm, width: 10.5cm, opacity: 15%)

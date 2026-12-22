@@ -6,6 +6,8 @@
   image: "images/bloody-grail.png",
 ) <bloody-grail>
 
+#set enum(indent: 0pt)
+
 #columns(2)[
   *Author:* Re4XN
 
@@ -112,6 +114,8 @@
   #align(center, picture("art/bless.png", width: 50%, opacity: 20%))
 
   #v(1fr)
+
+  #v(10pt)
 ]
 
 #pagebreak()

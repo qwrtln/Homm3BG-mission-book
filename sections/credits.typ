@@ -27,7 +27,7 @@
 
   #v(1fr)
 
-  #picture("art/genie.png", width: 130%, opacity: 20%)
+  #move(dx: 4pt, dy: 20pt, picture("art/genie.png", width: 130%, opacity: 20%))
 
   #v(1fr)
 ]

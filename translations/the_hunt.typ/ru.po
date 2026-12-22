@@ -561,7 +561,7 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:180
 #, no-wrap
-msgid "*BOSS: RUST DRAGON #text(size: 8pt)[REQUIRES FORTRESS EXPANSION]*"
+msgid "*BOSS: RUST DRAGON #small-note[REQUIRES FORTRESS EXPANSION]*"
 msgstr ""
 
 #. type: text
@@ -644,7 +644,7 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:220
 #, no-wrap
-msgid "*BOSS: FAERIE DRAGON #text(size: 8pt)[REQUIRES RAMPART EXPANSION]*"
+msgid "*BOSS: FAERIE DRAGON #small-note[REQUIRES RAMPART EXPANSION]*"
 msgstr ""
 
 #. type: text

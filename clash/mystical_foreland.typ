@@ -189,6 +189,6 @@
   #pointer((91.9%, 17.3%), (91.9%, 35.4%))
   #pointer((91.9%, 17.3%), ((98.5%, 27.6%), (108.4%, 36.2%), (101.7%, 46.5%)), ((99.0%, 50.6%), (94.5%, 51.2%), (89.2%, 51.2%)))
   #tag(92.13%, 38.32%)[Grail]
-  #label(91.87%, 12.92%)[Subterranean \ Tiles]
+  #label(91.87%, 12.72%, leading: 0.32em)[Subterranean \ Tiles]
   #caption-at(50%, 106.59%, size: 11.96pt)[SCENARIO MAP LAYOUT]
 ]

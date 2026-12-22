@@ -156,8 +156,9 @@
 
 // A Scenario map from assets/maps/. `at` pins it to a place on the page:
 //   #map("sentinels.png", width: 8.4cm, at: (15cm, 20cm))
+// caption-x: where the middle of the caption is, if not below the middle of the map.
 // Labels go in brackets after it, see #label.
-#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, ..labels) = {
+#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, caption-x: 50%, ..labels) = {
   let picture = image("/assets/maps/" + name, width: 100%)
   let drawing = context block(
     width: width, breakable: false,
@@ -165,25 +166,25 @@
     height: if std.type(width) == length { measure(picture, width: width).height } else { auto },
     picture + labels.pos().join(),
   )
-  let title = align(center, text(size: caption-size, weight: "bold", caption))
+  let title = text(size: caption-size, weight: "bold", caption)
   if at == none {
-    align(center, if caption == none { drawing } else { stack(spacing: 0.6em, drawing, title) })
+    align(center, if caption == none { drawing } else { stack(spacing: 0.6em, drawing, align(center, title)) })
   } else {
     // The caption hangs below the map, so that `at` is the middle of the map itself.
     on-page(x: at.at(0), y: at.at(1), {
       drawing
-      if caption != none { place(top + center, dy: 100% + 0.6em, title) }
+      if caption != none { place(top + left, dx: caption-x, dy: 100% + 0.6em, place(top + center, context box(width: measure(title).width, title))) }
     })
   }
 }
 
 // Text on top of a map; x and y are percentages of the map's width and height.
-#let label(x, y, color: dark-red, size: 14.35pt, background: none, weight: "bold", body) = place(
+#let label(x, y, color: dark-red, size: 14.35pt, background: none, weight: "bold", leading: 0.69em, body) = place(
   top + left, dx: x, dy: y,
   place(center + horizon, box(
     fill: background, inset: if background == none { 0pt } else { 2pt },
     {
-      set par(justify: false, leading: 0.69em, spacing: 0.69em)
+      set par(justify: false, leading: leading, spacing: leading)
       set align(center)
       set text(size: size, weight: weight, fill: color, top-edge: "cap-height", bottom-edge: "baseline")
       body
@@ -332,6 +333,9 @@
 // The line of the credits that names the translators of this language.
 #let translators(body) = if body != [Translators placeholder] { body } else { hide(body) }
 
+// The small capitals after the name of a Boss.
+#let small-note(body) = text(font: ("Latin Modern Roman 8", ..book-font), size: 7.97pt, body)
+
 // An ordinal without the raised ending: #plain("2nd")
 #let plain(ordinal) = ordinal.slice(0, -2) + h(0pt) + ordinal.slice(-2)
 
@@ -363,7 +367,7 @@
   on-page(picture(picture-file, height: 29.7cm))
   on-page(image("/assets/layout/grouping_heading.png", width: text-width))
   on-page(box(width: text-width, align(center, {
-    show heading: it => text(font: display-font, size: 24.79pt, weight: "bold", fill: bistre, upper(it.body))
+    show heading: it => text(font: display-font, size: 24.79pt, weight: "bold", fill: bistre, move(dy: 3.9pt, upper(it.body)))
     heading(level: 1, outlined: true, bookmarked: true, offset: 0, title)
   })))
   pagebreak()
@@ -496,12 +500,15 @@
   if language == "en" [#month #day, #year] else if language in ("cs", "de") [#day. #month #year] else if language == "ru" [#day #month #year г.] else [#day #month #year]
 }
 
+// Text that stays on one line, even if it is wider than its column.
+#let one-line(body) = box(width: 100%, align(left, box(width: 8cm, body)))
+
 // QR codes side by side. Each is a picture from assets/qr-codes/ and the text under it.
 #let qr-codes(..codes) = {
   set par(justify: false)
   grid(
     columns: (1fr,) * codes.pos().len(), column-gutter: 1cm, align: center,
-    ..codes.pos().map(((file, body)) => { picture("qr-codes/" + file, width: 121pt); block(above: 2pt, body) }),
+    ..codes.pos().map(((file, body)) => { picture("qr-codes/" + file, width: 121pt); move(dy: -4pt, block(above: 2pt, body)) }),
   )
 }
 
@@ -578,10 +585,11 @@
 
 
 // The line above the footnotes, shorter on a page with columns.
-#let footnote-rule = context {
-  let notes = query(footnote).filter(it => it.location().page() == here().page())
-  let in-columns = notes.len() > 0 and column-kind.at(notes.first().location()) == "filled"
-  box(height: 3.4pt, width: 100%, place(top, line(length: if in-columns { 96.4pt } else { 204.1pt }, stroke: 0.4pt)))
+// The short line above the first footnote of a page.
+#let footnote-rule(note) = {
+  let first = query(footnote).find(it => it.location().page() == note.location().page())
+  let width = if column-kind.at(first.location()) == "filled" { 96.4pt } else { 204.1pt }
+  if first.location() == note.location() { place(top, dy: -3.4pt, line(length: width, stroke: 0.4pt)) }
 }
 
 #let mission-book(title: none, body) = {
@@ -606,10 +614,11 @@
     justification-limits: (tracking: (min: -0.01em, max: 0.01em), spacing: (min: 66%, max: 150%)),
   )
   set block(spacing: gap)
-  set footnote.entry(gap: 0pt, clearance: 5pt, separator: footnote-rule)
+  set footnote.entry(gap: 0pt, clearance: 5pt, separator: v(3.4pt))
   show footnote.entry: it => {
     set text(size: 9.96pt, top-edge: 8.6pt, bottom-edge: -3.36pt)
     set par(leading: 0pt, spacing: 0pt)
+    footnote-rule(it.note)
     grid(columns: (10pt, 1fr), move(dy: 1pt, raised(numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))), par(it.note.body))
   }
   show footnote: it => raised(link(it.location(), text(fill: golden-brown, numbering(it.numbering, ..counter(footnote).at(it.location())))))
@@ -623,8 +632,13 @@
   )
   // Lists inside lists start closer to the text above them.
   show list: it => { set list(indent: 3.5pt, body-indent: 5pt); it }
-  set enum(indent: 11.95pt, body-indent: 5.6pt, spacing: gap, numbering: "1.")
-  show list: it => { set enum(indent: 0pt, body-indent: 6pt); it }
+  set enum(indent: 14.9pt, body-indent: 5.6pt, spacing: gap, numbering: "1.")
+  // Numbers inside a bulleted list stand further in, unless a file says  #set enum(indent: 0pt).
+  show list: it => {
+    set enum(indent: 10.6pt) if enum.indent != 0pt
+    set enum(body-indent: 6pt)
+    it
+  }
   show enum: it => { set enum(indent: -6.3pt, body-indent: 6pt, numbering: "(a)"); it }
 
   // Lines like  / +1: text  with the bold part standing before the text.

@@ -621,8 +621,8 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:180
 #, no-wrap
-msgid "*BOSS: RUST DRAGON #text(size: 8pt)[REQUIRES FORTRESS EXPANSION]*"
-msgstr "*BOSS: DRAGON DE ROUILLE #text(size: 8pt)[EXTENSION FORTERESSE]*"
+msgid "*BOSS: RUST DRAGON #small-note[REQUIRES FORTRESS EXPANSION]*"
+msgstr "*BOSS: DRAGON DE ROUILLE #small-note[EXTENSION FORTERESSE]*"
 
 #. type: text
 #: clash/the_hunt.typ:182
@@ -722,8 +722,8 @@ msgstr ":hp: 40 \\ +1 à la diminution de défense de Corrosion"
 #. type: text
 #: clash/the_hunt.typ:220
 #, no-wrap
-msgid "*BOSS: FAERIE DRAGON #text(size: 8pt)[REQUIRES RAMPART EXPANSION]*"
-msgstr "*BOSS: DRAGON FÉÉRIQUE #text(size: 8pt)[EXTENSION REMPART]*"
+msgid "*BOSS: FAERIE DRAGON #small-note[REQUIRES RAMPART EXPANSION]*"
+msgstr "*BOSS: DRAGON FÉÉRIQUE #small-note[EXTENSION REMPART]*"
 
 #. type: text
 #: clash/the_hunt.typ:222

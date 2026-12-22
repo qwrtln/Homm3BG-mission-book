@@ -12,7 +12,7 @@
 
   You can estimate your *minimal* play time using the following formula:
 
-  #align(center)[Play Time = *_P_ × _R_ × 5* [min]]
+  #align(center)[Play Time = *_P_×_R_×5* [min]]
 
   Where:
 

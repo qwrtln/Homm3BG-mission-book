@@ -189,7 +189,7 @@
 #pagebreak()
 
 #beside("art/rust_dragon.jpg", width: 5.92cm)[
-  *BOSS: RUST DRAGON #text(size: 8pt)[REQUIRES FORTRESS EXPANSION]*
+  *BOSS: RUST DRAGON #small-note[REQUIRES FORTRESS EXPANSION]*
 
   #v(6pt)
 
@@ -235,7 +235,7 @@
 #pagebreak()
 
 #beside("art/faerie_dragon.jpg", width: 5.54cm)[
-  *BOSS: FAERIE DRAGON #text(size: 8pt)[REQUIRES RAMPART EXPANSION]*
+  *BOSS: FAERIE DRAGON #small-note[REQUIRES RAMPART EXPANSION]*
 
   #v(6pt)
 

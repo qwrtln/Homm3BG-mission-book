@@ -43,23 +43,33 @@ msgstr ""
 #. type: text
 #: sections/intro_and_toc.typ:9
 #, no-wrap
-msgid "This project is licensed under #link(\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\")[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International]. It is community-driven, and has a #link(repository-url)[GitHub repository]. Everyone is welcome to contribute Scenarios, make changes, and fix errors."
+msgid ""
+"This project is licensed under "
+"#link(\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\")[Creative"
+" Commons Attribution-NonCommercial-ShareAlike 4.0 International]. It is "
+"community-driven, and has a #link(repository-url)[GitHub repository]. "
+"Everyone is welcome to contribute Scenarios, make changes, and fix errors."
 msgstr ""
 
 #. type: text
 #: sections/intro_and_toc.typ:13
 #, no-wrap
-msgid "Scan to open Scenario *feedback form*. \\ #link(form-url)[https:/\\/docs.google.com/forms/..\\.]"
+msgid ""
+"Scan to open Scenario *feedback form*. \\ #one-line(link(form-"
+"url)[https:/\\/docs.google.com/forms/..\\.])"
 msgstr ""
 
 #. type: text
 #: sections/intro_and_toc.typ:15
 #, no-wrap
-msgid "Scan to join the Heroes III Board Game community *Discord* server. \\ #link(discord-url)[#discord-url]"
+msgid ""
+"Scan to join the Heroes III Board Game community *Discord* server. \\ "
+"#link(discord-url)[#discord-url]"
 msgstr ""
 
 #. type: text
 #: sections/intro_and_toc.typ:17
 #, no-wrap
-msgid "Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
+msgid ""
+"Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
 msgstr ""

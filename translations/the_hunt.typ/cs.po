@@ -619,8 +619,8 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:180
 #, no-wrap
-msgid "*BOSS: RUST DRAGON #text(size: 8pt)[REQUIRES FORTRESS EXPANSION]*"
-msgstr "*BOSS: REZAVÝ DRAK #text(size: 8pt)[VYŽADUJE ROZŠÍŘENÍ PEVNOST]*"
+msgid "*BOSS: RUST DRAGON #small-note[REQUIRES FORTRESS EXPANSION]*"
+msgstr "*BOSS: REZAVÝ DRAK #small-note[VYŽADUJE ROZŠÍŘENÍ PEVNOST]*"
 
 #. type: text
 #: clash/the_hunt.typ:182
@@ -719,8 +719,8 @@ msgstr ":hp: 40 \\ +1 ke snížení obrany z Koroze"
 #. type: text
 #: clash/the_hunt.typ:220
 #, no-wrap
-msgid "*BOSS: FAERIE DRAGON #text(size: 8pt)[REQUIRES RAMPART EXPANSION]*"
-msgstr "*BOSS: POHÁDKOVÝ DRAK #text(size: 8pt)[VYŽADUJE ROZŠÍŘENÍ BAŠTA]*"
+msgid "*BOSS: FAERIE DRAGON #small-note[REQUIRES RAMPART EXPANSION]*"
+msgstr "*BOSS: POHÁDKOVÝ DRAK #small-note[VYŽADUJE ROZŠÍŘENÍ BAŠTA]*"
 
 #. type: text
 #: clash/the_hunt.typ:222

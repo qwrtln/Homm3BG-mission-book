@@ -156,5 +156,5 @@
 #map("titans-2.png", width: 6.3cm, at: (14.7cm, 5.17cm), caption: [2-PLAYER SCENARIO])
 #map("titans-3.png", width: 7.98cm, at: (5.7cm, 12.52cm), caption: [3-PLAYER SCENARIO])
 #map("titans-4.png", width: 7.98cm, at: (14.7cm, 12.52cm), caption: [4-PLAYER SCENARIO])
-#map("titans-5.png", width: 9.24cm, at: (6.12cm, 21.14cm), caption: [5-PLAYER SCENARIO])
-#map("titans-6.png", width: 9.24cm, at: (14.66cm, 21.35cm), caption: [6-PLAYER SCENARIO])
+#map("titans-5.png", width: 9.24cm, at: (6.12cm, 21.14cm), caption: [5-PLAYER SCENARIO], caption-x: 45.5%)
+#map("titans-6.png", width: 9.24cm, at: (14.66cm, 21.35cm), caption: [6-PLAYER SCENARIO], caption-x: 45.0%)
