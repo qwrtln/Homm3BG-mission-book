@@ -46,6 +46,8 @@
 #let text-width = 510.24pt
 
 #let book-font = if language == "ru" { ("Liberation Serif",) } else { ("Latin Modern Roman 12", "Latin Modern Roman") }
+// Latin Modern has wider letters for small text, so that it stays easy to read.
+#let font-for(size) = if language == "ru" or size > 11pt { book-font } else if size < 9pt { ("Latin Modern Roman 8", ..book-font) } else { ("Latin Modern Roman", ..book-font) }
 #let display-font = "Liberation Serif"
 
 // ---------------------------------------------------------------- Glyphs
@@ -166,7 +168,7 @@
     height: if std.type(width) == length { measure(picture, width: width).height } else { auto },
     picture + labels.pos().join(),
   )
-  let title = text(size: caption-size, weight: "bold", caption)
+  let title = text(font: font-for(caption-size), size: caption-size, weight: "bold", caption)
   if at == none {
     align(center, if caption == none { drawing } else { stack(spacing: 0.6em, drawing, align(center, title)) })
   } else {
@@ -186,7 +188,7 @@
     {
       set par(justify: false, leading: leading, spacing: leading)
       set align(center)
-      set text(size: size, weight: weight, fill: color, top-edge: "cap-height", bottom-edge: "baseline")
+      set text(font: font-for(size), size: size, weight: weight, fill: color, top-edge: "cap-height", bottom-edge: "baseline")
       body
     },
   )),
@@ -334,7 +336,7 @@
 #let translators(body) = if body != [Translators placeholder] { body } else { hide(body) }
 
 // The small capitals after the name of a Boss.
-#let small-note(body) = text(font: ("Latin Modern Roman 8", ..book-font), size: 7.97pt, body)
+#let small-note(body) = text(font: font-for(7.97pt), size: 7.97pt, body)
 
 // An ordinal without the raised ending: #plain("2nd")
 #let plain(ordinal) = ordinal.slice(0, -2) + h(0pt) + ordinal.slice(-2)
@@ -616,7 +618,7 @@
   set block(spacing: gap)
   set footnote.entry(gap: 0pt, clearance: 5pt, separator: v(3.4pt))
   show footnote.entry: it => {
-    set text(size: 9.96pt, top-edge: 8.6pt, bottom-edge: -3.36pt)
+    set text(font: font-for(9.96pt), size: 9.96pt, top-edge: 8.6pt, bottom-edge: -3.36pt)
     set par(leading: 0pt, spacing: 0pt)
     footnote-rule(it.note)
     grid(columns: (10pt, 1fr), move(dy: 1pt, raised(numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))), par(it.note.body))
