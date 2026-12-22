@@ -88,6 +88,8 @@
     [+1/+1], [Perfect Conditions – All :unit_ranged-yellow: Units gain advantage.],
   )
 
+  #colbreak()
+
   - After winning a Neutral Combat, you may sacrifice 2~:bronze: Units to gain 1~:silver: Unit you defeated.
   - When a Main Hero is defeated, at the start of that player's next turn, they may Empower any Statistic Card from their M&M Deck, and Search (2) the :silver: Neutral Deck.
 

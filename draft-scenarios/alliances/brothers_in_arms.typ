@@ -64,4 +64,8 @@
   - If two allied Heroes are on adjacent Fields, they can freely trade resources, Units and Artifacts.
   - *Dragon Utopia:* Gain one Neutral Dragon you defeated.
   - While posessing the *Grail Token*, your :hand: limit is increased to 10.
+
+  #v(1fr)
+
+  #map("brothers_in_arms.png", width: 110%)
 ]

@@ -52,11 +52,12 @@
 
 #pagebreak()
 
-#grid(
-  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 14pt,
+// The last line reaches a little into the bottom margin.
+#block(height: 690pt, breakable: false, grid(
+  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 6pt,
   inset: (left: 47.6pt),
   picture-with-text("examples/battle_good.png")[Neutral Units are positioned correctly.],
   picture-with-text("examples/battle_bad.png")[Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too.],
   picture-with-text("examples/battle_exception.png")[*Exception:* Three non-:unit_ranged: Units must be positioned on the front line.],
   picture-with-text("examples/battle_ranged_bad.png")[The Boars must occupy one of the green Fields.],
-)
+))

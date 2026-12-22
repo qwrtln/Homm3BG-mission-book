@@ -10,6 +10,8 @@
 
   *Contributing scenarios in LaTeX:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski.
 
+  #translators[Translators placeholder]
+
   *Special thanks*: Patrick Kersten for #link("https://zedero.github.io/homm3boardgame/")[Scenario Map Editor].
   Everyone from Archon Studio, for producing the game and answering our incessant queries about rules and other topics.
   Jon Van Caneghem and everyone involved with the development of the original video game.
@@ -23,7 +25,7 @@
 
   #v(1fr)
 
-  #align(center, picture("art/genie.png", width: 130%, opacity: 20%))
+  #picture("art/genie.png", width: 130%, opacity: 20%)
 
   #v(1fr)
 ]

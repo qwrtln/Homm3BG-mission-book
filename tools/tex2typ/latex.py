@@ -125,7 +125,9 @@ class Inline:
                 continue
             if c == "{":
                 body, i = group(tex, i)
-                out += self._run(body, bold, italic)
+                small = re.match(r"\s*\\scriptsize\b\s*", body)
+                text = self._run(body[small.end() :] if small else body, bold, italic)
+                out += f"#text(size: 8pt)[{text}]" if small else text
                 continue
             if c == "}":
                 i += 1
@@ -291,8 +293,10 @@ class Inline:
             return run(body), i
         if name in ("MakeUppercase",):
             _, (body,), i = arguments(tex, i, 1, optional=False)
-            text = run(body)
-            return (text.upper() if re.fullmatch(r"[^#:*_\\]*:?", text) else f"#upper[{text}]"), i
+            # Everything but the names of commands and glyphs.
+            keep = r"\\svg(\[\w*\])?\{[^}]*\}|\\[a-zA-Z]+|[^\\]"
+            body = re.sub(keep, lambda m: m[0] if m[0][0] == "\\" else m[0].upper(), body)
+            return run(body), i
         if name == "LaTeX":
             return "LaTeX", i
         if name == "ldots":

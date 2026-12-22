@@ -55,7 +55,7 @@
 
   *Faction:* Necropolis, Inferno, Dungeon
 
-  Refer to the Elixir of Life AItable below the map layout for detailed information about Units and AI Decks.
+  Refer to the #link(<elixir-of-life-ai>)[table below the map layout] for detailed information about Units and AI Decks.
 
   == Map Setup
 
@@ -173,7 +173,7 @@
     ["Pack" of Harpies \ "Pack" of Evil Eyes \ "Pack" of Medusas \ "Few" Manticores \ "Few" Black Dragons \ Walls and Gate],
     [3~×~Might :might-yellow: Card \ 3~×~Magic :magic-yellow: Card],
     [1~×~Magic Arrow \ 1~×~Slow \ 1~×~Sorrow],
-)
+) <elixir-of-life-ai>
 
 #v(-1.5em)
 
@@ -194,11 +194,11 @@
   Suddenly you hear the hissing of hundreds of snakes.
   Before you even get a chance to turn back, more than two dozen Medusae slither out and attack.
 
-  #text(dark-red)[itemize
-  Medusas remain in their spot on the Far Map Tile regardless of how the Map Tile is rotated after discovery.
-  Combat with a "Pack" of Medusas requires no additional :movement-red:.
-  If a Neutral army is also present on this Map Tile, it must be battled separately after the Medusas are defeated.
-  itemize]
+  #text(dark-red)[
+    - Medusas remain in their spot on the Far Map Tile regardless of how the Map Tile is rotated after discovery.
+    - Combat with a "Pack" of Medusas requires no additional :movement-red:.
+    - If a Neutral army is also present on this Map Tile, it must be battled separately after the Medusas are defeated.
+  ]
 
   *The raiders*
 
@@ -214,21 +214,22 @@
 
   You receive an eerie feeling from the box before you.
   A glow pulsates around it and an odd colored fog issues forth from its cracks.
-  #text(dark-red)[itemize
-  Start Combat with a "Pack" of Efreet and a "Pack" of Genies instead of the standard Neutral army.
-  In addition to the Field reward, gain 1~:valuables:.
-  itemize]
+  #text(dark-red)[
+    - Start Combat with a "Pack" of Efreet and a "Pack" of Genies instead of the standard Neutral army.
+    - In addition to the Field reward, gain 1~:valuables:.
+  ]
 
   *Continued raids*
 
   If the Necropolis and Inferno Faction Towns have not been captured yet, raiders continue to disrupt your supply lines.
 
-  #text(dark-red)[Depending on the Round, lose from its income:
-  itemize
-  *9th*: 10~:gold:
-  *11th*: 20~:gold:
-  *13th*: 30~:gold:
-  itemize]
+  #text(dark-red)[
+    Depending on the Round, lose from its income:
+
+    - *9th*: 10~:gold:
+    - *11th*: 20~:gold:
+    - *13th*: 30~:gold:
+  ]
 
   #v(1fr)
 

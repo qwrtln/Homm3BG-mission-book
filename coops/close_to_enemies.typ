@@ -111,6 +111,8 @@
 
 #map("close_to_enemies_p2.png", width: 75%, caption: [2-PLAYER SCENARIO | EXAMPLE])
 
+#v(1fr)
+
 #game-table(
   title: [Enemy Clan Armies],
   height: 9.17cm,
@@ -135,6 +137,8 @@
     [:golden::golden::golden::golden::golden:],
 )
 
+#pagebreak()
+
 #v(1fr)
 
 #map("close_to_enemies_p3.png", width: 15.75cm, caption: [3-PLAYER SCENARIO | EXAMPLE])
@@ -152,6 +156,8 @@
 #v(1fr)
 
 #map("close_to_enemies_p5.png", width: 15.75cm, caption: [5-PLAYER SCENARIO | EXAMPLE])
+
+#v(1fr)
 
 #map("close_to_enemies_p6.png", width: 15.75cm, caption: [6-PLAYER SCENARIO | EXAMPLE])
 

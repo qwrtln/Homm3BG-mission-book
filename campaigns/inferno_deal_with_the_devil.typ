@@ -144,6 +144,8 @@
   - Enemy :unit_ranged: Units will always attack the Arrow Tower once there are no other :unit_ranged: Units to attack.
   - Enemy Units will always attack your Units if possible. Only when that is not possible, then the Gate,
     and then Walls will be attacked.
+  #colbreak()
+
   - During Combat with AI, treat Artifacts in Skill Decks just like Abilities.
     The "Sword of Hellfire" will be used in attacks and retaliation attacks.
     It is not used when attacking Walls or Gates, and remains in effect on the Unit.
@@ -170,7 +172,7 @@
 
 #pagebreak()
 
-#columns(2)[
+#balanced-columns[
   == The Story
 
   *Refusal*
@@ -192,36 +194,30 @@
   They are fools to think these will help them overcome our Kreegan fortress.
 ]
 
-#v(-1em)
-
-#game-table(
-  title: [AI Hero Setup],
-  height: 19.11cm,
-  columns: (12%, 25%, 1fr, 28%),
-  header: ([Enemy], [Units], [AI Deck], [Artifacts/Abilities]),
-  heights: (2.8cm, 2.8cm, 2.8cm, 2.8cm, 4.4cm),
-  dark-column: false,
-  align-cells: left,
-  [Rampart Charging Army \#1],
-    ["Few" Unicorns \ "Pack" of Pegasi \ "Pack" of Elves \ "Pack" of Dwarves \ "Few" Centaurs],
-    [3~×~Might :might-yellow: Card \ 2~×~Skill :skill-yellow: Card \ \ _Armies use the same Deck. Reshuffle after every Combat._],
-    [1~×~Shield~of~the Damned _(Top effect)_ \ 1~×~Sword~of~Hellfire _(Top effect)_ \ \ _Armies use the same Deck.~Reshuffle after every Combat._],
-  [Castle Charging Army \#1],
-    ["Few" Champions \ "Pack" of Zealots \ "Pack" of Griffins \ "Pack" of Elves \ "Pack" of Marksmen],
-    [],
-    [],
-  [Rampart Charging Army \#2],
-    ["Pack" of Unicorns \ "Pack" of Dendroids \ "Few" Pegasi \ "Pack" of Elves \ "Pack" of Dwarves],
-    [],
-    [],
-  [Castle Charging Army \#2],
-    ["Pack" of Champions \ "Pack" of Zealots \ "Few" Crusaders \ "Few" Griffins \ "Pack" of Halberdiers],
-    [],
-    [],
-  [Final Charging Army],
-    ["Few" Archangels \ "Pack" of Unicorns \ "Pack" of Champions \ "Pack" of Zealots \ "Pack" of Griffins \ Ballista War Machine],
-    [3~×~Might :might-yellow: Card \ 3~×~Skill :skill-yellow: Card],
-    [1~×~Shield~of~the Damned _(Top effect)_ \ 1~×~Sword~of~Hellfire _(Top effect)_ \ 1~×~Ballistics _(Basic effect)_ \ 1~×~First~Aid _(Expert effect)_],
-) <steadwicks-fall-ai>
-
-#v(-5em)
+// The table is so tall that it reaches a little into the bottom margin.
+#place(bottom, dy: 12pt, game-table(
+    title: [AI Hero Setup],
+    height: 18.6cm,
+    columns: (12%, 25%, 1fr, 28%),
+    header: ([Enemy], [Units], [AI Deck], [Artifacts/Abilities]),
+    heights: (2.7cm, 2.7cm, 2.7cm, 2.7cm, 4.4cm),
+    align-dark: left,
+    align-cells: left,
+    [Rampart Charging Army \#1],
+      ["Few" Unicorns \ "Pack" of Pegasi \ "Pack" of Elves \ "Pack" of Dwarves \ "Few" Centaurs],
+      [3~×~Might :might-yellow: Card \ 2~×~Skill :skill-yellow: Card \ \ _Armies use the same Deck. Reshuffle after every Combat._],
+      [1~×~Shield~of~the Damned _(Top effect)_ \ 1~×~Sword~of~Hellfire _(Top effect)_ \ \ _Armies use the same Deck.~Reshuffle after every Combat._],
+    [Castle Charging Army \#1],
+      ["Few" Champions \ "Pack" of Zealots \ "Pack" of Griffins \ "Pack" of Elves \ "Pack" of Marksmen],
+      above, above,
+    [Rampart Charging Army \#2],
+      ["Pack" of Unicorns \ "Pack" of Dendroids \ "Few" Pegasi \ "Pack" of Elves \ "Pack" of Dwarves],
+      above, above,
+    [Castle Charging Army \#2],
+      ["Pack" of Champions \ "Pack" of Zealots \ "Few" Crusaders \ "Few" Griffins \ "Pack" of Halberdiers],
+      above, above,
+    [Final Charging Army],
+      ["Few" Archangels \ "Pack" of Unicorns \ "Pack" of Champions \ "Pack" of Zealots \ "Pack" of Griffins \ Ballista War Machine],
+      [3~×~Might :might-yellow: Card \ 3~×~Skill :skill-yellow: Card],
+      [1~×~Shield~of~the Damned _(Top effect)_ \ 1~×~Sword~of~Hellfire _(Top effect)_ \ 1~×~Ballistics _(Basic effect)_ \ 1~×~First~Aid _(Expert effect)_],
+  )) <steadwicks-fall-ai>

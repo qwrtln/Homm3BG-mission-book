@@ -90,7 +90,7 @@
     narrow: true,
     height: 8.15cm,
     columns: (24%, 66%),
-    header: [Arcane Artillery],
+    title-cell: [Arcane Artillery],
     heights: 1.8cm,
     [1 Spike], [:activation-yellow: Deal 1~:damage-yellow: to the target Unit.],
     [2 Spikes],
@@ -113,7 +113,7 @@
 #backdrop("art/astrologers.png", x: 10.5cm, y: 13.58cm, width: 21cm, opacity: 7%)
 
 #map-grid(
-  map("arcane_artillery_2p.png", width: 7.56cm, caption: [2-PLAYER SCENARIO]),
+  map("arcane_artillery_2p.png", width: 7.56cm, caption: [2-PLAYER SCENARIO]), [],
   map("arcane_artillery_3p.png", width: 7.98cm, caption: [3-PLAYER SCENARIO]),
   map("arcane_artillery_4p.png", width: 7.98cm, caption: [4-PLAYER SCENARIO]),
   map("arcane_artillery_5p.png", width: 7.98cm, caption: [5-PLAYER SCENARIO]),

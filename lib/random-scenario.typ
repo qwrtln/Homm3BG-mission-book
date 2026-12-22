@@ -7,7 +7,7 @@
 #let arrow(x, y, angle, color) = place(top + left, dx: x, dy: y, rotate(-angle, origin: top + left, {
   let paint = color.transparentize(20%)
   place(line(start: (-0.8cm, 0pt), end: (-6pt, 0pt), stroke: 1.6pt + paint))
-  place(polygon(fill: paint, (0pt, 0pt), (-7pt, -3.6pt), (-7pt, 3.6pt)))
+  place(polygon(fill: paint, (0pt, 0pt), (-9pt, -4.6pt), (-9pt, 4.6pt)))
 }))
 
 // One step of the example: a picture with arrows on it and its number below.
@@ -29,7 +29,7 @@
   block(above: 20pt, below: 17pt, {
     // The colored columns behind the steps.
     for (at, width, color) in ((0.95%, 30%, castle-blue), (36%, 30%, inferno-red), (71%, 28%, rampart-green)) {
-      place(top + left, dx: at, rect(width: width, height: 329.6pt, fill: color.transparentize(90%)))
+      place(top + left, dx: at, rect(width: width, height: 319pt, fill: color.transparentize(90%)))
     }
     steps(
       head(castle-blue, castle), head(inferno-red, inferno), head(rampart-green, rampart),

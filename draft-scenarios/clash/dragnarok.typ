@@ -78,6 +78,8 @@
   - Players may use their M&M Deck while paying to defend their Town.
   - If a Hero stands on a removed Tile, move them to the nearest revealed Field and reduce their lowest :initiative: Unit's :health_points: to 0.
     That player suffers -1~:movement: this Round.
+  #colbreak()
+
   - *Obelisk:* Roll 1~:resource: or :treasure:.
   - *Dragon Utopia:* Draw Cards up to :hand: Limit, gain 10~:gold:, 1~:valuables: and Search (2) :artifact: twice.
   - When Tiles are removed, reduce any income provided by mines or settlements on that Tile.

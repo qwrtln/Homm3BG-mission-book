@@ -64,6 +64,10 @@
 #let glyph(name, size: auto) = {
   if name == "hp" { return box(baseline: 20%, image("/assets/images/hp.png", height: 15pt, alt: name)) }
   if name == "population_token" { return box(baseline: 30%, image("/assets/images/population_token.png", height: 17.3pt, alt: name)) }
+  if name == "arrows_gray" {
+    // This file is a whole page with the arrows in the middle of it.
+    return box(baseline: 15%, width: 23pt, height: 10pt, clip: true, place(dx: -0.1pt, dy: -11pt, image("/assets/glyphs/arrows_gray.svg", height: 32.8pt, alt: name)))
+  }
   let plain-name = name.trim("-yellow", at: end).trim("-red", at: end)
   let drop = if plain-name in glyphs-on-the-line { 0% } else if name in tier-glyphs { 10% } else { 15% }
   let draw(size) = box(baseline: drop, image("/assets/glyphs/" + name + ".svg", height: size, alt: name))
@@ -114,58 +118,6 @@
 // The caption under a picture.
 #let caption(body) = align(center, text(weight: "bold", body))
 
-// A tall framed picture on the left, with text next to it.
-#let beside(path, width: 169pt, body) = grid(
-  columns: (width, 1fr), column-gutter: 13pt,
-  framed(picture(path, width: 100%)), body,
-)
-
-// An example picture with a line in italics under it.
-#let picture-with-text(path, body) = block(width: 183.7pt, breakable: false, {
-  picture(path, width: 100%)
-  block(above: 7pt, emph(body))
-})
-
-// A Scenario map from assets/maps/. `at` pins it to a place on the page:
-//   #map("sentinels.png", width: 8.4cm, at: (15cm, 20cm))
-// Labels go in brackets after it, see #label.
-#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, ..labels) = {
-  let drawing = block(width: width, breakable: false, {
-    image("/assets/maps/" + name, width: 100%)
-    for body in labels.pos() { body }
-  })
-  let title = align(center, text(size: caption-size, weight: "bold", caption))
-  if at == none {
-    align(center, if caption == none { drawing } else { stack(spacing: 0.6em, drawing, title) })
-  } else {
-    // The caption hangs below the map, so that `at` is the middle of the map itself.
-    on-page(x: at.at(0), y: at.at(1), {
-      drawing
-      if caption != none { place(top + center, dy: 100% + 0.6em, title) }
-    })
-  }
-}
-
-// Text on top of a map; x and y are percentages of the map's width and height.
-#let label(x, y, color: dark-red, size: 14.35pt, background: none, body) = place(
-  top + left, dx: x, dy: y,
-  place(center + horizon, box(
-    fill: background, inset: if background == none { 0pt } else { 2pt },
-    text(size: size, weight: "bold", fill: color, top-edge: "cap-height", bottom-edge: "baseline", body),
-  )),
-)
-
-// The same in small black letters: the name of a map that does not fit right below it.
-#let caption-at(x, y, size: 9.96pt, body) = label(x, y, color: black, size: size, body)
-
-// The name of a place on a map: small blue letters on a dark patch.
-#let tag(x, y, body) = label(x, y, color: sky-blue, size: 9.96pt, background: rgb(0, 0, 0, 30%), body)
-
-// Maps next to each other, two in a row.
-#let map-grid(columns: 2, ..maps) = grid(
-  columns: (1fr,) * columns, align: center + bottom, row-gutter: 14pt, column-gutter: 0pt, ..maps,
-)
-
 #let outer-gold = rgb("#dbca86")
 #let middle-gold = rgb("#6f6749")
 #let inner-gold = rgb("#b09e69")
@@ -187,6 +139,97 @@
 })
 
 #let framed(body) = gold-frame(body)
+
+// A tall framed picture on the left, with text next to it.
+#let beside(path, width: 169pt, body) = grid(
+  columns: (width, 1fr), column-gutter: 13pt,
+  framed(picture(path, width: 100%)), body,
+)
+
+// An example picture with a line in italics under it.
+#let picture-with-text(path, body) = block(width: 183.7pt, breakable: false, {
+  picture(path, width: 100%)
+  block(above: 7pt, emph(body))
+})
+
+// A Scenario map from assets/maps/. `at` pins it to a place on the page:
+//   #map("sentinels.png", width: 8.4cm, at: (15cm, 20cm))
+// Labels go in brackets after it, see #label.
+#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, ..labels) = {
+  let picture = image("/assets/maps/" + name, width: 100%)
+  let drawing = context block(
+    width: width, breakable: false,
+    // Arrows drawn on the map need to know its height.
+    height: if std.type(width) == length { measure(picture, width: width).height } else { auto },
+    picture + labels.pos().join(),
+  )
+  let title = align(center, text(size: caption-size, weight: "bold", caption))
+  if at == none {
+    align(center, if caption == none { drawing } else { stack(spacing: 0.6em, drawing, title) })
+  } else {
+    // The caption hangs below the map, so that `at` is the middle of the map itself.
+    on-page(x: at.at(0), y: at.at(1), {
+      drawing
+      if caption != none { place(top + center, dy: 100% + 0.6em, title) }
+    })
+  }
+}
+
+// Text on top of a map; x and y are percentages of the map's width and height.
+#let label(x, y, color: dark-red, size: 14.35pt, background: none, body) = place(
+  top + left, dx: x, dy: y,
+  place(center + horizon, box(
+    fill: background, inset: if background == none { 0pt } else { 2pt },
+    {
+      set par(justify: false, leading: 0.45em, spacing: 0.45em)
+      set text(size: size, weight: "bold", fill: color, top-edge: "cap-height", bottom-edge: "baseline")
+      body
+    },
+  )),
+)
+
+// The same in small black letters: the name of a map that does not fit right below it.
+#let caption-at(x, y, size: 9.96pt, body) = label(x, y, color: black, size: size, body)
+
+// The name of a place on a map: small blue letters on a dark patch.
+#let tag(x, y, body) = label(x, y, color: sky-blue, size: 9.96pt, background: rgb(0, 0, 0, 30%), body)
+
+// Maps next to each other, two in a row.
+#let map-grid(columns: 2, ..maps) = grid(
+  columns: (1fr,) * columns, align: center + bottom, row-gutter: 14pt, column-gutter: 0pt, ..maps,
+)
+
+// Drawings on a map. Places are percentages of its width and height, like in #label.
+
+// An arrow along some points. A point is (x, y); a curved piece is ((x, y), (x, y), (x, y)):
+// two points that pull the line towards them, then its end.
+#let pointer(color: dark-red, width: 2.5pt, start, ..points) = place(top + left, layout(area => {
+  let at(point) = (point.at(0) * area.width, point.at(1) * area.height)
+  let steps = points.pos()
+  let last = steps.last()
+  let (before, end) = if std.type(last.at(0)) == array { (at(last.at(1)), at(last.at(2))) } else {
+    (at(if steps.len() > 1 { steps.at(-2) } else { start }), at(last))
+  }
+  let angle = calc.atan2((end.at(0) - before.at(0)).pt(), (end.at(1) - before.at(1)).pt())
+  place(curve(stroke: width + color, curve.move(at(start)), ..steps.map(step => if std.type(step.at(0)) == array {
+    curve.cubic(..step.map(at))
+  } else { curve.line(at(step)) })))
+  let head = 4 * width
+  place(dx: end.at(0), dy: end.at(1), rotate(angle, origin: top + left, place(polygon(
+    fill: color, (head * 0.4, 0pt), (-head * 0.6, -head / 2), (-head * 0.6, head / 2),
+  ))))
+}))
+
+// Things that lie on a Field, turned by an angle.
+#let on-field(x, y, angle, body) = place(top + left, dx: x, dy: y, place(center + horizon, rotate(angle, body)))
+#let monolith-arrow(x, y, angle) = {
+  on-field(x + 0.35%, y + 0.35%, angle, picture("images/movement_token_shadow.png", height: 17pt, opacity: 50%))
+  on-field(x, y, angle, glyph("movement_token_green", size: 20pt))
+}
+#let blocked-field(x, y, angle, size: 1.12cm) = on-field(x, y, angle, polygon.regular(
+  vertices: 6, size: size, fill: rgb("#cccc66").transparentize(50%), stroke: 1.4pt + rgb("#e6e08f"),
+))
+#let green-border(x, y, angle) = on-field(x, y, angle, line(length: 0.6cm, stroke: (paint: green, thickness: 5pt, cap: "round")))
 
 // ---------------------------------------------------------------- Banners
 // A line in the table of contents without a heading of its own.
@@ -214,6 +257,16 @@
     }
   })
 }
+
+// Two columns of the same height, for text with something below it on the same page.
+// In a longer text use  #columns(2)[...]  with a  #colbreak()  where the second column starts.
+#let balanced-columns(body) = layout(area => {
+  let whole = measure(block(width: (area.width - 1cm) / 2, body)).height
+  block(height: whole / 2 + 1.3 * 14.446pt, columns(2, body))
+})
+
+// The line of the credits that names the translators of this language.
+#let translators(body) = if body != [Translators placeholder] { body }
 
 // Scenarios have their headings in capitals.
 #let uppercase-headings = state("uppercase-headings", true)
@@ -244,7 +297,7 @@
   on-page(image("/assets/layout/grouping_heading.png", width: text-width))
   on-page(box(width: text-width, align(center, {
     show heading: it => text(font: display-font, size: 24.79pt, weight: "bold", fill: bistre, upper(it.body))
-    heading(level: 1, outlined: true, title)
+    heading(level: 1, outlined: true, bookmarked: true, offset: 0, title)
   })))
   pagebreak()
 }
@@ -358,7 +411,7 @@
 }
 
 // The page after the cover. The three texts at the end go under the QR codes.
-#let inside-cover(title: none, author: none, version: none, unreleased: none, about, form, discord, github) = {
+#let inside-cover(title: none, author: none, version: none, unreleased: none, license: true, about, form, discord, github) = {
   set page(footer: none, background: plain-paper)
   on-page(y: 734.3pt, picture("layout/rampart_background.png", width: 601.3pt))
   set align(center)
@@ -373,7 +426,8 @@
   block(above: 17pt, if commit != none [
     #unreleased #link(repository-url + "/commit/" + commit)[#commit.slice(0, 7)].
   ] else [
-    #version #read("/.version").trim()~~#text(font: "CCIcons", size: 14.35pt, if language in ("fr", "de") { "cbea" } else { "cbna" })
+    #version #read("/.version").trim()
+    #if license [~#text(font: "CCIcons", size: 14.35pt, if language in ("fr", "de") { "cbea" } else { "cbna" })]
   ])
   block(above: 17.5pt, about)
   v(12pt)
@@ -384,19 +438,20 @@
 
 // The table of contents, with a tall picture next to it.
 #let contents(image: none) = {
-  place(top + right, picture(image, width: 241pt))
+  place(top + right, box(height: 712.3pt, picture(image, width: 241pt)))
   show: block.with(width: 241pt)
   show outline: set heading(offset: 0)
   show outline.entry: it => {
     let strong = it.level == 1
     let campaign = it.element.at("label", default: none) == <campaign>
-    let dots = box(width: 1fr, repeat(gap: 1.5pt)[.])
+    let dots = box(width: 1fr, repeat(gap: 0.4pt)[.])
     block(above: if strong { 17.3pt } else { 1.15pt }, below: 0pt, inset: (left: if campaign { 13.5pt } else if strong { 0pt } else { 17.6pt }), link(
       it.element.location(),
       {
         set text(weight: if strong { "bold" } else { "regular" })
-        it.element.body + h(2pt) + dots
-        box(width: 20pt, align(right, text(weight: "bold", it.page())))
+        it.element.body + h(2pt)
+        set text(fill: black)
+        dots + box(width: 20pt, align(right, text(weight: "bold", it.page())))
       },
     ))
   }
@@ -450,7 +505,8 @@
   set block(spacing: gap)
   set footnote.entry(gap: 0pt, clearance: 4pt, separator: line(length: 40%, stroke: 0.4pt))
   show footnote.entry: it => {
-    set text(size: 9.96pt, top-edge: 8.4pt, bottom-edge: -3.4pt)
+    set text(size: 9.96pt, top-edge: 8.6pt, bottom-edge: -3.36pt)
+    set par(leading: 0pt, spacing: 0pt)
     grid(columns: (10pt, 1fr), mark(numbering(it.note.numbering, ..counter(footnote).at(it.note.location()))), it.note.body)
   }
 
@@ -466,6 +522,9 @@
   set enum(indent: 11.95pt, body-indent: 5.6pt, spacing: gap, numbering: "1.")
   show enum: it => { set enum(indent: 0pt, numbering: "(a)"); it }
 
+  // Lines like  / +1: text  with the bold part standing before the text.
+  set terms(separator: h(5pt), indent: 6pt, hanging-indent: 18pt, spacing: gap)
+
   set heading(offset: 1, outlined: false, bookmarked: false)
   // Headings with === are smaller and stay as they are written.
   show heading.where(level: 4): it => block(
@@ -476,6 +535,11 @@
     above: 20.75pt, below: 7.85pt, sticky: true,
     text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body })),
   )
+  // The body font has no letters that are both bold and slanted; its smaller sister has them.
+  let slanted = if language == "ru" { display-font } else { "Latin Modern Roman" }
+  show strong: it => { show emph: set text(font: slanted); it }
+  show heading: it => { show emph: set text(font: slanted); it }
+  show emph: it => { show strong: set text(font: slanted); it }
   // Ordinals: 6th is set with a raised "th".
   show regex("\b\d+(st|nd|rd|th)\b"): it => {
     let number = it.text.slice(0, -2)

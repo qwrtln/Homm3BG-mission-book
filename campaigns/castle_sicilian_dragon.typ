@@ -100,6 +100,8 @@
   == Additional rules
 
   During this Castle campaign Scenario, the following rules apply:
+  #colbreak()
+
   - The enemy army does not move.
   - Your Hero's maximum Level is 6.
   - All buildings are unavailable, building is not possible.

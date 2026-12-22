@@ -156,9 +156,13 @@
   #label(25%, 85.75%)[N5]
   #label(6.67%, 77.19%)[Man in the]
   #label(6.67%, 80.76%)[Southwest]
+  #pointer((5.56%, 75.76%), ((2.87%, 72.3%), (1.67%, 69.2%), (1.67%, 64.3%)))
+  #pointer((96.67%, 30.67%), ((97.7%, 26.95%), (97.78%, 24.6%), (97.78%, 20.65%)))
   #label(93.89%, 32.82%)[Feredor]
   #label(93.89%, 36.39%)[the Seer]
 ]
+
+#v(398pt)
 
 #columns(2)[
   == The Story
@@ -177,6 +181,8 @@
   Be wary!
   The necromancers are also looking for the Ring.
 
+  #colbreak()
+
   *Second Scout Report*
 
   Our scouts report that one of the warlords has made contact with the Necromancers and is planning a meeting very soon.
@@ -192,6 +198,8 @@
   He is said to issue a test to those who seek the Ring.
   Perform whatever task he asks, for you must obtain that Ring.
 
+  #colbreak()
+
   *Feredor the Seer -- first encounter*
 
   Feredor the seer sees the Rampart hero approach and knows he must help them against the hordes of undead.
@@ -201,11 +209,9 @@
 
   #text(dark-red)[Roll an Attack Die to determine the *Crest of Valor*'s location:]
 
-    *+1* -- The Crest is on the empty Field of F12
-
-    *0* -- The Crest is on the empty Field of F10
-
-    *-1* -- The Crest is on the Magic Springs Field of N5.
+  / +1: -- The Crest is on the empty Field of F12
+  / 0: -- The Crest is on the empty Field of F10
+  / -1: -- The Crest is on the Magic Springs Field of N5.
 
   *Terrible Dreams*
 
@@ -231,6 +237,8 @@
   If you are in possession of the Angel Wings (in your hand or Deck) and enter this Field, the Man in the Southwest says: "Ahhhhh, I see Feredor sent you.
   You are worthy.
   Here, I give you the Ring of Vitality!"
+
+  #colbreak()
 
   *Bandits*
 

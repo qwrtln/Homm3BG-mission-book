@@ -68,6 +68,8 @@
   - 2 VP for having the Dragon Utopia flagged at the end of the game
   - 5 VP for bringing the Grail to your Faction Town OR 3 VP for being in possession of the Grail at the end of the game
 
+  #colbreak()
+
   == Optional Rules
 
   - All :movement_token_green: indicate two-way monoliths instead of one-way.
@@ -78,12 +80,33 @@
     Flip a destroyed monolith to the :movement_token_red: side up.
 ]
 
-#v(-8em)
-
-#backdrop("images/movement_token_shadow.png", x: 13.92cm, y: 21.78cm, width: 1.23cm, opacity: 50%)
-
 #backdrop("art/two_way_monolith.png", x: 11.34cm, y: 18.86cm, width: 25.2cm, opacity: 7%)
 
 #map("the_fractured_kingdoms.png", width: 18.9cm, at: (10.5cm, 18.01cm))[
-  #label(15.61%, 4.2%, color: green, size: 9.96pt)[Green borders mean adjacent Tiles.]
+  #label(18%, 4.2%, color: green, size: 9.96pt, box(width: 4cm, align(left)[Green borders mean adjacent Tiles.]))
+  #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (39.4%, 44.6%))
+  #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (50.0%, 36.5%))
+
+  #green-border(62.7%, 45.7%, -13deg)
+  #green-border(39.4%, 45.4%, -162deg)
+  #green-border(51.3%, 36.5%, -90deg)
+  #green-border(43.7%, 59.4%, 127deg)
+  #green-border(57.9%, 59.4%, 65deg)
+
+  #monolith-arrow(67.7%, 69.9%, 142deg)
+  #monolith-arrow(78.6%, 80.2%, -38deg)
+  #monolith-arrow(76.0%, 39.0%, 72deg)
+  #monolith-arrow(88.1%, 31.4%, -108deg)
+  #monolith-arrow(45.8%, 8.8%, 176deg)
+  #monolith-arrow(48.7%, 22.5%, -4deg)
+  #monolith-arrow(10.3%, 41.1%, 99deg)
+  #monolith-arrow(24.6%, 43.3%, -81deg)
+  #monolith-arrow(37.6%, 72.1%, -155deg)
+  #monolith-arrow(31.2%, 86.1%, 25deg)
+
+  #blocked-field(39.7%, 33.0%, 25.5deg)
+  #blocked-field(62.7%, 33.1%, -23deg)
+  #blocked-field(69.5%, 56.0%, -67.7deg)
+  #blocked-field(50.7%, 69.3%, 0deg)
+  #blocked-field(31.9%, 55.4%, 71deg)
 ]

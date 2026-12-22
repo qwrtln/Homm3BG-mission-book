@@ -84,6 +84,8 @@
 
   - Collaboratively pay _P_~×~5~:gold:, _P_~×~3~:building_materials: and _P_~×~:valuables: to reveal the Center Map Tile (_P_ stands for the number of players), e.g., 4 players must pay 20~:gold:, 12~:building_materials:, and 4~:valuables:.
   - At the end of every Astrologers Round, players must decide which player gets a free :morale_positive:.
+  #colbreak()
+
   - Players may exchange Artifacts and Spells from their hands, as well as Units and Resources, if their Main Heroes are standing on adjacent Fields or if both Heroes are in their own Towns or on an Obelisk.
   - Once a player defeats the Level VII Neutral Army, their Heroes are removed from the Map.
     They are no longer eligible to fight Timed Event Fights.

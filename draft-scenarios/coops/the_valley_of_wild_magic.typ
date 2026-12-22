@@ -88,6 +88,8 @@
 
   - Use Faction Cubes of a Faction not in play to track Gems.
   - Combat on a Level V Field cannot be resolved with Quick Combat, and rewards 1 Gem in addition to :experience:.
+  #colbreak()
+
   - Players may exchange Artifacts and Spells from their hands, as well as Units and Resources, if their Main Heroes are standing on adjacent Fields or both are standing in their own Town or Settlement.
   - A player standing on a Trading Post may send Resources to any other player.
 
@@ -106,5 +108,5 @@
 
   #v(1fr)
 
-  #map("the_valley_of_wild_magic.png", width: 80%, caption: [Map Layout])
+  #map("the_valley_of_wild_magic.png", width: 80%, caption: [MAP LAYOUT])
 ]

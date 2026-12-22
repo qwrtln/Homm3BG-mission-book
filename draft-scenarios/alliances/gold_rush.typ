@@ -45,27 +45,6 @@
 
   == Additional Rules
 
-  #game-table(
-    height: 11.72cm,
-    columns: (25%, 71%),
-    header: ([Tile and Location], [Additional Rules]),
-    heights: (1cm, 1cm, 2cm, 1.3cm, 2cm, 1.3cm),
-    [Obelisk], [Choose one Minor Artifact from Resource Cards, or take 6~:gold:],
-    [N1 Witch Hut], [Instead of standard effect, you may take _Estates_ Ability.],
-    [\#C1 Warrior Tomb],
-      [Instead of *one* Artifact Search, you may choose Minor or Major Artifact from Resource Cards. The other Search must be from Artifact Deck.],
-    [\#C1/C2 Shrine of Magic Incantation],
-      [Instead of searching for a Spell, you may take one _View Air_ Spell.],
-    [\#C1 Settlement],
-      [Combat with Neutral Units cannot be skipped#super[\*]. The chosen settlement bonus is doubled#super[\*\*]. Choose 5 (if you're first to Flag) or 2 (otherwise) artifacts from Resource Cards.],
-    [C2 Grail],
-      [Combat with Neutral Units cannot be skipped#super[\*]. Take the Grail Token and lose all remaining :movement-yellow:.],
-  )
-
-  #super[\*] Including Quick Combat. Bypassing without visiting the Field (such as with the _Pathfinding_ Ability) is still allowed.
-
-  #super[\*\*] For example: if you choose increasing :valuables: production, you increase it by two and get 2~:valuables: if you are first player to Flag this settlement. If you choose reinforcement, you may reinforce two Units.
-
   - Before the game, remove all Cards that grant resources (including those with resource granting as one of the options) from their respective Decks, and form a *Resource Cards* pool. These Cards will be available at specific locations throughout the Scenario. If any of these Cards is removed from the game, it goes back to the pool.
   - Lord Haart's starting _Estates_ Ability is replaced with _Scouting_.
   - At the start of certain Rounds, players must send a *tranche* to their lieges. The tranche value is expressed in :gold:, but may be partially or entirely paid in other resources using these exchange rates: 1~:building_materials: equals 2~:gold: and 1~:valuables: equals 4~:gold:, with no change given. In Alliance mode, allied players collectively pay a single tranche. Any player or team unable to pay loses the game immediately.
@@ -74,12 +53,38 @@
   - When defeating an enemy Main Hero, the victorious player may, instead of taking #box[5~:gold:], choose and take one Artifact from the opponent's Discard Pile.
   - A Hero carrying the Grail Token is not protected by the _Sanctuary_ effect.
   - If a Hero carrying the Grail Token surrenders or is defeated by an enemy Hero, they give the Token to the opponent.
+  #colbreak()
+
   - If a Hero carrying the Grail Token is defeated by a Neutral Army, the Grail Token is placed on the Field where the Hero was defeated. Any Hero visiting this Field takes the Token and loses all remaining~:movement:.
 
   == Victory Conditions
 
   - At the end of any Round, your Hero possesses the Grail Token and your team can afford all remaining *tranches*.
   - In *PvP games*, if nobody wins after 13 Rounds, the winner is the player/team who is able to pay the highest *tranche* value with their remaining resources.
+
+  // Below both columns of this page.
+  #on-page(y: 19.6cm, block(width: text-width)[
+    #game-table(
+      height: 11.72cm,
+      columns: (25%, 71%),
+      header: ([Tile and Location], [Additional Rules]),
+      heights: (1cm, 1cm, 2cm, 1.3cm, 2cm, 1.3cm),
+      [Obelisk], [Choose one Minor Artifact from Resource Cards, or take 6~:gold:],
+      [N1 Witch Hut], [Instead of standard effect, you may take _Estates_ Ability.],
+      [\#C1 Warrior Tomb],
+        [Instead of *one* Artifact Search, you may choose Minor or Major Artifact from Resource Cards. The other Search must be from Artifact Deck.],
+      [\#C1/C2 Shrine of Magic Incantation],
+        [Instead of searching for a Spell, you may take one _View Air_ Spell.],
+      [\#C1 Settlement],
+        [Combat with Neutral Units cannot be skipped#super[\*]. The chosen settlement bonus is doubled#super[\*\*]. Choose 5 (if you're first to Flag) or 2 (otherwise) artifacts from Resource Cards.],
+      [C2 Grail],
+        [Combat with Neutral Units cannot be skipped#super[\*]. Take the Grail Token and lose all remaining :movement-yellow:.],
+    )
+
+    #text(size: 9.96pt)[#super[\*] Including Quick Combat. Bypassing without visiting the Field (such as with the _Pathfinding_ Ability) is still allowed.]
+
+    #text(size: 9.96pt)[#super[\*\*] For example: if you choose increasing :valuables: production, you increase it by two and get 2~:valuables: if you are first player to Flag this settlement. If you choose reinforcement, you may reinforce two Units.]
+  ])
 
   #colbreak()
 

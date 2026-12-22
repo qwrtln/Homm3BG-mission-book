@@ -8,13 +8,10 @@
 #let scenario-file = sys.inputs.at("scenario", default: none)
 
 #if scenario-file != none {
-  include translated(scenario-file)
-  if "feedback" in sys.inputs {
-    pagebreak(weak: true)
-    include translated("sections/feedback_page")
-  }
+  add(scenario-file)
+  if "feedback" in sys.inputs { add("sections/feedback_page") }
 } else [
-  #include translated("sections/title_page")
+  #add("sections/title_page")
   #add("sections/intro_and_toc")
   #add("sections/introduction")
 
