@@ -39,17 +39,35 @@ def convert(path, pdf=None):
     return '#import "/lib/book.typ": *\n\n' + body
 
 
+def translations(path, languages):
+    import po
+
+    def report(name, lang, what, sources, targets):
+        print(f"{name} {lang}: {what}")
+        for mark, texts in (("<", sources), (">", targets)):
+            for text in texts:
+                print(f"    {mark} {text}")
+
+    for lang in languages:
+        if (ROOT / "translations" / f"{path.stem}.tex" / f"{lang}.po").exists():
+            po.convert(path.stem, lang, ROOT / "translations", links(), report)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("source", type=pathlib.Path)
+    parser.add_argument("source", type=pathlib.Path, nargs="+")
+    parser.add_argument("--po", action="store_true", help="convert the translations of the source instead")
+    parser.add_argument("--languages", default="pl,fr,cs,de,ru")
     parser.add_argument("--pdf", help="a PDF of the LaTeX version, to read map positions from")
     parser.add_argument("--stdout", action="store_true")
     options = parser.parse_args()
-    text = convert(options.source, options.pdf)
-    if options.stdout:
-        print(text, end="")
-    else:
-        options.source.with_suffix(".typ").write_text(text, encoding="utf-8")
+    for source in options.source:
+        if options.po:
+            translations(source, options.languages.split(","))
+        elif options.stdout:
+            print(convert(source, options.pdf), end="")
+        else:
+            source.with_suffix(".typ").write_text(convert(source, options.pdf), encoding="utf-8")
 
 
 if __name__ == "__main__":

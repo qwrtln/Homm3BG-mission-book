@@ -1,0 +1,301 @@
+# Czech translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-05-04 14:05+0000\n"
+"Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/coop-scenarios/stand_united/cs/>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"X-Generator: Weblate 5.12-dev\n"
+
+#. type: text
+#: coops/stand_united.typ:4
+#, no-wrap
+msgid "Cooperative Scenario"
+msgstr "Kooperativní Scénár"
+
+#. type: text
+#: coops/stand_united.typ:5
+#, no-wrap
+msgid "Stand United"
+msgstr "Sjednoťme se"
+
+#. type: text
+#: coops/stand_united.typ:10
+#, no-wrap
+msgid "*Author:* NeuroN"
+msgstr "*Autor:* NeuroN"
+
+#. type: text
+#: coops/stand_united.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1332731339614453802/1332731339614453802\")[Archon Studio Discord]"
+msgstr "*Zdroj:* #link(\"https://discord.com/channels/740870068178649108/1332731339614453802/1332731339614453802\")[Archon Studios Discord]"
+
+#. type: text
+#: coops/stand_united.typ:14
+#, no-wrap
+msgid "_Evil Dragon Lords threaten the entire Enroth. Heroes, with their armies united, march against them in an epic final stand._"
+msgstr "_Zlí Dračí Páni ohrožují celý Enroth. Hrdinové sjednotí armády a táhnou proti nim v epickém závěrečném střetu._"
+
+#. type: text
+#: coops/stand_united.typ:16
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Délka Scénáře"
+
+#. type: text
+#: coops/stand_united.typ:18
+#, no-wrap
+msgid "This Scenario is played over 9 Rounds."
+msgstr "Tento Scénář se hraje na 9 Kol."
+
+#. type: text
+#: coops/stand_united.typ:20
+#, no-wrap
+msgid "Player Setup"
+msgstr "Příprava Hráče"
+
+#. type: text
+#: coops/stand_united.typ:22
+#, no-wrap
+msgid "*Player Count:* 2--4"
+msgstr "*Počet Hráčů:* 2--4"
+
+#. type: text
+#: coops/stand_united.typ:24
+#, no-wrap
+msgid "*Starting Resources:* 6~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Suroviny:* 6~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/stand_united.typ:26
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr "*Úvodní Příjem:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: coops/stand_united.typ:28
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Úvodní Jednotky:*"
+
+#. type: text
+#: coops/stand_united.typ:29
+#, no-wrap
+msgid "A \"Few\" of the cheapest :bronze: Units"
+msgstr "Hrstka nejlevnějších :bronze: Jednotek"
+
+#. type: text
+#: coops/stand_united.typ:30
+#, no-wrap
+msgid "A \"Few\" of the cheapest :silver: Units"
+msgstr "Hrstka nejlevnějších :silver: Jednotek"
+
+#. type: text
+#: coops/stand_united.typ:32
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Městské Budovy:* :bronze: Obydlí"
+
+#. type: text
+#: coops/stand_united.typ:34
+#, no-wrap
+msgid "Map Setup"
+msgstr "Příprava Mapy"
+
+#. type: text
+#: coops/stand_united.typ:36
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři (_H_ znamená počet hráčů):"
+
+#. type: text
+#: coops/stand_united.typ:37
+#, no-wrap
+msgid "P × Starting (I) Map Tile"
+msgstr "H × Startovní (I) Dílek Mapy"
+
+#. type: text
+#: coops/stand_united.typ:38
+#, no-wrap
+msgid "P × Far (II--III) Map Tile"
+msgstr "H × Vzdálený (II--III) Dílek Mapy"
+
+#. type: text
+#: coops/stand_united.typ:39
+#, no-wrap
+msgid "P × Near (IV--V) Map Tile, all of which must contain an Obelisk"
+msgstr "H × Blízký (IV--V) Dílek Mapy, všechny musí obsahovat pole Obelisk"
+
+#. type: text
+#: coops/stand_united.typ:40
+#, no-wrap
+msgid "1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia"
+msgstr "1 × Středový (VI--VII) Dílek Mapy, který musí obsahovat Pole Dračí Utopie"
+
+#. type: text
+#: coops/stand_united.typ:42
+#, no-wrap
+msgid "AI Enemy Setup"
+msgstr "Příprava AI Nepřítele"
+
+#. type: text
+#: coops/stand_united.typ:44
+#, no-wrap
+msgid "*Enemy Deck:* 6 × Might Card, 4 × Magic Card, 4 × Skill Card"
+msgstr "*Nepřítelův Balíček:* 6 × Karta Síly, 4 × Karta Magie, 4 × Karta Schopnosti"
+
+#. type: text
+#: coops/stand_united.typ:46
+#, no-wrap
+msgid "*Enemy Spells:* 1 × Fireball, 1 × Lightning Bolt, 1 × Weakness, 1 × Curse"
+msgstr "*Nepřátelská Kouzla:* 1 × Ohnivá Koule, 1 × Blesk, 1× Slabost, 1× Prokletí"
+
+#. type: text
+#: coops/stand_united.typ:48
+#, no-wrap
+msgid "*Enemy Skill:* Sorcery"
+msgstr "*Nepřátelské Dovednosti:* Kouzelnictví"
+
+#. type: text
+#: coops/stand_united.typ:50
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Podmínky Vítězství"
+
+#. type: text
+#: coops/stand_united.typ:52
+#, no-wrap
+msgid "All players win the Scenario when each player has won a fight in the Dragon Utopia."
+msgstr "Všichni hráči zvítězí pokud každý z nich vyhraje souboj proti Dračí Utopii."
+
+#. type: text
+#: coops/stand_united.typ:54
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Podmínky Porážky"
+
+#. type: text
+#: coops/stand_united.typ:56
+#, no-wrap
+msgid "If at least one player has failed to defeat the Dragon Utopia by the end of Round 9, the Scenario is lost."
+msgstr "Pokud nejméně jeden hráč selže ve zdolání Dračí Utopie do konce 9. Kola, Scénář skončil neúspěchem."
+
+#. type: text
+#: coops/stand_united.typ:58
+#, no-wrap
+msgid "Timed Events"
+msgstr "Časované Události"
+
+#. type: text
+#: coops/stand_united.typ:60
+#, no-wrap
+msgid "*4th Round:*"
+msgstr "*4. Kolo:*"
+
+#. type: text
+#: coops/stand_united.typ:61
+#, no-wrap
+msgid "Roll a :resource: and resolve the result."
+msgstr "Hodtě :resource: a vyhodnoťte výsledek."
+
+#. type: text
+#: coops/stand_united.typ:63
+#, no-wrap
+msgid "*6th Round:*"
+msgstr "*6. Kolo:*"
+
+#. type: text
+#: coops/stand_united.typ:64 coops/stand_united.typ:67
+#, no-wrap
+msgid "Repeat the event of Round 4."
+msgstr "Zopakujte Událost 4. Kola."
+
+#. type: text
+#: coops/stand_united.typ:66
+#, no-wrap
+msgid "*8th Round:*"
+msgstr "*8. Kolo:*"
+
+#. type: text
+#: coops/stand_united.typ:69
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatečná Pravidla"
+
+#. type: text
+#: coops/stand_united.typ:71
+#, no-wrap
+msgid "Remove both Azure Dragons Cards from the :azure: Neutral Units Deck and set one of them aside for later use."
+msgstr "Odeberte obě karty Azurový Drak z :azure: Balíčku Neutrálních Jednotek a mějte je přichystané pro pozdější použití."
+
+#. type: text
+#: coops/stand_united.typ:72
+#, no-wrap
+msgid "Players cannot recruit Secondary Heroes."
+msgstr "Hráči nemohou najmout Sekundárního Hrdinu."
+
+#. type: text
+#: coops/stand_united.typ:73
+#, no-wrap
+msgid "Level VII Combat cannot be skipped by Diplomacy or any other means."
+msgstr "Souboj VII Úrovně nemůže být přeskočen žádným způsobem, ani pomocí Diplomacie."
+
+#. type: text
+#: coops/stand_united.typ:74
+#, no-wrap
+msgid "Players can use their Build Token to initiate trade with one other chosen player. The two players can freely exchange Resources and can exchange Artifacts or Spells from their hand as if their Heroes were adjacent."
+msgstr "Hráči mohou použít svůj Žeton Stavby k zahájení obchodu s jedním dalším vybraným hráčem. Oba hráči si mohou volně vyměňovat suroviny a mohou si vyměňovat artefakty nebo kouzla z ruky, jako by jejich hrdinové byli vedle sebe."
+
+#. type: text
+#: coops/stand_united.typ:75
+#, no-wrap
+msgid "During the game, players assemble a shared army. Every player can field Units from the shared army during Combat (shared Units' :map: abilities can be activated each Round by only one player)."
+msgstr "Během hry hráči sestavují společnou armádu. Každý hráč může během boje nasadit jednotky ze společné armády (schopnosti :map: společných jednotek může v každém kole aktivovat pouze jeden hráč)."
+
+#. type: text
+#: coops/stand_united.typ:76
+#, no-wrap
+msgid "Upon flagging an Obelisk, discard the top Card from each Neutral Units Deck except :azure:. You can recruit one of these Units. Units recruited this way go into the shared army."
+msgstr "Po označení Obelisku vyhoďte vrchní kartu z každého Balíčku Neutrálních Jednotek kromě :azure:. Jednu z těchto Jednotek můžete najmout. Takto naverbované Jednotky jdou do společné armády."
+
+#. type: text
+#: coops/stand_united.typ:77
+#, no-wrap
+msgid "During Combat at the Dragon Utopia, one of the Neutral :azure: Units is always the Azure Dragon and the Neutral army uses the AI Deck. Reshuffle the AI Deck and AI Spell Deck at the end of Combat."
+msgstr "Během boje v Dračí Utopii je jednou z neutrálních :azure: jednotek vždy Azurový Drak a Neutrální Armáda používá balíček AI. Na konci boje znovu promíchejte Balíček Jednotek AI a Balíček Kouzel AI."
+
+#. type: text
+#: coops/stand_united.typ:78
+#, no-wrap
+msgid "After winning Combat at the Dragon Utopia, no Faction Cube is placed on the Dragon Utopia Field. The victorious player puts one of their surviving Faction Units into the shared army and can redistribute their remaining Resources among other players, after which that player gets removed from the game."
+msgstr "Po vítězství v boji proti Dračí Utopii není na pole Dračí Utopie umístěna žádná Frakční Kostka. Vítězný Hráč umístí jednu ze svých přeživších Jednotek Frakce do společné armády a může přerozdělit své zbývající suroviny mezi ostatní Hráče, načež je tento Hráč odstraněn ze hry."
+
+#. type: text
+#: coops/stand_united.typ:82
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 2 HRÁČE"
+
+#. type: text
+#: coops/stand_united.typ:88
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 3 HRÁČE"
+
+#. type: text
+#: coops/stand_united.typ:92
+#, no-wrap
+msgid "4-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 4 HRÁČE"

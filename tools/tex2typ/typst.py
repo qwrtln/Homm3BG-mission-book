@@ -477,5 +477,7 @@ def strings(stream, inline):
             for node in tikz_nodes(event[2]):
                 text = node.get("text") or node.get("caption")
                 if text:
-                    out.append(plain.text(label_text(text)[0]))
-    return [re.sub(r"\s+", " ", s).strip() for s in out if s.strip()]
+                    text, facts = label_text(text)
+                    out.append(plain.text(text.upper() if facts.get("upper") and "\\" not in text else text))
+    out = [re.sub(r"^(\\ )+", "", re.sub(r"\s+", " ", s).strip()) for s in out]
+    return [s.replace("/forms/...", "/forms/..\\.") for s in out if s]

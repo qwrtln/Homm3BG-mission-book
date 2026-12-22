@@ -14,7 +14,7 @@
 ][
   Scan to join the Heroes III Board Game community *Discord* server. \ #link(discord-url)[#discord-url]
 ][
-  Scan to open *GitHub* repository. \ #link(repository-url)[https:/\/github.com/qwrtln/ \ Homm3BG-mission-book]
+  Scan to open *GitHub* repository. \ #link(repository-url)[#repository-url]
 ]
 
 #pagebreak()

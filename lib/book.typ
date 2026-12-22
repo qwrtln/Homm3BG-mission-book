@@ -45,7 +45,7 @@
 #let gap = 5.978pt
 #let text-width = 510.24pt
 
-#let book-font = if language == "ru" { "Liberation Serif" } else { ("Latin Modern Roman 12", "Latin Modern Roman") }
+#let book-font = if language == "ru" { ("Liberation Serif",) } else { ("Latin Modern Roman 12", "Latin Modern Roman") }
 #let display-font = "Liberation Serif"
 
 // ---------------------------------------------------------------- Glyphs
@@ -176,20 +176,21 @@
 }
 
 // Text on top of a map; x and y are percentages of the map's width and height.
-#let label(x, y, color: dark-red, size: 14.35pt, background: none, body) = place(
+#let label(x, y, color: dark-red, size: 14.35pt, background: none, weight: "bold", body) = place(
   top + left, dx: x, dy: y,
   place(center + horizon, box(
     fill: background, inset: if background == none { 0pt } else { 2pt },
     {
-      set par(justify: false, leading: 0.45em, spacing: 0.45em)
-      set text(size: size, weight: "bold", fill: color, top-edge: "cap-height", bottom-edge: "baseline")
+      set par(justify: false, leading: 0.69em, spacing: 0.69em)
+      set align(center)
+      set text(size: size, weight: weight, fill: color, top-edge: "cap-height", bottom-edge: "baseline")
       body
     },
   )),
 )
 
 // The same in small black letters: the name of a map that does not fit right below it.
-#let caption-at(x, y, size: 9.96pt, body) = label(x, y, color: black, size: size, body)
+#let caption-at(x, y, size: 9.96pt, weight: "bold", body) = label(x, y, color: black, size: size, weight: weight, body)
 
 // The name of a place on a map: small blue letters on a dark patch.
 #let tag(x, y, body) = label(x, y, color: sky-blue, size: 9.96pt, background: rgb(0, 0, 0, 30%), body)

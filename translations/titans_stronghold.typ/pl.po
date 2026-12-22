@@ -1,0 +1,487 @@
+# Polish translations for Homm package
+# Copyright (C) 2024 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2024.
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2024-10-29 23:06+0000\n"
+"Last-Translator: krazanas <krazi321@gmail.com>\n"
+"Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/coop-scenarios/titans_stronghold/pl/>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.8.2-dev\n"
+
+#. type: text
+#: coops/titans_stronghold.typ:4
+#, no-wrap
+msgid "Cooperative Scenario"
+msgstr "Tryb Kooperacyjny"
+
+#. type: text
+#: coops/titans_stronghold.typ:5
+#, no-wrap
+msgid "Titans' Stronghold"
+msgstr "Twierdza Tytanów"
+
+#. type: text
+#: coops/titans_stronghold.typ:10
+#, no-wrap
+msgid "*Author:* Invoceusse"
+msgstr "*Autor:* Invoceusse"
+
+#. type: text
+#: coops/titans_stronghold.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1219333721019256943\")[Archon Studio Discord]"
+msgstr "*Źródło:* #link(\"https://discord.com/channels/740870068178649108/1219333721019256943\")[Discord Archon Studio]"
+
+#. type: text
+#: coops/titans_stronghold.typ:14
+#, no-wrap
+msgid "_A long time ago, a mighty fortress was built to house the fantastic and murderous Titans. No one has ever entered and returned to tell the tale. Now, there are rumors about the death of the guardians and an incredible amount of treasures, potentially including the best bow in the world. \\ If this legend of the empty fort is true, it's time for excavation. \\ But for now, you and your allies need to find the keys spread across Antagarich to open the gate of the Titans' Stronghold._"
+msgstr "_Dawno temu zbudowano potężną fortecę, aby pomieścić fantastycznych i zabójczych Tytanów. Nikomu nie udało się wejść do środka i wrócić, by opowiedzieć o tym. Teraz krążą plotki o śmierci strażników i niesamowitej ilości skarbów, w tym potencjalnie najlepszego łuku na świecie. \\ Jeśli ta legenda o pustej fortecy jest prawdziwa, nadszedł czas na wykopaliska. \\ Ale na razie ty i twoi sojusznicy musicie znaleźć klucze rozsiane po Antagarich, aby otworzyć bramę do Twierdzy Tytanów._"
+
+#. type: text
+#: coops/titans_stronghold.typ:20
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Długość Scenariusza"
+
+#. type: text
+#: coops/titans_stronghold.typ:22
+#, no-wrap
+msgid "This Scenario is played over 16 Rounds (15 on Impossible difficulty)."
+msgstr "Ten Scenariusz rozgrywany jest w 16 Rundach (15 na Niemożliwym poziomie trudności)."
+
+#. type: text
+#: coops/titans_stronghold.typ:24
+#, no-wrap
+msgid "Player Setup"
+msgstr "Przygotowanie Graczy"
+
+#. type: text
+#: coops/titans_stronghold.typ:26
+#, no-wrap
+msgid "*Player Count:* 1 -- 6"
+msgstr "*Liczba Graczy:* 1 -- 6"
+
+#. type: text
+#: coops/titans_stronghold.typ:28
+#, no-wrap
+msgid "*Starting Resources:* 30~:gold:, 8~:building_materials:, 2~:valuables:"
+msgstr "*Zasoby Początkowe:* 30~:gold:, 8~:building_materials:, 2~:valuables:"
+
+#. type: text
+#: coops/titans_stronghold.typ:30
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Początkowy Przychód:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/titans_stronghold.typ:32
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Jednostki Początkowe:*"
+
+#. type: text
+#: coops/titans_stronghold.typ:33
+#, no-wrap
+msgid "A \"Pack\" of chosen :bronze: Units"
+msgstr "„Grupa” wybranych :bronze: Jednostek"
+
+#. type: text
+#: coops/titans_stronghold.typ:34
+#, no-wrap
+msgid "A \"Few\" chosen :bronze: Units"
+msgstr "„Garstka” wybranych :bronze: Jednostek"
+
+#. type: text
+#: coops/titans_stronghold.typ:36
+#, no-wrap
+msgid "*Town Buildings:* None"
+msgstr "*Budynki Początkowe:* Brak"
+
+#. type: text
+#: coops/titans_stronghold.typ:38
+#, no-wrap
+msgid "*Map Tile Pool:* None"
+msgstr "*Pula Kafelków Mapy:* Brak"
+
+#. type: text
+#: coops/titans_stronghold.typ:40
+#, no-wrap
+msgid "*Additional Bonus:* None"
+msgstr "*Dodatkowy Bonus:* Brak"
+
+#. type: text
+#: coops/titans_stronghold.typ:44
+#, no-wrap
+msgid "Map Setup"
+msgstr "Przygotowanie Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:46
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza (_G_ oznacza liczbę graczy):"
+
+#. type: text
+#: coops/titans_stronghold.typ:47
+#, no-wrap
+msgid "P × Starting (I) Map Tile"
+msgstr "G × Początkowy (I) Kafelek Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:48
+#, no-wrap
+msgid "2P × Far (II--III) Map Tile"
+msgstr "2G × Daleki (II--III) Kafelek Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:49
+#, no-wrap
+msgid "2P × Near (IV--V) Map Tile"
+msgstr "2G × Bliski (IV--V) Kafelek Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:50
+#, no-wrap
+msgid "(P + 1) × Center (VI--VII) Map Tile"
+msgstr "(G + 1) × Centralny (VI--VII) Kafelek Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:52
+#, no-wrap
+msgid "*NOTE:* If you don’t have enough VI--VII Tiles, you can use another Tile near I Tiles. The center of this Tile is the Titans’ Stronghold."
+msgstr "*UWAGA:* Jeśli nie masz wystarczającej liczby Kafelków VI--VII, możesz użyć innego Kafelka obok Kafelków I. Centrum tego Kafelka to Twierdza Tytanów."
+
+#. type: text
+#: coops/titans_stronghold.typ:56
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Warunki Zwycięstwa"
+
+#. type: text
+#: coops/titans_stronghold.typ:58
+#, no-wrap
+msgid "Kill all Units in the Titans' Stronghold (the center of Tile VI--VII next to Tiles I)."
+msgstr "Zabij wszystkie Jednostki w Twierdzy Tytanów (centrum Kafelka VI--VII obok Kafelków I)."
+
+#. type: text
+#: coops/titans_stronghold.typ:60
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Warunki Przegranej"
+
+#. type: text
+#: coops/titans_stronghold.typ:62
+#, no-wrap
+msgid "There are undefeated Units left in the Titans' Stronghold at the end of Round 16 (15 on Impossible difficulty)."
+msgstr "W Twierdzy Tytanów pozostają niepokonane Jednostki na koniec Rundy 16 (15 na Niemożliwym poziomie trudności)."
+
+#. type: text
+#: coops/titans_stronghold.typ:66
+#, no-wrap
+msgid "Timed Events"
+msgstr "Wydarzenia Czasowe"
+
+#. type: text
+#: coops/titans_stronghold.typ:68
+#, no-wrap
+msgid "*4th, 8th and 12th Rounds:*"
+msgstr "*Rundy 4., 8. i 12.:*"
+
+#. type: text
+#: coops/titans_stronghold.typ:69
+#, no-wrap
+msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
+msgstr "Usuń wszystkie Czarne Kostki z każdego Wiatraka, Młyna Wodnego i Mistycznego Ogródu na mapie."
+
+#. type: text
+#: coops/titans_stronghold.typ:73
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatkowe Zasady"
+
+#. type: text
+#: coops/titans_stronghold.typ:75
+#, no-wrap
+msgid "Remember: the center of VI--VII Tile next to all I Tiles is the Titans' Stronghold."
+msgstr "Pamiętaj: centrum Kafelka VI--VII obok wszystkich startowych to Twierdza Tytanów."
+
+#. type: text
+#: coops/titans_stronghold.typ:76
+#, no-wrap
+msgid "No one can enter the Titans' Stronghold until all other VII Fields are flagged by any player."
+msgstr "Nie można wejść do Twierdzy Tytanów, dopóki wszystkie inne Pola VII nie zostaną oflagowane przez dowolnego gracza."
+
+#. type: text
+#: coops/titans_stronghold.typ:77
+#, no-wrap
+msgid "After defeating a Level VII Neutral army, instead of resolving the Field, the player chooses an option three times from the following list (an option may be chosen multiple times):"
+msgstr "Po pokonaniu neutralnej armii poziomu VII, zamiast rozpatrywać Pole, gracz wybiera trzykrotnie jedną opcję z poniższej listy (opcję można wybrać wielokrotnie):"
+
+#. type: text
+#: coops/titans_stronghold.typ:78
+#, no-wrap
+msgid "Another player (your choice) gains 5~:gold:"
+msgstr "Inny gracz (twój wybór) zyskuje 5~:gold:"
+
+#. type: text
+#: coops/titans_stronghold.typ:79
+#, no-wrap
+msgid "Another player (your choice) gains 2~:building_materials:"
+msgstr "Inny gracz (twój wybór) zyskuje 2~:building_materials:"
+
+#. type: text
+#: coops/titans_stronghold.typ:80
+#, no-wrap
+msgid "Another player (your choice) gains 1~:valuables:"
+msgstr "Inny gracz (twój wybór) zyskuje 1~:valuables:"
+
+#. type: text
+#: coops/titans_stronghold.typ:82
+#, no-wrap
+msgid "Then, flag the VII Field with a Faction Cube. (There is no bonus in solo play!)"
+msgstr "Następnie, oflaguj Pole VII Kostką Frakcji. (W grze solo nie ma bonusu!)"
+
+#. type: text
+#: coops/titans_stronghold.typ:84
+#, no-wrap
+msgid "Ignore all yellow borders on Starting Tiles I."
+msgstr "Zignoruj żółte granice na Kafelkach I."
+
+#. type: text
+#: coops/titans_stronghold.typ:85
+#, no-wrap
+msgid "You can use your build Token to give your resources to another player."
+msgstr "Możesz użyć swojego żetonu budowy, aby przekazać swoje zasoby innemu graczowi."
+
+#. type: text
+#: coops/titans_stronghold.typ:86
+#, no-wrap
+msgid "Two players can use their build Tokens to exchange Artifacts and/or Spells."
+msgstr "Dwóch graczy może użyć swoich żetonów budowy do wymiany artefaktów i/lub Zaklęć."
+
+#. type: text
+#: coops/titans_stronghold.typ:87
+#, no-wrap
+msgid "Whenever a player Visits an Obelisk, that player rolls one treasure Die and one resource Die, and resolves one of them."
+msgstr "Za każdym razem, gdy gracz odwiedza Obelisk, ten gracz rzuca jedną Kością skarbu i jedną Kością zasobu, i rozpatruje jedną z nich."
+
+#. type: text
+#: coops/titans_stronghold.typ:88
+#, no-wrap
+msgid "When all VII Fields (excluding the Titans' Stronghold) are flagged, randomly draw and shuffle the specified number (see the next page) of Neutral Unit Cards from each of their corresponding Decks to create a separate Deck of Neutral Units for the Titans' Stronghold (the Deck of the Titans' Stronghold is sometimes split in two because certain Scenarios are otherwise impossible to implement with the Cards from certain expansions)."
+msgstr "Kiedy wszystkie Pola VII (z wyjątkiem Twierdzy Tytanów) zostaną oznaczone, losowo dobierz i wymieszaj określoną liczbę (patrz na następną stronę) Kart Jednostek neutralnych z odpowiednich Talii, aby utworzyć osobną Talię Jednostek Neutralnych dla Twierdzy Tytanów (talia Twierdzy Tytanów może być dzielona na dwie części, ponieważ niektóre Scenariusze są w przeciwnym razie niemożliwe do wykonania z Kartami z pewnych dodatków)."
+
+#. type: text
+#: coops/titans_stronghold.typ:89
+#, no-wrap
+msgid "Any time a Hero enters the Titans' Stronghold, they draw 5 Cards from the Titans' Stronghold Deck instead of from the Neutral Unit Card Decks. The Units are placed on the Combat Board (see page 29, \"Neutral Unit Setup\" in the Core Rulebook). Players attempt to defeat the Units they find in the Titans' Stronghold. Any Neutral Units defeated during Combat in the Titans' Stronghold are returned to their respective Neutral Unit Decks instead of the Titans' Stronghold Deck. Any Neutral Units surviving Combat in the Titans' Stronghold are shuffled back into the Titans' Stronghold Deck. If there are not enough Unit Cards in this Deck, draw as many Unit Cards as are available and place them on the Combat Board."
+msgstr "Za każdym razem, gdy Bohater wchodzi do Twierdzy Tytanów, dobiera 5 Kart z Talii Twierdzy Tytanów zamiast z Talii Kart Jednostek Neutralnych. Jednostki są umieszczane na planszy Walki (zob. #box[str. 29] w Księdze Zasad). Gracze próbują pokonać Jednostki znajdujące się w Twierdzy Tytanów. Wszystkie Jednostki Neutralne pokonane podczas Walki w Twierdzy Tytanów są zwracane do odpowiednich Talii Jednostek Neutralnych, a nie do Talii Twierdzy Tytanów. Wszystkie Jednostki Neutralne, które przetrwały Walkę w Twierdzy Tytanów, są ponownie tasowane do Talii Twierdzy Tytanów. Jeśli w tej Talii brakuje Kart Jednostek, należy dobrać tyle Kart Jednostek, ile jest dostępnych, i umieścić je na planszy Walki."
+
+#. type: text
+#: coops/titans_stronghold.typ:90
+#, no-wrap
+msgid "Combat in the Titans' Stronghold now costs 1~:movement: to extend per Combat Round, just like Combat against non-Azure tier Units."
+msgstr "Walka w Twierdzy Tytanów teraz kosztuje 1~:movement: za przedłużenie na każdą Rundę Walki, tak jak Walka przeciwko Jednostkom poziomu innego niż błękitny."
+
+#. type: text
+#: coops/titans_stronghold.typ:91
+#, no-wrap
+msgid "Additionally, no player can:"
+msgstr "Dodatkowo żaden gracz nie może:"
+
+#. type: text
+#: coops/titans_stronghold.typ:92
+#, no-wrap
+msgid "Attack other Heroes."
+msgstr "Atakować innych Bohaterów."
+
+#. type: text
+#: coops/titans_stronghold.typ:93
+#, no-wrap
+msgid "Capture a Mine or Settlement that is already controlled."
+msgstr "Zajmować Kopalni lub Osady, które są już kontrolowane."
+
+#. type: text
+#: coops/titans_stronghold.typ:103
+#, no-wrap
+msgid "Strength of Titans' Stronghold Armies"
+msgstr "Siła Armii Twierdzy Tytanów"
+
+#. type: text
+#: coops/titans_stronghold.typ:106
+#, no-wrap
+msgid "Easy"
+msgstr "Łatwy"
+
+#. type: text
+#: coops/titans_stronghold.typ:106
+#, no-wrap
+msgid "Normal"
+msgstr "Normalny"
+
+#. type: text
+#: coops/titans_stronghold.typ:106
+#, no-wrap
+msgid "Hard"
+msgstr "Trudny"
+
+#. type: text
+#: coops/titans_stronghold.typ:106
+#, no-wrap
+msgid "Impossible"
+msgstr "Niemożliwy"
+
+#. type: text
+#: coops/titans_stronghold.typ:108
+#, no-wrap
+msgid "1 player"
+msgstr "1 gracz"
+
+#. type: text
+#: coops/titans_stronghold.typ:113
+#, no-wrap
+msgid "2 players"
+msgstr "2 graczy"
+
+#. type: text
+#: coops/titans_stronghold.typ:118
+#, no-wrap
+msgid "3 players"
+msgstr "3 graczy"
+
+#. type: text
+#: coops/titans_stronghold.typ:121
+#, no-wrap
+msgid "2:bronze: 3:silver: 4:golden: 3:azure: \\ Then \\ 2:bronze: 4:silver: 3:golden: 2:azure:"
+msgstr "2:bronze: 3:silver: 4:golden: 3:azure: \\ Potem \\ 2:bronze: 4:silver: 3:golden: 2:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:122
+#, no-wrap
+msgid "1:bronze: 3:silver: 5:golden: 3:azure: \\ Then \\ 1:bronze: 4:silver: 5:golden: 3:azure:"
+msgstr "1:bronze: 3:silver: 5:golden: 3:azure: \\ Potem \\ 1:bronze: 4:silver: 5:golden: 3:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:123
+#, no-wrap
+msgid "4 players"
+msgstr "4 graczy"
+
+#. type: text
+#: coops/titans_stronghold.typ:126
+#, no-wrap
+msgid "2:bronze: 5:silver: 5:golden: 3:azure: \\ Then \\ 2:bronze: 5:silver: 5:golden: 3:azure:"
+msgstr "2:bronze: 5:silver: 5:golden: 3:azure: \\ Potem \\ 2:bronze: 5:silver: 5:golden: 3:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:127
+#, no-wrap
+msgid "1:bronze: 5:silver: 7:golden: 4:azure: \\ Then \\ 1:bronze: 5:silver: 7:golden: 4:azure:"
+msgstr "1:bronze: 5:silver: 7:golden: 4:azure: \\ Potem \\ 1:bronze: 5:silver: 7:golden: 4:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:128
+#, no-wrap
+msgid "5 players"
+msgstr "5 graczy"
+
+#. type: text
+#: coops/titans_stronghold.typ:129
+#, no-wrap
+msgid "6:bronze: 6:silver: 4:golden: 1:azure: \\ Then \\ 7:bronze: 6:silver: 3:golden: 2:azure:"
+msgstr "6:bronze: 6:silver: 4:golden: 1:azure: \\ Potem \\ 7:bronze: 6:silver: 3:golden: 2:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:130
+#, no-wrap
+msgid "5:bronze: 6:silver: 4:golden: 2:azure: \\ Then \\ 5:bronze: 6:silver: 4:golden: 3:azure:"
+msgstr "5:bronze: 6:silver: 4:golden: 2:azure: \\ Potem \\ 5:bronze: 6:silver: 4:golden: 3:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:131
+#, no-wrap
+msgid "3:bronze: 6:silver: 6:golden: 4:azure: \\ Then \\ 3:bronze: 6:silver: 6:golden: 4:azure:"
+msgstr "3:bronze: 6:silver: 6:golden: 4:azure: \\ Potem \\ 3:bronze: 6:silver: 6:golden: 4:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:132
+#, no-wrap
+msgid "1:bronze: 6:silver: 8:golden: 6:azure: \\ Then \\ 2:bronze: 6:silver: 8:golden: 5:azure:"
+msgstr "1:bronze: 6:silver: 8:golden: 6:azure: \\ Potem \\ 2:bronze: 6:silver: 8:golden: 5:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:133
+#, no-wrap
+msgid "6 players"
+msgstr "6 graczy"
+
+#. type: text
+#: coops/titans_stronghold.typ:134
+#, no-wrap
+msgid "8:bronze: 8:silver: 4:golden: 1:azure: \\ Then \\ 7:bronze: 7:silver: 5:golden: 2:azure:"
+msgstr "8:bronze: 8:silver: 4:golden: 1:azure: \\ Potem \\ 7:bronze: 7:silver: 5:golden: 2:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:135
+#, no-wrap
+msgid "6:bronze: 8:silver: 4:golden: 3:azure: \\ Then \\ 6:bronze: 7:silver: 5:golden: 3:azure:"
+msgstr "6:bronze: 8:silver: 4:golden: 3:azure: \\ Potem \\ 6:bronze: 7:silver: 5:golden: 3:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:136
+#, no-wrap
+msgid "3:bronze: 8:silver: 7:golden: 5:azure: \\ Then \\ 3:bronze: 7:silver: 8:golden: 4:azure:"
+msgstr "3:bronze: 8:silver: 7:golden: 5:azure: \\ Potem \\ 3:bronze: 7:silver: 8:golden: 4:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:137
+#, no-wrap
+msgid "3:bronze: 7:silver: 11:golden: 6:azure: \\ Then \\ 3:bronze: 8:silver: 10:golden: 6:azure:"
+msgstr "3:bronze: 7:silver: 11:golden: 6:azure: \\ Potem \\ 3:bronze: 8:silver: 10:golden: 6:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:151
+#, no-wrap
+msgid "1-PLAYER SCENARIO"
+msgstr "SCENARIUSZ 1-OSOBOWY"
+
+#. type: text
+#: coops/titans_stronghold.typ:152
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr "SCENARIUSZ 2-OSOBOWY"
+
+#. type: text
+#: coops/titans_stronghold.typ:153
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr "SCENARIUSZ 3-OSOBOWY"
+
+#. type: text
+#: coops/titans_stronghold.typ:154
+#, no-wrap
+msgid "4-PLAYER SCENARIO"
+msgstr "SCENARIUSZ 4-OSOBOWY"
+
+#. type: text
+#: coops/titans_stronghold.typ:155
+#, no-wrap
+msgid "5-PLAYER SCENARIO"
+msgstr "SCENARIUSZ 5-OSOBOWY"
+
+#. type: text
+#: coops/titans_stronghold.typ:156
+#, no-wrap
+msgid "6-PLAYER SCENARIO"
+msgstr "SCENARIUSZ 6-OSOBOWY"

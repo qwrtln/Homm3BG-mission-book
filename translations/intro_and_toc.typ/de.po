@@ -1,0 +1,67 @@
+# German translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-09-30 13:50+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. type: text
+#: sections/intro_and_toc.typ:4
+#, no-wrap
+msgid "Fan-Made Mission Book"
+msgstr "Von Fans erstelltes Missionsheft"
+
+#. type: text
+#: sections/intro_and_toc.typ:5
+#, no-wrap
+msgid "By The Community"
+msgstr "Von der Gemeinschaft"
+
+#. type: text
+#: sections/intro_and_toc.typ:6
+#, no-wrap
+msgid "Version"
+msgstr "Version"
+
+#. type: text
+#: sections/intro_and_toc.typ:7
+#, no-wrap
+msgid "This is an unreleased version built on GitHub from commit"
+msgstr "Dies ist eine unveröffentlichte Version auf GitHub"
+
+#. type: text
+#: sections/intro_and_toc.typ:9
+#, no-wrap
+msgid "This project is licensed under #link(\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\")[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International]. It is community-driven, and has a #link(repository-url)[GitHub repository]. Everyone is welcome to contribute Scenarios, make changes, and fix errors."
+msgstr "Dieses Projekt steht unter der Lizenz #link(\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de\")[Creative Commons Namensnennung – Nicht-kommerziell – Weitergabe unter gleichen Bedingungen 4.0 International]. Es ist ein Gemeinschaftsprojekt, erreichbar über #link(repository-url)[GitHub repository]. Jeder ist dazu eingeladen sich zu beteiligen, Veränderungen vorzunehmen und Fehler zu korrigieren."
+
+#. type: text
+#: sections/intro_and_toc.typ:13
+#, fuzzy, no-wrap
+#| msgid "Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
+msgid "Scan to open Scenario *feedback form*. \\ #link(form-url)[https:/\\/docs.google.com/forms/..\\.]"
+msgstr "Link zum *GitHub* Verzeichnis. \\ #link(repository-url)[#repository-url]"
+
+#. type: text
+#: sections/intro_and_toc.typ:15
+#, fuzzy, no-wrap
+#| msgid "Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
+msgid "Scan to join the Heroes III Board Game community *Discord* server. \\ #link(discord-url)[#discord-url]"
+msgstr "Link zum *GitHub* Verzeichnis. \\ #link(repository-url)[#repository-url]"
+
+#. type: text
+#: sections/intro_and_toc.typ:17
+#, no-wrap
+msgid "Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
+msgstr "Link zum *GitHub* Verzeichnis. \\ #link(repository-url)[#repository-url]"

@@ -1,0 +1,347 @@
+# French translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-09-30 11:56+0000\n"
+"PO-Revision-Date: 2026-03-23 23:03+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. type: text
+#: clash/astral_run.typ:4
+#, no-wrap
+msgid "Clash/Alliance Scenario"
+msgstr "Scénario Affrontement/Alliance"
+
+#. type: text
+#: clash/astral_run.typ:5
+#, no-wrap
+msgid "Astral Run"
+msgstr "Course Astrale"
+
+#. type: text
+#: clash/astral_run.typ:10
+#, no-wrap
+msgid "*Author:* Laamakala"
+msgstr "*Auteur :* Laamakala"
+
+#. type: text
+#: clash/astral_run.typ:12
+#, no-wrap
+msgid "_Every move could be your last. Every gate a~gamble. Glory belongs to the bold._"
+msgstr "_Chaque pas peut être le dernier. Chaque Porte, un~pari. La gloire revient aux audacieux._"
+
+#. type: text
+#: clash/astral_run.typ:14
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Durée du Scénario"
+
+#. type: text
+#: clash/astral_run.typ:16
+#, no-wrap
+msgid "Up to 11 or 15 Rounds"
+msgstr "Jusqu'à 11 ou 15 manches"
+
+#. type: text
+#: clash/astral_run.typ:18
+#, no-wrap
+msgid "Player Setup"
+msgstr "Préparation des Joueurs"
+
+#. type: text
+#: clash/astral_run.typ:20
+#, no-wrap
+msgid "*Player Count:* 2--6"
+msgstr "*Nombre de Joueurs :* 2--6"
+
+#. type: text
+#: clash/astral_run.typ:22
+#, no-wrap
+msgid "*Starting Resources:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Ressources de départ :* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/astral_run.typ:24
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr "*Revenus de Départ :* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: clash/astral_run.typ:26
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Unités de Départ:*"
+
+#. type: text
+#: clash/astral_run.typ:27
+#, no-wrap
+msgid "A \"Pack\" of chosen :bronze: Units"
+msgstr "«Groupe» d'unités :bronze: choisies"
+
+#. type: text
+#: clash/astral_run.typ:28
+#, no-wrap
+msgid "A chosen Neutral :bronze: Unit matching the player's Faction"
+msgstr "Une Unité neutre :bronze: choisie de votre faction"
+
+#. type: text
+#: clash/astral_run.typ:30
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Bâtiments de Départ:* Demeure :bronze:"
+
+#. type: text
+#: clash/astral_run.typ:32
+#, no-wrap
+msgid "Map Setup"
+msgstr "Préparation du Plateau"
+
+#. type: text
+#: clash/astral_run.typ:34
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schéma du scénario (_J_ représente le nombre de joueurs):"
+
+#. type: text
+#: clash/astral_run.typ:35
+#, no-wrap
+msgid "_P_ × Starting (I) Map Tiles"
+msgstr "_J_ × tuiles de Départ (I)"
+
+#. type: text
+#: clash/astral_run.typ:36
+#, no-wrap
+msgid "2#emph[P] × Far (II--III) Map Tiles"
+msgstr "2#emph[J] × tuiles Lointaines (II--III)"
+
+#. type: text
+#: clash/astral_run.typ:37
+#, no-wrap
+msgid "_P_ × Near (IV--V) Map Tiles"
+msgstr "_J_ × tuiles Proches (IV--V)"
+
+#. type: text
+#: clash/astral_run.typ:38
+#, no-wrap
+msgid "6 × Near (IV--V) Map Tiles with an Obelisk"
+msgstr "6 × tuiles Proches (IV--V) avec un Obélisque"
+
+#. type: text
+#: clash/astral_run.typ:39
+#, no-wrap
+msgid "1 × Center (VI--VII) Map Tile"
+msgstr "1 × tuile Centrale (VI--VII)"
+
+#. type: text
+#: clash/astral_run.typ:41
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Conditions de Victoire"
+
+#. type: text
+#: clash/astral_run.typ:43
+#, no-wrap
+msgid "The game ends when any of the following conditions are met:"
+msgstr "La partie se termine dès qu'une de ces conditions est remplie :"
+
+#. type: text
+#: clash/astral_run.typ:44
+#, no-wrap
+msgid "One player has flagged all 6 Obelisks. _That player wins the game immediately._"
+msgstr "Un Joueur a revendiqué les 6 Obélisques. _Il gagne immédiatement._"
+
+#. type: text
+#: clash/astral_run.typ:45
+#, no-wrap
+msgid "*4--6 players:* One player has defeated every opponent's Main Hero at least once. _That player wins the game immediately._"
+msgstr "*4--6 Joueurs :* Un Joueur a vaincu au moins une fois le Héros principal de chaque adversaire. _Il gagne immédiatement._"
+
+#. type: text
+#: clash/astral_run.typ:46
+#, no-wrap
+msgid "At the end of Round 15."
+msgstr "À la fin de la manche 15."
+
+#. type: text
+#: clash/astral_run.typ:48
+#, no-wrap
+msgid "Victory Points"
+msgstr "Points de Victoire"
+
+#. type: text
+#: clash/astral_run.typ:50
+#, no-wrap
+msgid "If no player has achieved an immediate victory, the player with the most Victory Points (VP) wins."
+msgstr "Sans victoire immédiate, le Joueur ayant le plus de Points de Victoire (VP) l'emporte."
+
+#. type: text
+#: clash/astral_run.typ:51
+#, no-wrap
+msgid "4 VPs for the first player to flag the Center VII Field."
+msgstr "4 VP pour le premier Joueur à revendiquer la case Centrale VII."
+
+#. type: text
+#: clash/astral_run.typ:52
+#, no-wrap
+msgid "2 VPs for each enemy Main Hero defeated."
+msgstr "2 VP pour chaque Héros principal ennemi vaincu."
+
+#. type: text
+#: clash/astral_run.typ:53
+#, no-wrap
+msgid "1 VP for each flagged Obelisk."
+msgstr "1 VP pour chaque Obélisque revendiqué."
+
+#. type: text
+#: clash/astral_run.typ:55
+#, no-wrap
+msgid "Timed Events"
+msgstr "Événements programmés"
+
+#. type: text
+#: clash/astral_run.typ:57
+#, no-wrap
+msgid "*4th Round:*"
+msgstr "*Manche 4 :*"
+
+#. type: text
+#: clash/astral_run.typ:58
+#, no-wrap
+msgid "Remove all Black Cubes from the Map, except those on Learning Stones."
+msgstr "Retirez tous les cubes noirs du plateau, sauf ceux sur les Pierres d'Apprentissage."
+
+#. type: text
+#: clash/astral_run.typ:60
+#, no-wrap
+msgid "*6th Round:*"
+msgstr "*Manche 6 :*"
+
+#. type: text
+#: clash/astral_run.typ:61
+#, no-wrap
+msgid "Player(s) whose Main Hero has the least :experience:, Search (2) :artifact:."
+msgstr "Le(s) Joueur(s) dont le Héros principal a le moins d':experience: : Fouillez (2) :artifact:."
+
+#. type: text
+#: clash/astral_run.typ:63
+#, no-wrap
+msgid "*8th Round:*"
+msgstr "*Manche 8 :*"
+
+#. type: text
+#: clash/astral_run.typ:64 clash/astral_run.typ:70
+#, no-wrap
+msgid "Repeat the event of Round 4."
+msgstr "Répétez l'événement de la manche 4."
+
+#. type: text
+#: clash/astral_run.typ:66
+#, no-wrap
+msgid "*10th Round:*"
+msgstr "*Manche 10 :*"
+
+#. type: text
+#: clash/astral_run.typ:67
+#, no-wrap
+msgid "Player(s) whose Main Hero has the least :experience:, roll and resolve :resource: twice."
+msgstr "Le(s) Joueur(s) dont le Héros principal a le moins d':experience: : lancez et résolvez :resource: deux fois."
+
+#. type: text
+#: clash/astral_run.typ:69
+#, no-wrap
+msgid "*12th Round:*"
+msgstr "*Manche 12 :*"
+
+#. type: text
+#: clash/astral_run.typ:72
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Règles Additionnelles"
+
+#. type: text
+#: clash/astral_run.typ:74
+#, no-wrap
+msgid "The Blocked Field on the Map Tile in the center is not considered blocked."
+msgstr "La case bloquée sur la tuile Centrale n'est pas considérée comme bloquée."
+
+#. type: text
+#: clash/astral_run.typ:75
+#, no-wrap
+msgid "*Sanctuary:* Search (2) your Deck. _Visitable once per Faction_."
+msgstr "*Sanctuaire :* Fouillez (2) votre deck. _Visitable une fois par faction_."
+
+#. type: text
+#: clash/astral_run.typ:76
+#, no-wrap
+msgid "*Obelisk:* Guarded by Level VI Neutral Units. Search (4) #glyph(\"skill\", size: 8pt), :spellpower: or :artifact:. \\ *First to Flag:* Gain Empowered Ability Token."
+msgstr "*Obélisque :* Gardé par des Unités neutres de Niveau VI. Fouillez (4) #glyph(\"skill\", size: 8pt), :spellpower: ou :artifact:. \\ *Premier à Revendiquer :* Gagnez un jeton Compétence renforcée."
+
+#. type: text
+#: clash/astral_run.typ:77
+#, no-wrap
+msgid "Each *blocked Field* adjacent to an Obelisk is a two-way Astral Gate, which only becomes active after that Obelisk has been visited."
+msgstr "Chaque *case bloquée* adjacente à un Obélisque est une Porte Astrale à double sens, qui ne devient active qu'une fois cet Obélisque visité."
+
+#. type: text
+#: clash/astral_run.typ:78
+#, no-wrap
+msgid "*Astral Gate:* Cannot be entered from a different Map Tile. When a Hero enters an Astral Gate, they are teleported to the Astral Gate on the Near Tile directly opposite the Center Tile. If that Tile is undiscovered, that player immediately discovers it."
+msgstr "*Porte Astrale :* On ne peut pas y entrer depuis une autre tuile. Lorsqu'un Héros entre dans une Porte Astrale, il est téléporté vers la Porte Astrale de la tuile Proche directement opposée à la tuile Centrale. Si cette tuile n'est pas découverte, ce Joueur la découvre immédiatement."
+
+#. type: text
+#: clash/astral_run.typ:79
+#, no-wrap
+msgid "Gain 1~:experience: after a Combat against an enemy Main Hero, unless one of the players surrenders or retreats."
+msgstr "Gagnez 1~:experience: après un Combat contre un Héros principal ennemi, sauf si l'un des Joueurs se rend ou bat en retraite."
+
+#. type: text
+#: clash/astral_run.typ:83
+#, no-wrap
+msgid "SCENARIO MAP LAYOUT"
+msgstr "SCHÉMA DU SCÉNARIO"
+
+#. type: text
+#: clash/astral_run.typ:87
+#, no-wrap
+msgid "*Grail Token:* When gained, Search~(4) :artifact:. Your :hand: Limit is increased by 3."
+msgstr "*Jeton Graal :* Lorsqu'il est gagné, Fouillez~(4) :artifact:. Votre limite de :hand: augmente de 3."
+
+#. type: text
+#: clash/astral_run.typ:88
+#, no-wrap
+msgid "*Level VII Settlement:* Reinforce one :silver: Unit for free and increase two incomes by 1 space."
+msgstr "*Enclave de Niveau VII :* Améliorez gratuitement une Unité :silver: et avancez deux revenus de 1 case."
+
+#. type: text
+#: clash/astral_run.typ:89
+#, no-wrap
+msgid "*Random Town:* Gain 10~:gold:. You may recruit and reinforce one Faction Unit you defeated for half the :gold: cost."
+msgstr "*Ville aléatoire :* Gagnez 10~:gold:. Vous pouvez recruter et améliorer une Unité de faction que vous avez vaincue pour la moitié de son coût en :gold:."
+
+#. type: text
+#: clash/astral_run.typ:90
+#, no-wrap
+msgid "*Dragon Utopia:* Take any Card from your Discard Pile. You may recruit one dragon you defeated for half its recruitment cost or gain 10~:gold:."
+msgstr "*Terres Désolées :* Prenez n'importe quelle carte de votre Défausse. Vous pouvez recruter un dragon que vous avez vaincu pour la moitié de son coût de recrutement ou gagner 10~:gold:."
+
+#. type: text
+#: clash/astral_run.typ:91
+#, no-wrap
+msgid "*11-Round game:* Remove _P_~×~Near #box[(IV--V)] Map Tiles and replace the Center #box[(VI--VII)] Tile with a Near #box[(IV--V)] Map Tile without an Obelisk."
+msgstr "*Partie en 11 manches :* Retirez _J_~×~tuiles Proches #box[(IV--V)] et remplacez la tuile Centrale #box[(VI--VII)] par une tuile Proche #box[(IV--V)] sans Obélisque."
+
+#. type: text
+#: clash/astral_run.typ:93
+#, no-wrap
+msgid "SHORT GAME MAP LAYOUT"
+msgstr "SCHÉMA DE LA PARTIE COURTE"

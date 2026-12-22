@@ -1,0 +1,42 @@
+# Czech translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2025-10-06 09:47+0000\n"
+"PO-Revision-Date: 2025-10-09 21:45+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Poedit 3.7\n"
+
+#. type: text
+#: sections/feedback_page.typ:3
+#, no-wrap
+msgid "Got any feedback?"
+msgstr "Máte zpětnou vazbu?"
+
+#. type: text
+#: sections/feedback_page.typ:7
+#, no-wrap
+msgid "We hope you enjoyed this scenario. It was created by hobbyists in their free time, for hobbyists just like yourself. Did you enjoy playing it? Was there anything that could be improved? The authors would really appreciate your feedback. Please reach out using one of the channels below. Cheers!"
+msgstr "Doufáme, že jste si tento scénář užili. Vytvořili jej nadšenci ve svém volném čase, pro nadšence jako jste vy. Líbilo se vám to? Bylo něco, co by se dalo zlepšit? Autoři by opravdu ocenili vaši zpětnou vazbu. Prosím, ozvěte se prostřednictvím některého z níže uvedených kanálů. Díky!"
+
+#. type: text
+#: sections/feedback_page.typ:19
+#, no-wrap
+msgid "Scan to open a *feedback form*. \\ #link(form-url)[https:/\\/docs.google.com/forms/..\\.]"
+msgstr "Naskenuj pro otevření *formuláře pro zpětnou vazbu*. \\ #link(form-url)[https:/\\/docs.google.com/forms/..\\.]"
+
+#. type: text
+#: sections/feedback_page.typ:22 sections/intro_and_toc.typ:15
+#, no-wrap
+msgid "Scan to join the Heroes III Board Game community *Discord* server. \\ #link(discord-url)[#discord-url]"
+msgstr "Naskenuj pro přidání se ke komunitnímu *Discord* serveru hry Heroes III Board Game. \\ #link(discord-url)[#discord-url]"

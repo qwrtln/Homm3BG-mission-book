@@ -1,0 +1,548 @@
+# Czech translations for Homm package
+# Copyright (C) 2024 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-05-04 14:04+0000\n"
+"Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/campaigns/inferno_devilish_plan/cs/>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"X-Generator: Weblate 5.12-dev\n"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:4
+#, no-wrap
+msgid "Inferno Campaign − Dungeons and Devils"
+msgstr "Kampan Peklo − Kobky a Ďáblové"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:5
+#, no-wrap
+msgid "1\\. A Devilish Plan"
+msgstr "1\\. Ďábelský Plán"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:7
+#, no-wrap
+msgid "Dungeons and Devils"
+msgstr "Kobky a Ďáblové"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:11
+#, no-wrap
+msgid "*Author:* Tm335"
+msgstr "*Autor:* Tm335"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:13
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1243057664666238996/1243057664666238996\")[Archon Studios Discord]"
+msgstr "*Zdroj:* #link(\"https://discord.com/channels/740870068178649108/1243057664666238996/1243057664666238996\")[Archon Studios Discord]"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:15
+#, no-wrap
+msgid "_A large elvish population inhabits Erathia's southeastern coast. Green and gold dragons, native to the region, augment their military strength. Before we conquer this region, and detour our forces to Steadwick, we must annihilate these dragons. Our Kreegan allies from Eeofol requested the honor of this mission. The Kreegans are fierce warriors. They will enjoy the slaughter._"
+msgstr "_Velká populace elfů obývá jihovýchodní pobřeží Erathie. Zelení a zlatí draci, kteří jsou ve zdejším regionu původní, posilují svou vojenskou sílu. Než si podrobíme tento region a přesuneme naše síly do Steadwicku, musíme tyto draky zničit. Naši spojenci Kreegané z Eeofolu požádali o čest vést tuto misi. Kreegané jsou nelítostní válečníci; budou si ta jatka užívat._"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:22
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Délka Scénáře"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:24
+#, no-wrap
+msgid "This Scenario plays out over 13 Rounds."
+msgstr "Tento Scénář se hraje na 13 Kol."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:26
+#, no-wrap
+msgid "Player Setup"
+msgstr "Příprava Hráče"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:28
+#, no-wrap
+msgid "*Faction:* Inferno"
+msgstr "*Frakce:* Peklo"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:30
+#, no-wrap
+msgid "*Faction Hero:* Choose any"
+msgstr "*Hrdina Frakce:* Libovolný"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:32
+#, no-wrap
+msgid "*Starting Resources:* 15~:gold:, 3~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Suroviny:* 15~:gold:, 3~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:34
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr "*Úvodní Příjem:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:36
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Úvodní Jednotky:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:37
+#, no-wrap
+msgid "A \"Pack\" of Familiars"
+msgstr "Tlupa Rarášků"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:38
+#, no-wrap
+msgid "A \"Few\" Magogs"
+msgstr "Hrstka Magogů"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:40
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling, City Hall"
+msgstr "*Budovy ve Městě:* :bronze: Obydlí, Radnice"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:42
+#, no-wrap
+msgid "*Bonus:* Choose one of the following options:"
+msgstr "*Bonus:* Zvolte jednu z následujících možností:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:43
+#, no-wrap
+msgid "Add a \"Slayer\" Spell to your hand"
+msgstr "Přidejte si Kouzlo Zabiják do ruky"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:44
+#, no-wrap
+msgid "Add the \"Armor of Wonder\" Artifact to your hand"
+msgstr "Přidejte si Artefakt Brnění Zázraků do ruky"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:45
+#, no-wrap
+msgid "Reinforce Magogs and gain 1~:valuables:"
+msgstr "Posilte Magogy a získejte 1~:valuables:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:47
+#, no-wrap
+msgid "AI Hero Setup"
+msgstr "Příprava AI Hrdiny"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:49
+#, no-wrap
+msgid "*Gold Dragons Army (Rampart):*"
+msgstr "*Armáda Zlatých Draků (Bašta):*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:50
+#: campaigns/inferno_devilish_plan.typ:57
+#, no-wrap
+msgid "*Army:*"
+msgstr "*Armáda:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:51
+#, no-wrap
+msgid "A \"Pack\" of Gold Dragons"
+msgstr "Tlupa Zlatých Draků"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:52
+#, no-wrap
+msgid "A \"Pack\" of Unicorns"
+msgstr "Tlupa Jednorožců"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:53
+#, no-wrap
+msgid "A \"Pack\" of Dendroids"
+msgstr "Tlupa Stromvojáků"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:54
+#, no-wrap
+msgid "A \"Pack\" of Centaurs"
+msgstr "Tlupa Kentaurů"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:56
+#, no-wrap
+msgid "*Ivor (Rampart):*"
+msgstr "*Ivor (Bašta):*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:58
+#, no-wrap
+msgid "A \"Few\" Elves"
+msgstr "Hrstka Elfů"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:59
+#, no-wrap
+msgid "Neutral Army at the same Level as your Hero#footnote[See page 35, \"Field Difficulty Level Table\" in the Core Rulebook, for further details on the number of Neutral Units you have to draw for this Neutral Army.]"
+msgstr "Neutrální Armáda na stejné Úrovni jako váš Hrdina#footnote[Viz Tabulka Obtížností na straně 35 Knihy Základních Pravidel.]"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:60
+#, no-wrap
+msgid "*AI Deck:*"
+msgstr "*Balíček AI:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:61
+#, no-wrap
+msgid "1 × Might #glyph(\"might\", size: 12pt) Card"
+msgstr "1 × Karta Moc #glyph(\"might\", size: 12pt)"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:62
+#, no-wrap
+msgid "2 × Magic :magic: Card"
+msgstr "2 × Karta Magie :magic:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:63
+#, no-wrap
+msgid "1 × Skill :skill: Card"
+msgstr "1 × Karta Schopnost :skill:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:64
+#, no-wrap
+msgid "*Spells:*"
+msgstr "*Kouzla:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:65
+#, no-wrap
+msgid "1 × Precision#footnote[It resolves on the first :unit_ranged: Unit able to make a :unit_ranged: attack]"
+msgstr "1 × Přesnost#footnote[Vyhodnoťte při prvním útoku Jednotky s útokem na dálku :unit_ranged:.]"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:66
+#, no-wrap
+msgid "1 × Magic Arrow"
+msgstr "1 × Magický Šíp"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:67
+#, no-wrap
+msgid "*Abilities:* Archery (always Basic effect)"
+msgstr "*Dovednosti:* Lučišnictví (pouze Základní efekt)"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:75
+#, no-wrap
+msgid "Map Setup"
+msgstr "Příprava Mapy"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:77
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:79
+#, no-wrap
+msgid "*2 × Starting (I) Map Tile*"
+msgstr "*2 × Startovní (I) Dílek Mapy*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:80
+#, no-wrap
+msgid "1 × Inferno (S6)"
+msgstr "1 × Peklo (S6)"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:81
+#, no-wrap
+msgid "1 × Rampart (S4)"
+msgstr "1 × Bašta (S4)"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:83
+#, no-wrap
+msgid "*3 × Far (II--III) Map Tile*"
+msgstr "*3 × Vzdálený (II--III) Dílek Mapy*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:84
+#, no-wrap
+msgid "2 × Inferno (choose from: F16--F18, \\#F10)"
+msgstr "2 × Peklo (vyberte z: F16--F18, \\#F10)"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:85
+#, no-wrap
+msgid "1 × Rampart (choose from: F10--F12)"
+msgstr "1 × Bašta (vyberte z: F10--F12)"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:87
+#, no-wrap
+msgid "*2 × Near (IV--V) Map Tile*"
+msgstr "*2 × Blízký (IV--V) Dílek Mapy*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:88
+#, no-wrap
+msgid "2 × Rampart (N7, N8)"
+msgstr "2 × Bašta (N7, N8)"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:90
+#, no-wrap
+msgid "*1 × Center (VI--VII) Map Tile*"
+msgstr "*1 × Středový (VI--VII) Dílek Mapy*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:91
+#, no-wrap
+msgid "1 × Dragon Utopia Center Map Tile (C1)"
+msgstr "1 × Dračí Utopie (C1)"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:93
+#, no-wrap
+msgid "Heroes Placement"
+msgstr "Umístění Hrdinů"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:95
+#, no-wrap
+msgid "The Enemy Hero is represented by one Rampart Faction Hero model of your choice and appears in the center Field of the S4 Starting Map Tile."
+msgstr "Nepřátelský Hrdina je reprezentován libovolným modelem Hrdiny Frakce Bašta a objeví se na středovém Poli Startovního Dílku Mapy S4."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:98
+#, no-wrap
+msgid "Place your Hero in the center Field of the Inferno Starting Map Tile."
+msgstr "Umístěte svého Hrdinu na středové Pole Startovního Dílku Peklo."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:100
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Podmínky Vítězství"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:102
+#, no-wrap
+msgid "Defeat the Enemy Hero and the Gold Dragons Armies."
+msgstr "Porazte Nepřátelského Hrdinu a Armády Zlatých Draků."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:104
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Podmínky Porážky"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:106
+#, no-wrap
+msgid "You lose if any of the following occur:"
+msgstr "Scénář prohrajete stane-li se libovolné z následujícího:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:107
+#, no-wrap
+msgid "You lose one Combat encounter."
+msgstr "You Prohrajete Souboj při setkání."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:108
+#, no-wrap
+msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of the Round 13."
+msgstr "Neporazíte Nepřátelského Hrdinu a Armádu Zlatých Draků do konce 13. Kola."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:114
+#, no-wrap
+msgid "Timed Events"
+msgstr "Časované Události"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:116
+#, no-wrap
+msgid "*1st Round:*"
+msgstr "*1. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:117
+#, no-wrap
+msgid "Read \"Introduction\" section."
+msgstr "Přečtěte si sekci Úvod."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:119
+#, no-wrap
+msgid "*2nd Round:*"
+msgstr "*2. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:120
+#, no-wrap
+msgid "Read \"The Queen\" section."
+msgstr "Přečtěte si sekci Královna."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:122
+#, no-wrap
+msgid "*9th Round:*"
+msgstr "*9. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:123
+#, no-wrap
+msgid "Reinforce the \"Few\" Elves in Ivor's army to a \"Pack\" of Elves."
+msgstr "Hrstka Elfů z Ivorovy Armády je Posílena na Tlupu Elfů."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:124
+#, no-wrap
+msgid "Add an Ammo Cart to Ivor's Army."
+msgstr "Ivorova Armáda získává Vozík s Municí."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:126
+#, no-wrap
+msgid "*10th Round:*"
+msgstr "*10. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:127
+#, no-wrap
+msgid "Add an Arrow Tower to Ivor's Army."
+msgstr "Přidejte Střílny do Ivorovy Armády."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:129
+#, no-wrap
+msgid "*13th Round:*"
+msgstr "*13. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:130
+#, no-wrap
+msgid "At the end of the Round, if both the Enemy Hero and the Gold Dragons Armies are not defeated, all is lost -- you lose!"
+msgstr "Pokud na konci Kola nejsou Nepřátelský Hrdina a Armády Zlatých Draků poraženi, je vše ztraceno -- prohráváte!"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:132
+#, no-wrap
+msgid "*When you complete the Scenario:*"
+msgstr "*Když dokončíte Scénář:*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:133
+#, no-wrap
+msgid "Read: \"Congratulations! You have completed your quest to kill the fearsome beast, and can claim victory!\""
+msgstr "Čtěte: Gratulujeme! Dokončili jste svůj úkol zabít obávanou bestii zvítězili jste!"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:135
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatečná Pravidla"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:137
+#, no-wrap
+msgid "During this \"Inferno\" Campaign Scenario, the following rules apply:"
+msgstr "Během tohoto Scénáře Kampaně Peklo platí následující pravidla:"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:138
+#, no-wrap
+msgid "Your Hero does not gain Experience past Level 5."
+msgstr "Váš Hrdina nezískává Zkušenosti po 5. Úrovni"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:139
+#, no-wrap
+msgid "The Enemy Hero does not move and only waits in their Town. They start with Walls and a Gate on their side of the Combat Board."
+msgstr "Nepřátelský Hrdina se nepohybuje a čeká pouze ve svém Městě. Začíná se Hradbami a Bránou na jejich straně Desky Bojiště."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:140
+#, no-wrap
+msgid "The N7 Map Tile cannot be entered until Ivor is defeated."
+msgstr "Na Dílek Mapy N7 nelze vstoupit, dokud není Ivor poražen."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:141
+#, no-wrap
+msgid "At the Dragon Utopia location, your Hero fights the Gold Dragons Army."
+msgstr "Na lokaci Dračí Utopie bojuje váš Hrdina s Armádou Zlatých Draků."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:142
+#, no-wrap
+msgid "The \"Castle Gate\" cannot be built."
+msgstr "Hradní Bránu nelze postavit."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:143
+#, no-wrap
+msgid "If your Hero Visits an Obelisk, you may Search (2) the Ability Deck, the Artifact Deck, or the Spell Deck."
+msgstr "Pokud váš Hrdina navštíví Obelisk, můžete Hledat (2) v Balíčku Dovedností, Artefaktů nebo Kouzel."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:153
+#, no-wrap
+msgid "Inferno \\ Map Tiles"
+msgstr "Dílky Mapy \\ Pekla"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:159
+#, no-wrap
+msgid "The Story"
+msgstr "Příběh"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:163
+#, no-wrap
+msgid "*Introduction*"
+msgstr "*Úvod*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:165
+#, no-wrap
+msgid "Our underlings have done well. They have managed to raise a volcano and erect a fort in a sparsely populated forest just outside of Erathia's border. While the Dungeon Overlords make their way underground toward the Erathian capitol, you must strike at their allies, the elves of AvLee."
+msgstr "Naši podřízení si vedli dobře. Podařilo se jim vztyčit sopku a postavit pevnost v řídce osídleném lese těsně za hranicemi Erathie. Zatímco Pánové Kobek se podzemím blíží k erathijskému hlavnímu městu, musíte udeřit na jejich spojence, elfy z AvLee."
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:169
+#, no-wrap
+msgid "*The Queen*"
+msgstr "*Královna*"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:171
+#, no-wrap
+msgid "The Gold Dragon Queen is a powerful ally of AvLee. You must find her lair and see to her demise, as this will greatly weaken the elves and make them less of a threat to our plans to destroy Erathia. Go now, and make us proud!"
+msgstr "Královna Zlatých Draků je mocnou spojenkyní AvLee. Musíte najít její doupě a zajistit její zánik, protože to výrazně oslabí elfy a učiní je menší hrozbou pro naše plány na zničení Erathie. Okamžitě vyražte a skliďte naši pýchu!"

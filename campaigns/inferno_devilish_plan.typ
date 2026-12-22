@@ -150,8 +150,7 @@
 #map("inferno_devilish_plan.png", width: 18cm, at: (10.64cm, 7.89cm))[
   #label(11.11%, 4.55%)[N8]
   #label(72.22%, 6.17%)[N7]
-  #label(27.78%, 95.43%)[Inferno]
-  #label(27.78%, 100.71%)[Map Tiles]
+  #label(27.78%, 98.07%)[Inferno \ Map Tiles]
 ]
 
 #columns(2)[

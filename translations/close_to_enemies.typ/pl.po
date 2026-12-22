@@ -1,0 +1,503 @@
+# Polish translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-03-18 18:53+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#. type: text
+#: coops/close_to_enemies.typ:4
+#, no-wrap
+msgid "Cooperative Scenario"
+msgstr "Scenariusz Kooperacyjny"
+
+#. type: text
+#: coops/close_to_enemies.typ:5
+#, no-wrap
+msgid "Close to Enemies"
+msgstr "Wrogowie u bram"
+
+#. type: text
+#: coops/close_to_enemies.typ:10
+#, no-wrap
+msgid "*Author:* Kelghor"
+msgstr "*Autor:* Kelghor"
+
+#. type: text
+#: coops/close_to_enemies.typ:12
+#, no-wrap
+msgid "_\"Sir! The raiders are at our gates!\"_"
+msgstr "_“Panie! Najeźdźcy są u naszych bram!”_"
+
+#. type: text
+#: coops/close_to_enemies.typ:14
+#, no-wrap
+msgid "_\"Sound the warhorn! We'll drive them back as always!\" you command, and go to defend the city. Just as you have done many times before. Such is the harsh life of the border clans, where wars and skirmishes with neighboring rivals never truly end. Fortunately, your alliance remains strong, and you know your back is covered._"
+msgstr "_“Zatrąbić w róg! Odeprzemy ich jak zawsze!” rozkazujesz i ruszasz bronić miasta. Tak jak robiłeś to już wiele razy wcześniej. Takie jest surowe życie klanów przygranicznych, gdzie wojny i potyczki z sąsiadującymi rywalami nigdy tak naprawdę się nie kończą. Na szczęście twój sojusz pozostaje silny i wiesz, że ktoś pilnuje twoich tyłów._"
+
+#. type: text
+#: coops/close_to_enemies.typ:16
+#, no-wrap
+msgid "_The time has come to end these long-standing wars and crush your enemies like a bug once and for all!_"
+msgstr "_Nadszedł czas, aby zakończyć te długotrwałe wojny i zmiażdżyć wrogów jak robaka raz na zawsze!_"
+
+#. type: text
+#: coops/close_to_enemies.typ:18
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Długość Scenariusza"
+
+#. type: text
+#: coops/close_to_enemies.typ:20
+#, no-wrap
+msgid "This Scenario is played over 7 Rounds."
+msgstr "Ten Scenariusz jest rozgrywany w 7 Rundach."
+
+#. type: text
+#: coops/close_to_enemies.typ:22
+#, no-wrap
+msgid "Player Setup"
+msgstr "Przygotowanie Graczy"
+
+#. type: text
+#: coops/close_to_enemies.typ:24
+#, no-wrap
+msgid "*Player Count:* 1--6"
+msgstr "*Liczba Graczy:* 1--6"
+
+#. type: text
+#: coops/close_to_enemies.typ:26
+#, no-wrap
+msgid "*Starting Resources:* 14~:gold:, 5~:building_materials:, 2~:valuables:"
+msgstr "*Zasoby Początkowe:* 14~:gold:, 5~:building_materials:, 2~:valuables:"
+
+#. type: text
+#: coops/close_to_enemies.typ:28
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
+msgstr "*Początkowy Przychód:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: coops/close_to_enemies.typ:30
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Jednostki Początkowe:*"
+
+#. type: text
+#: coops/close_to_enemies.typ:31
+#, no-wrap
+msgid "A \"Few\" chosen :bronze: Units"
+msgstr "„Garstka” wybranych :bronze: Jednostek"
+
+#. type: text
+#: coops/close_to_enemies.typ:33
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Budynki Początkowe:* :bronze: Siedlisko"
+
+#. type: text
+#: coops/close_to_enemies.typ:35
+#, no-wrap
+msgid "Map Setup"
+msgstr "Przygotowanie Mapy"
+
+#. type: text
+#: coops/close_to_enemies.typ:37
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza (_G_ oznacza liczbę graczy):"
+
+#. type: text
+#: coops/close_to_enemies.typ:38
+#, no-wrap
+msgid "P × Starting (I) Map Tile"
+msgstr "G × Początkowy (I) Kafelek Mapy"
+
+#. type: text
+#: coops/close_to_enemies.typ:39
+#, no-wrap
+msgid "4P × Far (II--III) Map Tile of the same terrain as player's Town, one of which must contain a Settlement"
+msgstr "4G × Daleki (II--III) Kafelek Mapy tego samego terenu co Miasto gracza, z których jeden musi zawierać Osadę"
+
+#. type: text
+#: coops/close_to_enemies.typ:41
+#, no-wrap
+msgid "Place Far (II--III) Map Tiles with Settlements matching your Faction's terrain in positions marked by colored Cubes in the Scenario map layout. Each pair of same-colored Cubes indicates a Starting (I) Map Tile and its corresponding Far (II--III) Map Tile with a Settlement."
+msgstr "Umieść Dalekie (II--III) Kafelki Mapy z Osadami pasujące do terenu twojej Frakcji na pozycjach oznaczonych kolorowymi kostkami w układzie mapy Scenariusza. Każda para kostek tego samego koloru wskazuje Początkowy (I) Kafelek Mapy i odpowiadający mu Daleki (II--III) Kafelek Mapy z Osadą."
+
+#. type: text
+#: coops/close_to_enemies.typ:44
+#, no-wrap
+msgid "*Map Tile Pool (choose one):*"
+msgstr "*Pula Kafelków Mapy (wybierz jedną):*"
+
+#. type: text
+#: coops/close_to_enemies.typ:45
+#, no-wrap
+msgid "*Personal Pool:* Each player takes remaining 1~×~Far (II--III) Map Tile without a Settlement that matches their Town's terrain"
+msgstr "*Osobista Pula:* Każdy gracz bierze pozostały 1~×~Daleki (II--III) kafelek mapy bez osady, który pasuje do terenu jego Miasta"
+
+#. type: text
+#: coops/close_to_enemies.typ:46
+#, no-wrap
+msgid "*Shared Pool:*"
+msgstr "*Wspólna Pula:*"
+
+#. type: text
+#: coops/close_to_enemies.typ:47
+#, no-wrap
+msgid "Remove all Far (II--III) Map Tiles without Settlements from the Map"
+msgstr "Usuń wszystkie Dalekie (II--III) Kafelki bez Osad z Mapy"
+
+#. type: text
+#: coops/close_to_enemies.typ:48
+#, no-wrap
+msgid "Take collected Map Tiles from the Map and remaining prepared Tiles and shuffle them together"
+msgstr "Potasuj zebrane Kafelki razem z pozostałymi przygotowanymi"
+
+#. type: text
+#: coops/close_to_enemies.typ:49
+#, no-wrap
+msgid "Return the shuffled Map Tiles to the Map in random order"
+msgstr "Połóż potasowane Kafelki na Mapę w losowej kolejności"
+
+#. type: text
+#: coops/close_to_enemies.typ:50
+#, no-wrap
+msgid "Remaining Map Tiles form the Shared Pool"
+msgstr "Pozostałe Kafelki tworzą wspólną pulę"
+
+#. type: text
+#: coops/close_to_enemies.typ:52
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Warunki Zwycięstwa"
+
+#. type: text
+#: coops/close_to_enemies.typ:54
+#, no-wrap
+msgid "Conquer all Settlements."
+msgstr "Podbij wszystkie Osady."
+
+#. type: text
+#: coops/close_to_enemies.typ:56
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Warunki Przegranej"
+
+#. type: text
+#: coops/close_to_enemies.typ:58
+#, no-wrap
+msgid "Any player loses their Town."
+msgstr "Którykolwiek gracz traci swoje Miasto."
+
+#. type: text
+#: coops/close_to_enemies.typ:59
+#, no-wrap
+msgid "At least one Settlement remains unclaimed by the end of the 7th Round. Time has run out!"
+msgstr "Co najmniej jedna Osada pozostaje niezdobyta do końca 7. Rundy. Czas się skończył!"
+
+#. type: text
+#: coops/close_to_enemies.typ:61
+#, no-wrap
+msgid "Timed Events"
+msgstr "Wydarzenia Czasowe"
+
+#. type: text
+#: coops/close_to_enemies.typ:63
+#, no-wrap
+msgid "*1st Round:*"
+msgstr "*1. Runda:*"
+
+#. type: text
+#: coops/close_to_enemies.typ:64
+#, no-wrap
+msgid "At the start of the Round, all players reveal their _Nemesis Map Tiles_ (Far (II--III) Map Tiles containing Settlements that match their Town's home terrain). These Tiles may be revealed without any cost."
+msgstr "Wszyscy gracze odkrywają swoje _Kafelki Nemezis_ (Dalekie (II--III) Kafelki Mapy zawierające Osady, które pasują do terenu ich Miasta). Te Kafelki mogą być odkryte za darmo."
+
+#. type: text
+#: coops/close_to_enemies.typ:66
+#, no-wrap
+msgid "*2nd Round:*"
+msgstr "*2. Runda:*"
+
+#. type: text
+#: coops/close_to_enemies.typ:67
+#, no-wrap
+msgid "The first wave of Enemy Clan armies attacks all Towns (see section below)."
+msgstr "Pierwsza fala armii Wrogich Klanów atakuje wszystkie Miasta (patrz sekcja poniżej)."
+
+#. type: text
+#: coops/close_to_enemies.typ:68
+#, no-wrap
+msgid "After defending their Town, each player may hire a Secondary Hero for 5~:gold: during this Round. This still requires spending a Population Token."
+msgstr "Po obronie swojego Miasta każdy gracz może zrekrutować Bohatera Pomocniczego za 5~:gold: podczas tej Rundy. Nadal wymaga to zużycia Żetonu Populacji."
+
+#. type: text
+#: coops/close_to_enemies.typ:70
+#, no-wrap
+msgid "*3rd Round:*"
+msgstr "*3. Runda:*"
+
+#. type: text
+#: coops/close_to_enemies.typ:71
+#, no-wrap
+msgid "At the start of the Round, each player discovers one Far (II--III) Map Tile. This Tile may be revealed at no cost, whether drawn from the pool or taken from the Map."
+msgstr "Każdy gracz odkrywa jeden Daleki (II--III) Kafelek Mapy. Ten Kafelek może być odkryty za darmo, niezależnie od tego, czy został wyciągnięty z puli, czy jest na Mapie."
+
+#. type: text
+#: coops/close_to_enemies.typ:73
+#, no-wrap
+msgid "*4th Round:*"
+msgstr "*4. Runda:*"
+
+#. type: text
+#: coops/close_to_enemies.typ:74
+#, no-wrap
+msgid "The second wave of Enemy Clan armies attacks all Towns (see section below)."
+msgstr "Druga fala armii Wrogich Klanów atakuje wszystkie Miasta (patrz sekcja poniżej)."
+
+#. type: text
+#: coops/close_to_enemies.typ:75 coops/close_to_enemies.typ:79
+#, no-wrap
+msgid "After defending their Town, each player may either Search (3) the _Artifact Deck_ or gain 5~:gold:."
+msgstr "Po obronie swojego Miasta każdy gracz może Przeszukać (3) _Talię Artefaktów_ albo zyskać 5~:gold:."
+
+#. type: text
+#: coops/close_to_enemies.typ:77
+#, no-wrap
+msgid "*6th Round:*"
+msgstr "*6. Runda:*"
+
+#. type: text
+#: coops/close_to_enemies.typ:78
+#, no-wrap
+msgid "The third wave of Enemy Clan armies attacks all Towns (see section below)."
+msgstr "Trzecia fala armii Wrogich Klanów atakuje wszystkie Miasta (patrz sekcja poniżej)."
+
+#. type: text
+#: coops/close_to_enemies.typ:81
+#, no-wrap
+msgid "*7th Round:*"
+msgstr "*7. Runda:*"
+
+#. type: text
+#: coops/close_to_enemies.typ:82
+#, no-wrap
+msgid "During this Round, players may discard and draw twice at the start of their turn, instead of the usual once."
+msgstr "Podczas tej Rundy gracze mogą odrzucić i dobrać karty dwa razy na początku swojej tury, zamiast standardowego jednego."
+
+#. type: text
+#: coops/close_to_enemies.typ:84
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatkowe Zasady"
+
+#. type: text
+#: coops/close_to_enemies.typ:86
+#, no-wrap
+msgid "Players can spend their Build Token at any time to perform Trading Post actions."
+msgstr "Gracze mogą używać Żetonu Budowy w dowolnym momencie, aby wykonać akcje Punktu Handlowego."
+
+#. type: text
+#: coops/close_to_enemies.typ:87
+#, no-wrap
+msgid "You can use your Units to defend your Town (without paying 8~:gold:) even if your Hero is not present."
+msgstr "Możesz użyć swoich Jednostek do obrony swojego Miasta (bez płacenia 8~:gold:), nawet jeśli twój Bohater nie jest obecny."
+
+#. type: text
+#: coops/close_to_enemies.typ:88
+#, no-wrap
+msgid "Each Settlement is defended by Settlement Defenders from local clans (see below)."
+msgstr "Każda Osada jest broniona przez Obrońców Osady z lokalnych klanów (patrz poniżej)."
+
+#. type: text
+#: coops/close_to_enemies.typ:90
+#, no-wrap
+msgid "Enemy clan waves"
+msgstr "Fale ataków wrogich klanów"
+
+#. type: text
+#: coops/close_to_enemies.typ:92
+#, no-wrap
+msgid "Unconquered enemy Settlements will send clan armies to attack your Town!"
+msgstr "Niepodbite wrogie Osady będą wysyłać armie klanów do ataku na twoje Miasto!"
+
+#. type: text
+#: coops/close_to_enemies.typ:93
+#, no-wrap
+msgid "A battle occurs at the start of each player's turn, after they discard and draw Cards."
+msgstr "Walka następuje na początku tury każdego gracza, po odrzuceniu i dobraniu Kart."
+
+#. type: text
+#: coops/close_to_enemies.typ:94
+#, no-wrap
+msgid "Before combat, you may perform Town Actions and play Might and Magic Cards. However, you cannot move your Hero."
+msgstr "Przed walką możesz wykonać Akcje Miasta i zagrać Karty Mocy i Magii. Nie możesz jednak przemieszczać swojego Bohatera."
+
+#. type: text
+#: coops/close_to_enemies.typ:95
+#, no-wrap
+msgid "Each player must defend their own Town."
+msgstr "Każdy gracz musi bronić własnego Miasta."
+
+#. type: text
+#: coops/close_to_enemies.typ:96
+#, no-wrap
+msgid "If you have a Citadel, the _Arrow Tower_ attack is reduced. The attacks for first/second/third wave become 2/3/4~:attack:."
+msgstr "Jeśli masz Cytadelę, atak _Wieży Łuczniczej_ jest zredukowany. Ataki dla pierwszej/drugiej/trzeciej fali wynoszą 2/3/4~:attack:."
+
+#. type: text
+#: coops/close_to_enemies.typ:97
+#, no-wrap
+msgid "This combat does not cost :movement:."
+msgstr "Ta Walka nie kosztuje :movement:."
+
+#. type: text
+#: coops/close_to_enemies.typ:98
+#, no-wrap
+msgid "Refer to the _Enemy Clan Armies_ table for siege army strength."
+msgstr "Zajrzyj do tabeli _Armii Wrogich Klanów_, aby sprawdzić siłę armii oblężniczej."
+
+#. type: text
+#: coops/close_to_enemies.typ:99
+#, no-wrap
+msgid "If your main Hero is in an allied Town (not Settlement) when a Clan attacks another allied Town without a main Hero present, you may help defend using your Might and Magic Cards. The allied Hero will use their Units, and you can help them by playing Cards from your hand during combat."
+msgstr "Jeśli twój Bohater Główny znajduje się w sojuszniczym Mieście (nie Osadzie), gdy Klan atakuje inne sojusznicze Miasto bez obecnego Bohatera Głównego, możesz pomóc w obronie, używając swoich Kart Mocy i Magii. Sojuszniczy Bohater użyje swoich Jednostek, a ty możesz mu pomóc, zagrywając Karty ze swojej ręki podczas Walki."
+
+#. type: text
+#: coops/close_to_enemies.typ:100
+#, no-wrap
+msgid "Gain one :experience: when successfully defending your Town, regardless of whether your main Hero participated."
+msgstr "Zdobądź 1~:experience: po udanej obronie swojego Miasta, niezależnie od tego, czy twój Bohater Główny brał w niej udział."
+
+#. type: text
+#: coops/close_to_enemies.typ:102
+#, no-wrap
+msgid "Settlements Defenders"
+msgstr "Obrońcy Osad"
+
+#. type: text
+#: coops/close_to_enemies.typ:104
+#, no-wrap
+msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
+msgstr "Siła Obrońców Osad jest określana przez tabelę _Armii Wrogich Klanów_ (ostatni wiersz)."
+
+#. type: text
+#: coops/close_to_enemies.typ:105
+#, no-wrap
+msgid "After drawing an enemy army, a Player may discard one enemy Unit Card and draw a new Unit of the same Tier."
+msgstr "Po wylosowaniu armii gracz może odrzucić jedną kartę wrogiej Jednostki i dobrać nową Jednostkę tego samego Poziomu."
+
+#. type: text
+#: coops/close_to_enemies.typ:106
+#, no-wrap
+msgid "The combat does not cost :movement:."
+msgstr "Walka nie kosztuje :movement:."
+
+#. type: text
+#: coops/close_to_enemies.typ:107
+#, no-wrap
+msgid "After winning a combat, gain 2~:experience:."
+msgstr "Po wygraniu walki zdobywasz 2~:experience:."
+
+#. type: text
+#: coops/close_to_enemies.typ:110
+#, no-wrap
+msgid "1-PLAYER SCENARIO | EXAMPLE"
+msgstr "SCENARIUSZ 1-OSOBOWY | PRZYKŁAD"
+
+#. type: text
+#: coops/close_to_enemies.typ:112
+#, no-wrap
+msgid "2-PLAYER SCENARIO | EXAMPLE"
+msgstr "SCENARIUSZ 2-OSOBOWY | PRZYKŁAD"
+
+#. type: text
+#: coops/close_to_enemies.typ:117
+#, no-wrap
+msgid "Enemy Clan Armies"
+msgstr "Armie Wrogich Klanów"
+
+#. type: text
+#: coops/close_to_enemies.typ:120
+#, no-wrap
+msgid "Easy"
+msgstr "Łatwy"
+
+#. type: text
+#: coops/close_to_enemies.typ:120
+#, no-wrap
+msgid "Normal"
+msgstr "Normalny"
+
+#. type: text
+#: coops/close_to_enemies.typ:120
+#, no-wrap
+msgid "Hard"
+msgstr "Trudny"
+
+#. type: text
+#: coops/close_to_enemies.typ:120
+#, no-wrap
+msgid "Impossible"
+msgstr "Niemożliwy"
+
+#. type: text
+#: coops/close_to_enemies.typ:122
+#, no-wrap
+msgid "First wave"
+msgstr "Pierwsza fala"
+
+#. type: text
+#: coops/close_to_enemies.typ:123
+#, no-wrap
+msgid "Second wave"
+msgstr "Druga fala"
+
+#. type: text
+#: coops/close_to_enemies.typ:128
+#, no-wrap
+msgid "Third wave"
+msgstr "Trzecia fala"
+
+#. type: text
+#: coops/close_to_enemies.typ:133
+#, no-wrap
+msgid "Settlement Defenders"
+msgstr "Obrońcy Osady"
+
+#. type: text
+#: coops/close_to_enemies.typ:144
+#, no-wrap
+msgid "3-PLAYER SCENARIO | EXAMPLE"
+msgstr "SCENARIUSZ 3-OSOBOWY | PRZYKŁAD"
+
+#. type: text
+#: coops/close_to_enemies.typ:148
+#, no-wrap
+msgid "4-PLAYER SCENARIO | EXAMPLE"
+msgstr "SCENARIUSZ 4-OSOBOWY | PRZYKŁAD"
+
+#. type: text
+#: coops/close_to_enemies.typ:158
+#, no-wrap
+msgid "5-PLAYER SCENARIO | EXAMPLE"
+msgstr "SCENARIUSZ 5-OSOBOWY | PRZYKŁAD"
+
+#. type: text
+#: coops/close_to_enemies.typ:162
+#, no-wrap
+msgid "6-PLAYER SCENARIO | EXAMPLE"
+msgstr "SCENARIUSZ 6-OSOBOWY | PRZYKŁAD"

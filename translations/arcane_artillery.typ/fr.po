@@ -1,0 +1,407 @@
+# French translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-09-30 11:56+0000\n"
+"PO-Revision-Date: 2026-08-22 17:01+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. type: text
+#: clash/arcane_artillery.typ:4
+#, no-wrap
+msgid "Clash Scenario"
+msgstr "Scénario Affrontement"
+
+#. type: text
+#: clash/arcane_artillery.typ:5 clash/arcane_artillery.typ:93
+#, no-wrap
+msgid "Arcane Artillery"
+msgstr "Artillerie Arcanique"
+
+#. type: text
+#: clash/arcane_artillery.typ:10
+#, no-wrap
+msgid "*Author:* NeuroN"
+msgstr "*Auteur :* NeuroN"
+
+#. type: text
+#: clash/arcane_artillery.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1279029213839626313\")[Archon Studios Discord]"
+msgstr "*Source:* #link(\"https://discord.com/channels/740870068178649108/1279029213839626313\")[Archon Studios Discord]"
+
+#. type: text
+#: clash/arcane_artillery.typ:14
+#, no-wrap
+msgid "_The ancient ruins are filled with arcane magic and technology, we must take control of them before our enemies can. Some pieces of arcane artillery are scattered around the ruins, they can help us kill the dragons resting in them._"
+msgstr "_Les anciennes ruines regorgent de magie et de technologie arcaniques, nous devons en prendre le contrôle avant nos ennemis. Quelques pièces d'artillerie arcanique sont éparpillées dans les ruines, elles peuvent nous aider à tuer les dragons qui y reposent._"
+
+#. type: text
+#: clash/arcane_artillery.typ:17
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Durée du Scénario"
+
+#. type: text
+#: clash/arcane_artillery.typ:19
+#, no-wrap
+msgid "12 Rounds"
+msgstr "12 manches"
+
+#. type: text
+#: clash/arcane_artillery.typ:21
+#, no-wrap
+msgid "Player Setup"
+msgstr "Préparation des Joueurs"
+
+#. type: text
+#: clash/arcane_artillery.typ:23
+#, no-wrap
+msgid "*Player Count:* 2--6 Player FFA or 2vs2, 2vs2vs2, 3vs3 Alliance"
+msgstr "*Nombre de Joueurs :* 2--6 en chacun pour soi, ou Alliance 2c2, 2c2c2, 3c3"
+
+#. type: text
+#: clash/arcane_artillery.typ:25
+#, no-wrap
+msgid "*Starting Resources:* 10~:gold:, 6~:building_materials:, 1~:valuables:"
+msgstr "*Ressources de Départ :* 10~:gold:, 6~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/arcane_artillery.typ:27
+#, no-wrap
+msgid "*Starting Income:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Revenus de Départ :* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/arcane_artillery.typ:29
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Unités de Départ :*"
+
+#. type: text
+#: clash/arcane_artillery.typ:30
+#, no-wrap
+msgid "A \"Few\" chosen :bronze: Units"
+msgstr "«Quelques» unités :bronze: choisies"
+
+#. type: text
+#: clash/arcane_artillery.typ:31
+#, no-wrap
+msgid "A \"Pack\" of chosen :bronze: Units"
+msgstr "«Groupe» d'unités :bronze: choisies"
+
+#. type: text
+#: clash/arcane_artillery.typ:33
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Bâtiments de Départ:* Demeure :bronze:"
+
+#. type: text
+#: clash/arcane_artillery.typ:35
+#, no-wrap
+msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must contain a Settlement"
+msgstr "*Réserve de tuiles:* Chaque Joueur prend au hasard 1 tuile Lointaine (II--III), elle doit contenir une Enclave"
+
+#. type: text
+#: clash/arcane_artillery.typ:37
+#, no-wrap
+msgid "Map Setup"
+msgstr "Préparation du Plateau"
+
+#. type: text
+#: clash/arcane_artillery.typ:39
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Prenez les Tuiles suivantes et placez-les comme indiqué dans les images de la Préparation du Plateau:"
+
+#. type: text
+#: clash/arcane_artillery.typ:40
+#, no-wrap
+msgid "If playing Alliance mode, alternate starting Tile placement such that allies do not start adjacent to each other."
+msgstr "En mode Alliance, alternez le placement des tuiles de Départ afin que les alliés ne commencent pas côte à côte."
+
+#. type: text
+#: clash/arcane_artillery.typ:42
+#, no-wrap
+msgid "*For a 2-player Scenario:*"
+msgstr "*Scénario pour 2 Joueurs:*"
+
+#. type: text
+#: clash/arcane_artillery.typ:43
+#, no-wrap
+msgid "2 × Starting (I) Map Tile"
+msgstr "2 × tuiles de Départ (I)"
+
+#. type: text
+#: clash/arcane_artillery.typ:44
+#, no-wrap
+msgid "4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgstr "4 × tuiles Proches (IV--V) avec un Obélisque (à défaut, Huttes de Sorcière comme Obélisques)"
+
+#. type: text
+#: clash/arcane_artillery.typ:45 clash/arcane_artillery.typ:50
+#, no-wrap
+msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
+msgstr "1 × tuile Centrale (VI--VII) avec les Terres Désolées"
+
+#. type: text
+#: clash/arcane_artillery.typ:47
+#, no-wrap
+msgid "*For a 3-6 player Scenario:*"
+msgstr "*Scénario pour 3 à 6 Joueurs:*"
+
+#. type: text
+#: clash/arcane_artillery.typ:48
+#, no-wrap
+msgid "P × Starting (I) Map Tile"
+msgstr "J × tuiles de Départ (I)"
+
+#. type: text
+#: clash/arcane_artillery.typ:49
+#, no-wrap
+msgid "6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgstr "6 × tuiles Proches (IV--V) avec un Obélisque (à défaut, Huttes de Sorcière comme Obélisques)"
+
+#. type: text
+#: clash/arcane_artillery.typ:52
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Conditions de Victoire"
+
+#. type: text
+#: clash/arcane_artillery.typ:54
+#, no-wrap
+msgid "First player to flag Dragon Utopia wins the Scenario."
+msgstr "Le premier Joueur à revendiquer les Terres Désolées remporte le scénario."
+
+#. type: text
+#: clash/arcane_artillery.typ:56
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Conditions de Défaite"
+
+#. type: text
+#: clash/arcane_artillery.typ:58
+#, no-wrap
+msgid "At the end of the 12th Round, if the Dragon Utopia is not flagged by any player, all players lose the Scenario."
+msgstr "À la fin de la manche 12, si les Terres Désolées n'ont été revendiquées par aucun Joueur, tous les Joueurs perdent le scénario."
+
+#. type: text
+#: clash/arcane_artillery.typ:62
+#, no-wrap
+msgid "Timed Events"
+msgstr "Événements programmés"
+
+#. type: text
+#: clash/arcane_artillery.typ:64
+#, no-wrap
+msgid "*1st Round:*"
+msgstr "*Manche 1 :*"
+
+#. type: text
+#: clash/arcane_artillery.typ:65
+#, no-wrap
+msgid "1st player gains :morale_negative: Token (for Necropolis, −1 to hand size :hand: this turn)."
+msgstr "Le premier Joueur gagne un jeton :morale_negative: (Nécropole : −1 à la taille de la main :hand: ce tour)."
+
+#. type: text
+#: clash/arcane_artillery.typ:66
+#, no-wrap
+msgid "2nd player gains +1~:movement:."
+msgstr "Le deuxième Joueur gagne +1~:movement:."
+
+#. type: text
+#: clash/arcane_artillery.typ:67
+#, no-wrap
+msgid "All the remaining players gain +1~:movement:, and :morale_positive: Token (for Necropolis, +1 to hand size :hand: this turn)."
+msgstr "Tous les autres Joueurs gagnent +1~:movement: et un jeton :morale_positive: (Nécropole : +1 à la taille de la main :hand: ce tour)."
+
+#. type: text
+#: clash/arcane_artillery.typ:69
+#, no-wrap
+msgid "*6th Round:*"
+msgstr "*Manche 6 :*"
+
+#. type: text
+#: clash/arcane_artillery.typ:70
+#, no-wrap
+msgid "Remove all Black Cubes from every Tile."
+msgstr "Retirez tous les cubes noirs de chaque tuile."
+
+#. type: text
+#: clash/arcane_artillery.typ:72
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Règles Additionnelles"
+
+#. type: text
+#: clash/arcane_artillery.typ:74
+#, no-wrap
+msgid "During this Scenario:"
+msgstr "Pendant ce Scénario:"
+
+#. type: text
+#: clash/arcane_artillery.typ:75
+#, no-wrap
+msgid "Heroes cannot enter starting Tiles other than their own."
+msgstr "Les Héros ne peuvent pas entrer dans les tuiles de Départ des autres."
+
+#. type: text
+#: clash/arcane_artillery.typ:76
+#, no-wrap
+msgid "A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia Field."
+msgstr "Pas de carte Diplomatie pour éviter le Combat sur la case Terres Désolées."
+
+#. type: text
+#: clash/arcane_artillery.typ:77
+#, no-wrap
+msgid "Arcane Spikes are represented by Cubes not used by any player's Faction."
+msgstr "Les Pointes Arcaniques sont des cubes qu'aucune faction de Joueur n'utilise."
+
+#. type: text
+#: clash/arcane_artillery.typ:78
+#, no-wrap
+msgid "Each Obelisk can only be flagged by one player at a time."
+msgstr "Chaque Obélisque ne peut être revendiqué que par un seul Joueur à la fois."
+
+#. type: text
+#: clash/arcane_artillery.typ:79
+#, no-wrap
+msgid "Whenever an Obelisk is visited for the first time, the visiting player gains one Arcane Spike."
+msgstr "Visiter un Obélisque pour la première fois donne une Pointe Arcanique au visiteur."
+
+#. type: text
+#: clash/arcane_artillery.typ:80
+#, no-wrap
+msgid "At the start of their turn, a player gains Arcane Spikes equal to the number of Obelisks they control."
+msgstr "Au début de son tour, un Joueur gagne autant de Pointes Arcaniques que d'Obélisques contrôlés."
+
+#. type: text
+#: clash/arcane_artillery.typ:81
+#, no-wrap
+msgid "_In Alliance Mode, add a Gold Unit for each extra alliance member to the Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._"
+msgstr "_En Mode Alliance, ajoutez une Unité d'Or au combat des Terres Désolées par allié supplémentaire (+1 en équipe de 2, +2 en équipe de 3)._"
+
+#. type: text
+#: clash/arcane_artillery.typ:87
+#, no-wrap
+msgid "*Players can spend Arcane Spikes during Combat to cast:*"
+msgstr "*Les Joueurs peuvent dépenser des Pointes Arcaniques en Combat pour lancer :*"
+
+#. type: text
+#: clash/arcane_artillery.typ:95
+#, no-wrap
+msgid "1 Spike"
+msgstr "1 Pointe"
+
+#. type: text
+#: clash/arcane_artillery.typ:95
+#, no-wrap
+msgid ":activation-yellow: Deal 1~:damage-yellow: to the target Unit."
+msgstr ":activation-yellow: Inflige 1~:damage-yellow: à l'Unité ciblée."
+
+#. type: text
+#: clash/arcane_artillery.typ:96
+#, no-wrap
+msgid "2 Spikes"
+msgstr "2 Pointes"
+
+#. type: text
+#: clash/arcane_artillery.typ:97
+#, no-wrap
+msgid ":ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat."
+msgstr ":ongoing-yellow: Comme ci-dessus, et #box[réduit] la :defense-yellow: de l'Unité de 1 #box[jusqu'à] la fin du Combat."
+
+#. type: text
+#: clash/arcane_artillery.typ:98
+#, no-wrap
+msgid "3 Spikes"
+msgstr "3 Pointes"
+
+#. type: text
+#: clash/arcane_artillery.typ:99
+#, no-wrap
+msgid ":ongoing-yellow: As above, plus the Unit has its special ability negated until the end of Combat."
+msgstr ":ongoing-yellow: Comme ci-dessus, et capacité spéciale annulée jusqu'à la fin du Combat."
+
+#. type: text
+#: clash/arcane_artillery.typ:102
+#, no-wrap
+msgid "*Additionally:*"
+msgstr "*De plus :*"
+
+#. type: text
+#: clash/arcane_artillery.typ:103
+#, no-wrap
+msgid "Arcane Artillery is considered to be a Spell of every school of magic of :empower: 0."
+msgstr "L'Artillerie Arcanique compte comme un Sort de chaque école de magie de :empower: 0."
+
+#. type: text
+#: clash/arcane_artillery.typ:104
+#, no-wrap
+msgid "Arcane Artillery does not count toward your combat Round Spell limit."
+msgstr "Elle ne compte pas dans votre limite de Sorts par manche de Combat."
+
+#. type: text
+#: clash/arcane_artillery.typ:105
+#, no-wrap
+msgid "Arcane Artillery ignores Units' Special Abilities."
+msgstr "Elle ignore les Capacités Spéciales des Unités."
+
+#. type: text
+#: clash/arcane_artillery.typ:106
+#, no-wrap
+msgid "Players can cast Arcane Artillery during combat involving opponent's Heroes *during the Neutral Unit's activation*."
+msgstr "Elle peut être lancée lors du combat d'un adversaire *pendant l'activation de l'Unité neutre*."
+
+#. type: text
+#: clash/arcane_artillery.typ:107
+#, no-wrap
+msgid "Each player can cast only *one Arcane Artillery per combat Round*."
+msgstr "Chaque Joueur ne peut en lancer qu'*une par manche de Combat*."
+
+#. type: text
+#: clash/arcane_artillery.typ:108
+#, no-wrap
+msgid "_In Alliance Mode, allies can cast Arcane Artillery on allied Unit's activation._"
+msgstr "_En Mode Alliance, les alliés peuvent la lancer pendant l'activation d'une Unité alliée._"
+
+#. type: text
+#: clash/arcane_artillery.typ:116
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr "SCÉNARIO POUR 2 JOUEURS"
+
+#. type: text
+#: clash/arcane_artillery.typ:117
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr "SCÉNARIO POUR 3 JOUEURS"
+
+#. type: text
+#: clash/arcane_artillery.typ:118
+#, no-wrap
+msgid "4-PLAYER SCENARIO"
+msgstr "SCÉNARIO POUR 4 JOUEURS"
+
+#. type: text
+#: clash/arcane_artillery.typ:119
+#, no-wrap
+msgid "5-PLAYER SCENARIO"
+msgstr "SCÉNARIO POUR 5 JOUEURS"
+
+#. type: text
+#: clash/arcane_artillery.typ:120
+#, no-wrap
+msgid "6-PLAYER SCENARIO"
+msgstr "SCÉNARIO POUR 6 JOUEURS"

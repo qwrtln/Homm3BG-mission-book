@@ -182,12 +182,15 @@ class Inline:
     def _math(self, tex, italic, previous="", following=""):
         tex = tex.strip()
         tex = re.sub(r"\\textbf\{(.*?)\}", r"\1", tex)
-        tex = re.sub(r"\\boldsymbol\{(.*?)\}", r"\1", tex)
         tex = tex.replace("\\times", "×").replace("\\infty", "∞").replace("\\rightarrow", "→")
         tex = re.sub(r"(^|(?<=[(/ ]))-", "−", tex)
         tex = re.sub(r"\s*([×=])\s*", r" \1 ", tex)
         tex = re.sub(r"\s+", " ", tex).strip()
         tex = re.sub(r"\s*\+\s*(?=\w+\))", " + ", tex)
+
+        bold = re.fullmatch(r"(.*?)\\boldsymbol\{(.*)\}(.*)", tex)
+        if bold:
+            return bold[1] + "*" + self._math(bold[2], italic) + "*" + bold[3]
 
         def variable(m):
             before = tex[m.start() - 1] if m.start() else previous
@@ -299,6 +302,8 @@ class Inline:
             return run(body), i
         if name == "LaTeX":
             return "LaTeX", i
+        if name in ("repourl", "discordurl", "formurl"):
+            return {"repourl": "#repository-url", "discordurl": "#discord-url", "formurl": "#form-url"}[name], i
         if name == "ldots":
             return "…", i
         if name == "infty":

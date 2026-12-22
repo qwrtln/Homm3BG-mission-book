@@ -1,0 +1,546 @@
+# SOME DESCRIPTIVE TITLE
+# Copyright (C) YEAR Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:4
+#, no-wrap
+msgid "Inferno Campaign − Dungeons and Devils"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:5
+#, no-wrap
+msgid "1\\. A Devilish Plan"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:7
+#, no-wrap
+msgid "Dungeons and Devils"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:11
+#, no-wrap
+msgid "*Author:* Tm335"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:13
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1243057664666238996/1243057664666238996\")[Archon Studios Discord]"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:15
+#, no-wrap
+msgid "_A large elvish population inhabits Erathia's southeastern coast. Green and gold dragons, native to the region, augment their military strength. Before we conquer this region, and detour our forces to Steadwick, we must annihilate these dragons. Our Kreegan allies from Eeofol requested the honor of this mission. The Kreegans are fierce warriors. They will enjoy the slaughter._"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:22
+#, no-wrap
+msgid "Scenario Length"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:24
+#, no-wrap
+msgid "This Scenario plays out over 13 Rounds."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:26
+#, no-wrap
+msgid "Player Setup"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:28
+#, no-wrap
+msgid "*Faction:* Inferno"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:30
+#, no-wrap
+msgid "*Faction Hero:* Choose any"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:32
+#, no-wrap
+msgid "*Starting Resources:* 15~:gold:, 3~:building_materials:, 1~:valuables:"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:34
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:36
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:37
+#, no-wrap
+msgid "A \"Pack\" of Familiars"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:38
+#, no-wrap
+msgid "A \"Few\" Magogs"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:40
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling, City Hall"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:42
+#, no-wrap
+msgid "*Bonus:* Choose one of the following options:"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:43
+#, no-wrap
+msgid "Add a \"Slayer\" Spell to your hand"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:44
+#, no-wrap
+msgid "Add the \"Armor of Wonder\" Artifact to your hand"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:45
+#, no-wrap
+msgid "Reinforce Magogs and gain 1~:valuables:"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:47
+#, no-wrap
+msgid "AI Hero Setup"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:49
+#, no-wrap
+msgid "*Gold Dragons Army (Rampart):*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:50
+#: campaigns/inferno_devilish_plan.typ:57
+#, no-wrap
+msgid "*Army:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:51
+#, no-wrap
+msgid "A \"Pack\" of Gold Dragons"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:52
+#, no-wrap
+msgid "A \"Pack\" of Unicorns"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:53
+#, no-wrap
+msgid "A \"Pack\" of Dendroids"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:54
+#, no-wrap
+msgid "A \"Pack\" of Centaurs"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:56
+#, no-wrap
+msgid "*Ivor (Rampart):*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:58
+#, no-wrap
+msgid "A \"Few\" Elves"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:59
+#, no-wrap
+msgid "Neutral Army at the same Level as your Hero#footnote[See page 35, \"Field Difficulty Level Table\" in the Core Rulebook, for further details on the number of Neutral Units you have to draw for this Neutral Army.]"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:60
+#, no-wrap
+msgid "*AI Deck:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:61
+#, no-wrap
+msgid "1 × Might #glyph(\"might\", size: 12pt) Card"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:62
+#, no-wrap
+msgid "2 × Magic :magic: Card"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:63
+#, no-wrap
+msgid "1 × Skill :skill: Card"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:64
+#, no-wrap
+msgid "*Spells:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:65
+#, no-wrap
+msgid "1 × Precision#footnote[It resolves on the first :unit_ranged: Unit able to make a :unit_ranged: attack]"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:66
+#, no-wrap
+msgid "1 × Magic Arrow"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:67
+#, no-wrap
+msgid "*Abilities:* Archery (always Basic effect)"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:75
+#, no-wrap
+msgid "Map Setup"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:77
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:79
+#, no-wrap
+msgid "*2 × Starting (I) Map Tile*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:80
+#, no-wrap
+msgid "1 × Inferno (S6)"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:81
+#, no-wrap
+msgid "1 × Rampart (S4)"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:83
+#, no-wrap
+msgid "*3 × Far (II--III) Map Tile*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:84
+#, no-wrap
+msgid "2 × Inferno (choose from: F16--F18, \\#F10)"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:85
+#, no-wrap
+msgid "1 × Rampart (choose from: F10--F12)"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:87
+#, no-wrap
+msgid "*2 × Near (IV--V) Map Tile*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:88
+#, no-wrap
+msgid "2 × Rampart (N7, N8)"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:90
+#, no-wrap
+msgid "*1 × Center (VI--VII) Map Tile*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:91
+#, no-wrap
+msgid "1 × Dragon Utopia Center Map Tile (C1)"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:93
+#, no-wrap
+msgid "Heroes Placement"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:95
+#, no-wrap
+msgid "The Enemy Hero is represented by one Rampart Faction Hero model of your choice and appears in the center Field of the S4 Starting Map Tile."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:98
+#, no-wrap
+msgid "Place your Hero in the center Field of the Inferno Starting Map Tile."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:100
+#, no-wrap
+msgid "Victory Conditions"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:102
+#, no-wrap
+msgid "Defeat the Enemy Hero and the Gold Dragons Armies."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:104
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:106
+#, no-wrap
+msgid "You lose if any of the following occur:"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:107
+#, no-wrap
+msgid "You lose one Combat encounter."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:108
+#, no-wrap
+msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of the Round 13."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:114
+#, no-wrap
+msgid "Timed Events"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:116
+#, no-wrap
+msgid "*1st Round:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:117
+#, no-wrap
+msgid "Read \"Introduction\" section."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:119
+#, no-wrap
+msgid "*2nd Round:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:120
+#, no-wrap
+msgid "Read \"The Queen\" section."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:122
+#, no-wrap
+msgid "*9th Round:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:123
+#, no-wrap
+msgid "Reinforce the \"Few\" Elves in Ivor's army to a \"Pack\" of Elves."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:124
+#, no-wrap
+msgid "Add an Ammo Cart to Ivor's Army."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:126
+#, no-wrap
+msgid "*10th Round:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:127
+#, no-wrap
+msgid "Add an Arrow Tower to Ivor's Army."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:129
+#, no-wrap
+msgid "*13th Round:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:130
+#, no-wrap
+msgid "At the end of the Round, if both the Enemy Hero and the Gold Dragons Armies are not defeated, all is lost -- you lose!"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:132
+#, no-wrap
+msgid "*When you complete the Scenario:*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:133
+#, no-wrap
+msgid "Read: \"Congratulations! You have completed your quest to kill the fearsome beast, and can claim victory!\""
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:135
+#, no-wrap
+msgid "Additional Rules"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:137
+#, no-wrap
+msgid "During this \"Inferno\" Campaign Scenario, the following rules apply:"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:138
+#, no-wrap
+msgid "Your Hero does not gain Experience past Level 5."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:139
+#, no-wrap
+msgid "The Enemy Hero does not move and only waits in their Town. They start with Walls and a Gate on their side of the Combat Board."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:140
+#, no-wrap
+msgid "The N7 Map Tile cannot be entered until Ivor is defeated."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:141
+#, no-wrap
+msgid "At the Dragon Utopia location, your Hero fights the Gold Dragons Army."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:142
+#, no-wrap
+msgid "The \"Castle Gate\" cannot be built."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:143
+#, no-wrap
+msgid "If your Hero Visits an Obelisk, you may Search (2) the Ability Deck, the Artifact Deck, or the Spell Deck."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:153
+#, no-wrap
+msgid "Inferno \\ Map Tiles"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:159
+#, no-wrap
+msgid "The Story"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:163
+#, no-wrap
+msgid "*Introduction*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:165
+#, no-wrap
+msgid "Our underlings have done well. They have managed to raise a volcano and erect a fort in a sparsely populated forest just outside of Erathia's border. While the Dungeon Overlords make their way underground toward the Erathian capitol, you must strike at their allies, the elves of AvLee."
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:169
+#, no-wrap
+msgid "*The Queen*"
+msgstr ""
+
+#. type: text
+#: campaigns/inferno_devilish_plan.typ:171
+#, no-wrap
+msgid "The Gold Dragon Queen is a powerful ally of AvLee. You must find her lair and see to her demise, as this will greatly weaken the elves and make them less of a threat to our plans to destroy Erathia. Go now, and make us proud!"
+msgstr ""

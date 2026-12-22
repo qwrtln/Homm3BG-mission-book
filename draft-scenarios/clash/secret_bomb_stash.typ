@@ -45,15 +45,15 @@
 
   - Center (VI--VII) Map Tile *must contain the Grail Field*.
   - Each Near Tile *must contain an Obelisk* (if that's not possible, treat Witch Huts as Obelisks).
-  - Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
+  - Take the following Map Tiles and arrange them as shown in the Scenario map layout (*_P_* stands for the number of players):
 
   *For a 2- and 4-player Scenario:*
-  - _P_ × Starting (I) Map Tile
+  - *_P_* × Starting (I) Map Tile
   - 4 × Near (IV--V) Map Tile
   - 1 × Center (VI--VII) Map Tile
 
   *For a 3- and 6-player Scenario:*
-  - _P_ × Starting (I) Map Tile
+  - *_P_* × Starting (I) Map Tile
   - 6 × Near (IV--V) Map Tile
   - 1 × Center (VI--VII) Map Tile
 

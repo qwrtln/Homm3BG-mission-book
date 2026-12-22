@@ -1,0 +1,467 @@
+# French translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-09-30 12:02+0000\n"
+"PO-Revision-Date: 2025-04-25 07:18+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. type: text
+#: coops/sentinels.typ:4 coops/titans_stronghold.typ:4 coops/emerald_island.typ:4 coops/wandering_dragons.typ:4 coops/close_to_enemies.typ:4 coops/stand_united.typ:4 coops/the_ambushed_accord.typ:4
+#, no-wrap
+msgid "Cooperative Scenario"
+msgstr "Scénario Coopératif"
+
+#. type: text
+#: coops/sentinels.typ:5
+#, no-wrap
+msgid "Sentinels"
+msgstr "Sentinelles"
+
+#. type: text
+#: coops/sentinels.typ:10
+#, no-wrap
+msgid "*Author:* silence70011"
+msgstr "*Auteur :* silence70011"
+
+#. type: text
+#: coops/sentinels.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1233112440322002964/1233112440322002964\")[Archon Studio Discord]"
+msgstr "*Source:* #link(\"https://discord.com/channels/740870068178649108/1233112440322002964/1233112440322002964\")[Archon Studio Discord]"
+
+#. type: text
+#: coops/sentinels.typ:14
+#, no-wrap
+msgid "_There is a world beyond ours, filled with beasts and monsters, barely contained by a formation of four sacred Obelisks. But the power of these stones is waning, and a breach is imminent. When it happens, only you and your ally will stand between the hordes and the total devastation of these lands._"
+msgstr "_Il existe un monde au-delà du nôtre, empli de bêtes et de monstres, tout juste retenues par une formation de quatre Obélisques Sacrés. Mais la puissance de ces pierres faiblit, et une brèche est imminente. Quand cela se produira, vous et votre allié serez le dernier rempart entre les hordes et la destruction totale de ces terres._"
+
+#. type: text
+#: coops/sentinels.typ:18 coops/titans_stronghold.typ:20 coops/emerald_island.typ:18 coops/wandering_dragons.typ:18 coops/close_to_enemies.typ:18 coops/stand_united.typ:16 coops/the_ambushed_accord.typ:17 clash/bloody_grail.typ:16 clash/trial_by_combat.typ:14 clash/astral_run.typ:14 clash/chain_link.typ:14 clash/force_of_will.typ:19 clash/the_fractured_kingdoms.typ:14 clash/arcane_artillery.typ:17 clash/mystical_foreland.typ:16 clash/dragoncurse_castle.typ:19 clash/the_hunt.typ:17 campaigns/inferno_devilish_plan.typ:22 campaigns/inferno_steadwicks_fall.typ:19 campaigns/inferno_deal_with_the_devil.typ:23
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Durée du Scénario"
+
+#. type: text
+#: coops/sentinels.typ:20 clash/chain_link.typ:16 clash/arcane_artillery.typ:19
+#, no-wrap
+msgid "12 Rounds"
+msgstr "12 Manches"
+
+#. type: text
+#: coops/sentinels.typ:22 coops/titans_stronghold.typ:24 coops/emerald_island.typ:22 coops/wandering_dragons.typ:22 coops/close_to_enemies.typ:22 coops/stand_united.typ:20 coops/the_ambushed_accord.typ:21 clash/bloody_grail.typ:20 clash/trial_by_combat.typ:18 clash/astral_run.typ:18 clash/chain_link.typ:18 clash/force_of_will.typ:23 clash/the_fractured_kingdoms.typ:18 clash/arcane_artillery.typ:21 clash/mystical_foreland.typ:20 clash/dragoncurse_castle.typ:23 clash/the_hunt.typ:21 campaigns/inferno_devilish_plan.typ:26 campaigns/inferno_steadwicks_fall.typ:23 campaigns/inferno_deal_with_the_devil.typ:27 sections/random_scenario.typ:88
+#, no-wrap
+msgid "Player Setup"
+msgstr "Préparation des Joueurs"
+
+#. type: text
+#: coops/sentinels.typ:24 clash/chain_link.typ:20 clash/dragoncurse_castle.typ:25
+#, no-wrap
+msgid "*Player Count:* 2"
+msgstr "*Nombre de Joueurs :* 2"
+
+#. type: text
+#: coops/sentinels.typ:26 clash/astral_run.typ:22
+#, no-wrap
+msgid "*Starting Resources:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Ressources de départ :* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/sentinels.typ:28 coops/titans_stronghold.typ:30 coops/wandering_dragons.typ:28 clash/trial_by_combat.typ:24 clash/the_hunt.typ:27
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Revenus de Départ :* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/sentinels.typ:30 coops/titans_stronghold.typ:32 coops/emerald_island.typ:30 coops/wandering_dragons.typ:30 coops/close_to_enemies.typ:30 coops/stand_united.typ:28 coops/the_ambushed_accord.typ:29 clash/bloody_grail.typ:28 clash/trial_by_combat.typ:26 clash/astral_run.typ:26 clash/chain_link.typ:26 clash/force_of_will.typ:31 clash/the_fractured_kingdoms.typ:26 clash/arcane_artillery.typ:29 clash/mystical_foreland.typ:28 clash/dragoncurse_castle.typ:31 clash/the_hunt.typ:29 campaigns/castle_greek_gift.typ:33 campaigns/inferno_devilish_plan.typ:36 campaigns/inferno_steadwicks_fall.typ:33 campaigns/inferno_deal_with_the_devil.typ:37
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Unités de Départ :*"
+
+#. type: text
+#: coops/sentinels.typ:31 clash/bloody_grail.typ:29 clash/chain_link.typ:27 clash/the_hunt.typ:30
+#, no-wrap
+msgid "A \"Pack\" of the cheapest :bronze: Units"
+msgstr "«Groupe» d'unités :bronze: les moins chères"
+
+#. type: text
+#: coops/sentinels.typ:32 clash/bloody_grail.typ:30 clash/chain_link.typ:28 clash/the_hunt.typ:31
+#, no-wrap
+msgid "A \"Few\" of the most expensive :bronze: Units"
+msgstr "«Quelques» unités :bronze: les plus chères"
+
+#. type: text
+#: coops/sentinels.typ:34 coops/wandering_dragons.typ:33 campaigns/castle_greek_gift.typ:37
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling, Citadel"
+msgstr "*Bâtiments de Départ:* Demeure :bronze:, Citadelle"
+
+#. type: text
+#: coops/sentinels.typ:36
+#, no-wrap
+msgid "*Map Tile Pool:* Each player takes 1 random Near (IV--V) Map Tile and 1 random Far (II--III) Map Tile. These Tiles should not contain any Obelisks."
+msgstr "*Réserve de Tuiles:* Chaque joueur pioche une Tuile Proche (IV--V) et une Tuile Lointaine (II--III) au hasard. Ces Tuiles ne doivent pas avoir d'Obélisques."
+
+#. type: text
+#: coops/sentinels.typ:38
+#, no-wrap
+msgid "*Additional Bonus:* Search (2) the Artifact Deck"
+msgstr "*Bonus Additionnel :* Fouillez (2) le Deck Artefact"
+
+#. type: text
+#: coops/sentinels.typ:42 coops/titans_stronghold.typ:44 coops/emerald_island.typ:38 coops/wandering_dragons.typ:37 coops/close_to_enemies.typ:35 coops/stand_united.typ:34 coops/the_ambushed_accord.typ:40 clash/bloody_grail.typ:36 clash/trial_by_combat.typ:32 clash/astral_run.typ:32 clash/chain_link.typ:32 clash/force_of_will.typ:38 clash/the_fractured_kingdoms.typ:31 clash/arcane_artillery.typ:37 clash/mystical_foreland.typ:34 clash/dragoncurse_castle.typ:42 clash/the_hunt.typ:37 campaigns/inferno_devilish_plan.typ:75 campaigns/inferno_steadwicks_fall.typ:74 campaigns/inferno_deal_with_the_devil.typ:52 sections/random_scenario.typ:66
+#, no-wrap
+msgid "Map Setup"
+msgstr "Préparation du Plateau"
+
+#. type: text
+#: coops/sentinels.typ:44 clash/bloody_grail.typ:38 clash/chain_link.typ:34 clash/force_of_will.typ:40 clash/the_fractured_kingdoms.typ:33 clash/arcane_artillery.typ:39 clash/mystical_foreland.typ:36 clash/dragoncurse_castle.typ:44 campaigns/castle_greek_gift.typ:51 campaigns/castle_sicilian_dragon.typ:53 campaigns/castle_two_knights_defense.typ:50 campaigns/inferno_devilish_plan.typ:77
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Prenez les Tuiles suivantes et disposez-les comme indiqué sur le schéma du Scénario:"
+
+#. type: text
+#: coops/sentinels.typ:45 clash/bloody_grail.typ:41 clash/force_of_will.typ:43 clash/arcane_artillery.typ:43 clash/dragoncurse_castle.typ:45 clash/the_hunt.typ:42
+#, no-wrap
+msgid "2 × Starting (I) Map Tile"
+msgstr "2 × Tuile de Départ (I)"
+
+#. type: text
+#: coops/sentinels.typ:46 clash/force_of_will.typ:45
+#, no-wrap
+msgid "4 × Far (II--III) Map Tile"
+msgstr "4 × Tuiles Lointaines (II--III)"
+
+#. type: text
+#: coops/sentinels.typ:47
+#, no-wrap
+msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
+msgstr "4 × Tuiles Proches (IV--V) avec Obélisque"
+
+#. type: text
+#: coops/sentinels.typ:49 coops/titans_stronghold.typ:56 coops/emerald_island.typ:44 coops/wandering_dragons.typ:45 coops/close_to_enemies.typ:52 coops/stand_united.typ:50 coops/the_ambushed_accord.typ:46 clash/bloody_grail.typ:54 clash/astral_run.typ:41 clash/chain_link.typ:42 clash/force_of_will.typ:56 clash/the_fractured_kingdoms.typ:39 clash/arcane_artillery.typ:52 clash/mystical_foreland.typ:44 clash/dragoncurse_castle.typ:50 clash/the_hunt.typ:55 campaigns/castle_greek_gift.typ:68 campaigns/castle_sicilian_dragon.typ:76 campaigns/castle_two_knights_defense.typ:72 campaigns/inferno_devilish_plan.typ:100 campaigns/inferno_steadwicks_fall.typ:109 campaigns/inferno_deal_with_the_devil.typ:77
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Conditions de Victoire"
+
+#. type: text
+#: coops/sentinels.typ:51
+#, no-wrap
+msgid "Defeat all invading armies."
+msgstr "Vaincre toutes les armées des envahisseurs."
+
+#. type: text
+#: coops/sentinels.typ:53 coops/titans_stronghold.typ:60 coops/emerald_island.typ:48 coops/close_to_enemies.typ:56 coops/stand_united.typ:54 clash/bloody_grail.typ:58 clash/chain_link.typ:46 clash/force_of_will.typ:60 clash/arcane_artillery.typ:56 clash/mystical_foreland.typ:49 clash/dragoncurse_castle.typ:55 clash/the_hunt.typ:59 campaigns/castle_greek_gift.typ:72 campaigns/castle_sicilian_dragon.typ:81 campaigns/castle_two_knights_defense.typ:76 campaigns/inferno_devilish_plan.typ:104 campaigns/inferno_steadwicks_fall.typ:113 campaigns/inferno_deal_with_the_devil.typ:81
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Conditions de Défaite"
+
+#. type: text
+#: coops/sentinels.typ:55
+#, no-wrap
+msgid "An undefeated enemy army remains at the end of Round 12."
+msgstr "Une armée ennemie reste invaincue à la fin de la Manche 12."
+
+#. type: text
+#: coops/sentinels.typ:57
+#, no-wrap
+msgid "One of your Towns is captured, or a Main Hero is defeated in a battle (retreat doesn't count)."
+msgstr "Une de vos Villes est capturée, ou un Héros Principal est vaincu en combat (fuir ne compte pas)."
+
+#. type: text
+#: coops/sentinels.typ:59 coops/titans_stronghold.typ:66 coops/emerald_island.typ:52 coops/wandering_dragons.typ:49 coops/close_to_enemies.typ:61 coops/stand_united.typ:58 coops/the_ambushed_accord.typ:50 clash/bloody_grail.typ:66 clash/trial_by_combat.typ:45 clash/astral_run.typ:55 clash/chain_link.typ:50 clash/force_of_will.typ:64 clash/the_fractured_kingdoms.typ:43 clash/arcane_artillery.typ:62 clash/mystical_foreland.typ:53 clash/dragoncurse_castle.typ:60 clash/the_hunt.typ:63 campaigns/castle_greek_gift.typ:81 campaigns/castle_sicilian_dragon.typ:86 campaigns/castle_two_knights_defense.typ:85 campaigns/inferno_devilish_plan.typ:114 campaigns/inferno_steadwicks_fall.typ:120 campaigns/inferno_deal_with_the_devil.typ:88 sections/random_scenario.typ:129
+#, no-wrap
+msgid "Timed Events"
+msgstr "Événements programmés"
+
+#. type: text
+#: coops/sentinels.typ:61 coops/close_to_enemies.typ:77 coops/stand_united.typ:63 clash/astral_run.typ:60 clash/arcane_artillery.typ:69 clash/mystical_foreland.typ:58
+#, no-wrap
+msgid "*6th Round:*"
+msgstr "*6^{e} Manche :*"
+
+#. type: text
+#: coops/sentinels.typ:62 coops/titans_stronghold.typ:69
+#, no-wrap
+msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
+msgstr "Retirez tous les Cubes Noirs des Moulins à Eau, Moulins à Vent et Jardins Mystiques sur le plateau."
+
+#. type: text
+#: coops/sentinels.typ:63 coops/sentinels.typ:66 coops/sentinels.typ:72
+#, no-wrap
+msgid "Spawn an enemy army following the rules outlined below."
+msgstr "Faire apparaître une armée ennemie en suivant les règles ci-dessous."
+
+#. type: text
+#: coops/sentinels.typ:65
+#, no-wrap
+msgid "*7th and 8th Rounds:*"
+msgstr "*Manches 7 et 8 :*"
+
+#. type: text
+#: coops/sentinels.typ:68 clash/mystical_foreland.typ:64 campaigns/inferno_devilish_plan.typ:122
+#, no-wrap
+msgid "*9th Round:*"
+msgstr "*Manche 9 :*"
+
+#. type: text
+#: coops/sentinels.typ:69 clash/mystical_foreland.typ:69 clash/mystical_foreland.typ:77
+#, no-wrap
+msgid "Repeat the Timed Events of Round 6."
+msgstr "Répéter les événements de la Manche 6."
+
+#. type: text
+#: coops/sentinels.typ:71 clash/astral_run.typ:66 clash/mystical_foreland.typ:68 campaigns/inferno_devilish_plan.typ:126 campaigns/inferno_steadwicks_fall.typ:131 campaigns/inferno_deal_with_the_devil.typ:106 sections/random_scenario.typ:137
+#, no-wrap
+msgid "*10th Round:*"
+msgstr "*10^{e} Manche :*"
+
+#. type: text
+#: coops/sentinels.typ:74 coops/titans_stronghold.typ:73 coops/emerald_island.typ:57 coops/wandering_dragons.typ:58 coops/close_to_enemies.typ:84 coops/stand_united.typ:69 coops/the_ambushed_accord.typ:73 clash/bloody_grail.typ:73 clash/trial_by_combat.typ:62 clash/astral_run.typ:72 clash/chain_link.typ:55 clash/force_of_will.typ:72 clash/the_fractured_kingdoms.typ:51 clash/arcane_artillery.typ:72 clash/mystical_foreland.typ:79 clash/dragoncurse_castle.typ:70 clash/the_hunt.typ:68 campaigns/inferno_devilish_plan.typ:135 campaigns/inferno_steadwicks_fall.typ:150 campaigns/inferno_deal_with_the_devil.typ:120 sections/random_scenario.typ:145
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Règles Additionnelles"
+
+#. type: text
+#: coops/sentinels.typ:76
+#, no-wrap
+msgid "Ignore all yellow borders on Starting Tiles."
+msgstr "Ignorez toutes les bordures jaunes des Tuiles de Départ (I)."
+
+#. type: text
+#: coops/sentinels.typ:77
+#, no-wrap
+msgid "Players can trade resources when one of the active player's Heroes Visits a trading post or stands on a Field adjacent to an allied Hero."
+msgstr "Les Joueurs peuvent échanger des ressources si l'un de leurs Héros visite un comptoir ou s'il est adjacent à un Héros allié."
+
+#. type: text
+#: coops/sentinels.typ:78
+#, no-wrap
+msgid "The Hero who defeats an enemy army gains 2~:experience:. The victorious player rolls two Treasure Dice and resolves one of them."
+msgstr "Le Héros qui vainc une armée ennemie gagne 2~:experience:. Le Joueur victorieux lance deux dés de trésor et applique le résultat de son choix."
+
+#. type: text
+#: coops/sentinels.typ:80 coops/titans_stronghold.typ:91 coops/emerald_island.typ:74
+#, no-wrap
+msgid "Additionally, no player can:"
+msgstr "De plus, aucun Joueur :"
+
+#. type: text
+#: coops/sentinels.typ:81 coops/titans_stronghold.typ:92 coops/emerald_island.typ:75
+#, no-wrap
+msgid "Attack other Heroes."
+msgstr "Ne peut attaquer un autre Héros."
+
+#. type: text
+#: coops/sentinels.typ:82 coops/emerald_island.typ:76
+#, no-wrap
+msgid "Capture a Mine or Settlement that is already Flagged."
+msgstr "Ne peut capturer une Mine ou une Enclave déjà Revendiquée."
+
+#. type: text
+#: coops/sentinels.typ:84
+#, no-wrap
+msgid "Enemy Spawning and Movement"
+msgstr "Apparition Ennemie et~Mouvement"
+
+#. type: text
+#: coops/sentinels.typ:86
+#, no-wrap
+msgid "Enemy armies spawn on a random Obelisk Field (use Hero miniatures from Factions not in play)."
+msgstr "Les Armées Ennemies apparaissent sur un Obélisque aléatoire (Utilisez la figurine d'un Héros d'une Faction non jouée)."
+
+#. type: text
+#: coops/sentinels.typ:87
+#, no-wrap
+msgid "Determine which Obelisk Field by rolling 2 Attack Dice. Apply the results as follows (D1/D2), reroll any 0:"
+msgstr "Déterminez l'Obélisque en lançant 2 Dés d'Attaque. Appliquez les résultats comme suit (D1/D2), relancez les 0:"
+
+#. type: text
+#: coops/sentinels.typ:88
+#, no-wrap
+msgid "+1/+1 = North"
+msgstr "+1/+1 = Nord"
+
+#. type: text
+#: coops/sentinels.typ:89
+#, no-wrap
+msgid "+1/−1 = East"
+msgstr "+1/−1 = Est"
+
+#. type: text
+#: coops/sentinels.typ:90
+#, no-wrap
+msgid "−1/+1 = West"
+msgstr "−1/+1 = Ouest"
+
+#. type: text
+#: coops/sentinels.typ:91
+#, no-wrap
+msgid "−1/−1 = South"
+msgstr "−1/−1 = Sud"
+
+#. type: text
+#: coops/sentinels.typ:92
+#, no-wrap
+msgid "For a more balanced distribution, in Rounds 7 and 9, only roll the second Attack Die (D2). For D1, take the opposite result from what was rolled in the previous Round. Rounds 8 and 10 are entirely random."
+msgstr "Pour une distribution plus équilibrée, aux Manches 7 et 9, lancez uniquement le second dé d'attaque (D2). Pour D1, choisissez le résultat opposé à la Manche précédente. Les Manches 8 et 10 sont aléatoires."
+
+#. type: text
+#: coops/sentinels.typ:94
+#, no-wrap
+msgid "If the Tile where an enemy is to spawn hasn't been discovered yet, flip it over and orient it as preferred."
+msgstr "Si la Tuile où apparaît l'ennemi n'a pas été découverte, retournez-la et orientez-la comme vous le souhaitez."
+
+#. type: text
+#: coops/sentinels.typ:95
+#, no-wrap
+msgid "If there is a Hero on the Field where the enemy spawns, a fight starts immediately."
+msgstr "Si un Héros se trouve sur la case d'apparition, un combat commence immédiatement."
+
+#. type: text
+#: coops/sentinels.typ:96
+#, no-wrap
+msgid "Enemy armies have 3~:movement: per Round."
+msgstr "Les Armées Ennemies ont 3~:movement: par Manche."
+
+#. type: text
+#: coops/sentinels.typ:97
+#, no-wrap
+msgid "Enemy armies move at the end of every Round, starting with the Round they spawned."
+msgstr "Les Armées ennemies se déplacent à la fin de chaque Manche, en commençant par la Manche où elles apparaissent."
+
+#. type: text
+#: coops/sentinels.typ:98
+#, no-wrap
+msgid "Enemy armies move as described in the rulebook (p.~33), but instead of capturing, they destroy everything in their path. Place Black Cubes on any Field they pass through, treating those Fields as empty from that point on."
+msgstr "Les Armées Ennemies se déplacent selon les règles (p.~33), mais à la place de capturer, elles détruisent tout sur leur passage. Placez un Cube Noir sur les cases qu'elles visitent, ces cases sont maintenant des cases vides."
+
+#. type: text
+#: coops/sentinels.typ:100
+#, no-wrap
+msgid "If an enemy's movement could go in different directions, the players decide which way they go."
+msgstr "Si un ennemi peut aller dans plusieurs cases, les Joueurs choisissent où il se déplace."
+
+#. type: text
+#: coops/sentinels.typ:102
+#, no-wrap
+msgid "Combat with Enemy Armies"
+msgstr "Combat avec les Armées Ennemies"
+
+#. type: text
+#: coops/sentinels.typ:104
+#, no-wrap
+msgid "Fighting enemy armies over more than one Combat Round does not cost :movement:."
+msgstr "Combattre les Armées Ennemies plus d'un tour de combat ne coûte pas de :movement:."
+
+#. type: text
+#: coops/sentinels.typ:105
+#, no-wrap
+msgid "During a battle with an enemy army, a Hero can retreat whenever a friendly Unit is about to Activate. A retreating Main Hero loses all remaining :movement: and is returned to an allied Town or Settlement of their choice, keeping all remaining Units."
+msgstr "Pendant un combat avec une armée ennemie, un Héros peut fuir à l'activation d'une unité alliée. Un Héros Principal fuyant perd le reste de ses Points de Mouvement et retourne dans une Ville ou une Enclave alliée de son choix en gardant toutes ses unités survivantes."
+
+#. type: text
+#: coops/sentinels.typ:107
+#, no-wrap
+msgid "Retreating Secondary Heroes are removed from the game, but their remaining Units are kept."
+msgstr "Un Héros Secondaire fuyant est retiré du jeu, mais le Joueur conserve les unités survivantes."
+
+#. type: text
+#: coops/sentinels.typ:108
+#, no-wrap
+msgid "Killed enemy Units do not respawn."
+msgstr "Les Unités Ennemies tuées ne réapparaissent pas."
+
+#. type: text
+#: coops/sentinels.typ:110
+#, no-wrap
+msgid "Boss Army"
+msgstr "Armée du Boss"
+
+#. type: text
+#: coops/sentinels.typ:112
+#, no-wrap
+msgid "In Round 10, a Boss Army spawns. It is different from previous armies because it is Reinforced from a fixed pool of Neutral Units (Reinforcement pool = number in brackets in the table below)."
+msgstr "À la Manche 10, une Armée de Boss apparaît. Elle est différente des précédentes car elle est Renforcée par une réserve d'Unités Neutres (Réserve de Renfort = nombre entre parenthèses dans la table)."
+
+#. type: text
+#: coops/sentinels.typ:113
+#, no-wrap
+msgid "At the beginning of the 2nd Combat Round and every following Round, 2 Units Reinforce the remaining army from the shuffled reinforcement pool (up to a maximum of 5 Units) to continue the fight until either the player retreats or every Neutral Unit from the Reinforcement pool is killed. _If the number of enemy Units at the beginning of a Round is 1 or lower, draw up to a total of 4 Units (i.e., there are always 4 or 5 enemy Units on the board after Reinforcing, if available)._"
+msgstr "Au début du 2^{e} Tour de Combat et chaque Tour suivant, 2 Unités Renforcent l'armée restante de la Réserve de Renforts mélangée (maximum 5 Unités) pour continuer le combat jusqu'à la fuite ou la victoire totale du Joueur. _Si le nombre d'Unités ennemies est de 1 ou moins au début d'un Tour de Combat, piochez jusqu'à un total de 4 Unités (il y a toujours 4 ou 5 Unités sur le Plateau après Renfort, si possible)._"
+
+#. type: text
+#: coops/sentinels.typ:114
+#, no-wrap
+msgid "Place the Reinforcing Units on the enemy backline, starting from the left with the lowest Initiative (:unit_ranged: Units first). If necessary, continue on the next line in the same order."
+msgstr "Placez les Renforts sur leur ligne de base, en commençant par la gauche avec l'Initiative la plus basse (Unités :unit_ranged: en premier). Si besoin, continuez sur la ligne suivante dans le même ordre."
+
+#. type: text
+#: coops/sentinels.typ:115
+#, no-wrap
+msgid "When a player retreats, the enemy army draws up to a minimum of 4 Units and takes these as starting Units to the next fight."
+msgstr "Si un Joueur fuit, l'Armée Ennemie pioche jusqu'à un minimum de 4 Unités comme Unités de Départ pour le prochain combat."
+
+#. type: text
+#: coops/sentinels.typ:123
+#, no-wrap
+msgid "Strength of Enemy Armies"
+msgstr "Force de l'Armée Ennemie"
+
+#. type: text
+#: coops/sentinels.typ:126
+#, no-wrap
+msgid "Rounds 6 + 7"
+msgstr "Manches 6 + 7"
+
+#. type: text
+#: coops/sentinels.typ:126
+#, no-wrap
+msgid "Rounds 8 + 9"
+msgstr "Manches 8 + 9"
+
+#. type: text
+#: coops/sentinels.typ:126
+#, no-wrap
+msgid "Round 10"
+msgstr "Manche 10"
+
+#. type: text
+#: coops/sentinels.typ:128 coops/titans_stronghold.typ:106 coops/close_to_enemies.typ:120 coops/the_ambushed_accord.typ:100
+#, no-wrap
+msgid "Easy"
+msgstr "Facile"
+
+#. type: text
+#: coops/sentinels.typ:132 coops/titans_stronghold.typ:106 coops/close_to_enemies.typ:120 coops/the_ambushed_accord.typ:101
+#, no-wrap
+msgid "Normal"
+msgstr "Normal"
+
+#. type: text
+#: coops/sentinels.typ:136 coops/titans_stronghold.typ:106 coops/close_to_enemies.typ:120 coops/the_ambushed_accord.typ:102
+#, no-wrap
+msgid "Hard"
+msgstr "Difficile"
+
+#. type: text
+#: coops/sentinels.typ:140 coops/titans_stronghold.typ:106 coops/close_to_enemies.typ:120 coops/the_ambushed_accord.typ:103
+#, no-wrap
+msgid "Impossible"
+msgstr "Impossible"
+
+#. type: text
+#: coops/sentinels.typ:148
+#, no-wrap
+msgid "Always 1 Unit of Azure Dragons (starting Units of Boss Army). The rest is random."
+msgstr "Toujours 1 Unité de Dragon Azure (Unités de Départ de l'Armée du Boss). Le reste est aléatoire."
