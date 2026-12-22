@@ -156,6 +156,7 @@
 
 #game-table(
   title: [AI Hero Setup],
+  title-gap: 7.2pt,
   height: 12.23cm,
   columns: (15%, 1fr, 1fr, 1fr),
   header: ([Faction], [Units], [AI Deck], [Spells]),
@@ -175,7 +176,7 @@
     [1~×~Magic Arrow \ 1~×~Slow \ 1~×~Sorrow],
 ) <elixir-of-life-ai>
 
-#v(-1.5em)
+#v(9.5pt)
 
 #pagebreak()
 
@@ -219,6 +220,8 @@
     - In addition to the Field reward, gain 1~:valuables:.
   ]
 
+  #next-column(spread: true)
+
   *Continued raids*
 
   If the Necropolis and Inferno Faction Towns have not been captured yet, raiders continue to disrupt your supply lines.
@@ -234,4 +237,6 @@
   #v(1fr)
 
   #picture("art/unicorn.jpg", width: 100%)
+
+  #v(3.2pt)
 ]

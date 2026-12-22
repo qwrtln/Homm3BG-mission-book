@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-22 23:12+0100\n"
 "PO-Revision-Date: 2026-03-23 23:03+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -14,7 +14,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:4
@@ -37,28 +38,8 @@ msgstr "*Autor:* Wololoeren"
 #. type: text
 #: coops/the_ambushed_accord.typ:12
 #, no-wrap
-msgid ""
-"_The war had dragged on far too long. Armies were shattered, lands burned, "
-"and hope had dwindled to barely a whisper. At last, the rival lords agreed to"
-" set aside their grievances and forge an Accord — a fragile peace born of "
-"desperation. \\ Messengers rode beneath white banners, oaths were sworn, and "
-"for the first time in years, the clash of steel gave way to uneasy silence. "
-"Yet peace has its own enemies. \\ As the allied hosts gathered in the valley "
-"of Laren's Cross, dawn broke with the sound of horns — not of welcome, but of"
-" war. \\ Out of the mist, enemy armies struck with deadly precision. Someone "
-"had betrayed the Accord. \\ Now, surrounded and outnumbered, the fate of your"
-" alliance lies in your hands. Stand together — or fall alone._"
-msgstr ""
-"_Wojna trwała zbyt długo. Armie były rozbite, ziemie spalone, a nadzieja "
-"niemal zgasła. Skłóceni lordowie zgodzili się zaniechać sporów i zawrzeć Pakt"
-" — kruchy pokój zrodzony z rozpaczy. \\ Posłańcy jechali pod białymi "
-"sztandarami, złożono przysięgi, i po raz pierwszy od lat szczęk stali ustąpił"
-" miejsca niespokojnej ciszy. Spokój okazał się złudny. \\ Gdy sprzymierzone "
-"wojska zebrały się w dolinie Larens Cross, świt przywitał ich dźwiękiem rogów"
-" — nie powitalnych, lecz wojennych. \\ Z mgły wyłoniły się wrogie armie, "
-"uderzając z zabójczą precyzją. Ktoś zdradził Pakt. \\ Teraz, w otoczeniu "
-"przeważających sił, los waszego sojuszu spoczywa w waszych rękach. Wasza siła"
-" w jedności — rozłam was zgubi._"
+msgid "_The war had dragged on far too long. Armies were shattered, lands burned, and hope had dwindled to barely a whisper. At last, the rival lords agreed to set aside their grievances and forge an Accord — a fragile peace born of desperation. \\ Messengers rode beneath white banners, oaths were sworn, and for the first time in years, the clash of steel gave way to uneasy silence. Yet peace has its own enemies. \\ As the allied hosts gathered in the valley of Laren's Cross, dawn broke with the sound of horns — not of welcome, but of war. \\ Out of the mist, enemy armies struck with deadly precision. Someone had betrayed the Accord. \\ Now, surrounded and outnumbered, the fate of your alliance lies in your hands. Stand together — or fall alone._"
+msgstr "_Wojna trwała zbyt długo. Armie były rozbite, ziemie spalone, a nadzieja niemal zgasła. Skłóceni lordowie zgodzili się zaniechać sporów i zawrzeć Pakt — kruchy pokój zrodzony z rozpaczy. \\ Posłańcy jechali pod białymi sztandarami, złożono przysięgi, i po raz pierwszy od lat szczęk stali ustąpił miejsca niespokojnej ciszy. Spokój okazał się złudny. \\ Gdy sprzymierzone wojska zebrały się w dolinie Larens Cross, świt przywitał ich dźwiękiem rogów — nie powitalnych, lecz wojennych. \\ Z mgły wyłoniły się wrogie armie, uderzając z zabójczą precyzją. Ktoś zdradził Pakt. \\ Teraz, w otoczeniu przeważających sił, los waszego sojuszu spoczywa w waszych rękach. Wasza siła w jedności — rozłam was zgubi._"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:17
@@ -94,8 +75,7 @@ msgstr "*Zasoby Początkowe:* 2~:gold:, 3~:building_materials:, 1~:valuables:"
 #: coops/the_ambushed_accord.typ:27
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
-msgstr ""
-"*Początkowy Przychód:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
+msgstr "*Początkowy Przychód:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:29
@@ -124,12 +104,8 @@ msgstr "*Budynki Początkowe:* Ratusz"
 #. type: text
 #: coops/the_ambushed_accord.typ:36
 #, no-wrap
-msgid ""
-"*Map Tile Pool:* Every player takes 2 random Far (II--III) Map Tiles and 2 "
-"random Near (IV--V) Map Tiles."
-msgstr ""
-"*Pula Kafelków Mapy:* Każdy gracz losuje 2 Dalekie (II--III) i 2 Bliskie (IV"
-"--V) Kafelki Mapy."
+msgid "*Map Tile Pool:* Every player takes 2 random Far (II--III) Map Tiles and 2 random Near (IV--V) Map Tiles."
+msgstr "*Pula Kafelków Mapy:* Każdy gracz losuje 2 Dalekie (II--III) i 2 Bliskie (IV--V) Kafelki Mapy."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:38
@@ -146,12 +122,8 @@ msgstr "Przygotowanie Mapy"
 #. type: text
 #: coops/the_ambushed_accord.typ:42
 #, no-wrap
-msgid ""
-"Take the following Map Tiles and arrange them as shown in the Scenario map "
-"layout (_P_ stands for the number of players):"
-msgstr ""
-"Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza "
-"(_G_ oznacza liczbę graczy):"
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza (_G_ oznacza liczbę graczy):"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:43
@@ -192,14 +164,8 @@ msgstr "*2. Runda:*"
 #. type: text
 #: coops/the_ambushed_accord.typ:53
 #, no-wrap
-msgid ""
-"Build either :building_special_tent: or #glyph(\"building_special_gears\", "
-"size: 12pt) for free, ignoring any prerequisite buildings. Prerequisite "
-"buildings are not granted and must be built separately to use their effects."
-msgstr ""
-"Zbuduj :building_special_tent: albo #glyph(\"building_special_gears\", size: "
-"12pt) za darmo, ignorując wymagane budynki. Wymagane budynki muszą być "
-"zbudowane osobno, aby korzystać z ich efektów."
+msgid "Build either :building_special_tent: or :building_special_gears-12: for free, ignoring any prerequisite buildings. Prerequisite buildings are not granted and must be built separately to use their effects."
+msgstr "Zbuduj :building_special_tent: albo :building_special_gears-12: za darmo, ignorując wymagane budynki. Wymagane budynki muszą być zbudowane osobno, aby korzystać z ich efektów."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:56
@@ -276,33 +242,20 @@ msgstr "WYMUSZONE WALKI"
 #. type: text
 #: coops/the_ambushed_accord.typ:77
 #, no-wrap
-msgid ""
-"For games with 1--3 players, only one player needs to fight each Timed Event "
-"Fight. The players may decide which eligible player will fight."
-msgstr ""
-"W grach na 1--3 graczy tylko jeden gracz musi stoczyć każdą Wymuszoną Walkę. "
-"Gracze mogą zdecydować, który uprawniony gracz będzie walczył."
+msgid "For games with 1--3 players, only one player needs to fight each Timed Event Fight. The players may decide which eligible player will fight."
+msgstr "W grach na 1--3 graczy tylko jeden gracz musi stoczyć każdą Wymuszoną Walkę. Gracze mogą zdecydować, który uprawniony gracz będzie walczył."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:78
 #, no-wrap
-msgid ""
-"For games with 4 or more players, *two players* must each fight a Timed Event"
-" Fight when the event occurs."
-msgstr ""
-"W grach na 4 lub więcej graczami *dwóch graczy* musi stoczyć każdą Wymuszoną "
-"Walkę."
+msgid "For games with 4 or more players, *two players* must each fight a Timed Event Fight when the event occurs."
+msgstr "W grach na 4 lub więcej graczami *dwóch graczy* musi stoczyć każdą Wymuszoną Walkę."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:79
 #, no-wrap
-msgid ""
-"Players are not eligible to fight a Timed Event Fight if they have already "
-"won more Timed Event Fights than another player, or if they have no Units."
-msgstr ""
-"Gracz nie jest uprawniony do stoczenia Wymuszonej Walki, jeśli wygrał już "
-"więcej Wymuszonych Walk niż jakikolwiek inny gracz lub jeśli nie ma "
-"Jednostek."
+msgid "Players are not eligible to fight a Timed Event Fight if they have already won more Timed Event Fights than another player, or if they have no Units."
+msgstr "Gracz nie jest uprawniony do stoczenia Wymuszonej Walki, jeśli wygrał już więcej Wymuszonych Walk niż jakikolwiek inny gracz lub jeśli nie ma Jednostek."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:80
@@ -313,14 +266,8 @@ msgstr "Wygranie Wymuszonej Walki daje :morale_positive:."
 #. type: text
 #: coops/the_ambushed_accord.typ:81
 #, no-wrap
-msgid ""
-"If a player is defeated in a Timed Event Fight, their Hero is sent back to "
-"their Town with no Units. The remaining Units must be defeated by another "
-"player. If no player is eligible to fight, players lose the Scenario."
-msgstr ""
-"Jeśli gracz zostanie pokonany w Wymuszonej Walce, jego Bohater wraca do "
-"Miasta bez Jednostek. Pozostałe Jednostki musi pokonać inny gracz. Jeśli "
-"żaden gracz nie jest uprawniony do walki, gracze przegrywają Scenariusz."
+msgid "If a player is defeated in a Timed Event Fight, their Hero is sent back to their Town with no Units. The remaining Units must be defeated by another player. If no player is eligible to fight, players lose the Scenario."
+msgstr "Jeśli gracz zostanie pokonany w Wymuszonej Walce, jego Bohater wraca do Miasta bez Jednostek. Pozostałe Jednostki musi pokonać inny gracz. Jeśli żaden gracz nie jest uprawniony do walki, gracze przegrywają Scenariusz."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:83
@@ -331,159 +278,131 @@ msgstr "POZOSTAŁE ZASADY"
 #. type: text
 #: coops/the_ambushed_accord.typ:85
 #, no-wrap
-msgid ""
-"Collaboratively pay _P_~×~5~:gold:, _P_~×~3~:building_materials: and "
-"_P_~×~:valuables: to reveal the Center Map Tile (_P_ stands for the number of"
-" players), e.g., 4 players must pay 20~:gold:, 12~:building_materials:, and "
-"4~:valuables:."
-msgstr ""
-"Wspólnie zapłaćcie _G_~×~5~:gold:, _G_~×~3~:building_materials: i "
-"_G_~×~:valuables:, aby odkryć Centralny Kafelek Mapy (_G_ oznacza liczbę "
-"graczy), np. 4 graczy musi zapłacić 20~:gold:, 12~:building_materials: i "
-"4~:valuables:."
+msgid "Collaboratively pay _P_~×~5~:gold:, _P_~×~3~:building_materials: and _P_~×~:valuables: to reveal the Center Map Tile (_P_ stands for the number of players), e.g., 4 players must pay 20~:gold:, 12~:building_materials:, and 4~:valuables:."
+msgstr "Wspólnie zapłaćcie _G_~×~5~:gold:, _G_~×~3~:building_materials: i _G_~×~:valuables:, aby odkryć Centralny Kafelek Mapy (_G_ oznacza liczbę graczy), np. 4 graczy musi zapłacić 20~:gold:, 12~:building_materials: i 4~:valuables:."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:86
 #, no-wrap
-msgid ""
-"At the end of every Astrologers Round, players must decide which player gets "
-"a free :morale_positive:."
-msgstr ""
-"Na końcu każdej Rundy Astrologów gracze decydują, który gracz otrzymuje "
-":morale_positive:."
+msgid "At the end of every Astrologers Round, players must decide which player gets a free :morale_positive:."
+msgstr "Na końcu każdej Rundy Astrologów gracze decydują, który gracz otrzymuje :morale_positive:."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:89
 #, no-wrap
-msgid ""
-"Players may exchange Artifacts and Spells from their hands, as well as Units "
-"and Resources, if their Main Heroes are standing on adjacent Fields or if "
-"both Heroes are in their own Towns or on an Obelisk."
-msgstr ""
-"Gracze mogą wymieniać Artefakty i Zaklęcia z ręki, a także Jednostki i "
-"Zasoby, jeśli ich Bohaterowie Główni stoją na sąsiednich Polach lub jeśli "
-"obaj Bohaterowie są we własnych Miastach albo na Obeliskach."
+msgid "Players may exchange Artifacts and Spells from their hands, as well as Units and Resources, if their Main Heroes are standing on adjacent Fields or if both Heroes are in their own Towns or on an Obelisk."
+msgstr "Gracze mogą wymieniać Artefakty i Zaklęcia z ręki, a także Jednostki i Zasoby, jeśli ich Bohaterowie Główni stoją na sąsiednich Polach lub jeśli obaj Bohaterowie są we własnych Miastach albo na Obeliskach."
 
 #. type: text
 #: coops/the_ambushed_accord.typ:90
 #, no-wrap
-msgid ""
-"Once a player defeats the Level VII Neutral Army, their Heroes are removed "
-"from the Map. They are no longer eligible to fight Timed Event Fights."
-msgstr ""
-"Gdy gracz pokona Neutralną Armię VII Poziomu, jego Bohaterowie zostają "
-"usunięci z Mapy. Nie są już uprawnieni do staczania Wymuszonych Walk."
+msgid "Once a player defeats the Level VII Neutral Army, their Heroes are removed from the Map. They are no longer eligible to fight Timed Event Fights."
+msgstr "Gdy gracz pokona Neutralną Armię VII Poziomu, jego Bohaterowie zostają usunięci z Mapy. Nie są już uprawnieni do staczania Wymuszonych Walk."
 
 #. type: text
-#: coops/the_ambushed_accord.typ:94
+#: coops/the_ambushed_accord.typ:96
 #, no-wrap
 msgid "Difficulty Settings"
 msgstr "Zasady Poziomów Trudności"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:98
+#: coops/the_ambushed_accord.typ:101
 #, no-wrap
 msgid "Difficulty"
 msgstr "Poziom Trudności"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:98
+#: coops/the_ambushed_accord.typ:101
 #, no-wrap
 msgid "Changes to #box[Timed] Event Fights"
 msgstr "Zmiany w Wymuszonych Walkach"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:100
+#: coops/the_ambushed_accord.typ:104
 #, no-wrap
 msgid "Easy"
 msgstr "Łatwy"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:100
+#: coops/the_ambushed_accord.typ:104
 #, no-wrap
 msgid "Remove a Unit from every Timed Event Fight."
 msgstr "Usuń jedną #box[Jednostkę] z~każdej #box[Wymuszonej] Walki."
 
 #. type: text
-#: coops/the_ambushed_accord.typ:101
+#: coops/the_ambushed_accord.typ:105
 #, no-wrap
 msgid "Normal"
 msgstr "Normalny"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:101
+#: coops/the_ambushed_accord.typ:105
 #, no-wrap
 msgid "No Change"
 msgstr "Bez zmian"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:102
+#: coops/the_ambushed_accord.typ:106
 #, no-wrap
 msgid "Hard"
 msgstr "Trudny"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:102
+#: coops/the_ambushed_accord.typ:106
 #, no-wrap
-msgid ""
-"Add an Initiative Stack Token#mark to a #box[random] Unit of the fights on "
-"Rounds 4, 7 and 9."
-msgstr ""
-"Dodaj Żeton Ulepszenia Inicjatywy#mark losowej Jednostce w walkach w Rundach "
-"4., 7. i 9."
+msgid "Add an Initiative Stack Token#mark to a #box[random] Unit of the fights on Rounds 4, 7 and 9."
+msgstr "Dodaj Żeton Ulepszenia Inicjatywy#mark losowej Jednostce w walkach w Rundach 4., 7. i 9."
 
 #. type: text
-#: coops/the_ambushed_accord.typ:103
+#: coops/the_ambushed_accord.typ:107
 #, no-wrap
 msgid "Impossible"
 msgstr "Niemożliwy"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:103
+#: coops/the_ambushed_accord.typ:107
 #, no-wrap
 msgid "Add two random Stack Tokens#mark to two Units in all fights."
-msgstr ""
-"Dodaj dwa losowe Żetony Ulepszonych Jednostek#mark dwóm Jednostkom we "
-"wszystkich walkach."
+msgstr "Dodaj dwa losowe Żetony Ulepszonych Jednostek#mark dwóm Jednostkom we wszystkich walkach."
 
 #. type: text
-#: coops/the_ambushed_accord.typ:106
+#: coops/the_ambushed_accord.typ:110
 #, no-wrap
 msgid "See Naval-Battles Mission Book for details."
 msgstr "Zob. Księgę Misji rozszerzenia Bitwy Morskie."
 
 #. type: text
-#: coops/the_ambushed_accord.typ:110
+#: coops/the_ambushed_accord.typ:114
 #, no-wrap
 msgid "P1"
 msgstr "G1"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:111
+#: coops/the_ambushed_accord.typ:115
 #, no-wrap
 msgid "P2"
 msgstr "G2"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:112
+#: coops/the_ambushed_accord.typ:116
 #, no-wrap
 msgid "P3"
 msgstr "G3"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:113
+#: coops/the_ambushed_accord.typ:117
 #, no-wrap
 msgid "P4"
 msgstr "G4"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:114
+#: coops/the_ambushed_accord.typ:118
 #, no-wrap
 msgid "P5"
 msgstr "G5"
 
 #. type: text
-#: coops/the_ambushed_accord.typ:115
+#: coops/the_ambushed_accord.typ:119
 #, no-wrap
 msgid "P6"
 msgstr "G6"

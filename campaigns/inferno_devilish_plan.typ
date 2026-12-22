@@ -57,7 +57,7 @@
     - A "Few" Elves
     - Neutral Army at the same Level as your Hero#footnote[See page 35, "Field Difficulty Level Table" in the Core Rulebook, for further details on the number of Neutral Units you have to draw for this Neutral Army.]
   - *AI Deck:*
-    - 1 × Might #glyph("might", size: 12pt) Card
+    - 1 × Might :might-12: Card
     - 2 × Magic :magic: Card
     - 1 × Skill :skill: Card
   - *Spells:*

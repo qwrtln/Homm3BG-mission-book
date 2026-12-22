@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/castle_sicilian_dragon.typ:4
 #, no-wrap
 msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Kampan Hradu − Dámský Gambit"
+msgstr "Kampan \"Hradu\" − Dámský Gambit"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:5
@@ -292,7 +292,7 @@ msgstr "*1. Kolo:*"
 #: campaigns/castle_sicilian_dragon.typ:89
 #, no-wrap
 msgid "Read \"Into the Badlands\" section"
-msgstr "Přečtěte sekci Do Pustiny"
+msgstr "Přečtěte sekci \"Do Pustiny\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:91
@@ -304,7 +304,7 @@ msgstr "*Při navštívení prvního Obelisku:*"
 #: campaigns/castle_sicilian_dragon.typ:92
 #, no-wrap
 msgid "Read \"The First Relic\" section"
-msgstr "Přečtěte sekci První Relikvie"
+msgstr "Přečtěte sekci \"První Relikvie\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:94
@@ -316,7 +316,7 @@ msgstr "*Při navštívení druhého Obelisku:*"
 #: campaigns/castle_sicilian_dragon.typ:95
 #, no-wrap
 msgid "Read \"Showdown\" section"
-msgstr "Přečtěte sekci Zúčtování"
+msgstr "Přečtěte sekci \"Zúčtování\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:97
@@ -328,7 +328,7 @@ msgstr "*Jakmile dokončíte Scénář:*"
 #: campaigns/castle_sicilian_dragon.typ:98
 #, no-wrap
 msgid "Read \"The Escape\" section"
-msgstr "Přečtěte sekci Útěk"
+msgstr "Přečtěte sekci \"Útěk\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:100
@@ -406,25 +406,25 @@ msgstr "Catherine zkřížila ruce a opřela se o sedlový roh, když se rozhlí
 #: campaigns/castle_sicilian_dragon.typ:130
 #, no-wrap
 msgid "Rion pulled up next to her as he finished gulping the last contents of a water pouch. He wiped the dribble and sweat from his face before saying anything. \"Not the best place to do any fighting. Besides the poor conditions, I've heard the locals are known for their particular… ferocity.\""
-msgstr "Rion se zastavil vedle ní, když dopil poslední obsah vaku s vodou. Než něco řekl, otřel si z tváře kapky potu. Tohle není nejlepší místo na boj.Kromě špatných podmínek jsem slyšel, že místní obyvatelé jsou známí svou zvláštní... krutostí."
+msgstr "Rion se zastavil vedle ní, když dopil poslední obsah vaku s vodou. Než něco řekl, otřel si z tváře kapky potu. \"Tohle není nejlepší místo na boj.Kromě špatných podmínek jsem slyšel, že místní obyvatelé jsou známí svou zvláštní... krutostí.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:135
 #, no-wrap
 msgid "\"Well then, we'll just have to bring them to heel,\" Catherine replied coldly. The truth was she was more worried about that possibility than she let on, but she had to maintain her composure to protect the image of her strength."
-msgstr "No, tak je prostě budeme muset dostat na lopatky, odpověděla Catherine chladně.Pravdou bylo, že se této možnosti obávala víc, než dávala najevo, ale musela zachovat klid, aby ochránila obraz své síly."
+msgstr "\"No, tak je prostě budeme muset dostat na lopatky,\" odpověděla Catherine chladně.Pravdou bylo, že se této možnosti obávala víc, než dávala najevo, ale musela zachovat klid, aby ochránila obraz své síly."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:138
 #, no-wrap
 msgid "\"You think they'll fight for us?\" Rion asked with a raised eyebrow."
-msgstr "Myslíš, že za nás budou bojovat? Zeptal se Rion se zdviženým obočím."
+msgstr "\"Myslíš, že za nás budou bojovat?\" Zeptal se Rion se zdviženým obočím."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:140
 #, no-wrap
 msgid "Catherine tightly gripped a heavy sack of coin by her side and heaved it into her lap so the contents jingled like tiny bells to emphasize her point. \"I think generous arrangements can be made. For the rest, the sword will do.\""
-msgstr "Catherine zdůraznila svůj názor tak, že pevně sevřela těžký měšec s mincemi vedle sebe a ztěžka si ho položila do klína, takže obsah zacinkal jako drobné zvonky. Myslím, že lze učinit velkorysá opatření. Pro zbytek postačí meč."
+msgstr "Catherine zdůraznila svůj názor tak, že pevně sevřela těžký měšec s mincemi vedle sebe a ztěžka si ho položila do klína, takže obsah zacinkal jako drobné zvonky. \"Myslím, že lze učinit velkorysá opatření. Pro zbytek postačí meč.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:144
@@ -448,25 +448,25 @@ msgstr "Mág se pomalu přiblížil, sundal si rukavici a kůží se dotkl stran
 #: campaigns/castle_sicilian_dragon.typ:154
 #, no-wrap
 msgid "After a moment, he turned to Catherine. \"It's a transport beacon,\" he said. \"Like a monolith, but with a shorter range. At least… it was. It's damaged, and where the magic in the runes should be strong, even glowing, they're dark, and any power is long decayed.\""
-msgstr "Po chvíli se obrátil ke Catherine. Je to transportní maják, řekl. Jako monolit, ale s kratším dosahem.Alespoň... byl. Je poškozený, a tam, kde by magie v runách měla být silná, dokonce zářivá, je temná a veškerá síla je dávno rozpadlá."
+msgstr "Po chvíli se obrátil ke Catherine. \"Je to transportní maják,\" řekl. \"Jako monolit, ale s kratším dosahem.Alespoň... byl. Je poškozený, a tam, kde by magie v runách měla být silná, dokonce zářivá, je temná a veškerá síla je dávno rozpadlá.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:160
 #, no-wrap
 msgid "Catherine dismounted and slowly inspected the area before saying anything. \"Some of the damage is recent. I can still feel residual heat; the Archangels were here.\""
-msgstr "Catherine sesedla z koně a pomalu si prohlédla okolí, než něco řekla. Některé z těch škod jsou nedávné. Stále cítím zbytkové teplo, byli tu Archandělé."
+msgstr "Catherine sesedla z koně a pomalu si prohlédla okolí, než něco řekla. \"Některé z těch škod jsou nedávné. Stále cítím zbytkové teplo, byli tu Archandělé.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:164
 #, no-wrap
 msgid "\"How can you be sure? Surely, some would have found us by now and notified us of their progress.\""
-msgstr "Jak si můžeš být jistý? Někdo by nás už určitě našel a informoval nás o jejich postupu."
+msgstr "\"Jak si můžeš být jistý? Někdo by nás už určitě našel a informoval nás o jejich postupu.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:166
 #, no-wrap
 msgid "\"They've never let me down,\" Catherine grunted. \"Come, let's see if other such beacons exist.\""
-msgstr "Nikdy mě nezklamali, zavrčela Catherine.Pojďme se podívat, jestli existují další takové majáky."
+msgstr "\"Nikdy mě nezklamali,\" zavrčela Catherine.\"Pojďme se podívat, jestli existují další takové majáky.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:169
@@ -496,13 +496,13 @@ msgstr "Catherine se rychle přiblížila, zvedla pěst do vzduchu, aby pozdravi
 #: campaigns/castle_sicilian_dragon.typ:178
 #, no-wrap
 msgid "\"Queen Catherine, you've saved us the trouble of finding you,\" the lead angel said in his deep voice. He gestured to the Obelisk with an open palm as the sounds of battle finally died. \"The foes meant to keep us from these structures by destroying them. We barely managed to intercept them in time to preserve this one.\""
-msgstr "Královno Catherine, ušetřila jste nám práci s vaším hledáním, řekl hlavní Archanděl svým hlubokým hlasem.Otevřenou dlaní ukázal na Obelisk, když zvuky bitvy konečně utichly. Nepřátelé nám chtěli zabránit v přístupu k těmto stavbám tím, že je zničí. Sotva se nám je podařilo zachytit včas, abychom zachovali tento Obelisk."
+msgstr "\"Královno Catherine, ušetřila jste nám práci s vaším hledáním,\" řekl hlavní Archanděl svým hlubokým hlasem.Otevřenou dlaní ukázal na Obelisk, když zvuky bitvy konečně utichly. \"Nepřátelé nám chtěli zabránit v přístupu k těmto stavbám tím, že je zničí. Sotva se nám je podařilo zachytit včas, abychom zachovali tento Obelisk.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:183
 #, no-wrap
 msgid "Rion trotted past them as they spoke, intent on inspecting the intact Obelisk. As before, he began to place his hand on the cold stone, but recoiled before making contact. \"It's active!\" he said excitedly. \"This may be the break we need. With luck, this will take us directly to the enemy stronghold.\""
-msgstr "Rion klusal kolem nich, zatímco mluvili, a chtěl si prohlédnout neporušený Obelisk. Stejně jako předtím začal pokládat ruku na chladný kámen, ale než se ho dotkl, ucouvl. Je aktivní! řekl vzrušeně. Tohle je možná ten zlom, který potřebujeme.S trochou štěstí nás to zavede přímo k nepřátelské pevnosti."
+msgstr "Rion klusal kolem nich, zatímco mluvili, a chtěl si prohlédnout neporušený Obelisk. Stejně jako předtím začal pokládat ruku na chladný kámen, ale než se ho dotkl, ucouvl. \"Je aktivní!\" řekl vzrušeně. \"Tohle je možná ten zlom, který potřebujeme.S trochou štěstí nás to zavede přímo k nepřátelské pevnosti.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:189
@@ -550,31 +550,31 @@ msgstr "Catherine se otočila a pozorovala bojiště shora. Účet u řezníka b
 #: campaigns/castle_sicilian_dragon.typ:210
 #, no-wrap
 msgid "\"It's done,\" Rion said through panting breaths."
-msgstr "Je dokonáno, řekl Rion a přerývaně dýchal."
+msgstr "\"Je dokonáno,\" řekl Rion a přerývaně dýchal."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:212
 #, no-wrap
 msgid "\"No. The necromancer lives, and he flees north.\""
-msgstr "Není. Nekromant žije a utíká na sever."
+msgstr "\"Není.\" \"Nekromant žije a utíká na sever.\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:215
 #, no-wrap
 msgid "\"But… our forces. The Archangels are too few to continue; what hope do we have?\""
-msgstr "Ale... naše síly. Archandělů je příliš málo na to, aby mohli pokračovat; jakou máme naději?"
+msgstr "\"Ale... naše síly. Archandělů je příliš málo na to, aby mohli pokračovat; jakou máme naději?\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:218
 #, no-wrap
 msgid "\"There is always hope, my friend. We'll use this castle as a base to resupply, and then we need to give chase before the fiend regains his strength. Steadwick will never be safe otherwise!\""
-msgstr "Naděje umírá poslední, příteli. Použijeme tento hrad jako základnu pro doplnění zásob a pak se musíme dát do pronásledování, než se ďáblovi vrátí síla. Jinak nebude Steadwick nikdy v bezpečí!"
+msgstr "\"Naděje umírá poslední, příteli. Použijeme tento hrad jako základnu pro doplnění zásob a pak se musíme dát do pronásledování, než se ďáblovi vrátí síla. Jinak nebude Steadwick nikdy v bezpečí!\""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:222
 #, no-wrap
 msgid "\"This is foolish,\" Rion sighed. \"We don't need to fight this hard; Vhidhax is not your father, Catherine…\""
-msgstr "To je bláznovství, povzdechl si Rion.Nemusíme tak tvrdě bojovat, Vhidhax není tvůj otec, Catherine..."
+msgstr "\"To je bláznovství,\" povzdechl si Rion.Nemusíme tak tvrdě bojovat, Vhidhax není tvůj otec, Catherine..."
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:224

@@ -57,7 +57,7 @@
 
   At the end of the 12th Round, if the Dragon Utopia is not flagged by any player, all players lose the Scenario.
 
-  #align(center, picture("art/prayer.png", width: 55%, opacity: 20%))
+  #align(center, picture("art/prayer.png", width: per-language(55%, de: 45%, fr: 45%), opacity: 20%))
 
   == Timed Events
 
@@ -90,10 +90,10 @@
 
   #game-table(
     narrow: true,
-    height: 8.15cm,
+    height: per-language(8.15cm, pl: 7.68cm),
     columns: (24%, 66%),
     title-cell: [Arcane Artillery],
-    heights: 1.8cm,
+    heights: per-language(1.8cm, pl: (1.4cm, 1.8cm, 1.8cm)),
     [1 Spike], [:activation-yellow: Deal 1~:damage-yellow: to \ the target Unit.],
     [2 Spikes],
       [:ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat.],

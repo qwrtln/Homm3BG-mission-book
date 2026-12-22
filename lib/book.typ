@@ -61,7 +61,7 @@
 )
 #let tier-glyphs = ("bronze", "silver", "golden", "azure")
 
-// A glyph in a size other than the usual one: #glyph("might", size: 12pt)
+// A number behind the name gives a glyph another size, in points:  :might-12:
 #let glyph-size = state("glyph-size", 10pt)
 #let glyph(name, size: auto) = {
   if name == "hp" { return box(baseline: 20%, image("/assets/images/hp.png", height: 15pt, alt: name)) }
@@ -70,6 +70,8 @@
     // This file is a whole page with the arrows in the middle of it.
     return box(baseline: 15%, width: 23pt, height: 10pt, clip: true, place(dx: -0.1pt, dy: -11pt, image("/assets/glyphs/arrows_gray.svg", height: 32.8pt, alt: name)))
   }
+  let sized = name.match(regex("^(.+)-(\\d+)$"))
+  if sized != none { return glyph(sized.captures.at(0), size: float(sized.captures.at(1)) * 1pt) }
   let plain-name = name.trim("-yellow", at: end).trim("-red", at: end)
   let drop = if plain-name in glyphs-on-the-line { 0% } else if name in tier-glyphs { if size == 20pt { 28% } else { 10% } } else { 15% }
   // The box is lower than the picture, so that a glyph does not push its line down.
@@ -160,7 +162,7 @@
 //   #map("sentinels.png", width: 8.4cm, at: (15cm, 20cm))
 // caption-x: where the middle of the caption is, if not below the middle of the map.
 // Labels go in brackets after it, see #label.
-#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, caption-x: 50%, ..labels) = {
+#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, caption-x: 50%, shift: 0pt, ..labels) = {
   let picture = image("/assets/maps/" + name, width: 100%)
   let drawing = context block(
     width: width, breakable: false,
@@ -170,7 +172,7 @@
   )
   let title = text(font: font-for(caption-size), size: caption-size, weight: "bold", caption)
   if at == none {
-    align(center, if caption == none { drawing } else { stack(spacing: 0.6em, drawing, align(center, title)) })
+    align(center, if caption == none { move(dx: shift, drawing) } else { stack(spacing: 0.6em, move(dx: shift, drawing), align(center, title)) })
   } else {
     // The caption hangs below the map, so that `at` is the middle of the map itself.
     on-page(x: at.at(0), y: at.at(1), {
@@ -246,13 +248,13 @@
 #let banner(kicker, title, icon, lines: 1, rating: none, shift: 0pt, outline-level: 2) = {
   let height = if lines == 1 { 122.4pt } else { 159pt }
   let display = text.with(font: display-font, weight: "bold", fill: antique-white, hyphenate: false)
-  block(width: 100%, height: (if lines == 1 { 101.8pt } else { 120pt }) - (if kicker == none { 7.8pt } else { 0pt }), below: 0pt, {
+  block(width: 100%, height: (if lines == 1 { 101.8pt } else { 134.5pt }) - (if kicker == none { 7.8pt } else { 0pt }), below: 0pt, {
     // Chapters have their banner a little further to the left, and their title lower.
     let edge = if kicker == none { -3.9pt } else { 0pt }
     place(top + left, dx: edge - 10.1pt, dy: -36pt, image("/assets/layout/section_heading.png", width: 538.3pt, height: height, fit: "stretch"))
     place(top + left, dx: edge + 34.7pt, dy: -36pt, box(width: 68.9pt, height: height, align(center + horizon, picture(icon, width: 68.9pt))))
-    place(top + left, dx: edge + 90pt + shift + if kicker == none { -1pt } else { 1pt }, dy: if kicker == none { -33.9pt } else { -38pt }, box(width: 408pt, height: height, align(center + horizon, {
-      set par(justify: false, leading: 0pt, spacing: 0pt)
+    place(top + left, dx: edge + 90pt + shift + if kicker == none { -1pt } else { 1pt } + if lines == 2 { 3pt }, dy: if kicker == none { -33.9pt } else if lines == 2 { -41pt } else { -38pt }, box(width: 408pt, height: height, align(center + horizon, {
+      set par(justify: false, leading: 4.2pt, spacing: 0pt)
       if kicker != none {
         block(display(size: 10.9pt, tracking: 0.2em, spacing: 160%, upper(kicker)))
         v(3.7pt)
@@ -300,14 +302,16 @@
     block(above: 0pt, below: 0pt, height: parts * 0.00001fr, sticky: true)
   }
 }
-#let stretching-heading(above, below, body) = {
-  v(above, weak: true)
+#let stretching-heading(above, below, body) = context {
+  // In text set closer, the space around headings shrinks as well.
+  let share = calc.min(1, par.spacing / gap)
+  v(above * share, weak: true)
   // From here on everything moves to the next column together with the heading.
   block(above: 0pt, below: 0pt, height: 0pt, sticky: true)
   stretch(5)
   block(above: 0pt, below: 0pt, sticky: true, body)
   stretch(1)
-  v(below, weak: true)
+  v(below * share, weak: true)
 }
 
 // Two columns of the same height, for text with something below it on the same page.
@@ -579,6 +583,25 @@
 }
 
 // ---------------------------------------------------------------- The page
+// A value that differs between languages. Languages that are not named get the first one:
+//   #v(per-language(0pt, pl: -0.5em))
+#let per-language(usual, ..others) = others.named().at(language, default: usual)
+
+// Sets the text of a Scenario closer together in some languages, so that a longer translation
+// takes as many pages as the English text. Goes near the top of the file; 80% means that all
+// spaces between paragraphs, list items and headings have 80% of their usual height:
+//   #show: closer.with(pl: 80%, fr: 90%)
+#let closer(..shares, body) = {
+  let share = float(sys.inputs.at("closer", default: per-language(100%, ..shares) / 100%))
+  if share == 1 { return body }
+  set par(spacing: gap * share)
+  set block(spacing: gap * share)
+  set list(spacing: gap * share)
+  set enum(spacing: gap * share)
+  set terms(spacing: gap * share)
+  body
+}
+
 // Adds the next chapter to the book, on a new page: #add("clash/bloody_grail")
 #let add(file) = {
   pagebreak(weak: true)
@@ -654,7 +677,7 @@
   )
   show heading.where(level: 3): it => context stretching-heading(
     19.75pt, 7.7pt,
-    text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body })),
+    pad(right: -3pt, text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body }))),
   )
   // The body font has no letters that are both bold and slanted; its smaller sister has them.
   let slanted = if language == "ru" { display-font } else { "Latin Modern Roman" }
@@ -666,6 +689,14 @@
     let number = it.text.slice(0, -2)
     number + super(typographic: false, size: 8pt, baseline: -4.3pt, it.text.slice(-2))
   }
+  // French ordinals: 1er and 6e.
+  show: body => if language == "fr" {
+    show regex("\\b\\d+(er|e)\\b"): it => {
+      let ending = it.text.find(regex("(er|e)$"))
+      it.text.trim(ending, at: end) + super(typographic: false, size: 8pt, baseline: -4.3pt, ending)
+    }
+    body
+  } else { body }
   // French puts a space before these marks and inside its quotes.
   show: body => if language == "fr" {
     show regex("[\\p{L}\\d)\\]] ?[:;!?](\\s|$)"): it => {

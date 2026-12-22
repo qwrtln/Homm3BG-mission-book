@@ -28,5 +28,5 @@
 
   #v(1fr)
 
-  #align(center, scale(x: -100%, picture("art/unicorn.png", width: 110%, opacity: 20%)))
+  #move(dx: 12pt, dy: -3pt, align(center, scale(x: -100%, picture("art/unicorn.png", width: 110%, opacity: 20%))))
 ]

@@ -6,6 +6,8 @@
   image: "images/pathfinding.png",
 ) <mystical-foreland>
 
+#show: closer.with(pl: 80%, fr: 95%)
+
 // This page has one line more than others.
 #pad(bottom: -14.5pt, columns(2)[
   *Author:* BoberL
@@ -161,7 +163,7 @@
   columns: 2, column-gutter: if pairs.pos().len() == 1 { 5pt } else { 8.5pt }, align: (right, left),
   ..pairs.pos().map(pair => {
     let (first, second) = pair.split(" ")
-    ([*#first*,], [*#if second == "0" { hide[+] }#second*])
+    (strong(first + ","), strong(if second == "0" { hide("+") } + second))
   }).flatten()
 )
 

@@ -162,7 +162,7 @@
   #label(93.89%, 36.39%)[the Seer]
 ]
 
-#v(398pt)
+#v(413.5pt)
 
 #columns(2)[
   == The Story
@@ -181,7 +181,7 @@
   Be wary!
   The necromancers are also looking for the Ring.
 
-  #next-column()
+  #next-column(spread: true)
 
   *Second Scout Report*
 
@@ -210,8 +210,8 @@
   #text(dark-red)[Roll an Attack Die to determine the *Crest of Valor*'s location:]
 
   / +1: -- The Crest is on the empty Field of F12
-  / 0: -- The Crest is on the empty Field of F10
-  / \-1: -- The Crest is on the Magic Springs Field of N5.
+  / #h(5.6pt)0: -- The Crest is on the empty Field of F10
+  / #h(2.4pt)\-1: -- The Crest is on the Magic Springs Field of N5.
 
   *Terrible Dreams*
 
@@ -249,4 +249,6 @@
   #v(1fr)
 
   #picture("art/dwarf.jpg", width: 100%)
+
+  #v(3.2pt)
 ]

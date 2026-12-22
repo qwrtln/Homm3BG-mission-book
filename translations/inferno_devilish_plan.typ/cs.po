@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/inferno_devilish_plan.typ:4
 #, no-wrap
 msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampan Peklo − Kobky a Ďáblové"
+msgstr "Kampan \"Peklo\" − Kobky a Ďáblové"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:5
@@ -130,13 +130,13 @@ msgstr "*Bonus:* Zvolte jednu z následujících možností:"
 #: campaigns/inferno_devilish_plan.typ:43
 #, no-wrap
 msgid "Add a \"Slayer\" Spell to your hand"
-msgstr "Přidejte si Kouzlo Zabiják do ruky"
+msgstr "Přidejte si Kouzlo \"Zabiják\" do ruky"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:44
 #, no-wrap
 msgid "Add the \"Armor of Wonder\" Artifact to your hand"
-msgstr "Přidejte si Artefakt Brnění Zázraků do ruky"
+msgstr "Přidejte si Artefakt \"Brnění Zázraků\" do ruky"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:45
@@ -203,7 +203,7 @@ msgstr "Hrstka Elfů"
 #: campaigns/inferno_devilish_plan.typ:59
 #, no-wrap
 msgid "Neutral Army at the same Level as your Hero#footnote[See page 35, \"Field Difficulty Level Table\" in the Core Rulebook, for further details on the number of Neutral Units you have to draw for this Neutral Army.]"
-msgstr "Neutrální Armáda na stejné Úrovni jako váš Hrdina#footnote[Viz Tabulka Obtížností na straně 35 Knihy Základních Pravidel.]"
+msgstr "Neutrální Armáda na stejné Úrovni jako váš Hrdina#footnote[Viz \"Tabulka Obtížností\" na straně 35 Knihy Základních Pravidel.]"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:60
@@ -214,8 +214,8 @@ msgstr "*Balíček AI:*"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:61
 #, no-wrap
-msgid "1 × Might #glyph(\"might\", size: 12pt) Card"
-msgstr "1 × Karta Moc #glyph(\"might\", size: 12pt)"
+msgid "1 × Might :might-12: Card"
+msgstr "1 × Karta Moc :might-12:"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:62
@@ -395,7 +395,7 @@ msgstr "*1. Kolo:*"
 #: campaigns/inferno_devilish_plan.typ:117
 #, no-wrap
 msgid "Read \"Introduction\" section."
-msgstr "Přečtěte si sekci Úvod."
+msgstr "Přečtěte si sekci \"Úvod\"."
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:119
@@ -407,7 +407,7 @@ msgstr "*2. Kolo:*"
 #: campaigns/inferno_devilish_plan.typ:120
 #, no-wrap
 msgid "Read \"The Queen\" section."
-msgstr "Přečtěte si sekci Královna."
+msgstr "Přečtěte si sekci \"Královna\"."
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:122
@@ -461,7 +461,7 @@ msgstr "*Když dokončíte Scénář:*"
 #: campaigns/inferno_devilish_plan.typ:133
 #, no-wrap
 msgid "Read: \"Congratulations! You have completed your quest to kill the fearsome beast, and can claim victory!\""
-msgstr "Čtěte: Gratulujeme! Dokončili jste svůj úkol zabít obávanou bestii zvítězili jste!"
+msgstr "Čtěte: \"Gratulujeme! Dokončili jste svůj úkol zabít obávanou bestii zvítězili jste!\""
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:135
@@ -503,7 +503,7 @@ msgstr "Na lokaci Dračí Utopie bojuje váš Hrdina s Armádou Zlatých Draků.
 #: campaigns/inferno_devilish_plan.typ:142
 #, no-wrap
 msgid "The \"Castle Gate\" cannot be built."
-msgstr "Hradní Bránu nelze postavit."
+msgstr "\"Hradní Bránu\" nelze postavit."
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:143

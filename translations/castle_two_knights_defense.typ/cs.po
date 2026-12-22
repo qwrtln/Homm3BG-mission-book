@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/castle_two_knights_defense.typ:4
 #, no-wrap
 msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Kampaň Hradu − Dámský Gambit"
+msgstr "Kampaň \"Hradu\" − Dámský Gambit"
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:5
@@ -274,7 +274,7 @@ msgstr "*1. Kolo:*"
 #: campaigns/castle_two_knights_defense.typ:88
 #, no-wrap
 msgid "Read \"The Race\" section"
-msgstr "Přečtěte sekci Závod"
+msgstr "Přečtěte sekci \"Závod\""
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:90
@@ -286,7 +286,7 @@ msgstr "*Když dokončíte Scénář:*"
 #: campaigns/castle_two_knights_defense.typ:91
 #, no-wrap
 msgid "Read \"Checkmate\" section"
-msgstr "Přečtěte sekci Šach mat"
+msgstr "Přečtěte sekci \"Šach mat\""
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:93
@@ -370,13 +370,13 @@ msgstr "K jejímu překvapení bylo nádvoří nekropole plné energie. Položil
 #: campaigns/castle_two_knights_defense.typ:136
 #, no-wrap
 msgid "Rion came rushing up to her a moment later, intent on delivering news of their new guests. \"Queen Catherine!\" he said excitedly. \"Lordships around Steadwick heard of the tragedy and have sent their champions to aid us. The knights spent days tracking and catching up to us, and they mean to join us and see the campaign through.\""
-msgstr "Za chvíli k ní přiběhl Rion, aby jí sdělil novinky o jejich nových hostech. Královno Catherine! řekl vzrušeně. Lordstvo z okolí Steadwicku se doslechlo o tragédii a vyslalo nám na pomoc své šampiony. Rytíři nás celé dny sledovali a doháněli a hodlají se k nám připojit a tažení dotáhnout do konce."
+msgstr "Za chvíli k ní přiběhl Rion, aby jí sdělil novinky o jejich nových hostech. \"Královno Catherine!\" řekl vzrušeně. \"Lordstvo z okolí Steadwicku se doslechlo o tragédii a vyslalo nám na pomoc své šampiony. Rytíři nás celé dny sledovali a doháněli a hodlají se k nám připojit a tažení dotáhnout do konce.\""
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:141
 #, no-wrap
 msgid "Catherine smiled wide. \"Then tell them to get ready; the race is on.\""
-msgstr "Catherine se široce usmála. Tak jim řekni, ať se připraví, závod začíná."
+msgstr "Catherine se široce usmála. \"Tak jim řekni, ať se připraví, závod začíná.\""
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:144
@@ -418,19 +418,19 @@ msgstr "Catherine splnila svou povinnost a zajistila si své místo, aby Steadwi
 #: campaigns/castle_two_knights_defense.typ:160
 #, no-wrap
 msgid "If neither you or the enemy reached the Dragon Utopia, read \"A Queen's Right\""
-msgstr "Pokud jste vy ani nepřítel nedobyli Dračí Utopii přečtěte sekci Právo Královny"
+msgstr "Pokud jste vy ani nepřítel nedobyli Dračí Utopii přečtěte sekci \"Právo Královny\""
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:161
 #, no-wrap
 msgid "If the enemy army reached the Dragon Utopia before being defeated, read \"A Queen's Lament\""
-msgstr "Pokud dobyl Dračí Utopii Nepřítel předtím než byl poražen přečtěte sekci Královnin Nářek"
+msgstr "Pokud dobyl Dračí Utopii Nepřítel předtím než byl poražen přečtěte sekci \"Královnin Nářek\""
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:162
 #, no-wrap
 msgid "If you reached the Dragon Utopia and defeated the dragons within before defeating the enemy, read \"A Queen's Fury\""
-msgstr "Pokud jste dobyli Dračí Utopii a porazili draky předtím, než jste porazili nepřítele přečtěte sekci Královnina Zuřivost"
+msgstr "Pokud jste dobyli Dračí Utopii a porazili draky předtím, než jste porazili nepřítele přečtěte sekci \"Královnina Zuřivost\""
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:164
@@ -478,13 +478,13 @@ msgstr "Kateřina se pomalu blížila a zbytky jejích zbitých sil ji opatrně 
 #: campaigns/castle_two_knights_defense.typ:190
 #, no-wrap
 msgid "His steed at a trot, Rion quickly approached. \"Well? Are we going inside?\" he asked curiously."
-msgstr "Rion se rychle přiblížil ke svému oři v klusu. Tak co? Půjdeme dovnitř? zeptal se zvědavě."
+msgstr "Rion se rychle přiblížil ke svému oři v klusu. \"Tak co? Půjdeme dovnitř?\" zeptal se zvědavě."
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:193
 #, no-wrap
 msgid "\"There's no need,\" Catherine replied. \"I saw it in her eyes; the dragon knows what we did today. We have their thanks and perhaps a favor to call on in the future. Gods know we need it…\""
-msgstr "To není třeba, odpověděla Catherine.Viděla jsem mu to na očích, drak ví, co jsme dnes udělali.Máme jejich poděkování a možná i laskavost, které se v budoucnu dovoláme. Bohové vědí, že ji potřebujeme ..."
+msgstr "\"To není třeba,\" odpověděla Catherine.\"Viděla jsem mu to na očích, drak ví, co jsme dnes udělali.Máme jejich poděkování a možná i laskavost, které se v budoucnu dovoláme. Bohové vědí, že ji potřebujeme\" ..."
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:198

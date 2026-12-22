@@ -6,6 +6,8 @@
   image: "images/slayer.png",
 ) <the-hunt>
 
+#show: closer.with(pl: 90%, cs: 90%)
+
 #columns(2)[
   *Author:* Mateusz "MATMOT" Motyka
 
@@ -133,7 +135,7 @@
 #pad(bottom: -12pt, game-table(
   height: 4.59cm,
   columns: (1fr, 1fr, 1fr, 1fr),
-  header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
+  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),
   heights: 1.8cm,
   dark-column: false,
   [No additional \ changes], [:hp: 22], [:hp: 30], [:hp: 40 \ +2~:attack-yellow: \ +2~:defense-yellow:],
@@ -177,7 +179,7 @@
 #pad(bottom: -12pt, game-table(
   height: 5.61cm,
   columns: (1fr, 1fr, 1fr, 1fr),
-  header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
+  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),
   heights: 2.8cm,
   dark-column: false,
   [No additional \ changes],
@@ -226,7 +228,7 @@
 #pad(bottom: -12pt, game-table(
   height: 5.1cm,
   columns: (1fr, 1fr, 1fr, 1fr),
-  header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
+  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),
   heights: 2.5cm,
   dark-column: false,
   [No additional \ changes], [:hp: 20], [:hp: 32], [:hp: 40 \ +1 to Corrosion armor decrease],
@@ -276,7 +278,7 @@
 #pad(bottom: -12pt, game-table(
   height: 4.08cm,
   columns: (1fr, 1fr, 1fr, 1fr),
-  header: ([#glyph("bronze", size: 20pt) Easy], [#glyph("silver", size: 20pt) Normal], [#glyph("golden", size: 20pt) Hard], [#glyph("azure", size: 20pt) Impossible]),
+  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),
   heights: 1.6cm,
   dark-column: false,
   [No additional \ changes], [:hp: 18], [:hp: 26], [:hp: 32 \ +1 Mirage],

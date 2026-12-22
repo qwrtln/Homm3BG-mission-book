@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/inferno_steadwicks_fall.typ:4
 #, no-wrap
 msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampan Peklo − Kobky a Ďáblové"
+msgstr "Kampan \"Peklo\" − Kobky a Ďáblové"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:5
@@ -214,8 +214,8 @@ msgstr "*AI Balíček:*"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:57
 #, no-wrap
-msgid "5 × Might #glyph(\"might\", size: 12pt) Card"
-msgstr "5 × Karta Moci #glyph(\"might\", size: 12pt)"
+msgid "5 × Might :might-12: Card"
+msgstr "5 × Karta Moci :might-12:"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:58
@@ -269,8 +269,8 @@ msgstr "*Armáda:* Neutrální Armáda o Úroveň vyšší než váš Hrdina#foo
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:69
 #, no-wrap
-msgid "2 × #glyph(\"might\", size: 12pt) Might Card"
-msgstr "2 × Karta Moci #glyph(\"might\", size: 12pt)"
+msgid "2 × :might-12: Might Card"
+msgstr "2 × Karta Moci :might-12:"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:70
@@ -480,7 +480,7 @@ msgstr "*1. Kolo:*"
 #: campaigns/inferno_steadwicks_fall.typ:123
 #, no-wrap
 msgid "Read \"Congratulations\" section."
-msgstr "Přečtěte sekci Gratulujeme."
+msgstr "Přečtěte sekci \"Gratulujeme\"."
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:125
@@ -492,7 +492,7 @@ msgstr "*2. Kolo:*"
 #: campaigns/inferno_steadwicks_fall.typ:126
 #, no-wrap
 msgid "Read \"News\" section."
-msgstr "Přečtete sekci Novinky"
+msgstr "Přečtete sekci \"Novinky\""
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:128
@@ -504,7 +504,7 @@ msgstr "*5. Kolo:*"
 #: campaigns/inferno_steadwicks_fall.typ:129
 #, no-wrap
 msgid "Read: \"First Report\" section."
-msgstr "Přečtěte sekci První Hlášení"
+msgstr "Přečtěte sekci \"První Hlášení\""
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:131
@@ -528,7 +528,7 @@ msgstr "*1. Kolo:*"
 #: campaigns/inferno_steadwicks_fall.typ:136
 #, no-wrap
 msgid "Read \"Second Report\" section."
-msgstr "Přečtěte sekci Druhé Hlášení"
+msgstr "Přečtěte sekci \"Druhé Hlášení\""
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:138
@@ -540,7 +540,7 @@ msgstr "*13. Kolo:*"
 #: campaigns/inferno_steadwicks_fall.typ:139
 #, no-wrap
 msgid "Read \"First Warning\" section."
-msgstr "Přečtěte sekci První Varování."
+msgstr "Přečtěte sekci \"První Varování\"."
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:141
@@ -552,7 +552,7 @@ msgstr "*15. Kolo:*"
 #: campaigns/inferno_steadwicks_fall.typ:142
 #, no-wrap
 msgid "Read \"Second Warning\" section."
-msgstr "Přečtěte sekci Druhé Varování."
+msgstr "Přečtěte sekci \"Druhé Varování\"."
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:144
@@ -564,7 +564,7 @@ msgstr "*16. Kolo:*"
 #: campaigns/inferno_steadwicks_fall.typ:145
 #, no-wrap
 msgid "Read \"The Ending\" section *at the end of the Round*."
-msgstr "*Na konci Kola* přečtěte sekci Konec"
+msgstr "*Na konci Kola* přečtěte sekci \"Konec\""
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:147
@@ -576,7 +576,7 @@ msgstr "*Když dokončíte Scénář:*"
 #: campaigns/inferno_steadwicks_fall.typ:148
 #, no-wrap
 msgid "Read: \"Congratulations! You captured Steadwick and are victorious!\""
-msgstr "Čtěte: Gratulujeme! Dobyli jste Steadwick a zvítězili jste!"
+msgstr "Čtěte: \"Gratulujeme! Dobyli jste Steadwick a zvítězili jste!\""
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:150
@@ -600,7 +600,7 @@ msgstr "Hrdina Generál Kendal se nepohybuje a čeká pouze ve svém Městě. Za
 #: campaigns/inferno_steadwicks_fall.typ:155
 #, no-wrap
 msgid "The difficulty Level of every Combat encounter on the map increases by one till the end of the Scenario (see page 35, \"Field Difficulty Level Table\" in the Core Rulebook)."
-msgstr "Úroveň obtížnosti každého Souboje se do konce Scénáře zvýší o jednu Úroveň (viz strana 35, Tabulka Obtížnosti Pole v Základních Pravidlech)."
+msgstr "Úroveň obtížnosti každého Souboje se do konce Scénáře zvýší o jednu Úroveň (viz strana 35, \"Tabulka Obtížnosti Pole\" v Základních Pravidlech)."
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:157
@@ -624,7 +624,7 @@ msgstr "Porážka Nepřátelských Hrdinů poskytuje 2~:valuables:."
 #: campaigns/inferno_steadwicks_fall.typ:164
 #, no-wrap
 msgid "Obelisks give you 1~:valuables: and function as a \"Castle Gate\" location (only if you have the \"Castle Gate\" built in your Town)."
-msgstr "Obelisky vám dávají 1~:valuables: a fungují jako lokace Hradní Brána (pouze pokud ji máte postavenou ve svém Městě)."
+msgstr "Obelisky vám dávají 1~:valuables: a fungují jako lokace \"Hradní Brána\" (pouze pokud ji máte postavenou ve svém Městě)."
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:166

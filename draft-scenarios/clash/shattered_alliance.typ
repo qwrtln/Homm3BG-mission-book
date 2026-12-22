@@ -95,8 +95,9 @@
   - _”Closest starting player” is the player whose starting Tile is closest to your starting Tile._
 
   #v(1fr)
+  #v(17pt)
 
-  #map("shattered_alliance_alt-6p.png", width: 105%, caption: [ALTERNATIVE MAP LAYOUT])
+  #map("shattered_alliance_alt-6p.png", width: 105%, shift: 6pt, caption: [ALTERNATIVE MAP LAYOUT])
 
   #v(1fr)
 ]

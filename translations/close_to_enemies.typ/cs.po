@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-22 23:19+0100\n"
 "PO-Revision-Date: 2025-05-05 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -19,487 +19,488 @@ msgstr ""
 "X-Generator: Weblate 5.12-dev\n"
 
 #. type: text
-#: coops/close_to_enemies.typ:4
+#: coops/close_to_enemies.typ:3
 #, no-wrap
 msgid "Cooperative Scenario"
 msgstr "Kooperativní Scénář"
 
 #. type: text
-#: coops/close_to_enemies.typ:5
+#: coops/close_to_enemies.typ:4
 #, no-wrap
 msgid "Close to Enemies"
 msgstr "V Blízkosti Nepřátel"
 
 #. type: text
-#: coops/close_to_enemies.typ:10
+#: coops/close_to_enemies.typ:11
 #, no-wrap
 msgid "*Author:* Kelghor"
 msgstr "*Autor:* Kelghor"
 
 #. type: text
-#: coops/close_to_enemies.typ:12
+#: coops/close_to_enemies.typ:13
 #, no-wrap
 msgid "_\"Sir! The raiders are at our gates!\"_"
 msgstr "_“Sire! Nájezdníci jsou před branami!!”_"
 
 #. type: text
-#: coops/close_to_enemies.typ:14
+#: coops/close_to_enemies.typ:15
 #, no-wrap
 msgid "_\"Sound the warhorn! We'll drive them back as always!\" you command, and go to defend the city. Just as you have done many times before. Such is the harsh life of the border clans, where wars and skirmishes with neighboring rivals never truly end. Fortunately, your alliance remains strong, and you know your back is covered._"
 msgstr "_“Zatrubte na poplach! Zaženeme je zpět jako vždy!“ přikážeš a vydáš se bránit město. Stejně jako už mnohokrát předtím. Takový je drsný život pohraničních klanů, kde války a potyčky se sousedními rivaly nikdy doopravdy nekončí. Naštěstí naše Aliance zůstává silná a Ty víš, že máte krytá záda._"
 
 #. type: text
-#: coops/close_to_enemies.typ:16
+#: coops/close_to_enemies.typ:17
 #, no-wrap
 msgid "_The time has come to end these long-standing wars and crush your enemies like a bug once and for all!_"
 msgstr "_Nadešel čas ukončit dlouholeté války a jednou provždy rozdrtit nepřátele jako chrousta!_"
 
 #. type: text
-#: coops/close_to_enemies.typ:18
+#: coops/close_to_enemies.typ:19
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Délka Scénáře"
 
 #. type: text
-#: coops/close_to_enemies.typ:20
+#: coops/close_to_enemies.typ:21
 #, no-wrap
 msgid "This Scenario is played over 7 Rounds."
 msgstr "Tento Scénář se hraje na 7 Kol."
 
 #. type: text
-#: coops/close_to_enemies.typ:22
+#: coops/close_to_enemies.typ:23
 #, no-wrap
 msgid "Player Setup"
 msgstr "Příprava Hráče"
 
 #. type: text
-#: coops/close_to_enemies.typ:24
+#: coops/close_to_enemies.typ:25
 #, no-wrap
 msgid "*Player Count:* 1--6"
 msgstr "*Počet Hráčů:* 1--6"
 
 #. type: text
-#: coops/close_to_enemies.typ:26
+#: coops/close_to_enemies.typ:27
 #, no-wrap
 msgid "*Starting Resources:* 14~:gold:, 5~:building_materials:, 2~:valuables:"
 msgstr "*Úvodní Suroviny:* 14~:gold:, 5~:building_materials:, 2~:valuables:"
 
 #. type: text
-#: coops/close_to_enemies.typ:28
+#: coops/close_to_enemies.typ:29
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
 msgstr "*Počáteční Příjem:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
 
 #. type: text
-#: coops/close_to_enemies.typ:30
+#: coops/close_to_enemies.typ:31
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Úvodní Jednotky:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:31
+#: coops/close_to_enemies.typ:32
 #, no-wrap
 msgid "A \"Few\" chosen :bronze: Units"
 msgstr "Hrstka vybraných :bronze: Jednotek"
 
 #. type: text
-#: coops/close_to_enemies.typ:33
+#: coops/close_to_enemies.typ:34
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Městské Budovy:* :bronze: Obydlí"
 
 #. type: text
-#: coops/close_to_enemies.typ:35
+#: coops/close_to_enemies.typ:36
 #, no-wrap
 msgid "Map Setup"
 msgstr "Příprava Mapy"
 
 #. type: text
-#: coops/close_to_enemies.typ:37
+#: coops/close_to_enemies.typ:38
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
 msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři (_H_ znamená počet hráčů):"
 
 #. type: text
-#: coops/close_to_enemies.typ:38
+#: coops/close_to_enemies.typ:39
 #, no-wrap
 msgid "P × Starting (I) Map Tile"
 msgstr "H × Startovní (I) Dílek Mapy"
 
 #. type: text
-#: coops/close_to_enemies.typ:39
+#: coops/close_to_enemies.typ:40
 #, no-wrap
 msgid "4P × Far (II--III) Map Tile of the same terrain as player's Town, one of which must contain a Settlement"
 msgstr "4H × Vzdálený (II--III) Dílek Mapy se stejným terénem jako má hráčův Startovní (I) Dílek Mapy, jeden z dílků musí obsahovat Osadu"
 
 #. type: text
-#: coops/close_to_enemies.typ:41
+#: coops/close_to_enemies.typ:42
 #, no-wrap
 msgid "Place Far (II--III) Map Tiles with Settlements matching your Faction's terrain in positions marked by colored Cubes in the Scenario map layout. Each pair of same-colored Cubes indicates a Starting (I) Map Tile and its corresponding Far (II--III) Map Tile with a Settlement."
 msgstr "Umístěte Vzdálené (II--III) Dílky Mapy s Osadami odpovídajícími terénu vaší frakce na místa označená barevnými kostkami znázorněné na mapě scénáře. Každá dvojice stejně barevných kostek označuje Startovní (I) Dílek Mapy a odpovídající Vzdálený (II--III) Dílek Mapy s Osadou."
 
 #. type: text
-#: coops/close_to_enemies.typ:44
+#: coops/close_to_enemies.typ:45
 #, no-wrap
 msgid "*Map Tile Pool (choose one):*"
 msgstr "*Sdílené Dílky Mapy (vyberte jednu možnost):*"
 
 #. type: text
-#: coops/close_to_enemies.typ:45
+#: coops/close_to_enemies.typ:46
 #, no-wrap
 msgid "*Personal Pool:* Each player takes remaining 1~×~Far (II--III) Map Tile without a Settlement that matches their Town's terrain"
 msgstr "*Osobní balíček:* Každý hráč si vezme zbývající 1~×~Vzdálený (II--III) Dílek Mapy bez Osady, který má terén shodný s terénem jeho Startovního (I) Dílku Mapy"
 
 #. type: text
-#: coops/close_to_enemies.typ:46
+#: coops/close_to_enemies.typ:47
 #, no-wrap
 msgid "*Shared Pool:*"
 msgstr "*Společný balíček:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:47
+#: coops/close_to_enemies.typ:48
 #, no-wrap
 msgid "Remove all Far (II--III) Map Tiles without Settlements from the Map"
 msgstr "Odstraňte všechny Vzdálené (II--III) Dílky Mapy bez Osady pryč z Mapy"
 
 #. type: text
-#: coops/close_to_enemies.typ:48
+#: coops/close_to_enemies.typ:49
 #, no-wrap
 msgid "Take collected Map Tiles from the Map and remaining prepared Tiles and shuffle them together"
 msgstr "Vezměte všechny takto získané Dílky Mapy a zamíchejte je"
 
 #. type: text
-#: coops/close_to_enemies.typ:49
+#: coops/close_to_enemies.typ:50
 #, no-wrap
 msgid "Return the shuffled Map Tiles to the Map in random order"
 msgstr "Zamíchané Dílky Mapy vraťte do Mapy v náhodném pořadí"
 
 #. type: text
-#: coops/close_to_enemies.typ:50
+#: coops/close_to_enemies.typ:51
 #, no-wrap
 msgid "Remaining Map Tiles form the Shared Pool"
 msgstr "Dílky Mapy, které zbydou vám utvoří Sdílený balíček Dílků Mapy k prozkoumání"
 
 #. type: text
-#: coops/close_to_enemies.typ:52
+#: coops/close_to_enemies.typ:53
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Podmínky Vítězství"
 
 #. type: text
-#: coops/close_to_enemies.typ:54
+#: coops/close_to_enemies.typ:55
 #, no-wrap
 msgid "Conquer all Settlements."
 msgstr "Obsaďte všechny Osady"
 
 #. type: text
-#: coops/close_to_enemies.typ:56
+#: coops/close_to_enemies.typ:57
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Podmínky Porážky"
 
 #. type: text
-#: coops/close_to_enemies.typ:58
+#: coops/close_to_enemies.typ:59
 #, no-wrap
 msgid "Any player loses their Town."
 msgstr "Nějaký hráč ztratí svoje Město."
 
 #. type: text
-#: coops/close_to_enemies.typ:59
+#: coops/close_to_enemies.typ:60
 #, no-wrap
 msgid "At least one Settlement remains unclaimed by the end of the 7th Round. Time has run out!"
 msgstr "Alespoň jedna Osada zůstane neobsazená na konci 7. Kola. Čas vypršel!"
 
 #. type: text
-#: coops/close_to_enemies.typ:61
+#: coops/close_to_enemies.typ:62
 #, no-wrap
 msgid "Timed Events"
 msgstr "Časové události"
 
 #. type: text
-#: coops/close_to_enemies.typ:63
+#: coops/close_to_enemies.typ:64
 #, no-wrap
 msgid "*1st Round:*"
 msgstr "*1. kolo:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:64
+#: coops/close_to_enemies.typ:65
 #, no-wrap
 msgid "At the start of the Round, all players reveal their _Nemesis Map Tiles_ (Far (II--III) Map Tiles containing Settlements that match their Town's home terrain). These Tiles may be revealed without any cost."
 msgstr "Na začátku kola, každý hráč odhalí _Dílky Mapy svých Nemesis_ (Vzdálený (II--III) Dílek Mapy s Osadou, který má stejný terén jako Startovní (I) Dílek Mapy hráče). Tyto Dílky Mapy jsou objeveny zdarma."
 
 #. type: text
-#: coops/close_to_enemies.typ:66
+#: coops/close_to_enemies.typ:67
 #, no-wrap
 msgid "*2nd Round:*"
 msgstr "*2. kolo:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:67
+#: coops/close_to_enemies.typ:68
 #, no-wrap
 msgid "The first wave of Enemy Clan armies attacks all Towns (see section below)."
 msgstr "První vlna armád Nepřátelských Klanů zaútočí na Města (viz oddíl níže)."
 
 #. type: text
-#: coops/close_to_enemies.typ:68
+#: coops/close_to_enemies.typ:69
 #, no-wrap
 msgid "After defending their Town, each player may hire a Secondary Hero for 5~:gold: during this Round. This still requires spending a Population Token."
 msgstr "Po úspěšné obraně města si ve svém tahu každý hráč může najmout Sekundárního hrdinu za 5~:gold:. Tato akce stále vyžaduje použití Žetonu populace."
 
 #. type: text
-#: coops/close_to_enemies.typ:70
+#: coops/close_to_enemies.typ:71
 #, no-wrap
 msgid "*3rd Round:*"
 msgstr "*3. kolo:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:71
+#: coops/close_to_enemies.typ:72
 #, no-wrap
 msgid "At the start of the Round, each player discovers one Far (II--III) Map Tile. This Tile may be revealed at no cost, whether drawn from the pool or taken from the Map."
 msgstr "Na začátku kola, každý hráč odhalí jeden Vzdálený (II--III) Dílek Mapy. Objevení Dílku Mapy je zdarma, ať už se jedná o dílek položený na mapě, nebo dílek z balíčku k objevení."
 
 #. type: text
-#: coops/close_to_enemies.typ:73
+#: coops/close_to_enemies.typ:74
 #, no-wrap
 msgid "*4th Round:*"
 msgstr "*4. kolo:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:74
+#: coops/close_to_enemies.typ:75
 #, no-wrap
 msgid "The second wave of Enemy Clan armies attacks all Towns (see section below)."
 msgstr "Druhá vlna armád Nepřátelských Klanů zaútočí na Města (viz oddíl níže)."
 
 #. type: text
-#: coops/close_to_enemies.typ:75 coops/close_to_enemies.typ:79
+#: coops/close_to_enemies.typ:76 coops/close_to_enemies.typ:80
 #, no-wrap
 msgid "After defending their Town, each player may either Search (3) the _Artifact Deck_ or gain 5~:gold:."
 msgstr "Po ubránění svého Města si každý hráč může buď Hledat (3) z _Balíčku Artefaktů_, nebo získat 5~:gold:."
 
 #. type: text
-#: coops/close_to_enemies.typ:77
+#: coops/close_to_enemies.typ:78
 #, no-wrap
 msgid "*6th Round:*"
 msgstr "*6. kolo:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:78
+#: coops/close_to_enemies.typ:79
 #, no-wrap
 msgid "The third wave of Enemy Clan armies attacks all Towns (see section below)."
 msgstr "Třetí vlna armád Nepřátelských Klanů zaútočí na Města (viz oddíl níže)."
 
 #. type: text
-#: coops/close_to_enemies.typ:81
+#: coops/close_to_enemies.typ:82
 #, no-wrap
 msgid "*7th Round:*"
 msgstr "*7. kolo:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:82
+#: coops/close_to_enemies.typ:83
 #, no-wrap
 msgid "During this Round, players may discard and draw twice at the start of their turn, instead of the usual once."
 msgstr "Během tohoto kola každý hráč na začátku svého tahu může dvakrát za sebou provést akci Vyhazování a dobírání karet, namísto obvyklého jednou."
 
 #. type: text
-#: coops/close_to_enemies.typ:84
+#: coops/close_to_enemies.typ:85
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Dodatečná Pravidla"
 
 #. type: text
-#: coops/close_to_enemies.typ:86
+#: coops/close_to_enemies.typ:87
 #, no-wrap
 msgid "Players can spend their Build Token at any time to perform Trading Post actions."
 msgstr "Hráči mohou kdykoliv utratit Žeton Výstavby, aby vyvolali akci Tržiště."
 
 #. type: text
-#: coops/close_to_enemies.typ:87
+#: coops/close_to_enemies.typ:88
 #, no-wrap
 msgid "You can use your Units to defend your Town (without paying 8~:gold:) even if your Hero is not present."
 msgstr "Své jednotky můžete použít k obraně vašeho Města (aniž byste museli zaplatit 8~:gold:) i přesto, že váš hrdina není v Městě přítomen."
 
 #. type: text
-#: coops/close_to_enemies.typ:88
+#: coops/close_to_enemies.typ:89
 #, no-wrap
 msgid "Each Settlement is defended by Settlement Defenders from local clans (see below)."
 msgstr "Každá Osada je bráněna Obránci z místních klanů (viz níže)."
 
 #. type: text
-#: coops/close_to_enemies.typ:90
+#: coops/close_to_enemies.typ:91
 #, no-wrap
 msgid "Enemy clan waves"
 msgstr "Nepřátelské Klany"
 
 #. type: text
-#: coops/close_to_enemies.typ:92
+#: coops/close_to_enemies.typ:93
 #, no-wrap
 msgid "Unconquered enemy Settlements will send clan armies to attack your Town!"
 msgstr "Nedobyté Osady pošlou nepřátelské armády, aby zaútočily na tvoje Město!"
 
 #. type: text
-#: coops/close_to_enemies.typ:93
+#: coops/close_to_enemies.typ:94
 #, no-wrap
 msgid "A battle occurs at the start of each player's turn, after they discard and draw Cards."
 msgstr "Bitva začne na začátku tahu každého hráče, až poté, co odhodí a dobere Karty."
 
 #. type: text
-#: coops/close_to_enemies.typ:94
+#: coops/close_to_enemies.typ:95
 #, no-wrap
 msgid "Before combat, you may perform Town Actions and play Might and Magic Cards. However, you cannot move your Hero."
 msgstr "Než bitva začne, můžeš provést Akce Města a hrát Karty Might and Magic. Hrdinou však pohnout nemůžeš."
 
 #. type: text
-#: coops/close_to_enemies.typ:95
+#: coops/close_to_enemies.typ:96
 #, no-wrap
 msgid "Each player must defend their own Town."
 msgstr "Každý hráč musí ubránit svoje Město."
 
 #. type: text
-#: coops/close_to_enemies.typ:96
+#: coops/close_to_enemies.typ:97
 #, no-wrap
 msgid "If you have a Citadel, the _Arrow Tower_ attack is reduced. The attacks for first/second/third wave become 2/3/4~:attack:."
 msgstr "Pokud máš Citadelu, tak síla útoku _Střílny_ je snížena. Útok pro první/druhou/třetí vlnu nájezdů jsou upraveny na 2/3/4~:attack:."
 
 #. type: text
-#: coops/close_to_enemies.typ:97
+#: coops/close_to_enemies.typ:98
 #, no-wrap
 msgid "This combat does not cost :movement:."
 msgstr "Tento souboj nestojí žádné :movement:."
 
 #. type: text
-#: coops/close_to_enemies.typ:98
+#: coops/close_to_enemies.typ:99
 #, no-wrap
 msgid "Refer to the _Enemy Clan Armies_ table for siege army strength."
 msgstr "Sílu nepřátel zjistíš podle tabulky _Armády Nepřátelských Klanů_."
 
 #. type: text
-#: coops/close_to_enemies.typ:99
+#: coops/close_to_enemies.typ:100
 #, no-wrap
 msgid "If your main Hero is in an allied Town (not Settlement) when a Clan attacks another allied Town without a main Hero present, you may help defend using your Might and Magic Cards. The allied Hero will use their Units, and you can help them by playing Cards from your hand during combat."
 msgstr "Pokud je tvůj hrdina ve Městě spřáteleného hráče (ne v Osadě) ve chvíli, kdy na něj útočí Nepřátelské Armády, může se tvůj hrdina zúčastnit bitvy pomocí vlastních karet _Might and Magic_. Obléhaný hráč může použít svoje Jednotky, a ty mu můžeš pomoci hraním karet během souboje."
 
 #. type: text
-#: coops/close_to_enemies.typ:100
+#: coops/close_to_enemies.typ:101
 #, no-wrap
 msgid "Gain one :experience: when successfully defending your Town, regardless of whether your main Hero participated."
 msgstr "Získej :experience: pokud úspěšně ubráníš Město, nezáleží na tom, jestli tvůj hlavní hrdina byl v boji přítomen."
 
 #. type: text
-#: coops/close_to_enemies.typ:102
+#: coops/close_to_enemies.typ:103
 #, no-wrap
 msgid "Settlements Defenders"
 msgstr "Obránci Osady"
 
 #. type: text
-#: coops/close_to_enemies.typ:104
-#, no-wrap
+#: coops/close_to_enemies.typ:105
+#, fuzzy, no-wrap
+#| msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
 msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
 msgstr "Síla Obránců Osady je určena tabulkou _Armády Nepřátelských Klanů_."
 
 #. type: text
-#: coops/close_to_enemies.typ:105
+#: coops/close_to_enemies.typ:109
 #, no-wrap
 msgid "After drawing an enemy army, a Player may discard one enemy Unit Card and draw a new Unit of the same Tier."
 msgstr "Po vyložení nepřátelské armády může hráč zahodit jednu kartu nepřátelských Jednotek a vzít novou kartu stejné úrovně."
 
 #. type: text
-#: coops/close_to_enemies.typ:106
+#: coops/close_to_enemies.typ:110
 #, no-wrap
 msgid "The combat does not cost :movement:."
 msgstr "Souboj nestojí žádné :movement:."
 
 #. type: text
-#: coops/close_to_enemies.typ:107
+#: coops/close_to_enemies.typ:111
 #, no-wrap
 msgid "After winning a combat, gain 2~:experience:."
 msgstr "Po vyhraném souboji získáš 2~:experience:."
 
 #. type: text
-#: coops/close_to_enemies.typ:110
+#: coops/close_to_enemies.typ:117
 #, no-wrap
 msgid "1-PLAYER SCENARIO | EXAMPLE"
 msgstr "SCÉNÁŘ PRO 1 HRÁČE | PŘÍKLAD"
 
 #. type: text
-#: coops/close_to_enemies.typ:112
+#: coops/close_to_enemies.typ:119
 #, no-wrap
 msgid "2-PLAYER SCENARIO | EXAMPLE"
 msgstr "SCÉNÁŘ PRO 2 HRÁČE | PŘÍKLAD"
 
 #. type: text
-#: coops/close_to_enemies.typ:117
+#: coops/close_to_enemies.typ:124
 #, no-wrap
 msgid "Enemy Clan Armies"
 msgstr "Armády Nepřátelských Klanů"
 
 #. type: text
-#: coops/close_to_enemies.typ:120
+#: coops/close_to_enemies.typ:127
 #, no-wrap
 msgid "Easy"
 msgstr "Lehká"
 
 #. type: text
-#: coops/close_to_enemies.typ:120
+#: coops/close_to_enemies.typ:127
 #, no-wrap
 msgid "Normal"
 msgstr "Normální"
 
 #. type: text
-#: coops/close_to_enemies.typ:120
+#: coops/close_to_enemies.typ:127
 #, no-wrap
 msgid "Hard"
 msgstr "Těžká"
 
 #. type: text
-#: coops/close_to_enemies.typ:120
+#: coops/close_to_enemies.typ:127
 #, no-wrap
 msgid "Impossible"
 msgstr "Nemožná"
 
 #. type: text
-#: coops/close_to_enemies.typ:122
+#: coops/close_to_enemies.typ:129
 #, no-wrap
 msgid "First wave"
 msgstr "První vlna"
 
 #. type: text
-#: coops/close_to_enemies.typ:123
+#: coops/close_to_enemies.typ:130
 #, no-wrap
 msgid "Second wave"
 msgstr "Druhá vlna"
 
 #. type: text
-#: coops/close_to_enemies.typ:128
+#: coops/close_to_enemies.typ:135
 #, no-wrap
 msgid "Third wave"
 msgstr "Třetí vlna"
 
 #. type: text
-#: coops/close_to_enemies.typ:133
+#: coops/close_to_enemies.typ:140
 #, no-wrap
 msgid "Settlement Defenders"
 msgstr "Obránci Osady"
 
 #. type: text
-#: coops/close_to_enemies.typ:144
+#: coops/close_to_enemies.typ:149
 #, no-wrap
 msgid "3-PLAYER SCENARIO | EXAMPLE"
 msgstr "SCÉNÁŘ PRO 3 HRÁČE | PŘÍKLAD"
 
 #. type: text
-#: coops/close_to_enemies.typ:148
+#: coops/close_to_enemies.typ:151
 #, no-wrap
 msgid "4-PLAYER SCENARIO | EXAMPLE"
 msgstr "SCÉNÁŘ PRO 4 HRÁČE | PŘÍKLAD"
 
 #. type: text
-#: coops/close_to_enemies.typ:158
+#: coops/close_to_enemies.typ:157
 #, no-wrap
 msgid "5-PLAYER SCENARIO | EXAMPLE"
 msgstr "SCÉNÁŘ PRO 5 HRÁČŮ | PŘÍKLAD"
 
 #. type: text
-#: coops/close_to_enemies.typ:162
+#: coops/close_to_enemies.typ:159
 #, no-wrap
 msgid "6-PLAYER SCENARIO | EXAMPLE"
 msgstr "SCÉNÁŘ PRO 6 HRÁČŮ | PŘÍKLAD"

@@ -73,7 +73,7 @@
 
   - The Blocked Field on the Map Tile in the center is not considered blocked.
   - *Sanctuary:* Search (2) your Deck. _Visitable once per Faction_.
-  - *Obelisk:* Guarded by Level VI Neutral Units. Search (4) #glyph("skill", size: 8pt), :spellpower: or :artifact:. \ *First to Flag:* Gain Empowered Ability Token.
+  - *Obelisk:* Guarded by Level VI Neutral Units. Search (4) :skill-8:, :spellpower: or :artifact:. \ *First to Flag:* Gain Empowered Ability Token.
   - Each *blocked Field* adjacent to an Obelisk is a two-way Astral Gate, which only becomes active after that Obelisk has been visited.
   - *Astral Gate:* Cannot be entered from a different Map Tile. When a Hero enters an Astral Gate, they are teleported to the Astral Gate on the Near Tile directly opposite the Center Tile. If that Tile is undiscovered, that player immediately discovers it.
   - Gain 1~:experience: after a Combat against an enemy Main Hero, unless one of the players surrenders or retreats.

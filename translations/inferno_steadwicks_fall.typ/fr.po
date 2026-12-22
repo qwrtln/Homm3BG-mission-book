@@ -212,8 +212,8 @@ msgstr "*Deck I.A.:*"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:57
 #, no-wrap
-msgid "5 × Might #glyph(\"might\", size: 12pt) Card"
-msgstr "5 × Carte Force #glyph(\"might\", size: 12pt)"
+msgid "5 × Might :might-12: Card"
+msgstr "5 × Carte Force :might-12:"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:58
@@ -266,8 +266,8 @@ msgstr "*Armée:* Armée Neutre d'un Niveau de plus que votre Héros (Max Niveau
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:69
 #, no-wrap
-msgid "2 × #glyph(\"might\", size: 12pt) Might Card"
-msgstr "2 × Cartes Force #glyph(\"might\", size: 12pt)"
+msgid "2 × :might-12: Might Card"
+msgstr "2 × Cartes Force :might-12:"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:70

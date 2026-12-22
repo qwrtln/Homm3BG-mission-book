@@ -203,8 +203,7 @@ msgid "A Ballista War Machine"
 msgstr ""
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:56
-#: campaigns/inferno_steadwicks_fall.typ:68
+#: campaigns/inferno_steadwicks_fall.typ:56 campaigns/inferno_steadwicks_fall.typ:68
 #, no-wrap
 msgid "*AI Deck:*"
 msgstr ""
@@ -212,7 +211,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:57
 #, no-wrap
-msgid "5 × Might #glyph(\"might\", size: 12pt) Card"
+msgid "5 × Might :might-12: Card"
 msgstr ""
 
 #. type: text
@@ -228,8 +227,7 @@ msgid "3 × Skill :skill: Card"
 msgstr ""
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:60
-#: campaigns/inferno_steadwicks_fall.typ:71
+#: campaigns/inferno_steadwicks_fall.typ:60 campaigns/inferno_steadwicks_fall.typ:71
 #, no-wrap
 msgid "*Spells:*"
 msgstr ""
@@ -267,7 +265,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:69
 #, no-wrap
-msgid "2 × #glyph(\"might\", size: 12pt) Might Card"
+msgid "2 × :might-12: Might Card"
 msgstr ""
 
 #. type: text

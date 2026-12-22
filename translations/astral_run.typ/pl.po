@@ -284,8 +284,8 @@ msgstr "*Sanktuarium:* Przeszukaj (2) swoją Talię. _Można odwiedzić raz na F
 #. type: text
 #: clash/astral_run.typ:76
 #, no-wrap
-msgid "*Obelisk:* Guarded by Level VI Neutral Units. Search (4) #glyph(\"skill\", size: 8pt), :spellpower: or :artifact:. \\ *First to Flag:* Gain Empowered Ability Token."
-msgstr "*Obelisk:* Strzeżony przez Jednostki Neutralne Poziomu VI. Przeszukaj (4) #glyph(\"skill\", size: 8pt), :spellpower: albo :artifact:. *Pierwszy flagujący:* Zyskaj Żeton Ulepszonej Zdolności."
+msgid "*Obelisk:* Guarded by Level VI Neutral Units. Search (4) :skill-8:, :spellpower: or :artifact:. \\ *First to Flag:* Gain Empowered Ability Token."
+msgstr "*Obelisk:* Strzeżony przez Jednostki Neutralne Poziomu VI. Przeszukaj (4) :skill-8:, :spellpower: albo :artifact:. *Pierwszy flagujący:* Zyskaj Żeton Ulepszonej Zdolności."
 
 #. type: text
 #: clash/astral_run.typ:77

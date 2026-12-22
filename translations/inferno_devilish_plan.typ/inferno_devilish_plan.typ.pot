@@ -155,8 +155,7 @@ msgid "*Gold Dragons Army (Rampart):*"
 msgstr ""
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:50
-#: campaigns/inferno_devilish_plan.typ:57
+#: campaigns/inferno_devilish_plan.typ:50 campaigns/inferno_devilish_plan.typ:57
 #, no-wrap
 msgid "*Army:*"
 msgstr ""
@@ -212,7 +211,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:61
 #, no-wrap
-msgid "1 × Might #glyph(\"might\", size: 12pt) Card"
+msgid "1 × Might :might-12: Card"
 msgstr ""
 
 #. type: text

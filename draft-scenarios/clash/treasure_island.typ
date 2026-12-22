@@ -76,13 +76,15 @@
   - Travel between islands is not possible other than Obelisks; e.g. Dimension Door, Angel Wings, and similar effects may not be used to travel between islands.
   - Place a Black Cube on all empty Fields on Treasure Island as Tiles are revealed. The first Hero to visit an empty Field with a Black Cube may remove the Black Cube in order to roll 1~:treasure: or 1~:resource:.
   - The first time a Player defeats the Dragon Utopia in Neutral Combat, they may Recruit any defeated Neutral Unit for half its Recruitment cost. Place a Faction Cube on the Dragon Utopia to indicate Players that have taken this action.
-  - Players may defend their Starting Town with their army when it is attacked regardless of where they are on the map. They may not use their Deck of Might and Magic unless they #glyph("pay", size: 8pt) 15~:gold:.
+  - Players may defend their Starting Town with their army when it is attacked regardless of where they are on the map. They may not use their Deck of Might and Magic unless they :pay-8: 15~:gold:.
   - If a Player's Town is captured by an Enemy Hero, the Player does not receive Resources during Resource Rounds unless they recapture their Town. They may take all other Town Actions as normal.
   - If a Player captures an Enemy Player's Starting Town, treat it as a Settlement; you may gain the same bonus as capturing a Settlement, but may not use the Walls, Gate, or Arrow Tower Cards if defending that Field.
 
   #v(1fr)
 
   #framed(picture("art/arrow_tower_short.jpg", width: 100%))
+
+  #v(3.2pt)
 ]
 
 #pagebreak()

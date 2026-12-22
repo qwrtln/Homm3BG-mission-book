@@ -6,6 +6,8 @@
   image: "images/firewall.png",
 ) <inferno-deal-with-the-devil>
 
+#show: closer.with(fr: 85%)
+
 #columns(2, fill-page: false)[
   *Author:* Tm335
 
@@ -208,7 +210,7 @@
     align-cells: left,
     [Rampart Charging Army \#1],
       ["Few" Unicorns \ "Pack" of Pegasi \ "Pack" of Elves \ "Pack" of Dwarves \ "Few" Centaurs],
-      [3~×~Might #glyph("might-yellow", size: 12pt) Card \ 2~×~Skill :skill-yellow: Card \ \ _Armies use the same Deck. Reshuffle after every Combat._],
+      [3~×~Might :might-yellow-12: Card \ 2~×~Skill :skill-yellow: Card \ \ _Armies use the same Deck. Reshuffle after every Combat._],
       [1~×~Shield~of~the~Damned _(Top~effect)_ \ 1~×~Sword~of~Hellfire _(Top~effect)_ \ \ _Armies use the same Deck.~Reshuffle after \ every Combat._],
     [Castle Charging Army \#1],
       ["Few" Champions \ "Pack" of Zealots \ "Pack" of Griffins \ "Pack" of Elves \ "Pack" of Marksmen],
@@ -221,6 +223,6 @@
       above, above,
     [Final Charging Army],
       ["Few" Archangels \ "Pack" of Unicorns \ "Pack" of Champions \ "Pack" of Zealots \ "Pack" of Griffins \ Ballista War Machine],
-      [3~×~Might #glyph("might-yellow", size: 12pt) Card \ 3~×~Skill :skill-yellow: Card],
+      [3~×~Might :might-yellow-12: Card \ 3~×~Skill :skill-yellow: Card],
       [1~×~Shield~of~the~Damned _(Top~effect)_ \ 1~×~Sword~of~Hellfire _(Top~effect)_ \ 1~×~Ballistics _(Basic \ effect)_ \ 1~×~First~Aid _(Expert \ effect)_],
   )) <steadwicks-fall-ai>

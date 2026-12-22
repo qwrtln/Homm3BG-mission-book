@@ -69,6 +69,8 @@
   *9th Round:*
   - Remove all Near (IV–V) Map Tiles.
 
+  #next-column(spread: true)
+
   *11th Round:*
   - Remove all Starting (I) Map Tiles.
 

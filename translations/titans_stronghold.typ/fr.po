@@ -196,7 +196,7 @@ msgstr "Événements programmés"
 #: coops/titans_stronghold.typ:68
 #, no-wrap
 msgid "*4th, 8th and 12th Rounds:*"
-msgstr "*4^{e}, 8^{e} et 12^{e} tours :*"
+msgstr "*4e, 8e et 12e tours :*"
 
 #. type: text
 #: coops/titans_stronghold.typ:69

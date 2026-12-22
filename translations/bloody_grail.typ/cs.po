@@ -6,10 +6,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-22 23:12+0100\n"
 "PO-Revision-Date: 2025-05-04 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
-"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-mission-book/clash-scenarios/bloody_grail/cs/>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/clash-scenarios/bloody_grail/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -30,656 +31,433 @@ msgid "Bloody Grail"
 msgstr "Krvavý Grál"
 
 #. type: text
-#: clash/bloody_grail.typ:10
+#: clash/bloody_grail.typ:12
 #, no-wrap
 msgid "*Author:* Re4XN"
 msgstr "*Autor:* Re4XN"
 
 #. type: text
-#: clash/bloody_grail.typ:12
-#, no-wrap
-msgid ""
-"*Source:* "
-"#link(\"https://discord.com/channels/740870068178649108/1239631918643941509\")[Archon"
-" Studios Discord]"
-msgstr ""
-"*Zdroj:* "
-"#link(\"https://discord.com/channels/740870068178649108/1239631918643941509\")[Archon"
-" Studio Discord]"
-
-#. type: text
 #: clash/bloody_grail.typ:14
 #, no-wrap
-msgid ""
-"_A lady clad in dark robes visits you in your dreams, offering you a golden "
-"chalice filled with blood-red wine. Waking up in a cold sweat, you decide to "
-"embark on a quest to find this unholy artifact._"
-msgstr ""
-"_Dáma oblečená v tmavých róbách vás navštíví ve snech a nabízí vám zlatý "
-"kalich naplněný krvavě červeným vínem. Probouzejíce se ve studeném potu, "
-"rozhodnete se vydat na výpravu za tímto pekelným artefaktem._"
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1239631918643941509\")[Archon Studios Discord]"
+msgstr "*Zdroj:* #link(\"https://discord.com/channels/740870068178649108/1239631918643941509\")[Archon Studio Discord]"
 
 #. type: text
 #: clash/bloody_grail.typ:16
+#, no-wrap
+msgid "_A lady clad in dark robes visits you in your dreams, offering you a golden chalice filled with blood-red wine. Waking up in a cold sweat, you decide to embark on a quest to find this unholy artifact._"
+msgstr "_Dáma oblečená v tmavých róbách vás navštíví ve snech a nabízí vám zlatý kalich naplněný krvavě červeným vínem. Probouzejíce se ve studeném potu, rozhodnete se vydat na výpravu za tímto pekelným artefaktem._"
+
+#. type: text
+#: clash/bloody_grail.typ:18
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Délka Scénáře"
 
 #. type: text
-#: clash/bloody_grail.typ:18
+#: clash/bloody_grail.typ:20
 #, no-wrap
 msgid "This Scenario is played over 13 Rounds."
 msgstr "Tento Scénář se hraje na 13 Kol."
 
 #. type: text
-#: clash/bloody_grail.typ:20
+#: clash/bloody_grail.typ:22
 #, no-wrap
 msgid "Player Setup"
 msgstr "Příprava Hráče"
 
 #. type: text
-#: clash/bloody_grail.typ:22
+#: clash/bloody_grail.typ:24
 #, no-wrap
 msgid "*Player Count:* 2 or 4"
 msgstr "*Počet Hráčů:* 2 nebo 4"
 
 #. type: text
-#: clash/bloody_grail.typ:24
+#: clash/bloody_grail.typ:26
 #, no-wrap
 msgid "*Starting Resources:* 13~:gold:, 2~:building_materials:, 1~:valuables:"
 msgstr "*Úvodní Suroviny:* 13~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: clash/bloody_grail.typ:26
+#: clash/bloody_grail.typ:28
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 msgstr "*Úvodní Příjem:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 
 #. type: text
-#: clash/bloody_grail.typ:28
+#: clash/bloody_grail.typ:30
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Úvodní Jednotky:*"
 
 #. type: text
-#: clash/bloody_grail.typ:29
+#: clash/bloody_grail.typ:31
 #, no-wrap
 msgid "A \"Pack\" of the cheapest :bronze: Units"
 msgstr "Tlupa nejlevnějších :bronze: Jednotek"
 
 #. type: text
-#: clash/bloody_grail.typ:30
+#: clash/bloody_grail.typ:32
 #, no-wrap
 msgid "A \"Few\" of the most expensive :bronze: Units"
 msgstr "Hrstka nejdražších :bronze: Jednotek"
 
 #. type: text
-#: clash/bloody_grail.typ:32
+#: clash/bloody_grail.typ:34
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Městské Budovy:* :bronze: Obydlí"
 
 #. type: text
-#: clash/bloody_grail.typ:34
+#: clash/bloody_grail.typ:36
 #, no-wrap
-msgid ""
-"*Map Tile Pool:* Each player takes 2 random Far (II--III) Map Tiles, one of "
-"which must contain a Settlement"
-msgstr ""
-"*Dílky Mapy na ruce:* Každý hráč si vezme 2 náhodné Vzdálené (II--III) Dílky "
-"Mapy, z nichž jeden musí obsahovat Osadu"
+msgid "*Map Tile Pool:* Each player takes 2 random Far (II--III) Map Tiles, one of which must contain a Settlement"
+msgstr "*Dílky Mapy na ruce:* Každý hráč si vezme 2 náhodné Vzdálené (II--III) Dílky Mapy, z nichž jeden musí obsahovat Osadu"
 
 #. type: text
-#: clash/bloody_grail.typ:36
+#: clash/bloody_grail.typ:38
 #, no-wrap
 msgid "Map Setup"
 msgstr "Příprava Mapy"
 
 #. type: text
-#: clash/bloody_grail.typ:38
+#: clash/bloody_grail.typ:40
 #, no-wrap
-msgid ""
-"Take the following Map Tiles and arrange them as shown in the Scenario map "
-"layout:"
-msgstr ""
-"Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
 
 #. type: text
-#: clash/bloody_grail.typ:40
+#: clash/bloody_grail.typ:42
 #, no-wrap
 msgid "*For a 2-player Scenario:*"
 msgstr "*Scénář pro 2 hráče:*"
 
 #. type: text
-#: clash/bloody_grail.typ:41
+#: clash/bloody_grail.typ:43
 #, no-wrap
 msgid "2 × Starting (I) Map Tile"
 msgstr "2 × Startovní (I) Dílek Mapy"
 
 #. type: text
-#: clash/bloody_grail.typ:42
+#: clash/bloody_grail.typ:44
 #, no-wrap
 msgid "4 × Near (IV--V) Map Tile, all of which must contain an Obelisk"
 msgstr "4 × Blízký (IV--V) Dílek Mapy, všechny musí obsahovat Obelisk"
 
 #. type: text
-#: clash/bloody_grail.typ:43
+#: clash/bloody_grail.typ:45
 #, no-wrap
 msgid "4 × Far (II--III) Map Tile, 2 of which must contain a Settlement"
 msgstr "4 × Vzdálený (II--III) Dílek Mapy, z nichž 2 musí obsahovat Osadu"
 
 #. type: text
-#: clash/bloody_grail.typ:44 clash/bloody_grail.typ:50
+#: clash/bloody_grail.typ:46 clash/bloody_grail.typ:52
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile, which must contain the Grail Field"
 msgstr "1 × Středový (VI--VII) Dílek Mapy, který musí obsahovat Pole s Grálem"
 
 #. type: text
-#: clash/bloody_grail.typ:46
+#: clash/bloody_grail.typ:48
 #, no-wrap
 msgid "*For a 4-player Scenario:*"
 msgstr "*Scénář pro 4 hráče:*"
 
 #. type: text
-#: clash/bloody_grail.typ:47
+#: clash/bloody_grail.typ:49
 #, no-wrap
 msgid "4 × Starting (I) Map Tile"
 msgstr "4 × Startovní (I) Dílek Mapy"
 
 #. type: text
-#: clash/bloody_grail.typ:48
+#: clash/bloody_grail.typ:50
 #, no-wrap
 msgid "6 × Near (IV--V) Map Tile, 4 of which must contain an Obelisk"
 msgstr "6 × Blízký (IV--V) Dílek Mapy, z nichž 4 musí obsahovat Obelisk"
 
 #. type: text
-#: clash/bloody_grail.typ:49
+#: clash/bloody_grail.typ:51
 #, no-wrap
 msgid "8 × Far (II--III) Map Tile, 4 of which must contain a Settlement"
 msgstr "8 × Vzdálený (II--III) Dílek Mapy, z nichž 4 musí obsahovat Osadu"
 
 #. type: text
-#: clash/bloody_grail.typ:52
+#: clash/bloody_grail.typ:54
 #, no-wrap
-msgid ""
-"*NOTE:* Before placing the Near Tiles, separate them into 2 piles (with and "
-"without an Obelisk). Place them alternately so that the Tiles with an Obelisk"
-" are not placed adjacent to each other."
-msgstr ""
-"*POZNÁMKA:* Před umístěním Blízkých Dílků je rozdělte do 2 hromádek (s "
-"Obeliskem a bez něj). Umísťujte je střídavě tak, aby Dílky s Obeliskem nebyly"
-" umístěny vedle sebe."
+msgid "*NOTE:* Before placing the Near Tiles, separate them into 2 piles (with and without an Obelisk). Place them alternately so that the Tiles with an Obelisk are not placed adjacent to each other."
+msgstr "*POZNÁMKA:* Před umístěním Blízkých Dílků je rozdělte do 2 hromádek (s Obeliskem a bez něj). Umísťujte je střídavě tak, aby Dílky s Obeliskem nebyly umístěny vedle sebe."
 
 #. type: text
-#: clash/bloody_grail.typ:54
+#: clash/bloody_grail.typ:56
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Podmínky Vítězství"
 
 #. type: text
-#: clash/bloody_grail.typ:56
+#: clash/bloody_grail.typ:58
 #, no-wrap
-msgid ""
-"To win the Scenario, a Hero must obtain the Grail Token and bring it to their"
-" Faction Town."
-msgstr ""
-"Aby Hrdina vyhrál Scénář, musí získat Žeton Grálu a přinést jej do Města své "
-"Frakce."
+msgid "To win the Scenario, a Hero must obtain the Grail Token and bring it to their Faction Town."
+msgstr "Aby Hrdina vyhrál Scénář, musí získat Žeton Grálu a přinést jej do Města své Frakce."
 
 #. type: text
-#: clash/bloody_grail.typ:58
+#: clash/bloody_grail.typ:60
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Podmínky Porážky"
 
 #. type: text
-#: clash/bloody_grail.typ:60
-#, no-wrap
-msgid ""
-"If the Grail is not obtained at least once by the end of the 13th Round, the "
-"game ends, and all players lose the Scenario."
-msgstr ""
-"Pokud Grál není získán alespoň jednou do konce 13. Kola, hra končí a všichni "
-"hráči prohrávají tento Scénář."
-
-#. type: text
 #: clash/bloody_grail.typ:62
 #, no-wrap
-msgid ""
-"If the Grail Token has been obtained, the players gain additional time (until"
-" the end of the 16th Round) to bring the Grail to their Faction's Town. "
-"Otherwise, all players lose the Scenario."
-msgstr ""
-"Pokud byl Žeton Grálu získán, hráči získají dodatečný čas (do konce 16. Kola)"
-" na to, aby přinesli Grál do Města své Frakce. V opačném případě všichni "
-"hráči prohrávají tento Scénář."
+msgid "If the Grail is not obtained at least once by the end of the 13th Round, the game ends, and all players lose the Scenario."
+msgstr "Pokud Grál není získán alespoň jednou do konce 13. Kola, hra končí a všichni hráči prohrávají tento Scénář."
 
 #. type: text
-#: clash/bloody_grail.typ:66
+#: clash/bloody_grail.typ:64
+#, no-wrap
+msgid "If the Grail Token has been obtained, the players gain additional time (until the end of the 16th Round) to bring the Grail to their Faction's Town. Otherwise, all players lose the Scenario."
+msgstr "Pokud byl Žeton Grálu získán, hráči získají dodatečný čas (do konce 16. Kola) na to, aby přinesli Grál do Města své Frakce. V opačném případě všichni hráči prohrávají tento Scénář."
+
+#. type: text
+#: clash/bloody_grail.typ:68
 #, no-wrap
 msgid "Timed Events"
 msgstr "Časované Události"
 
 #. type: text
-#: clash/bloody_grail.typ:68
+#: clash/bloody_grail.typ:70
 #, no-wrap
 msgid "*6th, 9th and 12th Rounds:*"
 msgstr "*6., 9. a 12. Kolo:*"
 
 #. type: text
-#: clash/bloody_grail.typ:69
-#, no-wrap
-msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
-msgstr ""
-"Odstraňte všechny Černé Kostičky ze všech Vodních Kol a Větrných Mlýnů na "
-"mapě."
-
-#. type: text
-#: clash/bloody_grail.typ:70
-#, no-wrap
-msgid ""
-"All players possessing the title of \"#text(cobalt)[Grail Knight]\" gain "
-":morale_positive:."
-msgstr ""
-"Všichni hráči, kteří vlastní titul #text(cobalt)[Rytíř Grálu], získají "
-":morale_positive:."
-
-#. type: text
 #: clash/bloody_grail.typ:71
 #, no-wrap
-msgid "All players who do not possess a title gain 2~:morale_negative:."
-msgstr ""
-"Všichni hráči, kteří nevlastní žádný titul, získají 2~:morale_negative:."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
+msgstr "Odstraňte všechny Černé Kostičky ze všech Vodních Kol a Větrných Mlýnů na mapě."
+
+#. type: text
+#: clash/bloody_grail.typ:72
+#, no-wrap
+msgid "All players possessing the title of \"#text(cobalt)[Grail Knight]\" gain :morale_positive:."
+msgstr "Všichni hráči, kteří vlastní titul \"#text(cobalt)[Rytíř Grálu]\", získají :morale_positive:."
 
 #. type: text
 #: clash/bloody_grail.typ:73
+#, no-wrap
+msgid "All players who do not possess a title gain 2~:morale_negative:."
+msgstr "Všichni hráči, kteří nevlastní žádný titul, získají 2~:morale_negative:."
+
+#. type: text
+#: clash/bloody_grail.typ:75
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Dodatečná Pravidla"
 
 #. type: text
-#: clash/bloody_grail.typ:75
+#: clash/bloody_grail.typ:77
 #, no-wrap
 msgid "Before this Scenario:"
 msgstr "Před tímto Scénářem:"
 
 #. type: text
-#: clash/bloody_grail.typ:76
+#: clash/bloody_grail.typ:78
 #, no-wrap
-msgid ""
-"Split the Artifact Deck by rarity into 3 separate Decks (Minor, Major, and "
-"Relic). A player may gain only Minor Artifacts on Starting or Far Tiles, "
-"Minor or Major Artifacts on Near Tiles, and Major or Relic Artifacts on "
-"Center Tiles."
-msgstr ""
-"Rozdělte Balíček Artefaktů podle vzácnosti na 3 samostatné Balíčky (Menší, "
-"Větší a Relikvie). Hráč může získat pouze Menší Artefakty na Startovních nebo"
-" Vzdálených Dílcích, Menší nebo Větší Artefakty na Blízkých Dílcích a Větší "
-"nebo Relikvie na Středových Dílcích."
+msgid "Split the Artifact Deck by rarity into 3 separate Decks (Minor, Major, and Relic). A player may gain only Minor Artifacts on Starting or Far Tiles, Minor or Major Artifacts on Near Tiles, and Major or Relic Artifacts on Center Tiles."
+msgstr "Rozdělte Balíček Artefaktů podle vzácnosti na 3 samostatné Balíčky (Menší, Větší a Relikvie). Hráč může získat pouze Menší Artefakty na Startovních nebo Vzdálených Dílcích, Menší nebo Větší Artefakty na Blízkých Dílcích a Větší nebo Relikvie na Středových Dílcích."
 
 #. type: text
-#: clash/bloody_grail.typ:78
+#: clash/bloody_grail.typ:80
 #, no-wrap
 msgid "During this Scenario:"
 msgstr "Během tohoto Scénáře:"
 
 #. type: text
-#: clash/bloody_grail.typ:79
-#, no-wrap
-msgid ""
-"When a player Visits an Obelisk, they _must_ resolve one of the following "
-"effects:"
-msgstr ""
-"Když hráč Navštíví Obelisk, _musí_ vyřešit jeden z následujících efektů:"
-
-#. type: text
-#: clash/bloody_grail.typ:80
-#, no-wrap
-msgid ""
-"*[Cleanse]* The player receives one of the following boons, depending on how "
-"many Obelisks they have Visited:"
-msgstr ""
-"*[Očištění]* Hráč obdrží jednu z následujících výhod, v závislosti na počtu "
-"Navštívených Obelisků:"
-
-#. type: text
 #: clash/bloody_grail.typ:81
 #, no-wrap
-msgid ""
-"*[#plain(\"1st\") Obelisk]* You gain a Secondary Hero. Place their model on "
-"this Field. If you already have one, gain 6~:gold: instead. Then, choose one "
-"enemy player to discard 1 random Card from their hand."
-msgstr ""
-"*[1. Obelisk]* Získáte Sekundárního Hrdinu. Umístěte jeho model na toto Pole."
-" Pokud již Sekundárního Hrdinu máte, získejte místo toho 6~:gold:. Poté "
-"vyberte jednoho nepřátelského hráče, aby odhodil 1 náhodnou Kartu ze své "
-"ruky."
+msgid "When a player Visits an Obelisk, they _must_ resolve one of the following effects:"
+msgstr "Když hráč Navštíví Obelisk, _musí_ vyřešit jeden z následujících efektů:"
 
 #. type: text
 #: clash/bloody_grail.typ:82
 #, no-wrap
-msgid ""
-"*[#plain(\"2nd\") Obelisk]* Increase your :gold:, :building_materials:, or "
-":valuables: income by 1 step."
-msgstr ""
-"*[2. Obelisk]* Zvyšte svůj příjem :gold:, :building_materials:, nebo "
-":valuables: o 1 krok."
+msgid "*[Cleanse]* The player receives one of the following boons, depending on how many Obelisks they have Visited:"
+msgstr "*[Očištění]* Hráč obdrží jednu z následujících výhod, v závislosti na počtu Navštívených Obelisků:"
 
 #. type: text
 #: clash/bloody_grail.typ:83
 #, no-wrap
-msgid ""
-"*[#plain(\"3rd\") Obelisk]* Roll 2~:treasure: and choose 1 to resolve; then, "
-"gain :morale_positive: and :movement:."
-msgstr ""
-"*[3. Obelisk]* Hoďte 2~:treasure: a vyberte 1 k vyřešení; poté získejte "
-":morale_positive: a :movement:."
+msgid "*[#plain(\"1st\") Obelisk]* You gain a Secondary Hero. Place their model on this Field. If you already have one, gain 6~:gold: instead. Then, choose one enemy player to discard 1 random Card from their hand."
+msgstr "*[1. Obelisk]* Získáte Sekundárního Hrdinu. Umístěte jeho model na toto Pole. Pokud již Sekundárního Hrdinu máte, získejte místo toho 6~:gold:. Poté vyberte jednoho nepřátelského hráče, aby odhodil 1 náhodnou Kartu ze své ruky."
 
 #. type: text
 #: clash/bloody_grail.typ:84
 #, no-wrap
-msgid ""
-"*[#plain(\"4th\") Obelisk]* Remove up to 4 Cards from your hand, except "
-"Statistic Cards; then, search each corresponding Deck for a Card of your "
-"choice and put it in your hand."
-msgstr ""
-"*[4. Obelisk]* Odstraňte až 4 Karty ze své ruky, s výjimkou Karet Statistik; "
-"poté vyhledejte v každém odpovídajícím Balíčku Kartu dle vašeho výběru a "
-"vložte ji do své ruky."
+msgid "*[#plain(\"2nd\") Obelisk]* Increase your :gold:, :building_materials:, or :valuables: income by 1 step."
+msgstr "*[2. Obelisk]* Zvyšte svůj příjem :gold:, :building_materials:, nebo :valuables: o 1 krok."
 
 #. type: text
 #: clash/bloody_grail.typ:85
 #, no-wrap
-msgid ""
-"*[Sacrifice]* Remove a \\* Faction Unit Card from your Unit Deck in exchange "
-"for:"
-msgstr ""
-"*[Oběť]* Odstraňte Kartu Jednotky své Frakce z vašeho Balíčku Jednotek "
-"výměnou za:"
+msgid "*[#plain(\"3rd\") Obelisk]* Roll 2~:treasure: and choose 1 to resolve; then, gain :morale_positive: and :movement:."
+msgstr "*[3. Obelisk]* Hoďte 2~:treasure: a vyberte 1 k vyřešení; poté získejte :morale_positive: a :movement:."
 
 #. type: text
 #: clash/bloody_grail.typ:86
 #, no-wrap
-msgid ""
-"\\*:bronze:: Gain 6~:gold:, 3~:building_materials:, and 1~:valuables:. "
-"Additionally, if the Unit Card was on the \"Pack\" side, *Search (4)* the "
-"Minor Artifact Deck."
-msgstr ""
-"\\*:bronze:: Získejte 6~:gold:, 3~:building_materials:, a 1~:valuables:. "
-"Navíc, pokud byla Karta Jednotky na straně Tlupy, *Hledejte (4)* v Balíčku "
-"Menších Artefaktů."
+msgid "*[#plain(\"4th\") Obelisk]* Remove up to 4 Cards from your hand, except Statistic Cards; then, search each corresponding Deck for a Card of your choice and put it in your hand."
+msgstr "*[4. Obelisk]* Odstraňte až 4 Karty ze své ruky, s výjimkou Karet Statistik; poté vyhledejte v každém odpovídajícím Balíčku Kartu dle vašeho výběru a vložte ji do své ruky."
 
 #. type: text
 #: clash/bloody_grail.typ:87
 #, no-wrap
-msgid ""
-"\\*:silver:: Gain 12~:gold:, 6~:building_materials:, and 2~:valuables:. "
-"Additionally, if the Unit Card was on the \"Pack\" side, *Search (3)* the "
-"Major Artifact Deck."
-msgstr ""
-"\\*:silver:: Získejte 12~:gold:, 6~:building_materials:, a 2~:valuables:. "
-"Navíc, pokud byla Karta Jednotky na straně Tlupy, *Hledejte (3)* v Balíčku "
-"Větších Artefaktů."
+msgid "*[Sacrifice]* Remove a \\* Faction Unit Card from your Unit Deck in exchange for:"
+msgstr "*[Oběť]* Odstraňte Kartu Jednotky své Frakce z vašeho Balíčku Jednotek výměnou za:"
 
 #. type: text
 #: clash/bloody_grail.typ:88
 #, no-wrap
-msgid ""
-"\\*:golden:: Gain 18~:gold:, 9~:building_materials:, and 3~:valuables:. "
-"Additionally, *Search (2)* the Relic Card Deck. Finally, if the Unit Card was"
-" on the \"Pack\" side, *Search (2)* the :azure: Unit Deck; you may Recruit "
-"one of these Units for half the cost (rounded down)."
-msgstr ""
-"\\*:golden:: Získejte 18~:gold:, 9~:building_materials:, a 3~:valuables:. "
-"Navíc, *Hledejte (2)* v Balíčku karet Relikvií. A nakonec, pokud byla Karta "
-"Jednotky na straně Tlupy, *Hledejte (2)* v Balíčku :azure: Jednotek; můžete "
-"Naverbovat jednu z těchto Jednotek za poloviční cenu (zaokrouhleno dolů)."
+msgid "\\*:bronze:: Gain 6~:gold:, 3~:building_materials:, and 1~:valuables:. Additionally, if the Unit Card was on the \"Pack\" side, *Search (4)* the Minor Artifact Deck."
+msgstr "\\*:bronze:: Získejte 6~:gold:, 3~:building_materials:, a 1~:valuables:. Navíc, pokud byla Karta Jednotky na straně Tlupy, *Hledejte (4)* v Balíčku Menších Artefaktů."
 
 #. type: text
 #: clash/bloody_grail.typ:89
 #, no-wrap
-msgid ""
-"A player that chooses *Sacrifice* at an Obelisk gains the title of "
-"\"#text(dark-red)[Blood Knight].\" Place a red Faction Cube on their Hero "
-"portrait to mark this effect. A #text(dark-red)[Blood Knight] may never "
-"choose the *Cleanse* option when Visiting an Obelisk."
-msgstr ""
-"Hráč, který si zvolí *Oběť* u Obelisku, získá titul #text(dark-red)[Krvavý "
-"Rytíř]. Umístěte červenou Kostičku Frakce na portrét jejich Hrdiny, aby byl "
-"tento efekt označen. #text(dark-red)[Krvavý Rytíř] nikdy nesmí zvolit možnost"
-" *Očištění* při Navštěvování Obelisku."
+msgid "\\*:silver:: Gain 12~:gold:, 6~:building_materials:, and 2~:valuables:. Additionally, if the Unit Card was on the \"Pack\" side, *Search (3)* the Major Artifact Deck."
+msgstr "\\*:silver:: Získejte 12~:gold:, 6~:building_materials:, a 2~:valuables:. Navíc, pokud byla Karta Jednotky na straně Tlupy, *Hledejte (3)* v Balíčku Větších Artefaktů."
 
 #. type: text
 #: clash/bloody_grail.typ:90
 #, no-wrap
-msgid ""
-"A player that chooses *Cleanse* at an Obelisk gains the title of "
-"\"#text(cobalt)[Grail Knight].\" Place a blue Faction Cube on their Hero "
-"portrait to mark this effect. A #text(cobalt)[Grail Knight] may never choose "
-"the *Sacrifice* option when Visiting an Obelisk."
-msgstr ""
-"Hráč, který si zvolí *Očištění* u Obelisku, získá titul #text(cobalt)[Rytíř "
-"Grálu]. Umístěte modrou Kostičku Frakce na portrét jejich Hrdiny, aby byl "
-"tento efekt označen. #text(cobalt)[Rytíř Grálu] nikdy nesmí zvolit možnost "
-"*Oběť* při Navštěvování Obelisku."
+msgid "\\*:golden:: Gain 18~:gold:, 9~:building_materials:, and 3~:valuables:. Additionally, *Search (2)* the Relic Card Deck. Finally, if the Unit Card was on the \"Pack\" side, *Search (2)* the :azure: Unit Deck; you may Recruit one of these Units for half the cost (rounded down)."
+msgstr "\\*:golden:: Získejte 18~:gold:, 9~:building_materials:, a 3~:valuables:. Navíc, *Hledejte (2)* v Balíčku karet Relikvií. A nakonec, pokud byla Karta Jednotky na straně Tlupy, *Hledejte (2)* v Balíčku :azure: Jednotek; můžete Naverbovat jednu z těchto Jednotek za poloviční cenu (zaokrouhleno dolů)."
 
 #. type: text
 #: clash/bloody_grail.typ:91
 #, no-wrap
-msgid ""
-"When a player chooses *Sacrifice* at an Obelisk, place a number of Faction "
-"Cubes on the sacrificed Unit Card and on the Obelisk Field equivalent to the "
-"number of times the player has chosen the *Sacrifice* option. For example, if"
-" the player is sacrificing for the second time, place 2 Faction Cubes on the "
-"Unit Card and 2 Faction Cubes on the Obelisk Field."
-msgstr ""
-"Když hráč zvolí *Oběť* u Obelisku, umístěte počet Kostiček Frakce na "
-"obětovanou Kartu Jednotky a na Pole Obelisku ekvivalentní počtu, kolikrát "
-"hráč zvolil možnost *Oběť*. Například, pokud hráč obětuje podruhé, umístěte 2"
-" Kostičky Frakce na Kartu Jednotky a 2 Kostičky Frakce na Pole Obelisku."
+msgid "A player that chooses *Sacrifice* at an Obelisk gains the title of \"#text(dark-red)[Blood Knight].\" Place a red Faction Cube on their Hero portrait to mark this effect. A #text(dark-red)[Blood Knight] may never choose the *Cleanse* option when Visiting an Obelisk."
+msgstr "Hráč, který si zvolí *Oběť* u Obelisku, získá titul \"#text(dark-red)[Krvavý Rytíř]\". Umístěte červenou Kostičku Frakce na portrét jejich Hrdiny, aby byl tento efekt označen. \"#text(dark-red)[Krvavý Rytíř]\" nikdy nesmí zvolit možnost *Očištění* při Navštěvování Obelisku."
 
 #. type: text
 #: clash/bloody_grail.typ:92
 #, no-wrap
-msgid ""
-"A player who possesses the title of \"#text(cobalt)[Grail Knight]\" may, "
-"after Visiting an Obelisk, Recruit an enemy Unit sacrificed at that Obelisk "
-"for half the cost (rounded down); if a \"Pack\" was sacrificed, the player "
-"may choose to Recruit \"Few\" instead."
-msgstr ""
-"Hráč, který má titul #text(cobalt)[Rytíř Grálu], může po Navštívení Obelisku "
-"naverbovat nepřátelskou Jednotku obětovanou u tohoto Obelisku za poloviční "
-"cenu (zaokrouhleno dolů); pokud byla obětována Tlupa, hráč může místo toho "
-"zvolit naverbovat Hrstku."
+msgid "A player that chooses *Cleanse* at an Obelisk gains the title of \"#text(cobalt)[Grail Knight].\" Place a blue Faction Cube on their Hero portrait to mark this effect. A #text(cobalt)[Grail Knight] may never choose the *Sacrifice* option when Visiting an Obelisk."
+msgstr "Hráč, který si zvolí *Očištění* u Obelisku, získá titul \"#text(cobalt)[Rytíř Grálu]\". Umístěte modrou Kostičku Frakce na portrét jejich Hrdiny, aby byl tento efekt označen. \"#text(cobalt)[Rytíř Grálu]\" nikdy nesmí zvolit možnost *Oběť* při Navštěvování Obelisku."
 
 #. type: text
 #: clash/bloody_grail.typ:93
+#, no-wrap
+msgid "When a player chooses *Sacrifice* at an Obelisk, place a number of Faction Cubes on the sacrificed Unit Card and on the Obelisk Field equivalent to the number of times the player has chosen the *Sacrifice* option. For example, if the player is sacrificing for the second time, place 2 Faction Cubes on the Unit Card and 2 Faction Cubes on the Obelisk Field."
+msgstr "Když hráč zvolí *Oběť* u Obelisku, umístěte počet Kostiček Frakce na obětovanou Kartu Jednotky a na Pole Obelisku ekvivalentní počtu, kolikrát hráč zvolil možnost *Oběť*. Například, pokud hráč obětuje podruhé, umístěte 2 Kostičky Frakce na Kartu Jednotky a 2 Kostičky Frakce na Pole Obelisku."
+
+#. type: text
+#: clash/bloody_grail.typ:94
+#, no-wrap
+msgid "A player who possesses the title of \"#text(cobalt)[Grail Knight]\" may, after Visiting an Obelisk, Recruit an enemy Unit sacrificed at that Obelisk for half the cost (rounded down); if a \"Pack\" was sacrificed, the player may choose to Recruit \"Few\" instead."
+msgstr "Hráč, který má titul \"#text(cobalt)[Rytíř Grálu]\", může po Navštívení Obelisku naverbovat nepřátelskou Jednotku obětovanou u tohoto Obelisku za poloviční cenu (zaokrouhleno dolů); pokud byla obětována Tlupa, hráč může místo toho zvolit naverbovat Hrstku."
+
+#. type: text
+#: clash/bloody_grail.typ:95
 #, no-wrap
 msgid "If a Unit Recruited at an Obelisk is defeated, remove it."
 msgstr "Pokud je Jednotka naverbovaná u Obelisku poražena, Odstraňte ji."
 
 #. type: text
-#: clash/bloody_grail.typ:94
-#, no-wrap
-msgid ""
-"A player who possesses no title or the title of \"#text(dark-red)[Blood "
-"Knight]\" may not use the Diplomacy Ability Card. If a player who possesses "
-"no title or the title of \"#text(dark-red)[Blood Knight]\" draws the "
-"Diplomacy Ability Card, they may show it to the other players, then discard "
-"it and draw a new Ability Card in its stead."
-msgstr ""
-"Hráč, který nemá žádný titul nebo má titul #text(dark-red)[Krvavý Rytíř], "
-"nemůže použít Kartu Dovednosti Diplomacie. Pokud hráč, který nemá žádný titul"
-" nebo má titul #text(dark-red)[Krvavý Rytíř], vytáhne Kartu Dovednosti "
-"Diplomacie, může ji ukázat ostatním hráčům, poté ji odhodit a místo ní si "
-"vzít novou Kartu Dovednosti."
-
-#. type: text
-#: clash/bloody_grail.typ:95
-#, no-wrap
-msgid ""
-"A player who possesses the title of \"#text(cobalt)[Grail Knight]\" may not "
-"use the Diplomacy Ability Card to Recruit Neutral :azure: Units."
-msgstr ""
-"Hráč, který má titul #text(cobalt)[Rytíř Grálu], nemůže použít Kartu "
-"Dovednosti Diplomacie k Naverbování Neutrálních :azure: Jednotek."
-
-#. type: text
 #: clash/bloody_grail.typ:96
 #, no-wrap
-msgid ""
-"Whenever an Astrologers Proclaim or Event Card that allows you to Recruit "
-"Neutral Units is drawn, ignore it and draw a new Astrologers Proclaim or "
-"Event Card."
-msgstr ""
-"Kdykoli je vytažena Karta Prohlášení Astrologů nebo Karta Události, která "
-"umožňuje Naverbování Neutrálních Jednotek, ignorujte ji a vytáhněte Kartu "
-"novou."
+msgid "A player who possesses no title or the title of \"#text(dark-red)[Blood Knight]\" may not use the Diplomacy Ability Card. If a player who possesses no title or the title of \"#text(dark-red)[Blood Knight]\" draws the Diplomacy Ability Card, they may show it to the other players, then discard it and draw a new Ability Card in its stead."
+msgstr "Hráč, který nemá žádný titul nebo má titul \"#text(dark-red)[Krvavý Rytíř]\", nemůže použít Kartu Dovednosti Diplomacie. Pokud hráč, který nemá žádný titul nebo má titul \"#text(dark-red)[Krvavý Rytíř]\", vytáhne Kartu Dovednosti Diplomacie, může ji ukázat ostatním hráčům, poté ji odhodit a místo ní si vzít novou Kartu Dovednosti."
 
 #. type: text
 #: clash/bloody_grail.typ:97
 #, no-wrap
-msgid ""
-"Players can use their Deck of Might & Magic when paying gold to defend their "
-"Faction Town."
-msgstr ""
-"Hráči mohou použít svůj Balíček Síly a Magie při placení zlata na obranu "
-"městské oblasti své Frakce."
+msgid "A player who possesses the title of \"#text(cobalt)[Grail Knight]\" may not use the Diplomacy Ability Card to Recruit Neutral :azure: Units."
+msgstr "Hráč, který má titul \"#text(cobalt)[Rytíř Grálu]\", nemůže použít Kartu Dovednosti Diplomacie k Naverbování Neutrálních :azure: Jednotek."
 
 #. type: text
 #: clash/bloody_grail.typ:98
+#, no-wrap
+msgid "Whenever an Astrologers Proclaim or Event Card that allows you to Recruit Neutral Units is drawn, ignore it and draw a new Astrologers Proclaim or Event Card."
+msgstr "Kdykoli je vytažena Karta Prohlášení Astrologů nebo Karta Události, která umožňuje Naverbování Neutrálních Jednotek, ignorujte ji a vytáhněte Kartu novou."
+
+#. type: text
+#: clash/bloody_grail.typ:99
+#, no-wrap
+msgid "Players can use their Deck of Might & Magic when paying gold to defend their Faction Town."
+msgstr "Hráči mohou použít svůj Balíček Síly a Magie při placení zlata na obranu městské oblasti své Frakce."
+
+#. type: text
+#: clash/bloody_grail.typ:100
 #, no-wrap
 msgid "Ignore Combat encounters on the Field with the Grail."
 msgstr "Ignorujte střety v Souboji na Poli s Grálem."
 
 #. type: text
-#: clash/bloody_grail.typ:99
-#, no-wrap
-msgid ""
-"Players may not Visit the Field with the Grail Token unless they have already"
-" Visited at least two Obelisks or the Grail Token has been taken by any Hero "
-"at least once."
-msgstr ""
-"Hráči nemohou Navštívit Pole se Žetonem Grálu, dokud již nenavštívili alespoň"
-" dva Obelisky nebo Žeton Grálu nebyl získán jakýmkoli Hrdinou alespoň jednou."
-
-#. type: text
-#: clash/bloody_grail.typ:100
-#, no-wrap
-msgid ""
-"To obtain the Grail Token, a player’s Hero must spend 2~:movement: on the "
-"Field with the Grail."
-msgstr ""
-"Aby hráč získal Žeton Grálu, musí jeho Hrdina utratit 2~:movement: na Poli s "
-"Grálem."
-
-#. type: text
 #: clash/bloody_grail.typ:101
 #, no-wrap
-msgid ""
-"If a player does not possess the title of \"#text(dark-red)[Blood Knight],\" "
-"they must Remove a Faction Unit Card from their Unit Deck immediately after "
-"obtaining the Grail Token. This effect can only occur once per player."
-msgstr ""
-"Pokud hráč nemá titul #text(dark-red)[Krvavý Rytíř], musí okamžitě po získání"
-" Žetonu Grálu odstranit Kartu Jednotky své Frakce z Balíčku Jednotek. Tento "
-"efekt může nastat pouze jednou na hráče."
+msgid "Players may not Visit the Field with the Grail Token unless they have already Visited at least two Obelisks or the Grail Token has been taken by any Hero at least once."
+msgstr "Hráči nemohou Navštívit Pole se Žetonem Grálu, dokud již nenavštívili alespoň dva Obelisky nebo Žeton Grálu nebyl získán jakýmkoli Hrdinou alespoň jednou."
 
 #. type: text
 #: clash/bloody_grail.typ:102
 #, no-wrap
-msgid ""
-"If another Hero defeats the Hero with the Grail Token, they also take the "
-"Grail Token."
-msgstr ""
-"Pokud jiný Hrdina porazí Hrdinu s Žetonem Grálu, také získá Žeton Grálu."
+msgid "To obtain the Grail Token, a player’s Hero must spend 2~:movement: on the Field with the Grail."
+msgstr "Aby hráč získal Žeton Grálu, musí jeho Hrdina utratit 2~:movement: na Poli s Grálem."
 
 #. type: text
 #: clash/bloody_grail.typ:103
 #, no-wrap
-msgid ""
-"If a Hero with the Grail Token Surrenders, the Grail Token is placed on the "
-"hex where the Hero Surrendered."
-msgstr ""
-"Pokud se Hrdina s Žetonem Grálu vzdá, Žeton Grálu je umístěn na Pole, kde se "
-"Hrdina vzdal."
+msgid "If a player does not possess the title of \"#text(dark-red)[Blood Knight],\" they must Remove a Faction Unit Card from their Unit Deck immediately after obtaining the Grail Token. This effect can only occur once per player."
+msgstr "Pokud hráč nemá titul \"#text(dark-red)[Krvavý Rytíř]\", musí okamžitě po získání Žetonu Grálu odstranit Kartu Jednotky své Frakce z Balíčku Jednotek. Tento efekt může nastat pouze jednou na hráče."
 
 #. type: text
 #: clash/bloody_grail.typ:104
 #, no-wrap
-msgid ""
-"If a Neutral army defeats the Hero with the Grail Token, the Grail Token is "
-"placed on the Field where the Hero was defeated."
-msgstr ""
-"Pokud Neutrální armáda porazí Hrdinu s Žetonem Grálu, Žeton Grálu je umístěn "
-"na Pole, kde byl Hrdina poražen."
+msgid "If another Hero defeats the Hero with the Grail Token, they also take the Grail Token."
+msgstr "Pokud jiný Hrdina porazí Hrdinu s Žetonem Grálu, také získá Žeton Grálu."
 
 #. type: text
 #: clash/bloody_grail.typ:105
 #, no-wrap
-msgid ""
-"If a Hero with the Grail Token casts Town Portal or uses the Inferno Faction "
-"Castle Gate building, the Grail Token is placed on the hex where the Spell "
-"was cast or the building used."
-msgstr ""
-"Pokud Hrdina s Žetonem Grálu vyvolá Městský Portál nebo použije budovu Hradní"
-" Brána Frakce Peklo, Žeton Grálu je umístěn na Pole, kde bylo Kouzlo vyvoláno"
-" nebo použita budova."
+msgid "If a Hero with the Grail Token Surrenders, the Grail Token is placed on the hex where the Hero Surrendered."
+msgstr "Pokud se Hrdina s Žetonem Grálu vzdá, Žeton Grálu je umístěn na Pole, kde se Hrdina vzdal."
 
 #. type: text
 #: clash/bloody_grail.typ:106
 #, no-wrap
-msgid ""
-"The Grail Token behaves like a Permanent Card that does not count towards "
-"your hand limit and cannot be discarded; it grants the following effect when "
-"played: \"∞ Once during each Combat, if the Hero is a #text(dark-red)[Blood "
-"Knight], discard a Card to remove up to 2~:damage: from your Units and assign"
-" it to enemy Units.\""
-msgstr ""
-"Žeton Grálu se chová jako Trvalá Karta, která se nezapočítává do limitu karet"
-" na ruce a nemůže být odhozena; při hraní poskytuje následující efekt: ∞ "
-"Jednou během každého Souboje, pokud je Hrdina #text(dark-red)[Krvavý Rytíř], "
-"odhoďte Kartu, abyste odstranili až 2~:damage: z vašich Jednotek a přidělili "
-"je nepřátelským Jednotkám."
+msgid "If a Neutral army defeats the Hero with the Grail Token, the Grail Token is placed on the Field where the Hero was defeated."
+msgstr "Pokud Neutrální armáda porazí Hrdinu s Žetonem Grálu, Žeton Grálu je umístěn na Pole, kde byl Hrdina poražen."
 
 #. type: text
 #: clash/bloody_grail.typ:107
 #, no-wrap
-msgid ""
-"A Hero with the Grail Token who possesses the title of \"#text(cobalt)[Grail "
-"Knight]\" may pay 10~:gold: or 3~:valuables: at any Temple map location to "
-"cleanse the Grail. Place a blue Faction Cube on the Grail Token to mark this "
-"effect."
-msgstr ""
-"Hrdina s Žetonem Grálu, který má titul #text(cobalt)[Rytíř Grálu], může "
-"zaplatit 10~:gold: nebo 3~:valuables: na jakémkoliv místě chrámové mapy, aby "
-"očistil Grál. Umístěte modrou Kostičku Frakce na Žeton Grálu, aby byl tento "
-"efekt označen."
+msgid "If a Hero with the Grail Token casts Town Portal or uses the Inferno Faction Castle Gate building, the Grail Token is placed on the hex where the Spell was cast or the building used."
+msgstr "Pokud Hrdina s Žetonem Grálu vyvolá Městský Portál nebo použije budovu Hradní Brána Frakce Peklo, Žeton Grálu je umístěn na Pole, kde bylo Kouzlo vyvoláno nebo použita budova."
 
 #. type: text
 #: clash/bloody_grail.typ:108
 #, no-wrap
-msgid ""
-"Once cleansed, the Grail Token behaves like a Permanent Card that does not "
-"count towards your hand limit and cannot be discarded; it grants the "
-"following effect when played: \"∞ Once during each Combat Round, if the Hero "
-"is a #text(cobalt)[Grail Knight], discard a Card to remove up to 2~:damage: "
-"from your Units.\""
-msgstr ""
-"Jakmile je Grál očištěn, Žeton Grálu se chová jako Trvalá Karta, která se "
-"nezapočítává do limitu karet na ruce a nemůže být odhozena; při hraní "
-"poskytuje následující efekt: ∞ Jednou během každého Kola Souboje, pokud je "
-"Hrdina #text(cobalt)[Rytíř Grálu], odhoďte Kartu, abyste odstranili až "
-"2~:damage: z vašich Jednotek."
+msgid "The Grail Token behaves like a Permanent Card that does not count towards your hand limit and cannot be discarded; it grants the following effect when played: \"∞ Once during each Combat, if the Hero is a #text(dark-red)[Blood Knight], discard a Card to remove up to 2~:damage: from your Units and assign it to enemy Units.\""
+msgstr "Žeton Grálu se chová jako Trvalá Karta, která se nezapočítává do limitu karet na ruce a nemůže být odhozena; při hraní poskytuje následující efekt: ∞ Jednou během každého Souboje, pokud je Hrdina \"#text(dark-red)[Krvavý Rytíř]\", odhoďte Kartu, abyste odstranili až 2~:damage: z vašich Jednotek a přidělili je nepřátelským Jednotkám."
 
 #. type: text
-#: clash/bloody_grail.typ:120
+#: clash/bloody_grail.typ:109
+#, no-wrap
+msgid "A Hero with the Grail Token who possesses the title of \"#text(cobalt)[Grail Knight]\" may pay 10~:gold: or 3~:valuables: at any Temple map location to cleanse the Grail. Place a blue Faction Cube on the Grail Token to mark this effect."
+msgstr "Hrdina s Žetonem Grálu, který má titul \"#text(cobalt)[Rytíř Grálu]\", může zaplatit 10~:gold: nebo 3~:valuables: na jakémkoliv místě chrámové mapy, aby očistil Grál. Umístěte modrou Kostičku Frakce na Žeton Grálu, aby byl tento efekt označen."
+
+#. type: text
+#: clash/bloody_grail.typ:110
+#, no-wrap
+msgid "Once cleansed, the Grail Token behaves like a Permanent Card that does not count towards your hand limit and cannot be discarded; it grants the following effect when played: \"∞ Once during each Combat Round, if the Hero is a #text(cobalt)[Grail Knight], discard a Card to remove up to 2~:damage: from your Units.\""
+msgstr "Jakmile je Grál očištěn, Žeton Grálu se chová jako Trvalá Karta, která se nezapočítává do limitu karet na ruce a nemůže být odhozena; při hraní poskytuje následující efekt: ∞ Jednou během každého Kola Souboje, pokud je Hrdina \"#text(cobalt)[Rytíř Grálu]\", odhoďte Kartu, abyste odstranili až 2~:damage: z vašich Jednotek."
+
+#. type: text
+#: clash/bloody_grail.typ:126
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr "SCÉNÁŘ PRO 2 HRÁČE"
 
 #. type: text
-#: clash/bloody_grail.typ:124
+#: clash/bloody_grail.typ:130
 #, no-wrap
 msgid "4-PLAYER SCENARIO"
 msgstr "SCÉNÁŘ PRO 4 HRÁČE"

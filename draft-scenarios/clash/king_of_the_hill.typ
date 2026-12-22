@@ -72,7 +72,7 @@
   - Secondary Heroes act as Main Heroes, with full Deck access and 3~:movement:.
   - After losing a Combat, the defeated Hero is moved to its starting Town.
   - After PvP Combat, both players gain their lost :bronze: and :silver: Faction Units back.
-  - The player controlling "The Hill" may #glyph("pay", size: 8pt) 6~:gold: and 6~:building_materials: to gain Walls and Arrow Tower until their next turn.
+  - The player controlling "The Hill" may :pay-8: 6~:gold: and 6~:building_materials: to gain Walls and Arrow Tower until their next turn.
   - Level VI and VII Combats cannot be skipped.
   - "The Hill" Combat reward: Recruit one Neutral Unit you defeated for free.
   - *Obelisks:* Search (2) :artifact:.
@@ -85,7 +85,7 @@
   - After winning a Neutral Combat, you may Recruit one of the defeated Neutral Units for half the recruitment :gold: rounded up (you may use only one Neutral Unit Recruited this way in a Combat).
   - When a Unit with :defense: is attacked but suffers no :damage:, it gains a Corrosion token. That token is removed when that Unit takes damage.
   - Additional Trading Post actions:
-    - You may Search (2) :artifact: and #glyph("pay", size: 8pt) 6~:gold: for minor, 8~:gold: for major, or 11~:gold: for Relic.
+    - You may Search (2) :artifact: and :pay-8: 6~:gold: for minor, 8~:gold: for major, or 11~:gold: for Relic.
     - For 2 × _X_+2 :gold:, you may remove *any* Card from your hand or discard (#emph[X]is the amount of times you have used this mode).
   - Split the :artifact: and Spell Decks as depicted in the Tournament Book.
   - In a 2-player game when a player gains VPs for controlling the Hill, that player also has to place 1~:damage: to their most expensive Unit.

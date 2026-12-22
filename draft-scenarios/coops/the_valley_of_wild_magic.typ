@@ -112,5 +112,7 @@
 
   #v(1fr)
 
-  #map("the_valley_of_wild_magic.png", width: 80%, caption: [MAP LAYOUT])
+  #map("the_valley_of_wild_magic.png", width: 80%, caption: [MAP LAYOUT], caption-size: 9.96pt)
+
+  #v(22pt)
 ]

@@ -96,7 +96,7 @@
 
   #v(1fr)
 
-  #align(center, picture("art/dimension_door.png", width: 100%, opacity: 20%))
+  #align(center, picture("art/dimension_door.png", width: per-language(100%, fr: 60%), opacity: 20%))
 
   #v(1fr)
 ]

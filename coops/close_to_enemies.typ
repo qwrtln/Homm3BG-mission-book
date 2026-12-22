@@ -5,6 +5,8 @@
   image: "images/ballistics.png",
 ) <close-to-enemies>
 
+#show: closer.with(pl: 90%, fr: 90%, de: 95%)
+
 #columns(2, fill-page: false)[
   *Author:* Kelghor
 
@@ -101,22 +103,26 @@
   == Settlements Defenders
 
   - The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row).
+
+  #per-language(none, de: colbreak())
+
   - After drawing an enemy army, a Player may discard one enemy Unit Card and draw a new Unit of the same Tier.
   - The combat does not cost :movement:.
   - After winning a combat, gain 2~:experience:.
 ]
 
-#pagebreak()
+// The German text is longer and shares its last page with the maps, which are smaller for that.
+#per-language(pagebreak(), de: none)
 
-#map("close_to_enemies_p1.png", width: 9cm, at: (10.5cm, 4.61cm), caption: [1-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_p1.png", width: per-language(9cm, de: 7.2cm), at: (10.5cm, per-language(4.61cm, de: 7.99cm)), caption: [1-PLAYER SCENARIO | EXAMPLE])
 
-#map("close_to_enemies_p2.png", width: 13.5cm, at: (10.5cm, 10.78cm), caption: [2-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_p2.png", width: per-language(13.5cm, de: 9.9cm), at: (10.5cm, per-language(10.78cm, de: 13.26cm)), caption: [2-PLAYER SCENARIO | EXAMPLE])
 
-#v(14.56cm)
+#v(per-language(14.56cm, de: 10.4cm))
 
 #game-table(
   title: [Enemy Clan Armies],
-  height: 9.17cm,
+  height: per-language(9.17cm, de: 8.4cm),
   columns: (20%, 1fr, 1fr, 1fr, 1fr),
   header: ([], [Easy], [Normal], [Hard], [Impossible]),
   heights: 1.2cm,

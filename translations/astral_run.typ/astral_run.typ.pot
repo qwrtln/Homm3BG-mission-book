@@ -283,7 +283,7 @@ msgstr ""
 #. type: text
 #: clash/astral_run.typ:76
 #, no-wrap
-msgid "*Obelisk:* Guarded by Level VI Neutral Units. Search (4) #glyph(\"skill\", size: 8pt), :spellpower: or :artifact:. \\ *First to Flag:* Gain Empowered Ability Token."
+msgid "*Obelisk:* Guarded by Level VI Neutral Units. Search (4) :skill-8:, :spellpower: or :artifact:. \\ *First to Flag:* Gain Empowered Ability Token."
 msgstr ""
 
 #. type: text

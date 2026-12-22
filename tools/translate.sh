@@ -18,22 +18,35 @@ if [[ "${1:-}" == "-s" || "${1:-}" == "--scenario" ]]; then
 fi
 
 export PERL5LIB="$PWD/tools/po4a${PERL5LIB:+:$PERL5LIB}"
-configs=$(mktemp -d)
-trap 'rm -rf "$configs"' EXIT
-
-rest=$(grep -v '^\[type:' po4a.cfg)
-number=0
-while read -r line; do
-  number=$((number + 1))
-  printf '%s\n\n%s\n' "$rest" "$line" > "$configs/$(printf '%03d' $number).cfg"
-done < <(grep '^\[type:' po4a.cfg | grep -F "$search")
-
-if [[ $number -eq 0 ]]; then
+settings=$(grep -v '^\[type:' po4a.cfg)
+files=$(grep '^\[type:' po4a.cfg | grep -F -- "$search") || {
   echo "po4a.cfg lists no file that matches '$search'." >&2
   exit 1
-fi
+}
 
-# The paths in the configs are relative to the repository.
-printf '%s\n' "$configs"/*.cfg \
-  | xargs -P "$(nproc)" -I{} po4a --srcdir "$PWD" --destdir "$PWD" "$@" {} \
+# translate <settings> <the line of one file in po4a.cfg> [po4a options]
+translate() {
+  local settings=$1 file=$2
+  shift 2
+  # The paths in po4a.cfg are relative to the repository.
+  po4a --srcdir "$PWD" --destdir "$PWD" "$@" <(printf '%s\n\n%s\n' "$settings" "$file")
+}
+export -f translate
+
+printf '%s\n' "$files" \
+  | xargs -d '\n' -P "$(nproc)" -I{} bash -c 'translate "$@"' _ "$settings" {} "$@" \
   | { grep -v "^ *([0-9]* entries)$" || true; }
+
+# po4a can end without an error and without a file, so look for the files.
+languages=$(sed -n 's/^\[po4a_langs\] *//p' po4a.cfg)
+missing=0
+while read -r _ _ source _; do
+  for language in $languages; do
+    output="$(dirname "$source")/translated/$language/$(basename "$source")"
+    if [[ ! -f "$output" ]]; then
+      echo "Not written: $output" >&2
+      missing=1
+    fi
+  done
+done <<< "$files"
+exit "$missing"

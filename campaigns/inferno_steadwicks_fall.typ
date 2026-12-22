@@ -6,6 +6,8 @@
   image: "images/firewall.png",
 ) <inferno-steadwicks-fall>
 
+#show: closer.with(fr: 90%)
+
 #columns(2)[
   *Author:* Tm335
 
@@ -54,7 +56,7 @@
     - A "Pack" of Griffins
     - A Ballista War Machine
   - *AI Deck:*
-    - 5 × Might #glyph("might", size: 12pt) Card
+    - 5 × Might :might-12: Card
     - 1 × Magic :magic: Card
     - 3 × Skill :skill: Card
   - *Spells:*
@@ -66,7 +68,7 @@
   - *Army:*
     Neutral Army one Level higher than your Hero Level (Max Level VI)#footnote[See page 35, "Field Difficulty Level Table" in the Core Rulebook, for further details on the number of Neutral Units you have to draw for this Neutral Army.]
   - *AI Deck:*
-    - 2 × #glyph("might", size: 12pt) Might Card
+    - 2 × :might-12: Might Card
     - 2 × :magic: Magic Card
   - *Spells:*
     - 2 × Slow#footnote[All the Charging Heroes' Enemies use the same AI and Spell Decks. Reset them after every Combat.]

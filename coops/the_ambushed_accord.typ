@@ -50,7 +50,7 @@
   == Timed Events
 
   *2nd Round:*
-  - Build either :building_special_tent: or #glyph("building_special_gears", size: 12pt) for free, ignoring any prerequisite buildings.
+  - Build either :building_special_tent: or :building_special_gears-12: for free, ignoring any prerequisite buildings.
     Prerequisite buildings are not granted and must be built separately to use their effects.
 
   *End of 4th Round:*

@@ -97,5 +97,5 @@
 
   #v(1fr)
 
-  #map("dragon-valley-4p.png", width: 115%, caption: [4-PLAYER SCENARIO])
+  #map("dragon-valley-4p.png", width: 115%, shift: -12pt, caption: [4-PLAYER SCENARIO])
 ]

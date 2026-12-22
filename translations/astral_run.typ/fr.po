@@ -283,8 +283,8 @@ msgstr "*Sanctuaire :* Fouillez (2) votre deck. _Visitable une fois par faction_
 #. type: text
 #: clash/astral_run.typ:76
 #, no-wrap
-msgid "*Obelisk:* Guarded by Level VI Neutral Units. Search (4) #glyph(\"skill\", size: 8pt), :spellpower: or :artifact:. \\ *First to Flag:* Gain Empowered Ability Token."
-msgstr "*Obélisque :* Gardé par des Unités neutres de Niveau VI. Fouillez (4) #glyph(\"skill\", size: 8pt), :spellpower: ou :artifact:. \\ *Premier à Revendiquer :* Gagnez un jeton Compétence renforcée."
+msgid "*Obelisk:* Guarded by Level VI Neutral Units. Search (4) :skill-8:, :spellpower: or :artifact:. \\ *First to Flag:* Gain Empowered Ability Token."
+msgstr "*Obélisque :* Gardé par des Unités neutres de Niveau VI. Fouillez (4) :skill-8:, :spellpower: ou :artifact:. \\ *Premier à Revendiquer :* Gagnez un jeton Compétence renforcée."
 
 #. type: text
 #: clash/astral_run.typ:77

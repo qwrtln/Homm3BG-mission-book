@@ -67,5 +67,7 @@
 
   #v(1fr)
 
-  #map("brothers_in_arms.png", width: 110%)
+  #map("brothers_in_arms.png", width: 110%, shift: -6pt)
+
+  #v(3pt)
 ]

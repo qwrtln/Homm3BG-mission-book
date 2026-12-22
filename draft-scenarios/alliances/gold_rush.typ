@@ -63,7 +63,7 @@
   - In *PvP games*, if nobody wins after 13 Rounds, the winner is the player/team who is able to pay the highest *tranche* value with their remaining resources.
 
   // Below both columns of this page.
-  #on-page(y: 19.6cm, block(width: text-width)[
+  #on-page(y: 20.06cm, block(width: text-width)[
     #game-table(
       height: 11.72cm,
       columns: (25%, 71%),
@@ -81,9 +81,13 @@
         [Combat with Neutral Units cannot be skipped#super[\*]. Take the Grail Token and lose all remaining :movement-yellow:.],
     )
 
-    #text(size: 9.96pt)[#super[\*] Including Quick Combat. Bypassing without visiting the Field (such as with the _Pathfinding_ Ability) is still allowed.]
+    #v(-24pt)
+    #set text(size: 9.96pt, top-edge: 8.4pt, bottom-edge: -3.6pt)
+    #set par(spacing: 0pt, leading: 0pt)
 
-    #text(size: 9.96pt)[#super[\*\*] For example: if you choose increasing :valuables: production, you increase it by two and get 2~:valuables: if you are first player to Flag this settlement. If you choose reinforcement, you may reinforce two Units.]
+    #h(3pt)#super[\*] Including Quick Combat. Bypassing without visiting the Field (such as with the _Pathfinding_ Ability) is still allowed.
+
+    #super[\*\*] For example: if you choose increasing :valuables: production, you increase it by two and get 2~:valuables: if you are first player to Flag this settlement. If you choose reinforcement, you may reinforce two Units.
   ])
 
   #next-column()
@@ -111,11 +115,7 @@
     [13th], [–], [60~:gold:], [120~:gold:],
   )
 
-  #v(1fr)
-
-  #align(center, picture("art/elemental_conflux.png", width: 100%, opacity: 20%))
-
-  #v(1fr)
+  #place(dy: 39pt, picture("art/elemental_conflux.png", width: 100%, opacity: 20%))
 
   #map("gold_rush-solo.png", width: 5.1cm, at: (15.25cm, 5.14cm))[
     #label(69.61%, 73.38%, color: sky-blue)[N1]

@@ -22,7 +22,7 @@ msgstr ""
 #: campaigns/castle_greek_gift.typ:4
 #, no-wrap
 msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Kampaň Hradu − Dámský Gambit"
+msgstr "Kampaň \"Hradu\" − Dámský Gambit"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:5
@@ -262,7 +262,7 @@ msgstr "*1. Kolo:*"
 #: campaigns/castle_greek_gift.typ:84
 #, no-wrap
 msgid "Read \"Distant Threat\" section"
-msgstr "Přečtěte sekci Vzdálená Hrozba"
+msgstr "Přečtěte sekci \"Vzdálená Hrozba\""
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:86
@@ -274,7 +274,7 @@ msgstr "*Jakmile vstoupíte na Osadu F3:*"
 #: campaigns/castle_greek_gift.typ:87
 #, no-wrap
 msgid "Read \"Reverent Allies\" section"
-msgstr "Přečtěte sekci Úctyhodní Spojenci"
+msgstr "Přečtěte sekci \"Úctyhodní Spojenci\""
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:89
@@ -286,7 +286,7 @@ msgstr "*Před soubojem s nepřátelským Hrdinou:*"
 #: campaigns/castle_greek_gift.typ:90
 #, no-wrap
 msgid "Read \"Bait and Switch\" section"
-msgstr "Přečtěte sekci Návnada a Záměna"
+msgstr "Přečtěte sekci \"Návnada a Záměna\""
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:92
@@ -298,7 +298,7 @@ msgstr "*Když dokončíte Scénář:*"
 #: campaigns/castle_greek_gift.typ:93
 #, no-wrap
 msgid "Read \"The Chase Begins\" section"
-msgstr "Přečtěte sekci Pronásledování Začíná"
+msgstr "Přečtěte sekci \"Pronásledování Začíná\""
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:95
@@ -418,19 +418,19 @@ msgstr "Postava přistála rychlostí blesku necelý metr od nich a odhalila zar
 #: campaigns/castle_greek_gift.typ:162
 #, no-wrap
 msgid "With a deeper, and more reverberating voice than any man, the angel was first to speak. \"Queen Catherine. I expected you might come when I spied the rot taking form in the hills.\""
-msgstr "Anděl pronesl slova jako první, hlubokým a zvučnějším hlasem než kterýkoli smrtelník spustil:Královno Catherine. Čekal jsem, že přijdete, jakmile jsem zahlédl hnilobu formující se v kopcích."
+msgstr "Anděl pronesl slova jako první, hlubokým a zvučnějším hlasem než kterýkoli smrtelník spustil:\"Královno Catherine. Čekal jsem, že přijdete, jakmile jsem zahlédl hnilobu formující se v kopcích.\""
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:166
 #, no-wrap
 msgid "Catherine responded with a smile. It was good to see she still had allies; her forces would need bolstering to take on the undead. \"It's good to see you, my friend,\" she said. \"It seems Steadwick is threatened again, and I ride to root out the evil before it can seed. Would you join me at my side?\""
-msgstr "Catherine jej odměnila úsměvem. Bylo příjemné vidět že má stále nějaké spojence na své straně. Její síly vyžadují posily kdyby se měly udat s nemrtvými. Ráda Vás vidím, příteli, dodala. Vypadá to, že Steadwick je opět v ohrožení a já jedu to zlo vykořenit dřív, než se stihne vysemenit. Přidáte se na moji stranu?"
+msgstr "Catherine jej odměnila úsměvem. Bylo příjemné vidět že má stále nějaké spojence na své straně. Její síly vyžadují posily kdyby se měly udat s nemrtvými. \"Ráda Vás vidím, příteli,\" dodala. \"Vypadá to, že Steadwick je opět v ohrožení a já jedu to zlo vykořenit dřív, než se stihne vysemenit. Přidáte se na moji stranu?\""
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:172
 #, no-wrap
 msgid "\"Of course, my queen!\" the angel barked. \"Combined, no evil can thwart our advance!\" As the final words left his lips and began to echo, he drew his weapon. The longsword ignited as it left its sheath, and its blazing glory had most of those kneeling averting their eyes. Immediately after, he took to the air and began circling the area again. Catherine smiled wide as she watched more angels appear, then looked back to her forces and extended an open palmed arm forward in a command to march."
-msgstr "Samozřejmě, má Královno! vyhrkl anděl.Společně nám žádné zlo nezabrání v postupu! Když poslední slova opustila jeho rty a roznesla se do dáli, vytáhl zbraň. Dlouhý meč vzplál, jakmile opustil pochvu, a jeho planoucí sláva donutila většinu klečících odvrátit zrak. Hned poté se vznesl do vzduchu a začal znovu kroužit kolem. Kateřina se zeširoka usmála, když viděla, jak se objevují další andělé, pak se ohlédla na své síly a natáhla ruku s otevřenou dlaní dopředu na povel k pochodu."
+msgstr "\"Samozřejmě, má Královno!\" vyhrkl anděl.\"Společně nám žádné zlo nezabrání v postupu!\" Když poslední slova opustila jeho rty a roznesla se do dáli, vytáhl zbraň. Dlouhý meč vzplál, jakmile opustil pochvu, a jeho planoucí sláva donutila většinu klečících odvrátit zrak. Hned poté se vznesl do vzduchu a začal znovu kroužit kolem. Kateřina se zeširoka usmála, když viděla, jak se objevují další andělé, pak se ohlédla na své síly a natáhla ruku s otevřenou dlaní dopředu na povel k pochodu."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:178
@@ -484,7 +484,7 @@ msgstr "Zaměnte Přízračného Draka a Hrozivé Rytíře :bronze: neutralní Z
 #: campaigns/castle_greek_gift.typ:204
 #, no-wrap
 msgid "Play \"Cloak of the Undead King IV\" and \"Cloak of the Undead King VI\" onto the packs of Zombies and Skeletons, respectively."
-msgstr "Zahrajte Plášť Krále Nemrtvých IV a Plášť Krále Nemrtvých VI na Tlupy Zombí i Kostlivců."
+msgstr "Zahrajte \"Plášť Krále Nemrtvých IV\" a \"Plášť Krále Nemrtvých VI\" na Tlupy Zombí i Kostlivců."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:205
@@ -532,19 +532,19 @@ msgstr "Těsně předtím, než se Catherine obrátila k přeskupujícím se sil
 #: campaigns/castle_greek_gift.typ:226
 #, no-wrap
 msgid "Archangels circled overhead, and Catherine threw her head to the sky, tears welling at the thought of losing what she had worked so hard to build. \"Find him!\" she roared, addressing whatever gods were listening as well as the angels above."
-msgstr "Archandělé jí kroužili nad hlavou a tak Catherine otočila hlavu k obloze zatímco jí vytryskly slzy při pomyšlení, že ztratí to, co tak tvrdě budovala. Najděte ho! zařvala a oslovila všechny bohy, kteří jí naslouchali, i Archanděly nad sebou."
+msgstr "Archandělé jí kroužili nad hlavou a tak Catherine otočila hlavu k obloze zatímco jí vytryskly slzy při pomyšlení, že ztratí to, co tak tvrdě budovala. \"Najděte ho!\" zařvala a oslovila všechny bohy, kteří jí naslouchali, i Archanděly nad sebou."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:229
 #, no-wrap
 msgid "\"Is that… wise?\" Rion asked softly."
-msgstr "Je to... moudré? zeptal se tiše Rion."
+msgstr "\"Je to... moudré?\" zeptal se tiše Rion."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:231
 #, no-wrap
 msgid "Catherine responded with fire in her eyes. \"What good is rebuilding a ruin when the fiend will just continue to play his tricks?\" she said. \"No. If we want to save Steadwick, we have to end him before he can further strengthen himself.\""
-msgstr "Catherine odpověděla s ohněm v očích. K čemu je dobré obnovovat zříceninu, když ten ďábel bude dál vyvádět své kousky? řekla. Ne.Jestli chceme Steadwick zachránit, musíme s ním skoncovat dřív, než se bude moci ještě víc posílit.“"
+msgstr "Catherine odpověděla s ohněm v očích. \"K čemu je dobré obnovovat zříceninu, když ten ďábel bude dál vyvádět své kousky?\" řekla. \"Ne.Jestli chceme Steadwick zachránit, musíme s ním skoncovat dřív, než se bude moci ještě víc posílit.\"“"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:235

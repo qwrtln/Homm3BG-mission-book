@@ -212,8 +212,8 @@ msgstr "*Deck I.A.:*"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:61
 #, no-wrap
-msgid "1 × Might #glyph(\"might\", size: 12pt) Card"
-msgstr "1 × Carte Force #glyph(\"might\", size: 12pt)"
+msgid "1 × Might :might-12: Card"
+msgstr "1 × Carte Force :might-12:"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:62
