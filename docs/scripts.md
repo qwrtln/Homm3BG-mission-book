@@ -6,16 +6,17 @@ It is assumed that all the scripts are run from the root directory of the reposi
 
 ## **build.sh**
 
-The main script for generating PDF files from source files in different languages and modes.
+The main script for generating PDF files from the `.typ` source files.
 
 **Dependencies:**
 
-- [Perl](https://www.perl.org/) for running LaTeX build tools
-- [po4a](https://github.com/mquinson/po4a) for translation handling - only if building the Mission Book (not Drafts) in non-English
+- [Typst](https://github.com/typst/typst) 0.15 or newer
+- [po4a](https://github.com/mquinson/po4a) for translation handling - only if building in a language other than English
+- [Python](https://www.python.org/) with [PyMuPDF](https://pymupdf.readthedocs.io/) for `-s`, see [optimize.sh](#optimizesh)
 
 **Usage:**
 ```bash
-tools/build.sh [language] [-p|--printable] [-m|--mono] [-d|--drafts] [-s|--scenario SEARCH] [-h|--help]
+tools/build.sh [language] [-d|--drafts] [-s|--scenario SEARCH] [-f|--feedback] [-n|--no-optimize] [--args ARGUMENTS] [-h|--help]
 ```
 
 **Arguments:**
@@ -27,12 +28,13 @@ tools/build.sh [language] [-p|--printable] [-m|--mono] [-d|--drafts] [-s|--scena
 **Options:**
 
 - `-d, --drafts`: Generate draft scenarios
-- `-s, --scenario <SEARCH>`: Build only scenario matching the input given (incompatible with `-d`)
-- `-m, --mono`: Monochrome mode (removes colored backgrounds from maps)
-- `-p, --printable`: Enable printable mode, currently not used for this project
+- `-s, --scenario <SEARCH>`: Build only the scenario matching the input given, a part of its title or file name (incompatible with `-d`)
+- `-f, --feedback`: Append the feedback page to a single scenario
+- `-n, --no-optimize`: Don't make the PDF of a single scenario smaller
+- `--args <ARGUMENTS>`: More arguments for Typst
 - `-h, --help`: Show help message
 
-Short options can be combined, e.g., `-dm` for drafts and mono.
+The monochrome mode (`-m`) and the printable mode (`-p`) are not available with Typst yet.
 
 **Examples:**
 
@@ -43,17 +45,47 @@ tools/build.sh
 # Build the French version
 tools/build.sh fr
 
-# Build the Polish version in monochrome mode
-tools/build.sh pl --mono
-
-# Build draft scenarios in monochrome mode
-tools/build.sh -dm
+# Build draft scenarios
+tools/build.sh -d
 
 # Build Sentinels scenario - this will produce sentinels.pdf file
 tools/build.sh -s sentinels
 
-# Build the 1st scenario of the Inferno campaign (A Devilish Plan) in Czech language and monochrome mode
-tools/build.sh cs -m -s devilish
+# Build the 1st scenario of the Inferno campaign (A Devilish Plan) in Czech language
+tools/build.sh cs -s devilish
+```
+
+A build takes a few seconds. To see your changes while you write, use Typst itself:
+
+```bash
+typst watch --root . --font-path assets/fonts --input scenario=coops/sentinels main.typ sentinels.pdf
+```
+
+## **translate.sh**
+
+Brings the `.po` files up to date with the English text, and writes the translated `.typ` files into the `translated/` folders.
+`build.sh` runs it for you.
+
+**Dependencies:**
+
+- [po4a](https://github.com/mquinson/po4a)
+
+**Usage:**
+```bash
+tools/translate.sh [language] [-s|--scenario SEARCH]... [po4a options]
+```
+
+Without a language it does all of them. `-s` takes only the files whose path contains the text you give.
+po4a cannot be run on `po4a.cfg` directly.
+
+**Examples:**
+
+```bash
+# After changing an English text: update all .po files
+tools/translate.sh --no-translations
+
+# How much of the Czech book is translated?
+tools/translate.sh cs --no-update -v
 ```
 
 ## **pdf2image.sh**
@@ -120,7 +152,7 @@ tools/compare_pages.sh (<language> | -d | -s|--scenario SEARCH) [-r <range> | -a
 **Optional:**
 
 - `-s, --scenario <SEARCH>`: Compare against a single scenario.
-- `-m, --mono`: Use monochrome version for baseline comparison
+- `-m, --mono`: Use monochrome version for baseline comparison (published files only)
 - `-g, --highlight`: Mark changed areas: added text in green on your build (right), removed text in red on the baseline (left)
 
 **Examples:**
@@ -171,17 +203,17 @@ tools/continuous_fuzzy_diff.sh <path_to_po_file>
 
 ```bash
 # See updates in the French translation of the Sentinels scenario
-tools/continuous_fuzzy_diff.sh translations/sentilens.tex/fr.po
+tools/continuous_fuzzy_diff.sh translations/sentinels.typ/fr.po
 ```
 
 ## **optimize.sh**
 
-Optimizes PDF files for distribution by significantly reducing file size while maintaining quality.
+Makes PDF files several times smaller for publishing: pictures are stored as JPEG, with at most 300 pixels per inch.
+Text and links don't change.
 
 **Dependencies:**
 
-- [Ghostscript](https://www.ghostscript.com/) for PDF processing
-- [Python](https://www.python.org/) with [pikepdf](https://pikepdf.readthedocs.io/) to repair the text of the "ffi" and "ffl" ligatures, which Ghostscript breaks. The container ships pikepdf; elsewhere [uv](https://docs.astral.sh/uv/) installs it.
+- [Python](https://www.python.org/) with [PyMuPDF](https://pymupdf.readthedocs.io/). The container ships it; elsewhere [uv](https://docs.astral.sh/uv/) installs it.
 
 **Usage:**
 ```bash
@@ -195,18 +227,13 @@ tools/optimize.sh [language] [options]
 **Options:**
 
 - `-d, --drafts`: Optimize draft scenarios PDF instead of language PDF
-- `--cmyk`: Convert colors to CMYK color space for professional printing
 - `-f FILE`: Use arbitrary PDF file
-- `--bypass-repair`: Skip the ligature repair and keep Ghostscript's output as is
 
 **Examples:**
 
 ```bash
 # Optimize the English version (default)
 tools/optimize.sh
-
-# Optimize the Polish version with CMYK conversion
-tools/optimize.sh pl --cmyk
 
 # Optimize draft scenarios
 tools/optimize.sh -d
@@ -230,15 +257,9 @@ Where `<language>` is the language code (e.g., `en`, `pl`, `fr`, `cs`).
 **Example:**
 ```bash
 $ tools/find_fuzzy.sh cs
-translations/castle_two_knights_defense.tex/cs.po:129:#, fuzzy, no-wrap
-translations/castle_two_knights_defense.tex/cs.po-130-msgid ""
-translations/castle_two_knights_defense.tex/cs.po-131-"\\subsection*{\\MakeUppercase{Scenario length}}\n"
-translations/castle_two_knights_defense.tex/cs.po-132-"\n"
---
-translations/castle_two_knights_defense.tex/cs.po:140:#, fuzzy, no-wrap
-translations/castle_two_knights_defense.tex/cs.po-141-msgid ""
-translations/castle_two_knights_defense.tex/cs.po-142-"This Scenario plays out over 8 Rounds.\n"
-translations/castle_two_knights_defense.tex/cs.po-143-"\n"
+translations/the_ambushed_accord.typ/cs.po:21:#, fuzzy, no-wrap
+translations/the_ambushed_accord.typ/cs.po-22-#| msgid "Cooperative Scenario"
+translations/the_ambushed_accord.typ/cs.po-23-msgid "Cooperative Scenario"
 ...
 ```
 
@@ -246,46 +267,20 @@ This will search through all Czech translation files and display any translation
 
 ## **to_monochrome.sh**
 
-Converts color images to a selective monochrome format while preserving important details and transparency.
-Useful for creating black-and-white printer friendly files.
-This script is primarily used by `tools/build.sh` when the `-m` or `--mono` flag is specified.
-It converts the image to selective monochrome and replaces the original file.
-It probably doesn't need to be used standalone.
-
-**Dependencies:**
-
-- [ImageMagick](https://imagemagick.org/) for image processing
-
-**Usage:**
-```bash
-tools/to_monochrome.sh <input_image>
-```
-
-Where `<input_image>` is the path to the PNG image you want to convert.
-
-**Example:**
-```bash
-tools/to_monochrome.sh assets/maps/sentinels.png
-```
-
-All the files are edited in place for the time of building LaTeX files, and then restored to their original state after the build is complete.
-To speed up subsequent runs, a cache of all the images is stored in the `cache/` directory.
+Converts a color image to a selective monochrome format. It belongs to the monochrome mode, which is not available with Typst yet.
 
 ## **clean.sh**
 
-Cleans up the project directory by removing temporary files and restoring original files from Git.
+Cleans up the project directory by removing everything the other scripts produce: PDF files in the root directory and in `draft-scenarios/`, the `translated`, `cache` and `screenshots` directories.
 
 **Usage:**
 ```bash
 tools/clean.sh
 ```
 
-The script removes all `.aux` files, temporary directories like `translated` and `svg-inkscape`, the `cache` directory, and generated PDF files.
-It then uses `git restore` to bring back essential files that might have been modified or removed.
-
 ## **_find_scenario.sh**
 
-Finds a specific file to be build by the `tools/build.sh` script with the `-s` flag using an input given.
+Finds a specific file to be built by the `tools/build.sh` script with the `-s` flag using an input given.
 Probably should not be used on its own.
 
 ## **release.sh** (legacy)

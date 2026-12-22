@@ -7,7 +7,7 @@
 #let language = sys.inputs.at("lang", default: "en")
 #let single-scenario = "scenario" in sys.inputs
 
-// The English source of a file, or its translation. Translations are made by tools/po4a.sh.
+// The English source of a file, or its translation. Translations are made by tools/translate.sh.
 //   translated("clash/bloody_grail")
 #let translated(file) = {
   if language == "en" { return "/" + file + ".typ" }

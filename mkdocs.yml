@@ -34,6 +34,7 @@ nav:
   - Getting Started: index.md
   - Scenario Builder: https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=docs&utm_medium=referral
   - Writing Scenarios: scenarios.md
+  - Writing in Typst: typst.md
   - Translations: translations.md
   - Using Scripts: scripts.md
   - Container-based setup: container.md
