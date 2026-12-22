@@ -61,7 +61,7 @@ jobs=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 printf '%s\n' "$files" \
   | tr '\n' '\0' \
   | xargs -0 -P "$jobs" -I{} bash -c 'translate "$@"' _ "$settings" {} ${options[@]+"${options[@]}"} \
-  | { grep -v "^ *([0-9]* entries)$" || true; }
+  | sed -E 's/Split mode, creating a temporary POT://g; /^ *(\([0-9]+ entries\))?$/d; /^PO file for language [a-z]+ is missing/d'
 
 # po4a can end without an error and without a file, so look for the files.
 [[ $check == 1 ]] || exit 0

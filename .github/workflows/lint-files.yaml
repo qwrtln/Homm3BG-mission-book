@@ -54,11 +54,11 @@ jobs:
         run: |
           ERRORS=0
           WORDS=("card" "cube" "deck" "faction" "field" "grail" "hero" "level" "round" "scenario" "tile" "unit")
-          for file in $(git grep -Il '' | grep tex$ | grep -v metadata)
+          for file in $(git grep -Il '' | grep typ$)
           do
             for word in ${WORDS[@]}
             do
-              if grep -v "% no-check-caps$" $file | grep -q "\s$word\b\|\s${word}s\b\|\s${word}es\b"; then
+              if grep -v "// no-check-caps$" $file | grep -q "\s$word\b\|\s${word}s\b\|\s${word}es\b"; then
                 echo "---"
                 echo "Found \"$word\" or its plural instead of capitalized form in $file:" | grep -i $word --color=always
                 grep -nH --color=always "\s$word\b\|\s${word}s\b\|\s${word}es\b" $file
@@ -77,10 +77,10 @@ jobs:
         if: always()
         run: |
           ERRORS=0
-          for file in $(git grep -Il '' | grep tex$ | grep -v metadata)
+          for file in $(git grep -Il '' | grep typ$)
           do
-            if grep -v "% no-check-hard-space$" $file | grep -q -P '\d \\svg(\[[^]]*\])?\{'; then
-              grep -nHP --color=always '\d \\svg(\[[^]]*\])?\{' $file
+            if grep -v "// no-check-hard-space$" $file | grep -q -P '\d :[a-z_]+(-\d+)?:'; then
+              grep -nHP --color=always '\d :[a-z_]+(-\d+)?:' $file
               ERRORS=1
             fi
           done
@@ -88,7 +88,7 @@ jobs:
           if [[ $ERRORS == 1 ]]; then
             echo "---"
             echo "A number is followed by a plain space and a glyph, see the output above."
-            echo "Replace the space with a hard space, e.g. 2~\svg{gold}, so LaTeX does not break the line between them."
+            echo "Replace the space with a hard space, e.g. 2~:gold:, so Typst does not break the line between them."
             exit 1
           fi
 
@@ -96,7 +96,7 @@ jobs:
         if: always()
         run: |
           ERRORS=0
-          for file in $(git grep -Il '' | grep tex$ | grep -v metadata)
+          for file in $(git grep -Il '' | grep typ$)
           do
             if grep -q -P '\([IVX]+-[IVX]+\)' $file; then
               grep -nHP --color=always '\([IVX]+-[IVX]+\)' $file

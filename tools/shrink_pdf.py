@@ -66,6 +66,9 @@ def main(source, target, quality=QUALITY):
             doc.update_stream(xref, jpeg, compress=False)
             for key, value in (("Filter", "/DCTDecode"), ("DecodeParms", "null"), ("Width", str(width)), ("Height", str(height))):
                 doc.xref_set_key(xref, key, value)
+    with pymupdf.open(source) as original:
+        if any(a.get_text() != b.get_text() for a, b in zip(original, doc)):
+            sys.exit(f"{source}: the text changed, so no smaller file was written")
     doc.save(target, garbage=3, deflate=True, use_objstms=1)
     before, after = (os.path.getsize(f) / 1e6 for f in (source, target))
     print(f"{target}: {before:.1f} MB -> {after:.1f} MB")

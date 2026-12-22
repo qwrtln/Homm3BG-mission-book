@@ -477,7 +477,7 @@ for page in "${pages[@]}"; do
   fi
 
   echo "Combining pages $(printf %02d "$page")..."
-  magick montage "$aa_file" "$bb_file" -tile 2x1 -geometry +0+0 "${tmp_dir}/${identifier}-$(printf %02d "$page").png" && \
+  magick "$aa_file" "$bb_file" +append "${tmp_dir}/${identifier}-$(printf %02d "$page").png" && \
   rm "$aa_file" "$bb_file" &
 done
 wait

@@ -86,7 +86,7 @@
   - When a Unit with :defense: is attacked but suffers no :damage:, it gains a Corrosion token. That token is removed when that Unit takes damage.
   - Additional Trading Post actions:
     - You may Search (2) :artifact: and :pay-8: 6~:gold: for minor, 8~:gold: for major, or 11~:gold: for Relic.
-    - For 2 × _X_+2 :gold:, you may remove *any* Card from your hand or discard (#emph[X]is the amount of times you have used this mode).
+    - For 2 × _X_+2~:gold:, you may remove *any* Card from your hand or discard (#emph[X]is the amount of times you have used this mode).
   - Split the :artifact: and Spell Decks as depicted in the Tournament Book.
   - In a 2-player game when a player gains VPs for controlling the Hill, that player also has to place 1~:damage: to their most expensive Unit.
 ]

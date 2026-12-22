@@ -18,7 +18,7 @@ on:
 
 env:
   ARTIFACT_RETENTION_DAYS: 1
-  IMAGEMAGICK_URL: https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-22/ImageMagick-7.1.2-22-gcc-x86_64.AppImage
+  IMAGE: ghcr.io/qwrtln/homm3bg-typst:latest
 
 jobs:
   matrix-setup:
@@ -58,333 +58,32 @@ jobs:
       - name: Set up repository
         uses: actions/checkout@v6
 
-      - name: Cache po4a entries [${{ matrix.language }}]
-        if: matrix.language != 'en' && github.event_name == 'pull_request'
-        id: cache-po4a
-        uses: actions/cache@v5
-        with:
-          path: |
-            */translated/${{ matrix.language }}/*.tex
-          key: >-
-            po4a-${{ matrix.language }}-${{
-              hashFiles(
-                'po4a.cfg',
-                format('translations/*/{0}.po', matrix.language),
-                'translations/*/*.pot'
-              )
-            }}
-          restore-keys: |
-            po4a-${{ matrix.language }}-
-
-      - name: Generate translations for ${{ matrix.language }}
-        if: matrix.language != 'en' && steps.cache-po4a.outputs.cache-hit != 'true'
-        uses: qwrtln/po4a-action@v1.3
-        with:
-          version: "0.74"
-          config: "po4a.cfg"
-          args: "--no-update"
-          language: ${{ matrix.language }}
-
-      - name: Cache built PDF
-        uses: actions/cache@v5
-        if: github.event_name == 'pull_request'
-        id: cache-pdf
-        with:
-          path: |
-            ./main_${{ matrix.language }}.pdf
-          key: >-
-            pdf-${{ matrix.language }}-${{
-            matrix.language == 'en'
-            && hashFiles(
-                'main_en.tex',
-                'metadata.tex',
-                'structure.tex',
-                'campaigns/*.tex',
-                'coops/*.tex',
-                'clash/*.tex',
-                'sections/*.tex',
-                'assets/**/*',
-                '!assets/map-files/*'
-              )
-            || hashFiles(
-                format('main_{0}.tex', matrix.language),
-                'metadata.tex',
-                'structure.tex',
-                format('**/{0}/*.tex', matrix.language),
-                'assets/**/*',
-                '!assets/map-files/*'
-              )
-            }}
-          restore-keys: |
-            pdf-${{ matrix.language }}-
-
-      - name: Cache Inkscape artifacts
-        if: steps.cache-pdf.outputs.cache-hit != 'true'
-        uses: actions/cache@v5
-        with:
-          path: |
-            ./svg-inkscape
-          key: >-
-            inkscape-${{ hashFiles('assets/glyphs/*') }}
-          restore-keys: |
-            inkscape-
-
-      - name: Cache LaTeX build
-        if: steps.cache-pdf.outputs.cache-hit != 'true'
-        uses: actions/cache@v5
-        with:
-          path: |
-            ./main_${{ matrix.language }}.aux
-            ./main_${{ matrix.language }}.fdb_latexmk
-            ./main_${{ matrix.language }}.fls
-            ./main_${{ matrix.language }}.out
-            ./main_${{ matrix.language }}.toc
-            ./campaigns/**/*.aux
-            ./coops/**/*.aux
-            ./clash/**/*.aux
-            ./sections/**/*.aux
-          key: >-
-            texlive-mission-${{ matrix.language }}-${{
-            matrix.language == 'en'
-            && hashFiles(
-                'main_en.tex',
-                'metadata.tex',
-                'structure.tex',
-                'campaigns/*.tex',
-                'coops/*.tex',
-                'clash/*.tex',
-                'sections/*.tex',
-                'assets/**/*',
-                '!assets/map-files/*'
-              )
-            || hashFiles(
-                format('main_{0}.tex', matrix.language),
-                'metadata.tex',
-                'structure.tex',
-                format('**/{0}/*.tex', matrix.language),
-                'assets/**/*',
-                '!assets/map-files/*'
-              )
-            }}
-          restore-keys: |
-            texlive-mission-${{ matrix.language }}-
-
+      # Translates the sources first, if the language is not English
       - name: Compile mission book
-        if: steps.cache-pdf.outputs.cache-hit != 'true'
-        uses: xu-cheng/latex-action@v4
-        with:
-          docker_image: ghcr.io/qwrtln/homm3bg:latest
-          latexmk_use_lualatex: true
-          latexmk_shell_escape: true
-          pre_compile: export HOMM3_GITHUB_BUILD=1
-          root_file: main_${{ matrix.language }}.tex
-
-      - name: Find test string
-        id: test
-        if: github.event_name == 'pull_request' && steps.cache-pdf.outputs.cache-hit != 'true'
         run: |
-          NEEDLE="$(grep TEST_SUBSTRING= main_${{ matrix.language }}.tex | cut -f2 -d=)"
-          if [[ -z "$NEEDLE" ]]; then
-            echo "No TEST_SUBSTRING found in main_${{ matrix.language }}.tex."
-            exit 1
-          fi
-          echo "NEEDLE=$NEEDLE" >> $GITHUB_OUTPUT
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" -e HOMM3_GITHUB_BUILD=1 "$IMAGE" \
+            tools/build.sh ${{ matrix.language }}
 
+      # Stops with an error if the text of the smaller file is not the same
       - name: Optimize PDF
-        if: steps.cache-pdf.outputs.cache-hit != 'true'
-        id: optimize
-        uses: qwrtln/optimize-pdf@v10.08
-        with:
-          file-name: main_${{ matrix.language }}.pdf
-          quality-level: prepress
-          test-string: ${{ steps.test.outputs.needle }}
+        run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
+            tools/optimize.sh ${{ matrix.language }}
+          mv main_${{ matrix.language }}_optimized.pdf main_${{ matrix.language }}.pdf
 
       - name: Check number of pages
         if: matrix.language == 'en'
         id: check_pages
         run: |
-          if [[ "${{ steps.cache-pdf.outputs.cache-hit }}" == 'true' ]]; then
-            NUMBER_OF_PAGES=$(docker run --rm  -v "`pwd`:/app" -w /app minidocks/poppler pdfinfo main_${{ matrix.language }}.pdf | awk '/^Pages:/ {print $2}')
-          else
-            NUMBER_OF_PAGES=${{ steps.optimize.outputs.page-count }}
-          fi
-          echo "number_of_pages=${NUMBER_OF_PAGES}" > $GITHUB_OUTPUT
+          NUMBER_OF_PAGES=$(docker run --rm -v "$PWD:/data" "$IMAGE" \
+            pdfinfo main_${{ matrix.language }}.pdf | awk '/^Pages:/ {print $2}')
+          echo "number_of_pages=${NUMBER_OF_PAGES}" >> $GITHUB_OUTPUT
 
       - uses: actions/upload-artifact@v7
         with:
           name: main_${{ matrix.language }}
           path: main_${{ matrix.language }}.pdf
           retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
-
-  find_map_files:
-    runs-on: ubuntu-latest
-    if: github.event_name != 'pull_request'
-    outputs:
-      matrix: ${{ steps.set-matrix.outputs.matrix }}
-    steps:
-      - name: Set up repository
-        uses: actions/checkout@v6
-
-      - name: Find map files
-        id: set-matrix
-        run: |
-          IMAGES=$(find . -type f -name "*tex" -not -regex ".*/\(draft-scenarios\|translated\|svg-inkscape\|templates\)/.*" -exec grep -Po "maps[^}]*\.png" '{}' \; | sort -u | sed 's|maps/||')
-          echo "matrix=$(echo "$IMAGES" | jq -R -s -c 'split("\n") | map(select(length > 0)) | {map: .}')" >> $GITHUB_OUTPUT
-
-  make_maps_monochrome:
-    needs: find_map_files
-    runs-on: ubuntu-latest
-    name: Convert ${{ matrix.map }}
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJson(needs.find_map_files.outputs.matrix) }}
-    steps:
-      - name: Set up repository
-        uses: actions/checkout@v6
-
-      - name: Generate file hash
-        id: hash
-        run: |
-          HASH=$(sha256sum "assets/maps/${{ matrix.map }}" | cut -d ' ' -f 1)
-          echo "file_hash=$HASH" >> $GITHUB_OUTPUT
-
-      - name: Check processed map cache
-        id: cache-map
-        uses: actions/cache@v5
-        with:
-          path: assets/maps/${{ matrix.map }}
-          key: monochrome-map-${{ steps.hash.outputs.file_hash }}
-
-      - name: Cache ImageMagick AppImage
-        if: steps.cache-map.outputs.cache-hit != 'true'
-        id: cache-magick
-        uses: actions/cache@v5
-        with:
-          path: /usr/local/bin/magick
-          key: imagemagick-${{ env.IMAGEMAGICK_URL }}
-
-      - name: Install magick
-        if: steps.cache-map.outputs.cache-hit != 'true'
-        run: |
-          sudo add-apt-repository universe
-          sudo apt-get install -qq -y --no-install-recommends libfuse2t64  # FUSE is required for GH runners to run AppImages
-
-          if [[ ! -f /usr/local/bin/magick ]]; then
-            echo "No cache found, downloading ImageMagick AppImage."
-            wget --quiet ${{ env.IMAGEMAGICK_URL }} -O magick
-            chmod +x magick
-            mv magick /usr/local/bin/magick
-          fi
-
-      - name: Process map file
-        if: steps.cache-map.outputs.cache-hit != 'true'
-        run: tools/to_monochrome.sh "assets/maps/${{ matrix.map }}"
-
-      - name: Upload processed file
-        uses: actions/upload-artifact@v7
-        with:
-          name: monochrome-map-${{ hashFiles(format('assets/maps/{0}', matrix.map)) }}
-          path: assets/maps/${{ matrix.map }}
-          retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
-
-  build_monochrome:
-    needs: [matrix-setup, make_maps_monochrome]
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJson(needs.matrix-setup.outputs.matrix) }}
-
-    steps:
-      - name: Set up repository
-        uses: actions/checkout@v6
-
-      - name: Generate translations for ${{ matrix.language }}
-        if: ${{ matrix.language != 'en' }}
-        uses: qwrtln/po4a-action@v1.3
-        with:
-          version: "0.74"
-          config: "po4a.cfg"
-          args: "--no-update"
-          language: ${{ matrix.language }}
-
-      - name: Cache Inkscape artifacts
-        uses: actions/cache@v5
-        with:
-          path: |
-            ./svg-inkscape
-          key: >-
-            inkscape-${{ hashFiles('assets/glyphs/*') }}
-          restore-keys: |
-            inkscape-
-
-      - name: Cache LaTeX build
-        uses: actions/cache@v5
-        with:
-          path: |
-            ./main_${{ matrix.language }}.aux
-            ./main_${{ matrix.language }}.fdb_latexmk
-            ./main_${{ matrix.language }}.fls
-            ./main_${{ matrix.language }}.out
-            ./main_${{ matrix.language }}.toc
-            ./campaigns/*.aux
-            ./coops/*.aux
-            ./clash/*.aux
-            ./sections/**/*.aux
-          key: >-
-            texlive-mission-mono-${{ matrix.language }}-${{
-            matrix.language == 'en'
-            && hashFiles(
-                'main_en.tex',
-                'metadata.tex',
-                'structure.tex',
-                'campaigns/*.tex',
-                'coops/*.tex',
-                'clash/*.tex',
-                'sections/*.tex',
-                'assets/**/*',
-                '!assets/map-files/*'
-              )
-            || hashFiles(
-                format('main_{0}.tex', matrix.language),
-                'metadata.tex',
-                'structure.tex',
-                format('**/{0}/*.tex', matrix.language),
-                'assets/**/*',
-                '!assets/map-files/*'
-              )
-            }}
-          restore-keys: |
-            texlive-mission-mono-${{ matrix.language }}-
-
-      - name: Download monochrome maps
-        uses: actions/download-artifact@v8
-        with:
-          pattern: monochrome-map-*
-          path: assets/maps
-          merge-multiple: true
-
-      - name: Compile monochrome mission book
-        uses: xu-cheng/latex-action@v4
-        with:
-          docker_image: ghcr.io/qwrtln/homm3bg:latest
-          latexmk_use_lualatex: true
-          latexmk_shell_escape: true
-          pre_compile: export HOMM3_GITHUB_BUILD=1 HOMM3_NO_ART_BACKGROUND=1
-          root_file: main_${{ matrix.language }}.tex
-
-      - name: Optimize PDF
-        uses: qwrtln/optimize-pdf@v10.08
-        with:
-          file-name: main_${{ matrix.language }}.pdf
-          quality-level: prepress
-          output-file: main_${{ matrix.language }}-mono.pdf
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: main_${{ matrix.language }}-mono
-          path: main_${{ matrix.language }}-mono.pdf
-          retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
-
 
   check_pages:
     runs-on: ubuntu-latest
@@ -414,7 +113,7 @@ jobs:
 
   publish:
     runs-on: ubuntu-latest
-    needs: [matrix-setup, build, build_monochrome]
+    needs: [matrix-setup, build]
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.matrix-setup.outputs.matrix) }}
@@ -431,6 +130,14 @@ jobs:
           path: ${{ matrix.language }}
           merge-multiple: true
 
+      # Monochrome files are not built with Typst yet. Publishing replaces the whole branch,
+      # so carry over the last published one, to keep the links in README.md working.
+      - name: Keep the published monochrome PDF
+        run: |
+          curl -fsSL -o "${{ matrix.language }}/main_${{ matrix.language }}-mono.pdf" \
+            "https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/${{ matrix.language }}/main_${{ matrix.language }}-mono.pdf" \
+            || echo "::warning::No monochrome PDF to keep."
+
       - name: Publish ${{ matrix.language }} in artifacts repository
         uses: peaceiris/actions-gh-pages@v4.1.0
         if: github.event_name != 'pull_request'
@@ -440,11 +147,6 @@ jobs:
           publish_branch: ${{ matrix.language }}
           publish_dir: ./${{ matrix.language }}
           force_orphan: true
-
-      - uses: geekyeggo/delete-artifact@v5
-        if: ${{ matrix.language == 'en' }}
-        with:
-          name: monochrome-map-*
 
       - name: Set trigger flag
         id: check
