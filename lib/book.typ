@@ -116,8 +116,9 @@
 }
 
 // A faint picture behind a whole page.
-#let backdrop(path, x: 50%, y: 50%, width: 21cm, opacity: 7%) = on-page(
-  x: x, y: y, picture(path, width: width, opacity: opacity),
+// `mirrored: true` turns it left to right.
+#let backdrop(path, x: 50%, y: 50%, width: 21cm, opacity: 7%, mirrored: false) = on-page(
+  x: x, y: y, scale(x: if mirrored { -100% } else { 100% }, picture(path, width: width, opacity: opacity)),
 )
 
 // The caption under a picture.

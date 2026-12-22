@@ -76,12 +76,12 @@
       [\#C1/C2 Shrine of Magic Incantation],
         [Instead of searching for a Spell, you may take one _View Air_ Spell.],
       [\#C1 Settlement],
-        [Combat with Neutral Units cannot be skipped#super[\*]. The chosen settlement bonus is doubled#super[\*\*]. Choose 5 (if you're first to Flag) or 2 (otherwise) artifacts from Resource Cards.],
+        [Combat with Neutral Units cannot be skipped#text(amber, super[\*]). The chosen settlement bonus is doubled#text(amber, super[\*\*]). Choose 5 (if you're first to Flag) or 2 (otherwise) artifacts from Resource Cards.],
       [C2 Grail],
-        [Combat with Neutral Units cannot be skipped#super[\*]. Take the Grail Token and lose all remaining :movement-yellow:.],
+        [Combat with Neutral Units cannot be skipped#text(amber, super[\*]). Take the Grail Token and lose all remaining :movement-yellow:.],
     )
 
-    #v(-24pt)
+    #v(-19pt)
     #set text(size: 9.96pt, top-edge: 8.4pt, bottom-edge: -3.6pt)
     #set par(spacing: 0pt, leading: 0pt)
 

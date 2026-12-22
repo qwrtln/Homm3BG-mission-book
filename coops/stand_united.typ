@@ -5,6 +5,8 @@
   image: "images/interference.png",
 ) <stand-united>
 
+#show: closer.with(cs: 90%)
+
 #columns(2, fill-page: false)[
   *Author:* NeuroN
 
