@@ -6,7 +6,8 @@
   image: "images/pathfinding.png",
 ) <mystical-foreland>
 
-#columns(2, fill-page: false)[
+// This page has one line more than others.
+#pad(bottom: -14.5pt, columns(2)[
   *Author:* BoberL
 
   _Colonization of the unseen lands went well, until your scouts brought news of unknown horse trails by the nearby lake.
@@ -75,7 +76,11 @@
 
   *14th Round:*
   - Repeat the Timed Events of Round 6.
+])
 
+#pagebreak()
+
+#columns(2, fill-page: false)[
   == Additional Rules
 
   === Setup Changes
@@ -151,17 +156,29 @@
 
 #v(1fr)
 
+// Results of the two Attack Dice, one pair per line, the numbers below each other.
+#let rolls(..pairs) = grid(
+  columns: 2, column-gutter: if pairs.pos().len() == 1 { 5pt } else { 8.5pt }, align: (right, left),
+  ..pairs.pos().map(pair => {
+    let (first, second) = pair.split(" ")
+    ([*#first*,], [*#if second == "0" { hide[+] }#second*])
+  }).flatten()
+)
+
 #game-table(
   title: [Artifact Rolls],
+  title-gap: 11.1pt,
   height: 9.68cm,
   columns: (18%, 1fr, 1fr, 1fr),
   header: ([Type], [Starting (I) \ Far (II--III)], [Near (IV--V)], [Center (VI--VII)]),
   header-height: 1.25cm,
   heights: 1.8cm,
-  [Relic], [*+1*, *+1*], [*+1*, *+1* \ *0*, *+1*], [*+1*, *+1* \ *0*, *+1* \ *0*, *0*],
-  [Major], [*0*, *+1* \ *0*, *0*], [*0*, *0* \ *--1*, *+1*], [*0*, *--1* \ *--1*, *+1*],
-  [Minor], [*--1*, *--1* \ *--1*, *0* \ *--1*, *+1*], [*--1*, *--1* \ *--1*, *0*], [*--1*, *--1*],
+  [Relic], rolls("+1 +1"), rolls("+1 +1", "0 +1"), rolls("+1 +1", "0 +1", "0 0"),
+  [Major], rolls("0 +1", "0 0"), rolls("0 0", "–1 +1"), rolls("0 –1", "–1 +1"),
+  [Minor], rolls("–1 –1", "–1 0", "–1 +1"), rolls("–1 –1", "–1 0"), rolls("–1 –1"),
 )
+
+#v(4.4pt)
 
 #pagebreak()
 

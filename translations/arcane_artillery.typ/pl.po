@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
-"|| n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. type: text
 #: clash/arcane_artillery.typ:4
@@ -38,14 +37,28 @@ msgstr "*Autor:* NeuroN"
 #. type: text
 #: clash/arcane_artillery.typ:12
 #, no-wrap
-msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1279029213839626313\")[Archon Studios Discord]"
-msgstr "*Źródło:* #link(\"https://discord.com/channels/740870068178649108/1279029213839626313\")[Discord Archon Studio]"
+msgid ""
+"*Source:* "
+"#link(\"https://discord.com/channels/740870068178649108/1279029213839626313\")[Archon"
+" Studios Discord]"
+msgstr ""
+"*Źródło:* "
+"#link(\"https://discord.com/channels/740870068178649108/1279029213839626313\")[Discord"
+" Archon Studio]"
 
 #. type: text
 #: clash/arcane_artillery.typ:14
 #, no-wrap
-msgid "_The ancient ruins are filled with arcane magic and technology, we must take control of them before our enemies can. Some pieces of arcane artillery are scattered around the ruins, they can help us kill the dragons resting in them._"
-msgstr "_Starożytne ruiny pełne są mistycznej magii i~technologii, musimy przejąć nad nimi kontrolę, zanim zrobią to nasi wrogowie. W~ruinach porozrzucane są elementy Mistycznej Artylerii, mogą pomóc nam zabić spoczywające w nich smoki._"
+msgid ""
+"_The ancient ruins are filled with arcane magic and technology, we must take "
+"control of them before our enemies can. Some pieces of arcane artillery are "
+"scattered around the ruins, they can help us kill the dragons resting in "
+"them._"
+msgstr ""
+"_Starożytne ruiny pełne są mistycznej magii i~technologii, musimy przejąć nad"
+" nimi kontrolę, zanim zrobią to nasi wrogowie. W~ruinach porozrzucane są "
+"elementy Mistycznej Artylerii, mogą pomóc nam zabić spoczywające w nich "
+"smoki._"
 
 #. type: text
 #: clash/arcane_artillery.typ:17
@@ -69,7 +82,8 @@ msgstr "Przygotowanie Graczy"
 #: clash/arcane_artillery.typ:23
 #, no-wrap
 msgid "*Player Count:* 2--6 Player FFA or 2vs2, 2vs2vs2, 3vs3 Alliance"
-msgstr "*Liczba Graczy:* 2--6 graczy w trybie FFA albo 2vs2, 2vs2vs2, 3vs3 w~Sojuszu"
+msgstr ""
+"*Liczba Graczy:* 2--6 graczy w trybie FFA albo 2vs2, 2vs2vs2, 3vs3 w~Sojuszu"
 
 #. type: text
 #: clash/arcane_artillery.typ:25
@@ -81,7 +95,8 @@ msgstr "*Zasoby Początkowe:* 10~:gold:, 6~:building_materials:, 1~:valuables:"
 #: clash/arcane_artillery.typ:27
 #, no-wrap
 msgid "*Starting Income:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
-msgstr "*Początkowy Przychód:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr ""
+"*Początkowy Przychód:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
 #: clash/arcane_artillery.typ:29
@@ -110,8 +125,12 @@ msgstr "*Budynki Początkowe:* :bronze: Siedlisko"
 #. type: text
 #: clash/arcane_artillery.typ:35
 #, no-wrap
-msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must contain a Settlement"
-msgstr "*Pula Kafelków Mapy:* Każdy gracz bierze 1 losowy Daleki (II--III) Kafelek Mapy z~Osadą"
+msgid ""
+"*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must "
+"contain a Settlement"
+msgstr ""
+"*Pula Kafelków Mapy:* Każdy gracz bierze 1 losowy Daleki (II--III) Kafelek "
+"Mapy z~Osadą"
 
 #. type: text
 #: clash/arcane_artillery.typ:37
@@ -122,14 +141,21 @@ msgstr "Przygotowanie Mapy"
 #. type: text
 #: clash/arcane_artillery.typ:39
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
-msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza:"
+msgid ""
+"Take the following Map Tiles and arrange them as shown in the Scenario map "
+"layout:"
+msgstr ""
+"Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza:"
 
 #. type: text
 #: clash/arcane_artillery.typ:40
 #, no-wrap
-msgid "If playing Alliance mode, alternate starting Tile placement such that allies do not start adjacent to each other."
-msgstr "Jeśli gracie w trybie Sojuszu, rozmieszczajcie początkowe Kafelki tak, by sojusznicy nie zaczynali obok siebie."
+msgid ""
+"If playing Alliance mode, alternate starting Tile placement such that allies "
+"do not start adjacent to each other."
+msgstr ""
+"Jeśli gracie w trybie Sojuszu, rozmieszczajcie początkowe Kafelki tak, by "
+"sojusznicy nie zaczynali obok siebie."
 
 #. type: text
 #: clash/arcane_artillery.typ:42
@@ -146,14 +172,20 @@ msgstr "2 × Początkowy (I) Kafelek Mapy"
 #. type: text
 #: clash/arcane_artillery.typ:44
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
-msgstr "4 × Bliski (IV--V) Kafelek Mapy zawierający Obelisk. Jeśli nie masz tylu, traktuj Chatki Czarownicy jak Obeliski"
+msgid ""
+"4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are "
+"available, treat Witch Huts as Obelisks"
+msgstr ""
+"4 × Bliski (IV--V) Kafelek Mapy zawierający Obelisk. Jeśli nie masz tylu, "
+"traktuj Chatki Czarownicy jak Obeliski"
 
 #. type: text
 #: clash/arcane_artillery.typ:45 clash/arcane_artillery.typ:50
 #, no-wrap
-msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
-msgstr "1 × Centralny (VI--VII) Kafelek Mapy, który musi zawierać Smoczą Utopię"
+msgid ""
+"1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
+msgstr ""
+"1 × Centralny (VI--VII) Kafelek Mapy, który musi zawierać Smoczą Utopię"
 
 #. type: text
 #: clash/arcane_artillery.typ:47
@@ -170,8 +202,12 @@ msgstr "P × Początkowy (I) Kafelek Mapy"
 #. type: text
 #: clash/arcane_artillery.typ:49
 #, no-wrap
-msgid "6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
-msgstr "6 × Bliski (IV--V) Kafelek Mapy zawierający Obelisk. Jeśli nie masz tylu, traktuj Chatki Czarownicy jak Obeliski"
+msgid ""
+"6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are "
+"available, treat Witch Huts as Obelisks"
+msgstr ""
+"6 × Bliski (IV--V) Kafelek Mapy zawierający Obelisk. Jeśli nie masz tylu, "
+"traktuj Chatki Czarownicy jak Obeliski"
 
 #. type: text
 #: clash/arcane_artillery.typ:52
@@ -194,8 +230,12 @@ msgstr "Warunki Przegranej"
 #. type: text
 #: clash/arcane_artillery.typ:58
 #, no-wrap
-msgid "At the end of the 12th Round, if the Dragon Utopia is not flagged by any player, all players lose the Scenario."
-msgstr "Na koniec 12. Rundy, jeśli Smocza Utopia nie zostanie oflagowana przez żadnego gracza, wszyscy przegrywają."
+msgid ""
+"At the end of the 12th Round, if the Dragon Utopia is not flagged by any "
+"player, all players lose the Scenario."
+msgstr ""
+"Na koniec 12. Rundy, jeśli Smocza Utopia nie zostanie oflagowana przez "
+"żadnego gracza, wszyscy przegrywają."
 
 #. type: text
 #: clash/arcane_artillery.typ:62
@@ -212,8 +252,12 @@ msgstr "*1. Runda:*"
 #. type: text
 #: clash/arcane_artillery.typ:65
 #, no-wrap
-msgid "1st player gains :morale_negative: Token (for Necropolis, −1 to hand size :hand: this turn)."
-msgstr "1\\. gracz otrzymuje Żeton :morale_negative: (dla Nekropolii −1 do rozmiaru ręki :hand: w~tej turze)."
+msgid ""
+"1st player gains :morale_negative: Token (for Necropolis, −1 to hand size "
+":hand: this turn)."
+msgstr ""
+"1\\. gracz otrzymuje Żeton :morale_negative: (dla Nekropolii −1 do rozmiaru "
+"ręki :hand: w~tej turze)."
 
 #. type: text
 #: clash/arcane_artillery.typ:66
@@ -224,8 +268,12 @@ msgstr "2\\. gracz otrzymuje +1~:movement:."
 #. type: text
 #: clash/arcane_artillery.typ:67
 #, no-wrap
-msgid "All the remaining players gain +1~:movement:, and :morale_positive: Token (for Necropolis, +1 to hand size :hand: this turn)."
-msgstr "Wszyscy pozostali gracze otrzymują +1~:movement: oraz Żeton :morale_positive: (dla Nekropolii +1 do rozmiaru ręki :hand: w tej turze)."
+msgid ""
+"All the remaining players gain +1~:movement:, and :morale_positive: Token "
+"(for Necropolis, +1 to hand size :hand: this turn)."
+msgstr ""
+"Wszyscy pozostali gracze otrzymują +1~:movement: oraz Żeton :morale_positive:"
+" (dla Nekropolii +1 do rozmiaru ręki :hand: w tej turze)."
 
 #. type: text
 #: clash/arcane_artillery.typ:69
@@ -260,14 +308,19 @@ msgstr "Bohaterowie nie mogą wchodzić na początkowe Kafelki inne niż własne
 #. type: text
 #: clash/arcane_artillery.typ:76
 #, no-wrap
-msgid "A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia Field."
+msgid ""
+"A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia "
+"Field."
 msgstr "Nie może użyć Dyplomacji, aby pominąć Walkę w~Smoczej Utopii."
 
 #. type: text
 #: clash/arcane_artillery.typ:77
 #, no-wrap
-msgid "Arcane Spikes are represented by Cubes not used by any player's Faction."
-msgstr "Mistyczne Pociski są reprezentowane przez Kostki nieużywane przez żadną Frakcję gracza."
+msgid ""
+"Arcane Spikes are represented by Cubes not used by any player's Faction."
+msgstr ""
+"Mistyczne Pociski są reprezentowane przez Kostki nieużywane przez żadną "
+"Frakcję gracza."
 
 #. type: text
 #: clash/arcane_artillery.typ:78
@@ -278,20 +331,33 @@ msgstr "Każdy Obelisk może być oflagowany tylko przez jednego gracza naraz."
 #. type: text
 #: clash/arcane_artillery.typ:79
 #, no-wrap
-msgid "Whenever an Obelisk is visited for the first time, the visiting player gains one Arcane Spike."
-msgstr "Gdy Obelisk zostanie odwiedzony po raz pierwszy, odwiedzający go gracz otrzymuje jeden Mistyczny Pocisk."
+msgid ""
+"Whenever an Obelisk is visited for the first time, the visiting player gains "
+"one Arcane Spike."
+msgstr ""
+"Gdy Obelisk zostanie odwiedzony po raz pierwszy, odwiedzający go gracz "
+"otrzymuje jeden Mistyczny Pocisk."
 
 #. type: text
 #: clash/arcane_artillery.typ:80
 #, no-wrap
-msgid "At the start of their turn, a player gains Arcane Spikes equal to the number of Obelisks they control."
-msgstr "Na początku swojej tury gracz otrzymuje Mistyczne Pociski w liczbie równej liczbie kontrolowanych przez niego Obelisków."
+msgid ""
+"At the start of their turn, a player gains Arcane Spikes equal to the number "
+"of Obelisks they control."
+msgstr ""
+"Na początku swojej tury gracz otrzymuje Mistyczne Pociski w liczbie równej "
+"liczbie kontrolowanych przez niego Obelisków."
 
 #. type: text
 #: clash/arcane_artillery.typ:81
 #, no-wrap
-msgid "_In Alliance Mode, add a Gold Unit for each extra alliance member to the Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._"
-msgstr "_W trybie Sojuszu dodaj Złotą Jednostkę za każdego dodatkowego członka sojuszu do walki o Smoczą Utopię (+1 przy drużynach 2-osobowych, +2 przy drużynach 3-osobowych)._"
+msgid ""
+"_In Alliance Mode, add a Gold Unit for each extra alliance member to the "
+"Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._"
+msgstr ""
+"_W trybie Sojuszu dodaj Złotą Jednostkę za każdego dodatkowego członka "
+"sojuszu do walki o Smoczą Utopię (+1 przy drużynach 2-osobowych, +2 przy "
+"drużynach 3-osobowych)._"
 
 #. type: text
 #: clash/arcane_artillery.typ:87
@@ -308,7 +374,7 @@ msgstr "1 Pocisk"
 #. type: text
 #: clash/arcane_artillery.typ:95
 #, no-wrap
-msgid ":activation-yellow: Deal 1~:damage-yellow: to the target Unit."
+msgid ":activation-yellow: Deal 1~:damage-yellow: to \\ the target Unit."
 msgstr ":activation-yellow: Zadaj 1~:damage-yellow: wybranej Jednostce."
 
 #. type: text
@@ -320,8 +386,12 @@ msgstr "2 Pociski"
 #. type: text
 #: clash/arcane_artillery.typ:97
 #, no-wrap
-msgid ":ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat."
-msgstr ":ongoing-yellow: Jak wyżej, plus zmniejsz :defense-yellow:~Jednostki o~1 do końca Walki."
+msgid ""
+":ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1"
+" #box[until] the end of Combat."
+msgstr ""
+":ongoing-yellow: Jak wyżej, plus zmniejsz :defense-yellow:~Jednostki o~1 do "
+"końca Walki."
 
 #. type: text
 #: clash/arcane_artillery.typ:98
@@ -332,8 +402,12 @@ msgstr "3 Pociski"
 #. type: text
 #: clash/arcane_artillery.typ:99
 #, no-wrap
-msgid ":ongoing-yellow: As above, plus the Unit has its special ability negated until the end of Combat."
-msgstr ":ongoing-yellow: Jak wyżej, plus Jednostka traci zdolność specjalną do końca Walki."
+msgid ""
+":ongoing-yellow: As above, plus the Unit has its special ability negated "
+"until the end of Combat."
+msgstr ""
+":ongoing-yellow: Jak wyżej, plus Jednostka traci zdolność specjalną do końca "
+"Walki."
 
 #. type: text
 #: clash/arcane_artillery.typ:102
@@ -344,8 +418,12 @@ msgstr "*Dodatkowo:*"
 #. type: text
 #: clash/arcane_artillery.typ:103
 #, no-wrap
-msgid "Arcane Artillery is considered to be a Spell of every school of magic of :empower: 0."
-msgstr "Mistyczna Artyleria uznawana jest za Zaklęcie każdej szkoły magii o~:empower:~0."
+msgid ""
+"Arcane Artillery is considered to be a Spell of every school of magic of "
+":empower: 0."
+msgstr ""
+"Mistyczna Artyleria uznawana jest za Zaklęcie każdej szkoły magii "
+"o~:empower:~0."
 
 #. type: text
 #: clash/arcane_artillery.typ:104
@@ -362,20 +440,29 @@ msgstr "Mistyczna Artyleria ignoruje Zdolności Specjalne Jednostek."
 #. type: text
 #: clash/arcane_artillery.typ:106
 #, no-wrap
-msgid "Players can cast Arcane Artillery during combat involving opponent's Heroes *during the Neutral Unit's activation*."
-msgstr "Gracze mogą rzucić Mistyczną Artylerię podczas Walki z~udziałem Bohaterów przeciwnika *w~trakcie aktywacji Jednostki Neutralnej*."
+msgid ""
+"Players can cast Arcane Artillery during combat involving opponent's Heroes "
+"*during the Neutral Unit's activation*."
+msgstr ""
+"Gracze mogą rzucić Mistyczną Artylerię podczas Walki z~udziałem Bohaterów "
+"przeciwnika *w~trakcie aktywacji Jednostki Neutralnej*."
 
 #. type: text
 #: clash/arcane_artillery.typ:107
 #, no-wrap
 msgid "Each player can cast only *one Arcane Artillery per combat Round*."
-msgstr "Każdy gracz może rzucić tylko *jedną Mistyczną Artylerię na Rundę Walki*."
+msgstr ""
+"Każdy gracz może rzucić tylko *jedną Mistyczną Artylerię na Rundę Walki*."
 
 #. type: text
 #: clash/arcane_artillery.typ:108
 #, no-wrap
-msgid "_In Alliance Mode, allies can cast Arcane Artillery on allied Unit's activation._"
-msgstr "_W trybie Sojuszu sojusznicy mogą rzucić Mistyczną Artylerię w trakcie aktywacji sojuszniczej Jednostki._"
+msgid ""
+"_In Alliance Mode, allies can cast Arcane Artillery on allied Unit's "
+"activation._"
+msgstr ""
+"_W trybie Sojuszu sojusznicy mogą rzucić Mistyczną Artylerię w trakcie "
+"aktywacji sojuszniczej Jednostki._"
 
 #. type: text
 #: clash/arcane_artillery.typ:116

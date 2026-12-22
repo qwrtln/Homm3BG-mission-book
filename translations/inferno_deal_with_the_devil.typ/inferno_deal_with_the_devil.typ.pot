@@ -37,13 +37,22 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:12
 #, no-wrap
-msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1253923753981902939/1253923753981902939\")[Archon Studios Discord]"
+msgid ""
+"*Source:* "
+"#link(\"https://discord.com/channels/740870068178649108/1253923753981902939/1253923753981902939\")[Archon"
+" Studios Discord]"
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:14
 #, no-wrap
-msgid "_Queen Catherine has liberated Steadwick. A Kreegan envoy has been sent to the royal court asking for one million gold ransom in return for the captive we hold, King Roland Ironfist of Erathia. They were unwilling to pay. It appears they are going to attempt to rescue Roland. We are deep within Eeofol. We are Clan Kreelah. They will never take our captive, and they will never take Kleesive. Prepare for battle!_"
+msgid ""
+"_Queen Catherine has liberated Steadwick. A Kreegan envoy has been sent to "
+"the royal court asking for one million gold ransom in return for the captive "
+"we hold, King Roland Ironfist of Erathia. They were unwilling to pay. It "
+"appears they are going to attempt to rescue Roland. We are deep within "
+"Eeofol. We are Clan Kreelah. They will never take our captive, and they will "
+"never take Kleesive. Prepare for battle!_"
 msgstr ""
 
 #. type: text
@@ -115,7 +124,8 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:42
 #, no-wrap
-msgid "*Town Buildings:* :bronze: Dwelling, :silver: Dwelling, City Hall, Citadel"
+msgid ""
+"*Town Buildings:* :bronze: Dwelling, :silver: Dwelling, City Hall, Citadel"
 msgstr ""
 
 #. type: text
@@ -140,7 +150,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:50
 #, no-wrap
-msgid "Refer to the #link(<steadwicks-fall-ai>)[table below the map layout] for detailed information about Units and AI Decks."
+msgid ""
+"Refer to the #link(<steadwicks-fall-ai>)[table below the map layout] for "
+"detailed information about Units and AI Decks."
 msgstr ""
 
 #. type: text
@@ -152,7 +164,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:54
 #, no-wrap
-msgid "Take the following Map Tiles and set them up as shown in the Scenario map layout:"
+msgid ""
+"Take the following Map Tiles and set them up as shown in the Scenario map "
+"layout:"
 msgstr ""
 
 #. type: text
@@ -224,19 +238,24 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:71
 #, no-wrap
-msgid "The Enemy Charging Rampart Hero \\#1 starts on the center Field of the S4 Starting Map Tile."
+msgid ""
+"The Enemy Charging Rampart Hero \\#1 starts on the center Field of the S4 "
+"Starting Map Tile."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:73
 #, no-wrap
-msgid "The Enemy Charging Castle Hero \\#1 starts on the center Field of S3 Starting Map Tile."
+msgid ""
+"The Enemy Charging Castle Hero \\#1 starts on the center Field of S3 Starting"
+" Map Tile."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:75
 #, no-wrap
-msgid "Place your Hero on the center Field of the S6 Inferno Starting Map Tile."
+msgid ""
+"Place your Hero on the center Field of the S6 Inferno Starting Map Tile."
 msgstr ""
 
 #. type: text
@@ -248,7 +267,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:79
 #, no-wrap
-msgid "Defend your main fortress, Kleesive, from all Charging Enemy Heros, and from the Final Charging Army."
+msgid ""
+"Defend your main fortress, Kleesive, from all Charging Enemy Heros, and from "
+"the Final Charging Army."
 msgstr ""
 
 #. type: text
@@ -266,13 +287,17 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:84
 #, no-wrap
-msgid "You lose one Combat encounter with your Main Hero. Surrender is not an option."
+msgid ""
+"You lose one Combat encounter with your Main Hero. Surrender is not an "
+"option."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:86
 #, no-wrap
-msgid "Clan Kreelah fails to defend Kleesive against the Enemy Charging Heros attempting to rescue your captive King Roland."
+msgid ""
+"Clan Kreelah fails to defend Kleesive against the Enemy Charging Heros "
+"attempting to rescue your captive King Roland."
 msgstr ""
 
 #. type: text
@@ -326,7 +351,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:100
 #, no-wrap
-msgid "The first armies will attack this Round and next Round. Prepare your defenses!"
+msgid ""
+"The first armies will attack this Round and next Round. Prepare your "
+"defenses!"
 msgstr ""
 
 #. type: text
@@ -338,13 +365,17 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:103
 #, no-wrap
-msgid "The Enemy Castle Charging Hero \\#2 appears on the Settlement Field of the F3 Tile or on the center Field of S3 Starting Map Tile (your choice)."
+msgid ""
+"The Enemy Castle Charging Hero \\#2 appears on the Settlement Field of the F3"
+" Tile or on the center Field of S3 Starting Map Tile (your choice)."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:104
 #, no-wrap
-msgid "The Enemy Rampart Charging Hero \\#2 appears on the center Field of the S4 Starting Map Tile."
+msgid ""
+"The Enemy Rampart Charging Hero \\#2 appears on the center Field of the S4 "
+"Starting Map Tile."
 msgstr ""
 
 #. type: text
@@ -356,7 +387,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:107
 #, no-wrap
-msgid "The second armies will attack this Round and next Round. Prepare your defenses!"
+msgid ""
+"The second armies will attack this Round and next Round. Prepare your "
+"defenses!"
 msgstr ""
 
 #. type: text
@@ -368,7 +401,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:110
 #, no-wrap
-msgid "The Final Charging Enemy Army appears on the Settlement Field of the F3 Tile. This army has 4~:movement: per Turn."
+msgid ""
+"The Final Charging Enemy Army appears on the Settlement Field of the F3 Tile."
+" This army has 4~:movement: per Turn."
 msgstr ""
 
 #. type: text
@@ -380,7 +415,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:114
 #, no-wrap
-msgid "The Final Charging Army will attack this Round. We must hold Kleesive at all costs!"
+msgid ""
+"The Final Charging Army will attack this Round. We must hold Kleesive at all "
+"costs!"
 msgstr ""
 
 #. type: text
@@ -410,7 +447,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:123
 #, no-wrap
-msgid "Your Main Hero can only travel in Inferno Map Tiles. You cannot enter any other Map Tile type."
+msgid ""
+"Your Main Hero can only travel in Inferno Map Tiles. You cannot enter any "
+"other Map Tile type."
 msgstr ""
 
 #. type: text
@@ -422,7 +461,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:125
 #, no-wrap
-msgid "You cannot attack Enemy Charging Heroes. You can only defend against them while inside of Kleesive."
+msgid ""
+"You cannot attack Enemy Charging Heroes. You can only defend against them "
+"while inside of Kleesive."
 msgstr ""
 
 #. type: text
@@ -434,55 +475,85 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:127
 #, no-wrap
-msgid "If an Enemy Charging Hero enters a Map Tile or Field that your Main Hero is on (exception is if you are in your Inferno city Kleesive), or if a charging Hero attacks Kleesive and you are not present in your city of Kleesive, you are immediately transported back to Kleesive, you lose any remaining Movement Points you have, lose 3~:gold:, gain :morale_negative:, and randomly discard 1 Card from your hand."
+msgid ""
+"If an Enemy Charging Hero enters a Map Tile or Field that your Main Hero is "
+"on (exception is if you are in your Inferno city Kleesive), or if a charging "
+"Hero attacks Kleesive and you are not present in your city of Kleesive, you "
+"are immediately transported back to Kleesive, you lose any remaining Movement"
+" Points you have, lose 3~:gold:, gain :morale_negative:, and randomly discard"
+" 1 Card from your hand."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:131
 #, no-wrap
-msgid "Enemy Charging Heroes move only 2~:movement:. The Final Charging Army moves 4~:movement:. They take the shortest route to Kleesive. If you own a Mine in a Map Tile they enter, they will capture the Mine (but will not \"backtrack\" to do so), and then continue along the shortest route to Kleesive. They ignore everything else. They also make use of Stables 1~:movement: bonus."
+msgid ""
+"Enemy Charging Heroes move only 2~:movement:. The Final Charging Army moves "
+"4~:movement:. They take the shortest route to Kleesive. If you own a Mine in "
+"a Map Tile they enter, they will capture the Mine (but will not \"backtrack\""
+" to do so), and then continue along the shortest route to Kleesive. They "
+"ignore everything else. They also make use of Stables 1~:movement: bonus."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:135
 #, no-wrap
-msgid "Enemy Charging Heros always move amongst each to not \"block\" each other's paths (thus slowing each other down). The Enemy Charging Hero that can get closest to Kleesive will move before any others."
+msgid ""
+"Enemy Charging Heros always move amongst each to not \"block\" each other's "
+"paths (thus slowing each other down). The Enemy Charging Hero that can get "
+"closest to Kleesive will move before any others."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:137
 #, no-wrap
-msgid "Castle and Rampart already have all Mines controlled in their territory (non-Inferno Map Tiles). Place enemy Cubes on all of their Mines."
+msgid ""
+"Castle and Rampart already have all Mines controlled in their territory (non-"
+"Inferno Map Tiles). Place enemy Cubes on all of their Mines."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:139
 #, no-wrap
-msgid "Your Walls, Gates, and Arrow Tower in Kleesive are rebuilt after each battle."
+msgid ""
+"Your Walls, Gates, and Arrow Tower in Kleesive are rebuilt after each battle."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:143
 #, no-wrap
-msgid "Enemy :unit_flying: Units will fly over Walls and Gates to attack your Units whenever possible."
+msgid ""
+"Enemy :unit_flying: Units will fly over Walls and Gates to attack your Units "
+"whenever possible."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:144
 #, no-wrap
-msgid "Enemy :unit_ranged: Units will always attack the Arrow Tower once there are no other :unit_ranged: Units to attack."
+msgid ""
+"Enemy :unit_ranged: Units will always attack the Arrow Tower once there are "
+"no other :unit_ranged: Units to attack."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:145
 #, no-wrap
-msgid "Enemy Units will always attack your Units if possible. Only when that is not possible, then the Gate, and then Walls will be attacked."
+msgid ""
+"Enemy Units will always attack your Units if possible. Only when that is not "
+"possible, then the Gate, and then Walls will be attacked."
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:149
 #, no-wrap
-msgid "During Combat with AI, treat Artifacts in Skill Decks just like Abilities. The \"Sword of Hellfire\" will be used in attacks and retaliation attacks. It is not used when attacking Walls or Gates, and remains in effect on the Unit. \"Shield of the Damned\" takes effect when any Charging Army Unit takes attack or retaliation damage. If the AI Skill Card advises to \"do it again\", the Artifacts are not played again immediately, but instead are played as soon as the next Unit is able to use them."
+msgid ""
+"During Combat with AI, treat Artifacts in Skill Decks just like Abilities. "
+"The \"Sword of Hellfire\" will be used in attacks and retaliation attacks. It"
+" is not used when attacking Walls or Gates, and remains in effect on the "
+"Unit. \"Shield of the Damned\" takes effect when any Charging Army Unit takes"
+" attack or retaliation damage. If the AI Skill Card advises to \"do it "
+"again\", the Artifacts are not played again immediately, but instead are "
+"played as soon as the next Unit is able to use them."
 msgstr ""
 
 #. type: text
@@ -506,7 +577,10 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:180
 #, no-wrap
-msgid "Queen Catherine Ironfist refuses our ransom demand, and they are amassing armies for a rescue operation. Clan Kreelah, prepare our defenses! Protect Kleesive at all costs. We have the advantage."
+msgid ""
+"Queen Catherine Ironfist refuses our ransom demand, and they are amassing "
+"armies for a rescue operation. Clan Kreelah, prepare our defenses! Protect "
+"Kleesive at all costs. We have the advantage."
 msgstr ""
 
 #. type: text
@@ -518,7 +592,11 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:187
 #, no-wrap
-msgid "Castle and AvLee armies will be at our gates soon. They must come through the volcanic corridor to our east. We cannot meet them in battle on the field, we must defend from within Kleesive, where their magic is diminished on this cursed ground."
+msgid ""
+"Castle and AvLee armies will be at our gates soon. They must come through the"
+" volcanic corridor to our east. We cannot meet them in battle on the field, "
+"we must defend from within Kleesive, where their magic is diminished on this "
+"cursed ground."
 msgstr ""
 
 #. type: text
@@ -530,7 +608,10 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:193
 #, no-wrap
-msgid "Our scouts have reported that the enemy has acquired 2 very powerful major artifacts with the help of local seers. They are fools to think these will help them overcome our Kreegan fortress."
+msgid ""
+"Our scouts have reported that the enemy has acquired 2 very powerful major "
+"artifacts with the help of local seers. They are fools to think these will "
+"help them overcome our Kreegan fortress."
 msgstr ""
 
 #. type: text
@@ -566,19 +647,26 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:207
 #, no-wrap
-msgid "\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves \\ \"Few\" Centaurs"
+msgid ""
+"\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of "
+"Dwarves \\ \"Few\" Centaurs"
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:208
 #, no-wrap
-msgid "3~×~Might :might-yellow: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._"
+msgid ""
+"3~×~Might :might-yellow: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies "
+"use the same Deck. Reshuffle after every Combat._"
 msgstr ""
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:209
 #, no-wrap
-msgid "1~×~Shield~of~the Damned _(Top effect)_ \\ 1~×~Sword~of~Hellfire _(Top effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after every Combat._"
+msgid ""
+"1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire "
+"_(Top~effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after \\ every "
+"Combat._"
 msgstr ""
 
 #. type: text
@@ -590,7 +678,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:211
 #, no-wrap
-msgid "\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" of Elves \\ \"Pack\" of Marksmen"
+msgid ""
+"\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" "
+"of Elves \\ \"Pack\" of Marksmen"
 msgstr ""
 
 #. type: text
@@ -602,7 +692,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:214
 #, no-wrap
-msgid "\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves"
+msgid ""
+"\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" "
+"of Elves \\ \"Pack\" of Dwarves"
 msgstr ""
 
 #. type: text
@@ -614,7 +706,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:217
 #, no-wrap
-msgid "\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" Griffins \\ \"Pack\" of Halberdiers"
+msgid ""
+"\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" "
+"Griffins \\ \"Pack\" of Halberdiers"
 msgstr ""
 
 #. type: text
@@ -626,7 +720,9 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:220
 #, no-wrap
-msgid "\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine"
+msgid ""
+"\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ "
+"\"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine"
 msgstr ""
 
 #. type: text
@@ -638,5 +734,8 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:222
 #, no-wrap
-msgid "1~×~Shield~of~the Damned _(Top effect)_ \\ 1~×~Sword~of~Hellfire _(Top effect)_ \\ 1~×~Ballistics _(Basic effect)_ \\ 1~×~First~Aid _(Expert effect)_"
+msgid ""
+"1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire "
+"_(Top~effect)_ \\ 1~×~Ballistics _(Basic \\ effect)_ \\ 1~×~First~Aid "
+"_(Expert \\ effect)_"
 msgstr ""

@@ -23,9 +23,6 @@
 #let form-url = "https://docs.google.com/forms/d/e/1FAIpQLSceRQ8iWucXIyB_2GsCm0_du6rq_wU8iKay2R1dedJ0q7XPVw/viewform"
 
 // ---------------------------------------------------------------- Colors
-// The tool that looks for line breaks builds the book many times, with empty boxes for pictures.
-#let image(..args) = if "line-fit" in sys.inputs { layout(area => box(..measure(..area, std.image(..args)))) } else { std.image(..args) }
-
 #let antique-white = rgb("#faebd7")
 #let parchment-yellow = rgb("#f5e394")
 #let bistre = rgb("#3d2b1f")
@@ -72,7 +69,7 @@
     return box(baseline: 15%, width: 23pt, height: 10pt, clip: true, place(dx: -0.1pt, dy: -11pt, image("/assets/glyphs/arrows_gray.svg", height: 32.8pt, alt: name)))
   }
   let plain-name = name.trim("-yellow", at: end).trim("-red", at: end)
-  let drop = if plain-name in glyphs-on-the-line { 0% } else if name in tier-glyphs { 10% } else { 15% }
+  let drop = if plain-name in glyphs-on-the-line { 0% } else if name in tier-glyphs { if size == 20pt { 28% } else { 10% } } else { 15% }
   // The box is lower than the picture, so that a glyph does not push its line down.
   let draw(size) = box(inset: (y: -2pt), baseline: drop * size - 2pt, image("/assets/glyphs/" + name + ".svg", height: size, alt: name))
   if size != auto { draw(size) } else if name.starts-with("movement_token") { draw(12pt) } else if name in tier-glyphs { context draw(glyph-size.get()) } else { draw(10pt) }
@@ -233,48 +230,9 @@
   on-field(x, y, angle, glyph("movement_token_green", size: 20pt))
 }
 #let blocked-field(x, y, angle, size: 1.12cm) = on-field(x, y, angle, polygon.regular(
-  vertices: 6, size: size, fill: rgb("#cccc66").transparentize(50%), stroke: 1.4pt + rgb("#e6e08f"),
+  vertices: 6, size: size, fill: rgb("#e8d489").transparentize(50%), stroke: 1.4pt + rgb("#e8dc9f"),
 ))
 #let green-border(x, y, angle) = on-field(x, y, angle, line(length: 0.6cm, stroke: (paint: green, thickness: 5pt, cap: "round")))
-
-// ---------------------------------------------------------------- Line breaks
-// Typst and LaTeX do not always break a paragraph at the same words. line-fit.json lists
-// the paragraphs where this shows, with slightly wider or narrower spaces that bring the
-// old breaks back. A tool writes that file: see docs/typst.md. A paragraph is known by its
-// first letters and its length, so once its text changes, the entry no longer applies.
-#let plain-text(it) = {
-  if type(it) != content { return "" }
-  if it.has("text") { return if type(it.text) == str { it.text } else { "" } }
-  if it.has("children") { return it.children.map(plain-text).join() }
-  if it.has("body") { return plain-text(it.body) }
-  if it.has("child") { return plain-text(it.child) }
-  ""
-}
-#let letters-of(body) = {
-  let letters = plain-text(body)
-  if letters == none { return "" }
-  letters.replace(regex(":[a-z][a-z0-9_-]*:"), "").replace(regex("[^\p{L}\p{N}]"), "")
-}
-#let fit-key(body) = {
-  let letters = letters-of(body).clusters()
-  letters.slice(0, calc.min(letters.len(), 40)).join("") + "/" + str(letters.len())
-}
-#let fit-of-language = json("line-fit.json").at(language, default: (:))
-#let fit-for-all = sys.inputs.at("line-fit", default: none) // only used by the tool
-#let fit-lines(body) = {
-  show list: it => if it.tight { list(tight: false, ..it.children) } else { it }
-  show enum: it => if it.tight { enum(tight: false, ..it.children) } else { it }
-  show par: it => {
-    let key = fit-key(it.body)
-    let fit = if fit-for-all != none { fit-for-all.split(",").map(int) } else { fit-of-language.at(key, default: none) }
-    if fit == none { return it }
-    let (spaces, hyphens) = fit
-    if "line-fit-keys" in sys.inputs [#metadata((key, letters-of(it.body))) <fit-key>]
-    set text(spacing: spaces * 1%, costs: (hyphenation: hyphens * 1%))
-    it
-  }
-  body
-}
 
 // ---------------------------------------------------------------- Banners
 // A line in the table of contents without a heading of its own.
@@ -351,9 +309,10 @@
 
 // Two columns of the same height, for text with something below it on the same page.
 // In a longer text use  #columns(2)[...]  with a  #colbreak()  where the second column starts.
-#let balanced-columns(body) = layout(area => {
+// extra: how many lines to add if the second column does not take the rest of the text
+#let balanced-columns(extra: 0.5, body) = layout(area => {
   let whole = measure(block(width: (area.width - 1cm) / 2, body)).height
-  block(height: whole / 2 + 1.3 * 14.446pt, std.columns(2, body))
+  block(height: whole / 2 + extra * 14.446pt, std.columns(2, gutter: 1cm, body))
 })
 
 // Starts the next column, unless the text has already run into it. A translation is
@@ -369,10 +328,6 @@
     }
   }
 }
-
-// Put  #show: no-single-lines  at the top of a file to keep the first and the last line of
-// a paragraph from standing alone at the foot or the top of a column.
-#let no-single-lines(body) = { set text(costs: (widow: 100%, orphan: 100%)); body }
 
 // The line of the credits that names the translators of this language.
 #let translators(body) = if body != [Translators placeholder] { body } else { hide(body) }
@@ -426,7 +381,7 @@
 #let column-gap = 7.15pt
 
 // Makes the lines of a centered cell about equally long, instead of a full line and a short one.
-#let balanced(body) = layout(area => {
+#let balanced(body) = if body.func() == picture or repr(body.func()) in ("context", "image") { body } else { layout(area => {
   let height(width) = measure(block(width: width, body)).height
   let full = height(area.width)
   let (low, high) = (area.width * 0.4, area.width)
@@ -437,41 +392,41 @@
     }
   }
   block(width: high, body)
-})
+}) }
 #let dark-cell(height, body, side: center) = block(
   width: 100%, height: height, stroke: 1pt + rgb("#634831"), fill: rgb(32, 22, 12, 50%),
   inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, if side == center { balanced(text(weight: "bold", body)) } else { text(weight: "bold", body) }),
 )
 #let light-cell(height, body, side: center) = block(
   width: 100%, height: height, stroke: 1pt + rgb("#77543e"), fill: rgb(32, 22, 12, 25%),
-  inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, if side == center { balanced(text(fill: white, body)) } else { text(fill: white, body) }),
+  inset: if side == left { (left: 4.8pt, right: 0pt) } else { 0pt }, align(side + horizon, if side == center { balanced(text(fill: white, body)) } else { text(fill: white, body) }),
 )
-#let table-title(body) = block(below: 19.5pt, text(weight: "bold", body))
+#let table-title(gap, body) = block(below: gap, text(weight: "bold", body))
 
 // The frame and the brown background of a table. Several parts get a line between them.
 #let table-frame(narrow: false, height: auto, tier-size: 12pt, ..parts) = {
   let background = "/assets/layout/table-background" + (if narrow { "-multicol" }) + ".jpg"
-  gold-frame(behind: image(background, width: 100%), block(
+  block(above: 12.4pt, below: 22pt, gold-frame(behind: image(background, width: 100%), block(
     width: 100%, height: height, inset: (y: if height == auto { 24pt } else { 0pt }),
     align(center + horizon, {
       show: table-text.with(fill: parchment-yellow, hyphenate: true)
       show link: set text(fill: amber)
       set par(justify: false)
       glyph-size.update(tier-size)
-      parts.pos().join(block(above: 14pt, below: 14pt, line(length: 100%, stroke: 0.5pt + rgb("#bf9900"))))
+      parts.pos().join(block(above: 14pt, below: 14pt, line(length: 95%, stroke: 0.5pt + rgb("#bf9900"))))
       glyph-size.update(10pt)
     }),
-  ))
+  )))
 }
 
 // The rows of a table, without the frame. Takes the same settings as #game-table.
-#let table-rows(width: 95%, title: none, title-cell: none, columns: 1, header: (), heights: 0.9cm, header-height: 0.9cm, dark-column: true, align-cells: center, align-dark: center, ..cells) = {
+#let table-rows(width: 95%, title: none, title-gap: 13.6pt, title-cell: none, columns: 1, header: (), heights: 0.9cm, header-height: 0.9cm, dark-column: true, align-cells: center, align-dark: center, ..cells) = {
   let widths = if std.type(columns) == int { (1fr,) * columns } else if std.type(columns) == array { columns } else { (columns,) }
   let count = widths.len()
   let header = if std.type(header) == content { (header,) } else { header }
   let height-of(row) = if std.type(heights) == array { heights.at(calc.min(row, heights.len() - 1)) } else { heights }
   let cells = cells.pos()
-  if title != none { table-title(title) }
+  if title != none { table-title(title-gap, title) }
   layout(area => {
     let line = 0.95 * area.width
     let has-rest = widths.any(w => std.type(w) == fraction)
@@ -493,11 +448,12 @@
     },
     )))
   })
-  if title != none { v(6pt) }
+  if title != none { v(2.8pt) }
 }
 
 // A brown framed table.
 //   title: the line above it (title-cell: the same, in a dark cell)
+//   title-gap: the space between that line and the cells
 //   columns: the widths of the columns, as a part of the width of the text; 1fr takes what is left
 //   width: the width of all of them together
 //   header: the cells of the top row, if there is one
@@ -511,7 +467,7 @@
 // A note for a mark that stands several times in a table: put #mark in the table, and
 // #marked-note[Text of the note] below the table. The note goes to the foot of the page.
 #let raised(body) = super(typographic: false, size: 8pt, baseline: -4.3pt, body)
-#let mark = context raised(str(counter(footnote).get().first() + 1))
+#let mark = context text(fill: amber, raised(str(counter(footnote).get().first() + 1)))
 #let marked-note(body) = {
   show footnote: box(width: 0pt)
   footnote(body)
@@ -642,7 +598,7 @@
     columns: 1,
   )
   set text(
-    font: book-font, size: body-size, lang: language, hyphenate: true, overhang: true, costs: (hyphenation: 20%, runt: 0%, widow: 0%, orphan: 0%),
+    font: book-font, size: body-size, lang: language, hyphenate: true, overhang: true, costs: (hyphenation: 20%, runt: 100%, widow: 100%, orphan: 100%),
     top-edge: line-top, bottom-edge: line-bottom, number-width: "proportional",
   )
   set par(
@@ -654,7 +610,7 @@
   show footnote.entry: it => {
     set text(size: 9.96pt, top-edge: 8.6pt, bottom-edge: -3.36pt)
     set par(leading: 0pt, spacing: 0pt)
-    grid(columns: (10pt, 1fr), move(dy: 1pt, raised(numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))), it.note.body)
+    grid(columns: (10pt, 1fr), move(dy: 1pt, raised(numbering(it.note.numbering, ..counter(footnote).at(it.note.location())))), par(it.note.body))
   }
   show footnote: it => raised(link(it.location(), text(fill: golden-brown, numbering(it.numbering, ..counter(footnote).at(it.location())))))
 
@@ -716,7 +672,6 @@
     "X"
   })
   show glyph-pattern: it => glyph(it.text.slice(1, -1))
-  show: fit-lines
   show: style-links
   body
 }

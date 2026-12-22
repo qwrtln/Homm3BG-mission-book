@@ -25,7 +25,11 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:6
 #, no-wrap
-msgid "We've compiled some custom rules and best practices for fair competitive play. They are intended for Clash Scenarios, where they reduce randomness and the luck factor. Keep in mind that these are just the *opinions of the authors* of this book. Enjoy!"
+msgid ""
+"We've compiled some custom rules and best practices for fair competitive "
+"play. They are intended for Clash Scenarios, where they reduce randomness and"
+" the luck factor. Keep in mind that these are just the *opinions of the "
+"authors* of this book. Enjoy!"
 msgstr ""
 
 #. type: text
@@ -37,19 +41,24 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:13
 #, no-wrap
-msgid "Except for the Magic Arrow, each Spell appears exactly twice in the Spell Deck. After players prepare their starting M&M Decks, it is recommended to remove Magic Arrows from the Spell Deck until no more than two remain."
+msgid ""
+"Except for the Magic Arrow, each Spell appears exactly twice in the Spell "
+"Deck. After players prepare their starting M&M Decks, it is recommended to "
+"remove Magic Arrows from the Spell Deck until no more than two remain."
 msgstr ""
 
 #. type: text
 #: sections/competitive_play.typ:16
 #, no-wrap
-msgid "_(Optional)_ Guaranteed Settlement"
+msgid "_(Optional)_~Guaranteed~Settlement"
 msgstr ""
 
 #. type: text
 #: sections/competitive_play.typ:18
 #, no-wrap
-msgid "When distributing Far Tiles (II--III) between players, each player's pool of Map Tiles must include one Settlement."
+msgid ""
+"When distributing Far Tiles (II--III) between players, each player's pool of "
+"Map Tiles must include one Settlement."
 msgstr ""
 
 #. type: text
@@ -61,7 +70,9 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:22
 #, no-wrap
-msgid "Before the match, shuffle one Card of each War Machine into the Artifact Deck (or the Major Artifact Deck, if you split it as in Tournament Mode)."
+msgid ""
+"Before the match, shuffle one Card of each War Machine into the Artifact Deck"
+" (or the Major Artifact Deck, if you split it as in Tournament Mode)."
 msgstr ""
 
 #. type: text
@@ -73,7 +84,9 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:26
 #, no-wrap
-msgid "At the start of your turn in the 1st Round, you may once reshuffle your hand back into your M&M Deck and draw a new starting hand."
+msgid ""
+"At the start of your turn in the 1st Round, you may once reshuffle your hand "
+"back into your M&M Deck and draw a new starting hand."
 msgstr ""
 
 #. type: text
@@ -85,7 +98,10 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:30
 #, no-wrap
-msgid "Although rules as written state that you can remove only one Card from your hand while visiting a Trading Post, it is recommended to allow removing as many as you like."
+msgid ""
+"Although rules as written state that you can remove only one Card from your "
+"hand while visiting a Trading Post, it is recommended to allow removing as "
+"many as you like."
 msgstr ""
 
 #. type: text
@@ -97,7 +113,10 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:34
 #, no-wrap
-msgid "Treat Level V--VII Combats as one difficulty step lower when playing on Hard or Impossible. For example, a Level VII Combat on Hard will be against 2 × :azure: Neutral Units."
+msgid ""
+"Treat Level V--VII Combats as one difficulty step lower when playing on Hard "
+"or Impossible. For example, a Level VII Combat on Hard will be against 2 × "
+":azure: Neutral Units."
 msgstr ""
 
 #. type: text
@@ -109,7 +128,9 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:39
 #, no-wrap
-msgid "When playing with the optional Victory Points from the Tournament book, the following rules apply (unless overruled by the Scenario):"
+msgid ""
+"When playing with the optional Victory Points from the Tournament book, the "
+"following rules apply (unless overruled by the Scenario):"
 msgstr ""
 
 #. type: text
@@ -121,7 +142,9 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:41
 #, no-wrap
-msgid "Possessing the Grail at the end of the match grants 3 VPs. If the Grail was transported to that player's Faction Town, it grants 5 VPs instead."
+msgid ""
+"Possessing the Grail at the end of the match grants 3 VPs. If the Grail was "
+"transported to that player's Faction Town, it grants 5 VPs instead."
 msgstr ""
 
 #. type: text
@@ -139,13 +162,20 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:46
 #, no-wrap
-msgid "During Combat with Neutral Units in Clash Scenarios, if a player decides to deploy their Units only on one half (left or right) of the Combat Board, the player positioning the Neutral Units must do the same."
+msgid ""
+"During Combat with Neutral Units in Clash Scenarios, if a player decides to "
+"deploy their Units only on one half (left or right) of the Combat Board, the "
+"player positioning the Neutral Units must do the same."
 msgstr ""
 
 #. type: text
 #: sections/competitive_play.typ:48
 #, no-wrap
-msgid "Placing Neutral Units far apart only makes the other player waste :movement:, which slows the game down. The exception to this rule is when there are three Neutral :unit_ground: or :unit_flying: Units to position, as all of them must go to the front line. See examples that follow."
+msgid ""
+"Placing Neutral Units far apart only makes the other player waste :movement:,"
+" which slows the game down. The exception to this rule is when there are "
+"three Neutral :unit_ground: or :unit_flying: Units to position, as all of "
+"them must go to the front line. See examples that follow."
 msgstr ""
 
 #. type: text
@@ -157,13 +187,17 @@ msgstr ""
 #. type: text
 #: sections/competitive_play.typ:60
 #, no-wrap
-msgid "Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too."
+msgid ""
+"Not allowed: the Necropolis Units are on the left half, so the Peasants must "
+"start there too."
 msgstr ""
 
 #. type: text
 #: sections/competitive_play.typ:61
 #, no-wrap
-msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
+msgid ""
+"*Exception:* Three non-:unit_ranged: Units must be positioned on the front "
+"line."
 msgstr ""
 
 #. type: text

@@ -38,8 +38,12 @@ msgstr "*Auteur :* Laamakala"
 #. type: text
 #: clash/trial_by_combat.typ:12
 #, no-wrap
-msgid "_There is no honor — only victory or death. The weak will fall, the strong will fight, and only one will rule._"
-msgstr "_Il n'y a pas d'honneur — seulement la victoire ou la mort. Le faible chutera, le fort se battra et un seul règnera._"
+msgid ""
+"_There is no honor — only victory or death. The weak will fall, the strong "
+"will fight, and only one will rule._"
+msgstr ""
+"_Il n'y a pas d'honneur — seulement la victoire ou la mort. Le faible "
+"chutera, le fort se battra et un seul règnera._"
 
 #. type: text
 #: clash/trial_by_combat.typ:14
@@ -69,7 +73,8 @@ msgstr "*Nombre de Joueurs :* 2 -- 4"
 #: clash/trial_by_combat.typ:22
 #, no-wrap
 msgid "*Starting Resources:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
-msgstr "*Ressources de Départ :* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr ""
+"*Ressources de Départ :* 15~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
 #: clash/trial_by_combat.typ:24
@@ -110,8 +115,12 @@ msgstr "Préparation du Plateau"
 #. type: text
 #: clash/trial_by_combat.typ:34
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schéma du scénario (_J_ représente le nombre de joueurs):"
+msgid ""
+"Take the following Map Tiles and arrange them as shown in the Scenario map "
+"layout (_P_ stands for the number of players):"
+msgstr ""
+"Prenez les tuiles suivantes et disposez-les comme indiqué sur le schéma du "
+"scénario (_J_ représente le nombre de joueurs):"
 
 #. type: text
 #: clash/trial_by_combat.typ:35
@@ -129,7 +138,8 @@ msgstr "2J × Tuiles Lointaines (II--III)"
 #: clash/trial_by_combat.typ:37
 #, no-wrap
 msgid "P × Near (IV--V) Map Tiles with Obelisk adjacent to Center Map Tile"
-msgstr "J × Tuiles Proches (IV--V) avec Obélisque adjacente à la Tuile Centrale"
+msgstr ""
+"J × Tuiles Proches (IV--V) avec Obélisque adjacente à la Tuile Centrale"
 
 #. type: text
 #: clash/trial_by_combat.typ:38
@@ -152,8 +162,19 @@ msgstr "Conditions de Victoire"
 #. type: text
 #: clash/trial_by_combat.typ:43
 #, no-wrap
-msgid "When any player first flags \"The Hill\", each player, including the one who flagged it, gets two more full turns. After all players have completed their turns, the game ends, and the player who controls \"The Hill\" at that time wins. However, if \"The Hill\" has not been flagged by the start of Round 9, the first player to flag it during or after Round 9 immediately wins the game."
-msgstr "Quand un Joueur Revendique «La Colline», chaque Joueur, y compris celui sur «La Colline», a deux tours complets en plus. Puis, la partie s'arrête et le Joueur contrôlant «La Colline» gagne. Cependant, si «La Colline» n'a pas été revendiquée au début de la Manche 9, le premier Joueur à la Revendiquer, pendant ou après la Manche 9, gagne immédiatement."
+msgid ""
+"When any player first flags \"The Hill\", each player, including the one who "
+"flagged it, gets two more full turns. After all players have completed their "
+"turns, the game ends, and the player who controls \"The Hill\" at that time "
+"wins. However, if \"The Hill\" has not been flagged by the start of Round 9, "
+"the first player to flag it during or after Round 9 immediately wins the "
+"game."
+msgstr ""
+"Quand un Joueur Revendique «La Colline», chaque Joueur, y compris celui sur "
+"«La Colline», a deux tours complets en plus. Puis, la partie s'arrête et le "
+"Joueur contrôlant «La Colline» gagne. Cependant, si «La Colline» n'a pas été "
+"revendiquée au début de la Manche 9, le premier Joueur à la Revendiquer, "
+"pendant ou après la Manche 9, gagne immédiatement."
 
 #. type: text
 #: clash/trial_by_combat.typ:45
@@ -194,8 +215,12 @@ msgstr "*Manche 4:*"
 #. type: text
 #: clash/trial_by_combat.typ:54
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, Camp Fire and Pandora's Box."
-msgstr "Retirez les Cubes Noirs des Moulins à Vent, Moulins à Eau, Jardins Mystiques, Feux de Camp et Boîtes de Pandore."
+msgid ""
+"Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, "
+"Camp Fire and Pandora's Box."
+msgstr ""
+"Retirez les Cubes Noirs des Moulins à Vent, Moulins à Eau, Jardins Mystiques,"
+" Feux de Camp et Boîtes de Pandore."
 
 #. type: text
 #: clash/trial_by_combat.typ:56
@@ -230,8 +255,11 @@ msgstr "Les revenus se gagnent à chaque Manche."
 #. type: text
 #: clash/trial_by_combat.typ:65
 #, no-wrap
-msgid "The blocked Field on the Center Map Tile is a Magic Spring and does not count as blocked."
-msgstr "La Case Bloquée de la Tuile Centrale est une Source Enchantée, non Bloquée."
+msgid ""
+"The blocked Field on the Center Map Tile is a Magic Spring and does not count"
+" as blocked."
+msgstr ""
+"La Case Bloquée de la Tuile Centrale est une Source Enchantée, non Bloquée."
 
 #. type: text
 #: clash/trial_by_combat.typ:66
@@ -248,20 +276,34 @@ msgstr "Les Joueurs ne perdent pas :gold: en perdant ou en fuyant un Combat."
 #. type: text
 #: clash/trial_by_combat.typ:68
 #, no-wrap
-msgid "After winning Combat against another player’s Main Hero or Level VII Neutrals, you may recruit or reinforce one of your Units that was defeated (reduced to 0 hitpoints) during the battle, at no cost."
-msgstr "Après une victoire contre un Héros Principal ou contre un Combat Niveau VII, vous pouvez Recruter ou Améliorer une Unité qui a été battue (points de vie réduits à 0) durant ce combat, sans coût."
+msgid ""
+"After winning Combat against another player’s Main Hero or Level VII "
+"Neutrals, you may recruit or reinforce one of your Units that was defeated "
+"(reduced to 0 hitpoints) during the battle, at no cost."
+msgstr ""
+"Après une victoire contre un Héros Principal ou contre un Combat Niveau VII, "
+"vous pouvez Recruter ou Améliorer une Unité qui a été battue (points de vie "
+"réduits à 0) durant ce combat, sans coût."
 
 #. type: text
 #: clash/trial_by_combat.typ:69
 #, no-wrap
-msgid "*Obelisk:* You may spawn your defeated Main Hero on an Obelisk you have flagged. _Flaggable for all players._"
-msgstr "*Obélisque:* Vous pouvez placer votre Héros Principal vaincu sur un Obélisque que vous avez revendiqué. _Revendicable par tous les Joueurs._"
+msgid ""
+"*Obelisk:* You may spawn your defeated Main Hero on an Obelisk you have "
+"flagged. _Flaggable for all players._"
+msgstr ""
+"*Obélisque:* Vous pouvez placer votre Héros Principal vaincu sur un Obélisque"
+" que vous avez revendiqué. _Revendicable par tous les Joueurs._"
 
 #. type: text
 #: clash/trial_by_combat.typ:70
 #, no-wrap
-msgid "_Optional:_ At the beginning of each Round, roll two Attack Dice separately and apply the effect from the table below."
-msgstr "_Optionnelle:_ Au début de chaque Manche, lancez deux dés d'Attaque séparés et appliquez les effets de la table ci-dessous."
+msgid ""
+"_Optional:_ At the beginning of each Round, roll two Attack Dice separately "
+"and apply the effect from the table below."
+msgstr ""
+"_Optionnelle:_ Au début de chaque Manche, lancez deux dés d'Attaque séparés "
+"et appliquez les effets de la table ci-dessous."
 
 #. type: text
 #: clash/trial_by_combat.typ:75
@@ -273,25 +315,35 @@ msgstr "Conditions du Terrain"
 #: clash/trial_by_combat.typ:80
 #, no-wrap
 msgid "Dense Fog – All :unit_ranged-yellow: Units gain disadvantage."
-msgstr "Brouillard Dense – Chaque Unité :unit_ranged-yellow: gagne un désavantage."
+msgstr ""
+"Brouillard Dense – Chaque Unité :unit_ranged-yellow: gagne un désavantage."
 
 #. type: text
 #: clash/trial_by_combat.typ:81
 #, no-wrap
-msgid "Raining Ash – All :unit_flying-yellow: Units gain -2~:initiative-yellow:."
-msgstr "Pluie de Cendres – Chaque Unité :unit_flying-yellow: gagne -2~:initiative-yellow:."
+msgid ""
+"Raining Ash – All :unit_flying-yellow: Units gain \\-2~:initiative-yellow:."
+msgstr ""
+"Pluie de Cendres – Chaque Unité :unit_flying-yellow: gagne \\-2~:initiative-"
+"yellow:."
 
 #. type: text
 #: clash/trial_by_combat.typ:82
 #, no-wrap
-msgid "Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:."
-msgstr "Terre Brulante – Chaque Unité :silver: et :golden: commence le Combat avec 1~:damage-yellow:."
+msgid ""
+"Scorching Earth – All :silver: and :golden: Units start Combat with "
+"1~:damage-yellow:."
+msgstr ""
+"Terre Brulante – Chaque Unité :silver: et :golden: commence le Combat avec "
+"1~:damage-yellow:."
 
 #. type: text
 #: clash/trial_by_combat.typ:83
 #, no-wrap
 msgid "Sinking Mud – All :unit_ground-yellow: Units move one space less."
-msgstr "Coulée de Boue – Chaque Unité :unit_ground-yellow: se déplace d'une case en moins."
+msgstr ""
+"Coulée de Boue – Chaque Unité :unit_ground-yellow: se déplace d'une case en "
+"moins."
 
 #. type: text
 #: clash/trial_by_combat.typ:84
@@ -302,14 +354,21 @@ msgstr "Ciel Dégagé – Aucun Effet."
 #. type: text
 #: clash/trial_by_combat.typ:85
 #, no-wrap
-msgid "Rocky Terrain – All :unit_ground-yellow: Units gain :defense-yellow: Token."
-msgstr "Terrain Rocheux – Chaque Unité :unit_ground-yellow: gagne un Jeton :defense-yellow:."
+msgid ""
+"Rocky Terrain – All :unit_ground-yellow: Units gain :defense-yellow: Token."
+msgstr ""
+"Terrain Rocheux – Chaque Unité :unit_ground-yellow: gagne un Jeton :defense-"
+"yellow:."
 
 #. type: text
 #: clash/trial_by_combat.typ:86
 #, no-wrap
-msgid "Fey Trickery – Players Activate their Units in ascending order of Unit Initiative."
-msgstr "Illusion Féérique – Les Joueurs Activent leurs Unités dans l'ordre croissant d'Initiative."
+msgid ""
+"Fey Trickery – Players Activate their Units in ascending order of Unit "
+"Initiative."
+msgstr ""
+"Illusion Féérique – Les Joueurs Activent leurs Unités dans l'ordre croissant "
+"d'Initiative."
 
 #. type: text
 #: clash/trial_by_combat.typ:87
@@ -321,19 +380,30 @@ msgstr "Vent Arrière – Chaque Unité :unit_flying-yellow: gagne +1 Mouvement.
 #: clash/trial_by_combat.typ:88
 #, no-wrap
 msgid "Perfect Conditions – All :unit_ranged-yellow: Units gain advantage."
-msgstr "Conditions Parfaites – Chaque Unité :unit_ranged-yellow: gagne un avantage."
+msgstr ""
+"Conditions Parfaites – Chaque Unité :unit_ranged-yellow: gagne un avantage."
 
 #. type: text
 #: clash/trial_by_combat.typ:93
 #, no-wrap
-msgid "After winning a Neutral Combat, you may sacrifice 2~:bronze: Units to gain 1~:silver: Unit you defeated."
-msgstr "Après avoir gagné un Combat Neutre, vous pouvez sacrifier 2 Unités :bronze: pour gagner 1 Unité :silver: que vous avez vaincue."
+msgid ""
+"After winning a Neutral Combat, you may sacrifice 2~:bronze: Units to gain "
+"1~:silver: Unit you defeated."
+msgstr ""
+"Après avoir gagné un Combat Neutre, vous pouvez sacrifier 2 Unités :bronze: "
+"pour gagner 1 Unité :silver: que vous avez vaincue."
 
 #. type: text
 #: clash/trial_by_combat.typ:94
 #, no-wrap
-msgid "When a Main Hero is defeated, at the start of that player's next turn, they may Empower any Statistic Card from their M&M Deck, and Search (2) the :silver: Neutral Deck."
-msgstr "Quand un Héros Principal est battu, au prochain tour de ce Joueur, il peut Renforcer une Carte Caractéristique de son Deck, et Fouiller (2) le Deck Neutre :silver:."
+msgid ""
+"When a Main Hero is defeated, at the start of that player's next turn, they "
+"may Empower any Statistic Card from their M&M Deck, and Search (2) the "
+":silver: Neutral Deck."
+msgstr ""
+"Quand un Héros Principal est battu, au prochain tour de ce Joueur, il peut "
+"Renforcer une Carte Caractéristique de son Deck, et Fouiller (2) le Deck "
+"Neutre :silver:."
 
 #. type: text
 #: clash/trial_by_combat.typ:98

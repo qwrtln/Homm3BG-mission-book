@@ -211,7 +211,7 @@
 
   / +1: -- The Crest is on the empty Field of F12
   / 0: -- The Crest is on the empty Field of F10
-  / -1: -- The Crest is on the Magic Springs Field of N5.
+  / \-1: -- The Crest is on the Magic Springs Field of N5.
 
   *Terrible Dreams*
 

@@ -78,7 +78,9 @@
   - *Astral Gate:* Cannot be entered from a different Map Tile. When a Hero enters an Astral Gate, they are teleported to the Astral Gate on the Near Tile directly opposite the Center Tile. If that Tile is undiscovered, that player immediately discovers it.
   - Gain 1~:experience: after a Combat against an enemy Main Hero, unless one of the players surrenders or retreats.
 
-  #map("astral_run.png", width: 9.84cm, at: (6.44cm, 21.06cm), caption: [SCENARIO MAP LAYOUT])
+  #map("astral_run.png", width: 9.84cm, at: (6.44cm, 21.06cm))[
+    #caption-at(43%, 105.5%, size: 11.96pt)[SCENARIO MAP LAYOUT]
+  ]
 
   #next-column()
 

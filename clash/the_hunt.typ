@@ -172,7 +172,7 @@
   - The Crystal Dragon _retaliates twice_ per battle Round.
 ]
 
-#v(18.5pt)
+#v(20.5pt)
 
 #pad(bottom: -12pt, game-table(
   height: 5.61cm,
@@ -183,7 +183,7 @@
   [No additional \ changes],
     [:hp: 22],
     [:hp: 26 \ +1 Retaliation],
-    [:hp: 32 \ +1 Retaliation \ Remove additional 2~:damage-yellow: by consuming Golems],
+    [:hp: 32 \ +1 Retaliation \ Remove additional 2~:damage-yellow: by \ consuming Golems],
 ))
 
 #pagebreak()
@@ -216,12 +216,12 @@
     They serve as Obstacles for both players and the Dragon.
   - The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's armor by 2 with each attack.
     Place a spare Faction Cube on the Unit's Card to indicate this effect.
-    Corrosion stacks up to -4~:defense:.
+    Corrosion stacks up to \-4~:defense:.
 
   #v(5em)
 ]
 
-#v(8pt)
+#v(8.4pt)
 
 #pad(bottom: -12pt, game-table(
   height: 5.1cm,

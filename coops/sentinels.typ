@@ -119,6 +119,8 @@
 
 #v(1fr)
 
+#v(4pt)
+
 #game-table(
   title: [Strength of Enemy Armies],
   height: 10.19cm,

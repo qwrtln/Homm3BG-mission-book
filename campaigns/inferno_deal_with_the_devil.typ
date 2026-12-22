@@ -173,6 +173,8 @@
 #pagebreak()
 
 #balanced-columns[
+  #set text(costs: (orphan: 0%))
+
   == The Story
 
   *Refusal*
@@ -197,6 +199,7 @@
 // The table is so tall that it reaches a little into the bottom margin.
 #place(bottom, dy: 20pt, game-table(
     title: [AI Hero Setup],
+    title-gap: 7.6pt,
     height: 19.11cm,
     columns: (12%, 25%, 1fr, 28%),
     header: ([Enemy], [Units], [AI Deck], [Artifacts/Abilities]),
@@ -206,7 +209,7 @@
     [Rampart Charging Army \#1],
       ["Few" Unicorns \ "Pack" of Pegasi \ "Pack" of Elves \ "Pack" of Dwarves \ "Few" Centaurs],
       [3~×~Might #glyph("might-yellow", size: 12pt) Card \ 2~×~Skill :skill-yellow: Card \ \ _Armies use the same Deck. Reshuffle after every Combat._],
-      [1~×~Shield~of~the Damned _(Top effect)_ \ 1~×~Sword~of~Hellfire _(Top effect)_ \ \ _Armies use the same Deck.~Reshuffle after every Combat._],
+      [1~×~Shield~of~the~Damned _(Top~effect)_ \ 1~×~Sword~of~Hellfire _(Top~effect)_ \ \ _Armies use the same Deck.~Reshuffle after \ every Combat._],
     [Castle Charging Army \#1],
       ["Few" Champions \ "Pack" of Zealots \ "Pack" of Griffins \ "Pack" of Elves \ "Pack" of Marksmen],
       above, above,
@@ -219,5 +222,5 @@
     [Final Charging Army],
       ["Few" Archangels \ "Pack" of Unicorns \ "Pack" of Champions \ "Pack" of Zealots \ "Pack" of Griffins \ Ballista War Machine],
       [3~×~Might #glyph("might-yellow", size: 12pt) Card \ 3~×~Skill :skill-yellow: Card],
-      [1~×~Shield~of~the Damned _(Top effect)_ \ 1~×~Sword~of~Hellfire _(Top effect)_ \ 1~×~Ballistics _(Basic effect)_ \ 1~×~First~Aid _(Expert effect)_],
+      [1~×~Shield~of~the~Damned _(Top~effect)_ \ 1~×~Sword~of~Hellfire _(Top~effect)_ \ 1~×~Ballistics _(Basic \ effect)_ \ 1~×~First~Aid _(Expert \ effect)_],
   )) <steadwicks-fall-ai>

@@ -73,21 +73,24 @@
 
   #game-table(
     title: [Battlefield Conditions],
+    title-gap: 19.6pt,
     narrow: true,
     tier-size: 10pt,
     height: 16.31cm,
     columns: (15%, 1fr),
     heights: (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),
-    [-1/-1], [Dense Fog – All :unit_ranged-yellow: Units gain disadvantage.],
-    [-1/0], [Raining Ash – All :unit_flying-yellow: Units gain -2~:initiative-yellow:.],
-    [-1/+1], [Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:.],
-    [0/-1], [Sinking Mud – All :unit_ground-yellow: Units move one space less.],
+    [\-1/\-1], [Dense Fog – All :unit_ranged-yellow: Units gain disadvantage.],
+    [\-1/0], [Raining Ash – All :unit_flying-yellow: Units gain \-2~:initiative-yellow:.],
+    [\-1/+1], [Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:.],
+    [0/\-1], [Sinking Mud – All :unit_ground-yellow: Units move one space less.],
     [0/0], [Clear Skies – No effect.],
     [0/+1], [Rocky Terrain – All :unit_ground-yellow: Units gain :defense-yellow: Token.],
-    [+1/-1], [Fey Trickery – Players Activate their Units in ascending order of Unit Initiative.],
+    [+1/\-1], [Fey Trickery – Players Activate their Units in ascending order of Unit Initiative.],
     [+1/0], [Tail Wind – :unit_flying-yellow: Units gain +1 Movement.],
     [+1/+1], [Perfect Conditions – All :unit_ranged-yellow: Units gain advantage.],
   )
+
+  #v(-3.2pt)
 
   #next-column()
 

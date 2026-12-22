@@ -610,8 +610,8 @@ msgstr ":hp: 26 \\ +1 Odvetný útok"
 #: clash/the_hunt.typ:174
 #, no-wrap
 msgid ""
-":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by consuming"
-" Golems"
+":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ "
+"consuming Golems"
 msgstr ""
 ":hp: 32 \\ +1 Odvetný útok \\ Odstraňte dalších 2~:damage-yellow: sežráním "
 "Golemů"
@@ -704,11 +704,11 @@ msgstr ""
 msgid ""
 "The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's "
 "armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to"
-" indicate this effect. Corrosion stacks up to -4~:defense:."
+" indicate this effect. Corrosion stacks up to \\-4~:defense:."
 msgstr ""
 "Pasivní schopnost Rezavého Draka, _Koroze_, snižuje brnění nepřátelské "
 "Jednotky o 2 při každém útoku. Na Kartu Jednotky umístěte náhradní Kostičku "
-"Frakce, abyste označili tento efekt. Koroze se kumuluje až do -4~:defense:."
+"Frakce, abyste označili tento efekt. Koroze se kumuluje až do \\-4~:defense:."
 
 #. type: text
 #: clash/the_hunt.typ:214

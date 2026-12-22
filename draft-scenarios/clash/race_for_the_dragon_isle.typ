@@ -1,6 +1,4 @@
 #import "/lib/book.typ": *
-#show: no-single-lines
-
 #scenario(
   type: [Clash Scenario],
   title: [Race for the Dragon Isle],

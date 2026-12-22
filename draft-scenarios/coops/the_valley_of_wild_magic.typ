@@ -93,6 +93,8 @@
   - Players may exchange Artifacts and Spells from their hands, as well as Units and Resources, if their Main Heroes are standing on adjacent Fields or both are standing in their own Town or Settlement.
   - A player standing on a Trading Post may send Resources to any other player.
 
+  #v(-5.7pt)
+
   #game-table(
     title: [Difficulty Settings],
     narrow: true,

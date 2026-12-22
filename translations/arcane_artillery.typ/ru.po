@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. type: text
 #: clash/arcane_artillery.typ:4
@@ -40,14 +39,27 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:12
 #, fuzzy, no-wrap
-#| msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1233112440322002964/1233112440322002964\")[Archon Studio Discord]"
-msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1279029213839626313\")[Archon Studios Discord]"
-msgstr "*Источник:* #link(\"https://discord.com/channels/740870068178649108/1233112440322002964/1233112440322002964\")[Discord Archon Studio]"
+#| msgid ""
+#| "*Source:* "
+#| "#link(\"https://discord.com/channels/740870068178649108/1233112440322002964/1233112440322002964\")[Archon"
+#| " Studio Discord]"
+msgid ""
+"*Source:* "
+"#link(\"https://discord.com/channels/740870068178649108/1279029213839626313\")[Archon"
+" Studios Discord]"
+msgstr ""
+"*Источник:* "
+"#link(\"https://discord.com/channels/740870068178649108/1233112440322002964/1233112440322002964\")[Discord"
+" Archon Studio]"
 
 #. type: text
 #: clash/arcane_artillery.typ:14
 #, no-wrap
-msgid "_The ancient ruins are filled with arcane magic and technology, we must take control of them before our enemies can. Some pieces of arcane artillery are scattered around the ruins, they can help us kill the dragons resting in them._"
+msgid ""
+"_The ancient ruins are filled with arcane magic and technology, we must take "
+"control of them before our enemies can. Some pieces of arcane artillery are "
+"scattered around the ruins, they can help us kill the dragons resting in "
+"them._"
 msgstr ""
 
 #. type: text
@@ -114,9 +126,16 @@ msgstr "*Городские постройки:* :bronze: Жилища, Цита
 #. type: text
 #: clash/arcane_artillery.typ:35
 #, fuzzy, no-wrap
-#| msgid "*Map Tile Pool:* Each player takes 1 random Near (IV--V) Map Tile and 1 random Far (II--III) Map Tile. These Tiles should not contain any Obelisks."
-msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must contain a Settlement"
-msgstr "*Набор фрагментов карты:* Каждый игрок берёт 1 случайный ближний (IV--V) фрагмент карты и 1 дальний (II--III) фрагмент карты. Эти фрагменты не должны содержать Обелисков."
+#| msgid ""
+#| "*Map Tile Pool:* Each player takes 1 random Near (IV--V) Map Tile and 1 "
+#| "random Far (II--III) Map Tile. These Tiles should not contain any Obelisks."
+msgid ""
+"*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must "
+"contain a Settlement"
+msgstr ""
+"*Набор фрагментов карты:* Каждый игрок берёт 1 случайный ближний (IV--V) "
+"фрагмент карты и 1 дальний (II--III) фрагмент карты. Эти фрагменты не должны "
+"содержать Обелисков."
 
 #. type: text
 #: clash/arcane_artillery.typ:37
@@ -127,13 +146,17 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:39
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgid ""
+"Take the following Map Tiles and arrange them as shown in the Scenario map "
+"layout:"
 msgstr ""
 
 #. type: text
 #: clash/arcane_artillery.typ:40
 #, no-wrap
-msgid "If playing Alliance mode, alternate starting Tile placement such that allies do not start adjacent to each other."
+msgid ""
+"If playing Alliance mode, alternate starting Tile placement such that allies "
+"do not start adjacent to each other."
 msgstr ""
 
 #. type: text
@@ -154,13 +177,16 @@ msgstr "4 × Дальний (II--III) фрагмент карты"
 #: clash/arcane_artillery.typ:44
 #, fuzzy, no-wrap
 #| msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
-msgid "4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgid ""
+"4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are "
+"available, treat Witch Huts as Obelisks"
 msgstr "4 × Ближний (IV--V) фрагмент карты с полем Обелиска"
 
 #. type: text
 #: clash/arcane_artillery.typ:45 clash/arcane_artillery.typ:50
 #, no-wrap
-msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
+msgid ""
+"1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
 msgstr ""
 
 #. type: text
@@ -181,7 +207,9 @@ msgstr "4 × Дальний (II--III) фрагмент карты"
 #: clash/arcane_artillery.typ:49
 #, fuzzy, no-wrap
 #| msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
-msgid "6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgid ""
+"6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are "
+"available, treat Witch Huts as Obelisks"
 msgstr "4 × Ближний (IV--V) фрагмент карты с полем Обелиска"
 
 #. type: text
@@ -207,7 +235,9 @@ msgstr "Условия поражения"
 #. type: text
 #: clash/arcane_artillery.typ:58
 #, no-wrap
-msgid "At the end of the 12th Round, if the Dragon Utopia is not flagged by any player, all players lose the Scenario."
+msgid ""
+"At the end of the 12th Round, if the Dragon Utopia is not flagged by any "
+"player, all players lose the Scenario."
 msgstr ""
 
 #. type: text
@@ -225,7 +255,9 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:65
 #, no-wrap
-msgid "1st player gains :morale_negative: Token (for Necropolis, −1 to hand size :hand: this turn)."
+msgid ""
+"1st player gains :morale_negative: Token (for Necropolis, −1 to hand size "
+":hand: this turn)."
 msgstr ""
 
 #. type: text
@@ -237,7 +269,9 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:67
 #, no-wrap
-msgid "All the remaining players gain +1~:movement:, and :morale_positive: Token (for Necropolis, +1 to hand size :hand: this turn)."
+msgid ""
+"All the remaining players gain +1~:movement:, and :morale_positive: Token "
+"(for Necropolis, +1 to hand size :hand: this turn)."
 msgstr ""
 
 #. type: text
@@ -275,13 +309,16 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:76
 #, no-wrap
-msgid "A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia Field."
+msgid ""
+"A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia "
+"Field."
 msgstr ""
 
 #. type: text
 #: clash/arcane_artillery.typ:77
 #, no-wrap
-msgid "Arcane Spikes are represented by Cubes not used by any player's Faction."
+msgid ""
+"Arcane Spikes are represented by Cubes not used by any player's Faction."
 msgstr ""
 
 #. type: text
@@ -293,19 +330,25 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:79
 #, no-wrap
-msgid "Whenever an Obelisk is visited for the first time, the visiting player gains one Arcane Spike."
+msgid ""
+"Whenever an Obelisk is visited for the first time, the visiting player gains "
+"one Arcane Spike."
 msgstr ""
 
 #. type: text
 #: clash/arcane_artillery.typ:80
 #, no-wrap
-msgid "At the start of their turn, a player gains Arcane Spikes equal to the number of Obelisks they control."
+msgid ""
+"At the start of their turn, a player gains Arcane Spikes equal to the number "
+"of Obelisks they control."
 msgstr ""
 
 #. type: text
 #: clash/arcane_artillery.typ:81
 #, no-wrap
-msgid "_In Alliance Mode, add a Gold Unit for each extra alliance member to the Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._"
+msgid ""
+"_In Alliance Mode, add a Gold Unit for each extra alliance member to the "
+"Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._"
 msgstr ""
 
 #. type: text
@@ -323,7 +366,7 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:95
 #, no-wrap
-msgid ":activation-yellow: Deal 1~:damage-yellow: to the target Unit."
+msgid ":activation-yellow: Deal 1~:damage-yellow: to \\ the target Unit."
 msgstr ""
 
 #. type: text
@@ -335,7 +378,9 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:97
 #, no-wrap
-msgid ":ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat."
+msgid ""
+":ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1"
+" #box[until] the end of Combat."
 msgstr ""
 
 #. type: text
@@ -347,7 +392,9 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:99
 #, no-wrap
-msgid ":ongoing-yellow: As above, plus the Unit has its special ability negated until the end of Combat."
+msgid ""
+":ongoing-yellow: As above, plus the Unit has its special ability negated "
+"until the end of Combat."
 msgstr ""
 
 #. type: text
@@ -359,7 +406,9 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:103
 #, no-wrap
-msgid "Arcane Artillery is considered to be a Spell of every school of magic of :empower: 0."
+msgid ""
+"Arcane Artillery is considered to be a Spell of every school of magic of "
+":empower: 0."
 msgstr ""
 
 #. type: text
@@ -377,7 +426,9 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:106
 #, no-wrap
-msgid "Players can cast Arcane Artillery during combat involving opponent's Heroes *during the Neutral Unit's activation*."
+msgid ""
+"Players can cast Arcane Artillery during combat involving opponent's Heroes "
+"*during the Neutral Unit's activation*."
 msgstr ""
 
 #. type: text
@@ -389,7 +440,9 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:108
 #, no-wrap
-msgid "_In Alliance Mode, allies can cast Arcane Artillery on allied Unit's activation._"
+msgid ""
+"_In Alliance Mode, allies can cast Arcane Artillery on allied Unit's "
+"activation._"
 msgstr ""
 
 #. type: text

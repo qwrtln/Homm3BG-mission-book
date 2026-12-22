@@ -90,6 +90,8 @@
   - Once a player defeats the Level VII Neutral Army, their Heroes are removed from the Map.
     They are no longer eligible to fight Timed Event Fights.
 
+  #v(-5.7pt)
+
   #game-table(
     title: [Difficulty Settings],
     narrow: true,
@@ -101,7 +103,7 @@
     heights: (1.6cm, 1.6cm, 2.2cm, 1.8cm),
     [Easy], [Remove a Unit from every Timed Event Fight.],
     [Normal], [No Change],
-    [Hard], [Add an Initiative Stack Token#mark to a random Unit of the fights on Rounds 4, 7 and 9.],
+    [Hard], [Add an Initiative Stack Token#mark to a #box[random] Unit of the fights on Rounds 4, 7 and 9.],
     [Impossible], [Add two random Stack Tokens#mark to two Units in all fights.],
   )
 

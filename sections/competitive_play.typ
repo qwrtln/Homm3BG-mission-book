@@ -2,6 +2,8 @@
 
 #chapter(title: [Competitive Play], image: "art/haste.png") <competitive-play>
 
+#v(11.5pt)
+
 #columns(2)[
   We've compiled some custom rules and best practices for fair competitive play.
   They are intended for Clash Scenarios, where they reduce randomness and the luck factor.
@@ -13,7 +15,7 @@
   Except for the Magic Arrow, each Spell appears exactly twice in the Spell Deck.
   After players prepare their starting M&M Decks, it is recommended to remove Magic Arrows from the Spell Deck until no more than two remain.
 
-  == _(Optional)_ Guaranteed Settlement
+  == _(Optional)_~Guaranteed~Settlement
 
   When distributing Far Tiles (II--III) between players, each player's pool of Map Tiles must include one Settlement.
 
@@ -53,8 +55,8 @@
 #pagebreak()
 
 // The last line reaches a little into the bottom margin.
-#block(height: 690pt, breakable: false, grid(
-  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 6pt,
+#block(height: 695pt, breakable: false, grid(
+  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 11pt,
   inset: (left: 47.6pt),
   picture-with-text("examples/battle_good.png")[Neutral Units are positioned correctly.],
   picture-with-text("examples/battle_bad.png")[Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too.],

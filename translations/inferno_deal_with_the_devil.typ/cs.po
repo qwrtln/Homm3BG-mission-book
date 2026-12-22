@@ -9,8 +9,7 @@ msgstr ""
 "POT-Creation-Date: 2026-12-22 22:14+0100\n"
 "PO-Revision-Date: 2025-03-29 17:21+0000\n"
 "Last-Translator: Vojtěch Růžička <kelghor@gmail.com>\n"
-"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
-"mission-book/campaigns/inferno_deal_with_the_devil/cs/>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-mission-book/campaigns/inferno_deal_with_the_devil/cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -39,14 +38,32 @@ msgstr "*Autor:* Tm335"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:12
 #, no-wrap
-msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1253923753981902939/1253923753981902939\")[Archon Studios Discord]"
-msgstr "*Zdroj:* #link(\"https://discord.com/channels/740870068178649108/1253923753981902939/1253923753981902939\")[Archon Studios Discord]"
+msgid ""
+"*Source:* "
+"#link(\"https://discord.com/channels/740870068178649108/1253923753981902939/1253923753981902939\")[Archon"
+" Studios Discord]"
+msgstr ""
+"*Zdroj:* "
+"#link(\"https://discord.com/channels/740870068178649108/1253923753981902939/1253923753981902939\")[Archon"
+" Studios Discord]"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:14
 #, no-wrap
-msgid "_Queen Catherine has liberated Steadwick. A Kreegan envoy has been sent to the royal court asking for one million gold ransom in return for the captive we hold, King Roland Ironfist of Erathia. They were unwilling to pay. It appears they are going to attempt to rescue Roland. We are deep within Eeofol. We are Clan Kreelah. They will never take our captive, and they will never take Kleesive. Prepare for battle!_"
-msgstr "_Královna Catherine osvobodila Steadwick. Vyslanec Kreeganů byl poslán na královský dvůr s požadavkem na výkupné ve výši jednoho milionu zlatých za zajatce, kterého držíme, krále Rolanda Ironfista z Erathie. Odmítli zaplatit. Zdá se, že se pokusí Rolanda zachránit. Jsme hluboko v Eeofolu. Jsme klan Kreelah. Nikdy nezískají našeho zajatce a nikdy nezískají Kleesive. Připravte se na bitvu!_"
+msgid ""
+"_Queen Catherine has liberated Steadwick. A Kreegan envoy has been sent to "
+"the royal court asking for one million gold ransom in return for the captive "
+"we hold, King Roland Ironfist of Erathia. They were unwilling to pay. It "
+"appears they are going to attempt to rescue Roland. We are deep within "
+"Eeofol. We are Clan Kreelah. They will never take our captive, and they will "
+"never take Kleesive. Prepare for battle!_"
+msgstr ""
+"_Královna Catherine osvobodila Steadwick. Vyslanec Kreeganů byl poslán na "
+"královský dvůr s požadavkem na výkupné ve výši jednoho milionu zlatých za "
+"zajatce, kterého držíme, krále Rolanda Ironfista z Erathie. Odmítli zaplatit."
+" Zdá se, že se pokusí Rolanda zachránit. Jsme hluboko v Eeofolu. Jsme klan "
+"Kreelah. Nikdy nezískají našeho zajatce a nikdy nezískají Kleesive. Připravte"
+" se na bitvu!_"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:23
@@ -117,7 +134,8 @@ msgstr "Tlupa Kerberů"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:42
 #, no-wrap
-msgid "*Town Buildings:* :bronze: Dwelling, :silver: Dwelling, City Hall, Citadel"
+msgid ""
+"*Town Buildings:* :bronze: Dwelling, :silver: Dwelling, City Hall, Citadel"
 msgstr "*Městské Budovy:* :bronze: Obydlí, :silver: Obydlí, Radnice, Citadela"
 
 #. type: text
@@ -142,8 +160,12 @@ msgstr "*Frakce:* Hrad, Bašta"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:50
 #, no-wrap
-msgid "Refer to the #link(<steadwicks-fall-ai>)[table below the map layout] for detailed information about Units and AI Decks."
-msgstr "Viz #link(<steadwicks-fall-ai>)[tabulka pod mapou Scénáře] pro podrobné informace o Jednotkách a Balíčcích AI."
+msgid ""
+"Refer to the #link(<steadwicks-fall-ai>)[table below the map layout] for "
+"detailed information about Units and AI Decks."
+msgstr ""
+"Viz #link(<steadwicks-fall-ai>)[tabulka pod mapou Scénáře] pro podrobné "
+"informace o Jednotkách a Balíčcích AI."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:52
@@ -154,8 +176,11 @@ msgstr "Příprava Mapy"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:54
 #, no-wrap
-msgid "Take the following Map Tiles and set them up as shown in the Scenario map layout:"
-msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
+msgid ""
+"Take the following Map Tiles and set them up as shown in the Scenario map "
+"layout:"
+msgstr ""
+"Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:56
@@ -226,20 +251,30 @@ msgstr "Umístění Hrdinů"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:71
 #, no-wrap
-msgid "The Enemy Charging Rampart Hero \\#1 starts on the center Field of the S4 Starting Map Tile."
-msgstr "Nepřátelský Útočící Hrdina Bašty \\#1 začíná na středovém Poli Startovního Dílku S4."
+msgid ""
+"The Enemy Charging Rampart Hero \\#1 starts on the center Field of the S4 "
+"Starting Map Tile."
+msgstr ""
+"Nepřátelský Útočící Hrdina Bašty \\#1 začíná na středovém Poli Startovního "
+"Dílku S4."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:73
 #, no-wrap
-msgid "The Enemy Charging Castle Hero \\#1 starts on the center Field of S3 Starting Map Tile."
-msgstr "Nepřátelský Útočící Hrdina Hradu \\#1 začíná na středovém Poli Startovního Dílku S3."
+msgid ""
+"The Enemy Charging Castle Hero \\#1 starts on the center Field of S3 Starting"
+" Map Tile."
+msgstr ""
+"Nepřátelský Útočící Hrdina Hradu \\#1 začíná na středovém Poli Startovního "
+"Dílku S3."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:75
 #, no-wrap
-msgid "Place your Hero on the center Field of the S6 Inferno Starting Map Tile."
-msgstr "Umístěte vašeho Hrdinu na středové Pole Startovního Dílku S6 vaší Frakce."
+msgid ""
+"Place your Hero on the center Field of the S6 Inferno Starting Map Tile."
+msgstr ""
+"Umístěte vašeho Hrdinu na středové Pole Startovního Dílku S6 vaší Frakce."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:77
@@ -250,8 +285,12 @@ msgstr "Podmínky Vítězství"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:79
 #, no-wrap
-msgid "Defend your main fortress, Kleesive, from all Charging Enemy Heros, and from the Final Charging Army."
-msgstr "Braňte svou hlavní pevnost, Kleesiv, před všemi Útočícími Nepřátelskými Hrdiny a před Finální Útočící Armádou."
+msgid ""
+"Defend your main fortress, Kleesive, from all Charging Enemy Heros, and from "
+"the Final Charging Army."
+msgstr ""
+"Braňte svou hlavní pevnost, Kleesiv, před všemi Útočícími Nepřátelskými "
+"Hrdiny a před Finální Útočící Armádou."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:81
@@ -268,14 +307,20 @@ msgstr "Prohrajete stane-li se libovolné z:"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:84
 #, no-wrap
-msgid "You lose one Combat encounter with your Main Hero. Surrender is not an option."
+msgid ""
+"You lose one Combat encounter with your Main Hero. Surrender is not an "
+"option."
 msgstr "Prohrajete soubor se svým Hlavním Hrdinou. Kapitulace není možná."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:86
 #, no-wrap
-msgid "Clan Kreelah fails to defend Kleesive against the Enemy Charging Heros attempting to rescue your captive King Roland."
-msgstr "Klan Kreelah neuspěje v obraně Kleesivu proti Útočícím Nepřátelským Hrdinům, kteří se pokoušejí zachránit vašeho zajatého krále Rolanda."
+msgid ""
+"Clan Kreelah fails to defend Kleesive against the Enemy Charging Heros "
+"attempting to rescue your captive King Roland."
+msgstr ""
+"Klan Kreelah neuspěje v obraně Kleesivu proti Útočícím Nepřátelským Hrdinům, "
+"kteří se pokoušejí zachránit vašeho zajatého krále Rolanda."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:88
@@ -328,7 +373,9 @@ msgstr "*4. Kolo:*"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:100
 #, no-wrap
-msgid "The first armies will attack this Round and next Round. Prepare your defenses!"
+msgid ""
+"The first armies will attack this Round and next Round. Prepare your "
+"defenses!"
 msgstr "První armády zaútočí v tomto a následujícím Kole. Připravte si obranu!"
 
 #. type: text
@@ -340,14 +387,22 @@ msgstr "*7. Kolo:*"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:103
 #, no-wrap
-msgid "The Enemy Castle Charging Hero \\#2 appears on the Settlement Field of the F3 Tile or on the center Field of S3 Starting Map Tile (your choice)."
-msgstr "Nepřátelský Útočící Hrdina Hradu \\#2 se objeví na Poli Osady Dílku F3 nebo na středovém Poli Startovního Dílku S3."
+msgid ""
+"The Enemy Castle Charging Hero \\#2 appears on the Settlement Field of the F3"
+" Tile or on the center Field of S3 Starting Map Tile (your choice)."
+msgstr ""
+"Nepřátelský Útočící Hrdina Hradu \\#2 se objeví na Poli Osady Dílku F3 nebo "
+"na středovém Poli Startovního Dílku S3."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:104
 #, no-wrap
-msgid "The Enemy Rampart Charging Hero \\#2 appears on the center Field of the S4 Starting Map Tile."
-msgstr "Nepřátelský Útočící Hrdina Bašty \\#2 se objeví na středovém Poli Startovního Dílku S4."
+msgid ""
+"The Enemy Rampart Charging Hero \\#2 appears on the center Field of the S4 "
+"Starting Map Tile."
+msgstr ""
+"Nepřátelský Útočící Hrdina Bašty \\#2 se objeví na středovém Poli Startovního"
+" Dílku S4."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:106
@@ -358,7 +413,9 @@ msgstr "*10. Kolo:*"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:107
 #, no-wrap
-msgid "The second armies will attack this Round and next Round. Prepare your defenses!"
+msgid ""
+"The second armies will attack this Round and next Round. Prepare your "
+"defenses!"
 msgstr "Druhé armády zaútočí v tomto a následujícím Kole. Připravte si obranu!"
 
 #. type: text
@@ -370,8 +427,12 @@ msgstr "*12. Kolo:*"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:110
 #, no-wrap
-msgid "The Final Charging Enemy Army appears on the Settlement Field of the F3 Tile. This army has 4~:movement: per Turn."
-msgstr "Finální Útočící Nepřátelská Armáda se objeví na Poli Osady Dílku F3. Tato armáda má 4 BP na Kolo."
+msgid ""
+"The Final Charging Enemy Army appears on the Settlement Field of the F3 Tile."
+" This army has 4~:movement: per Turn."
+msgstr ""
+"Finální Útočící Nepřátelská Armáda se objeví na Poli Osady Dílku F3. Tato "
+"armáda má 4 BP na Kolo."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:113
@@ -382,8 +443,12 @@ msgstr "*14. Kolo:*"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:114
 #, no-wrap
-msgid "The Final Charging Army will attack this Round. We must hold Kleesive at all costs!"
-msgstr "Finální Útočící Armáda zaútočí v tomto Kole. Musíme udržet Kleesiv za každou cenu!"
+msgid ""
+"The Final Charging Army will attack this Round. We must hold Kleesive at all "
+"costs!"
+msgstr ""
+"Finální Útočící Armáda zaútočí v tomto Kole. Musíme udržet Kleesiv za každou "
+"cenu!"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:117
@@ -412,8 +477,12 @@ msgstr "Během tohoto Scénáře Kampaně Peklo platí následující pravidla:"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:123
 #, no-wrap
-msgid "Your Main Hero can only travel in Inferno Map Tiles. You cannot enter any other Map Tile type."
-msgstr "Váš Hlavní Hrdina může cestovat pouze na Dílky Mapy Peklo. Nemůžete vstoupit na žádný jiný typ Dílku Mapy."
+msgid ""
+"Your Main Hero can only travel in Inferno Map Tiles. You cannot enter any "
+"other Map Tile type."
+msgstr ""
+"Váš Hlavní Hrdina může cestovat pouze na Dílky Mapy Peklo. Nemůžete vstoupit "
+"na žádný jiný typ Dílku Mapy."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:124
@@ -424,8 +493,12 @@ msgstr "Nemůžete najmout Sekundárního Hrdinu."
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:125
 #, no-wrap
-msgid "You cannot attack Enemy Charging Heroes. You can only defend against them while inside of Kleesive."
-msgstr "Nemůžete útočit na Nepřátelské Útočící Hrdiny. Můžete se pouze bránit proti nim, pokud jste uvnitř Kleesivu."
+msgid ""
+"You cannot attack Enemy Charging Heroes. You can only defend against them "
+"while inside of Kleesive."
+msgstr ""
+"Nemůžete útočit na Nepřátelské Útočící Hrdiny. Můžete se pouze bránit proti "
+"nim, pokud jste uvnitř Kleesivu."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:126
@@ -436,56 +509,117 @@ msgstr "Získáte 3~:gold:, když porazíte Armádu Útočícího Hrdiny."
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:127
 #, no-wrap
-msgid "If an Enemy Charging Hero enters a Map Tile or Field that your Main Hero is on (exception is if you are in your Inferno city Kleesive), or if a charging Hero attacks Kleesive and you are not present in your city of Kleesive, you are immediately transported back to Kleesive, you lose any remaining Movement Points you have, lose 3~:gold:, gain :morale_negative:, and randomly discard 1 Card from your hand."
-msgstr "Pokud Nepřátelský Útočící Hrdina vstoupí na Dílek Mapy nebo Pole, na kterém je váš Hlavní Hrdina (výjimkou je, pokud jste ve svém městě Kleesiv), nebo pokud útočí na Kleesiv a vy nejste přítomni ve svém městě Kleesiv, budete okamžitě přeneseni zpět do Kleesivu, ztratíte zbývající Pohybové Body, ztratíte 3~:gold:, získáte :morale_negative: a náhodně odhodíte 1 Kartu z ruky."
+msgid ""
+"If an Enemy Charging Hero enters a Map Tile or Field that your Main Hero is "
+"on (exception is if you are in your Inferno city Kleesive), or if a charging "
+"Hero attacks Kleesive and you are not present in your city of Kleesive, you "
+"are immediately transported back to Kleesive, you lose any remaining Movement"
+" Points you have, lose 3~:gold:, gain :morale_negative:, and randomly discard"
+" 1 Card from your hand."
+msgstr ""
+"Pokud Nepřátelský Útočící Hrdina vstoupí na Dílek Mapy nebo Pole, na kterém "
+"je váš Hlavní Hrdina (výjimkou je, pokud jste ve svém městě Kleesiv), nebo "
+"pokud útočí na Kleesiv a vy nejste přítomni ve svém městě Kleesiv, budete "
+"okamžitě přeneseni zpět do Kleesivu, ztratíte zbývající Pohybové Body, "
+"ztratíte 3~:gold:, získáte :morale_negative: a náhodně odhodíte 1 Kartu z "
+"ruky."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:131
 #, no-wrap
-msgid "Enemy Charging Heroes move only 2~:movement:. The Final Charging Army moves 4~:movement:. They take the shortest route to Kleesive. If you own a Mine in a Map Tile they enter, they will capture the Mine (but will not \"backtrack\" to do so), and then continue along the shortest route to Kleesive. They ignore everything else. They also make use of Stables 1~:movement: bonus."
-msgstr "Nepřátelští Útočící Hrdinové se pohybují pouze o 2 BP. Konečná Útočící Armáda se pohybuje o 4 BP. Vydávají se po nejkratší cestě do Kleesivu. Pokud vlastníte Důl na Dílku Mapy, do kterého vstoupí, obsadí Důl (ale nebudou se vracet), a pak pokračují po nejkratší cestě do Kleesivu. Všechno ostatní ignorují. Také využívají bonus 1 BP od Stájí."
+msgid ""
+"Enemy Charging Heroes move only 2~:movement:. The Final Charging Army moves "
+"4~:movement:. They take the shortest route to Kleesive. If you own a Mine in "
+"a Map Tile they enter, they will capture the Mine (but will not \"backtrack\""
+" to do so), and then continue along the shortest route to Kleesive. They "
+"ignore everything else. They also make use of Stables 1~:movement: bonus."
+msgstr ""
+"Nepřátelští Útočící Hrdinové se pohybují pouze o 2 BP. Konečná Útočící Armáda"
+" se pohybuje o 4 BP. Vydávají se po nejkratší cestě do Kleesivu. Pokud "
+"vlastníte Důl na Dílku Mapy, do kterého vstoupí, obsadí Důl (ale nebudou se "
+"vracet), a pak pokračují po nejkratší cestě do Kleesivu. Všechno ostatní "
+"ignorují. Také využívají bonus 1 BP od Stájí."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:135
 #, no-wrap
-msgid "Enemy Charging Heros always move amongst each to not \"block\" each other's paths (thus slowing each other down). The Enemy Charging Hero that can get closest to Kleesive will move before any others."
-msgstr "Nepřátelští Útočící Hrdinové se vždy pohybují tak, aby si navzájem neblokovali cesty (a tím se nezpomalovali). Nepřátelský Útočící Hrdina, který se může dostat nejblíže ke Kleesivu, se pohybuje jako první."
+msgid ""
+"Enemy Charging Heros always move amongst each to not \"block\" each other's "
+"paths (thus slowing each other down). The Enemy Charging Hero that can get "
+"closest to Kleesive will move before any others."
+msgstr ""
+"Nepřátelští Útočící Hrdinové se vždy pohybují tak, aby si navzájem "
+"neblokovali cesty (a tím se nezpomalovali). Nepřátelský Útočící Hrdina, který"
+" se může dostat nejblíže ke Kleesivu, se pohybuje jako první."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:137
 #, no-wrap
-msgid "Castle and Rampart already have all Mines controlled in their territory (non-Inferno Map Tiles). Place enemy Cubes on all of their Mines."
-msgstr "Hrad a Bašta již mají všechny Doly pod kontrolou ve svém území (na rozdíl od Pekla). Umístěte nepřátelské Kostičky na všechny jejich Doly."
+msgid ""
+"Castle and Rampart already have all Mines controlled in their territory (non-"
+"Inferno Map Tiles). Place enemy Cubes on all of their Mines."
+msgstr ""
+"Hrad a Bašta již mají všechny Doly pod kontrolou ve svém území (na rozdíl od "
+"Pekla). Umístěte nepřátelské Kostičky na všechny jejich Doly."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:139
 #, no-wrap
-msgid "Your Walls, Gates, and Arrow Tower in Kleesive are rebuilt after each battle."
-msgstr "Vaše Hradby, Brány a Střílna v Kleesivu jsou po každém Souboji zcela obnoveny."
+msgid ""
+"Your Walls, Gates, and Arrow Tower in Kleesive are rebuilt after each battle."
+msgstr ""
+"Vaše Hradby, Brány a Střílna v Kleesivu jsou po každém Souboji zcela "
+"obnoveny."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:143
 #, no-wrap
-msgid "Enemy :unit_flying: Units will fly over Walls and Gates to attack your Units whenever possible."
-msgstr "Nepřátelské :unit_flying: Jednotky přeletí přes Hradby a Brány, aby zaútočily na vaše Jednotky, kdykoli to bude možné."
+msgid ""
+"Enemy :unit_flying: Units will fly over Walls and Gates to attack your Units "
+"whenever possible."
+msgstr ""
+"Nepřátelské :unit_flying: Jednotky přeletí přes Hradby a Brány, aby zaútočily"
+" na vaše Jednotky, kdykoli to bude možné."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:144
 #, no-wrap
-msgid "Enemy :unit_ranged: Units will always attack the Arrow Tower once there are no other :unit_ranged: Units to attack."
-msgstr "Nepřátelské :unit_ranged: Jednotky vždy zaútočí na Střílnu, jakmile nebudou k dispozici žádné jiné :unit_ranged: Jednotky."
+msgid ""
+"Enemy :unit_ranged: Units will always attack the Arrow Tower once there are "
+"no other :unit_ranged: Units to attack."
+msgstr ""
+"Nepřátelské :unit_ranged: Jednotky vždy zaútočí na Střílnu, jakmile nebudou k"
+" dispozici žádné jiné :unit_ranged: Jednotky."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:145
 #, no-wrap
-msgid "Enemy Units will always attack your Units if possible. Only when that is not possible, then the Gate, and then Walls will be attacked."
-msgstr "Nepřátelské Jednotky vždy zaútočí na vaše Jednotky, pokud je to možné. Pokud to není možné, zaútočí na Bránu, a poté na Hradby."
+msgid ""
+"Enemy Units will always attack your Units if possible. Only when that is not "
+"possible, then the Gate, and then Walls will be attacked."
+msgstr ""
+"Nepřátelské Jednotky vždy zaútočí na vaše Jednotky, pokud je to možné. Pokud "
+"to není možné, zaútočí na Bránu, a poté na Hradby."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:149
 #, no-wrap
-msgid "During Combat with AI, treat Artifacts in Skill Decks just like Abilities. The \"Sword of Hellfire\" will be used in attacks and retaliation attacks. It is not used when attacking Walls or Gates, and remains in effect on the Unit. \"Shield of the Damned\" takes effect when any Charging Army Unit takes attack or retaliation damage. If the AI Skill Card advises to \"do it again\", the Artifacts are not played again immediately, but instead are played as soon as the next Unit is able to use them."
-msgstr "Během souboje s AI považujte Artefakty v jejich Balíčku Dovedností za Schopnosti. Kartu Meč Pekelného Ohně použijte pro Útok i Odvetný Útok. Meč Pekelného Ohně nepoužívejte při útoku na Hradby a Brány, Jednotka si efekt zachová. Karta Štít Zatracených nabývá účinnosti kdykoli Jednotka Útočící Armády dostane zrnění a to jak při běžném tak Odvetném Útoku. Pokud Karta Dovedností AI nabízí možnost udělej znovu, není tato Schopnost aktivována okamžitě, ale až při akci následující Jednotky, která ji může aktivovat."
+msgid ""
+"During Combat with AI, treat Artifacts in Skill Decks just like Abilities. "
+"The \"Sword of Hellfire\" will be used in attacks and retaliation attacks. It"
+" is not used when attacking Walls or Gates, and remains in effect on the "
+"Unit. \"Shield of the Damned\" takes effect when any Charging Army Unit takes"
+" attack or retaliation damage. If the AI Skill Card advises to \"do it "
+"again\", the Artifacts are not played again immediately, but instead are "
+"played as soon as the next Unit is able to use them."
+msgstr ""
+"Během souboje s AI považujte Artefakty v jejich Balíčku Dovedností za "
+"Schopnosti. Kartu Meč Pekelného Ohně použijte pro Útok i Odvetný Útok. Meč "
+"Pekelného Ohně nepoužívejte při útoku na Hradby a Brány, Jednotka si efekt "
+"zachová. Karta Štít Zatracených nabývá účinnosti kdykoli Jednotka Útočící "
+"Armády dostane zrnění a to jak při běžném tak Odvetném Útoku. Pokud Karta "
+"Dovedností AI nabízí možnost udělej znovu, není tato Schopnost aktivována "
+"okamžitě, ale až při akci následující Jednotky, která ji může aktivovat."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:162
@@ -508,8 +642,14 @@ msgstr "*Odmítnutí*"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:180
 #, no-wrap
-msgid "Queen Catherine Ironfist refuses our ransom demand, and they are amassing armies for a rescue operation. Clan Kreelah, prepare our defenses! Protect Kleesive at all costs. We have the advantage."
-msgstr "Královna Catherine odmítá naši žádost o výkupné a shromažďuje armády pro záchrann ouoperaci. Klane Kreelah, připravte naši obranu! Chraňte Kleesiv za každou cenu. Máme výhodu."
+msgid ""
+"Queen Catherine Ironfist refuses our ransom demand, and they are amassing "
+"armies for a rescue operation. Clan Kreelah, prepare our defenses! Protect "
+"Kleesive at all costs. We have the advantage."
+msgstr ""
+"Královna Catherine odmítá naši žádost o výkupné a shromažďuje armády pro "
+"záchrann ouoperaci. Klane Kreelah, připravte naši obranu! Chraňte Kleesiv za "
+"každou cenu. Máme výhodu."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:185
@@ -520,8 +660,16 @@ msgstr "*Nepřítel před branami*"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:187
 #, no-wrap
-msgid "Castle and AvLee armies will be at our gates soon. They must come through the volcanic corridor to our east. We cannot meet them in battle on the field, we must defend from within Kleesive, where their magic is diminished on this cursed ground."
-msgstr "Armády Hradu a AvLee budou brzy u našich bran. Musí projít přes vulkanický koridor na východ od nás. Nemůžeme se s nimi setkat v bitvě na otevřeném Poli, musíme se bránit uvnitř Kleesivu, na této prokleté zemi, kde je jejich magie oslabena."
+msgid ""
+"Castle and AvLee armies will be at our gates soon. They must come through the"
+" volcanic corridor to our east. We cannot meet them in battle on the field, "
+"we must defend from within Kleesive, where their magic is diminished on this "
+"cursed ground."
+msgstr ""
+"Armády Hradu a AvLee budou brzy u našich bran. Musí projít přes vulkanický "
+"koridor na východ od nás. Nemůžeme se s nimi setkat v bitvě na otevřeném "
+"Poli, musíme se bránit uvnitř Kleesivu, na této prokleté zemi, kde je jejich "
+"magie oslabena."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:191
@@ -532,8 +680,14 @@ msgstr "*Hlášení Průzkumníků*"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:193
 #, no-wrap
-msgid "Our scouts have reported that the enemy has acquired 2 very powerful major artifacts with the help of local seers. They are fools to think these will help them overcome our Kreegan fortress."
-msgstr "Naši průzkumnící hlásí, že nepřítel s pomocí místních věštců získal 2 velmi mocné artefakty. Jsou to blázni, pokud si myslí, že jim to pomůže překonat naši Kreeganskou pevnost."
+msgid ""
+"Our scouts have reported that the enemy has acquired 2 very powerful major "
+"artifacts with the help of local seers. They are fools to think these will "
+"help them overcome our Kreegan fortress."
+msgstr ""
+"Naši průzkumnící hlásí, že nepřítel s pomocí místních věštců získal 2 velmi "
+"mocné artefakty. Jsou to blázni, pokud si myslí, že jim to pomůže překonat "
+"naši Kreeganskou pevnost."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:202
@@ -568,20 +722,34 @@ msgstr "Útočící Armáda Bašty \\#1"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:207
 #, no-wrap
-msgid "\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves \\ \"Few\" Centaurs"
-msgstr "Hrstka Jednorožců \\ Tlupa Pegasů \\ Tlupa Elfů \\ Tlupa Trpaslíků \\ Hrstka Kentaurů"
+msgid ""
+"\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of "
+"Dwarves \\ \"Few\" Centaurs"
+msgstr ""
+"Hrstka Jednorožců \\ Tlupa Pegasů \\ Tlupa Elfů \\ Tlupa Trpaslíků \\ Hrstka "
+"Kentaurů"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:208
 #, no-wrap
-msgid "3~×~Might :might-yellow: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._"
-msgstr "3~×~Karta~Moci~:might-yellow: \\ 2~×~Karta~Dovednosti~:skill-yellow: \\ \\ _Armády používají společný Balíček. Zamíchejte po každém Souboji._"
+msgid ""
+"3~×~Might :might-yellow: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies "
+"use the same Deck. Reshuffle after every Combat._"
+msgstr ""
+"3~×~Karta~Moci~:might-yellow: \\ 2~×~Karta~Dovednosti~:skill-yellow: \\ \\ "
+"_Armády používají společný Balíček. Zamíchejte po každém Souboji._"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:209
 #, no-wrap
-msgid "1~×~Shield~of~the Damned _(Top effect)_ \\ 1~×~Sword~of~Hellfire _(Top effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after every Combat._"
-msgstr "1~×~Štít~Zatracených _(Horní efekt)_ \\ 1~×~Meč~Pekelného~Ohně _(Horní efekt)_ \\ \\ _Armády používají společný Balíček. Zamíchejte po každém Souboji._"
+msgid ""
+"1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire "
+"_(Top~effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after \\ every "
+"Combat._"
+msgstr ""
+"1~×~Štít~Zatracených _(Horní efekt)_ \\ 1~×~Meč~Pekelného~Ohně _(Horní "
+"efekt)_ \\ \\ _Armády používají společný Balíček. Zamíchejte po každém "
+"Souboji._"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:210
@@ -592,8 +760,12 @@ msgstr "Útočící Armáda Hradu \\#1"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:211
 #, no-wrap
-msgid "\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" of Elves \\ \"Pack\" of Marksmen"
-msgstr "Hrstka Šampionů \\ Tlupa Fanatiků \\ Tlupa Grifinů \\ Tlupa Elfů \\ Tlupa Lučišníků"
+msgid ""
+"\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" "
+"of Elves \\ \"Pack\" of Marksmen"
+msgstr ""
+"Hrstka Šampionů \\ Tlupa Fanatiků \\ Tlupa Grifinů \\ Tlupa Elfů \\ Tlupa "
+"Lučišníků"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:213
@@ -604,8 +776,12 @@ msgstr "Útočící Armáda Bašty \\#2"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:214
 #, no-wrap
-msgid "\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves"
-msgstr "Tlupa Jednorožců \\ Tlupa Stromvojáků \\ Hrstka Pegasů \\ Tlupa Elfů \\ Tlupa Trpaslíků"
+msgid ""
+"\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" "
+"of Elves \\ \"Pack\" of Dwarves"
+msgstr ""
+"Tlupa Jednorožců \\ Tlupa Stromvojáků \\ Hrstka Pegasů \\ Tlupa Elfů \\ Tlupa"
+" Trpaslíků"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:216
@@ -616,8 +792,12 @@ msgstr "Útočící Armáda Hradu \\#2"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:217
 #, no-wrap
-msgid "\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" Griffins \\ \"Pack\" of Halberdiers"
-msgstr "Tlupa Šampionů \\ Tlupa Fanatiků \\ Hrstka Křižáků \\ Hrstka Grifinů \\ Tlupa Halapartníků"
+msgid ""
+"\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" "
+"Griffins \\ \"Pack\" of Halberdiers"
+msgstr ""
+"Tlupa Šampionů \\ Tlupa Fanatiků \\ Hrstka Křižáků \\ Hrstka Grifinů \\ Tlupa"
+" Halapartníků"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:219
@@ -628,8 +808,12 @@ msgstr "Konečná Útočící Armáda"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:220
 #, no-wrap
-msgid "\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine"
-msgstr "Hrstka Archandělů \\ Tlupa Jednorožců \\ Tlupa Šampionů \\ Tlupa Fanatiků \\ Tlupa Grifinů \\ Válečná Balista"
+msgid ""
+"\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ "
+"\"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine"
+msgstr ""
+"Hrstka Archandělů \\ Tlupa Jednorožců \\ Tlupa Šampionů \\ Tlupa Fanatiků \\ "
+"Tlupa Grifinů \\ Válečná Balista"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:221
@@ -640,5 +824,11 @@ msgstr "3~×~Karta~Moci :might-yellow: \\ 3~×~Karta~Dovednosti :skill-yellow:"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:222
 #, no-wrap
-msgid "1~×~Shield~of~the Damned _(Top effect)_ \\ 1~×~Sword~of~Hellfire _(Top effect)_ \\ 1~×~Ballistics _(Basic effect)_ \\ 1~×~First~Aid _(Expert effect)_"
-msgstr "1~×~Štít~Zatracených _(Horní efekt)_ \\ 1~×~Meč~Pekelného~Ohně _(Horní efekt)_ \\ 1~×~Balistika _(Základní efekt)_ \\ 1~×~První~Pomoc _(Expertní efekt)_"
+msgid ""
+"1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire "
+"_(Top~effect)_ \\ 1~×~Ballistics _(Basic \\ effect)_ \\ 1~×~First~Aid "
+"_(Expert \\ effect)_"
+msgstr ""
+"1~×~Štít~Zatracených _(Horní efekt)_ \\ 1~×~Meč~Pekelného~Ohně _(Horní "
+"efekt)_ \\ 1~×~Balistika _(Základní efekt)_ \\ 1~×~První~Pomoc _(Expertní "
+"efekt)_"

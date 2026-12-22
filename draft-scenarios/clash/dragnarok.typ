@@ -77,7 +77,7 @@
   - Players may not recruit Secondary Heroes.
   - Players may use their M&M Deck while paying to defend their Town.
   - If a Hero stands on a removed Tile, move them to the nearest revealed Field and reduce their lowest :initiative: Unit's :health_points: to 0.
-    That player suffers -1~:movement: this Round.
+    That player suffers \-1~:movement: this Round.
   #next-column()
 
   - *Obelisk:* Roll 1~:resource: or :treasure:.

@@ -57,7 +57,7 @@
     header-height: 1.4cm,
     heights: (1.8cm, 2.2cm, 1.8cm),
     [S], tile("near-tile.png"), tile("center-tile.png") + [with a Dragon Utopia #box[(C1 or C3)]], tile("center-tile.png") + [with a \ Grail \ #box[(C2 or C4)]],
-    [M], tile("medium.png", width: 95%), above, above,
+    [M], tile("medium.png", width: 56pt), above, above,
     [XL], tile("center-tile.png"), above, above,
   )
 ]
@@ -125,8 +125,6 @@ Choose your *starting conditions* and *Town strength*.
       [:bronze: Dwelling \ City Hall \ Citadel],
   ),
 )
-
-#v(12pt)
 
 #columns(2, fill-page: false)[
   == Timed Events

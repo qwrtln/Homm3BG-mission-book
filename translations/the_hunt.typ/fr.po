@@ -612,8 +612,8 @@ msgstr ":hp: 26 \\ +1 Riposte"
 #: clash/the_hunt.typ:174
 #, no-wrap
 msgid ""
-":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by consuming"
-" Golems"
+":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ "
+"consuming Golems"
 msgstr ""
 ":hp: 32 \\ +1 Riposte \\ Retirez 2~:damage-yellow: supplémentaire par "
 "absorption"
@@ -706,11 +706,12 @@ msgstr ""
 msgid ""
 "The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's "
 "armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to"
-" indicate this effect. Corrosion stacks up to -4~:defense:."
+" indicate this effect. Corrosion stacks up to \\-4~:defense:."
 msgstr ""
 "La capacité passive du Dragon, _Corrosion_, diminue la défense d'une Unité de"
 " 2 pour chaque attaque. Placez un Cube de Faction non utilisé sur la Carte de"
-" l'Unité pour marquer cet effet. La Corrosion s'empile jusqu'à -4~:defense:."
+" l'Unité pour marquer cet effet. La Corrosion s'empile jusqu'à "
+"\\-4~:defense:."
 
 #. type: text
 #: clash/the_hunt.typ:214

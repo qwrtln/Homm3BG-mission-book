@@ -1,6 +1,4 @@
 #import "/lib/book.typ": *
-#show: no-single-lines
-
 #scenario(
   type: [Inferno Campaign − Dungeons and Devils],
   title: [1\. A Devilish Plan],

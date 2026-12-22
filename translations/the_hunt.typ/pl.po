@@ -612,8 +612,8 @@ msgstr ":hp: 26 \\ +1 Kontratak"
 #: clash/the_hunt.typ:174
 #, no-wrap
 msgid ""
-":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by consuming"
-" Golems"
+":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ "
+"consuming Golems"
 msgstr ""
 ":hp: 32 \\ +1 Kontratak \\ Usuń dodatkowe 2~:damage-yellow: przy pochłanianiu"
 " Golemów"
@@ -706,11 +706,12 @@ msgstr ""
 msgid ""
 "The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's "
 "armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to"
-" indicate this effect. Corrosion stacks up to -4~:defense:."
+" indicate this effect. Corrosion stacks up to \\-4~:defense:."
 msgstr ""
 "Pasywna zdolność Rdzawego Smoka, _Korozja_, obniża pancerz Jednostki "
 "przeciwnika o 2 przy każdym ataku. Umieść dodatkową Kostkę Frakcji na karcie "
-"Jednostki, aby wskazać ten efekt. Korozja może się kumulować do -4~:defense:."
+"Jednostki, aby wskazać ten efekt. Korozja może się kumulować do "
+"\\-4~:defense:."
 
 #. type: text
 #: clash/the_hunt.typ:214

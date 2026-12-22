@@ -6,7 +6,7 @@
   image: "images/precision.png",
 ) <arcane-artillery>
 
-#columns(2, fill-page: false)[
+#columns(2)[
   *Author:* NeuroN
 
   *Source:* #link("https://discord.com/channels/740870068178649108/1279029213839626313")[Archon Studios Discord]
@@ -80,7 +80,9 @@
   - At the start of their turn, a player gains Arcane Spikes equal to the number of Obelisks they control.
   - _In Alliance Mode, add a Gold Unit for each extra alliance member to the Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._
 
-  #v(3em)
+  #v(48pt)
+
+  #next-column(spread: true)
 
   #align(center, picture("art/magic_arrow.png", width: 90%, opacity: 30%))
 
@@ -92,7 +94,7 @@
     columns: (24%, 66%),
     title-cell: [Arcane Artillery],
     heights: 1.8cm,
-    [1 Spike], [:activation-yellow: Deal 1~:damage-yellow: to the target Unit.],
+    [1 Spike], [:activation-yellow: Deal 1~:damage-yellow: to \ the target Unit.],
     [2 Spikes],
       [:ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat.],
     [3 Spikes],
