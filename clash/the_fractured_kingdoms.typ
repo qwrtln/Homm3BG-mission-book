@@ -1,0 +1,89 @@
+#import "/lib/book.typ": *
+
+#scenario(
+  type: [Clash Scenario],
+  title: [The Fractured Kingdoms],
+  image: "images/two_way_monolith.png",
+) <the-fractured-kingdoms>
+
+#columns(2)[
+  *Author:* mopo
+
+  _A terrible Armageddon has struck the lands. Five rulers have found their kingdoms broken and torn apart, but after some time has passed, they discovered their lands had drifted in the magic-laden space of this universe to collide with one another. All five recognize that their first priority must be to rebuild and regrow, and they form a five-kingdom alliance. However, each also knows in the back of their minds that whoever breaks the alliance first, would gain a sharp first-strike advantage..._
+
+  == Scenario Length
+
+  This Scenario is played over 16 Rounds.
+
+  == Player Setup
+
+  *Player Count:* 5 free-for-all
+
+  *Starting Resources:* 10~:gold:, 6~:building_materials:, 1~:valuables:
+
+  *Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:
+
+  *Starting Units:*
+  - 3 × A "Few" :bronze: Units
+
+  *Town Buildings:* :bronze: Dwelling
+
+  == Map Setup
+
+  Take the following Map Tiles and arrange them as shown in the Scenario map layout:
+  - 5 × Starting (I) Map Tile; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout
+  - 10 × Near (IV--V) Map Tile
+  - 10 × Far (II--III) Map Tile
+  - 5 × Center (VI--VII) Map Tile
+
+  == Victory Conditions
+
+  Score the most Victory Points (VPs) by the end of the 16th Round.
+
+  == Timed Events
+
+  *4th Round:*
+  - All yellow borders on the Starting (I) Map Tiles are ignored until the end of the game.
+
+  *6th, 9th and 12th Rounds:*
+  - Remove all Black Cubes from every Water Wheel and Windmill.
+
+  == Additional Rules
+
+  Before this Scenario:
+  - Split the Artifact Deck by rarity into 3 separate Decks (Minor, Major, and Relic).
+    A player may gain only Minor Artifacts on Starting or Far Tiles, Minor or Major Artifacts on Near Tiles, and Major or Relic Artifacts on Center Tiles.
+  - Split the Spell Deck into 2 separate Decks (Basic and Expert Spells). Magic Arrow is a Basic Spell.
+    A player may gain only Basic Spells on Starting or Far Tiles, Expert Spells on Near or Center Tiles.
+
+  During this Scenario:
+  - Each :movement_token_green: in the map layout is a one-way monolith.
+    Any Hero on the Field an :movement_token_green: points away from can pay 1~:movement: to go to the Field that :movement_token_green: is pointing to.
+  - You can defend your Town with your Hero if you have your Main Hero on your Starting (I) Map Tile.
+
+  #colbreak()
+
+  Victory Points are counted in accordance to the Tournament book. Additionally, you get:
+  - 2 VP for flagging a Dragon Utopia for the first time
+  - 2 VP for having the Dragon Utopia flagged at the end of the game
+  - 5 VP for bringing the Grail to your Faction Town OR 3 VP for being in possession of the Grail at the end of the game
+
+  == Optional Rules
+
+  - All :movement_token_green: indicate two-way monoliths instead of one-way.
+    Heroes can travel in either direction by paying 1~:movement:.
+  - The monoliths start inactive (place them the inactive :movement_token_red: side up).
+    Heroes must pay 1~:building_materials: and 1~:movement: to activate them.
+  - Heroes can destroy monoliths by paying 1~:movement:.
+    Flip a destroyed monolith to the :movement_token_red: side up.
+]
+
+#v(-8em)
+
+#backdrop("images/movement_token_shadow.png", x: 13.92cm, y: 21.78cm, width: 1.23cm, opacity: 50%)
+
+#backdrop("art/two_way_monolith.png", x: 50%, y: 50%, width: 25.2cm, opacity: 7%)
+
+#map("the_fractured_kingdoms.png", width: 18.9cm, at: (10.5cm, 18.01cm))[
+  #label(15.61%, 4.2%, color: green)[Green borders mean adjacent Tiles.]
+]

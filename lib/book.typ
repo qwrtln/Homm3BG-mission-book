@@ -1,0 +1,442 @@
+// The shared look of the Mission Book and the Draft Scenarios.
+// Scenario files start with:  #import "/lib/book.typ": *
+// What is available here is explained in docs/typst.md.
+
+// ---------------------------------------------------------------- Settings
+// Given on the command line: typst compile --input lang=pl ...
+#let language = sys.inputs.at("lang", default: "en")
+#let single-scenario = "scenario" in sys.inputs
+
+// The English source of a file, or its translation. Translations are made by tools/po4a.sh.
+//   translated("clash/bloody_grail")
+#let translated(file) = {
+  if language == "en" { return "/" + file + ".typ" }
+  let parts = file.split("/")
+  "/" + parts.slice(0, -1).join("/") + "/translated/" + language + "/" + parts.last() + ".typ"
+}
+
+// The book's title, the names of its parts and other short texts.
+#import translated("sections/language_metadata"): *
+
+#let repository-url = "https://github.com/qwrtln/Homm3BG-mission-book"
+#let discord-url = "https://discord.gg/nMbawQkj9R"
+#let form-url = "https://docs.google.com/forms/d/e/1FAIpQLSceRQ8iWucXIyB_2GsCm0_du6rq_wU8iKay2R1dedJ0q7XPVw/viewform"
+
+// ---------------------------------------------------------------- Colors
+#let antique-white = rgb("#faebd7")
+#let parchment-yellow = rgb("#f5e394")
+#let bistre = rgb("#3d2b1f")
+#let cobalt = rgb("#0047ab")
+#let dark-red = rgb("#a30000")
+#let sky-blue = rgb("#00bfff")
+#let golden-brown = rgb("#996614")
+#let amber = rgb("#ff7d00")
+#let green = rgb("#00b300")
+// The colors of Factions
+#let castle-blue = rgb(25, 85, 196)
+#let inferno-red = rgb(190, 21, 38)
+#let rampart-green = rgb(53, 192, 56)
+
+// ---------------------------------------------------------------- Measures
+// The body text grid: a line every 14.446pt, paragraphs and list items 5.978pt apart.
+#let body-size = 11.955pt
+#let line-top = 11.955pt
+#let line-bottom = -2.491pt
+#let gap = 5.978pt
+#let text-width = 510.24pt
+
+#let book-font = if language == "ru" { "Liberation Serif" } else { ("Latin Modern Roman 12", "Latin Modern Roman") }
+#let display-font = "Liberation Serif"
+
+// ---------------------------------------------------------------- Glyphs
+// Writing :gold: in the text puts the glyph assets/glyphs/gold.svg there.
+#let glyph-pattern = regex(":[a-z][a-z0-9_-]*:")
+
+// These sit on the text line; all other glyphs drop a little below it.
+#let glyphs-on-the-line = (
+  "movement", "expert", "reinforce", "level1", "level4", "level6",
+  "unit_flying", "arrow_right_gray", "arrow_right",
+)
+#let tier-glyphs = ("bronze", "silver", "golden", "azure")
+
+// A glyph in a size other than the usual one: #glyph("might", size: 12pt)
+#let glyph-size = state("glyph-size", 10pt)
+#let glyph(name, size: auto) = {
+  if name == "hp" { return box(baseline: 20%, image("/assets/images/hp.png", height: 15pt, alt: name)) }
+  if name == "population_token" { return box(baseline: 30%, image("/assets/images/population_token.png", height: 17.3pt, alt: name)) }
+  let plain-name = name.trim("-yellow", at: end).trim("-red", at: end)
+  let drop = if plain-name in glyphs-on-the-line { 0% } else if name in tier-glyphs { 10% } else { 15% }
+  let draw(size) = box(baseline: drop, image("/assets/glyphs/" + name + ".svg", height: size, alt: name))
+  if size != auto { draw(size) } else if name in tier-glyphs { context draw(glyph-size.get()) } else { draw(10pt) }
+}
+
+// ---------------------------------------------------------------- Pictures
+// Pictures are named by their path under assets/, e.g. "art/bless.png".
+#let picture(path, opacity: 100%, ..size) = {
+  if opacity == 100% { return image("/assets/" + path, ..size) }
+  // Typst has no opacity for images, so wrap the file in a tiny SVG.
+  // Its aspect ratio comes from the picture itself.
+  context {
+    let natural = measure(image("/assets/" + path))
+    let (w, h) = (natural.width / 1pt, natural.height / 1pt)
+    image(
+      bytes(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + str(w) + " " + str(h) + "'><image href='../assets/"
+          + path + "' width='" + str(w) + "' height='" + str(h) + "' opacity='" + str(opacity / 100%) + "'/></svg>",
+      ),
+      format: "svg",
+      ..size,
+    )
+  }
+}
+
+#let art(name, ..args) = picture("art/" + name, ..args)
+
+// Puts something at a fixed place on the page, whatever the text around it does.
+// x and y are the middle of it, measured from the top left corner of the page.
+#let on-page(x: 50%, y: 50%, body) = context {
+  let here-at = here().position()
+  let size = measure(body)
+  let to-length(value, total) = if type(value) == ratio { value * total } else { value }
+  place(
+    dx: to-length(x, page.width) - here-at.x - size.width / 2,
+    dy: to-length(y, page.height) - here-at.y - size.height / 2,
+    // The box keeps pictures that are wider than the text from being cut.
+    box(width: size.width, height: size.height, body),
+  )
+}
+
+// A faint picture behind a whole page.
+#let backdrop(path, x: 50%, y: 50%, width: 21cm, opacity: 7%) = on-page(
+  x: x, y: y, picture(path, width: width, opacity: opacity),
+)
+
+// The caption under a picture.
+#let caption(body) = align(center, text(weight: "bold", body))
+
+// An example picture with a line in italics under it.
+#let picture-with-text(path, body) = block(width: 183.7pt, breakable: false, {
+  picture(path, width: 100%)
+  block(above: 7pt, emph(body))
+})
+
+// A Scenario map from assets/maps/. `at` pins it to a place on the page:
+//   #map("sentinels.png", width: 8.4cm, at: (15cm, 20cm))
+// Labels go in brackets after it, see #label.
+#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, ..labels) = {
+  let drawing = block(width: width, breakable: false, {
+    image("/assets/maps/" + name, width: 100%)
+    for body in labels.pos() { body }
+  })
+  let title = align(center, text(size: caption-size, weight: "bold", caption))
+  if at == none {
+    align(center, if caption == none { drawing } else { stack(spacing: 0.6em, drawing, title) })
+  } else {
+    // The caption hangs below the map, so that `at` is the middle of the map itself.
+    on-page(x: at.at(0), y: at.at(1), {
+      drawing
+      if caption != none { place(top + center, dy: 100% + 0.6em, title) }
+    })
+  }
+}
+
+// Text on top of a map; x and y are percentages of the map's width and height.
+#let label(x, y, color: dark-red, size: 14.35pt, background: none, body) = place(
+  top + left, dx: x, dy: y,
+  place(center + horizon, box(
+    fill: background, inset: if background == none { 0pt } else { 2pt },
+    text(size: size, weight: "bold", fill: color, top-edge: "cap-height", bottom-edge: "baseline", body),
+  )),
+)
+
+// The same in plain black and in the size of the text.
+#let caption-at(x, y, body) = label(x, y, color: black, size: body-size, body)
+
+#let outer-gold = rgb("#dbca86")
+#let middle-gold = rgb("#6f6749")
+#let inner-gold = rgb("#b09e69")
+
+// The triple golden frame around pictures and tables. `behind` is drawn under the body and cut at the frame.
+#let gold-frame(behind: none, body) = layout(area => {
+  let size = measure(width: area.width, body)
+  let line(inset, color) = place(top + left, dx: inset, dy: inset, rect(
+    width: size.width - 2 * inset, height: size.height - 2 * inset, stroke: 1.3pt + color,
+  ))
+  block(width: size.width, height: size.height, breakable: false, {
+    if behind != none { place(top + left, box(width: 100%, height: 100%, clip: true, place(center + horizon, behind))) }
+    place(top + left, body)
+    line(1pt, middle-gold)
+    line(0pt, outer-gold)
+    line(3pt, inner-gold)
+  })
+})
+
+#let framed(body) = gold-frame(body)
+
+// ---------------------------------------------------------------- Banners
+// A line in the table of contents without a heading of its own.
+#let toc-entry(body) = place(hide[#heading(level: 1, outlined: true, bookmarked: true, offset: 0, body) <campaign>])
+
+#let ratings = (azure: azure-rating, golden: golden-rating, silver: silver-rating, bronze: bronze-rating)
+
+#let banner(kicker, title, icon, lines: 1, rating: none, shift: 0pt, outline-level: 2) = {
+  let height = if lines == 1 { 122.4pt } else { 159pt }
+  let display = text.with(font: display-font, weight: "bold", fill: antique-white, hyphenate: false)
+  block(width: 100%, height: if lines == 1 { 101.8pt } else { 120pt }, below: 0pt, {
+    place(top + left, dx: -10.1pt, dy: -36pt, image("/assets/layout/section_heading.png", width: 538.3pt, height: height, fit: "stretch"))
+    place(top + left, dx: 34.7pt, dy: -36pt, box(width: 68.9pt, height: height, align(center + horizon, picture(icon, width: 68.9pt))))
+    place(top + left, dx: 90pt + shift, dy: -36pt, box(width: 408pt, height: height, align(center + horizon, {
+      set par(justify: false, leading: 0pt, spacing: 0pt)
+      if kicker != none {
+        block(display(size: 10.9pt, tracking: 0.2em, spacing: 160%, upper(kicker)))
+        v(3.7pt)
+      }
+      show heading: it => display(size: 24.79pt, top-edge: 20pt, bottom-edge: -5pt, upper(it.body))
+      heading(level: outline-level, outlined: true, bookmarked: true, offset: 0, title)
+    })))
+    if rating != none {
+      place(top + right, dx: -8pt, dy: height - 62pt, display(size: 8pt, rating))
+    }
+  })
+}
+
+// Scenarios have their headings in capitals.
+#let uppercase-headings = state("uppercase-headings", true)
+
+// The banner that opens a Scenario:
+//   #scenario(type: [Clash Scenario], title: [Bloody Grail], image: "images/bloody-grail.png")
+// rating: how players liked it: "azure", "golden", "silver" or "bronze".
+// lines: 2 makes a taller banner for a long title.
+// campaign: the campaign's name, on its first Scenario only; it goes to the table of contents.
+#let scenario(type: none, title: none, image: none, lines: 1, rating: none, shift: 0pt, campaign: none) = {
+  uppercase-headings.update(true)
+  if campaign != none { toc-entry(campaign) }
+  banner(type, title, image, lines: lines, rating: if rating != none { ratings.at(rating) }, shift: shift)
+}
+
+// The banner that opens a chapter which is not a Scenario, like the Introduction.
+// Headings after it are not in capitals, unless it says  capitals: true.
+#let chapter(title: none, image: none, capitals: false) = {
+  uppercase-headings.update(capitals)
+  banner(none, title, image, outline-level: 1)
+}
+
+// The full-page picture that opens a group of Scenarios.
+#let scenario-group(title, picture-file) = {
+  set page(footer: none)
+  on-page(picture(picture-file, height: 29.7cm))
+  on-page(image("/assets/layout/grouping_heading.png", width: text-width))
+  on-page(box(width: text-width, align(center, {
+    show heading: it => text(font: display-font, size: 20.7pt, weight: "bold", fill: bistre, upper(it.body))
+    heading(level: 1, outlined: true, title)
+  })))
+  pagebreak()
+}
+
+// ---------------------------------------------------------------- Tables
+#let table-text = text.with(font: display-font, size: body-size, top-edge: 11.955pt, bottom-edge: -2.491pt)
+
+#let dark-cell(height, body, side: center) = block(
+  width: 100%, height: height, inset: (x: 4pt), stroke: 1pt + rgb("#634831"), fill: rgb(32, 22, 12, 50%),
+  align(side + horizon, text(weight: "bold", body)),
+)
+#let light-cell(height, body, side: center) = block(
+  width: 100%, height: height, inset: (x: 4pt), stroke: 1pt + rgb("#77543e"), fill: rgb(32, 22, 12, 25%),
+  align(side + horizon, text(fill: white, body)),
+)
+#let table-title(body) = block(below: 14pt, text(weight: "bold", body))
+
+// The frame and the brown background of a table. Several parts get a line between them.
+#let table-frame(narrow: false, padding: 30pt, ..parts) = {
+  let background = "/assets/layout/table-background" + (if narrow { "-multicol" }) + ".jpg"
+  gold-frame(behind: image(background, width: 100%), block(width: 100%, inset: (x: 5%, y: padding), {
+    show: table-text.with(fill: parchment-yellow)
+    show link: set text(fill: amber)
+    set par(justify: false)
+    set align(center)
+    glyph-size.update(12pt)
+    parts.pos().join(block(above: 14pt, below: 14pt, line(length: 100%, stroke: 0.5pt + rgb("#bf9900"))))
+    glyph-size.update(10pt)
+  }))
+}
+
+// The rows of a table, without the frame. Takes the same settings as #game-table.
+#let table-rows(title: none, columns: 1, header: (), heights: 0.9cm, header-height: 0.9cm, dark-column: true, align-cells: center, ..cells) = {
+  let widths = if std.type(columns) == int { (1fr,) * columns } else if std.type(columns) == array { columns } else { (columns,) }
+  let count = widths.len()
+  let header = if std.type(header) == content { (header,) } else { header }
+  let height-of(row) = if std.type(heights) == array { heights.at(calc.min(row, heights.len() - 1)) } else { heights }
+  if title != none { table-title(title) }
+  grid(
+    columns: widths, column-gutter: 7pt, row-gutter: 5pt,
+    ..header.map(cell => if cell == [] { [] } else { dark-cell(header-height, cell) }),
+    ..cells.pos().enumerate().map(((i, cell)) => {
+      let height = height-of(calc.quo(i, count))
+      if dark-column and calc.rem(i, count) == 0 { dark-cell(height, cell) } else { light-cell(height, cell, side: align-cells) }
+    }),
+  )
+}
+
+// A brown framed table.
+//   title: the line above it
+//   columns: the widths of the columns
+//   header: the cells of the top row, if there is one
+//   heights: the height of the rows below it: one length for all, or a list
+//   narrow: true for a table inside a column of text
+//   Every other cell goes in brackets, row by row; the first cell of a row is its dark label.
+#let game-table(narrow: false, padding: 30pt, ..rows) = table-frame(narrow: narrow, padding: padding, table-rows(..rows))
+
+// A numbered mark in a table, and the note below the table that explains it.
+#let mark(number) = super(typographic: false, size: 8pt, baseline: -4.3pt, number)
+#let marked-note(number, body) = text(size: 9.96pt, [#mark(number) #body])
+
+// ---------------------------------------------------------------- Front matter
+// The full-page picture on the outside of the book.
+#let cover(picture-file, title: none, subtitle: none) = {
+  set page(footer: none)
+  on-page(picture(picture-file, height: 29.7cm))
+  if title != none { on-page(y: 119.6pt, picture(title, width: 357.1pt)) }
+  if subtitle != none { on-page(y: 698.5pt, picture(subtitle, width: 357.2pt)) }
+}
+
+#let months = (
+  en: ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
+  pl: ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"),
+  fr: ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"),
+  cs: ("ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"),
+  de: ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"),
+  ru: ("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"),
+)
+#let today = {
+  let date = datetime.today()
+  let (day, month, year) = (str(date.day()), months.at(language).at(date.month() - 1), str(date.year()))
+  if language == "en" [#month #day, #year] else if language in ("cs", "de") [#day. #month #year] else if language == "ru" [#day #month #year г.] else [#day #month #year]
+}
+
+// QR codes side by side. Each is a picture from assets/qr-codes/ and the text under it.
+#let qr-codes(..codes) = {
+  set par(justify: false)
+  grid(
+    columns: (1fr,) * codes.pos().len(), column-gutter: 1cm, align: center,
+    ..codes.pos().map(((file, body)) => { picture("qr-codes/" + file, width: 121pt); block(above: 7pt, body) }),
+  )
+}
+
+// The page after the cover. The three texts at the end go under the QR codes.
+#let inside-cover(title: none, author: none, version: none, unreleased: none, about, form, discord, github) = {
+  set page(footer: none, background: image("/assets/layout/tausta.png", width: 100%, height: 100%, fit: "stretch"))
+  on-page(y: 734.3pt, picture("layout/rampart_background.png", width: 601.3pt))
+  set align(center)
+  set par(justify: false)
+  set text(hyphenate: false)
+  v(36.8pt)
+  picture("images/title.png", width: 6cm)
+  block(above: 10pt, text(font: ("Latin Modern Roman 17", ..book-font), size: 20.66pt, title))
+  block(above: 25pt, text(size: 14.35pt, author))
+  block(above: 19pt, text(size: 14.35pt, today))
+  let commit = sys.inputs.at("commit", default: none)
+  block(above: 17pt, if commit != none [
+    #unreleased #link(repository-url + "/commit/" + commit)[#commit.slice(0, 7)].
+  ] else [
+    #version #read("/.version").trim()~~#text(font: "CCIcons", size: 14.35pt, if language in ("fr", "de") { "cbea" } else { "cbna" })
+  ])
+  block(above: 17.5pt, about)
+  v(12pt)
+  qr-codes(("form.png", form), ("discord.png", discord), ("github.png", github))
+}
+
+#let contents-titles = (en: "Contents", pl: "Spis treści", fr: "Table des matières", cs: "Obsah", de: "Inhaltsverzeichnis", ru: "Содержание")
+
+// The table of contents, with a tall picture next to it.
+#let contents(image: none) = {
+  place(top + right, picture(image, width: 241pt))
+  show: block.with(width: 241pt)
+  show outline: set heading(offset: 0)
+  show outline.entry: it => {
+    let strong = it.level == 1
+    let campaign = it.element.at("label", default: none) == <campaign>
+    let dots = box(width: 1fr, repeat(gap: 1.5pt)[.])
+    block(above: if strong { 17.3pt } else { 1.15pt }, below: 0pt, inset: (left: if campaign { 13.5pt } else if strong { 0pt } else { 17.6pt }), link(
+      it.element.location(),
+      {
+        set text(weight: if strong { "bold" } else { "regular" })
+        it.element.body + h(2pt) + dots
+        box(width: 20pt, align(right, text(weight: "bold", it.page())))
+      },
+    ))
+  }
+  block(above: 0pt, below: 0pt, text(size: 17.22pt, weight: "bold", contents-titles.at(language)))
+  set par(justify: false)
+  outline(title: none, depth: 2)
+}
+
+// ---------------------------------------------------------------- Links
+// #link(<sentinels>)[Sentinels] leads to the Scenario labelled <sentinels>.
+// In a single-Scenario PDF the target is missing, so the text stays plain there.
+#let style-links(body) = {
+  show link: it => {
+    if type(it.dest) == location { text(fill: golden-brown, it) } else if type(it.dest) == std.label {
+      if single-scenario and query(it.dest).len() == 0 { it.body } else { text(fill: golden-brown, it) }
+    } else { text(fill: rgb("#00adef"), it) }
+  }
+  body
+}
+
+// ---------------------------------------------------------------- The page
+// Adds the next chapter to the book, on a new page: #add("clash/bloody_grail")
+#let add(file) = {
+  pagebreak(weak: true)
+  include translated(file)
+}
+
+
+#let mission-book(title: none, body) = {
+  set document(title: title)
+  set page(
+    paper: "a4",
+    margin: (top: 68.88pt, bottom: 74.5pt, x: 42.52pt),
+    background: {
+      image("/assets/layout/tausta.png", width: 100%, height: 100%, fit: "stretch")
+      place(bottom + left, image("/assets/layout/bottom.png", width: 100%, height: 5%, fit: "stretch"))
+    },
+    footer-descent: 0pt,
+    footer: context place(top + center, dy: 35.7pt, text(size: body-size, counter(page).display())),
+    columns: 1,
+  )
+  set text(
+    font: book-font, size: body-size, lang: language, hyphenate: true, overhang: true,
+    top-edge: line-top, bottom-edge: line-bottom, number-width: "proportional",
+  )
+  set par(
+    justify: true, leading: 0pt, spacing: gap,
+    justification-limits: (tracking: (min: -0.007em, max: 0.01em), spacing: (min: 66%, max: 150%)),
+  )
+  set columns(gutter: 1cm)
+  set block(spacing: gap)
+  set footnote.entry(gap: 0pt)
+
+  set list(
+    indent: 11.95pt, body-indent: 5.6pt, spacing: gap,
+    marker: (
+      box(baseline: 3.1pt, height: 12.1pt, image("/assets/layout/listdot.png", width: 11.95pt)),
+      text(size: 14pt, sym.triangle.r.stroked.small),
+    ),
+  )
+  // Lists inside lists start closer to the text above them.
+  show list: it => { set list(indent: 3.5pt, body-indent: 4pt); it }
+  set enum(indent: 11.95pt, body-indent: 5.6pt, spacing: gap, numbering: "1.a.i.")
+
+  set heading(offset: 1, outlined: false, bookmarked: false)
+  show heading: it => context block(
+    above: 20.75pt, below: 7.85pt, sticky: true,
+    text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body })),
+  )
+  // Ordinals: 6th is set with a raised "th".
+  show regex("\b\d+(st|nd|rd|th)\b"): it => {
+    let number = it.text.slice(0, -2)
+    number + super(typographic: false, size: 8pt, baseline: -4.3pt, it.text.slice(-2))
+  }
+  show glyph-pattern: it => glyph(it.text.slice(1, -1))
+  show: style-links
+  body
+}
