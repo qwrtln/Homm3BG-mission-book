@@ -5,7 +5,7 @@
   image: "images/ballistics.png",
 ) <close-to-enemies>
 
-#show: closer.with(pl: 90%, fr: 90%, de: 95%)
+#show: closer.with(pl: 90%, fr: 90%, cs: 90%, de: 95%)
 
 #columns(2, fill-page: false)[
   *Author:* Kelghor
@@ -114,9 +114,9 @@
 // The German text is longer and shares its last page with the maps, which are smaller for that.
 #per-language(pagebreak(), de: none)
 
-#map("close_to_enemies_p1.png", width: per-language(9cm, de: 7.2cm), at: (10.5cm, per-language(4.61cm, de: 7.99cm, ru: 5.0cm)), caption: [1-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_p1.png", width: per-language(9cm, de: 7.2cm), at: (10.5cm, per-language(4.61cm, de: 7.99cm)), caption: [1-PLAYER SCENARIO | EXAMPLE])
 
-#map("close_to_enemies_p2.png", width: per-language(13.5cm, de: 9.9cm), at: (10.5cm, per-language(10.78cm, de: 13.26cm, pl: 11.1cm, fr: 11.17cm, cs: 11.17cm, ru: 11.87cm)), caption: [2-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_p2.png", width: per-language(13.5cm, de: 9.9cm), at: (10.5cm, per-language(10.78cm, de: 13.26cm)), caption: [2-PLAYER SCENARIO | EXAMPLE])
 
 #v(per-language(14.56cm, de: 10.4cm))
 

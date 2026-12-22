@@ -114,7 +114,7 @@
     Don't forget to add the walls and arrow tower to make the battle a siege.
 ]
 
-#map("castle_sicilian_dragon.png", width: 16.8cm, at: (10.5cm, per-language(20.46cm, pl: 21.03cm, cs: 21.17cm, ru: 20.02cm)))
+#map("castle_sicilian_dragon.png", width: 16.8cm, at: (10.5cm, 20.46cm))
 
 #pagebreak()
 
@@ -228,7 +228,7 @@
   - #text(dark-red)[Keep the rest of your army and resources for the next Scenario.]
   - #text(dark-red)[Reset your Hero per the normal campaign rules.]
 
-  #v(per-language(2em, de: -2em))
+  #v(2em)
 
   #align(center, framed(picture("art/necropolis_town.jpg", width: 75%)))
 ]

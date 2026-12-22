@@ -99,7 +99,7 @@ Choose your *starting conditions* and *Town strength*.
     width: 99%,
     columns: (per-language(12%, fr: 14%), 1fr, 1fr, 1fr),
     header: ([], [Stingy], [Fair], [Generous]),
-    heights: (per-language(1.8cm, pl: 2.4cm, fr: 2.4cm), 1.4cm),
+    heights: per-language((1.8cm, 1.4cm), pl: (2.1cm, 1.1cm), fr: (2.1cm, 1.1cm)),
     align-cells: left,
     [Army],
       [2 × "Few" cheapest :bronze: Units],

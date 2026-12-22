@@ -81,7 +81,7 @@ msgstr "Pour calculer la *limite supérieure* de votre temps de jeu (plus réali
 #: sections/introduction.typ:30
 #, no-wrap
 msgid "Cooperative Mode"
-msgstr "Mode Coopératif"
+msgstr "MODE COOPÉRATIF"
 
 #. type: text
 #: sections/introduction.typ:32

@@ -115,7 +115,7 @@
   - When a player retreats, the enemy army draws up to a minimum of 4 Units and takes these as starting Units to the next fight.
 ]
 
-#map("sentinels.png", width: 8.4cm, at: (15.5cm, per-language(7.51cm, pl: 8.04cm, fr: 6.53cm, cs: 8.55cm, de: 8.1cm, ru: 9.06cm)))
+#map("sentinels.png", width: 8.4cm, at: (15.5cm, 7.51cm))
 
 #v(1fr)
 

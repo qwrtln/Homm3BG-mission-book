@@ -229,5 +229,5 @@
   #label(11.11%, 5.58%)[S3]
   #label(41.67%, 9.02%)[Rampart \ Map Tiles]
   #label(68.89%, 90.02%)[Necropolis \ Map Tiles]
-  #label(11.11%, per-language(54.25%, cs: 59.6%))[Castle \ Map Tiles]
+  #label(11.11%, 54.25%)[Castle \ Map Tiles]
 ]

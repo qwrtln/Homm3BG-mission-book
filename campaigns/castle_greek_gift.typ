@@ -105,7 +105,7 @@
   #picture("art/griffin.png", width: 100%, opacity: 20%)
 ]
 
-#map("castle_greek_gift.png", width: 18cm, at: (10.1cm, per-language(21.59cm, pl: 20.53cm, fr: 22.06cm, cs: 21.11cm, ru: 21.03cm)))[
+#map("castle_greek_gift.png", width: 18cm, at: (10.1cm, 21.59cm))[
   #label(57.78%, 9.68%)[F3]
 ]
 

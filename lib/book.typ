@@ -285,11 +285,26 @@
     ends.len() > 0 and ends.first().location().page() > here().page()
   } else { column-kind.get() == "filled" }
 }
+// In translations a line of its own in bold, like *4th Round:*, never stays behind at the foot of
+// a column when its text goes to the next one. The English pages have their breaks where the
+// book wants them; put a  #next-column()  before such a line there.
+#let keep-bold-lines(body) = {
+  if language == "en" or not body.has("children") { return body }
+  let (space, parts) = ([ ].func(), body.children)
+  for (i, part) in parts.enumerate() {
+    let before = parts.slice(0, i).rev().find(p => p.func() != space)
+    let after = parts.slice(i + 1).find(p => p.func() != space)
+    let starts-a-line = before == none or before.func() in (parbreak, heading, list.item, enum.item)
+    let ends-it = after != none and after.func() in (parbreak, list.item, enum.item)
+    if part.func() == strong and starts-a-line and ends-it { block(sticky: true, part) } else { part }
+  }
+}
+
 #let columns(count, gutter: 1cm, fill-page: true, body) = {
   context column-top.update(here().position().y)
   column-kind.update(if fill-page { "filled" } else { "natural" })
   std.columns(count, gutter: gutter, {
-    body
+    keep-bold-lines(body)
     if fill-page { v(0.01fr) }
     [#metadata("end") <columns-end>]
   })
@@ -331,7 +346,8 @@
     let end = query(selector(<text-end>).before(here())).last().location().position()
     if end.y > 0.17 * page.height {
       if not spread and page-is-filled() { v(0.01fr) }
-      colbreak()
+      // Weak: nothing happens at the top of an empty column.
+      colbreak(weak: true)
     }
   }
 }
@@ -423,7 +439,7 @@
       show link: set text(fill: amber)
       set par(justify: false)
       glyph-size.update(tier-size)
-      parts.pos().join(block(above: 14pt, below: 14pt, line(length: 95%, stroke: 0.5pt + rgb("#bf9900"))))
+      parts.pos().join(block(above: 14pt, below: 14pt, line(length: 95%, stroke: 0.5pt + rgb("#ffff00"))))
       glyph-size.update(10pt)
     }),
   )))
@@ -681,8 +697,6 @@
   )
   // The body font has no letters that are both bold and slanted; its smaller sister has them.
   let slanted = if language == "ru" { display-font } else { "Latin Modern Roman" }
-  // A line of its own in bold, like *4th Round:*, stays with what comes after it.
-  show par: it => if it.body.func() == strong { block(sticky: true, it) } else { it }
   show strong: it => { show emph: set text(font: slanted); it }
   show heading: it => { show emph: set text(font: slanted); it }
   show emph: it => { show strong: set text(font: slanted); it }
