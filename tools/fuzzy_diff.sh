@@ -3,7 +3,7 @@
 # Function to print usage information
 usage() {
   echo "Usage: $0 [PO file]"
-  echo "Example: $0 translations/sentinels.tex/cs.po"
+  echo "Example: $0 translations/sentinels.typ/cs.po"
   echo
   echo "Shows difference in the first fuzzy entry of the supplied PO file."
   exit 1

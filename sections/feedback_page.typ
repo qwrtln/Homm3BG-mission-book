@@ -12,9 +12,10 @@ The authors would really appreciate your feedback.
 Please reach out using one of the channels below.
 Cheers!
 
-#v(6pt)
+#v(2.5pt)
 
 #qr-codes(
+  width: 192.8pt,
   ("form.png", [
     Scan to open a *feedback form*. \ #link(form-url)[https:/\/docs.google.com/forms/..\.]
   ]),

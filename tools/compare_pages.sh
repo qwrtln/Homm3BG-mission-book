@@ -369,9 +369,8 @@ if [[ -z "$RANGE" && -z "$SCENARIO_SEARCH" && "$ALL" -eq 0 ]]; then
 fi
 
 if [[ "$SCENARIO_SEARCH" ]]; then
-  tools/_find_scenario.sh "$SCENARIO_SEARCH"
-  SCENARIO_NAME=$(grep -o "/[a-z_]*\.tex" structure.tex | sed -e "s@/@@" -e "s@.tex@@")
-  git restore structure.tex
+  scenario_file=$(tools/_find_scenario.sh "$SCENARIO_SEARCH") || exit 1
+  SCENARIO_NAME=$(basename "$scenario_file" .typ)
 fi
 
 # Set the identifier for file paths and naming

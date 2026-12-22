@@ -527,11 +527,12 @@
 #let one-line(body) = box(width: 100%, align(left, box(width: 8cm, body)))
 
 // QR codes side by side. Each is a picture from assets/qr-codes/ and the text under it.
-#let qr-codes(..codes) = {
+#let qr-codes(width: 121pt, ..codes) = {
   set par(justify: false)
+  set text(hyphenate: false)
   grid(
     columns: (1fr,) * codes.pos().len(), column-gutter: 1cm, align: center,
-    ..codes.pos().map(((file, body)) => { picture("qr-codes/" + file, width: 121pt); move(dy: -4pt, block(above: 2pt, body)) }),
+    ..codes.pos().map(((file, body)) => { picture("qr-codes/" + file, width: width); move(dy: -4pt, block(above: 2pt, body)) }),
   )
 }
 
