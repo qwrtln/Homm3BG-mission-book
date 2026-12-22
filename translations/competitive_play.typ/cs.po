@@ -173,10 +173,10 @@ msgstr "Toto rozestavení není povoleno, protože hráč Nekropole umístil sv�
 #: sections/competitive_play.typ:63
 #, fuzzy, no-wrap
 msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
-msgstr "Kanci musí obsadit jedno ze zelených Polí."
+msgstr "*Výjimka:* Tři ne-:unit_ranged: Jednotky musí být umístěny v přední linii."
 
 #. type: text
 #: sections/competitive_play.typ:64
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "The Boars must occupy one of the green Fields."
-msgstr ""
+msgstr "Kanci musí obsadit jedno ze zelených Polí."

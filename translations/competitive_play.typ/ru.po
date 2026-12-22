@@ -169,10 +169,10 @@ msgstr "Такое расположение не разрешено, потом�
 #: sections/competitive_play.typ:63
 #, fuzzy, no-wrap
 msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
-msgstr "Наездники на кабанах должны занять одно из зелёных полей."
+msgstr "*Исключение:* Три не-:unit_ranged: отряда должны быть расположены на передней линии."
 
 #. type: text
 #: sections/competitive_play.typ:64
-#, no-wrap
+#, fuzzy, no-wrap
 msgid "The Boars must occupy one of the green Fields."
-msgstr ""
+msgstr "Наездники на кабанах должны занять одно из зелёных полей."

@@ -437,25 +437,25 @@ msgstr "Сила вражеской армии"
 #: coops/close_to_enemies.typ:127
 #, fuzzy, no-wrap
 msgid "Easy"
-msgstr "Раунды 6 + 7"
+msgstr "Лёгкий"
 
 #. type: text
 #: coops/close_to_enemies.typ:127
 #, fuzzy, no-wrap
 msgid "Normal"
-msgstr "Раунды 8 + 9"
+msgstr "Нормальный"
 
 #. type: text
 #: coops/close_to_enemies.typ:127
 #, fuzzy, no-wrap
 msgid "Hard"
-msgstr "Раунд 10"
+msgstr "Тяжёлый"
 
 #. type: text
 #: coops/close_to_enemies.typ:127
 #, fuzzy, no-wrap
 msgid "Impossible"
-msgstr "Лёгкий"
+msgstr "Невозможный"
 
 #. type: text
 #: coops/close_to_enemies.typ:129
