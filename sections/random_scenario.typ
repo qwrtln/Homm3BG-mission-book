@@ -97,9 +97,9 @@ Choose your *starting conditions* and *Town strength*.
   table-rows(
     title: [Starting Conditions],
     width: 99%,
-    columns: (12%, 1fr, 1fr, 1fr),
+    columns: (per-language(12%, fr: 14%), 1fr, 1fr, 1fr),
     header: ([], [Stingy], [Fair], [Generous]),
-    heights: (1.8cm, 1.4cm),
+    heights: (per-language(1.8cm, pl: 2.4cm, fr: 2.4cm), 1.4cm),
     align-cells: left,
     [Army],
       [2 × "Few" cheapest :bronze: Units],

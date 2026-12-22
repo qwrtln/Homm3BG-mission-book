@@ -82,7 +82,7 @@
 // ---------------------------------------------------------------- Pictures
 // Pictures are named by their path under assets/, e.g. "art/bless.png".
 #let picture(path, opacity: 100%, ..size) = {
-  if opacity == 100% { return image("/assets/" + path, ..size) }
+  if opacity == 100% { return image(if path.starts-with("/") { path } else { "/assets/" + path }, ..size) }
   // Typst has no opacity for images, so wrap the file in a tiny SVG.
   // Its aspect ratio comes from the picture itself.
   context {
@@ -253,7 +253,7 @@
     let edge = if kicker == none { -3.9pt } else { 0pt }
     place(top + left, dx: edge - 10.1pt, dy: -36pt, image("/assets/layout/section_heading.png", width: 538.3pt, height: height, fit: "stretch"))
     place(top + left, dx: edge + 34.7pt, dy: -36pt, box(width: 68.9pt, height: height, align(center + horizon, picture(icon, width: 68.9pt))))
-    place(top + left, dx: edge + 90pt + shift + if kicker == none { -1pt } else { 1pt } + if lines == 2 { 3pt }, dy: if kicker == none { -33.9pt } else if lines == 2 { -41pt } else { -38pt }, box(width: 408pt, height: height, align(center + horizon, {
+    place(top + left, dx: edge + 96pt + shift + if kicker == none { -1pt } else { 1pt } + if lines == 2 { 3pt }, dy: if kicker == none { -33.9pt } else if lines == 2 { -41pt } else { -38pt }, box(width: 396pt, height: height, align(center + horizon, {
       set par(justify: false, leading: 4.2pt, spacing: 0pt)
       if kicker != none {
         block(display(size: 10.9pt, tracking: 0.2em, spacing: 160%, upper(kicker)))
@@ -677,7 +677,7 @@
   )
   show heading.where(level: 3): it => context stretching-heading(
     19.75pt, 7.7pt,
-    pad(right: -3pt, text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body }))),
+    pad(right: -5pt, text(size: 14.35pt, weight: "bold", hyphenate: false, top-edge: line-top, bottom-edge: line-bottom, par(justify: false, leading: 3.55pt, if uppercase-headings.get() { upper(it.body) } else { it.body }))),
   )
   // The body font has no letters that are both bold and slanted; its smaller sister has them.
   let slanted = if language == "ru" { display-font } else { "Latin Modern Roman" }

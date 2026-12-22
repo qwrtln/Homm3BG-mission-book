@@ -78,7 +78,10 @@
     tier-size: 10pt,
     height: 16.31cm,
     columns: (15%, 1fr),
-    heights: (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),
+    heights: per-language(
+      (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),
+      fr: (1.4cm, 1.4cm, 1.8cm, 1.8cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),
+    ),
     [\-1/\-1], [Dense Fog – All :unit_ranged-yellow: Units gain disadvantage.],
     [\-1/0], [Raining Ash – All :unit_flying-yellow: Units gain \-2~:initiative-yellow:.],
     [\-1/+1], [Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:.],

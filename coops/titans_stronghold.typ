@@ -61,7 +61,7 @@
 
   There are undefeated Units left in the Titans' Stronghold at the end of Round 16 (15 on Impossible difficulty).
 
-  #backdrop("art/shackles_of_war.png", x: 11cm, y: 25.56cm, width: 6.38cm, opacity: 20%)
+  #backdrop("art/shackles_of_war.png", x: per-language(11cm, pl: 10.7cm, fr: 10.7cm, de: 10.7cm), y: per-language(25.56cm, pl: 25.42cm, fr: 25.39cm, cs: 25.71cm, de: 25.38cm), width: per-language(6.38cm, pl: 7.23cm, fr: 7.23cm, de: 7.23cm), opacity: 20%)
 
   #v(18pt)
 

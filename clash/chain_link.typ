@@ -63,7 +63,7 @@
     - Gain 1~:movement:
   - After winning a combat on the Grail Field, you may recruit one of the Units you just defeated for free.
 
-  #map("chain_link.png", width: 9.35cm, at: (15cm, 24.57cm))[
+  #map("chain_link.png", width: 9.35cm, at: (15cm, per-language(24.57cm, pl: 24.3cm, fr: 23.56cm)))[
     #tag(34.5%, 38%)[Obelisk]
     #tag(73%, 20%)[Settlement]
     #tag(27%, 80%)[Settlement]
