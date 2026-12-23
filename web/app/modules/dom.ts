@@ -17,8 +17,7 @@ export function buildKeyLabel(): string {
 }
 
 /** What the app says about a draft written before the book moved to Typst. */
-export const LATEX_DRAFT_NOTICE =
-  "This draft is LaTeX, from before the book moved to Typst. You can edit, save and download it, not build it.";
+export const LATEX_DRAFT_NOTICE = "LaTeX draft: it cannot be built.";
 
 /** The status shown once a scenario is open and nothing differs from what is shown, naming how to start a build. */
 export function readyStatus(): string {

@@ -27,7 +27,7 @@ and the styling is Tailwind; see `web/app/CLAUDE.md`. All source is TypeScript.
   (`shared/page-diff.ts`) work on the text pdf.js reads from the PDF. Glyphs are
   pictures there; `pdf/page-text.ts` adds them by their alt text.
 - A `.tex` path is a draft from before the book moved to Typst. It opens, saves
-  and downloads. It does not build.
+  and downloads. It does not build, and `LatexNoticeDialog` says so.
 - `web/app/main.tsx` calls `ensureEngine()` on page load. No test loads the
   compiler: the stub stands in for the worker.
 

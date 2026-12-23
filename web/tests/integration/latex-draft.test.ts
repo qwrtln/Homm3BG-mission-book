@@ -18,10 +18,29 @@ test("an old .tex draft opens and downloads, and does not build", async ({ app }
 
   await expect(page.locator("#workspace")).toBeVisible();
   expect(await editorText(page)).toBe(TEXT);
-  await expect(page.locator("#status-text")).toContainText("This draft is LaTeX");
+  const notice = page.locator("#latex-dialog");
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText("save it and send it as a pull request");
+  // After a moment an arrow leads to where saving is.
+  await expect(page.locator("#fork-arrow")).toHaveCount(0);
+  await expect(page.locator("#fork-arrow")).toBeVisible();
+  await notice.getByRole("button", { name: "OK" }).click();
+  await expect(page.locator("#fork-arrow")).toHaveCount(0);
+  await expect(notice).toBeHidden();
+  await expect(page.locator("#status-text")).toContainText("LaTeX draft");
   await expect(page.locator("#build")).toBeDisabled();
   await page.keyboard.press("Control+Enter");
   expect((await engineCalls(page)).filter((call) => call.method === "Worker.compile")).toEqual([]);
+
+  // Every opening tells again, until the box is ticked.
+  await page.reload();
+  await expect(notice).toBeVisible();
+  await notice.getByRole("checkbox").check();
+  await notice.getByRole("button", { name: "OK" }).click();
+  await page.reload();
+  await expect(page.locator("#workspace")).toBeVisible();
+  await expect(page.locator("#status-text")).toContainText("LaTeX draft");
+  await expect(notice).toBeHidden();
 
   await page.locator("#download").click();
   await expect(page.locator("#download-pdf")).toHaveCount(0);
