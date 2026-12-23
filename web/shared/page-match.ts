@@ -15,6 +15,8 @@ export interface TextRun {
   height: number;
   /** a word of its own, however close its neighbours stand */
   glyph?: boolean;
+  /** a glyph whose place on the page was not read: x, y and size are 0 */
+  unplaced?: boolean;
 }
 
 /**

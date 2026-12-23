@@ -3,8 +3,9 @@
 // nothing compiles. Every other worker, such as pdf.js's, is the real one.
 //
 // Every call is recorded on globalThis.__stubEngineCalls so a test can assert
-// the app drove the compiler correctly: "Worker.init", "Worker.compile" (its
-// argument is the request) and "Worker.terminate".
+// the app drove the compiler correctly: "Worker.init", "Worker.compile" and
+// "Worker.warm" (their argument is the request) and "Worker.terminate". A warm
+// gets no answer, as from the real worker.
 //
 // A test that needs a compile in flight sets globalThis.__stubCompileHold to a
 // promise; every compile then waits on it before answering. A promise that
@@ -83,6 +84,7 @@
         queueMicrotask(() => this.reply({ type: "ready" }));
         return;
       }
+      if (request.type === "warm") return;
       await globalThis.__stubCompileHold;
       const result =
         typeof globalThis.__stubCompileResult === "function"

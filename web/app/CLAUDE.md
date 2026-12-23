@@ -39,6 +39,9 @@ or the deploy allow-list names it.
   `editBranch` (the edit-branch prompt). A module changes what shows by writing
   these, never by touching the DOM. `showWorkspace()` in `modules/workspace.ts`
   renders with `flushSync`, so a caller sees the final DOM when it returns.
+- `store.opening` is the slow or running open of a scenario, for its spinner.
+  `store.autoBuild` is "Build as you type": `modules/auto-build.ts` watches the
+  store and builds after a pause in the edits (`shared/auto-build.ts`).
 - `githubSaveState` in `modules/github-save-state.ts` is a proxy over the save
   fields of the store, kept for the GitHub modules. A change made inside a field
   (`map.set(...)`) does not notify subscribers; assign a new value.
@@ -85,7 +88,9 @@ or the deploy allow-list names it.
   `Panes.tsx` (the divider, `SPLIT_KEY`), `PdfView.tsx`, `ErrorPanel.tsx`, `StatusBar.tsx` and
   `SubmitDialog.tsx`. The status bar, the build's step, the error panel, the
   pane's content and its zoom render from the store; `modules/status.ts`,
-  `modules/build.ts` and `pdf/view.ts` write them. `pdf/` holds the pdf.js side:
+  `modules/build.ts` and `pdf/view.ts` write them. Code that
+  puts a scenario in the editor calls `dropBuild()` before it replaces
+  `chosenPath`, and `buildOpened()` as its last step. `pdf/` holds the pdf.js side:
   `pdfjs.ts` (lazy load), `pages.ts` (canvas drawing, change marks, PNG export),
   `page-text.ts` (a page's text runs, for the double-click jump)
   and `view.ts` (which document the pane shows, redraws, zoom). The pages are

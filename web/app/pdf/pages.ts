@@ -9,6 +9,13 @@ export const PAGE_MARGIN = 12;
 /** How far a change mark reaches past the box it marks, in px. */
 const CHANGE_MARK_OUTSET = 2;
 
+/**
+ * The pixels are the same as with pdf.js's default, "display", which waits for
+ * an animation frame between steps: a browser that gives few of them, as for a
+ * covered window, would take seconds over a page.
+ */
+export const PANE_INTENT = "print";
+
 /** A page's size in PDF points. */
 export interface PageSize {
   width: number;
@@ -23,49 +30,52 @@ export function pageBoxes(pages: HTMLElement): PageBox[] {
   }));
 }
 
-/**
- * Draws a document's first `pageCount` pages into fresh canvases, one
- * container, fitted to `fitWidth` at `zoom`. Stops and returns null as soon
- * as `current()` says a newer render has begun.
- */
-export async function drawPages(
-  doc: PdfDocument,
-  pageCount: number,
-  fitWidth: number,
-  zoom: number,
-  current: () => boolean,
-): Promise<{ container: HTMLDivElement; sizes: PageSize[] } | null> {
-  const pixelRatio = window.devicePixelRatio || 1;
-  const container = document.createElement("div");
-  container.className = "pdf-pages";
-  const sizes: PageSize[] = [];
+/** One page laid out for the pane: its canvas has its size and is still blank. */
+export interface Sheet {
+  canvas: HTMLCanvasElement;
+  /** the page's size in PDF points */
+  size: PageSize;
+  /** the canvas's size on screen, in px */
+  width: number;
+  height: number;
+  draw(): Promise<void>;
+}
 
-  for (let number = 1; number <= pageCount; number += 1) {
-    const page = await doc.getPage(number);
-    if (!current()) return null;
-    const natural = page.getViewport({ scale: 1 });
-    sizes.push({ width: natural.width, height: natural.height });
-    const scale = (fitWidth / natural.width) * zoom;
-    const viewport = page.getViewport({ scale });
-    const canvas = document.createElement("canvas");
-    canvas.className = "pdf-page";
-    canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", `Page ${number}`);
-    canvas.width = Math.floor(viewport.width * pixelRatio);
-    canvas.height = Math.floor(viewport.height * pixelRatio);
-    canvas.style.width = `${Math.floor(viewport.width)}px`;
-    canvas.style.height = `${Math.floor(viewport.height)}px`;
-    const transform = pixelRatio === 1 ? undefined : [pixelRatio, 0, 0, pixelRatio, 0, 0];
-    await page.render({ canvas, viewport, transform }).promise;
-    if (!current()) return null;
-    container.append(canvas);
-  }
-  return { container, sizes };
+/** Lays out a document's first `pageCount` pages, fitted to `fitWidth` at `zoom`. Draws none of them. */
+export function layOutPages(doc: PdfDocument, pageCount: number, fitWidth: number, zoom: number): Promise<Sheet[]> {
+  const pixelRatio = window.devicePixelRatio || 1;
+  return Promise.all(
+    Array.from({ length: pageCount }, async (_, index) => {
+      const page = await doc.getPage(index + 1);
+      const natural = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: (fitWidth / natural.width) * zoom });
+      const width = Math.floor(viewport.width);
+      const height = Math.floor(viewport.height);
+      const canvas = document.createElement("canvas");
+      canvas.className = "pdf-page";
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", `Page ${index + 1}`);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      const transform = pixelRatio === 1 ? undefined : [pixelRatio, 0, 0, pixelRatio, 0, 0];
+      return {
+        canvas,
+        size: { width: natural.width, height: natural.height },
+        width,
+        height,
+        draw: () => {
+          canvas.width = Math.floor(viewport.width * pixelRatio);
+          canvas.height = Math.floor(viewport.height * pixelRatio);
+          return page.render({ canvas, viewport, transform, intent: PANE_INTENT }).promise;
+        },
+      };
+    }),
+  );
 }
 
 /**
  * Marks places on the drawn pages for a moment. The marks share one layer,
- * which fades out and removes itself; a redraw drops it if still showing.
+ * which fades out and removes itself; a redraw or newer marks drop it if still showing.
  *
  * @param container the .pdf-pages element
  * @param sizes each drawn page's size in PDF points, in page order
@@ -93,6 +103,7 @@ export function markChanges(container: HTMLElement, sizes: PageSize[], changes: 
     }
   }
   if (!layer.childElementCount) return;
+  container.querySelector(".pdf-changes")?.remove();
   layer.addEventListener("animationend", () => layer.remove(), { once: true });
   container.append(layer);
 }
@@ -117,20 +128,18 @@ function canvasToPng(canvas: HTMLCanvasElement): Promise<Uint8Array> {
  * draws.
  *
  * @param blob PDF bytes, tagged application/pdf
- * @param options dropLastPage excludes the last page, never the only one, the
- *   same rule the pane uses to exclude a published PDF's feedback page. onPage
- *   reports progress before each page renders, 1-based, against the total
- *   exported.
- * @returns one PNG per exported page, in page order
+ * @param options onPage reports progress before each page renders, 1-based,
+ *   against the total.
+ * @returns one PNG per page, in page order
  */
 export async function renderPngPages(
   blob: Blob,
-  { dropLastPage = false, onPage }: { dropLastPage?: boolean; onPage?: (page: number, total: number) => void } = {},
+  { onPage }: { onPage?: (page: number, total: number) => void } = {},
 ): Promise<Uint8Array[]> {
-  const { task, ready } = await openDocument(blob);
+  const { task, ready } = await openDocument(blob, { ownWorker: true });
   try {
     const doc = await ready;
-    const total = dropLastPage ? Math.max(doc.numPages - 1, 1) : doc.numPages;
+    const total = doc.numPages;
     const scale = PNG_DPI / 72;
     const pages: Uint8Array[] = [];
     for (let number = 1; number <= total; number += 1) {

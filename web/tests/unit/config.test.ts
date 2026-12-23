@@ -3,32 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import {
-  CATEGORY_LABELS,
-  CATEGORY_ORDER,
-  PUBLISHED_PDF_REPO,
-  publishedPdfUrl,
-  REPO,
-  TEMPLATES,
-} from "../../app/modules/config.ts";
-
-test("publishedPdfUrl points at the branch the nightly build publishes to", () => {
-  assert.equal(publishedPdfUrl("astral_run"), `${PUBLISHED_PDF_REPO}/en-astral_run-color/astral_run_en.pdf`);
-});
-
-test("publishedPdfUrl takes a bare basename, not a path and not a file name", () => {
-  // The caller is expected to have run basenameNoExt first; the two branch
-  // names below are what a path or an extension would produce.
-  assert.equal(
-    publishedPdfUrl("gold_rush"),
-    "https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts" +
-      "/en-gold_rush-color/gold_rush_en.pdf",
-  );
-  assert.ok(
-    publishedPdfUrl("clash/gold_rush").includes("en-clash/gold_rush-color"),
-    "a path is pasted in as-is, so the caller must strip it",
-  );
-});
+import { CATEGORY_LABELS, CATEGORY_ORDER, REPO, TEMPLATES } from "../../app/modules/config.ts";
 
 test("every CATEGORY_LABELS value has a place in CATEGORY_ORDER", () => {
   // shared/search.ts sorts groups by CATEGORY_ORDER.indexOf(category), and a label

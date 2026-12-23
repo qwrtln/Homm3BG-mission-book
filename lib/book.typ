@@ -91,6 +91,9 @@
 #let picture(path, opacity: 100%, ..size) = {
   if path.starts-with("maps/") { return image(map-folder + path.trim("maps/", at: start), ..size) }
   if opacity == 100% { return image(if path.starts-with("/") { path } else { "/assets/" + path }, ..size) }
+  // The web builder makes faded copies itself and names them here: they build faster.
+  let ready = str(int(opacity / 1%)) + "/" + path
+  if ready in sys.inputs.at("faded", default: "").split(",") { return image("/cache/faded/" + ready, ..size) }
   // Typst has no opacity for images, so wrap the file in a tiny SVG.
   // Its aspect ratio comes from the picture itself.
   context {

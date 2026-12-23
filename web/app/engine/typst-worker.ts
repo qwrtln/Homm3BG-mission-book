@@ -5,6 +5,7 @@ import { createTypstCompiler, type TypstCompiler } from "@myriaddreamin/typst.ts
 import { loadFonts, withAccessModel } from "@myriaddreamin/typst.ts/options.init";
 import wasmUrl from "@myriaddreamin/typst-ts-web-compiler/pkg/typst_ts_web_compiler_bg.wasm?url";
 import { type Diagnostic, FONT_FILES } from "../../shared/build-plan.ts";
+import { encodePng, type Faded, fadedPictures } from "../../shared/faded.ts";
 
 /** What the page sends: first where the book is, then one job per build. */
 export type EngineRequest =
@@ -16,12 +17,16 @@ export type EngineRequest =
       inputs: Record<string, string>;
       /** files that stand in for, or beside, the repository's: the editor's text and the uploads */
       files: { path: string; content: string | Uint8Array }[];
-    };
+    }
+  /** Compiles the repository's copy to fill the caches. Nothing answers. */
+  | { type: "warm"; main: string; inputs: Record<string, string> };
 
 /** What the worker answers. `ready` and `failed` answer init. */
 export type EngineReply =
   | { type: "ready" }
   | { type: "failed"; message: string }
+  /** a warm-up met a failed download or broke the compiler: this worker must not serve a build */
+  | { type: "spoiled" }
   | { type: "compiled"; id: number; pdf: Uint8Array | null; diagnostics: Diagnostic[]; stale?: boolean };
 
 // The page's tsconfig has no WebWorker lib, so the two members used are named here.
@@ -83,7 +88,72 @@ async function start(): Promise<TypstCompiler> {
 
 let compiler: Promise<TypstCompiler> | null = null;
 
-worker.onmessage = async ({ data }) => {
+// Faded copies by the path the book looks for them at; null when one can't be made.
+const faded = new Map<string, Uint8Array | null>();
+
+async function fade({ path, opacity }: Faded): Promise<Uint8Array | null> {
+  const source = read(`/assets/${path}`);
+  if (!source) return null;
+  const bitmap = await createImageBitmap(new Blob([source as Uint8Array<ArrayBuffer>]), {
+    premultiplyAlpha: "none",
+    colorSpaceConversion: "none",
+  });
+  const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d");
+  if (!context) return null;
+  context.drawImage(bitmap, 0, 0);
+  const { data } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+  for (let i = 3; i < data.length; i += 4) data[i] = Math.round((data[i] * opacity) / 100);
+  return encodePng(bitmap.width, bitmap.height, data);
+}
+
+/** Maps the faded pictures the scenario asks for and names them to the book. */
+async function mapFaded(typst: TypstCompiler, text: string, replaced: Set<string>): Promise<string> {
+  const ready: string[] = [];
+  for (const picture of fadedPictures(text)) {
+    if (replaced.has(`assets/${picture.path}`)) continue; // an upload stands in for it
+    const key = `${picture.opacity}/${picture.path}`;
+    let bytes = faded.get(key);
+    if (bytes === undefined) {
+      bytes = await fade(picture).catch(() => null); // the book's own fading then holds
+      faded.set(key, bytes);
+    }
+    if (!bytes) continue;
+    typst.mapShadow(`/cache/faded/${key}`, bytes);
+    ready.push(key);
+  }
+  return ready.join(",");
+}
+
+/** Compiles `main` with the files mapped over the repository's. */
+async function compilePdf(
+  main: string,
+  inputs: Record<string, string>,
+  shadows: { path: string; content: string | Uint8Array }[],
+) {
+  const typst = await (compiler as Promise<TypstCompiler>);
+  typst.resetShadow();
+  const encoder = new TextEncoder();
+  for (const { path, content } of shadows) {
+    typst.mapShadow(`/${path}`, typeof content === "string" ? encoder.encode(content) : content);
+  }
+  const scenario = `${inputs.scenario}.typ`;
+  const shadow = shadows.find(({ path }) => path === scenario)?.content ?? read(`/${scenario}`) ?? "";
+  const text = typeof shadow === "string" ? shadow : new TextDecoder().decode(shadow);
+  const ready = await mapFaded(typst, text, new Set(shadows.map(({ path }) => path)));
+  const result = await typst.compile({
+    mainFilePath: `/${main}`,
+    root: "/",
+    inputs: { ...inputs, faded: ready },
+    format: 1, // PDF
+    diagnostics: "full",
+  });
+  // Without this, every version ever compiled stays in memory.
+  await typst.evictCache(10);
+  return result;
+}
+
+/** Answers one message. Never throws. */
+async function handle(data: EngineRequest): Promise<void> {
   if (data.type === "init") {
     bookUrl = data.bookUrl;
     compiler = start();
@@ -95,23 +165,19 @@ worker.onmessage = async ({ data }) => {
     }
     return;
   }
+  if (data.type === "warm") {
+    try {
+      await compilePdf(data.main, data.inputs, []);
+    } catch {
+      // Silent, but a compiler that threw may stay broken: the next answer says so.
+      stale = true;
+    }
+    if (stale) worker.postMessage({ type: "spoiled" });
+    return;
+  }
   const { id, main, inputs } = data;
   try {
-    const typst = await (compiler as Promise<TypstCompiler>);
-    typst.resetShadow();
-    const encoder = new TextEncoder();
-    for (const { path, content } of data.files) {
-      typst.mapShadow(`/${path}`, typeof content === "string" ? encoder.encode(content) : content);
-    }
-    const result = await typst.compile({
-      mainFilePath: `/${main}`,
-      root: "/",
-      inputs,
-      format: 1, // PDF
-      diagnostics: "full",
-    });
-    // Without this, every version ever compiled stays in memory.
-    await typst.evictCache(10);
+    const result = await compilePdf(main, inputs, data.files);
     const pdf = result.result ?? null;
     // The library has no way to say "not found": a missing file reads to the
     // compiler as a directory.
@@ -125,4 +191,17 @@ worker.onmessage = async ({ data }) => {
     // A compiler that threw may stay broken, so the page starts a new one.
     worker.postMessage({ type: "compiled", id, pdf: null, diagnostics: [diagnostic], stale: true });
   }
+}
+
+// Messages are handled one after the other: a compile shares the compiler's
+// mapped files with any other, and one can arrive while another runs.
+let queue = Promise.resolve();
+let newest: EngineRequest | null = null;
+worker.onmessage = ({ data }) => {
+  newest = data;
+  queue = queue.then(() => {
+    // A pick changed since, or a build came: the warm-up would only hold that up.
+    if (data.type === "warm" && data !== newest) return;
+    return handle(data);
+  });
 };

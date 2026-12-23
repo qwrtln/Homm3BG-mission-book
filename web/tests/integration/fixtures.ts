@@ -11,10 +11,11 @@
 import { test as base, expect, type Locator, type Page } from "@playwright/test";
 
 import {
+  forbidRawDownloads,
   type GithubRoute,
   installEngineStub,
   installGithubStub,
-  installPublishedPdfStub,
+  turnAutoBuildOff,
 } from "../stubs/install-stubs.ts";
 
 export type { GithubRoute };
@@ -52,7 +53,8 @@ export const test = base.extend<Fixtures>({
   app: async ({ page, githubRoutes, pageErrors }, use) => {
     await installEngineStub(page);
     await installGithubStub(page, githubRoutes);
-    await installPublishedPdfStub(page);
+    await forbidRawDownloads(page, pageErrors);
+    await turnAutoBuildOff(page);
     await page.goto("/web/app/");
     await use({ page, errors: pageErrors });
   },
@@ -66,9 +68,8 @@ export const READY_STATUS = "Ready. Press Build PDF or Ctrl+Enter to start.";
 /** The PDF pane's text with nothing built yet, on the tests' non-macOS platform. */
 export const EMPTY_PDF_TEXT = "No PDF yet. Press Build PDF or Ctrl+Enter.";
 
-/** The status bar once a picked scenario opens: Ready, or the published PDF's staleness note. */
-export const OPENED_STATUS =
-  /^(Ready\. Press Build PDF or Ctrl\+Enter to start\.|Published PDF of .+\. Press Build PDF or Ctrl\+Enter to see your changes\.)$/;
+/** The status bar once an opened scenario's own build, on the stub engine, ends. */
+export const BUILT_STATUS = /^Built 3 pages in [\d.]+s\.$/;
 
 /**
  * Waits for the scenario list to arrive and the dropdown to draw it.

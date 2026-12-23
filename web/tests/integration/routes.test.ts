@@ -5,7 +5,7 @@
 import type { Page } from "@playwright/test";
 
 import { editorText, setEditorText } from "../helpers/editor.ts";
-import { expect, openCreate, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, expect, openCreate, test } from "./fixtures.ts";
 
 // The fixture options Playwright reads a [value, options] tuple's second element as.
 const FIXTURE_OPTION = { scope: "test", option: true } as const;
@@ -82,7 +82,7 @@ async function openBlankClash(page: Page): Promise<void> {
   await page.locator("#scenario-name").fill("Route Probe");
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 }
 
 /**
@@ -177,7 +177,7 @@ test("the category cannot move until the new scenario's text is in the editor", 
   await expect(page.locator("#scenario-category")).toBeDisabled();
 
   release();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
   await expect(page.locator("#scenario-category")).toBeEnabled();
 });
 

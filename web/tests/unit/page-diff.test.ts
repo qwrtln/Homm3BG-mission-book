@@ -13,18 +13,27 @@ const page = (rounds: string) => [
 ];
 
 test("an unchanged page has no marks", () => {
-  assert.equal(changedRects([page("13")], [page("13")]).size, 0);
+  assert.equal(changedRects([page("13")], [page("13")]).marks.size, 0);
 });
 
 test("a changed word is marked, on its page, where it stands", () => {
-  const marks = changedRects([page("13")], [page("14")]);
+  const { marks } = changedRects([page("13")], [page("14")]);
   assert.deepEqual([...marks.keys()], [1]);
-  const [rect] = marks.get(1)!;
-  assert.equal(marks.get(1)!.length, 1);
+  const [rect] = marks.get(1) ?? [];
+  assert.equal(marks.get(1)?.length, 1);
   assert.ok(rect.left <= 220 && rect.left + rect.width >= 232, JSON.stringify(rect));
 });
 
 test("text that only moves is not marked", () => {
   const moved = page("13").map((r) => ({ ...r, y: r.y + 200 }));
-  assert.equal(changedRects([page("13")], [[], moved]).size, 0);
+  assert.equal(changedRects([page("13")], [[], moved]).marks.size, 0);
+});
+
+test("a changed glyph without a place names its page and has no box, and the words beside it keep theirs", () => {
+  const glyph = (str: string): TextRun => ({ str, x: 0, y: 0, width: 0, height: 0, glyph: true, unplaced: true });
+  const same = changedRects([[...page("13"), glyph("gold")]], [[...page("13"), glyph("gold")]]);
+  assert.deepEqual([same.marks.size, same.unplaced.size], [0, 0]);
+  const changed = changedRects([page("13"), [glyph("gold")]], [page("14"), [glyph("wood")]]);
+  assert.deepEqual([...changed.marks.keys()], [1]);
+  assert.deepEqual([...changed.unplaced], [2]);
 });

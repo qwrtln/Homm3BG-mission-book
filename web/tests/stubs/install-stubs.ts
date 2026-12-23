@@ -5,8 +5,9 @@
 //     typst-worker-stub.js, so no WASM compiler ever loads in a browser test.
 //   - installGithubStub:  replaces api.github.com calls with canned
 //     responses, so no test makes a real network call to GitHub.
-//   - installPublishedPdfStub:  answers the published-PDF CDN with a 404, so
-//     no test downloads a real published PDF.
+//   - forbidRawDownloads:  records a request to raw.githubusercontent.com as a
+//     page error, since the app must make none.
+//   - turnAutoBuildOff:  no build starts that a test did not ask for.
 //
 // The routing stubs each register their own page.route(); Playwright dispatches routes in
 // registration order and lets each handler decide whether to fulfill or fall
@@ -87,24 +88,35 @@ export async function installGithubStub(page: Page, routes: GithubRoute[]): Prom
 }
 
 /**
- * Installs a default for the published-PDF CDN (raw.githubusercontent.com):
- * every request gets a 404, so a pick opens with no preview and no test
- * downloads a real published PDF. A test that needs a preview registers its
- * own page.route() for that host; Playwright runs the newest route first.
- * @param page - the page to install the stub on.
- * @returns resolves once interception is active.
+ * The app must make no request to raw.githubusercontent.com. Each one is
+ * recorded as a page error and answered with a 404, so none reaches the network.
+ * @param page - the page to watch.
+ * @param errors - the page's error list.
  */
-export async function installPublishedPdfStub(page: Page): Promise<void> {
+export async function forbidRawDownloads(page: Page, errors: string[]): Promise<void> {
   await page.route(
     (url) => url.hostname === "raw.githubusercontent.com",
     async (route) => {
-      await route.fulfill({
-        status: 404,
-        contentType: "text/plain",
-        body: "No published PDF in tests",
-      });
+      errors.push(`The app requested ${route.request().url()}`);
+      await route.fulfill({ status: 404, contentType: "text/plain", body: "Not in tests" });
     },
   );
+}
+
+/**
+ * Switches "Build as you type" off before the page loads, unless the browser
+ * already holds a choice.
+ * @param page - the page to set up.
+ */
+export async function turnAutoBuildOff(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const key = "wasm-scenario-builder:auto-build";
+    try {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, "off");
+    } catch {
+      /* blocked storage: the app's default applies */
+    }
+  });
 }
 
 /**

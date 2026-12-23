@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { errorMessage } from "../shared/errors.ts";
 import { App } from "./App.tsx";
 import { initGithub, openRoute } from "./github/index.ts";
+import { initAutoBuild } from "./modules/auto-build.ts";
 import { initCategory } from "./modules/category.ts";
 import { ensureEngine } from "./modules/engine.ts";
 import { loadEntries } from "./modules/entries.ts";
@@ -29,6 +30,7 @@ applyTheme(initialTheme());
 initWizard();
 initUploads();
 initShortcuts();
+initAutoBuild();
 const githubReady = initGithub();
 
 const entriesReady = loadEntries()

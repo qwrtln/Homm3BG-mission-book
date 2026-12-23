@@ -167,8 +167,8 @@ tools/compare_pages.sh (<language> | -d | -s|--scenario SEARCH) [-r <range> | -a
 # Compare page 11 of the French version
 tools/compare_pages.sh fr -r 11
 
-# Compare pages 1-10 of drafts, combined into a single image
-tools/compare_pages.sh -d -r 1-10 --single-page
+# Compare pages 1-10 of drafts
+tools/compare_pages.sh -d -r 1-10
 
 # Compare pages 1-2 of the Wandering Dragons scenario
 tools/compare_pages.sh -s wandering -r 1-2
@@ -277,7 +277,7 @@ Draws the dark blue tile backs of a map in black on white. Terrain tiles, cubes,
 
 `build.sh --mono` runs it on copies of the maps in `cache/monochrome-maps/`, and keeps them for the next build. A copy is made again when its map or the script changes.
 
-The underground tile has teeth all over it. The script remembers the shapes of the teeth and of the tile (`OUTLINE` and `TEETH`, lists of points), and finds the blue tile on any map by them, at any size and turned any way. A new map needs nothing for it, as long as the light outline around the tile is there.
+The underground tile has teeth all over it. The script remembers the shapes of the teeth and of the tile (`OUTLINE` and `TEETH`, lists of points), and finds the blue tile on any map by them, turned any way. A new map needs nothing for it, as long as the light outline around the tile is there and the tiles are about 200 pixels wide or more. On smaller ones the teeth may come out ragged.
 
 A blue tile with waves is found the same way: the script remembers the shapes of its crescents (`WAVES`), looks for one on the map, lays the whole tile on it and checks the fit. A teal back with waves or teeth keeps its colors. A new map needs no entry anywhere. Very small maps are a limit: with tiles under about 150 pixels wide the waves may be missed.
 

@@ -1,46 +1,74 @@
 // Tier 2 helpers shared by the specs that drive the workspace. Not a test file:
 // the name does not match `*.test.ts`, so Playwright does not run it.
 
-import type { Page, Route } from "@playwright/test";
-import { expect, openScenarioList, READY_STATUS } from "./fixtures.ts";
+import type { Page } from "@playwright/test";
+import { BUILT_STATUS, expect, openScenarioList } from "./fixtures.ts";
 
 // Long enough to pass scenario-name.ts's MIN_SCENARIO_NAME_LENGTH, and not a real scenario
 // name: commitEntry uses it as the file's own identity, never the entry's.
 export const SCENARIO_NAME = "tier two probe";
 
-// Chromium logs a console error for a request Playwright's interception
-// blocked. Only the block below can produce this exact text — neither the app
-// nor the static server can — so it is the one line dropped before a test
-// asserts the page stayed clean.
-const BLOCKED_BY_TEST = "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector";
-
 /**
- * Blocks the published-PDF prefetch.
+ * Makes every stub compile wait, so an opened scenario has no PDF and its
+ * build stays in flight. Call it before the scenario opens.
  *
- * picker.ts prefetches https://raw.githubusercontent.com/... for every real
- * entry, and that host is outside installGithubStub's api.github.com match.
- * Left alone, a test would reach the real network and depend on whether that
- * scenario's branch happens to carry a PDF — which is what decides whether
- * the PDF pane starts empty. A blocked fetch is the "no published PDF" case
- * the app already handles: prefetchScenario catches it and returns null,
- * commitEntry calls clearPdf(), and the pane keeps its empty state.
- *
- * @param page
+ * @returns releases the held compiles, and stops holding new ones
  */
-export async function blockPublishedPdf(page: Page): Promise<void> {
-  await page.route(
-    (url) => url.hostname === "raw.githubusercontent.com",
-    (route: Route) => route.abort("blockedbyclient"),
-  );
+export async function holdCompiles(page: Page): Promise<() => Promise<void>> {
+  await page.evaluate(() => {
+    globalThis.__stubCompileHold = new Promise<void>((resolve) => {
+      globalThis.__releaseCompileHold = resolve;
+    });
+  });
+  return () =>
+    page.evaluate(() => {
+      globalThis.__stubCompileHold = null;
+      globalThis.__releaseCompileHold?.();
+    });
 }
 
 /**
- * The page errors the app itself is responsible for.
- *
- * @param errors every console error and page error seen so far
+ * Makes every stub compile answer with a PDF of blank pages, one pdf.js draws
+ * with no fonts. Call it before the scenario opens.
  */
-export function appErrors(errors: string[]): string[] {
-  return errors.filter((message) => message !== BLOCKED_BY_TEST);
+export async function compileBlankPages(page: Page, pages: number): Promise<void> {
+  await page.evaluate((count: number) => {
+    const kids = Array.from({ length: count }, (_, i) => `${i + 3} 0 R`).join(" ");
+    const pdf = [
+      "%PDF-1.4",
+      "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",
+      `2 0 obj<</Type/Pages/Kids[${kids}]/Count ${count}>>endobj`,
+      ...Array.from(
+        { length: count },
+        (_, i) => `${i + 3} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj`,
+      ),
+      "trailer<</Root 1 0 R>>",
+      "%%EOF",
+      "",
+    ].join("\n");
+    globalThis.__stubCompileResult = () => ({ pdf: new TextEncoder().encode(pdf), diagnostics: [] });
+  }, pages);
+}
+
+/**
+ * Stops the build that opening started, leaving the PDF pane empty, and lets
+ * later compiles answer at once. Call holdCompiles() before opening. Forgets
+ * the engine calls recorded so far, so a test counts only its own.
+ *
+ * @param release what holdCompiles() returned
+ */
+export async function stopOpeningBuild(page: Page, release: () => Promise<void>): Promise<void> {
+  await page.locator("#build", { hasText: "Stop" }).click();
+  await expect(page.locator("#status-text")).toHaveText("Build stopped.");
+  await release();
+  await forgetEngineCalls(page);
+}
+
+/** Empties the stub engine's record. */
+export async function forgetEngineCalls(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    globalThis.__stubEngineCalls = [];
+  });
 }
 
 /**
@@ -51,10 +79,10 @@ export function appErrors(errors: string[]): string[] {
  * carries that title forward, so writing a new scenario cannot break this.
  *
  * @param page
+ * @param options wait false returns before the opening build ends, for a test
+ *   that holds it or answers it with its own pages
  */
-export async function enterWorkspace(page: Page): Promise<string> {
-  await blockPublishedPdf(page);
-
+export async function enterWorkspace(page: Page, { wait = true }: { wait?: boolean } = {}): Promise<string> {
   const results = await openScenarioList(page);
   const first = results.first();
   const title = ((await first.textContent()) as string).trim();
@@ -68,9 +96,11 @@ export async function enterWorkspace(page: Page): Promise<string> {
 
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#header-actions")).toBeVisible();
-  // commitEntry writes this last, after the prefetch it awaits has settled,
-  // so it is the one point at which the workspace is fully settled.
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  if (wait) {
+    // The opening build is the last step, so the workspace is settled after it.
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
+    await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(3);
+  }
   return title;
 }
 

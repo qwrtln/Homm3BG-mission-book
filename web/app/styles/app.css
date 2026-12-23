@@ -236,6 +236,11 @@
   .resume-delete:hover, .resume-delete:focus-visible { background: var(--line); }
   /* Pointing at a row's name lights the whole row, the bin's cell too; the bin itself stays as it is. */
   .resume-row:has(> .combobox-item:hover) { background: var(--line); }
+  /* While a slow opening runs, the other rows read as unavailable: grey, and no hover. */
+  .resume-list[data-waiting] .resume-row:not([aria-busy]) *, .resume-list[data-waiting] .resume-delete { color: var(--muted); }
+  .resume-list[data-waiting] :is(.combobox-item, .resume-delete) { cursor: default; }
+  .resume-list[data-waiting] .resume-row:has(> .combobox-item:hover),
+  .resume-list[data-waiting] :is(.combobox-item, .resume-delete):hover { background: transparent; }
   .combobox-item {
     display: block;
     width: 100%;

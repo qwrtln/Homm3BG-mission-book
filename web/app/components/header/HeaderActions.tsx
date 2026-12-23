@@ -10,9 +10,13 @@ import { useMenu } from "../ui/useMenu.ts";
 import { DownloadIcon, ImageIcon, PlayIcon, StopIcon } from "./icons.tsx";
 import { LABEL, NARROW, PHONE_HIDDEN, SEGMENT } from "./narrow.ts";
 
-/** Build, which turns into Stop while a build runs. */
+/**
+ * Build, which turns into Stop while a build runs. With "Build as you type" on
+ * there is nothing to press: it is greyed out until a build is long enough to stop.
+ */
 function BuildButton() {
   const building = useAppStore((s) => s.building);
+  const autoBuild = useAppStore((s) => s.autoBuild);
   const latex = useAppStore((s) => isLatexDraft(s.chosenPath));
   const disabled = useAppStore((s) => s.buildDisabled);
   const idleTitle = useAppStore((s) => s.buildIdleTitle);
@@ -26,8 +30,16 @@ function BuildButton() {
       size="compact"
       iconed
       className={`rounded-r-none ${SEGMENT} ${NARROW} ${building ? "stop" : ""}`}
-      disabled={disabled || latex}
-      title={latex ? LATEX_DRAFT_NOTICE : building ? "Stop the build" : idleTitle}
+      disabled={disabled || latex || (autoBuild && !building)}
+      title={
+        latex
+          ? LATEX_DRAFT_NOTICE
+          : building
+            ? "Stop the build"
+            : autoBuild
+              ? "The PDF rebuilds as you type"
+              : idleTitle
+      }
       style={minWidth === null ? undefined : { minWidth }}
       onClick={toggleBuild}
     >

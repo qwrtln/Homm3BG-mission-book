@@ -9,44 +9,13 @@ import type { Locator, Page } from "@playwright/test";
 import { withScenarioTitle } from "../../shared/build-plan.ts";
 import { withScenarioKind } from "../../shared/scenario-name.ts";
 import { editorText } from "../helpers/editor.ts";
-import { expect, openScenarioList, test } from "./fixtures.ts";
+import { engineCalls, expect, openScenarioList, test } from "./fixtures.ts";
 
 // config.ts's TEMPLATES. These two are the app's own constants, not book
 // content, and nothing in the DOM names them — a blank pick is the only way
 // to reach them, so a test that checks what a blank pick loads has to.
 const TEMPLATE_SCENARIO_PATH = "templates/default.typ";
 const TEMPLATE_CAMPAIGN_PATH = "templates/campaign.typ";
-
-// The smallest structurally valid PDF: one empty page, no fonts, no content
-// stream. It stands in for a scenario's published PDF below.
-const TINY_PDF = [
-  "%PDF-1.4",
-  "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",
-  "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj",
-  "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj",
-  "trailer<</Root 1 0 R>>",
-  "%%EOF",
-  "",
-].join("\n");
-
-/**
- * Answers the published-PDF CDN with a stand-in PDF.
- *
- * Picking a real entry starts prefetchScenario, which asks
- * raw.githubusercontent.com for that scenario's published PDF. That host is
- * outside installGithubStub's api.github.com interception, so without this a
- * pick reaches the real network. A 200 rather than a 404: Chromium reports a
- * failed resource load on the console, which would land in `errors` and say
- * nothing about the app.
- */
-async function stubPublishedPdf(page: Page): Promise<void> {
-  await page.route(
-    (url) => url.hostname === "raw.githubusercontent.com",
-    async (route) => {
-      await route.fulfill({ status: 200, contentType: "application/pdf", body: TINY_PDF });
-    },
-  );
-}
 
 /**
  * The dropdown's row titles, in the order drawn.
@@ -160,7 +129,6 @@ test("a search that finds nothing offers the blank templates, and one of them pi
 
 test("ArrowDown moves the highlight, Escape hides the list, Enter takes the highlighted row", async ({ app }) => {
   const { page, errors } = app;
-  await stubPublishedPdf(page);
   const search = page.locator("#search");
   const results = await openScenarioList(page);
   expect(await results.count(), "this needs at least two rows to move between").toBeGreaterThan(1);
@@ -202,7 +170,6 @@ test("clicking outside the combobox hides the list", async ({ app }) => {
 
 test("Open editor needs both a pick and a valid name, and says which is missing", async ({ app }) => {
   const { page, errors } = app;
-  await stubPublishedPdf(page);
   const go = page.locator("#go");
   const name = page.locator("#scenario-name");
 
@@ -248,7 +215,6 @@ test("Open editor needs both a pick and a valid name, and says which is missing"
 
 test("Open editor leaves the welcome screen and loads the picked scenario's source", async ({ app }) => {
   const { page, errors } = app;
-  await stubPublishedPdf(page);
 
   const results = await openScenarioList(page);
   const first = results.first();
@@ -419,7 +385,6 @@ test("Tab walks the start choice, search, the blank links, the name, the categor
 
 test("copying a scenario preselects its category, and a switch files the copy elsewhere", async ({ app }) => {
   const { page, errors } = app;
-  await stubPublishedPdf(page);
 
   const results = await openScenarioList(page);
   const clash = results.and(page.locator("[data-path^='clash/']")).first();
@@ -507,7 +472,7 @@ test("the category choice is dimmed until there is a pick", async ({ app }) => {
 // A copy is keyed by the typed name and game mode, not by the scenario it
 // copies. A second copy under the same name and game mode, from another
 // scenario, meets the first one's local draft: the app asks which one opens,
-// rather than opening the draft over the other scenario's published PDF.
+// rather than opening the draft in the other scenario's place.
 test.describe("a copy whose name already has a local draft", () => {
   const NAME = "Draft Clash";
   const DRAFT_KEY = "wasm-scenario-builder:draft:draft-scenarios/clash/draft_clash.typ";
@@ -520,7 +485,6 @@ test.describe("a copy whose name already has a local draft", () => {
    * @returns the picked scenario's path
    */
   async function copyOverDraft(page: Page): Promise<string> {
-    await stubPublishedPdf(page);
     await page.evaluate(([key, text]: [string, string]) => localStorage.setItem(key, text), [DRAFT_KEY, DRAFT_TEXT] as [
       string,
       string,
@@ -537,7 +501,7 @@ test.describe("a copy whose name already has a local draft", () => {
     return path as string;
   }
 
-  test("Replace opens a fresh copy of the picked scenario, with its published PDF", async ({ app }) => {
+  test("Replace opens a fresh copy of the picked scenario, and builds it", async ({ app }) => {
     const { page, errors } = app;
     const path = await copyOverDraft(page);
     await expect(page.locator("#confirm-ok")).toHaveText("Replace");
@@ -549,13 +513,13 @@ test.describe("a copy whose name already has a local draft", () => {
       .poll(() => editorText(page), { message: "the picked scenario never replaced the draft" })
       .toBe(expected);
     await expect(page.locator("#draft-note")).toBeHidden();
-    await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(1);
+    await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(3);
     expect(await page.evaluate((key) => localStorage.getItem(key), DRAFT_KEY)).not.toBe(DRAFT_TEXT);
 
     expect(errors, "the page reported errors while replacing a draft").toEqual([]);
   });
 
-  test("Keep opens the draft, without the picked scenario's published PDF", async ({ app }) => {
+  test("Keep opens the draft, and builds the draft", async ({ app }) => {
     const { page, errors } = app;
     await copyOverDraft(page);
     await expect(page.locator("#confirm-cancel")).toHaveText("Open my draft");
@@ -564,15 +528,20 @@ test.describe("a copy whose name already has a local draft", () => {
 
     await expect.poll(() => editorText(page), { message: "the draft never reached the editor" }).toBe(DRAFT_TEXT);
     await expect(page.locator("#draft-note")).toBeVisible();
-    await expect(page.locator("#status-text")).toHaveText(/^Ready\./);
-    await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(0);
+    await expect(page.locator("#status-text")).toHaveText(/^Built /);
+    await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(3);
+    const sent = (await engineCalls(page)).filter((call) => call.method === "Worker.compile");
+    const request = sent[0].args[0] as StubCompileOptions;
+    expect(
+      request.files.map((file) => file.content),
+      "the build did not take the draft",
+    ).toContain(DRAFT_TEXT);
 
     expect(errors, "the page reported errors while keeping a draft").toEqual([]);
   });
 
   test("an untouched draft opens the copy without asking", async ({ app }) => {
     const { page, errors } = app;
-    await stubPublishedPdf(page);
     const results = await openScenarioList(page);
     const clash = results.and(page.locator("[data-path^='clash/']")).first();
     const path = (await clash.getAttribute("data-path")) as string;

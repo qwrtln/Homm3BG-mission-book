@@ -13,7 +13,7 @@ import { resolve } from "node:path";
 import type { Page } from "@playwright/test";
 import { appendToEditorLine, editorBox, focusEditor, markedLines } from "../helpers/editor.ts";
 import { EMPTY_PDF_TEXT, expect, test } from "./fixtures.ts";
-import { appErrors, enterWorkspace, failCompiles } from "./workspace.ts";
+import { enterWorkspace, failCompiles, holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
 const THEME_KEY = "wasm-scenario-builder:theme";
 const CAPTURE = process.env.CAPTURE_WORKSPACE;
@@ -60,11 +60,7 @@ const STATES: Record<string, State> = {
     await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
   },
   loading: async (page) => {
-    // A compile that never answers keeps the pane on its loading state.
-    await page.evaluate(() => {
-      globalThis.__stubCompileHold = new Promise(() => {});
-    });
-    await page.locator("#build").click();
+    // The opening build is held, which keeps the pane on its loading state.
     await expect(page.locator(".empty-pdf.loading")).toBeVisible();
   },
   default: buildPdf,
@@ -174,7 +170,10 @@ for (const [name, reach] of Object.entries(STATES)) {
         await page.reload();
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
-        await enterWorkspace(page);
+        // Two states have no PDF yet, so the opening build must not finish.
+        const release = name === "empty" || name === "loading" ? await holdCompiles(page) : null;
+        await enterWorkspace(page, { wait: release === null });
+        if (release && name === "empty") await stopOpeningBuild(page, release);
         await reach(page);
         await assertContract(page, size.width);
 
@@ -182,8 +181,8 @@ for (const [name, reach] of Object.entries(STATES)) {
           mkdirSync(SCREENS, { recursive: true });
           await page.screenshot({ path: resolve(SCREENS, `${name}-${theme}-${size.width}.png`) });
         }
-        // A held compile ends with the page; the blocked prefetch is the one expected error.
-        expect(appErrors(errors), "the page reported errors").toEqual([]);
+        // A held compile ends with the page.
+        expect(errors, "the page reported errors").toEqual([]);
       });
     }
   }

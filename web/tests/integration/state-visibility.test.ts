@@ -4,59 +4,24 @@
 
 import type { Page } from "@playwright/test";
 import { editorBox } from "../helpers/editor.ts";
-import { expect, OPENED_STATUS, openScenarioList, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, expect, openScenarioList, test } from "./fixtures.ts";
+import { compileBlankPages, holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
 const SCENARIO_NAME = "tier two probe";
 const STALE = "Source changed since last build. Press Ctrl+Enter to rebuild.";
 
-// A one-page PDF pdf.js can draw with no fonts: the stand-in published PDF.
-const TINY_PDF = [
-  "%PDF-1.4",
-  "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",
-  "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj",
-  "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj",
-  "trailer<</Root 1 0 R>>",
-  "%%EOF",
-  "",
-].join("\n");
-
-// A two-page PDF: the published PDF's feedback page, which showPdf drops.
-const TWO_PAGE_PDF = [
-  "%PDF-1.4",
-  "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",
-  "2 0 obj<</Type/Pages/Kids[3 0 R 4 0 R]/Count 2>>endobj",
-  "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj",
-  "4 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj",
-  "trailer<</Root 1 0 R>>",
-  "%%EOF",
-  "",
-].join("\n");
-
-/**
- * Answers the published-PDF CDN: with TINY_PDF, or with a 404 so the pick
- * opens with no PDF shown. Either way the real network is never reached.
- */
-async function stubPublishedPdf(page: Page, published: boolean): Promise<void> {
-  await page.route(
-    (url) => url.hostname === "raw.githubusercontent.com",
-    (route) =>
-      published
-        ? route.fulfill({ status: 200, contentType: "application/pdf", body: TINY_PDF })
-        : route.fulfill({ status: 404, body: "" }),
-  );
-}
-
 /**
  * Picks the first offered scenario, names it, and opens the editor.
+ *
+ * @param status what the status bar says once the opening build ends
  */
-async function openFirstScenario(page: Page): Promise<void> {
+async function openFirstScenario(page: Page, status: RegExp = BUILT_STATUS): Promise<void> {
   const results = await openScenarioList(page);
   await results.first().click();
   await page.locator("#scenario-name").fill(SCENARIO_NAME);
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
-  // A published PDF is the original's, so the renamed pick says so instead.
-  await expect(page.locator("#status-text")).toHaveText(OPENED_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(status);
 }
 
 /**
@@ -69,13 +34,8 @@ async function editOnce(page: Page): Promise<void> {
 
 test("an edit after a build flags the PDF stale, and the next build clears it", async ({ app }) => {
   const { page } = app;
-  await stubPublishedPdf(page, false);
   await openFirstScenario(page);
-  await expect(page.locator("#pdf-empty")).toBeVisible();
-
   const status = page.locator("#status-text");
-  await page.locator("#build").click();
-  await expect(status).toHaveText(/^Built /);
 
   await editOnce(page);
   await expect(status).toHaveText(STALE);
@@ -86,68 +46,19 @@ test("an edit after a build flags the PDF stale, and the next build clears it", 
   await expect(status).toHaveText(/^Built /);
 });
 
-test("an edit after the published PDF shows flags it stale", async ({ app }) => {
+test("a renamed pick's build downloads under the new name", async ({ app }) => {
   const { page } = app;
-  await stubPublishedPdf(page, true);
   await openFirstScenario(page);
-  await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(1);
 
-  await editOnce(page);
-  await expect(page.locator("#status-text")).toHaveText(STALE);
-});
-
-test("a renamed pick says the published PDF is the original's, and Download names it so", async ({ app }) => {
-  const { page } = app;
-  const requested: string[] = [];
-  page.on("request", (request) => {
-    const url = new URL(request.url());
-    if (url.hostname === "raw.githubusercontent.com") requested.push(url.pathname);
-  });
-  await stubPublishedPdf(page, true);
-  const results = await openScenarioList(page);
-  const title = ((await results.first().textContent()) as string).trim();
-  await results.first().click();
-  await page.locator("#scenario-name").fill(SCENARIO_NAME);
-  await page.locator("#go").click();
-  await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(1);
-
-  // The editor holds the renamed copy; the PDF still shows the original.
-  await expect(page.locator("#status-text")).toHaveText(
-    `Published PDF of ${title}. Press Build PDF or Ctrl+Enter to see your changes.`,
-  );
-
-  const published = requested.find((pathname) => pathname.endsWith(".pdf"));
-  expect(published, "the pick fetched a published PDF").toBeTruthy();
   await page.locator("#download").click();
   const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#download-pdf").click()]);
-  const stem = download.suggestedFilename().replace(/\.pdf$/, "");
-  expect(stem).not.toBe("tier_two_probe");
-  // The CDN names the file after the scenario, plus a language suffix.
-  expect(String(published).split("/").pop()).toMatch(new RegExp(`^${stem}_[a-z]+\\.pdf$`));
+  expect(download.suggestedFilename()).toBe("tier_two_probe.pdf");
 });
 
 test("Download → PNG saves one PNG, not a zip, for a one-page PDF", async ({ app }) => {
   const { page, errors } = app;
-  await stubPublishedPdf(page, true);
-  await openFirstScenario(page);
-  await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(1);
-
-  await page.locator("#download").click();
-  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#download-png").click()]);
-  expect(download.suggestedFilename()).toMatch(/_1\.png$/);
-  expect(download.suggestedFilename()).not.toMatch(/\.zip$/);
-
-  expect(errors, "the page reported errors around the PNG export").toEqual([]);
-});
-
-test("Download → PNG drops a published PDF's feedback page too", async ({ app }) => {
-  const { page, errors } = app;
-  await page.route(
-    (url) => url.hostname === "raw.githubusercontent.com",
-    (route) => route.fulfill({ status: 200, contentType: "application/pdf", body: TWO_PAGE_PDF }),
-  );
-  await openFirstScenario(page);
-  // The published PDF has two pages; the pane drops the feedback page.
+  await compileBlankPages(page, 1);
+  await openFirstScenario(page, /^Built 1 page/);
   await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(1);
 
   await page.locator("#download").click();
@@ -160,15 +71,16 @@ test("Download → PNG drops a published PDF's feedback page too", async ({ app 
 
 test("an edit with no PDF shown says nothing about staleness", async ({ app }) => {
   const { page } = app;
+  const release = await holdCompiles(page);
   await page.locator("#scratch-clash").click();
   await page.locator("#scenario-name").fill(SCENARIO_NAME);
   await page.locator("#go").click();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await stopOpeningBuild(page, release);
   await expect(page.locator("#pdf-empty")).toBeVisible();
 
   await editOnce(page);
   await expect(editorBox(page)).toContainText("x");
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText("Build stopped.");
 });
 
 for (const theme of ["light", "dark"]) {

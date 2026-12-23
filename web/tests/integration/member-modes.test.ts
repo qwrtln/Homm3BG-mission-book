@@ -9,7 +9,7 @@ import type { Page } from "@playwright/test";
 import { UPSTREAM_OWNER, UPSTREAM_REPO } from "../../shared/github-contrib.ts";
 import { categoryOfPath } from "../../shared/scenario-name.ts";
 import { editorBox } from "../helpers/editor.ts";
-import { expect, type GithubRoute, openCreate, openScenarioList, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, expect, type GithubRoute, openCreate, openScenarioList, test } from "./fixtures.ts";
 
 interface RecordedRequest {
   method: string;
@@ -272,7 +272,7 @@ test.describe("editing in place", () => {
 
       await expect(page.locator("#workspace")).toBeVisible();
       await expect(page.locator("#edit-branch-prompt")).toBeHidden();
-      await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+      await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 
       const seen = recordGithubRequests(page);
       await page.locator("#github-save").click();
@@ -290,7 +290,7 @@ test.describe("editing in place", () => {
       const path = await pickFirstScenario(page);
       await page.locator("#go").click();
       await expect(page.locator("#workspace")).toBeVisible();
-      await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+      await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 
       const category = page.locator("#scenario-category");
       await expect(category).toBeDisabled();

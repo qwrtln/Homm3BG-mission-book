@@ -40,9 +40,13 @@ If you'd rather not install these tools, use the [**container**](#3-container) i
 
      - [**git**](https://git-scm.com/) to commit files to the repository and provide command line environment.
 
-     - [**uv**](https://docs.astral.sh/uv/getting-started/installation/) - it runs the Python scripts that make PDF files smaller.
+     - [**uv**](https://docs.astral.sh/uv/getting-started/installation/) - it runs the Python scripts that make PDF files smaller, recolor maps and highlight changes. Run `winget install --id astral-sh.uv` in PowerShell.
 
-     - [**ImageMagick**](https://imagemagick.org/script/download.php#windows) - a tool for processing images.
+     - [**ImageMagick**](https://imagemagick.org/script/download.php#windows) - a tool for processing images. The script that compares pages uses it.
+
+     - [**Poppler**](https://github.com/oschwartz10612/poppler-windows) - it turns PDF pages into images, for screenshots and comparisons. Run `winget install --id oschwartz10612.Poppler` in PowerShell.
+
+    Close git bash and open it again after installing, so that it finds the new programs.
 
     To work on **translations**, download and install the following:
 

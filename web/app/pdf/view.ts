@@ -6,20 +6,32 @@
 import { flushSync } from "react-dom";
 import { isLatexDraft } from "../../shared/build-plan.ts";
 import { mapLine } from "../../shared/line-diff.ts";
-import type { PageRect } from "../../shared/page-diff.ts";
+import { changedRects, type PageRect } from "../../shared/page-diff.ts";
 import { sourceLine, type TextRun } from "../../shared/page-match.ts";
-import { anchorScrollTop, scrollAnchor, ZOOM_STEPS, zoomStep } from "../../shared/pdf-viewport.ts";
+import {
+  anchorScrollTop,
+  drawOrder,
+  easeInOutCubic,
+  type PdfAnchor,
+  revealScrollTop,
+  scrollAnchor,
+  stackPages,
+  ZOOM_STEPS,
+  zoomStep,
+} from "../../shared/pdf-viewport.ts";
 import { buildKeyLabel, LATEX_DRAFT_NOTICE } from "../modules/dom.ts";
 import { getEditor, requireEditor } from "../modules/editor-api.ts";
 import { type BuildErrorState, type PdfPaneContent, store, type WorkspaceState } from "../store.ts";
 import { pageText } from "./page-text.ts";
-import { drawPages, markChanges, PAGE_MARGIN, type PageSize, pageBoxes } from "./pages.ts";
-import { openDocument, type PdfDocument, type PdfLoadingTask } from "./pdfjs.ts";
+import { layOutPages, markChanges, PAGE_MARGIN, type PageSize, pageBoxes, type Sheet } from "./pages.ts";
+import { dropPaneWorker, openDocument, type PdfDocument, type PdfLoadingTask } from "./pdfjs.ts";
 
 export { renderPngPages } from "./pages.ts";
 
 /** How long a pane resize must settle before the pages redraw, in ms. */
 const RESIZE_SETTLE_MS = 150;
+/** How long the scroll to a change takes. */
+const SCROLL_MS = 300;
 
 /** The pane's two elements: the scrolling body, and the host the drawn pages go into. */
 interface PaneElements {
@@ -33,19 +45,20 @@ let pane: PaneElements | null = null;
  * The document the pane shows, or is about to show, with the task that
  * loaded it: destroying the task is what frees the document, and the number
  * of its pages the pane draws. The text of each page a double-click has read
- * goes with it. Null for a placeholder.
+ * goes with it.
  */
-let shown: {
+interface ShownDocument {
   task: PdfLoadingTask;
   doc: PdfDocument;
   pageCount: number;
   /** The source and scenario the document was built from, for the double-click. */
   source: string;
   path: string | null;
-  /** false for the published PDF, which was not built from this source */
-  jumps: boolean;
   text: Map<number, Promise<TextRun[]>>;
-} | null = null;
+}
+
+/** Null for a placeholder. */
+let shown: ShownDocument | null = null;
 
 /** The pane width the shown pages were fitted to; 0 when drawn while hidden. */
 let drawnWidth = 0;
@@ -126,13 +139,13 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
 
 /**
  * A double-click on a page moves the editor to the source line that holds the
- * words under the pointer and flashes it. Silent when the shown PDF was not
- * built here, is not the open scenario's, or the words are in no line.
+ * words under the pointer and flashes it. Silent when the shown PDF is not the
+ * open scenario's, or the words are in no line.
  */
 async function jumpFromPage(event: MouseEvent): Promise<void> {
   const current = shown;
   const target = event.target;
-  if (!current?.jumps || !(target instanceof HTMLElement) || !target.classList.contains("pdf-page")) return;
+  if (!current || !(target instanceof HTMLElement) || !target.classList.contains("pdf-page")) return;
   // The document's own source and path, not the store's: a newer build sets
   // those before its document replaces this one.
   const { source, path } = current;
@@ -148,14 +161,8 @@ async function jumpFromPage(event: MouseEvent): Promise<void> {
   };
   let built: number | null;
   try {
-    let text = current.text.get(index + 1);
-    if (!text) {
-      text = pageText(current.doc, index + 1);
-      current.text.set(index + 1, text);
-    }
-    built = sourceLine(source, await text, point);
+    built = sourceLine(source, await readText(current, index + 1), point);
   } catch (error) {
-    current.text.delete(index + 1);
     console.warn("The page's text could not be read:", error);
     return;
   }
@@ -172,6 +179,17 @@ async function jumpFromPage(event: MouseEvent): Promise<void> {
   const box = editorPane.getBoundingClientRect();
   const visible = box.top >= 0 && box.left >= 0 && box.bottom <= window.innerHeight && box.right <= window.innerWidth;
   if (!visible) editorPane.scrollIntoView({ block: "nearest" });
+}
+
+/** One page's text, read once per document. A failed read is tried again by the next call. */
+function readText(document: ShownDocument, number: number): Promise<TextRun[]> {
+  let text = document.text.get(number);
+  if (!text) {
+    text = pageText(document.doc, number);
+    document.text.set(number, text);
+    text.catch(() => document.text.delete(number));
+  }
+  return text;
 }
 
 /** Drops the shown document and whatever render or load is in flight. */
@@ -205,7 +223,6 @@ export function clearPdf(): void {
     pdfSource: null,
     pdfUploads: null,
     pdfPath: null,
-    pdfDropsLastPage: false,
     downloadDisabled: true,
     buildError: null,
   });
@@ -215,8 +232,7 @@ export function clearPdf(): void {
 
 /**
  * What the shown PDF was built from, as submitBlockers takes it: the text
- * and the uploads of an in-app build. Null when no PDF is shown, or when the
- * shown one is the published PDF, which proves nothing about this copy.
+ * and the uploads of its build. Null when no PDF is shown.
  */
 export function builtFingerprint(): { text: string; uploads: string } | null {
   // An empty text or an empty uploads signature (no uploads) is still set.
@@ -236,45 +252,43 @@ export function jumpToLine(line: number): void {
 }
 
 /**
- * Shows a PDF in the pane. The pages it replaces stay on screen until the
- * new ones are drawn, and the new ones open where the reader was: the same
- * page, the same spot on it, the same zoom.
+ * Shows a PDF in the pane. Each page it replaces stays on screen until the
+ * new one is drawn, and the new ones open where the reader was: the same
+ * page, the same spot on it, the same zoom. When something changed and none of
+ * it is in view, they scroll to the nearest change and mark it on arrival.
  *
- * Resolves once the pages are drawn. Never rejects: a PDF that cannot be
+ * Resolves once the pages in view are drawn; the others follow. Never rejects: a PDF that cannot be
  * drawn leaves a message in the pane, and Download still offers its bytes.
  *
  * @param blob PDF bytes, tagged application/pdf
  * @param source the editor source the PDF stands for; an edit away from it
  *   makes the PDF stale
- * @param options dropLastPage leaves the last page undrawn and uncounted,
- *   never the only one: the published PDF ends on a feedback page an
- *   in-browser build does not make. path is the scenario the PDF shows, which
- *   names the download; it defaults to the one in the editor. changes are the
- *   places, by 1-based page, to mark briefly once the pages are drawn. uploads
- *   is the uploadsSignature an in-app build compiled with; a published PDF
- *   has none, and no double-click jump
+ * @param options path is the scenario the PDF shows, which names the download;
+ *   it defaults to the one in the editor. uploads is the uploadsSignature the
+ *   build compiled with. before is the last build's text: what changed since is
+ *   marked briefly, from the moment the pages show. onText takes this
+ *   document's text, which is the next build's before
  */
 export async function showPdf(
   blob: Blob,
   source: string,
   {
-    dropLastPage = false,
     path = store.getState().chosenPath,
-    changes,
     uploads,
+    before,
+    onText,
   }: {
-    dropLastPage?: boolean;
     path?: string | null;
-    changes?: Map<number, PageRect[]>;
-    uploads?: string;
-  } = {},
+    uploads: string;
+    before?: TextRun[][];
+    onText?: (text: TextRun[][]) => void;
+  },
 ): Promise<void> {
   store.setState({
     lastPdf: blob,
     pdfSource: source,
-    pdfUploads: uploads ?? null,
+    pdfUploads: uploads,
     pdfPath: path,
-    pdfDropsLastPage: dropLastPage,
     downloadDisabled: false,
   });
   loadTicket += 1;
@@ -290,28 +304,129 @@ export async function showPdf(
     }
     // The old pages are already drawn, so the old document can go now.
     shown?.task.destroy();
-    const pageCount = dropLastPage ? Math.max(doc.numPages - 1, 1) : doc.numPages;
-    shown = { task, doc, pageCount, source, path, jumps: uploads !== undefined, text: new Map() };
-    const drawn = await renderPages();
-    if (drawn && changes) markChanges(requirePane().pages, drawnSizes, changes);
+    shown = { task, doc, pageCount: doc.numPages, source, path, text: new Map() };
+    const current = shown;
+    const text = documentText(current).then((read) => {
+      onText?.(read);
+      return read;
+    });
+    // The marks are a courtesy: without the text there are none.
+    text.catch((error) => {
+      if (shown === current) console.warn("The pages' text could not be read:", error);
+    });
+    const changes = before && text.then((read) => findChanges(current, before, read)).catch(() => null);
+    const { rest, onScreen, scrolled } = await renderPages(changes);
+    rest.catch((error) => showDrawFailure(ticket, error));
+    const found = await changes;
+    if (!onScreen || !found || shown !== current) return;
+    scrolled.then(() => {
+      if (shown !== current) return;
+      markChanges(requirePane().pages, drawnSizes, found.marks);
+      // Changed glyphs follow, as soon as their places are read.
+      found.placed?.then(
+        (marks) => shown === current && markChanges(requirePane().pages, drawnSizes, marks),
+        () => {},
+      );
+    });
   } catch (error) {
     // A task that never became the shown document has nothing else to free it.
     if (task && shown?.task !== task) task.destroy();
-    if (ticket !== loadTicket) return;
-    console.warn("The PDF could not be drawn:", error);
-    showPdfMessage("This PDF cannot be shown here. Download it to read it.");
+    showDrawFailure(ticket, error);
   }
 }
 
+/** Says that a document cannot be drawn, unless a newer one has come. */
+function showDrawFailure(ticket: number, error: unknown): void {
+  if (ticket !== loadTicket) return;
+  console.warn("The PDF could not be drawn:", error);
+  showPdfMessage("This PDF cannot be shown here. Download it to read it.");
+  // The fault may be the worker's, and nothing shown needs it now.
+  dropPaneWorker();
+}
+
+/** Every page's text, with the glyphs unplaced: quick enough to read while the first pages are drawn. */
+function documentText({ doc, pageCount }: ShownDocument): Promise<TextRun[][]> {
+  return Promise.all(Array.from({ length: pageCount }, (_, index) => pageText(doc, index + 1, { places: false })));
+}
+
+/** What changed on the pages since the last build, as boxes in PDF points by 1-based page. */
+interface Changes {
+  marks: Map<number, PageRect[]>;
+  /** The same with the changed glyphs, when those take longer to find. */
+  placed?: Promise<Map<number, PageRect[]>>;
+}
+
+/** Finds the changes: the words at once. Glyphs come later, unless nothing else changed and theirs are the only marks. */
+async function findChanges(document: ShownDocument, before: TextRun[][], text: TextRun[][]): Promise<Changes> {
+  const { marks, unplaced } = changedRects(before, text);
+  if (!unplaced.size) return { marks };
+  const placed = Promise.all(
+    text.map((runs, index) => (unplaced.has(index + 1) ? readText(document, index + 1) : runs)),
+  ).then((runs) => changedRects(before, runs).marks);
+  if (!marks.size) return { marks: await placed };
+  placed.catch(() => {}); // the words are marked all the same
+  return { marks, placed };
+}
+
+/** The reader's place on the pages in the pane, and the pane's middle as a share of the pages' width. */
+function readerPlace(): { anchor: PdfAnchor; across: number } {
+  const { body, pages } = requirePane();
+  return {
+    anchor: scrollAnchor(pageBoxes(pages), body.scrollTop),
+    across: body.scrollWidth > 0 ? (body.scrollLeft + body.clientWidth / 2) / body.scrollWidth : 0.5,
+  };
+}
+
 /**
- * Draws the shown document's pages at the current zoom into fresh
- * canvases, then swaps them in at once and scrolls back to the reader's
- * place. Dropped unfinished when a newer render starts.
- *
- * @returns whether these pages are the ones on screen
+ * Scrolls the pane to `top`, easing in and out. Stops where it is when the
+ * reader takes over or a newer render starts; jumps for reduced motion.
  */
-async function renderPages(): Promise<boolean> {
-  if (!shown) return false;
+function scrollEased(body: HTMLElement, top: number, ticket: number): Promise<void> {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    body.scrollTop = top;
+    return Promise.resolve();
+  }
+  const from = body.scrollTop;
+  const by = Math.min(top, body.scrollHeight - body.clientHeight) - from;
+  const taken = new AbortController();
+  for (const type of ["wheel", "pointerdown", "touchstart", "keydown"]) {
+    body.addEventListener(type, () => taken.abort(), { signal: taken.signal, passive: true });
+  }
+  return new Promise((resolve) => {
+    let start: number | null = null;
+    const step = (now: number) => {
+      start ??= now;
+      const t = Math.min((now - start) / SCROLL_MS, 1);
+      if (!taken.signal.aborted && ticket === renderTicket) {
+        body.scrollTop = from + by * easeInOutCubic(t);
+        if (t < 1) {
+          requestAnimationFrame(step);
+          return;
+        }
+      }
+      taken.abort();
+      resolve();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/**
+ * Draws the shown document's pages at the current zoom into fresh canvases:
+ * first the pages in view, which then go on screen at the reader's place, then
+ * the others one by one. With changes to show and none in view, the reader's
+ * place scrolls to the nearest one. Until its turn a page shows what it showed before,
+ * or a blank sheet. Dropped unfinished when a newer render starts.
+ *
+ * @param changes holds the pages back until it settles: the marks show together with them
+ * @returns once the pages in view are on screen, or onScreen false when dropped; scrolled settles when the
+ *   reader's place is the last, and rest after the last page
+ */
+async function renderPages(
+  changes?: Promise<Changes | null>,
+): Promise<{ onScreen: boolean; scrolled: Promise<void>; rest: Promise<void> }> {
+  const dropped = { onScreen: false, scrolled: Promise.resolve(), rest: Promise.resolve() };
+  if (!shown) return dropped;
   const { doc, pageCount } = shown;
   const { body, pages: host } = requirePane();
   renderTicket += 1;
@@ -320,37 +435,103 @@ async function renderPages(): Promise<boolean> {
   const paneWidth = body.clientWidth;
   const fitWidth = Math.max(paneWidth - 2 * PAGE_MARGIN, 100);
 
-  let drawn: Awaited<ReturnType<typeof drawPages>>;
+  /** Whether the page was drawn and this is still the newest render. */
+  const draw = async (sheet: Sheet): Promise<boolean> => {
+    if (ticket !== renderTicket) return false;
+    try {
+      await sheet.draw();
+    } catch (error) {
+      if (ticket === renderTicket) throw error; // else the document went while drawing
+    }
+    return ticket === renderTicket;
+  };
+
+  let sheets: Sheet[];
   try {
-    drawn = await drawPages(doc, pageCount, fitWidth, store.getState().pdfZoom, () => ticket === renderTicket);
+    sheets = await layOutPages(doc, pageCount, fitWidth, store.getState().pdfZoom);
   } catch (error) {
-    if (ticket !== renderTicket) return false; // the document went while drawing
+    if (ticket !== renderTicket) return dropped;
     throw error;
   }
-  if (drawn === null) return false;
+  if (ticket !== renderTicket) return dropped;
+
+  const boxes = stackPages(
+    sheets.map((sheet) => sheet.height),
+    PAGE_MARGIN,
+  );
+  const drawn = new Set<number>();
+  /** Draws the pages in view at a scroll position that are not drawn yet. */
+  const drawView = async (scrollTop: number): Promise<boolean> => {
+    const { order, inView } = drawOrder(boxes, scrollTop, body.clientHeight);
+    for (const index of order.slice(0, inView)) {
+      if (drawn.has(index)) continue;
+      if (!(await draw(sheets[index]))) return false;
+      drawn.add(index);
+    }
+    return true;
+  };
+  const readerTop = () => anchorScrollTop(boxes, readerPlace().anchor);
+  if (!(await drawView(readerTop()))) return dropped;
+
+  const marks = (await changes)?.marks;
+  if (ticket !== renderTicket) return dropped;
+  const places = [...(marks ?? [])].flatMap(([number, rects]) => {
+    const { top, height } = boxes[number - 1];
+    const ratio = height / sheets[number - 1].size.height;
+    return rects.map((rect) => ({ top: top + rect.top * ratio, height: rect.height * ratio }));
+  });
+  /** Where to scroll for the changes; null keeps the reader's place. */
+  const reveal = () => (paneWidth > 0 ? revealScrollTop(places, readerTop(), body.clientHeight) : null);
+  const target = reveal();
+  if (target !== null && !(await drawView(target))) return dropped;
 
   // Read the place only now: the reader may have scrolled while this drew.
-  const old = host.querySelector(".pdf-pages");
-  const anchor = old instanceof HTMLElement ? scrollAnchor(pageBoxes(old), body.scrollTop) : { page: 0, offset: 0 };
-  const across = body.scrollWidth > 0 ? (body.scrollLeft + body.clientWidth / 2) / body.scrollWidth : 0.5;
+  const { anchor, across } = readerPlace();
+  const moveTo = reveal();
+  const old = [...host.querySelectorAll<HTMLCanvasElement>(".pdf-page")];
+  const { order } = drawOrder(boxes, moveTo ?? readerTop(), body.clientHeight);
+  const later = order.filter((index) => !drawn.has(index));
+  const container = document.createElement("div");
+  container.className = "pdf-pages";
+  const standIns = new Map<number, HTMLCanvasElement>();
+  for (const index of later) {
+    const standIn = old[index];
+    if (!standIn) continue;
+    standIn.style.width = `${sheets[index].width}px`;
+    standIn.style.height = `${sheets[index].height}px`;
+    standIns.set(index, standIn);
+  }
+  container.append(...sheets.map((sheet, index) => standIns.get(index) ?? sheet.canvas));
   // The placeholder leaves the pane before the pages are measured.
   commit({ pdfPane: { kind: "pages" }, pdfPageCount: pageCount });
-  host.replaceChildren(drawn.container);
+  host.replaceChildren(container);
   drawnWidth = paneWidth;
-  drawnSizes = drawn.sizes;
-  body.scrollTop = anchorScrollTop(pageBoxes(drawn.container), anchor);
+  drawnSizes = sheets.map((sheet) => sheet.size);
+  body.scrollTop = anchorScrollTop(pageBoxes(container), anchor);
   body.scrollLeft = across * body.scrollWidth - body.clientWidth / 2;
-  return true;
+
+  const scrolled = moveTo === null ? Promise.resolve() : scrollEased(body, moveTo, ticket);
+
+  const drawRest = async () => {
+    await scrolled; // drawing would make the scroll stutter
+    for (const index of later) {
+      if (!(await draw(sheets[index]))) return;
+      standIns.get(index)?.replaceWith(sheets[index].canvas);
+    }
+  };
+  return { onScreen: true, scrolled, rest: drawRest() };
 }
 
 /** Redraws the shown pages, if any, keeping the reader's place. */
 function redraw(): void {
   if (!shown) return;
   const ticket = loadTicket;
-  renderPages().catch((error) => {
-    if (ticket !== loadTicket) return;
-    console.warn("The PDF could not be redrawn:", error);
-  });
+  renderPages()
+    .then(({ rest }) => rest)
+    .catch((error) => {
+      if (ticket !== loadTicket) return;
+      console.warn("The PDF could not be redrawn:", error);
+    });
 }
 
 /** @param value share of the fit-to-width size */

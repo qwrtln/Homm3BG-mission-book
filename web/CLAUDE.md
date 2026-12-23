@@ -15,9 +15,19 @@ and the styling is Tailwind; see `web/app/CLAUDE.md`. All source is TypeScript.
   builds with (`run.sh`), or a scenario can lay out differently.
 - `app/engine/typst-worker.ts` runs the compiler in a module worker.
   `app/modules/engine.ts` is the page's side: `ensureEngine()`, `compile()`,
-  and `restartEngine()`, the only way to stop a compile.
+  `warmCompiler()`, and `restartEngine()`, the only way to stop a compile. The
+  worker handles its messages strictly one after the other.
+- Every shown PDF is an in-app build; the app downloads no published PDF.
+  Opening a Typst scenario starts one (`buildOpened()` in
+  `modules/workspace.ts`), and picking one in the welcome screen compiles the
+  repository's copy and throws it away, to fill the caches.
 - The worker fetches the book's files from `../repo/` when the compiler asks
   for them. The editor text and the uploads shadow files of the same path.
+- Typst has no opacity for pictures, and the book's SVG stand-in is encoded
+  anew on every build. The worker makes faded PNGs itself, in memory, for what
+  the scenario fades (`shared/faded.ts`), maps them under `/cache/faded/` and
+  names them in the `faded` input. `picture()` in `lib/book.typ` uses those;
+  without the input it fades with the SVG, as every other build does.
 - A build compiles `main.typ` or `draft-scenarios/drafts.typ` with the
   `scenario` input, as `tools/build.sh -s` does (`planBuild()` in
   `shared/build-plan.ts`).
@@ -243,6 +253,13 @@ never shows a PDF never fetches it. The worker comes from
 `pdfjs-dist/build/pdf.worker.min.mjs?url` (a Vite asset).
 
 - A `PDFDocumentProxy` has no `destroy()`. Destroy the loading task instead.
+- The pane's documents share one pdf.js worker (`warmPdfJs()`): starting one takes
+  longer than drawing a page. The PNG export has its own, so it does not hold up a build.
+- `renderPages()` in `pdf/view.ts` draws the pages in view first. The text
+  for the change marks is read meanwhile, and marks and pages show together.
+  When no change is in view, it scrolls to the nearest one first
+  (`scrollEased()`), and the marks show on arrival.
+  Never put other work between the compile and that moment: the reader waits for it.
 - Fonts, CMaps and WASM decoders are not shipped. Typst embeds its fonts, so
   the book's PDFs do not need them.
 

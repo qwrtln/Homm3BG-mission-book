@@ -9,7 +9,8 @@ import type { Locator, Page } from "@playwright/test";
 import { UPSTREAM_OWNER, UPSTREAM_REPO } from "../../shared/github-contrib.ts";
 import { CHECKLIST_ITEMS, pullRequestBody } from "../../shared/submit-checklist.ts";
 import { editorBox } from "../helpers/editor.ts";
-import { engineCalls, expect, type GithubRoute, openScenarioList, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, engineCalls, expect, type GithubRoute, openScenarioList, test } from "./fixtures.ts";
+import { holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
 interface RecordedRequest {
   method: string;
@@ -97,15 +98,25 @@ function createdPulls(seen: RecordedRequest[]): { title: string; body: string }[
   return seen.filter((r) => r.method === "POST" && r.url.endsWith("/pulls")).map((r) => JSON.parse(r.body ?? "{}"));
 }
 
-/**
- * Opens a blank Clash scenario: a template pick, so no published PDF is shown.
- */
-async function openBlankClash(page: Page): Promise<void> {
+/** Picks the blank Clash template, names it and presses "Let's go!". */
+async function pickBlankClash(page: Page): Promise<void> {
   await page.locator("#scratch-clash").click();
   await page.locator("#scenario-name").fill("Checklist Probe");
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+}
+
+/** Opens a blank Clash scenario and waits for the build opening starts. */
+async function openBlankClash(page: Page): Promise<void> {
+  await pickBlankClash(page);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
+}
+
+/** Opens a blank Clash scenario whose opening build is stopped, so no PDF exists. */
+async function openUnbuiltClash(page: Page): Promise<void> {
+  const release = await holdCompiles(page);
+  await pickBlankClash(page);
+  await stopOpeningBuild(page, release);
 }
 
 async function save(page: Page): Promise<void> {
@@ -162,7 +173,7 @@ test.describe("a contributor opening a new scenario's pull request", () => {
   test("saved but never built: the build condition is listed and the checklist cannot be ticked", async ({ app }) => {
     const { page } = app;
     await signInAs(page);
-    await openBlankClash(page);
+    await openUnbuiltClash(page);
     await save(page);
 
     await openDialog(page);
@@ -223,7 +234,7 @@ test.describe("a contributor opening a new scenario's pull request", () => {
   test("a build running when the dialog opens is re-checked when it ends", async ({ app }) => {
     const { page } = app;
     await signInAs(page);
-    await openBlankClash(page);
+    await openUnbuiltClash(page);
     await save(page);
     await page.evaluate(() => {
       globalThis.__stubCompileHold = new Promise<void>((resolve) => {
@@ -357,7 +368,7 @@ test.describe("a member opening a new scenario's pull request", () => {
   test("unbuilt: the dialog lists the build condition and the checklist cannot be ticked", async ({ app }) => {
     const { page } = app;
     await signInAs(page);
-    await openBlankClash(page);
+    await openUnbuiltClash(page);
     await save(page);
 
     await openDialog(page);
@@ -387,7 +398,7 @@ test.describe("a member editing a scenario in place", () => {
     await results.first().dispatchEvent("mousedown");
     await page.locator("#go").click();
     await expect(page.locator("#workspace")).toBeVisible();
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
     await save(page);
     await edit(page);
     const seen = recordGithubRequests(page);

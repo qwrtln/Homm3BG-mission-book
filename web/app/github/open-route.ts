@@ -1,6 +1,7 @@
 import { getToken } from "../../shared/github-auth.ts";
 import { parseRoute, slugToPath } from "../../shared/route.ts";
 import { latexPath } from "../../shared/scenario-name.ts";
+import { dropBuild } from "../modules/build.ts";
 import { syncCategoryControl } from "../modules/category.ts";
 import { markClean } from "../modules/dirty.ts";
 import { basenameNoExt, readyStatus } from "../modules/dom.ts";
@@ -12,7 +13,7 @@ import { loadRecord } from "../modules/local-store.ts";
 import { clearRoute, endRouteLoading, reflectRoute } from "../modules/route.ts";
 import { setStatus } from "../modules/status.ts";
 import { resetUploads, restoreUploads } from "../modules/uploads.ts";
-import { showWorkspace } from "../modules/workspace.ts";
+import { buildOpened, showWorkspace } from "../modules/workspace.ts";
 import { clearPdf } from "../pdf/view.ts";
 import { store } from "../store.ts";
 import { getGithubContext, ROUTE_KEY } from "./context.ts";
@@ -38,6 +39,7 @@ export async function reopenLocalDraft(path: string, title?: string): Promise<bo
   resetGithubSaveState();
   githubSaveState.edit = path.startsWith("draft-scenarios/") ? null : { startOver: false };
 
+  dropBuild();
   store.setState({ chosenPath: path });
   setScenarioTitle(title || basenameNoExt(path));
   syncCategoryControl();
@@ -50,6 +52,7 @@ export async function reopenLocalDraft(path: string, title?: string): Promise<bo
   clearPdf();
   markClean(null); // no clean copy here: the draft was never saved anywhere else
   setStatus(readyStatus());
+  buildOpened();
   return true;
 }
 

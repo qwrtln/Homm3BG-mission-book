@@ -22,8 +22,9 @@ export function PickerMain() {
   const pendingPath = useAppStore((s) => s.pendingPath);
   const pendingTitle = useAppStore((s) => s.pendingTitle);
   const chosenCategory = useAppStore((s) => s.chosenCategory);
-  const pickerBusy = useAppStore((s) => s.pickerBusy);
+  const pickerBusy = useAppStore((s) => s.pickerBusy || s.opening?.slow === true);
   const pickerError = useAppStore((s) => s.pickerError);
+  const openingEdit = useAppStore((s) => s.opening?.slow === true && s.opening.key === "edit:go");
   const [name, setName] = useState("");
 
   const editMode = pickerMode === "edit";
@@ -159,7 +160,15 @@ export function PickerMain() {
         </fieldset>
       </div>
       <div className="go-row">
-        <Button variant="primary" id="go" disabled={disabled} onClick={handleGoClick}>
+        <Button
+          variant="primary"
+          id="go"
+          iconed
+          aria-busy={openingEdit || undefined}
+          disabled={disabled}
+          onClick={handleGoClick}
+        >
+          {openingEdit && <span className="spinner" aria-hidden="true" />}
           Open editor
         </Button>
         <p className="go-hint text-small" id="go-hint" role="status">

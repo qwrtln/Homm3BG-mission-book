@@ -17,7 +17,7 @@ import {
   setEditorSelection,
   setEditorText,
 } from "../helpers/editor.ts";
-import { expect, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, expect, test } from "./fixtures.ts";
 
 const SCENARIO_NAME = "editor keys probe";
 
@@ -30,7 +30,7 @@ async function openWorkspace(page: Page): Promise<void> {
   await page.locator("#scenario-name").fill(SCENARIO_NAME);
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 }
 
 /**

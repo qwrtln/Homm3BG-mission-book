@@ -18,6 +18,7 @@ interface Word {
   page: number;
   baseline: number;
   rect: PageRect;
+  unplaced: boolean;
 }
 
 /** Every word of the pages; a word's width is its share of its run's. */
@@ -29,6 +30,7 @@ function wordsOf(pages: readonly TextRun[][]): Word[] {
         text: match[0],
         page: index + 1,
         baseline: run.y,
+        unplaced: run.unplaced ?? false,
         rect: {
           left: run.x + match.index * perChar,
           top: run.y - run.height,
@@ -44,18 +46,26 @@ function wordsOf(pages: readonly TextRun[][]): Word[] {
  * The places on the new pages whose words differ from the old ones, and, for
  * words removed, the word now in their place. Neighbours on one line share a box.
  *
- * @returns boxes by 1-based page
+ * @returns marks: boxes by 1-based page; unplaced: the pages with a changed glyph whose place was not read, which has no box
  */
-export function changedRects(before: readonly TextRun[][], after: readonly TextRun[][]): Map<number, PageRect[]> {
+export function changedRects(
+  before: readonly TextRun[][],
+  after: readonly TextRun[][],
+): { marks: Map<number, PageRect[]>; unplaced: Set<number> } {
   const old = wordsOf(before);
   const now = wordsOf(after);
   const marks = new Map<number, PageRect[]>();
-  if (!now.length) return marks;
+  const unplaced = new Set<number>();
+  if (!now.length) return { marks, unplaced };
   const changed = changedLines(old.map((word) => word.text).join("\n"), now.map((word) => word.text).join("\n"));
   let previous: { index: number; word: Word; rect: PageRect } | null = null;
   for (const index of [...changed].sort((a, b) => a - b)) {
     const word = now[index - 1];
     if (!word) continue;
+    if (word.unplaced) {
+      unplaced.add(word.page);
+      continue;
+    }
     if (
       previous &&
       previous.index === index - 1 &&
@@ -73,5 +83,5 @@ export function changedRects(before: readonly TextRun[][], after: readonly TextR
     else marks.set(word.page, [rect]);
     previous = { index, word, rect };
   }
-  return marks;
+  return { marks, unplaced };
 }
