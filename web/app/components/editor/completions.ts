@@ -1,3 +1,4 @@
+import glyphs from "virtual:glyphs";
 import {
   acceptCompletion,
   autocompletion,
@@ -7,25 +8,17 @@ import {
   completionStatus,
   startCompletion,
 } from "@codemirror/autocomplete";
-import { isolateHistory } from "@codemirror/commands";
 import { type Extension, Prec } from "@codemirror/state";
 import { type EditorView, keymap, ViewPlugin, type ViewUpdate } from "@codemirror/view";
-import { GLYPH_MANIFEST_PATH } from "../../../shared/build-plan.ts";
-import {
-  GLYPH_USAGE_PATH,
-  glyphCompletions,
-  glyphContext,
-  missingBrace,
-  parseGlyphManifest,
-  parseGlyphUsage,
-} from "../../../shared/glyph-completion.ts";
+import { isLatexDraft } from "../../../shared/build-plan.ts";
+import { glyphCompletions, glyphContext } from "../../../shared/glyph-completion.ts";
 import { completionContext, imageCompletions } from "../../../shared/image-completion.ts";
 import { REPO } from "../../modules/config.ts";
 import { store } from "../../store.ts";
 
-// Suggests what the cursor's argument in the .tex editor can hold, the way an
+// Suggests what the cursor's argument in the editor can hold, the way an
 // IDE offers completions: uploaded image paths inside an image argument, and
-// glyph names, with their pictures, right after \svg or inside \svg{...}.
+// glyph names, with their pictures, right after the colon that opens one.
 // Which names, and in what order, is decided in shared/glyph-completion.ts and
 // shared/image-completion.ts; this file only hands them to CodeMirror's list.
 // The list opens a moment after the contributor types, deletes or pastes there
@@ -51,40 +44,6 @@ interface Decoration {
 // Keyed by the Completion the list holds, so the rows can be drawn from them.
 const decorations = new WeakMap<Completion, Decoration>();
 
-/** The glyph names and their use counts. */
-interface GlyphCatalog {
-  manifest: string[];
-  usage: Record<string, number>;
-}
-
-/** Fetched on the first \svg the contributor types; shared by every request after it. */
-let glyphsLoading: Promise<GlyphCatalog | null> | null = null;
-
-/**
- * The glyph catalog, fetched once. Missing use counts leave every count at
- * zero; a missing manifest leaves glyph names unoffered, for good.
- */
-function loadGlyphs(): Promise<GlyphCatalog | null> {
-  if (glyphsLoading) return glyphsLoading;
-  const fetchJson = async (path: string): Promise<unknown> => {
-    const response = await fetch(`${REPO}/${path}`);
-    if (!response.ok) throw new Error(`${path}: ${response.status}`);
-    return response.json();
-  };
-  glyphsLoading = Promise.all([
-    fetchJson(GLYPH_MANIFEST_PATH).then(parseGlyphManifest),
-    fetchJson(GLYPH_USAGE_PATH)
-      .then(parseGlyphUsage)
-      .catch(() => ({})),
-  ])
-    .then(([manifest, usage]): GlyphCatalog => ({ manifest, usage }))
-    .catch((error) => {
-      console.warn("Glyph names are not available:", error);
-      return null;
-    });
-  return glyphsLoading;
-}
-
 /** One list row: the label, and what a pick writes over the context's range. */
 function suggestion(label: string, insert: string, decoration: Decoration): Completion {
   const completion: Completion = { label, apply: insert };
@@ -97,19 +56,19 @@ function suggestion(label: string, insert: string, decoration: Decoration): Comp
  *
  * @param context where completion was asked
  */
-async function offerAt(context: CompletionContext): Promise<CompletionResult | null> {
+function offerAt(context: CompletionContext): CompletionResult | null {
   const { state, pos } = context;
+  // An old .tex draft gets no offer: these names are Typst's.
+  if (isLatexDraft(store.getState().chosenPath)) return null;
   if (state.selection.ranges.some((range) => !range.empty)) return null;
   const line = state.doc.lineAt(pos);
   const ch = pos - line.from;
 
   const glyph = glyphContext(line.text, ch);
   if (glyph) {
-    const catalog = await loadGlyphs();
-    if (!catalog || context.aborted) return null;
     const glyphUrl = (name: string): string => `${REPO}/assets/glyphs/${encodeURIComponent(name)}.svg`;
-    const options = glyphCompletions(catalog.manifest, catalog.usage, glyph.typed).map(({ name, indices, dark }) =>
-      suggestion(name, `${glyph.open}${name}${glyph.close}`, {
+    const options = glyphCompletions(glyphs.names, glyphs.usage, glyph.typed).map(({ name, indices, dark }) =>
+      suggestion(name, `${name}${glyph.close}`, {
         marked: indices,
         icon: glyphUrl(name),
         darkIcon: dark ? glyphUrl(dark) : null,
@@ -161,30 +120,7 @@ function renderIcons(completion: Completion): Node | null {
   return wrap;
 }
 
-/**
- * Writes the braces around a name character typed straight after `\svg`,
- * so the list goes on narrowing as the contributor types the name. Its own
- * edit, isolated in the history, so one Ctrl-Z takes the braces back out.
- */
-function addMissingBrace(view: EditorView): void {
-  const { selection, doc } = view.state;
-  if (selection.ranges.length !== 1 || !selection.main.empty) return;
-  const line = doc.lineAt(selection.main.head);
-  const brace = missingBrace(line.text, selection.main.head - line.from);
-  if (!brace) return;
-  view.dispatch({
-    changes: { from: line.from + brace.from, to: line.from + brace.to, insert: brace.text },
-    selection: { anchor: line.from + brace.cursor },
-    // Still typing, so the list follows it.
-    userEvent: "input.type.brace",
-    annotations: isolateHistory.of("full"),
-  });
-}
-
-/**
- * The editing the library does not cover: braces after `\svg`, and the list
- * opening on a deletion or a paste. Typing opens it by itself.
- */
+/** The list opening on a deletion or a paste. Typing opens it by itself. */
 const editHooks = ViewPlugin.fromClass(
   class {
     private timer: ReturnType<typeof setTimeout> | undefined;
@@ -196,12 +132,6 @@ const editHooks = ViewPlugin.fromClass(
 
     update(update: ViewUpdate): void {
       const view = this.view;
-      if (update.transactions.some((tr) => tr.isUserEvent("input.type") && !tr.isUserEvent("input.type.brace"))) {
-        // After this edit's update, so the braces are an edit of their own.
-        queueMicrotask(() => {
-          if (view.dom.isConnected) addMissingBrace(view);
-        });
-      }
       if (update.transactions.some((tr) => tr.isUserEvent("delete") || tr.isUserEvent("input.paste"))) {
         clearTimeout(this.timer);
         this.timer = setTimeout(() => {

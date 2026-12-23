@@ -24,8 +24,7 @@ export function EventsPane({ hidden }: PaneProps) {
     <Pane id="events" hidden={hidden}>
       <h3 id="wizard-events-label">Timed events</h3>
       <p className="hint">
-        Pick the Rounds that have events. One event per line; glyphs such as <code>{"\\svg{gold}"}</code> are kept as
-        typed.
+        Pick the Rounds that have events. One event per line; glyphs such as <code>{":gold:"}</code> are kept as typed.
       </p>
       <div className="wizard-field">
         <Segmented id="wizard-event-rounds" aria-labelledby="wizard-events-label">

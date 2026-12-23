@@ -86,8 +86,8 @@ function classifyLocalOnly(local: LocalSnapshot, knowledge: BranchKnowledge): En
 }
 
 function classifyPair(local: LocalSnapshot, remote: ResumableDraft): EntryState {
-  if (!isEdited(local, remote.texSha)) return "synced";
-  if (local.baseSha === null || local.baseSha === remote.texSha) return "unsaved";
+  if (!isEdited(local, remote.sourceSha)) return "synced";
+  if (local.baseSha === null || local.baseSha === remote.sourceSha) return "unsaved";
   return "conflict";
 }
 
@@ -115,12 +115,12 @@ export function classifyEntries(
 
   const byRecency = [...remote].sort((a, b) => newest(b.lastEdit) - newest(a.lastEdit));
   for (const draft of byRecency) {
-    const snapshot = localByPath.get(draft.texPath);
-    if (snapshot && !paired.has(draft.texPath)) {
-      paired.add(draft.texPath);
-      entries.push({ path: draft.texPath, state: classifyPair(snapshot, draft), local: snapshot, remote: draft });
+    const snapshot = localByPath.get(draft.sourcePath);
+    if (snapshot && !paired.has(draft.sourcePath)) {
+      paired.add(draft.sourcePath);
+      entries.push({ path: draft.sourcePath, state: classifyPair(snapshot, draft), local: snapshot, remote: draft });
     } else {
-      entries.push({ path: draft.texPath, state: "synced", remote: draft });
+      entries.push({ path: draft.sourcePath, state: "synced", remote: draft });
     }
   }
   for (const snapshot of local) {

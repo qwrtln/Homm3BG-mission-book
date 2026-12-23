@@ -58,6 +58,26 @@ jobs:
       - name: Set up repository
         uses: actions/checkout@v6
 
+      - name: Cache monochrome maps
+        uses: actions/cache@v5
+        with:
+          path: cache/monochrome-maps
+          key: monochrome-maps-${{ hashFiles('assets/maps/*.png', 'tools/to_monochrome.sh') }}
+          restore-keys: |
+            monochrome-maps-
+
+      # The monochrome book goes first: both builds write main_<language>.pdf
+      - name: Compile monochrome mission book
+        run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" -e HOMM3_GITHUB_BUILD=1 "$IMAGE" \
+            tools/build.sh ${{ matrix.language }} --mono
+
+      - name: Optimize monochrome PDF
+        run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
+            tools/optimize.sh ${{ matrix.language }}
+          mv main_${{ matrix.language }}_optimized.pdf main_${{ matrix.language }}-mono.pdf
+
       # Translates the sources first, if the language is not English
       - name: Compile mission book
         run: |
@@ -82,7 +102,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: main_${{ matrix.language }}
-          path: main_${{ matrix.language }}.pdf
+          path: |
+            main_${{ matrix.language }}.pdf
+            main_${{ matrix.language }}-mono.pdf
           retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
 
   check_pages:
@@ -129,14 +151,6 @@ jobs:
           pattern: main_${{ matrix.language }}*
           path: ${{ matrix.language }}
           merge-multiple: true
-
-      # Monochrome files are not built with Typst yet. Publishing replaces the whole branch,
-      # so carry over the last published one, to keep the links in README.md working.
-      - name: Keep the published monochrome PDF
-        run: |
-          curl -fsSL -o "${{ matrix.language }}/main_${{ matrix.language }}-mono.pdf" \
-            "https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/${{ matrix.language }}/main_${{ matrix.language }}-mono.pdf" \
-            || echo "::warning::No monochrome PDF to keep."
 
       - name: Publish ${{ matrix.language }} in artifacts repository
         uses: peaceiris/actions-gh-pages@v4.1.0

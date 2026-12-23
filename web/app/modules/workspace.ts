@@ -10,7 +10,7 @@ import { markClean } from "./dirty.ts";
 import { buildKeyLabel, readyStatus, sanitizeFilename } from "./dom.ts";
 import { cancelScheduledSave, flushDraft, saveDraft } from "./drafts.ts";
 import { type EditorApi, getEditor, requireEditor } from "./editor-api.ts";
-import { preloadFile } from "./files.ts";
+import { fetchRepoText } from "./files.ts";
 import { githubSaveState, resetGithubSaveState, setSaveControlsVisible } from "./github-save-state.ts";
 import { setScenarioTitle } from "./header.ts";
 import { clearUploads, saveOpenedText, saveText, saveUploads } from "./local-store.ts";
@@ -76,8 +76,6 @@ async function openNewScenario(name: string, category: string): Promise<{ editor
   await showWorkspace();
   store.setState({ actionsVisible: true });
 
-  // Keep the .tex extension: TeX's \input only appends one if missing, so a
-  // name without it would 404 twice.
   const identity = newScenarioPath(name, category);
 
   resetGithubSaveState();
@@ -98,16 +96,16 @@ async function openNewScenario(name: string, category: string): Promise<{ editor
  *
  * @param name what the contributor typed
  * @param category one of DRAFT_CATEGORIES
- * @returns "draft-scenarios/<category>/<file>.tex"
+ * @returns "draft-scenarios/<category>/<file>.typ"
  */
 export function newScenarioPath(name: string, category: string): string {
-  return `${newScenarioDir(category)}/${sanitizeFilename(name)}.tex`;
+  return `${newScenarioDir(category)}/${sanitizeFilename(name)}.typ`;
 }
 
 /**
  * Loads a picked entry into the editor and shows the workspace.
  *
- * `name` is mandatory: it becomes the .tex file's identity (include path,
+ * `name` is mandatory: it becomes the file's identity (build input,
  * autosave key, download filename), replacing the entry's own name.
  *
  * @param path the picked entry's repository path
@@ -124,8 +122,7 @@ export async function commitEntry(path: string, name: string, category: string):
   const { editor, identity } = await openNewScenario(name, category);
   setStatus("Loading…");
 
-  const fetched = await preloadFile(entry.path);
-  const pristineSource = fetched.content as string;
+  const pristineSource = await fetchRepoText(entry.path);
 
   // The heading names the kind of the category it is filed under, not its source's.
   const pristine = withScenarioKind(withScenarioTitle(pristineSource, name.trim()), category);
@@ -168,7 +165,7 @@ export async function commitEntry(path: string, name: string, category: string):
  *
  * @param name what the contributor typed
  * @param category draft-scenarios subdir the new scenario lands in
- * @param source the scenario's complete .tex text
+ * @param source the scenario's complete .typ text
  * @param uploads files to stage, at the paths the text references
  */
 export async function commitGeneratedEntry(

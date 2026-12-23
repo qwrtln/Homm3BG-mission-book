@@ -10,7 +10,7 @@ import { expect, openCreate, READY_STATUS, test } from "./fixtures.ts";
 // The fixture options Playwright reads a [value, options] tuple's second element as.
 const FIXTURE_OPTION = { scope: "test", option: true } as const;
 
-const DRAFT_PATH = "draft-scenarios/clash/route_probe.tex";
+const DRAFT_PATH = "draft-scenarios/clash/route_probe.typ";
 const DRAFT_TEXT = "% route probe draft\n";
 
 test("a drafts address reopens the local autosave", async ({ app }) => {
@@ -92,8 +92,8 @@ function storedDraft(page: Page, path: string): Promise<string | null> {
   return page.evaluate((p) => localStorage.getItem(`wasm-scenario-builder:draft:${p}`), path);
 }
 
-const CLASH_PATH = "draft-scenarios/clash/route_probe.tex";
-const COOPS_PATH = "draft-scenarios/coops/route_probe.tex";
+const CLASH_PATH = "draft-scenarios/clash/route_probe.typ";
+const COOPS_PATH = "draft-scenarios/coops/route_probe.typ";
 
 test("changing the category before saving moves the autosave and the address", async ({ app }) => {
   const { page } = app;
@@ -101,15 +101,15 @@ test("changing the category before saving moves the autosave and the address", a
   const category = page.locator("#scenario-category");
   await expect(category).toHaveValue("clash");
   await expect(category).toBeEnabled();
-  expect(await editorText(page)).toContain("{Clash Scenario}");
+  expect(await editorText(page)).toContain("[Clash Scenario]");
 
   await category.selectOption("coops");
 
   await expect.poll(() => new URL(page.url()).hash).toBe("#/drafts/coops/route_probe");
   const text = await editorText(page);
   // The standard heading kind follows the category.
-  expect(text).toContain("{Cooperative Scenario}");
-  expect(text).not.toContain("{Clash Scenario}");
+  expect(text).toContain("[Cooperative Scenario]");
+  expect(text).not.toContain("[Clash Scenario]");
   expect(await storedDraft(page, CLASH_PATH)).toBeNull();
   expect(await storedDraft(page, COOPS_PATH)).toBe(text);
   await expect(page.locator("#category-note")).toBeHidden();
@@ -124,13 +124,13 @@ test("changing the category before saving moves the autosave and the address", a
 test("a hand-written heading kind survives a category change", async ({ app }) => {
   const { page } = app;
   await openBlankClash(page);
-  await setEditorText(page, (await editorText(page)).replace("{Clash Scenario}", "{Clash/Alliance Scenario}"));
+  await setEditorText(page, (await editorText(page)).replace("[Clash Scenario]", "[Clash/Alliance Scenario]"));
 
   await page.locator("#scenario-category").selectOption("coops");
 
   await expect.poll(() => new URL(page.url()).hash).toBe("#/drafts/coops/route_probe");
   const text = await editorText(page);
-  expect(text).toContain("{Clash/Alliance Scenario}");
+  expect(text).toContain("[Clash/Alliance Scenario]");
   expect(await storedDraft(page, COOPS_PATH)).toBe(text);
 });
 
@@ -163,7 +163,7 @@ test("the category cannot move until the new scenario's text is in the editor", 
   const held = new Promise((resolve) => {
     release = () => resolve(undefined);
   });
-  await page.route("**/templates/default.tex", async (route) => {
+  await page.route("**/templates/default.typ", async (route) => {
     await held;
     await route.continue();
   });
@@ -250,11 +250,11 @@ test.describe("signed in with a branch on GitHub", () => {
         {
           method: "GET",
           path: /\/compare\//,
-          body: { files: [{ filename: "draft-scenarios/clash/half_written.tex", sha: "s", status: "added" }] },
+          body: { files: [{ filename: "draft-scenarios/clash/half_written.typ", sha: "s", status: "added" }] },
         },
         {
           method: "GET",
-          path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+          path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
           body: { content: btoa("% from branch\n") },
         },
       ],
@@ -281,7 +281,7 @@ test.describe("signed in with a branch on GitHub", () => {
 test.describe("a differing local draft is offered before a remote branch replaces it", () => {
   const LOGIN = "octotester";
   const REPO_PATH = "/repos/qwrtln/Homm3BG-mission-book";
-  const BRANCH_PATH = "draft-scenarios/clash/half_written.tex";
+  const BRANCH_PATH = "draft-scenarios/clash/half_written.typ";
   const BRANCH_TEXT = "% from branch\n";
   const BRANCH_SHA = "2b7bd37cd0574a3067d8725a80f1184364bd434d"; // git blob SHA of BRANCH_TEXT
   const LOCAL_TEXT = "% local crash recovery\n";
@@ -308,7 +308,7 @@ test.describe("a differing local draft is offered before a remote branch replace
         },
         {
           method: "GET",
-          path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+          path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
           body: { content: btoa(BRANCH_TEXT) },
         },
       ],
@@ -373,7 +373,7 @@ test.describe("a differing local draft is offered before a remote branch replace
 test.describe("a differing local draft is offered before an edit replaces it", () => {
   const LOGIN = "octotester";
   const REPO_PATH = "/repos/qwrtln/Homm3BG-mission-book";
-  const MISSION_BOOK_PATH = "clash/arcane_artillery.tex";
+  const MISSION_BOOK_PATH = "clash/arcane_artillery.typ";
   const LOCAL_TEXT = "% local crash recovery for an existing scenario\n";
 
   test.use({

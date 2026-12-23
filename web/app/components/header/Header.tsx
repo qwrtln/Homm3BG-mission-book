@@ -9,7 +9,7 @@ function AppTitles() {
   return (
     <div id="header-titles" className="min-w-0 flex-1">
       <h1 className="m-0 text-heading">Heroes III: The Board Game – Scenario Builder</h1>
-      <p className="m-0 text-small text-muted">Build scenarios with LaTeX in your web browser</p>
+      <p className="m-0 text-small text-muted">Build scenarios with Typst in your web browser</p>
     </div>
   );
 }

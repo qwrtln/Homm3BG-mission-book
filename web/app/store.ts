@@ -5,7 +5,6 @@ import type { WelcomeEntry } from "../shared/local-drafts.ts";
 import type { WizardAnswers } from "../shared/scenario-wizard.ts";
 import type { ChecklistItem } from "../shared/submit-checklist.ts";
 import type { Baseline } from "../shared/unsaved.ts";
-import type { BusyTexRunner } from "../shared/vendor/texlyre-busytex.js";
 import { initialWizardFields, type WizardFields } from "../shared/wizard-fields.ts";
 
 /** The app's shared fields, read and written by the modules with `store.getState()` and `store.setState()`. */
@@ -14,7 +13,6 @@ export interface AppState {
   chosenPath: string | null;
   chosenTitle: string;
   building: boolean;
-  runner: BusyTexRunner | null;
   lastPdf: Blob | null;
   /** The editor source lastPdf was made from; null when no PDF is shown. */
   pdfSource: string | null;
@@ -344,7 +342,6 @@ export function initialState(): StoreState {
     chosenPath: null, // path of the entry currently loaded in the editor
     chosenTitle: "",
     building: false,
-    runner: null,
     lastPdf: null,
     pdfSource: null, // the editor source lastPdf was made from
     pdfUploads: null, // the uploadsSignature of the in-app build lastPdf came from

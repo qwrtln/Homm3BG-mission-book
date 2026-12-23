@@ -161,7 +161,7 @@ test.describe("signed in", () => {
 
 test.describe("the resume-drafts list", () => {
   const BRANCH = `scenario-editor/${LOGIN}/half-written`;
-  const TEX_PATH = "draft-scenarios/clash/half_written.tex";
+  const TEX_PATH = "draft-scenarios/clash/half_written.typ";
 
   test.use({
     githubRoutes: routes([
@@ -206,7 +206,7 @@ test.describe("the resume-drafts list", () => {
 
 test.describe("deleting a work in progress", () => {
   const BRANCH = `scenario-editor/${LOGIN}/half-written`;
-  const TEX_PATH = "draft-scenarios/clash/half_written.tex";
+  const TEX_PATH = "draft-scenarios/clash/half_written.typ";
   const REF = `https://api.github.com/repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/git/refs/heads/${encodeURIComponent(BRANCH)}`;
 
   test.use({
@@ -279,8 +279,8 @@ test.describe("saving a scenario", () => {
 
   const SAVE_ROUTES = [
     ...MEMBER_ROUTES,
-    // The category's main.tex is absent on both the branch and the default
-    // branch, so no \input line is added and the commit carries the .tex alone.
+    // The category's main.typ is absent on both the branch and the default
+    // branch, so no \input line is added and the commit carries the .typ alone.
     { method: "GET", path: /\/contents\//, status: 404, body: { message: "Not Found" } },
     { method: "GET", path: /\/git\/ref\/heads\//, body: { object: { sha: "base-sha" } } },
     { method: "GET", path: /\/git\/commits\//, body: { sha: "base-sha", tree: { sha: "base-tree-sha" } } },
@@ -294,7 +294,7 @@ test.describe("saving a scenario", () => {
 
   /**
    * Opens the editor on a blank Clash scenario named NAME, without touching
-   * the book's own content — a template pick fetches templates/default.tex
+   * the book's own content — a template pick fetches templates/default.typ
    * and nothing else.
    *
    * @param page
@@ -339,7 +339,7 @@ test.describe("saving a scenario", () => {
     // The path is the app's own, derived from the typed name; assert its
     // shape, never a name out of the book.
     expect((JSON.parse(trees[0].body ?? "{}") as { tree: TreeEntry[] }).tree.map((entry) => entry.path)).toEqual([
-      expect.stringMatching(/^draft-scenarios\/clash\/[a-z0-9_-]+\.tex$/),
+      expect.stringMatching(/^draft-scenarios\/clash\/[a-z0-9_-]+\.typ$/),
     ]);
     const commits = requests.filter((r) => r.method === "POST" && r.url.endsWith("/git/commits"));
     expect(commits, "the save created no commit").toHaveLength(1);
@@ -411,10 +411,10 @@ test.describe("saving a scenario", () => {
 
     const trees = requests.filter((r) => r.method === "POST" && r.url.endsWith("/git/trees"));
     expect((JSON.parse(trees[0].body ?? "{}") as { tree: TreeEntry[] }).tree.map((entry) => entry.path)).toEqual([
-      expect.stringMatching(/^draft-scenarios\/coops\/[a-z0-9_-]+\.tex$/),
+      expect.stringMatching(/^draft-scenarios\/coops\/[a-z0-9_-]+\.typ$/),
     ]);
     const blobs = requests.filter((r) => r.method === "POST" && r.url.endsWith("/git/blobs"));
-    expect(JSON.parse(blobs[0].body ?? "{}").content).toContain("{Cooperative Scenario}");
+    expect(JSON.parse(blobs[0].body ?? "{}").content).toContain("[Cooperative Scenario]");
     await expect(category).toHaveValue("coops");
     await expect(category).toBeDisabled();
     await expect(category).toHaveAttribute("title", "The category is fixed once the scenario is saved to GitHub.");
@@ -453,7 +453,7 @@ test.describe("saving a resumed draft", () => {
   // Deliberately not slugify("Half Written"): the title a resume derives from
   // the file name must not decide which branch the next save lands on.
   const BRANCH = `scenario-editor/${LOGIN}/original-name`;
-  const TEX_PATH = "draft-scenarios/clash/half_written.tex";
+  const TEX_PATH = "draft-scenarios/clash/half_written.typ";
 
   test.use({
     githubRoutes: routes([
@@ -467,7 +467,7 @@ test.describe("saving a resumed draft", () => {
       // The draft's own file exists on the branch; the group file does not.
       {
         method: "GET",
-        path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+        path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
         body: { content: btoa("% draft\n") },
       },
       { method: "GET", path: /\/contents\//, status: 404, body: { message: "Not Found" } },
@@ -523,7 +523,7 @@ test.describe("saving a resumed draft", () => {
 
 test.describe("saving a resumed draft after removing an upload", () => {
   const BRANCH = `scenario-editor/${LOGIN}/half-written`;
-  const TEX_PATH = "draft-scenarios/clash/half_written.tex";
+  const TEX_PATH = "draft-scenarios/clash/half_written.typ";
   const MAP_2P = "assets/maps/half_written_2p.png";
   const MAP_FILE_2P = "assets/map-files/half_written_2p.map";
   const MAP_3P = "assets/maps/half_written_3p.png";
@@ -545,7 +545,7 @@ test.describe("saving a resumed draft after removing an upload", () => {
       },
       {
         method: "GET",
-        path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+        path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
         body: { content: btoa("% draft\n") },
       },
       // Neither the removed layout nor its map file exists on the default branch.
@@ -594,7 +594,7 @@ test.describe("saving a resumed draft after removing an upload", () => {
 
 test.describe("discarding local changes", () => {
   const BRANCH = `scenario-editor/${LOGIN}/half-written`;
-  const TEX_PATH = "draft-scenarios/clash/half_written.tex";
+  const TEX_PATH = "draft-scenarios/clash/half_written.typ";
   const BRANCH_TEXT = "% draft\n";
   const ASSET_PATH = "assets/images/half_written.png";
   const ASSET_BYTES = "the branch's image";
@@ -615,7 +615,7 @@ test.describe("discarding local changes", () => {
       },
       {
         method: "GET",
-        path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+        path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
         body: { content: btoa(BRANCH_TEXT) },
       },
       { method: "GET", path: /\/git\/blobs\//, body: { content: btoa(ASSET_BYTES) } },
@@ -744,14 +744,14 @@ test.describe("signing out mid-edit", () => {
   });
 });
 
-test("a template pick puts the typed name into \\addscenariosection", async ({ app }) => {
+test("a template pick puts the typed name into the header", async ({ app }) => {
   const { page } = app;
   await page.locator("#scratch-clash").click();
   await page.locator("#scenario-name").fill("Kyrre Link");
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
   // Polled: the workspace shows before the template text lands in the editor.
-  await expect.poll(() => editorText(page)).toMatch(/\\addscenariosection\{1\}\{[^}]*\}\{Kyrre Link\}/);
+  await expect.poll(() => editorText(page)).toContain("title: [Kyrre Link]");
 });
 
 test.describe("looking for work to resume", () => {

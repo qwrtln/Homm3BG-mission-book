@@ -21,18 +21,10 @@ import {
 } from "../helpers/editor.ts";
 import { pngPixel } from "../helpers/png.ts";
 import { assertValidCrc32, readZipEntries } from "../helpers/zip.ts";
-import {
-  chooseFromMenu,
-  EMPTY_PDF_TEXT,
-  engineCalls,
-  expect,
-  type GithubRoute,
-  openScenarioList,
-  test,
-} from "./fixtures.ts";
+import { EMPTY_PDF_TEXT, engineCalls, expect, type GithubRoute, openScenarioList, test } from "./fixtures.ts";
 import { appErrors, enterWorkspace, failCompiles, SCENARIO_NAME } from "./workspace.ts";
 
-// The stub engine's PDF pages (tests/stubs/texlyre-busytex-stub.js), in
+// The stub engine's PDF pages (tests/stubs/typst-worker-stub.js), in
 // points: the PNG export's pages must come out at PNG_DPI / 72 of this.
 const STUB_PAGE_WIDTH_PT = 297;
 const STUB_PAGE_HEIGHT_PT = 420;
@@ -110,20 +102,18 @@ test("a build drives the stub engine and fills the PDF pane", async ({ app }) =>
   await recordBuildStates(page);
   await build.click();
 
-  // pageCount() finds no "Output written on" line in the stub's log, so the
-  // count is 0; the status line is still the app's own success wording.
-  await expect(page.locator("#status-text")).toHaveText(/^Built 0 pages in \d+(\.\d+)?s\.$/);
+  await expect(page.locator("#status-text")).toHaveText(/^Built 3 pages in \d+(\.\d+)?s\.$/);
 
   const calls = await engineCalls(page);
-  const compile = calls.find((call) => call.method === "LuaLatex.compile");
-  const compileArgs = compile?.args[0] as StubCompileOptions;
+  const compile = calls.find((call) => call.method === "Worker.compile");
   expect(
     compile,
-    `the app never asked the engine to compile; recorded calls: ${JSON.stringify(calls.map((c) => c.method))}`,
+    `the app never asked the compiler to compile; recorded calls: ${JSON.stringify(calls.map((c) => c.method))}`,
   ).toBeTruthy();
-  // What build.ts passes: the plan's entry point, plus every staged file.
-  expect(typeof compileArgs.input).toBe("string");
-  expect(compileArgs.additionalFiles.length).toBeGreaterThan(0);
+  // What build.ts passes: the book to compile, the scenario to show, and the editor's text.
+  const request = compile?.args[0] as StubCompileOptions;
+  expect(request.main).toMatch(/(^main|drafts)\.typ$/);
+  expect(request.files.map((file) => file.path)).toContain(`${request.inputs.scenario}.typ`);
 
   // The pane replaced its placeholder with the pages pdf.js drew: the stub's PDF has three.
   await expect(page.locator("#pdf-empty")).toHaveCount(0);
@@ -132,34 +122,6 @@ test("a build drives the stub engine and fills the PDF pane", async ({ app }) =>
   await expect(page.locator("#pdf-zoom-level")).toHaveText("Fit");
   await expect(page.locator("#error-panel")).toBeHidden();
 
-  expect(appErrors(errors), "the page reported errors while building").toEqual([]);
-});
-
-test("a build preloads texlive-basic and stages the carried TeX Live files from one bundle", async ({ app }) => {
-  const { page, errors } = app;
-  const texmfRequests: string[] = [];
-  page.on("request", (request) => {
-    if (request.url().includes("/shared/texmf/")) texmfRequests.push(new URL(request.url()).pathname);
-  });
-  await enterWorkspace(page);
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-
-  const { packages, staged } = await page.evaluate(() => {
-    const calls = globalThis.__stubEngineCalls || [];
-    const runner = calls.find((call) => call.method === "BusyTexRunner.constructor");
-    const compile = calls.find((call) => call.method === "LuaLatex.compile");
-    return {
-      packages: (runner?.args[0] as { preloadDataPackages?: string[] } | undefined)?.preloadDataPackages ?? [],
-      staged: ((compile?.args[0] as StubCompileOptions | undefined)?.additionalFiles ?? []).map((file) => file.path),
-    };
-  });
-  expect(packages).toHaveLength(1);
-  expect(packages[0]).toMatch(/\/core\/busytex\/texlive-basic\.js$/);
-  // Flat, by basename: one from each source carried.txt names, and binaries too.
-  expect(staged).toEqual(expect.arrayContaining(["tcolorbox.sty", "pgfcore.code.tex", "nth.sty", "ccicons.pfb"]));
-  // Page load and the build share one fetch of the bundle, and nothing else under texmf/.
-  expect(texmfRequests).toEqual(["/web/shared/texmf/carried-texmf.bin"]);
   expect(appErrors(errors), "the page reported errors while building").toEqual([]);
 });
 
@@ -185,7 +147,7 @@ test("Build turns into an enabled Stop with the progress bar up while a build ru
 
 /**
  * Makes every stub compile hang until a stop ends it. See
- * texlyre-busytex-stub.js.
+ * typst-worker-stub.js.
  *
  * @param page
  */
@@ -265,7 +227,7 @@ test("Stop ends a hanging compile and kills the engine", async ({ app }) => {
 
   await holdCompiles(page);
   await build.click();
-  await expect.poll(async () => (await callsTo(page, "LuaLatex.compile")).length).toBe(1);
+  await expect.poll(async () => (await callsTo(page, "Worker.compile")).length).toBe(1);
 
   // Mid-compile: the button is a red, clickable Stop.
   await expect(build).toHaveText("Stop");
@@ -314,8 +276,8 @@ test("Stop ends a hanging compile and kills the engine", async ({ app }) => {
 
   // The worker is the only way to end a compile, so it was killed, and a
   // fresh engine started warming for the next Build.
-  expect(await callsTo(page, "BusyTexRunner.terminate")).toHaveLength(1);
-  await expect.poll(async () => (await callsTo(page, "BusyTexRunner.initialize")).length).toBe(2);
+  expect(await callsTo(page, "Worker.terminate")).toHaveLength(1);
+  await expect.poll(async () => (await callsTo(page, "Worker.init")).length).toBe(2);
 
   expect(appErrors(errors), "the page reported errors around the stop").toEqual([]);
 });
@@ -327,7 +289,7 @@ test("a build after a stop compiles on the fresh engine", async ({ app }) => {
 
   await holdCompiles(page);
   await build.click();
-  await expect.poll(async () => (await callsTo(page, "LuaLatex.compile")).length).toBe(1);
+  await expect.poll(async () => (await callsTo(page, "Worker.compile")).length).toBe(1);
   await build.click();
   await expect(page.locator("#status-text")).toHaveText("Build stopped.");
 
@@ -338,10 +300,8 @@ test("a build after a stop compiles on the fresh engine", async ({ app }) => {
   await expect(page.locator("#download")).toBeEnabled();
 
   // The second compile ran on the runner built after the stop, not the dead one.
-  const constructed = await callsTo(page, "LuaLatex.constructor");
-  expect(constructed).toHaveLength(2);
-  expect(await callsTo(page, "BusyTexRunner.constructor")).toHaveLength(2);
-  expect(await callsTo(page, "BusyTexRunner.terminate")).toHaveLength(1);
+  expect(await callsTo(page, "Worker.init")).toHaveLength(2);
+  expect(await callsTo(page, "Worker.terminate")).toHaveLength(1);
 
   expect(appErrors(errors), "the page reported errors across stop and rebuild").toEqual([]);
 });
@@ -353,108 +313,9 @@ test("a finished build leaves the engine running", async ({ app }) => {
   await page.locator("#build").click();
   await expect(page.locator("#status-text")).toHaveText(/^Built /);
 
-  expect(await callsTo(page, "BusyTexRunner.terminate")).toHaveLength(0);
-  expect(await callsTo(page, "BusyTexRunner.constructor")).toHaveLength(1);
+  expect(await callsTo(page, "Worker.terminate")).toHaveLength(0);
+  expect(await callsTo(page, "Worker.init")).toHaveLength(1);
 
-  expect(appErrors(errors), "the page reported errors while building").toEqual([]);
-});
-
-/**
- * Makes the stub engine leave a main.aux behind after every compile, and
- * answer each compile through `answer`, which learns whether that compile
- * was handed a main.aux.
- *
- * @param page
- * @param mode
- */
-async function engineWithAux(page: Page, mode: "rerun-until-aux" | "always-rerun" | "aux-breaks"): Promise<void> {
-  await page.evaluate((mode: string) => {
-    globalThis.__stubProjectFiles = [
-      { path: "main.aux", content: "\\relax" },
-      { path: "main.pdf", content: "%PDF" },
-      { path: "main.log", content: "log" },
-    ];
-    const rerun = "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.";
-    globalThis.__stubCompileResult = (options) => {
-      const hasAux = options.additionalFiles.some((file) => file.path === "main.aux");
-      const ok = (log: string) => ({
-        success: true,
-        pdf: Uint8Array.from(globalThis.__stubPdfBytes),
-        log,
-        exitCode: 0,
-      });
-      if (mode === "always-rerun") return ok(rerun);
-      if (mode === "aux-breaks") {
-        if (!hasAux) return ok("settled");
-        return { success: false, log: "(./main_en.tex (./main.aux\n! Undefined control sequence.", exitCode: 1 };
-      }
-      return ok(hasAux ? "settled" : rerun);
-    };
-  }, mode);
-}
-
-/**
- * What each LuaLatex.compile call so far was handed: its rerun flag and
- * whether a main.aux was among its files.
- *
- * @param page
- */
-async function compiles(page: Page): Promise<{ rerun: unknown; aux: boolean }[]> {
-  return (await callsTo(page, "LuaLatex.compile")).map((call) => ({
-    rerun: (call.args[0] as { rerun?: unknown }).rerun,
-    aux: (call.args[0] as StubCompileOptions).additionalFiles.some((file) => file.path === "main.aux"),
-  }));
-}
-
-test("a first build runs a second pass when TeX asks, and a rebuild starts from its aux files", async ({ app }) => {
-  const { page, errors } = app;
-  await enterWorkspace(page);
-  await engineWithAux(page, "rerun-until-aux");
-
-  await buildFirstPdf(page);
-  // The engine's own rerun loop stays off: the app runs each pass itself.
-  expect(await compiles(page)).toEqual([
-    { rerun: false, aux: false },
-    { rerun: false, aux: true },
-  ]);
-  const staged = ((await callsTo(page, "LuaLatex.compile"))[1].args[0] as StubCompileOptions).additionalFiles.map(
-    (file) => file.path,
-  );
-  expect(staged).not.toContain("main.pdf");
-  expect(staged).not.toContain("main.log");
-
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-  expect((await compiles(page)).slice(2), "a rebuild with settled aux files takes one pass").toEqual([
-    { rerun: false, aux: true },
-  ]);
-  expect(appErrors(errors), "the page reported errors while building").toEqual([]);
-});
-
-test("a build stops rerunning after three passes", async ({ app }) => {
-  const { page, errors } = app;
-  await enterWorkspace(page);
-  await engineWithAux(page, "always-rerun");
-
-  await buildFirstPdf(page);
-  expect(await compiles(page)).toHaveLength(3);
-  expect(appErrors(errors), "the page reported errors while building").toEqual([]);
-});
-
-test("aux files that break a rebuild are dropped and the build runs clean", async ({ app }) => {
-  const { page, errors } = app;
-  await enterWorkspace(page);
-  await engineWithAux(page, "rerun-until-aux");
-  await buildFirstPdf(page);
-  await engineWithAux(page, "aux-breaks");
-
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-  await expect(page.locator("#error-panel")).toBeHidden();
-  expect((await compiles(page)).slice(2)).toEqual([
-    { rerun: false, aux: true },
-    { rerun: false, aux: false },
-  ]);
   expect(appErrors(errors), "the page reported errors while building").toEqual([]);
 });
 
@@ -502,7 +363,7 @@ test("the last PDF stays readable and scrollable while the next one builds", asy
 
   await holdCompilesUntilReleased(page);
   await page.locator("#build").click();
-  await expect.poll(async () => (await callsTo(page, "LuaLatex.compile")).length).toBe(2);
+  await expect.poll(async () => (await callsTo(page, "Worker.compile")).length).toBe(2);
   await expect(page.locator("#build-progress")).toBeVisible();
   // The step shows on the PDF pane, where the reader looks, not only in the status bar.
   await expect(page.locator("#build-phase")).toBeVisible();
@@ -598,79 +459,74 @@ test("a rebuild keeps the page and the zoom the reader was at", async ({ app }) 
   expect(appErrors(errors), "the page reported errors around the rebuild").toEqual([]);
 });
 
-/**
- * Makes every compile answer with a SyncTeX file, gzipped as the engine
- * sends it. It puts one box on page 2 for the scenario's line 2, and one on
- * page 1 for its line 1: 200pt by 12pt, 40pt from the left and 102pt down.
- *
- * @param page
- */
-async function compileWithSynctex(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    globalThis.__stubCompileResult = async (options) => {
-      const structure = options.additionalFiles.find((file) => file.path === "structure.tex");
-      const scenario = /\\include\{([^}]+)\}/.exec(structure?.content as string)?.[1];
-      const sp = (points: number) => Math.round(points * 65781.76);
-      const sheet = (number: number, line: number) => [
-        `{${number}`,
-        `(1,9:${sp(40)},${sp(112)}:${sp(200)},${sp(10)},${sp(2)}`,
-        `x1,${line}:${sp(40)},${sp(112)}`,
-        ")",
-        `}${number}`,
-      ];
-      const text = [
-        "SyncTeX Version:1",
-        `Input:1:/home/web_user/project_dir/./${scenario}`,
-        "Magnification:1000",
-        "Unit:1",
-        "X Offset:0",
-        "Y Offset:0",
-        "Content:",
-        ...sheet(1, 1),
-        ...sheet(2, 2),
-        "Postamble:",
-      ].join("\n");
-      const gzipped = new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
-      return {
-        success: true,
-        pdf: Uint8Array.from(globalThis.__stubPdfBytes),
-        synctex: new Uint8Array(await new Response(gzipped).arrayBuffer()),
-        log: "settled",
-        exitCode: 0,
-      };
-    };
-  });
+/** A word on a test page, in points from the page's left edge and top. */
+interface Word {
+  str: string;
+  x: number;
+  y: number;
 }
 
-test("a rebuild briefly marks on the pages where the edited lines landed", async ({ app }) => {
+/**
+ * Makes every compile answer with a PDF holding these words, 10pt Helvetica,
+ * on pages of the stub's size.
+ *
+ * @param page
+ * @param pages the words of each page
+ */
+async function compileToText(page: Page, pages: Word[][]): Promise<void> {
+  await page.evaluate(
+    ({ pages, width, height }) => {
+      const kids = pages.map((_, i) => `${4 + 2 * i} 0 R`).join(" ");
+      const objects = [
+        "<</Type/Catalog/Pages 2 0 R>>",
+        `<</Type/Pages/Kids[${kids}]/Count ${pages.length}>>`,
+        "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>",
+        ...pages.flatMap((words, i) => {
+          const content = words.map(({ str, x, y }) => `BT /F 10 Tf ${x} ${height - y} Td (${str}) Tj ET`).join("\n");
+          return [
+            `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${width} ${height}]/Resources<</Font<</F 3 0 R>>>>/Contents ${5 + 2 * i} 0 R>>`,
+            `<</Length ${content.length}>>stream\n${content}\nendstream`,
+          ];
+        }),
+      ];
+      const body = objects.map((object, i) => `${i + 1} 0 obj${object}\nendobj`).join("\n");
+      const pdf = new TextEncoder().encode(`%PDF-1.4\n${body}\ntrailer<</Root 1 0 R>>\n%%EOF\n`);
+      globalThis.__stubCompileResult = () => ({ pdf: pdf.slice(), diagnostics: [] });
+    },
+    { pages, width: STUB_PAGE_WIDTH_PT, height: STUB_PAGE_HEIGHT_PT },
+  );
+}
+
+test("a rebuild briefly marks on the pages where the changed words landed", async ({ app }) => {
   const { page, errors } = app;
   await enterWorkspace(page);
-  await compileWithSynctex(page);
+  const rounds = (count: string): Word[][] => [
+    [{ str: "Scenario", x: 40, y: 60 }],
+    [{ str: `Played over ${count} Rounds`, x: 40, y: 102 }],
+  ];
   const marks = page.locator("#pdf-body .pdf-change");
 
   // The first build has nothing to compare against.
+  await compileToText(page, rounds("13"));
   await page.locator("#build").click();
   await expect(page.locator("#status-text")).toHaveText(/^Built /);
   await expect(marks).toHaveCount(0);
 
-  await appendToEditorLine(page, 1, " % edited");
+  await compileToText(page, rounds("14"));
   await page.locator("#build").click();
   await expect(page.locator("#status-text")).toHaveText(/^Built /);
   await expect(marks).toHaveCount(1);
 
-  // Over page 2's box, 2px wider each way; the stub's pages are 297pt wide.
+  // On page 2, on the line of the changed word.
   const placed = await page.evaluate(() => {
     const canvas = document.querySelectorAll("#pdf-body canvas.pdf-page")[1].getBoundingClientRect();
     const mark = (document.querySelector("#pdf-body .pdf-change") as HTMLElement).getBoundingClientRect();
     const ratio = canvas.width / 297;
-    return {
-      left: mark.left - canvas.left - (40 * ratio - 2),
-      top: mark.top - canvas.top - (102 * ratio - 2),
-      width: mark.width - (200 * ratio + 4),
-      height: mark.height - (12 * ratio + 4),
-    };
+    return { left: (mark.left - canvas.left) / ratio, bottom: (mark.bottom - canvas.top) / ratio };
   });
-  for (const [side, off] of Object.entries(placed)) expect(Math.abs(off), side).toBeLessThan(1);
+  expect(placed.left).toBeGreaterThan(40);
+  expect(placed.left).toBeLessThan(150);
+  expect(Math.abs(placed.bottom - 102)).toBeLessThan(8);
 
   // One shape: opaque marks with no frame, in one layer that alone is see-through,
   // so where marks overlap the shade stays the same.
@@ -713,35 +569,45 @@ async function doubleClickPdf(page: Page, index: number, point: { x: number; y: 
   await canvas.dblclick({ position: { x: point.x * ratio, y: point.y * ratio } });
 }
 
+/** A scenario source and a page 2 that prints its third line. */
+const JUMP_SOURCE = "== Heading\n\nMarmalade dragons guard the orchard.\n";
+const JUMP_PAGES: Word[][] = [[], [{ str: "Marmalade dragons guard the orchard.", x: 40, y: 108 }]];
+/** On the first word of page 2. */
+const JUMP_POINT = { x: 55, y: 105 };
+
+/**
+ * Builds JUMP_SOURCE into JUMP_PAGES.
+ *
+ * @param page
+ */
+async function buildJumpPdf(page: Page): Promise<void> {
+  await setEditorText(page, JUMP_SOURCE);
+  await compileToText(page, JUMP_PAGES);
+  await page.locator("#build").click();
+  await expect(page.locator("#status-text")).toHaveText(/^Built /);
+  await expect(PAGES(page)).toHaveCount(2);
+}
+
 test("a double-click on a PDF page moves the editor to its source line, through edits since the build", async ({
   app,
 }) => {
   const { page, errors } = app;
   await enterWorkspace(page);
-  await compileWithSynctex(page);
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-  await expect(PAGES(page)).toHaveCount(3);
+  await buildJumpPdf(page);
 
-  // Inside page 2's box, which stands for line 2 (cursor line 1, 0-based).
-  await doubleClickPdf(page, 1, { x: 100, y: 108 });
-  await expect.poll(() => editorCursor(page)).toMatchObject({ line: 1 });
-  await expect.poll(() => flashedLines(page)).toEqual([2]);
-  // The flash goes away on its own, and the cursor stays.
-  await expect.poll(() => flashedLines(page)).toEqual([]);
-  expect(await editorCursor(page)).toMatchObject({ line: 1 });
-
-  // A line inserted above, with no rebuild: the same spot is line 3 now.
-  await setEditorSelection(page, { line: 0, ch: 0 });
-  await insertInEditor(page, 0, "% inserted\n");
-  await doubleClickPdf(page, 1, { x: 100, y: 108 });
+  await doubleClickPdf(page, 1, JUMP_POINT);
   await expect.poll(() => editorCursor(page)).toMatchObject({ line: 2 });
   await expect.poll(() => flashedLines(page)).toEqual([3]);
+  // The flash goes away on its own, and the cursor stays.
+  await expect.poll(() => flashedLines(page)).toEqual([]);
+  expect(await editorCursor(page)).toMatchObject({ line: 2 });
 
-  // Outside every box: the nearest text on that page, still line 3.
+  // A line inserted above, with no rebuild: the same spot is line 4 now.
   await setEditorSelection(page, { line: 0, ch: 0 });
-  await doubleClickPdf(page, 1, { x: 250, y: 400 });
-  await expect.poll(() => editorCursor(page)).toMatchObject({ line: 2 });
+  await insertInEditor(page, 0, "// inserted\n");
+  await doubleClickPdf(page, 1, JUMP_POINT);
+  await expect.poll(() => editorCursor(page)).toMatchObject({ line: 3 });
+  await expect.poll(() => flashedLines(page)).toEqual([4]);
 
   expect(appErrors(errors), "the page reported errors around the double-clicks").toEqual([]);
 });
@@ -751,15 +617,12 @@ test("at a stacked width a double-click on a PDF page brings the editor into vie
   // Narrow from the start: the pane fits its pages to the width it had when they were drawn.
   await page.setViewportSize({ width: 600, height: 800 });
   await enterWorkspace(page);
-  await compileWithSynctex(page);
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-  await expect(PAGES(page)).toHaveCount(3);
+  await buildJumpPdf(page);
 
   await page.locator("#pdf-pane").scrollIntoViewIfNeeded();
   await expect(page.locator("#editor-pane")).not.toBeInViewport({ ratio: 1 });
-  await doubleClickPdf(page, 1, { x: 100, y: 108 });
-  await expect.poll(() => editorCursor(page)).toMatchObject({ line: 1 });
+  await doubleClickPdf(page, 1, JUMP_POINT);
+  await expect.poll(() => editorCursor(page)).toMatchObject({ line: 2 });
   await expect(page.locator("#editor-pane")).toBeInViewport({ ratio: 1 });
 
   expect(appErrors(errors), "the page reported errors around the double-click").toEqual([]);
@@ -894,7 +757,8 @@ test("a build error in the scenario jumps the editor to its line", async ({ app 
   await page.locator("#build").click();
   await expect(page.locator("#status-text")).toHaveText("Build failed.");
   const jump = page.locator("#first-error button.error-jump");
-  await expect(jump).toHaveText(`Line ${lineCount}! Undefined control sequence.`);
+  await expect(jump).toContainText(`Line ${lineCount}`);
+  await expect(jump).toContainText(`:${lineCount}: unknown variable: foo`);
   expect((await editorState(page)).marked).toEqual([lineCount]);
 
   await jump.click();
@@ -918,16 +782,16 @@ test("a build error in the scenario jumps the editor to its line", async ({ app 
 test("a build error shows as a diagnostic: hover message, F8, cleared by the next build", async ({ app }) => {
   const { page, errors } = app;
   await enterWorkspace(page);
-  // The stub log's context is `l.3 \foo`: put that token at the end of line 3.
-  await appendToEditorLine(page, 2, " \\foo");
+  // The error marks the "#foo" put at the end of line 3.
+  await appendToEditorLine(page, 2, " #foo");
   await failCompiles(page, { line: 3, inside: "scenario" });
 
   await page.locator("#build").click();
   await expect(page.locator("#status-text")).toHaveText("Build failed.");
-  await expect(page.locator(".cm-lintRange-error")).toHaveText("\\foo");
+  await expect(page.locator(".cm-lintRange-error")).toHaveText("#foo");
 
   await page.locator(".cm-lint-marker-error").hover();
-  await expect(page.locator(".cm-tooltip-lint")).toHaveText("! Undefined control sequence.");
+  await expect(page.locator(".cm-tooltip-lint")).toContainText("unknown variable: foo");
 
   await setEditorSelection(page, { line: 0, ch: 0 });
   await focusEditor(page);
@@ -953,7 +817,7 @@ test("a build error outside the scenario offers no jump", async ({ app }) => {
 
   await page.locator("#build").click();
   await expect(page.locator("#status-text")).toHaveText("Build failed.");
-  await expect(page.locator("#first-error")).toHaveText("! Undefined control sequence.");
+  await expect(page.locator("#first-error")).toHaveText("lib/book.typ:3: unknown variable: foo");
   await expect(page.locator("#first-error button")).toHaveCount(0);
   expect((await editorState(page)).marked).toEqual([]);
 
@@ -1244,24 +1108,24 @@ test("the editor suggests uploaded image paths, by keyboard and by mouse", async
 
   const list = completionList(page);
   const options = list.getByRole("option");
-  const header = "\\addscenariosection{1}{Clash Scenario}{Probe}";
-  const graphics = "\\includegraphics[width=\\linewidth]";
+  const header = "#scenario(image: ";
+  const map = "#map(";
 
   // Ctrl-Space in the header's image argument offers the header image only;
   // Enter writes it in.
-  await setEditor(page, `${header}{|}\n${graphics}{}\n`);
+  await setEditor(page, `${header}"|")\n${map}"")\n`);
   await expect(list).toBeHidden();
   await page.keyboard.press("Control+Space");
-  await expect(options).toHaveText([`\\images/${SLUG}.png`]);
+  await expect(options).toHaveText([`images/${SLUG}.png`]);
   await page.keyboard.press("Enter");
   await expect(list).toBeHidden();
-  expect(await editorLine(page, 0)).toBe(`${header}{\\images/${SLUG}.png}`);
+  expect(await editorLine(page, 0)).toBe(`${header}"images/${SLUG}.png")`);
 
-  // Typing inside \includegraphics opens the list by itself, narrowed to what
+  // Typing inside #map opens the list by itself, narrowed to what
   // was typed. Arrows move the highlight and wrap; Escape closes it.
-  await setEditor(page, `${graphics}{|}`);
-  await page.keyboard.type("\\maps/");
-  await expect(options).toHaveText([`\\maps/${SLUG}_2p.png`, `\\maps/${SLUG}_4p.png`]);
+  await setEditor(page, `${map}"|")`);
+  await page.keyboard.type("tier");
+  await expect(options).toHaveText([`${SLUG}_2p.png`, `${SLUG}_4p.png`]);
   await expect(options.nth(0)).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("ArrowDown");
   await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
@@ -1271,33 +1135,33 @@ test("the editor suggests uploaded image paths, by keyboard and by mouse", async
   await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("Escape");
   await expect(list).toBeHidden();
-  expect(await editorLine(page, 0)).toBe(`${graphics}{\\maps/}`);
+  expect(await editorLine(page, 0)).toBe(`${map}"tier")`);
 
   // Typing on narrows the list; the Tab key picks as Enter does.
-  await page.keyboard.type("tier_two_probe_4");
-  await expect(options).toHaveText([`\\maps/${SLUG}_4p.png`]);
+  await page.keyboard.type("_two_probe_4");
+  await expect(options).toHaveText([`${SLUG}_4p.png`]);
   await page.keyboard.press("Tab");
-  expect(await editorLine(page, 0)).toBe(`${graphics}{\\maps/${SLUG}_4p.png}`);
+  expect(await editorLine(page, 0)).toBe(`${map}"${SLUG}_4p.png")`);
 
   // A click picks too, replacing the whole path the cursor was in, and
   // leaves the editor focused.
-  await setEditor(page, `${graphics}{\\maps/|old.png}`);
+  await setEditor(page, `${map}"|old.png")`);
   await page.keyboard.press("Control+Space");
   await expect(options).toHaveCount(2);
   await options.nth(0).hover();
   await expect(options.nth(0)).toHaveAttribute("aria-selected", "true");
   await options.nth(1).click();
   await expect(list).toBeHidden();
-  expect(await editorLine(page, 0)).toBe(`${graphics}{\\maps/${SLUG}_4p.png}`);
+  expect(await editorLine(page, 0)).toBe(`${map}"${SLUG}_4p.png")`);
   await expect.poll(() => editorHasFocus(page)).toBe(true);
 
   // Deleting inside an argument opens the list too, after a short pause,
   // with no character typed: the path left over is what it narrows by.
-  await setEditor(page, `${header}{\\images/old|.png}`);
+  await setEditor(page, `${header}"images/old|.png")`);
   for (let i = 0; i < 3; i++) await page.keyboard.press("Backspace");
-  await expect(options).toHaveText([`\\images/${SLUG}.png`]);
+  await expect(options).toHaveText([`images/${SLUG}.png`]);
   await page.keyboard.press("Enter");
-  expect(await editorLine(page, 0)).toBe(`${header}{\\images/${SLUG}.png}`);
+  expect(await editorLine(page, 0)).toBe(`${header}"images/${SLUG}.png")`);
 
   // Outside an image argument, Ctrl-Space offers nothing.
   await setEditor(page, "Plain text|");
@@ -1307,78 +1171,47 @@ test("the editor suggests uploaded image paths, by keyboard and by mouse", async
   expect(appErrors(errors), "the page reported errors while completing").toEqual([]);
 });
 
-test("the editor suggests glyph names with their pictures after \\svg", async ({ app }) => {
+test("the editor suggests glyph names with their pictures after a colon", async ({ app }) => {
   const { page, errors } = app;
-  // The use counts are generated, never committed: stub them so the order
-  // does not hang on whether web/glyph-usage.ts has run here.
-  let usageRequests = 0;
-  await page.route("**/web/repo/assets/glyphs-inkscape/glyph-usage.json", (route) => {
-    usageRequests += 1;
-    return route.fulfill({ json: { ongoing: 99, "attack-yellow": 5, "3_gold": 2 } });
-  });
   await enterWorkspace(page);
-  expect(usageRequests, "the catalog loads on the first \\svg, not on page load").toBe(0);
 
   const list = completionList(page);
   const options = list.getByRole("option");
 
-  // Typing \svg{go opens the list. A prefix match beats a more used
-  // substring match, and every row shows the glyph's picture.
+  // Typing :go opens the list, and every row shows the glyph's picture.
   await setEditor(page, "Gain |");
-  await page.keyboard.type("\\svg{go");
+  await page.keyboard.type(":go");
   await expect(options.first()).toHaveText("gold");
   await expect(options.first().locator("img")).toHaveAttribute("src", "../repo/assets/glyphs/gold.svg");
-  await expect(options.filter({ hasText: "ongoing" })).toHaveCount(1);
-  // Enter writes the name and closes the brace.
+  // Enter writes the name and closes it.
   await page.keyboard.press("Enter");
   await expect(list).toBeHidden();
-  expect(await editorLine(page, 0)).toBe("Gain \\svg{gold}");
+  expect(await editorLine(page, 0)).toBe("Gain :gold:");
 
-  // With nothing typed, the most used glyph leads; colored uses count for
-  // the plain glyph, and -mono and colored variants are never offered. A
-  // variant with no plain glyph, such as arrows_gray, is offered as itself.
+  // -mono and colored variants are never offered.
   await setEditor(page, "Gain |");
-  await page.keyboard.type("\\svg");
-  await expect(options.first()).toHaveText("ongoing");
-  await expect(options.nth(1)).toHaveText("attack");
+  await page.keyboard.type(":");
+  await expect(options.first()).toBeVisible();
   const offered = await options.allTextContents();
   expect(offered.filter((name) => /(-mono|-yellow|-red)$/.test(name) || name === "arrow_right_gray")).toEqual([]);
-  // Letters in order narrow it too, and a click picks, braces included.
+
+  // Letters in order narrow it too, and a click picks.
   await page.keyboard.press("Escape");
-  await setEditor(page, "Gain \\svg{|");
-  await page.keyboard.type("mrlp");
+  await setEditor(page, "Gain |");
+  await page.keyboard.type(":mrlp");
   await expect(options).toHaveText(["morale_positive"]);
   await options.first().click();
-  expect(await editorLine(page, 0)).toBe("Gain \\svg{morale_positive}");
+  expect(await editorLine(page, 0)).toBe("Gain :morale_positive:");
   await expect.poll(() => editorHasFocus(page)).toBe(true);
 
-  // Right after \svg, Tab picks and writes the braces.
-  await setEditor(page, "Gain |");
-  await page.keyboard.type("\\svg");
-  await expect(options.first()).toHaveText("ongoing");
-  await page.keyboard.press("Tab");
-  expect(await editorLine(page, 0)).toBe("Gain \\svg{ongoing}");
-
-  // Typing the name straight after \svg, with no brace, writes the braces
-  // around it and narrows on; Enter picks inside them.
-  await setEditor(page, "Gain |");
-  await page.keyboard.type("\\svggo");
-  expect(await editorLine(page, 0)).toBe("Gain \\svg{go}");
-  await expect(options.first()).toHaveText("gold");
-  await page.keyboard.press("Enter");
-  expect(await editorLine(page, 0)).toBe("Gain \\svg{gold}");
-
-  // One Ctrl-Z takes the braces back out, for a command that only starts
-  // with \svg.
-  await setEditor(page, "|");
-  await page.keyboard.type("\\svgs");
-  expect(await editorLine(page, 0)).toBe("\\svg{s}");
-  await page.keyboard.press("Control+z");
-  expect(await editorLine(page, 0)).toBe("\\svgs");
+  // A colon that ends a word offers nothing.
+  await setEditor(page, "Count:|");
+  await page.keyboard.press("Control+Space");
+  await expect(list).toBeHidden();
 
   // The dark theme draws a glyph's yellow variant, where it has one.
-  await setEditor(page, "Gain \\svg{|");
-  await page.keyboard.type("attack");
+  await setEditor(page, "Gain |");
+  await page.keyboard.type(":attack");
   const attack = options.filter({ hasText: /^attack$/ });
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
   await expect(attack.locator("img:visible")).toHaveAttribute("src", "../repo/assets/glyphs/attack.svg");
@@ -1386,153 +1219,4 @@ test("the editor suggests glyph names with their pictures after \\svg", async ({
   await expect(attack.locator("img:visible")).toHaveAttribute("src", "../repo/assets/glyphs/attack-yellow.svg");
 
   expect(appErrors(errors), "the page reported errors while completing glyphs").toEqual([]);
-});
-
-test("the theme toggle flips the theme and the choice survives a reload", async ({ app }) => {
-  const { page, errors } = app;
-
-  // theme.ts's own key. Read the starting theme rather than assuming one:
-  // initialTheme() falls back to the system preference when nothing is saved.
-  const THEME_KEY = "wasm-scenario-builder:theme";
-  const html = page.locator("html");
-  const before = await html.getAttribute("data-theme");
-  expect(["dark", "light"]).toContain(before);
-  const after = before === "dark" ? "light" : "dark";
-
-  const toggle = page.locator("#theme-toggle");
-  await expect(toggle).toHaveAttribute("aria-checked", String(before === "dark"));
-  await chooseFromMenu(page, "theme-toggle");
-  await expect(html).toHaveAttribute("data-theme", after);
-  // "Dark mode" is a checkbox item: checked exactly when the theme is dark.
-  await expect(toggle).toHaveAttribute("aria-checked", String(after === "dark"));
-  // The editor is themed along with the document.
-  await expect(page.locator(".cm-editor")).toHaveClass(after === "dark" ? /cm-github-dark/ : /cm-github-light/);
-
-  expect(await page.evaluate((key) => localStorage.getItem(key), THEME_KEY)).toBe(after);
-
-  await page.reload();
-  await expect(html).toHaveAttribute("data-theme", after);
-  await expect(toggle).toHaveAttribute("aria-checked", String(after === "dark"));
-
-  expect(appErrors(errors), "the page reported errors around the theme toggle").toEqual([]);
-});
-
-/**
- * Playwright reads a bare array given to test.use() as a [value, options]
- * tuple and keeps only its first element, so a route list is wrapped.
- */
-function routes(list: GithubRoute[]): GithubRoute[] {
-  return [list, { option: true }] as unknown as GithubRoute[];
-}
-
-test.describe("signed in", () => {
-  const REPO_PATH = "/repos/qwrtln/Homm3BG-mission-book";
-  test.use({
-    githubRoutes: routes([
-      { method: "GET", path: "/user", body: { login: "octotester" } },
-      {
-        method: "GET",
-        path: REPO_PATH,
-        body: {
-          name: "Homm3BG-mission-book",
-          owner: { login: "qwrtln" },
-          default_branch: "main",
-          permissions: { push: true },
-        },
-      },
-      { method: "GET", path: `${REPO_PATH}/branches`, body: [] },
-    ]),
-  });
-
-  test("the overflow menu works from the keyboard", async ({ app }) => {
-    const { page, errors } = app;
-    await page.evaluate(() => localStorage.setItem("github_token", "t"));
-    await page.reload();
-    await enterWorkspace(page);
-
-    const toggle = page.locator("#header-menu-toggle");
-    const menu = page.locator("#header-menu");
-    await toggle.focus();
-    await page.keyboard.press("Enter");
-    await expect(menu).toBeVisible();
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    // Signed in: Dark mode, Help, About, Send feedback, then Sign out. Arrows move and wrap.
-    await expect(page.locator("#theme-toggle")).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await expect(page.locator("#help-open")).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await expect(page.locator("#about-open")).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await expect(page.locator("#feedback-open")).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await expect(page.locator("#github-signout")).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await expect(page.locator("#theme-toggle")).toBeFocused();
-    await page.keyboard.press("ArrowUp");
-    await expect(page.locator("#github-signout")).toBeFocused();
-
-    // Escape closes and returns focus to the button.
-    await page.keyboard.press("Escape");
-    await expect(menu).toBeHidden();
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await expect(toggle).toBeFocused();
-
-    // A click outside closes it too.
-    await toggle.click();
-    await expect(menu).toBeVisible();
-    await page.locator("#status-bar").click();
-    await expect(menu).toBeHidden();
-
-    expect(appErrors(errors), "the page reported errors in the menu").toEqual([]);
-  });
-});
-
-test("the header names the open scenario, and follows a different one", async ({ app }) => {
-  const { page, errors } = app;
-  await expect(page.locator("#header-titles")).toBeVisible();
-  await expect(page.locator("#header-scenario")).toBeHidden();
-
-  await enterWorkspace(page);
-  await expect(page.locator("#scenario-title")).toHaveText(SCENARIO_NAME);
-  // The app title is for the welcome screen only.
-  await expect(page.locator("#header-titles")).toBeHidden();
-
-  await page.locator("#back-to-welcome").click();
-  await expect(page.locator("#welcome")).toBeVisible();
-  await expect(page.locator("#header-titles")).toBeVisible();
-
-  await page.locator("#scratch-coop").click();
-  await page.locator("#scenario-name").fill("Another Probe");
-  await page.locator("#go").click();
-  await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#scenario-title")).toHaveText("Another Probe");
-
-  expect(appErrors(errors), "the page reported errors while switching scenarios").toEqual([]);
-});
-
-test.describe("at 1024×700", () => {
-  test.use({ viewport: { width: 1024, height: 700 } });
-
-  test("the workspace header is one row", async ({ app }) => {
-    const { page, errors } = app;
-    await enterWorkspace(page);
-
-    // Every shown control's vertical centre is on one line, give or take the
-    // pixel that differing heights round to.
-    const centres = await page.evaluate(() =>
-      [...document.querySelectorAll("header button, header a, #scenario-title")]
-        .filter((node) => node instanceof HTMLElement && node.offsetParent !== null && !node.closest("[role=menu]"))
-        .map((node) => {
-          const box = node.getBoundingClientRect();
-          return box.top + box.height / 2;
-        }),
-    );
-    expect(centres.length).toBeGreaterThan(3);
-    const spread = Math.max(...centres) - Math.min(...centres);
-    expect(spread, `header controls sit at centres ${JSON.stringify(centres)}`).toBeLessThan(4);
-    const header = await page.locator("header").boundingBox();
-    expect(header?.height).toBeLessThan(60);
-
-    expect(appErrors(errors), "the page reported errors at 1024px").toEqual([]);
-  });
 });

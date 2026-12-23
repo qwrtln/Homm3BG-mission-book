@@ -1,6 +1,6 @@
+import type { PageRect } from "../../shared/page-diff.ts";
 import { PNG_DPI } from "../../shared/page-images.ts";
 import type { PageBox } from "../../shared/pdf-viewport.ts";
-import { type PageRect, pageHighlights } from "../../shared/synctex.ts";
 import { openDocument, type PdfDocument } from "./pdfjs.ts";
 
 /** Space around and between pages, in px. Matches .pdf-pages in styles/app.css. */
@@ -82,7 +82,7 @@ export function markChanges(container: HTMLElement, sizes: PageSize[], changes: 
     // The pages are the positioned pane's children's children, and the layer
     // sits at the pane's origin: page offsets place the marks in it as they are.
     const ratio = page.offsetWidth / size.width;
-    for (const rect of pageHighlights(rects, size.width, size.height)) {
+    for (const rect of rects) {
       const mark = document.createElement("div");
       mark.className = "pdf-change";
       mark.style.left = `${page.offsetLeft + rect.left * ratio - CHANGE_MARK_OUTSET}px`;

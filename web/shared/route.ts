@@ -1,6 +1,6 @@
 // The address of an open scenario: "#/drafts/<name>" for a new scenario's
 // draft, "#/updates/<name>" for a member's in-place edit of an existing one.
-// The name is the scenario's repository path without ".tex", so two scenarios
+// The name is the scenario's repository path without ".typ", so two scenarios
 // sharing a file name in different categories get different addresses:
 // "#/drafts/clash/gold_rush", "#/updates/coops/gold_rush". A draft's path drops
 // its leading "draft-scenarios/", which every draft shares.
@@ -41,15 +41,15 @@ export function buildRoute(kind: RouteKind, slug: string): string {
 }
 
 /**
- * @param texPath a scenario's repository path, e.g. "draft-scenarios/clash/x.tex"
+ * @param sourcePath a scenario's repository path, e.g. "draft-scenarios/clash/x.typ"
  * @returns e.g. "clash/x" for a draft, "draft-scenarios/clash/x" for an update
  */
-export function pathToSlug(kind: RouteKind, texPath: string): string {
-  const bare = texPath.replace(/\.tex$/, "");
+export function pathToSlug(kind: RouteKind, sourcePath: string): string {
+  const bare = sourcePath.replace(/\.(typ|tex)$/, "");
   return kind === "drafts" && bare.startsWith(DRAFT_ROOT) ? bare.slice(DRAFT_ROOT.length) : bare;
 }
 
 /** @returns the repository path pathToSlug turned into `slug` */
 export function slugToPath(kind: RouteKind, slug: string): string {
-  return `${kind === "drafts" ? DRAFT_ROOT : ""}${slug}.tex`;
+  return `${kind === "drafts" ? DRAFT_ROOT : ""}${slug}.typ`;
 }

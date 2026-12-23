@@ -1,3 +1,4 @@
+import { isLatexDraft } from "../../shared/build-plan.ts";
 import { basenameNoExt, escapeHtml, sanitizeFilename } from "../../shared/dom-strings.ts";
 import { isMacPlatform, keyLabel, shortcutKeys } from "../../shared/keymap.ts";
 import { type ConfirmChoice, type ConfirmOptions, requestChoice, requestConfirm, store } from "../store.ts";
@@ -15,8 +16,13 @@ export function buildKeyLabel(): string {
   return keyLabel(shortcutKeys("build", mac)[0], mac);
 }
 
+/** What the app says about a draft written before the book moved to Typst. */
+export const LATEX_DRAFT_NOTICE =
+  "This draft is LaTeX, from before the book moved to Typst. You can edit, save and download it, not build it.";
+
 /** The status shown once a scenario is open and nothing differs from what is shown, naming how to start a build. */
 export function readyStatus(): string {
+  if (isLatexDraft(store.getState().chosenPath)) return LATEX_DRAFT_NOTICE;
   return `Ready. Press Build PDF or ${buildKeyLabel()} to start.`;
 }
 

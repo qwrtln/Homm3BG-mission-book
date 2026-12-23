@@ -186,7 +186,7 @@ test.describe("category move carries the stored record to the new path", () => {
 });
 
 test.describe("a stored upload set offered against a branch's own assets", () => {
-  const BRANCH_PATH = "draft-scenarios/clash/half_written.tex";
+  const BRANCH_PATH = "draft-scenarios/clash/half_written.typ";
   const BRANCH_TEXT = "% from branch\n";
   const ASSET_PATH = "assets/images/half_written.png";
 
@@ -206,7 +206,7 @@ test.describe("a stored upload set offered against a branch's own assets", () =>
       },
       {
         method: "GET",
-        path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+        path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
         body: { content: btoa(BRANCH_TEXT) },
       },
       { method: "GET", path: /\/git\/blobs\//, body: { content: btoa("not really a png") } },
@@ -305,7 +305,7 @@ test.describe("signing out", () => {
 });
 
 test.describe("opening a branch weighs the local copy by its baseline", () => {
-  const BRANCH_PATH = "draft-scenarios/clash/half_written.tex";
+  const BRANCH_PATH = "draft-scenarios/clash/half_written.typ";
   const ADDRESS = "/web/app/?iss=https%3A%2F%2Fgithub.com%2Flogin%2Foauth#/drafts/clash/half_written";
   const BRANCH_TEXT = "% from branch\n";
   const BRANCH_SHA = "2b7bd37cd0574a3067d8725a80f1184364bd434d"; // git blob SHA of BRANCH_TEXT
@@ -324,7 +324,7 @@ test.describe("opening a branch weighs the local copy by its baseline", () => {
       },
       {
         method: "GET",
-        path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+        path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
         body: { content: btoa(BRANCH_TEXT) },
       },
     ]),
@@ -427,7 +427,7 @@ test.describe("opening a branch weighs the local copy by its baseline", () => {
 test.describe("an updates address with no GitHub answer", () => {
   test("signed out, a local copy opens in edit mode", async ({ app }) => {
     const { page } = app;
-    const path = "clash/arcane_artillery.tex";
+    const path = "clash/arcane_artillery.typ";
     await seedLocalRecord(page, path, { text: "% local edit of a Mission Book scenario\n" });
     await page.goto("/web/app/#/updates/clash/arcane_artillery");
     await page.reload();

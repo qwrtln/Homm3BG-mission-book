@@ -14,8 +14,8 @@ import { expect, openScenarioList, test } from "./fixtures.ts";
 // config.ts's TEMPLATES. These two are the app's own constants, not book
 // content, and nothing in the DOM names them — a blank pick is the only way
 // to reach them, so a test that checks what a blank pick loads has to.
-const TEMPLATE_SCENARIO_PATH = "templates/default.tex";
-const TEMPLATE_CAMPAIGN_PATH = "templates/campaign.tex";
+const TEMPLATE_SCENARIO_PATH = "templates/default.typ";
+const TEMPLATE_CAMPAIGN_PATH = "templates/campaign.typ";
 
 // The smallest structurally valid PDF: one empty page, no fonts, no content
 // stream. It stands in for a scenario's published PDF below.
@@ -253,7 +253,7 @@ test("Open editor leaves the welcome screen and loads the picked scenario's sour
   const results = await openScenarioList(page);
   const first = results.first();
   const firstPath = await first.getAttribute("data-path");
-  expect(firstPath).toMatch(/\.tex$/);
+  expect(firstPath).toMatch(/\.typ$/);
   await first.click();
 
   await page.locator("#scenario-name").fill("welcome picker test");
@@ -312,7 +312,7 @@ test("the blank-scenario links pick a template, and Open editor loads that templ
   const blankSource = await repoFile(page, TEMPLATE_SCENARIO_PATH);
   // Filed under Clash, so the template's heading names a Clash scenario.
   const blankExpected = withScenarioKind(withScenarioTitle(blankSource, "blank test"), "clash");
-  expect(blankExpected).toContain("{Clash Scenario}{blank test}");
+  expect(blankExpected).toContain("type: [Clash Scenario],\n  title: [blank test]");
   await expect
     .poll(() => editorText(page), { message: "the blank template never reached the editor" })
     .toBe(blankExpected);
@@ -444,7 +444,7 @@ test("copying a scenario preselects its category, and a switch files the copy el
   // The heading names the kind it is filed under, not the Clash it came from.
   await expect
     .poll(() => editorText(page), { message: "the copy's heading never named its new kind" })
-    .toMatch(/\\addscenariosection\{1\}\{Cooperative Scenario\}\{Filed Elsewhere\}/);
+    .toContain("type: [Cooperative Scenario],\n  title: [Filed Elsewhere]");
 
   expect(errors, "the page reported errors while filing a copy elsewhere").toEqual([]);
 });
@@ -510,7 +510,7 @@ test("the category choice is dimmed until there is a pick", async ({ app }) => {
 // rather than opening the draft over the other scenario's published PDF.
 test.describe("a copy whose name already has a local draft", () => {
   const NAME = "Draft Clash";
-  const DRAFT_KEY = "wasm-scenario-builder:draft:draft-scenarios/clash/draft_clash.tex";
+  const DRAFT_KEY = "wasm-scenario-builder:draft:draft-scenarios/clash/draft_clash.typ";
   const DRAFT_TEXT = "% the first copy, edited\n";
 
   /**

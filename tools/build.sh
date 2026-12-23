@@ -5,11 +5,12 @@ source tools/.language_base.sh
 DRAFTS_MODE=0
 OPTIMIZE=1
 FEEDBACK_PAGE=0
+MONO=0
 SCENARIO_SEARCH=""
 ARGS=""
 
 usage() {
-  echo "Usage: $0 [language] [-d|--drafts] [-s|--scenario SEARCH] [-f|--feedback] [-n|--no-optimize] [--args ARGUMENTS]"
+  echo "Usage: $0 [language] [-m|--mono] [-d|--drafts] [-s|--scenario SEARCH] [-f|--feedback] [-n|--no-optimize] [--args ARGUMENTS]"
   echo "Example: $0 pl -s sentinels"
   echo
   echo "Positional arguments:"
@@ -18,6 +19,7 @@ usage() {
   echo "                     (Incompatible with --drafts)"
   echo
   echo "Options:"
+  echo "  -m, --mono         Monochrome, for printing in black and white"
   echo "  -d, --drafts       Build the Draft Scenarios"
   echo "  -s, --scenario     Build a single Scenario matching the input given"
   echo "  -f, --feedback     Append the feedback page to a single Scenario"
@@ -25,7 +27,7 @@ usage() {
   echo "  --args             Additional arguments for Typst (e.g., \"--pages 2\")"
   echo "  -h, --help         Show this help message"
   echo
-  echo "Not available yet: -m|--mono and -p|--printable."
+  echo "Not available yet: -p|--printable."
   exit 1
 }
 
@@ -53,7 +55,7 @@ while [[ $# -gt 0 ]]; do
     -d|--drafts) DRAFTS_MODE=1 ;;
     -f|--feedback) FEEDBACK_PAGE=1 ;;
     -n|--no-optimize|--no-gs) OPTIMIZE=0 ;;
-    -m|--mono) not_yet "the monochrome mode" ;;
+    -m|--mono) MONO=1 ;;
     -p|--printable) not_yet "the printable mode" ;;
     -s|--scenario|--args)
       if [[ $# -lt 1 ]]; then
@@ -100,6 +102,39 @@ fi
 # The workflows set this: the PDF then names the commit it was built from instead of the version.
 if [[ -n "$HOMM3_GITHUB_BUILD" ]]; then
   INPUTS+=(--input "commit=$(git rev-parse HEAD)")
+fi
+
+# Recolored copies of the maps, for the monochrome mode. A copy is made again when its map changes.
+MAPS_CACHE=cache/monochrome-maps
+monochrome_map() {
+  local map=$1 copy="$MAPS_CACHE/${1##*/}" hash
+  hash=$(md5sum "$map" | cut -d ' ' -f 1)
+  [[ -f "$copy" && "$(cat "${copy%.png}.hash" 2>/dev/null)" == "$hash" ]] && return
+  echo "Converting $map to monochrome..."
+  : > "${copy%.png}.hash"
+  cp "$map" "$copy" && tools/to_monochrome.sh "$copy" && echo "$hash" > "${copy%.png}.hash"
+}
+
+if [[ "$MONO" -eq 1 ]]; then
+  INPUTS+=(--input mono=1)
+  MAPS=(assets/maps/*.png)
+  # A single Scenario needs the maps its file names. The Random Scenario puts some names together.
+  if [[ -n "$SCENARIO" && "$SCENARIO" != random_scenario ]]; then
+    MAPS=()
+    while read -r name; do
+      [[ -f "assets/maps/$name" ]] && MAPS+=("assets/maps/$name")
+    done < <(grep -o '"[^"]*\.png"' "$FILE" | tr -d '"' | sed 's|^maps/||' | sort -u)
+  fi
+  if [[ ${#MAPS[@]} -gt 0 ]]; then
+    mkdir -p "$MAPS_CACHE"
+    export MAPS_CACHE
+    export -f monochrome_map
+    jobs=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
+    printf '%s\0' "${MAPS[@]}" | xargs -0 -P "$jobs" -I{} bash -c 'monochrome_map "$1"' _ {} || {
+      echo "Failed to convert the maps to monochrome." >&2
+      exit 1
+    }
+  fi
 fi
 
 if [[ "$LANGUAGE" != "en" ]]; then

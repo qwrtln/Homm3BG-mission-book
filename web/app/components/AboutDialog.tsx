@@ -166,11 +166,6 @@ export function AboutDialog() {
           <StaticLicenseRow key={license.src} license={license} />
         ))}
       </Group>
-      <Group id="license-group-engine" title="LaTeX engine">
-        {LICENSE_GROUPS.engine.map((license) => (
-          <StaticLicenseRow key={license.src} license={license} />
-        ))}
-      </Group>
       {bundledPackages.length > 0 && (
         <Group id="license-group-bundled" wrapperId="license-bundled" title="Bundled libraries">
           {bundledPackages.map((pkg) => (

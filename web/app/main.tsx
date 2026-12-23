@@ -3,10 +3,9 @@ import { createRoot } from "react-dom/client";
 import { errorMessage } from "../shared/errors.ts";
 import { App } from "./App.tsx";
 import { initGithub, openRoute } from "./github/index.ts";
-import { ensureEngine } from "./modules/build.ts";
 import { initCategory } from "./modules/category.ts";
+import { ensureEngine } from "./modules/engine.ts";
 import { loadEntries } from "./modules/entries.ts";
-import { preloadCommonFiles } from "./modules/files.ts";
 import { listRecords, loadRecord, saveText, saveUploads, setBaseSha } from "./modules/local-store.ts";
 import { initShortcuts } from "./modules/shortcuts.ts";
 import { setStatus } from "./modules/status.ts";
@@ -45,6 +44,3 @@ Promise.allSettled([githubReady, entriesReady]).then(openRoute);
 
 // Starts on page load, not on Build click; errors surface later via ensureEngine's shared promise.
 ensureEngine().catch(() => {});
-
-// Same eager timing as the warm-up above; fills preloadedFiles before a scenario is picked.
-preloadCommonFiles().catch(() => {});

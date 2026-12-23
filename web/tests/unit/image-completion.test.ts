@@ -1,9 +1,9 @@
-// Tier 1 check of what the .tex editor offers inside an image argument.
+// Tier 1 check of what the editor offers inside an image argument.
 
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { completionContext, imageCompletions, macroPath } from "../../shared/image-completion.ts";
+import { completionContext, imageCompletions } from "../../shared/image-completion.ts";
 
 /**
  * The context at the "|" in `marked`, with the "|" taken out.
@@ -22,70 +22,54 @@ const UPLOADED = [
   "assets/map-files/my_scenario_4p.map",
 ];
 
-test("the last argument of \\addscenariosection is a header image argument", () => {
-  assert.deepEqual(contextAt("\\addscenariosection{1}{Clash Scenario}{Chain Link}{|}"), {
-    kind: "header",
-    typed: "",
-    from: 51,
-    to: 51,
-  });
-  assert.deepEqual(contextAt("\\addscenariosection{1}{Clash Scenario}{Chain Link}{\\ima|}")?.typed, "\\ima");
-  assert.equal(contextAt("\\addscenariosection{1}{Clash Scenario}{Chain |Link}{}"), null, "the title is not an image");
-  assert.equal(contextAt("\\addscenariosection{1}{Clash Scenario}{Chain Link}{x}|"), null, "past the closing brace");
+test("the header's image, #map and #picture take paths", () => {
+  assert.deepEqual(contextAt('  image: "|",'), { kind: "header", typed: "", from: 10, to: 10 });
+  assert.equal(contextAt('#map("my|", width: 8cm)')?.kind, "map");
+  assert.equal(contextAt('#align(center, picture("maps/|')?.kind, "picture");
+  assert.equal(contextAt('#map("x.png", caption: "|'), null, "the caption is not a path");
+  assert.equal(contextAt('image: "x"|'), null, "past the closing quote");
+  assert.equal(contextAt('#bitmap("|'), null);
 });
 
-test("\\includegraphics is a graphics argument, with or without options", () => {
-  assert.equal(contextAt("\\includegraphics{\\maps/|}")?.kind, "graphics");
-  const context = contextAt("  \\node {\\includegraphics[width=\\linewidth]{\\maps/my|}};");
-  assert.equal(context?.kind, "graphics");
-  assert.equal(context?.typed, "\\maps/my");
-  assert.equal(contextAt("\\includegraphics[width=|\\linewidth]{}"), null, "the options are not a path");
-  assert.equal(contextAt("plain text |"), null);
+test("a pick replaces the whole path the cursor sits in, up to the closing quote", () => {
+  const context = contextAt('#map("o|ld.png")');
+  assert.deepEqual([context?.from, context?.to], [6, 13]);
 });
 
-test("a pick replaces the whole path the cursor sits in, up to the closing brace", () => {
-  const context = contextAt("\\includegraphics{\\maps/o|ld.png}");
-  assert.deepEqual([context?.from, context?.to], [17, 30]);
-});
-
-test("macroPath writes an upload the way a scenario references it", () => {
-  assert.equal(macroPath("assets/images/my_scenario.png"), "\\images/my_scenario.png");
-  assert.equal(macroPath("assets/maps/my_scenario_2p.png"), "\\maps/my_scenario_2p.png");
-  assert.equal(macroPath("assets/map-files/my_scenario_4p.map"), null, "a map file is no image");
-});
-
-test("a header argument offers header images only", () => {
-  const context = contextAt("\\addscenariosection{1}{Clash Scenario}{X}{|}");
-  assert.ok(context);
-  assert.deepEqual(imageCompletions(UPLOADED, context), ["\\images/my_scenario.png"]);
-});
-
-test("\\includegraphics offers maps first, then header images", () => {
-  const context = contextAt("\\includegraphics{|}");
-  assert.ok(context);
-  assert.deepEqual(imageCompletions(UPLOADED, context), [
-    "\\maps/my_scenario_2p.png",
-    "\\maps/my_scenario_4p.png",
-    "\\images/my_scenario.png",
+test("each argument offers its folders, written from its own root", () => {
+  const offered = (marked: string) => {
+    const context = contextAt(marked);
+    assert.ok(context);
+    return imageCompletions(UPLOADED, context);
+  };
+  assert.deepEqual(offered('image: "|'), ["images/my_scenario.png"]);
+  assert.deepEqual(offered('#map("|'), ["my_scenario_2p.png", "my_scenario_4p.png"]);
+  assert.deepEqual(offered('#picture("|'), [
+    "maps/my_scenario_2p.png",
+    "maps/my_scenario_4p.png",
+    "images/my_scenario.png",
   ]);
 });
 
 test("typed text narrows the list, prefix matches first, ignoring case", () => {
-  const prefix = contextAt("\\includegraphics{\\MAPS/my_scenario_4|}");
+  const prefix = contextAt('#map("MY_SCENARIO_4|');
   assert.ok(prefix);
-  assert.deepEqual(imageCompletions(UPLOADED, prefix), ["\\maps/my_scenario_4p.png"]);
+  assert.deepEqual(imageCompletions(UPLOADED, prefix), ["my_scenario_4p.png"]);
 
-  const substring = contextAt("\\includegraphics{2p|}");
+  const substring = contextAt('#map("2p|');
   assert.ok(substring);
-  assert.deepEqual(imageCompletions(UPLOADED, substring), ["\\maps/my_scenario_2p.png"]);
+  assert.deepEqual(imageCompletions(UPLOADED, substring), ["my_scenario_2p.png"]);
 
-  const mixed = contextAt("\\includegraphics{\\images|}");
+  const mixed = contextAt('#picture("images|');
   assert.ok(mixed);
-  assert.deepEqual(imageCompletions(["assets/maps/images.png", ...UPLOADED], mixed), ["\\images/my_scenario.png"]);
+  assert.deepEqual(imageCompletions(["assets/maps/my_images.png", ...UPLOADED], mixed), [
+    "images/my_scenario.png",
+    "maps/my_images.png",
+  ]);
 });
 
 test("a path typed out in full is not offered again", () => {
-  const context = contextAt("\\includegraphics{\\maps/my_scenario_2p.png|}");
+  const context = contextAt('#map("my_scenario_2p.png|")');
   assert.ok(context);
   assert.deepEqual(imageCompletions(UPLOADED, context), []);
 });

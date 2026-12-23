@@ -26,7 +26,7 @@ export function RulesPane({ hidden }: PaneProps) {
     <Pane id="rules" hidden={hidden}>
       <h3 id="wizard-rules-label">Additional rules</h3>
       <p className="hint">
-        One rule per field. Glyphs such as <code>{"\\svg{gold}"}</code> are kept as typed.
+        One rule per field. Glyphs such as <code>{":gold:"}</code> are kept as typed.
       </p>
       <div className="wizard-field">
         <p className="wizard-label" id="wizard-rule-chips-label">

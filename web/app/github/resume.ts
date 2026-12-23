@@ -17,7 +17,7 @@ import { entryLabel } from "../modules/draft-labels.ts";
 import { deleteDraft, saveDraft } from "../modules/drafts.ts";
 import { requireEditor } from "../modules/editor-api.ts";
 import { loadEntries } from "../modules/entries.ts";
-import { preloadFile } from "../modules/files.ts";
+import { fetchRepoText } from "../modules/files.ts";
 import { githubSaveState, resetGithubSaveState } from "../modules/github-save-state.ts";
 import { setScenarioTitle } from "../modules/header.ts";
 import { listLocalSnapshots } from "../modules/local-snapshots.ts";
@@ -131,14 +131,14 @@ export async function startEdit(path: string, title: string): Promise<void> {
   if (!token || !context?.isMember) return;
   store.setState({ editBranch: null, pickerBusy: true });
   try {
-    const branch = await findEditBranch(token, { username: context.username, texPath: path });
+    const branch = await findEditBranch(token, { username: context.username, sourcePath: path });
 
     const open = async (startOver: boolean): Promise<void> => {
       store.setState({ editBranch: null });
       const source =
         branch && !startOver
           ? await getRepoFile(token, UPSTREAM_OWNER, UPSTREAM_REPO, path, branch)
-          : ((await preloadFile(path)).content as string);
+          : await fetchRepoText(path);
       if (source == null) throw new Error(`"${path}" is not in the repository.`);
       const opened = await openForEdit(path, title, source, { startOver: branch !== null && startOver });
       if (!opened) return;
@@ -193,17 +193,17 @@ export async function openResumableDraft(draft: ResumableDraft): Promise<"opened
   setStatus("Loading your draft…", { spinning: true });
   try {
     const [content, assets] = await Promise.all([
-      getRepoFile(token, owner, repo, draft.texPath, draft.branch),
+      getRepoFile(token, owner, repo, draft.sourcePath, draft.branch),
       Promise.all(
         draft.assets.map(async (a) => ({ path: a.path, bytes: await getBlobBytes(token, owner, repo, a.sha) })),
       ),
     ]);
-    if (content == null) throw new Error(`"${draft.texPath}" is no longer on that branch.`);
+    if (content == null) throw new Error(`"${draft.sourcePath}" is no longer on that branch.`);
 
-    const title = basenameNoExt(draft.texPath)
+    const title = basenameNoExt(draft.sourcePath)
       .replace(/[-_]+/g, " ")
       .replace(/\b\w/g, (c) => c.toUpperCase());
-    const local = await offerLocalDraft(draft.texPath, title, content, draft.texSha, assets);
+    const local = await offerLocalDraft(draft.sourcePath, title, content, draft.sourceSha, assets);
     if (local.choice === "cancel") {
       setStatus(readyStatus());
       clearRoute();
@@ -215,7 +215,7 @@ export async function openResumableDraft(draft: ResumableDraft): Promise<"opened
     resetGithubSaveState();
     githubSaveState.edit = draft.kind === "edit" ? { startOver: false } : null;
 
-    store.setState({ chosenPath: draft.texPath });
+    store.setState({ chosenPath: draft.sourcePath });
     setScenarioTitle(title);
     reflectRoute();
     store.setState({ buildDisabled: false, downloadDisabled: true }); // Build, or Stop mid-build: both apply
@@ -231,9 +231,9 @@ export async function openResumableDraft(draft: ResumableDraft): Promise<"opened
     } else {
       // Gone from the editor; written at once so a crash within the next 400
       // ms cannot leave the old local text under this key.
-      saveDraft(draft.texPath, content);
-      await saveOpenedText(draft.texPath, content, draft.texSha);
-      await clearUploads(draft.texPath);
+      saveDraft(draft.sourcePath, content);
+      await saveOpenedText(draft.sourcePath, content, draft.sourceSha);
+      await clearUploads(draft.sourcePath);
       markClean();
     }
 
@@ -294,7 +294,7 @@ export async function resumeDraft(draft: ResumableDraft): Promise<void> {
   // The scenario just left: its open copy is newer than the branch, and has its PDF.
   if (
     isParked() &&
-    draft.texPath === store.getState().chosenPath &&
+    draft.sourcePath === store.getState().chosenPath &&
     (draft.kind === "edit") === Boolean(githubSaveState.edit)
   ) {
     await returnToParked();

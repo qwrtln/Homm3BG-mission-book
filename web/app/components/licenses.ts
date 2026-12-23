@@ -10,13 +10,4 @@ export interface StaticLicense {
 /** The About dialog's license groups. A bundled npm package needs no row: the build lists it in licenses.json. */
 export const LICENSE_GROUPS = {
   app: [{ src: "../LICENSE", name: "Scenario builder", kind: "AGPL-3.0" }],
-  engine: [
-    {
-      src: "../shared/vendor/texlyre-busytex.LICENSE",
-      name: "TeXlyre BusyTeX",
-      kind: "AGPL-3.0",
-      home: { href: "https://github.com/TeXlyre/texlyre-busytex", label: "github.com/TeXlyre/texlyre-busytex" },
-    },
-    { src: "../LATEX-ENGINE-NOTICE", name: "BusyTeX and TeX Live", kind: "Several licenses" },
-  ],
 } satisfies Record<string, StaticLicense[]>;

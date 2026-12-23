@@ -61,7 +61,7 @@ jobs:
       fail-fast: false
       matrix:
         scenario: ${{ fromJson(needs.find_scenarios.outputs.scenarios) }}
-        variant: ["color"]  # "mono" is not available with Typst yet
+        variant: ["color", "mono"]
         language: ["${{ inputs.language }}"]
     steps:
       - name: Set up repository
@@ -80,7 +80,7 @@ jobs:
       - name: Compile scenario
         run: |
           docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
-            tools/build.sh ${{ inputs.language }} -s ${{ matrix.scenario }} --feedback
+            tools/build.sh ${{ inputs.language }} -s ${{ matrix.scenario }} --feedback ${{ matrix.variant == 'mono' && '--mono' || '' }}
           mkdir -p ${{ matrix.scenario }}
           mv ${{ matrix.scenario }}.pdf ${{ matrix.scenario }}/${{ steps.set-filename.outputs.filename }}
 

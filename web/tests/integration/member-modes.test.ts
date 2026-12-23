@@ -204,7 +204,7 @@ test.describe("a member with work to resume", () => {
       {
         method: "GET",
         path: /\/compare\//,
-        body: { files: [{ filename: "draft-scenarios/clash/half_written.tex", sha: "s", status: "added" }] },
+        body: { files: [{ filename: "draft-scenarios/clash/half_written.typ", sha: "s", status: "added" }] },
       },
     ]),
   });

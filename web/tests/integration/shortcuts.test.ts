@@ -54,11 +54,11 @@ async function lastDefaultPrevented(page: Page): Promise<boolean | null | undefi
  * The recorded compile calls so far.
  */
 async function compileCalls(page: Page): Promise<unknown[]> {
-  return (await engineCalls(page)).filter((call) => call.method === "LuaLatex.compile");
+  return (await engineCalls(page)).filter((call) => call.method === "Worker.compile");
 }
 
 /**
- * Makes every stub compile hang until released. See texlyre-busytex-stub.js.
+ * Makes every stub compile hang until released. See typst-worker-stub.js.
  */
 async function holdCompiles(page: Page): Promise<void> {
   await page.evaluate(() => {

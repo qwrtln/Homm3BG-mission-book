@@ -14,15 +14,15 @@ export function escapeHtml(text: unknown): string {
   return String(text).replace(/[&<>"']/g, (c) => replacements[c]);
 }
 
-/** The filename part of a path, without its .tex extension. */
+/** The filename part of a path, without its .typ (or, for an old draft, .tex) extension. */
 export function basenameNoExt(path: string): string {
   // split always yields at least one element, so pop never returns undefined.
   const base = path.split("/").pop() as string;
-  return base.replace(/\.tex$/, "");
+  return base.replace(/\.(typ|tex)$/, "");
 }
 
 /**
- * Safe .tex basename: lowercase, underscores for anything else, "untitled"
+ * Safe scenario basename: lowercase, underscores for anything else, "untitled"
  * if that leaves nothing.
  */
 export function sanitizeFilename(name: string): string {

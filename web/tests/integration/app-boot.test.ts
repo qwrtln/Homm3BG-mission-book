@@ -1,7 +1,7 @@
 // Tier 2. The real web/app/index.html, loaded in headless Chromium via
 // Playwright. Real DOM, real modules, real event wiring. The LaTeX engine is
 // stubbed at its vendored module path before the page is navigated, so no
-// WASM is fetched and no texlive-*.data is downloaded. See
+// WASM is fetched and no compiler is downloaded. See
 // web/tests/README.md.
 
 import { expect, test } from "@playwright/test";
@@ -19,7 +19,7 @@ test("the app boots, lists the book's scenarios, and selects one", async ({ page
 
   // Install the stubs before navigating: the stubs must be in place before
   // the app's modules are fetched, or the real engine wrapper is already on
-  // its way and a ~341 MB engine download starts.
+  // its way and a ~30 MB compiler download starts.
   await installEngineStub(page);
   // No route is stubbed. The app must not call the GitHub API on a cold load,
   // and an unmatched call fails loudly with a 599 rather than reaching it.
@@ -47,7 +47,7 @@ test("the app boots, lists the book's scenarios, and selects one", async ({ page
   const first = results.first();
   const firstTitle = (await first.textContent())!.trim();
   const firstPath = await first.getAttribute("data-path");
-  expect(firstPath).toMatch(/\.tex$/);
+  expect(firstPath).toMatch(/\.typ$/);
   expect(firstTitle.length).toBeGreaterThan(0);
 
   // Playwright's click() dispatches a real mouse sequence including
@@ -63,7 +63,7 @@ test("the app boots, lists the book's scenarios, and selects one", async ({ page
   // so this proves the app asked for the engine AND that it got the stub.
   const engineCalls = await page.evaluate(() => globalThis.__stubEngineCalls || []);
   expect(
-    engineCalls.some((call) => call.method === "BusyTexRunner.initialize"),
+    engineCalls.some((call) => call.method === "Worker.init"),
     `the stub engine was never initialized; recorded calls: ${JSON.stringify(engineCalls)}`,
   ).toBe(true);
 

@@ -53,3 +53,57 @@ jobs:
           name: ${{ steps.artifact_name.outputs.artifact_name }}
           path: ${{ steps.artifact_name.outputs.file_name }}
           retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
+
+  build_monochrome:
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.artifact_name.outputs.artifact_name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: en
+            language_name: English
+          - language: pl
+            language_name: Polski
+          - language: fr
+            language_name: Francais
+    steps:
+      - name: Set up repository
+        uses: actions/checkout@v6
+
+      - name: Set version
+        run: echo "VERSION=$(cat .version | tr . _)" >> $GITHUB_ENV
+
+      - name: Create artifact name
+        id: artifact_name
+        run: |
+          ARTIFACT_NAME="Heroes3_${{ matrix.language_name }}_Fan_Made_Mission_Book_${{ env.VERSION }}-monochrome"
+          FILE_NAME="Heroes3_${{ matrix.language_name }}_Fan_Made_Mission_Book_${{ env.VERSION }}-monochrome.pdf"
+          echo "ARTIFACT_NAME=${ARTIFACT_NAME}" >> "$GITHUB_OUTPUT"
+          echo "FILE_NAME=${FILE_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache monochrome maps
+        uses: actions/cache@v5
+        with:
+          path: cache/monochrome-maps
+          key: monochrome-maps-${{ hashFiles('assets/maps/*.png', 'tools/to_monochrome.sh') }}
+          restore-keys: |
+            monochrome-maps-
+
+      - name: Compile monochrome mission book
+        run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
+            tools/build.sh ${{ matrix.language }} --mono
+
+      - name: Optimize PDF
+        run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
+            tools/optimize.sh ${{ matrix.language }}
+          mv main_${{ matrix.language }}_optimized.pdf ${{ steps.artifact_name.outputs.file_name }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.artifact_name.outputs.artifact_name }}
+          path: ${{ steps.artifact_name.outputs.file_name }}
+          retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}

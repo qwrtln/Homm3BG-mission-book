@@ -63,7 +63,8 @@ examples are in `docs/scripts.md`. A book builds in seconds: build and look at
 the pages after every change to `lib/book.typ`, in every language.
 
 `tools/build.sh` passes its choices to Typst as `--input`: `lang`, `scenario`,
-`feedback`, `commit`. The monochrome and the printable mode are not ported yet.
+`feedback`, `commit`, `mono`. The printable mode is not ported. A change to
+`lib/book.typ` can break the monochrome book (`-m`) alone, so build that too.
 PDF files in the repository root are build results and ignored — do not commit
 them.
 

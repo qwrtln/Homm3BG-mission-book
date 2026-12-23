@@ -1,5 +1,7 @@
-import { downloadPdf, downloadPng, toggleBuild } from "../../modules/build.ts";
+import { isLatexDraft } from "../../../shared/build-plan.ts";
+import { downloadPdf, downloadPng, downloadSource, toggleBuild } from "../../modules/build.ts";
 import { registerBuildButton } from "../../modules/build-button.ts";
+import { LATEX_DRAFT_NOTICE } from "../../modules/dom.ts";
 import { openUploadDialog } from "../../modules/uploads.ts";
 import { useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
@@ -11,6 +13,7 @@ import { LABEL, NARROW, PHONE_HIDDEN, SEGMENT } from "./narrow.ts";
 /** Build, which turns into Stop while a build runs. */
 function BuildButton() {
   const building = useAppStore((s) => s.building);
+  const latex = useAppStore((s) => isLatexDraft(s.chosenPath));
   const disabled = useAppStore((s) => s.buildDisabled);
   const idleTitle = useAppStore((s) => s.buildIdleTitle);
   const minWidth = useAppStore((s) => s.buildMinWidth);
@@ -23,8 +26,8 @@ function BuildButton() {
       size="compact"
       iconed
       className={`rounded-r-none ${SEGMENT} ${NARROW} ${building ? "stop" : ""}`}
-      disabled={disabled}
-      title={building ? "Stop the build" : idleTitle}
+      disabled={disabled || latex}
+      title={latex ? LATEX_DRAFT_NOTICE : building ? "Stop the build" : idleTitle}
       style={minWidth === null ? undefined : { minWidth }}
       onClick={toggleBuild}
     >
@@ -38,7 +41,9 @@ function BuildButton() {
 
 /** Download, with its menu of formats. It goes icon-only first, below 1024px. */
 function DownloadMenu() {
-  const disabled = useAppStore((s) => s.downloadDisabled);
+  const latex = useAppStore((s) => isLatexDraft(s.chosenPath));
+  // A .tex draft has no PDF to give, only its own text.
+  const disabled = useAppStore((s) => s.downloadDisabled) && !latex;
   const menu = useMenu();
 
   return (
@@ -57,12 +62,20 @@ function DownloadMenu() {
         <span className="label max-[1023px]:sr-only">Download</span>
       </Button>
       <MenuList id="download-menu" label="Download" open={menu.open} {...menu.menuProps}>
-        <MenuItem id="download-pdf" onClick={downloadPdf}>
-          PDF
-        </MenuItem>
-        <MenuItem id="download-png" onClick={downloadPng}>
-          PNG
-        </MenuItem>
+        {latex ? (
+          <MenuItem id="download-source" onClick={downloadSource}>
+            LaTeX source
+          </MenuItem>
+        ) : (
+          <>
+            <MenuItem id="download-pdf" onClick={downloadPdf}>
+              PDF
+            </MenuItem>
+            <MenuItem id="download-png" onClick={downloadPng}>
+              PNG
+            </MenuItem>
+          </>
+        )}
       </MenuList>
     </span>
   );

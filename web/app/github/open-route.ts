@@ -81,12 +81,14 @@ async function resolveRoute(): Promise<void> {
   }
   const context = getGithubContext();
   const path = slugToPath(route.kind, route.slug);
+  // A draft from before the book moved to Typst has the same address and a .tex file.
+  const old = path.replace(/typ$/, "tex");
   // Signed in but the account lookup failed: the address may still be valid, so keep it.
   if (getToken() && !context) {
-    await reopenLocalDraft(path);
+    if (!(await reopenLocalDraft(path))) await reopenLocalDraft(old);
     return;
   }
-  const remote = (context?.drafts ?? []).filter((d) => d.texPath === path);
+  const remote = (context?.drafts ?? []).filter((d) => d.sourcePath === path || d.sourcePath === old);
 
   if (route.kind === "drafts") {
     const branch = remote.find((d) => d.kind === "new");
@@ -94,7 +96,7 @@ async function resolveRoute(): Promise<void> {
       const outcome = await openResumableDraft(branch);
       if (outcome === "cancelled" || store.getState().chosenPath) return; // a cancel has cleared the address
     }
-    if (await reopenLocalDraft(path)) return;
+    if ((await reopenLocalDraft(path)) || (await reopenLocalDraft(old))) return;
   } else if (context?.isMember) {
     const branch = remote.find((d) => d.kind === "edit");
     if (branch) {
@@ -106,7 +108,7 @@ async function resolveRoute(): Promise<void> {
       await startEdit(entry.path, entry.title);
       if (store.getState().chosenPath) return;
     }
-  } else if (await reopenLocalDraft(path)) {
+  } else if ((await reopenLocalDraft(path)) || (await reopenLocalDraft(old))) {
     return; // signed out, or no member: the local copy is all there is
   }
   clearRoute();

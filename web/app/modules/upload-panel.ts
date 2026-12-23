@@ -154,7 +154,7 @@ export async function addHeaderFile(id: UploadPanelId, file: File | undefined): 
   if (!file) return;
   if (!HEADER_EXTENSIONS.includes(fileExtension(file.name))) {
     patch(id, {
-      headerStatus: { kind: "text", text: `${file.name} is not a PNG or JPG — LaTeX cannot include it. Pick another.` },
+      headerStatus: { kind: "text", text: `${file.name} is not a PNG or JPG — Typst cannot include it. Pick another.` },
     });
     return;
   }

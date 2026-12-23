@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      - 'templates/**'
       - '.github/workflows/test-web.yaml'
 
 jobs:

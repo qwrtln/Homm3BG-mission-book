@@ -1,9 +1,7 @@
 // Builds web/app/index.html into web/dist/, and serves it in development.
 //
 // The app reaches one level above itself at run time, for files the bundle
-// must not hold: the BusyTeX engine (core/), the wrapper and the carried
-// texmf bundle (shared/), and the book's own sources (repo/). Those stay at
-// their ../ URLs. The deploy copies web/dist/ to site/builder/ and the
+// must not hold: the book's own sources (repo/). Those stay at their ../ URL. The deploy copies web/dist/ to site/builder/ and the
 // allow-list in publish-docs.yaml puts them at the site root; in development
 // outOfBundleAssets() serves them from disk.
 
@@ -14,15 +12,15 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { glyphCatalog } from "./glyph-usage.ts";
 
-const WEB = dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = dirname(WEB);
+const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
 const CONTENT_TYPES: Record<string, string> = {
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
-  ".tex": "text/plain; charset=utf-8",
+  ".typ": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -30,22 +28,8 @@ const CONTENT_TYPES: Record<string, string> = {
   ".wasm": "application/wasm",
 };
 
-/** Dev URL prefixes served from web/, as they sit one level above the page when deployed. */
-const WEB_PREFIXES = ["/web/shared/vendor/", "/web/shared/texmf/", "/web/core/"];
-
 /** The dev URL prefix served from the repository root. */
 const REPO_PREFIX = "/web/repo/";
-
-/**
- * Cross-origin isolation, which the engine's worker needs. Vite adds
- * server.headers only to the responses it serves itself, so
- * outOfBundleAssets() sets them too: without them the worker script and the
- * engine files load without COEP, and the browser blocks the worker.
- */
-const ISOLATION_HEADERS: Record<string, string> = {
-  "Cross-Origin-Opener-Policy": "same-origin",
-  "Cross-Origin-Embedder-Policy": "require-corp",
-};
 
 /** The name of the file holding the bundled packages' license texts, next to index.html. */
 const NOTICES_FILE = "licenses.json";
@@ -67,18 +51,12 @@ function outOfBundleAssets(): Plugin {
           res.end("Bad request");
           return;
         }
-        let root: string;
-        let relative: string;
-        if (pathname.startsWith(REPO_PREFIX)) {
-          root = REPO_ROOT;
-          relative = pathname.slice(REPO_PREFIX.length);
-        } else if (WEB_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
-          root = WEB;
-          relative = pathname.slice("/web/".length);
-        } else {
+        if (!pathname.startsWith(REPO_PREFIX)) {
           next();
           return;
         }
+        const root = REPO_ROOT;
+        const relative = pathname.slice(REPO_PREFIX.length);
         const file = normalize(join(root, relative));
         // Never the repository's .git, should the dev server be opened to the network (--host).
         const inside = file.startsWith(root + sep) && !relative.split("/").includes(".git");
@@ -87,10 +65,26 @@ function outOfBundleAssets(): Plugin {
           res.end("Not found");
           return;
         }
-        for (const [name, value] of Object.entries(ISOLATION_HEADERS)) res.setHeader(name, value);
         res.setHeader("Content-Type", CONTENT_TYPES[extname(file).toLowerCase()] ?? "application/octet-stream");
         res.end(readFileSync(file));
       });
+    },
+  };
+}
+
+/** The module the editor's glyph suggestions come from. */
+const GLYPHS_MODULE = "virtual:glyphs";
+
+/** Builds the glyph names and their use counts into the app, from the repository beside it. */
+function glyphs(): Plugin {
+  const resolved = `\0${GLYPHS_MODULE}`;
+  return {
+    name: "glyphs",
+    resolveId(id) {
+      return id === GLYPHS_MODULE ? resolved : null;
+    },
+    load(id) {
+      return id === resolved ? `export default ${JSON.stringify(glyphCatalog(REPO_ROOT))};` : null;
     },
   };
 }
@@ -104,6 +98,12 @@ interface BundledPackage {
 }
 
 const LICENSE_FILE = /^(licen[sc]e|copying)(\.(md|txt))?$/i;
+
+/**
+ * The compiler's packages. They reach the worker's bundle, which the plugin
+ * below does not see, so they are listed by name.
+ */
+const WORKER_PACKAGES = ["@myriaddreamin/typst.ts", "@myriaddreamin/typst-ts-web-compiler"];
 
 /** The module the About dialog imports its list of bundled packages from. */
 const PACKAGES_MODULE = "virtual:bundled-packages";
@@ -131,7 +131,7 @@ function packageDir(id: string): string | null {
 
 /** The directory of every npm package with a module in one of the chunks, sorted by package name. */
 function packageDirs(moduleIds: Iterable<string>): string[] {
-  const dirs = new Set<string>();
+  const dirs = new Set<string>(WORKER_PACKAGES.map((name) => join(REPO_ROOT, "web/node_modules", name)));
   for (const id of moduleIds) {
     const dir = id.startsWith("\0") ? null : packageDir(id.split("?")[0]);
     if (dir) dirs.add(dir);
@@ -194,7 +194,12 @@ function licenseNotices(): Plugin {
       if (!build) return;
       const ids = Object.values(bundle).flatMap((chunk) => (chunk.type === "chunk" ? Object.keys(chunk.modules) : []));
       const texts: Record<string, string> = {};
-      for (const dir of packageDirs(ids)) texts[bundledPackage(dir).name] = licenseText(dir);
+      const packages = packageDirs(ids).map((dir) => ({ ...bundledPackage(dir), text: licenseText(dir) }));
+      // A package that ships no text, as the Typst compiler's does, gets that
+      // of another bundled package under the same license.
+      for (const { name, license, text } of packages) {
+        texts[name] = text || (packages.find((other) => other.license === license && other.text)?.text ?? "");
+      }
       this.emitFile({ type: "asset", fileName: NOTICES_FILE, source: `${JSON.stringify(texts, null, 2)}\n` });
     },
   };
@@ -205,10 +210,11 @@ export default defineConfig(({ command }) => ({
   // The dev server mounts the page where the tests and serve.sh expect it. The
   // build uses relative URLs, so the same files work under /builder/.
   base: command === "serve" ? "/web/app/" : "./",
-  plugins: [react(), tailwindcss(), outOfBundleAssets(), licenseNotices()],
-  server: {
-    headers: ISOLATION_HEADERS,
-  },
+  plugins: [react(), tailwindcss(), outOfBundleAssets(), glyphs(), licenseNotices()],
+  // The compiler is a module worker that loads its WASM glue lazily.
+  worker: { format: "es" },
+  // Pre-bundling would move the WASM glue away from the file it names.
+  optimizeDeps: { exclude: ["@myriaddreamin/typst.ts", "@myriaddreamin/typst-ts-web-compiler"] },
   build: {
     outDir: "../dist",
     emptyOutDir: true,

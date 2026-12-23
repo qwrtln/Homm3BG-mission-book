@@ -47,8 +47,12 @@ const FIXED_BODY_LINE = "Edited in the browser mission book editor.";
  *
  * @returns checklist: the items must be ticked; gates: the scenario must be saved and built
  */
-export function submitRequirements({ mode }: { mode: "new" | "edit" }): { checklist: boolean; gates: boolean } {
-  if (mode === "edit") return { checklist: false, gates: false };
+export function submitRequirements({ mode, latex = false }: { mode: "new" | "edit"; latex?: boolean }): {
+  checklist: boolean;
+  gates: boolean;
+} {
+  // A .tex draft cannot be built here, so there is nothing to check it against.
+  if (mode === "edit" || latex) return { checklist: false, gates: false };
   return { checklist: true, gates: true };
 }
 

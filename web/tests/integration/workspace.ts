@@ -75,9 +75,9 @@ export async function enterWorkspace(page: Page): Promise<string> {
 }
 
 /**
- * Makes every stub compile fail with a LuaLaTeX-style log whose one error
- * sits on `line` of whichever file `inside` names: "scenario" is the file the
- * build staged from the editor, read back from the generated structure.tex.
+ * Makes every stub compile fail with one error on `line` of the file `inside`
+ * names: "scenario" is the scenario being built, "macros" the book's layout.
+ * The error marks a "#foo" on that line, when there is one.
  *
  * @param page
  * @param error
@@ -85,19 +85,20 @@ export async function enterWorkspace(page: Page): Promise<string> {
 export async function failCompiles(page: Page, error: { line: number; inside: "scenario" | "macros" }): Promise<void> {
   await page.evaluate(({ line, inside }: { line: number; inside: string }) => {
     globalThis.__stubCompileResult = (options) => {
-      const structure = options.additionalFiles.find((file) => file.path === "structure.tex");
-      const text = typeof structure?.content === "string" ? structure.content : "";
-      const scenario = /\\include\{([^}]+)\}/.exec(text)?.[1];
-      // Fail here, by name, rather than later as "no jump button" with a log naming ./undefined.
-      if (scenario === undefined) throw new Error("failCompiles: no \\include in the staged structure.tex");
-      const opened = inside === "scenario" ? `(./${scenario}` : `(./${scenario} (./sections/macros.tex`;
+      const scenario = `${options.inputs.scenario}.typ`;
+      const source = String(options.files.find((file) => file.path === scenario)?.content ?? "");
+      const text = source.split("\n")[line - 1] ?? "";
+      const from = Math.max(text.indexOf("#foo"), 0);
       return {
-        success: false,
         pdf: null,
-        synctex: null,
-        log: ["(./main_en.tex (./structure.tex", opened, "! Undefined control sequence.", `l.${line} \\foo`].join("\n"),
-        exitCode: 1,
-        logs: [],
+        diagnostics: [
+          {
+            path: inside === "scenario" ? `/${scenario}` : "/lib/book.typ",
+            range: `${line - 1}:${from}-${line - 1}:${text.length}`,
+            severity: "error",
+            message: "unknown variable: foo",
+          },
+        ],
       };
     };
   }, error);

@@ -73,9 +73,9 @@ interface ResumableDraft {
   branch: string;
   /** "edit" for a member's in-place edit of an existing scenario, "new" for a draft of a new one. */
   kind: "edit" | "new";
-  texPath: string;
+  sourcePath: string;
   /** Git blob SHA of the .tex on the branch, from the compare. */
-  texSha: string;
+  sourceSha: string;
   assets: { path: string; sha: string }[];
   /** ISO date of the newest commit on the branch; absent if unknown. */
   lastEdit?: string;

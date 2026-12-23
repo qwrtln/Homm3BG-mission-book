@@ -1,4 +1,3 @@
-import { DRAFT_GROUP_FILES, type GroupFile } from "./build-plan.ts";
 import { pullRequestBody } from "./submit-checklist.ts";
 
 export const UPSTREAM_OWNER = "qwrtln";
@@ -378,10 +377,13 @@ export async function validateTokenContext(token: string): Promise<GithubContext
 /** GitHub's page size for the branch list; a full page may hide more branches. */
 const BRANCH_PAGE_SIZE = 100;
 
+/** A scenario's source, in a category directory of either book. */
+const SCENARIO_FILE = /^(?:draft-scenarios\/)?(?:coops|clash|campaigns|alliances)\/[^/]+\.(?:typ|tex)$/;
+
 /**
  * One work branch's draft, read by diffing it against the default branch.
  *
- * @returns null when the branch touches no scenario .tex file
+ * @returns null when the branch touches no scenario file
  * @throws GithubApiError when the compare fails
  */
 export async function findBranchDraft(
@@ -401,16 +403,18 @@ export async function findBranchDraft(
     parseCompare,
   );
   const files = (compare.files || []).filter((f) => f.status !== "removed");
-  const texFile = files.find((f) => f.filename.endsWith(".tex") && !f.filename.endsWith("/main.tex"));
-  if (!texFile) return null;
+  // A .tex one is from a branch made before the book moved to Typst.
+  const scenarios = files.filter((f) => SCENARIO_FILE.test(f.filename) && !f.filename.endsWith("/main.tex"));
+  const sourceFile = scenarios.find((f) => f.filename.endsWith(".typ")) ?? scenarios[0];
+  if (!sourceFile) return null;
   const assets = files
     .filter((f) => ["assets/images/", "assets/maps/", "assets/map-files/"].some((dir) => f.filename.startsWith(dir)))
     .map((f) => ({ path: f.filename, sha: f.sha }));
   return {
     branch,
     kind: branch.startsWith(`${prefix}updates/`) ? "edit" : "new",
-    texPath: texFile.filename,
-    texSha: texFile.sha,
+    sourcePath: sourceFile.filename,
+    sourceSha: sourceFile.sha,
     assets,
     lastEdit: compare.lastCommitDate,
   };
@@ -418,7 +422,7 @@ export async function findBranchDraft(
 
 /**
  * This user's own scenario-editor/<username>/* branches, paired with the
- * .tex file each touches, found by diffing against the default branch.
+ * scenario file each touches, found by diffing against the default branch.
  *
  * `complete` is false when a compare failed or the branch page was full, so
  * a draft may be missing from the list.
@@ -707,25 +711,25 @@ async function commitOnto(
 }
 
 /**
- * Branch an in-place edit of texPath lives on. Keyed on the file, not on a
+ * Branch an in-place edit of sourcePath lives on. Keyed on the file, not on a
  * typed name, so every session editing that file finds the same branch.
  */
-export function editBranchName(username: string, texPath: string): string {
-  const basename = (texPath.split("/").pop() ?? texPath).replace(/\.tex$/, "");
+export function editBranchName(username: string, sourcePath: string): string {
+  const basename = (sourcePath.split("/").pop() ?? sourcePath).replace(/\.(typ|tex)$/, "");
   return `scenario-editor/${username}/updates/${slugify(basename)}`;
 }
 
 /**
- * The upstream branch an earlier session left for an in-place edit of texPath.
+ * The upstream branch an earlier session left for an in-place edit of sourcePath.
  * Only members edit in place, so this only ever looks at the upstream repo.
  *
  * @returns the branch name, or null when none exists
  */
 export async function findEditBranch(
   token: string,
-  { username, texPath }: { username: string; texPath: string },
+  { username, sourcePath }: { username: string; sourcePath: string },
 ): Promise<string | null> {
-  const branch = editBranchName(username, texPath);
+  const branch = editBranchName(username, sourcePath);
   return (await getBranchSha(token, UPSTREAM_OWNER, UPSTREAM_REPO, branch)) === null ? null : branch;
 }
 
@@ -753,37 +757,45 @@ export async function deleteWorkBranch(
   }
 }
 
-function draftGroupFor(texPath: string): GroupFile | null {
-  return DRAFT_GROUP_FILES.find((g) => texPath.startsWith(`${g.dir}/`)) || null;
+/** The book file that adds the draft scenarios. */
+const DRAFT_BOOK = "draft-scenarios/drafts.typ";
+
+/**
+ * The draft book's text with a scenario added: after the last scenario of its
+ * category, else before the sections that close the book.
+ *
+ * @returns null when the book already adds it, or has no place for it
+ */
+export function withDraftEntry(book: string, sourcePath: string): string | null {
+  const name = sourcePath.replace(/\.typ$/, "");
+  if (book.includes(`#add("${name}")`)) return null;
+  const lines = book.split("\n");
+  const dir = name.slice(0, name.lastIndexOf("/") + 1);
+  let at = -1;
+  lines.forEach((line, index) => {
+    if (line.includes(`#add("${dir}`)) at = index + 1;
+  });
+  if (at < 0) at = lines.findIndex((line) => line.includes('#add("draft-scenarios/sections/coop_campaign_rules")'));
+  if (at < 0) return null;
+  lines.splice(at, 0, `  #add("${name}")`);
+  return lines.join("\n");
 }
 
 /**
- * Adds a \clearpage + \input line to the category's main.tex if missing.
- * No-op if already there, so safe on every save, not just the first.
+ * Adds a new draft to drafts.typ if missing. No-op if already there, so safe
+ * on every save, not just the first. A .tex draft is in no book.
  *
  * @returns null when no edit is needed
  */
 async function ensureDraftEntry(
   token: string,
-  {
-    owner,
-    repo,
-    branch,
-    group,
-    texPath,
-  }: { owner: string; repo: string; branch: string; group: GroupFile; texPath: string },
+  { owner, repo, branch, sourcePath }: { owner: string; repo: string; branch: string; sourcePath: string },
 ): Promise<CommitFile | null> {
-  const slug = texPath.slice(group.dir.length + 1).replace(/\.tex$/, "");
-  // `macro` already ends in "path" (clashpath, coopspath): the group files'
-  // own lines read \input{\clashpath/x.tex}, and a second "path" here both
-  // named a macro that does not exist and never matched an existing line, so
-  // every save appended the scenario again.
-  const marker = `\\input{\\${group.macro}/${slug}.tex}`;
+  if (!sourcePath.startsWith("draft-scenarios/") || !sourcePath.endsWith(".typ")) return null;
   const current =
-    (await getRepoFile(token, owner, repo, group.path, branch)) ?? (await getRepoFile(token, owner, repo, group.path));
-  if (current == null || current.includes(marker)) return null;
-  const content = `${current.replace(/\s*$/, "")}\n\n\\clearpage\n\n${marker}\n`;
-  return { path: group.path, content };
+    (await getRepoFile(token, owner, repo, DRAFT_BOOK, branch)) ?? (await getRepoFile(token, owner, repo, DRAFT_BOOK));
+  const content = current == null ? null : withDraftEntry(current, sourcePath);
+  return content === null ? null : { path: DRAFT_BOOK, content };
 }
 
 /**
@@ -792,16 +804,16 @@ async function ensureDraftEntry(
  * is a plain push — it never opens or touches a PR; see ensurePullRequest.
  *
  * @param request.scenarioName the contributor's own name for it
- * @param request.texPath repository path the .tex lands at
- * @param request.texContent the editor's current text
+ * @param request.sourcePath repository path the source lands at
+ * @param request.sourceText the editor's current text
  * @param request.uploadedFiles path -> bytes
  * @param request.removedUploads uploads an earlier save committed that the
  *   contributor has since dropped or renamed
  * @param request.context from discoverGithubContext
  * @param request.branch the branch a resumed or already-saved draft lives
  *   on; overrides the name-derived one
- * @param request.mode "edit" changes the file at texPath in place: an
- *   updates/ branch, no group file
+ * @param request.mode "edit" changes the file at sourcePath in place: an
+ *   updates/ branch, drafts.typ untouched
  * @param request.startOver edit mode only: discard the branch's earlier
  *   work and commit onto the default branch
  */
@@ -809,8 +821,8 @@ export async function saveScenarioToRepo(
   token: string,
   {
     scenarioName,
-    texPath,
-    texContent,
+    sourcePath,
+    sourceText,
     uploadedFiles,
     removedUploads = [],
     context,
@@ -819,8 +831,8 @@ export async function saveScenarioToRepo(
     startOver = false,
   }: {
     scenarioName: string;
-    texPath: string;
-    texContent: string;
+    sourcePath: string;
+    sourceText: string;
     uploadedFiles: Map<string, Uint8Array>;
     removedUploads?: string[];
     context: GithubContext;
@@ -842,15 +854,14 @@ export async function saveScenarioToRepo(
   const editing = mode === "edit";
   const branch =
     knownBranch ||
-    (editing ? editBranchName(username, texPath) : `scenario-editor/${username}/${slugify(scenarioName)}`);
+    (editing ? editBranchName(username, sourcePath) : `scenario-editor/${username}/${slugify(scenarioName)}`);
   const files: CommitFile[] = [
-    { path: texPath, content: texContent },
+    { path: sourcePath, content: sourceText },
     ...[...uploadedFiles.entries()].map(([path, content]) => ({ path, content })),
   ];
 
-  const group = editing ? null : draftGroupFor(texPath);
-  if (group) {
-    const entryFile = await ensureDraftEntry(token, { owner, repo, branch, group, texPath });
+  if (!editing) {
+    const entryFile = await ensureDraftEntry(token, { owner, repo, branch, sourcePath });
     if (entryFile) files.push(entryFile);
   }
 

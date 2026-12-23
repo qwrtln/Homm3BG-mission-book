@@ -6,7 +6,7 @@ import type { Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures.ts";
 
-const DRAFT_PATH = "draft-scenarios/clash/panes_probe.tex";
+const DRAFT_PATH = "draft-scenarios/clash/panes_probe.typ";
 
 /**
  * Opens the workspace on a local autosave, through its address, so a reload

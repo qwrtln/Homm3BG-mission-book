@@ -13,10 +13,11 @@ The main script for generating PDF files from the `.typ` source files.
 - [Typst](https://github.com/typst/typst) 0.15 or newer
 - [po4a](https://github.com/mquinson/po4a) for translation handling - only if building in a language other than English
 - [Python](https://www.python.org/) with [PyMuPDF](https://pymupdf.readthedocs.io/) for `-s`, see [optimize.sh](#optimizesh)
+- [ImageMagick](https://imagemagick.org/) 7 for `-m`, see [to_monochrome.sh](#to_monochromesh)
 
 **Usage:**
 ```bash
-tools/build.sh [language] [-d|--drafts] [-s|--scenario SEARCH] [-f|--feedback] [-n|--no-optimize] [--args ARGUMENTS] [-h|--help]
+tools/build.sh [language] [-m|--mono] [-d|--drafts] [-s|--scenario SEARCH] [-f|--feedback] [-n|--no-optimize] [--args ARGUMENTS] [-h|--help]
 ```
 
 **Arguments:**
@@ -27,6 +28,7 @@ tools/build.sh [language] [-d|--drafts] [-s|--scenario SEARCH] [-f|--feedback] [
 
 **Options:**
 
+- `-m, --mono`: Monochrome, for printing in black and white: no pictures behind the pages, black glyphs, letters on the unit glyphs, recolored maps
 - `-d, --drafts`: Generate draft scenarios
 - `-s, --scenario <SEARCH>`: Build only the scenario matching the input given, a part of its title or file name (incompatible with `-d`)
 - `-f, --feedback`: Append the feedback page to a single scenario
@@ -34,7 +36,8 @@ tools/build.sh [language] [-d|--drafts] [-s|--scenario SEARCH] [-f|--feedback] [
 - `--args <ARGUMENTS>`: More arguments for Typst
 - `-h, --help`: Show help message
 
-The monochrome mode (`-m`) and the printable mode (`-p`) are not available with Typst yet.
+A monochrome build writes the same file name as a color build.
+The printable mode (`-p`) is not available with Typst.
 
 **Examples:**
 
@@ -47,6 +50,9 @@ tools/build.sh fr
 
 # Build draft scenarios
 tools/build.sh -d
+
+# Build the Polish version in monochrome
+tools/build.sh pl --mono
 
 # Build Sentinels scenario - this will produce sentinels.pdf file
 tools/build.sh -s sentinels
@@ -267,7 +273,19 @@ This will search through all Czech translation files and display any translation
 
 ## **to_monochrome.sh**
 
-Converts a color image to a selective monochrome format. It belongs to the monochrome mode, which is not available with Typst yet.
+Turns the light and dark parts of a map into black and white, and leaves the colored marks on it in color. It changes the file you give it.
+
+`build.sh --mono` runs it on copies of the maps in `cache/monochrome-maps/`, and keeps them for the next build.
+The first build converts every map and takes several minutes.
+
+**Dependencies:**
+
+- [ImageMagick](https://imagemagick.org/) 7
+
+**Usage:**
+```bash
+tools/to_monochrome.sh <image.png>
+```
 
 ## **clean.sh**
 

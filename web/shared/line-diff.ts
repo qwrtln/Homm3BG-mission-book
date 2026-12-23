@@ -3,7 +3,7 @@
  * middle counts as changed: the table would cost more than the answer is
  * worth.
  */
-const MAX_DIFF_CELLS = 4_000_000;
+const MAX_DIFF_CELLS = 16_000_000;
 
 /**
  * The lines of `after` that differ from `before`: each added or edited line,

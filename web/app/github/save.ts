@@ -1,4 +1,5 @@
 import { flushSync } from "react-dom";
+import { isLatexDraft } from "../../shared/build-plan.ts";
 import { getSignInMethod, getToken } from "../../shared/github-auth.ts";
 import {
   compareUrl,
@@ -76,8 +77,8 @@ export function stopPullRequestRecheck(): void {
 
 /** Save: pushes the open scenario to its branch. Opening a PR is a separate action, below. */
 export async function saveToGithub(): Promise<void> {
-  const texPath = store.getState().chosenPath;
-  if (!texPath) return;
+  const sourcePath = store.getState().chosenPath;
+  if (!sourcePath) return;
   const token = getToken();
   if (!token) return;
   if (githubSaveState.lastSaveTarget && !isDirty()) {
@@ -103,8 +104,8 @@ export async function saveToGithub(): Promise<void> {
     const savedPaths = new Set(uploadedFiles.keys());
     const saved = await saveScenarioToRepo(token, {
       scenarioName: chosenTitle,
-      texPath,
-      texContent: savedText,
+      sourcePath,
+      sourceText: savedText,
       uploadedFiles,
       removedUploads: [...githubSaveState.committedUploads],
       context,
@@ -121,10 +122,10 @@ export async function saveToGithub(): Promise<void> {
     // The staged uploads are committed now, same as the branch's own: no
     // local opinion is left to offer on a later reload. The text draft
     // stays, unaffected by a save (unchanged non-goal).
-    await clearUploads(texPath);
+    await clearUploads(sourcePath);
     // The local copy now matches what the branch holds.
     try {
-      await setBaseSha(texPath, await gitBlobSha(savedText));
+      await setBaseSha(sourcePath, await gitBlobSha(savedText));
     } catch {
       /* the save landed; a missing baseline only leaves the entry reading "unsaved" */
     }
@@ -145,7 +146,7 @@ export async function openPullRequest(): Promise<void> {
   const token = getToken();
   if (!token) return;
   const mode = githubSaveState.edit ? "edit" : "new";
-  const { checklist, gates } = submitRequirements({ mode });
+  const { checklist, gates } = submitRequirements({ mode, latex: isLatexDraft(store.getState().chosenPath) });
   let body = pullRequestBody([]);
   // A new scenario always gets the dialog, for the checklist.
   if (gates && (checklist || currentSubmitBlockers().length > 0)) {

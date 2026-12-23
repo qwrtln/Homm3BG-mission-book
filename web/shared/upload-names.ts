@@ -4,7 +4,7 @@
 // suffix only when the scenario has more than one layout
 // ("arcane_artillery_2p.png" ... "arcane_artillery_6p.png").
 
-/** What LuaLaTeX's graphicx can include from a contributor's camera or editor. */
+/** What a scenario can include from a contributor's camera or editor. */
 export const HEADER_EXTENSIONS = [".png", ".jpg", ".jpeg"];
 
 /** The map editor exports PNG, and nothing else is accepted for a map. */
@@ -27,7 +27,7 @@ export const MAP_FILES_DIR = "assets/map-files/";
 
 /**
  * Repository-safe form of an uploaded file's name: spaces become
- * underscores and anything TeX or a URL would trip on is dropped. The
+ * underscores and anything Typst or a URL would trip on is dropped. The
  * extension survives; a name that empties out falls back to "image".
  */
 export function sanitizeUploadName(name: string): string {

@@ -30,6 +30,25 @@ jobs:
       - name: Set up repository
         uses: actions/checkout@v6
 
+      - name: Cache monochrome maps
+        uses: actions/cache@v5
+        with:
+          path: cache/monochrome-maps
+          key: monochrome-maps-${{ hashFiles('assets/maps/*.png', 'tools/to_monochrome.sh') }}
+          restore-keys: |
+            monochrome-maps-
+
+      - name: Compile monochrome draft book
+        run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" -e HOMM3_GITHUB_BUILD=1 "$IMAGE" \
+            tools/build.sh --drafts --mono
+
+      - name: Optimize monochrome PDF
+        run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
+            tools/optimize.sh --drafts
+          mv draft-scenarios/drafts_optimized.pdf draft-scenarios/drafts-mono.pdf
+
       - name: Compile draft book
         run: |
           docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" -e HOMM3_GITHUB_BUILD=1 "$IMAGE" \
@@ -44,7 +63,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: drafts
-          path: draft-scenarios/drafts.pdf
+          path: |
+            draft-scenarios/drafts.pdf
+            draft-scenarios/drafts-mono.pdf
           retention-days: ${{ env.ARTIFACT_RETENTION_DAYS }}
 
   publish:
@@ -54,20 +75,12 @@ jobs:
       - name: Create dir
         run: mkdir drafts
 
-      - name: Download regular draft PDF
+      - name: Download draft PDFs
         uses: actions/download-artifact@v8
         with:
           pattern: drafts*
           path: drafts
           merge-multiple: true
-
-      # Monochrome files are not built with Typst yet. Publishing replaces the whole branch,
-      # so carry over the last published one, to keep the links in README.md working.
-      - name: Keep the published monochrome PDF
-        run: |
-          curl -fsSL -o "drafts/drafts-mono.pdf" \
-            "https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/drafts/drafts-mono.pdf" \
-            || echo "::warning::No monochrome PDF to keep."
 
       - name: Publish drafts in artifacts repository
         uses: peaceiris/actions-gh-pages@v4.1.0

@@ -1,24 +1,18 @@
 import { untilAborted } from "../../shared/abort.ts";
 import {
-  auxState,
   builtStatus,
-  DATA_PACKAGE,
-  errorInAuxState,
+  diagnosticsLog,
   errorSpot,
   firstError,
-  MAX_FETCH_ON_MISS_ATTEMPTS,
-  MAX_TEX_PASSES,
-  missingFiles,
-  needsRerun,
-  newMissingPaths,
-  pageCount,
-  planScenarioBuild,
+  isLatexDraft,
+  planBuild,
 } from "../../shared/build-plan.ts";
 import { errorMessage, errorTrace } from "../../shared/errors.ts";
-import { changedLines } from "../../shared/line-diff.ts";
+import { changedRects, type PageRect } from "../../shared/page-diff.ts";
 import { pageArchiveName, pageImageName } from "../../shared/page-images.ts";
-import { gunzipText, lineRects, type PageRect, parseSynctex, type Synctex } from "../../shared/synctex.ts";
+import type { TextRun } from "../../shared/page-match.ts";
 import { uploadsSignature } from "../../shared/unsaved.ts";
+import { documentText } from "../pdf/page-text.ts";
 import {
   clearErrorLine,
   clearPdf,
@@ -29,10 +23,9 @@ import {
   showPdfMessage,
 } from "../pdf/view.ts";
 import { store } from "../store.ts";
-import { busytexBase } from "./config.ts";
-import { basenameNoExt } from "./dom.ts";
+import { basenameNoExt, LATEX_DRAFT_NOTICE } from "./dom.ts";
 import { requireEditor } from "./editor-api.ts";
-import { fetchRepoFile, loadCarriedTexmf, preloadFile, preloadText } from "./files.ts";
+import { compile, engineReady, ensureEngine, restartEngine } from "./engine.ts";
 import { setBuilding, setBuildPhase, setStatus } from "./status.ts";
 
 // client-zip is imported lazily, when the first PNG export with more than one
@@ -50,127 +43,30 @@ function loadClientZip(): Promise<ClientZipModule> {
   return clientZipReady;
 }
 
-// The engine wrapper stays out of the bundle: it is loaded by URL, resolved
-// against the page like the engine files it fetches, so the deploy's copy and
-// the test stub (which matches this path's suffix) both reach it.
-// The wrapper's types come from its .d.ts, through type-only imports.
-type EngineModule = typeof import("../../shared/vendor/texlyre-busytex.js");
-type EngineRunner = import("../../shared/vendor/texlyre-busytex.js").BusyTexRunner;
-
-let engineModuleReady: Promise<EngineModule> | null = null;
-
-function loadEngineModule(): Promise<EngineModule> {
-  engineModuleReady ??= import(
-    /* @vite-ignore */ new URL("../shared/vendor/texlyre-busytex.js", document.baseURI).href
-  ).catch((error) => {
-    engineModuleReady = null; // let the next start try again
-    throw error;
-  });
-  return engineModuleReady;
-}
-
 // Set while a PNG export runs. A build that ends meanwhile re-enables
 // Download (showPdf), so the menu alone cannot keep a second export out.
 let exporting = false;
 
-/** Downloads and starts the WASM engine, leaving it in the store's `runner`. */
-async function startEngine(): Promise<void> {
-  setStatus("Downloading the engine (first time only, about a minute)…", { spinning: true });
-  const { BusyTexRunner } = await loadEngineModule();
-  const base = busytexBase();
-  const runner = new BusyTexRunner({
-    busytexBasePath: base,
-    preloadDataPackages: [`${base}/${DATA_PACKAGE}.js`],
-    verbose: false,
-  });
-  store.setState({ runner });
-  try {
-    await runner.initialize(true);
-  } catch (error) {
-    store.setState({ runner: null });
-    throw error;
-  }
-}
-
-// The engine's ~93 MB data package is the slow part. One shared in-flight
-// promise so a Build pressed before warm-up finishes waits on it instead of starting a second download.
-let enginePromise: Promise<void> | null = null;
-
-/**
- * Resolves once the engine can compile, starting it on the first call and
- * sharing that one in-flight promise with every later caller.
- */
-export async function ensureEngine(): Promise<void> {
-  if (store.getState().runner) return;
-  if (!enginePromise) {
-    enginePromise = startEngine().catch((error) => {
-      enginePromise = null; // let a later call retry instead of staying stuck
-      throw error;
-    });
-  }
-  await enginePromise;
-}
-
-/**
- * Throws the engine away mid-compile: the worker is killed, so the compile
- * stops using the CPU, and a fresh engine starts warming for the next Build.
- * The data package is cached by then, so the restart skips the big download.
- *
- * @param runner the runner the stopped compile was using
- */
-function discardEngine(runner: EngineRunner): void {
-  runner.terminate();
-  if (store.getState().runner === runner) {
-    store.setState({ runner: null });
-    enginePromise = null;
-  }
-  ensureEngine().catch(() => {}); // errors surface at the next Build, as on page load
-}
-
-// Each scenario's aux files from its last good build, by repository path. A
-// rebuild that starts from them usually settles in one TeX pass.
-const auxByScenario = new Map<string, StagedFile[]>();
-
-// Each scenario's source at its last good build, by repository path. The
+// Each scenario's pages' text at its last good build, by repository path. The
 // next build marks on its pages what changed since.
-const sourceByScenario = new Map<string, string>();
+const textByScenario = new Map<string, TextRun[][]>();
 
 /**
- * Reads the compile's SyncTeX file, once, for the change marks and for the
- * PDF pane's double-click. Null when there is none or it cannot be read: both
- * uses are a courtesy, never a failure.
- *
- * @param bytes the compile's .synctex.gz bytes
+ * Where on the new PDF's pages the words changed since the scenario's last
+ * build. Empty when there is nothing to compare against or to read: the marks
+ * are a courtesy, never a failure.
  */
-async function readSynctex(bytes: Uint8Array | null | undefined): Promise<Synctex | null> {
-  if (!bytes) return null;
+async function changeMarks(path: string, pdf: Blob): Promise<Map<number, PageRect[]>> {
+  const before = textByScenario.get(path);
   try {
-    return parseSynctex(await gunzipText(bytes));
+    const after = await documentText(pdf);
+    textByScenario.set(path, after);
+    return before ? changedRects(before, after) : new Map();
   } catch (error) {
-    console.warn("The SyncTeX file could not be read:", error);
-    return null;
+    console.warn("The pages' text could not be read:", error);
+    textByScenario.delete(path);
+    return new Map();
   }
-}
-
-/**
- * Where on the new PDF's pages the lines changed since the last build
- * landed. Empty when there is nothing to compare against or to read.
- *
- * @param synctex the compile's parsed SyncTeX file
- * @param path the scenario's repository path
- * @param before its source at the last good build
- * @param after its source now
- */
-function changeMarks(
-  synctex: Synctex | null,
-  path: string,
-  before: string | undefined,
-  after: string,
-): Map<number, PageRect[]> {
-  if (!synctex || before === undefined) return new Map();
-  const lines = changedLines(before, after);
-  if (lines.size === 0) return new Map();
-  return lineRects(synctex, path, lines);
 }
 
 /**
@@ -196,14 +92,14 @@ export function stopBuild(): void {
   buildController?.abort();
 }
 
-/**
- * Compiles whatever is in the editor, staging every file the plan asks for
- * and retrying around files the engine finds missing. stopBuild() ends it
- * early.
- */
+/** Compiles whatever is in the editor, with the uploads. stopBuild() ends it early. */
 export async function runBuild(): Promise<void> {
   const { building, chosenPath } = store.getState();
   if (building || !chosenPath) return;
+  if (isLatexDraft(chosenPath)) {
+    setStatus(LATEX_DRAFT_NOTICE);
+    return;
+  }
   const editor = requireEditor();
   const controller = new AbortController();
   const { signal } = controller;
@@ -212,166 +108,45 @@ export async function runBuild(): Promise<void> {
   store.setState({ buildError: null });
   clearErrorLine();
   // The last PDF stays readable while this builds; with none, the pane says why it waits.
-  // The status bar keeps the engine download's own wording until the first step.
-  const firstPhase = store.getState().runner ? "Preparing files…" : "Waiting for the engine…";
+  const firstPhase = engineReady() ? "Compiling…" : "Waiting for the compiler…";
   if (!store.getState().lastPdf) showPdfLoading(firstPhase);
   setBuildPhase(firstPhase);
   try {
-    // A stop here leaves the engine warming: page load started it, not this build.
+    if (!engineReady()) setStatus("Downloading the compiler (first time only)…", { spinning: true });
+    // A stop here leaves the compiler warming: page load started it, not this build.
     await untilAborted(ensureEngine(), signal);
 
-    reportPhase("Preparing files…");
+    reportPhase("Compiling…");
     // One snapshot of text and uploads: an upload changed mid-build must not
     // reach this compile, or the PDF would not match the proof it records.
     const source = editor.getText();
     const uploads = new Map(store.getState().uploadedFiles);
-    const metadata = await untilAborted(preloadText("metadata.tex"), signal);
+    const files = [...uploads].filter(([path]) => path !== chosenPath).map(([path, content]) => ({ path, content }));
+    files.push({ path: chosenPath, content: source as string & Uint8Array });
 
-    const plan = planScenarioBuild({
-      metadata,
-      scenario: { path: chosenPath, source },
-    });
-
-    // A path->content map, not an array: an upload must win over a same-path
-    // repo fetch, and reach the engine even if collectReferencedAssets missed it.
-    const staged = new Map<string, StagedFile>();
-    const notFound: string[] = [];
-    const totalFiles = plan.repoFiles.length + 1; // + the carried TeX Live bundle
-    let loadedFiles = 0;
-    const reportFileProgress = () => reportPhase(`Loading files… ${loadedFiles}/${totalFiles}`);
-    reportFileProgress();
-    for (const path of plan.repoFiles) {
-      // Use the editor's text for the scenario itself, not a re-fetch of the pristine copy.
-      const uploaded = uploads.get(path);
-      if (path === chosenPath) {
-        staged.set(path, { path, content: source });
-      } else if (uploaded) {
-        staged.set(path, { path, content: uploaded });
-      } else {
-        try {
-          staged.set(path, await preloadFile(path));
-        } catch {
-          notFound.push(path);
-        }
-      }
-      signal.throwIfAborted();
-      loadedFiles += 1;
-      reportFileProgress();
-    }
-    try {
-      for (const file of await untilAborted(loadCarriedTexmf(), signal)) staged.set(file.path, file);
-    } catch (error) {
-      if (signal.aborted) throw error;
-      notFound.push(`texmf/${plan.carriedBundle}`);
-    }
-    loadedFiles += 1;
-    reportFileProgress();
-    for (const [path, content] of Object.entries(plan.generated)) {
-      staged.set(path, { path, content });
-    }
-    for (const [path, content] of uploads) {
-      if (!staged.has(path)) staged.set(path, { path, content });
-    }
-    const additionalFiles = [...staged.values()];
-
-    reportPhase("Compiling…", "Compiling (this can take a while the first time)…");
     const started = performance.now();
-    // ensureEngine above resolves only once the store's runner is set.
-    const runner = store.getState().runner as EngineRunner;
-    const { LuaLatex } = await loadEngineModule();
-    const lualatex = new LuaLatex(runner);
-    // Only the engine can end a compile, so a stop from here on kills it.
-    const onStop = () => discardEngine(runner);
-    signal.addEventListener("abort", onStop, { once: true });
+    // Only the worker can end a compile, so a stop from here on ends it.
+    signal.addEventListener("abort", restartEngine, { once: true });
+    const result = await untilAborted(compile({ ...planBuild(chosenPath), files }), signal);
+    signal.removeEventListener("abort", restartEngine);
+    const seconds = Number(((performance.now() - started) / 1000).toFixed(1));
 
-    let result: import("../../shared/vendor/texlyre-busytex.js").CompileResult;
-    const tried = new Set<string>();
-    let aux = auxByScenario.get(chosenPath) ?? [];
-    let fetchRounds = 0;
-    let passes = 0;
-    let retriedClean = false;
-    // One TeX pass per compile: the engine's own rerun loop always ran four.
-    for (;;) {
-      try {
-        result = await untilAborted(
-          lualatex.compile({
-            input: plan.input,
-            additionalFiles: [...additionalFiles, ...aux],
-            rerun: false,
-            verbose: "silent",
-          }),
-          signal,
-        );
-      } catch (error) {
-        if (signal.aborted) throw error;
-        result = { success: false, log: String(error), exitCode: -1 };
-      }
-      const toFetch = fetchRounds < MAX_FETCH_ON_MISS_ATTEMPTS ? newMissingPaths(missingFiles(result.log), tried) : [];
-      let landed = 0;
-      for (const path of toFetch) {
-        tried.add(path);
-        try {
-          additionalFiles.push(await fetchRepoFile(path));
-          landed += 1;
-        } catch {
-          // genuine miss: not in the repository, left for firstError to report
-        }
-        signal.throwIfAborted();
-      }
-      if (landed) {
-        fetchRounds += 1;
-        const more = `${landed} more ${landed === 1 ? "file" : "files"}`;
-        reportPhase(`Retrying with ${more}…`, `Retrying with ${more} fetched on demand…`);
-        continue;
-      }
-      if (result.success) {
-        aux = auxState(await untilAborted(runner.readProjectFiles(), signal));
-        passes += 1;
-        if (passes >= MAX_TEX_PASSES || !needsRerun(result.log)) break;
-        reportPhase("Updating references…", "Compiling again to update references…");
-        continue;
-      }
-      // Stale state from an earlier build can break a sound source: drop it and try once more.
-      if (aux.length && !retriedClean && errorInAuxState(result.log)) {
-        aux = [];
-        retriedClean = true;
-        continue;
-      }
-      break;
-    }
-    if (result.success) auxByScenario.set(chosenPath, aux);
-    else auxByScenario.delete(chosenPath);
-    const seconds = (performance.now() - started) / 1000;
-
-    const pages = pageCount(result.log);
-    const roundedSeconds = Number(seconds.toFixed(1));
-    const record: BuildRecord = {
-      ok: Boolean(result.success && result.pdf),
-      bytes: result.pdf ? result.pdf.length : 0,
-      pages,
-      seconds: roundedSeconds,
-      notFound,
-      missing: missingFiles(result.log),
-      firstError: firstError(result.log),
-      errorSpot: errorSpot(result.log, chosenPath, source),
-      log: result.log || "",
-    };
-
-    if (record.ok) {
-      const synctex = await readSynctex(result.synctex);
-      const changes = changeMarks(synctex, chosenPath, sourceByScenario.get(chosenPath), source);
-      sourceByScenario.set(chosenPath, source);
-      // record.ok is Boolean(result.success && result.pdf), so pdf is set here.
-      await showPdf(new Blob([result.pdf as Uint8Array<ArrayBuffer>], { type: "application/pdf" }), source, {
-        changes,
-        synctex,
-        uploads: uploadsSignature(uploads),
-      });
-      setStatus(builtStatus(pages, roundedSeconds), { tone: "ok" });
+    if (result.pdf) {
+      const pdf = new Blob([result.pdf as Uint8Array<ArrayBuffer>], { type: "application/pdf" });
+      const changes = await untilAborted(changeMarks(chosenPath, pdf), signal);
+      await showPdf(pdf, source, { changes, uploads: uploadsSignature(uploads) });
+      setStatus(builtStatus(store.getState().pdfPageCount, seconds), { tone: "ok" });
     } else {
       // A last good PDF stays on screen, and downloadable, above the error.
       if (!store.getState().lastPdf) showPdfMessage("The build failed. See the error below.");
-      showError(record, source);
+      showError(
+        {
+          firstError: firstError(result.diagnostics),
+          errorSpot: errorSpot(result.diagnostics, chosenPath, source),
+          log: diagnosticsLog(result.diagnostics),
+        },
+        source,
+      );
       setStatus("Build failed.", { tone: "bad" });
     }
   } catch (error) {
@@ -382,8 +157,7 @@ export async function runBuild(): Promise<void> {
       return;
     }
     if (!store.getState().lastPdf) showPdfMessage("The build failed. See the error below.");
-    const trace = errorTrace(error);
-    showError({ firstError: `Unexpected error: ${errorMessage(error)}`, log: trace });
+    showError({ firstError: `Unexpected error: ${errorMessage(error)}`, log: errorTrace(error) });
     setStatus("Build failed.", { tone: "bad" });
   } finally {
     buildController = null;
@@ -406,7 +180,8 @@ function saveBlob(blob: Blob, name: string): void {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  // Not at once: a browser still reading the blob would cancel the download.
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
 /**
@@ -453,6 +228,14 @@ async function exportPng(blob: Blob, stem: string, dropLastPage: boolean): Promi
 export function toggleBuild(): void {
   if (store.getState().building) stopBuild();
   else runBuild();
+}
+
+/** Download > LaTeX source: saves an old draft's text. */
+export function downloadSource(): void {
+  const { chosenPath } = store.getState();
+  if (!chosenPath) return;
+  const text = requireEditor().getText();
+  saveBlob(new Blob([text], { type: "text/plain" }), chosenPath.split("/").pop() as string);
 }
 
 /** Download > PDF: saves the shown PDF. */

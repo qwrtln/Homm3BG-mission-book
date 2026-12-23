@@ -6,6 +6,8 @@
 // Given on the command line: typst compile --input lang=pl ...
 #let language = sys.inputs.at("lang", default: "en")
 #let single-scenario = "scenario" in sys.inputs
+// The monochrome book, for printing in black and white:  tools/build.sh --mono
+#let mono = "mono" in sys.inputs
 
 // The English source of a file, or its translation. Translations are made by tools/translate.sh.
 //   translated("clash/bloody_grail")
@@ -75,13 +77,19 @@
   let plain-name = name.trim("-yellow", at: end).trim("-red", at: end)
   let drop = if plain-name in glyphs-on-the-line { 0% } else if name in tier-glyphs { if size == 20pt { 28% } else { 10% } } else { 15% }
   // The box is lower than the picture, so that a glyph does not push its line down.
-  let draw(size) = box(inset: (y: -2pt), baseline: drop * size - 2pt, image("/assets/glyphs/" + name + ".svg", height: size, alt: name))
+  // In monochrome all glyphs are black, and the Unit glyphs carry letters instead of colors.
+  let file = if not mono { name } else if name.ends-with("-yellow") { name.trim("-yellow", at: end) } else if name in tier-glyphs { name + "-mono" } else { name }
+  let draw(size) = box(inset: (y: -2pt), baseline: drop * size - 2pt, image("/assets/glyphs/" + file + ".svg", height: size, alt: name))
   if size != auto { draw(size) } else if name.starts-with("movement_token") { draw(12pt) } else if name in tier-glyphs { context draw(glyph-size.get()) } else { draw(10pt) }
 }
 
 // ---------------------------------------------------------------- Pictures
 // Pictures are named by their path under assets/, e.g. "art/bless.png".
+// In monochrome the maps are recolored copies, which tools/build.sh makes.
+#let map-folder = if mono { "/cache/monochrome-maps/" } else { "/assets/maps/" }
+
 #let picture(path, opacity: 100%, ..size) = {
+  if path.starts-with("maps/") { return image(map-folder + path.trim("maps/", at: start), ..size) }
   if opacity == 100% { return image(if path.starts-with("/") { path } else { "/assets/" + path }, ..size) }
   // Typst has no opacity for images, so wrap the file in a tiny SVG.
   // Its aspect ratio comes from the picture itself.
@@ -164,7 +172,7 @@
 // caption-x: where the middle of the caption is, if not below the middle of the map.
 // Labels go in brackets after it, see #label.
 #let map(name, width: 100%, at: none, caption: none, caption-size: body-size, caption-x: 50%, shift: 0pt, ..labels) = {
-  let picture = image("/assets/maps/" + name, width: 100%)
+  let picture = image(map-folder + name, width: 100%)
   let drawing = context block(
     width: width, breakable: false,
     // Arrows drawn on the map need to know its height.
@@ -201,7 +209,7 @@
 #let caption-at(x, y, size: 9.96pt, weight: "bold", body) = label(x, y, color: black, size: size, weight: weight, body)
 
 // The name of a place on a map: small blue letters on a dark patch.
-#let tag(x, y, body) = label(x, y, color: sky-blue, size: 9.96pt, background: rgb(0, 0, 0, 30%), body)
+#let tag(x, y, body) = label(x, y, color: if mono { white } else { sky-blue }, size: 9.96pt, background: rgb(0, 0, 0, if mono { 50% } else { 30% }), body)
 
 // Drawings on a map. Places are percentages of its width and height, like in #label.
 
@@ -230,8 +238,14 @@
   on-field(x + 0.35%, y + 0.35%, angle, picture("images/movement_token_shadow.png", height: 17pt, opacity: 50%))
   on-field(x, y, angle, glyph("movement_token_green", size: 20pt))
 }
+// Yellow lines, which stay visible where a light patch would not.
+#let hatching = tiling(size: (3pt, 3pt), {
+  for shift in (-3pt, 0pt, 3pt) { place(line(start: (shift, 3pt), end: (shift + 3pt, 0pt), stroke: 0.4pt + rgb("#ffff00"))) }
+})
 #let blocked-field(x, y, angle, size: 1.12cm) = on-field(x, y, angle, polygon.regular(
-  vertices: 6, size: size, fill: rgb("#e8d489").transparentize(50%), stroke: 1.4pt + rgb("#e8dc9f"),
+  vertices: 6, size: size,
+  fill: if mono { hatching } else { rgb("#e8d489").transparentize(50%) },
+  stroke: if mono { 1.3pt + rgb("#ffff00") } else { 1.4pt + rgb("#e8dc9f") },
 ))
 #let green-border(x, y, angle) = on-field(x, y, angle, line(length: 0.6cm, stroke: (paint: green, thickness: 5pt, cap: "round")))
 
@@ -243,11 +257,11 @@
 
 #let banner(kicker, title, icon, lines: 1, rating: none, shift: 0pt, outline-level: 2) = {
   let height = if lines == 1 { 122.4pt } else { 159pt }
-  let display = text.with(font: display-font, weight: "bold", fill: antique-white, hyphenate: false)
+  let display = text.with(font: display-font, weight: "bold", fill: if mono { black } else { antique-white }, hyphenate: false)
   block(width: 100%, height: (if lines == 1 { 101.8pt } else { 134.5pt }) - (if kicker == none { 7.8pt } else { 0pt }), below: 0pt, {
     // Chapters have their banner a little further to the left, and their title lower.
     let edge = if kicker == none { -3.9pt } else { 0pt }
-    place(top + left, dx: edge - 10.1pt, dy: -36pt, image("/assets/layout/section_heading.png", width: 538.3pt, height: height, fit: "stretch"))
+    place(top + left, dx: edge - 10.1pt, dy: -36pt, image("/assets/layout/section_heading" + (if mono { "_monochrome" }) + ".png", width: 538.3pt, height: height, fit: "stretch"))
     place(top + left, dx: edge + 34.7pt, dy: -36pt, box(width: 68.9pt, height: height, align(center + horizon, picture(icon, width: 68.9pt))))
     place(top + left, dx: edge + (if lines == 1 { 96pt } else { 108pt }) + shift + if kicker == none { -1pt } else { 1pt } + if lines == 2 { 3pt }, dy: if kicker == none { -33.9pt } else if lines == 2 { -41pt } else { -38pt }, box(width: if lines == 1 { 396pt } else { 372pt }, height: height, align(center + horizon, {
       set par(justify: false, leading: 4.2pt, spacing: 0pt)
@@ -379,13 +393,16 @@
 }
 
 // The full-page picture that opens a group of Scenarios.
-#let plain-paper = image("/assets/layout/tausta.png", width: 100%, height: 100%, fit: "stretch")
+#let parchment = image("/assets/layout/tausta.png", width: 100%, height: 100%, fit: "stretch")
+#let bottom-strip = place(bottom + left, image("/assets/layout/bottom.png", width: 100%, height: 5%, fit: "stretch"))
+// The background of a page with a picture on all of it. In monochrome there is no picture, only the strip at the foot.
+#let plain-paper = if mono { bottom-strip } else { parchment }
 #let scenario-group(title, picture-file) = {
   set page(footer: none, background: plain-paper)
-  on-page(picture(picture-file, height: 29.7cm))
+  if not mono { on-page(picture(picture-file, height: 29.7cm)) }
   on-page(image("/assets/layout/grouping_heading.png", width: text-width))
   on-page(box(width: text-width, align(center, {
-    show heading: it => text(font: display-font, size: 24.79pt, weight: "bold", fill: bistre, move(dy: 3.9pt, upper(it.body)))
+    show heading: it => text(font: display-font, size: 24.79pt, weight: "bold", fill: if mono { black } else { bistre }, move(dy: 3.9pt, upper(it.body)))
     heading(level: 1, outlined: true, bookmarked: true, offset: 0, title)
   })))
   pagebreak()
@@ -420,22 +437,22 @@
   inset: (left: if side == left { 4.8pt } else { 0pt }), align(side + horizon, if side == center { balanced(text(weight: "bold", body)) } else { text(weight: "bold", body) }),
 )
 #let light-cell(height, body, side: center) = block(
-  width: 100%, height: height, stroke: 1pt + rgb("#77543e"), fill: rgb(32, 22, 12, 25%),
-  inset: if side == left { (left: 4.8pt, right: 0pt) } else { 0pt }, align(side + horizon, if side == center { balanced(text(fill: white, body)) } else { text(fill: white, hyphenate: false, body) }),
+  width: 100%, height: height, stroke: 1pt + rgb("#77543e"), fill: if mono { none } else { rgb(32, 22, 12, 25%) },
+  inset: if side == left { (left: 4.8pt, right: 0pt) } else { 0pt }, align(side + horizon, if side == center { balanced(text(fill: if mono { black } else { white }, body)) } else { text(fill: if mono { black } else { white }, hyphenate: false, body) }),
 )
 #let table-title(gap, body) = block(below: gap, text(weight: "bold", body))
 
 // The frame and the brown background of a table. Several parts get a line between them.
 #let table-frame(narrow: false, height: auto, tier-size: 12pt, ..parts) = {
   let background = "/assets/layout/table-background" + (if narrow { "-multicol" }) + ".jpg"
-  block(above: 12.4pt, below: 22pt, gold-frame(behind: image(background, width: 100%), block(
+  block(above: 12.4pt, below: 22pt, gold-frame(behind: if not mono { image(background, width: 100%) }, block(
     width: 100%, height: height, inset: (y: if height == auto { 24pt } else { 0pt }),
     align(center + horizon, {
-      show: table-text.with(fill: parchment-yellow, hyphenate: true)
-      show link: set text(fill: amber)
+      show: table-text.with(fill: if mono { black } else { parchment-yellow }, hyphenate: true)
+      show link: it => { set text(fill: amber) if not mono; it }
       set par(justify: false)
       glyph-size.update(tier-size)
-      parts.pos().join(block(above: 14pt, below: 14pt, line(length: 95%, stroke: 0.5pt + rgb("#ffff00"))))
+      parts.pos().join(block(above: 14pt, below: 14pt, line(length: 95%, stroke: 0.5pt + if mono { black } else { rgb("#ffff00") })))
       glyph-size.update(10pt)
     }),
   )))
@@ -489,7 +506,7 @@
 // A note for a mark that stands several times in a table: put #mark in the table, and
 // #marked-note[Text of the note] below the table. The note goes to the foot of the page.
 #let raised(body) = super(typographic: false, size: 8pt, baseline: -4.3pt, body)
-#let mark = context text(fill: amber, raised(str(counter(footnote).get().first() + 1)))
+#let mark = context text(fill: if mono { golden-brown } else { amber }, raised(str(counter(footnote).get().first() + 1)))
 #let marked-note(body) = {
   show footnote: box(width: 0pt)
   footnote(body)
@@ -498,11 +515,17 @@
 // ---------------------------------------------------------------- Front matter
 // The full-page picture on the outside of the book.
 #let cover(picture-file, title: none, subtitle: none, subtitle-width: 357.2pt) = {
+  // Without its picture the back cover is empty, so the monochrome book ends before it.
+  if mono and title == none { return }
   set page(footer: none, background: plain-paper)
-  on-page(picture(picture-file, height: 29.7cm))
+  if not mono { on-page(picture(picture-file, height: 29.7cm)) }
   if title != none { on-page(y: 119.6pt, picture(title, width: 357.1pt)) }
   if subtitle != none { on-page(y: 698.5pt, picture(subtitle, width: subtitle-width)) }
 }
+
+// The old paper behind the Notes. In monochrome, a faint picture takes its place: it is part of
+// the page's background (see #mission-book), so that it does not lie over the banner.
+#let notes-shade = if not mono { on-page(picture("layout/notes_shade.png", width: 21cm, height: 29.7cm)) }
 
 #let months = (
   en: ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
@@ -638,9 +661,11 @@
   set page(
     paper: "a4",
     margin: (top: 68.88pt, bottom: 81.5pt, x: 42.52pt),
-    background: {
-      plain-paper
-      place(bottom + left, image("/assets/layout/bottom.png", width: 100%, height: 5%, fit: "stretch"))
+    background: context {
+      if not mono { parchment } else if query(<notes>).any(it => it.location().page() == here().page()) {
+        place(picture("layout/citadel_background.jpg", width: 100%, height: 100%, fit: "stretch", opacity: 44%))
+      }
+      bottom-strip
     },
     footer-descent: 0pt,
     footer: context place(top + center, dy: 42.7pt, text(size: body-size, counter(page).display())),

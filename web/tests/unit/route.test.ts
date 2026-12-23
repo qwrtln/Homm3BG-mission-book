@@ -19,16 +19,17 @@ test("build and parse round-trip", () => {
 });
 
 test("category keeps same-named scenarios apart", () => {
-  const clash = pathToSlug("drafts", "draft-scenarios/clash/gold_rush.tex");
-  const coop = pathToSlug("drafts", "draft-scenarios/coops/gold_rush.tex");
+  const clash = pathToSlug("drafts", "draft-scenarios/clash/gold_rush.typ");
+  const coop = pathToSlug("drafts", "draft-scenarios/coops/gold_rush.typ");
   assert.equal(clash, "clash/gold_rush");
   assert.notEqual(clash, coop);
-  assert.equal(slugToPath("drafts", clash), "draft-scenarios/clash/gold_rush.tex");
+  assert.equal(slugToPath("drafts", clash), "draft-scenarios/clash/gold_rush.typ");
 });
 
 test("an update address is the full path", () => {
-  const slug = pathToSlug("updates", "campaigns/queens_gambit/one.tex");
+  const slug = pathToSlug("updates", "campaigns/queens_gambit/one.typ");
   assert.equal(slug, "campaigns/queens_gambit/one");
-  assert.equal(slugToPath("updates", slug), "campaigns/queens_gambit/one.tex");
+  assert.equal(slugToPath("updates", slug), "campaigns/queens_gambit/one.typ");
+  assert.equal(pathToSlug("updates", "campaigns/queens_gambit/one.tex"), slug, "an old draft keeps its address");
   assert.deepEqual(parseRoute(buildRoute("updates", slug)), { kind: "updates", slug });
 });

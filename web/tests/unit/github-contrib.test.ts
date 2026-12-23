@@ -4,11 +4,10 @@
 // these tests hand it a small recorded fake of the API instead of reaching
 // api.github.com. The fake keeps real state — branches, files, blobs, trees,
 // commits — so a second save genuinely sees what the first one committed,
-// which is what makes the main.tex idempotency test mean anything.
+// which is what makes the drafts.typ idempotency test mean anything.
 
 import assert from "node:assert/strict";
 import test, { afterEach } from "node:test";
-import { DRAFT_GROUP_FILES } from "../../shared/build-plan.ts";
 import {
   compareUrl,
   deleteWorkBranch,
@@ -25,6 +24,7 @@ import {
   UPSTREAM_OWNER,
   UPSTREAM_REPO,
   validateTokenContext,
+  withDraftEntry,
 } from "../../shared/github-contrib.ts";
 import { signInExpiredMessage, tokenSaveFailureMessage } from "../../shared/sign-in-messages.ts";
 
@@ -97,7 +97,7 @@ interface GithubFakeOptions {
   files?: Record<string, string>;
   /** branches that already exist */
   branchNames?: string[];
-  /** branch -> .tex paths its compare against the default branch lists */
+  /** branch -> .typ paths its compare against the default branch lists */
   branchTexFiles?: Record<string, string[]>;
   /** branches whose compare answers 500 */
   failingCompares?: string[];
@@ -372,12 +372,12 @@ function context(overrides: Partial<GithubContext> = {}): GithubContext {
   };
 }
 
-const CLASH_MAIN = "draft-scenarios/clash/main.tex";
-const CLASH_MAIN_SOURCE = String.raw`\addscenariogroup{Clash}{\layout/clash.png}
+const DRAFT_BOOK = "draft-scenarios/drafts.typ";
+const DRAFT_BOOK_SOURCE = `#book[
+  #add("draft-scenarios/clash/secret_bomb_stash")
 
-\clearpage
-
-\input{\clashpath/secret_bomb_stash.tex}
+  #add("draft-scenarios/sections/coop_campaign_rules")
+]
 `;
 
 afterEach(() => setHttpClient(null));
@@ -393,13 +393,13 @@ test("slugify lowercases, collapses runs of non-alphanumerics, and trims them", 
 });
 
 test("a save pushes to scenario-editor/<username>/<slug>", async () => {
-  const fake = createGithubFake({ files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
 
   const saved = await saveScenarioToRepo("t", {
     scenarioName: "The Valley of Wild Magic",
-    texPath: "draft-scenarios/clash/the-valley-of-wild-magic.tex",
-    texContent: "\\section{Valley}",
+    sourcePath: "draft-scenarios/clash/the-valley-of-wild-magic.typ",
+    sourceText: "\\section{Valley}",
     uploadedFiles: new Map(),
     context: context(),
   });
@@ -435,13 +435,13 @@ test("without permissions.push the user is a contributor, and their existing for
 });
 
 test("a collaborator's save lands on the upstream repository", async () => {
-  const fake = createGithubFake({ push: true, files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
+  const fake = createGithubFake({ push: true, files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
 
   const saved = await saveScenarioToRepo("t", {
     scenarioName: "Dragon Valley",
-    texPath: "draft-scenarios/clash/dragon-valley.tex",
-    texContent: "\\section{Dragons}",
+    sourcePath: "draft-scenarios/clash/dragon-valley.typ",
+    sourceText: "\\section{Dragons}",
     uploadedFiles: new Map(),
     context: context({ isMember: true, fork: null }),
   });
@@ -456,13 +456,13 @@ test("a collaborator's save lands on the upstream repository", async () => {
 });
 
 test("a contributor's save lands on their fork, created lazily when they have none", async () => {
-  const fake = createGithubFake({ push: false, files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
+  const fake = createGithubFake({ push: false, files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
 
   const saved = await saveScenarioToRepo("t", {
     scenarioName: "Dragon Valley",
-    texPath: "draft-scenarios/clash/dragon-valley.tex",
-    texContent: "\\section{Dragons}",
+    sourcePath: "draft-scenarios/clash/dragon-valley.typ",
+    sourceText: "\\section{Dragons}",
     uploadedFiles: new Map(),
     context: context({ fork: null }),
   });
@@ -474,13 +474,13 @@ test("a contributor's save lands on their fork, created lazily when they have no
 });
 
 test("a contributor who already has a fork is not asked to create another", async () => {
-  const fake = createGithubFake({ push: false, forkExists: true, files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
+  const fake = createGithubFake({ push: false, forkExists: true, files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
 
   const saved = await saveScenarioToRepo("t", {
     scenarioName: "Dragon Valley",
-    texPath: "draft-scenarios/clash/dragon-valley.tex",
-    texContent: "\\section{Dragons}",
+    sourcePath: "draft-scenarios/clash/dragon-valley.typ",
+    sourceText: "\\section{Dragons}",
     uploadedFiles: new Map(),
     context: context(),
   });
@@ -494,21 +494,14 @@ test("a contributor who already has a fork is not asked to create another", asyn
 
 // --- the new-scenario path rule ------------------------------------------
 
-test("every draft group file lives under draft-scenarios/, never a published directory", () => {
-  for (const group of DRAFT_GROUP_FILES) {
-    assert.ok(group.dir.startsWith("draft-scenarios/"), `${group.dir} is not a draft directory`);
-    assert.ok(group.path.startsWith("draft-scenarios/"), `${group.path} is not a draft group file`);
-  }
-});
-
 test("a dropped upload comes off the branch on the next save; a kept or re-added one stays", async () => {
-  const fake = createGithubFake({ files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
-  const texPath = "draft-scenarios/clash/valley.tex";
+  const sourcePath = "draft-scenarios/clash/valley.typ";
   const first = await saveScenarioToRepo("t", {
     scenarioName: "Valley",
-    texPath,
-    texContent: "one",
+    sourcePath,
+    sourceText: "one",
     uploadedFiles: new Map([
       ["assets/images/valley.png", new Uint8Array([1])],
       ["assets/maps/valley_2p.png", new Uint8Array([2])],
@@ -522,8 +515,8 @@ test("a dropped upload comes off the branch on the next save; a kept or re-added
   // were removed, and the three-player layout stayed.
   await saveScenarioToRepo("t", {
     scenarioName: "Valley",
-    texPath,
-    texContent: "two",
+    sourcePath,
+    sourceText: "two",
     uploadedFiles: new Map([
       ["assets/images/valley.jpg", new Uint8Array([5])],
       ["assets/maps/valley_3p.png", new Uint8Array([4])],
@@ -547,14 +540,14 @@ test("a dropped upload comes off the branch on the next save; a kept or re-added
 
 test("a dropped upload that overwrote a default-branch file goes back to that file, not deleted", async () => {
   const fake = createGithubFake({
-    files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE, "assets/images/crusader.png": "original" },
+    files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE, "assets/images/crusader.png": "original" },
   });
   setHttpClient(fake.client);
-  const texPath = "draft-scenarios/clash/valley.tex";
+  const sourcePath = "draft-scenarios/clash/valley.typ";
   const first = await saveScenarioToRepo("t", {
     scenarioName: "Valley",
-    texPath,
-    texContent: "one",
+    sourcePath,
+    sourceText: "one",
     uploadedFiles: new Map([["assets/images/crusader.png", new TextEncoder().encode("mine")]]),
     context: context(),
   });
@@ -562,8 +555,8 @@ test("a dropped upload that overwrote a default-branch file goes back to that fi
 
   await saveScenarioToRepo("t", {
     scenarioName: "Valley",
-    texPath,
-    texContent: "two",
+    sourcePath,
+    sourceText: "two",
     uploadedFiles: new Map(),
     removedUploads: ["assets/images/crusader.png"],
     context: context(),
@@ -576,15 +569,15 @@ test("a dropped upload that overwrote a default-branch file goes back to that fi
 test("starting an in-place edit over removes nothing: the reset branch has nothing earlier", async () => {
   const fake = createGithubFake({
     push: true,
-    files: { "clash/secret_bomb_stash.tex": "old" },
+    files: { "clash/secret_bomb_stash.typ": "old" },
     branchNames: ["scenario-editor/octocat/updates/secret-bomb-stash"],
   });
   setHttpClient(fake.client);
 
   await saveScenarioToRepo("t", {
     scenarioName: "Secret Bomb Stash",
-    texPath: "clash/secret_bomb_stash.tex",
-    texContent: "new",
+    sourcePath: "clash/secret_bomb_stash.typ",
+    sourceText: "new",
     uploadedFiles: new Map(),
     removedUploads: ["assets/images/gone.png"],
     context: context({ isMember: true, fork: null }),
@@ -599,20 +592,20 @@ test("starting an in-place edit over removes nothing: the reset branch has nothi
   );
 });
 
-test("a new scenario is committed at draft-scenarios/<category>/<slug>.tex, with its group file", async () => {
-  const fake = createGithubFake({ files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
+test("a new scenario is committed at draft-scenarios/<category>/<slug>.typ, with its group file", async () => {
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
 
   await saveScenarioToRepo("t", {
     scenarioName: "Dragon Valley",
-    texPath: "draft-scenarios/clash/dragon-valley.tex",
-    texContent: "\\section{Dragons}",
+    sourcePath: "draft-scenarios/clash/dragon-valley.typ",
+    sourceText: "\\section{Dragons}",
     uploadedFiles: new Map([["assets/images/dragon.png", new Uint8Array([1, 2, 3])]]),
     context: context(),
   });
 
   const paths = lastCommitFiles(fake).map((file) => file.path);
-  assert.deepEqual(paths, ["draft-scenarios/clash/dragon-valley.tex", "assets/images/dragon.png", CLASH_MAIN]);
+  assert.deepEqual(paths, ["draft-scenarios/clash/dragon-valley.typ", "assets/images/dragon.png", DRAFT_BOOK]);
   assert.equal(
     paths.some((path) => path.startsWith("clash/")),
     false,
@@ -620,33 +613,33 @@ test("a new scenario is committed at draft-scenarios/<category>/<slug>.tex, with
 });
 
 test("an edit to a published scenario saves back to its own path and touches no group file", async () => {
-  const fake = createGithubFake({ files: { "clash/main.tex": CLASH_MAIN_SOURCE } });
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
 
   await saveScenarioToRepo("t", {
     scenarioName: "Secret Bomb Stash",
-    texPath: "clash/secret_bomb_stash.tex",
-    texContent: "\\section{Bombs}",
+    sourcePath: "clash/secret_bomb_stash.typ",
+    sourceText: "\\section{Bombs}",
     uploadedFiles: new Map(),
     context: context(),
   });
 
   assert.deepEqual(
     lastCommitFiles(fake).map((file) => file.path),
-    ["clash/secret_bomb_stash.tex"],
+    ["clash/secret_bomb_stash.typ"],
   );
 });
 
 // --- editing in place (members) ------------------------------------------
 
 test("an in-place edit pushes to scenario-editor/<username>/updates/<slug of the file's basename>", async () => {
-  const fake = createGithubFake({ push: true, files: { "clash/secret_bomb_stash.tex": "old" } });
+  const fake = createGithubFake({ push: true, files: { "clash/secret_bomb_stash.typ": "old" } });
   setHttpClient(fake.client);
 
   const saved = await saveScenarioToRepo("t", {
     scenarioName: "A title the editor retitled",
-    texPath: "clash/secret_bomb_stash.tex",
-    texContent: "new",
+    sourcePath: "clash/secret_bomb_stash.typ",
+    sourceText: "new",
     uploadedFiles: new Map(),
     context: context({ isMember: true, fork: null }),
     mode: "edit",
@@ -654,16 +647,16 @@ test("an in-place edit pushes to scenario-editor/<username>/updates/<slug of the
 
   assert.equal(saved.branch, "scenario-editor/octocat/updates/secret-bomb-stash");
   assert.equal(saved.owner, UPSTREAM_OWNER);
-  assert.equal(fake.fileOn(saved.branch, "clash/secret_bomb_stash.tex"), "new");
+  assert.equal(fake.fileOn(saved.branch, "clash/secret_bomb_stash.typ"), "new");
 });
 
 test("saving content identical to the branch tip commits nothing, but still reports success", async () => {
-  const fake = createGithubFake({ push: true, files: { "clash/secret_bomb_stash.tex": "old" } });
+  const fake = createGithubFake({ push: true, files: { "clash/secret_bomb_stash.typ": "old" } });
   setHttpClient(fake.client);
   const request = {
     scenarioName: "Secret Bomb Stash",
-    texPath: "clash/secret_bomb_stash.tex",
-    texContent: "new",
+    sourcePath: "clash/secret_bomb_stash.typ",
+    sourceText: "new",
     uploadedFiles: new Map(),
     context: context({ isMember: true, fork: null }),
     mode: "edit" as const,
@@ -676,20 +669,20 @@ test("saving content identical to the branch tip commits nothing, but still repo
 
   assert.equal(fake.commits.length, 1, "no second commit was pushed for unchanged content");
   assert.equal(second.commitSha, first.commitSha);
-  assert.equal(fake.fileOn(first.branch, "clash/secret_bomb_stash.tex"), "new");
+  assert.equal(fake.fileOn(first.branch, "clash/secret_bomb_stash.typ"), "new");
 });
 
 test("an in-place edit of a draft never touches its group file, even when it lists no \\input for it", async () => {
   const fake = createGithubFake({
     push: true,
-    files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE, "draft-scenarios/clash/unlisted.tex": "old" },
+    files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE, "draft-scenarios/clash/unlisted.typ": "old" },
   });
   setHttpClient(fake.client);
 
   await saveScenarioToRepo("t", {
     scenarioName: "Unlisted",
-    texPath: "draft-scenarios/clash/unlisted.tex",
-    texContent: "new",
+    sourcePath: "draft-scenarios/clash/unlisted.typ",
+    sourceText: "new",
     uploadedFiles: new Map(),
     context: context({ isMember: true, fork: null }),
     mode: "edit",
@@ -697,18 +690,18 @@ test("an in-place edit of a draft never touches its group file, even when it lis
 
   assert.deepEqual(
     lastCommitFiles(fake).map((file) => file.path),
-    ["draft-scenarios/clash/unlisted.tex"],
+    ["draft-scenarios/clash/unlisted.typ"],
   );
 });
 
 test('an in-place edit is committed as "Edit <name>"', async () => {
-  const fake = createGithubFake({ push: true, files: { "clash/secret_bomb_stash.tex": "old" } });
+  const fake = createGithubFake({ push: true, files: { "clash/secret_bomb_stash.typ": "old" } });
   setHttpClient(fake.client);
 
   await saveScenarioToRepo("t", {
     scenarioName: "Secret Bomb Stash",
-    texPath: "clash/secret_bomb_stash.tex",
-    texContent: "new",
+    sourcePath: "clash/secret_bomb_stash.typ",
+    sourceText: "new",
     uploadedFiles: new Map(),
     context: context({ isMember: true, fork: null }),
     mode: "edit",
@@ -725,10 +718,10 @@ test("findEditBranch answers the branch an earlier session left for that file, a
   setHttpClient(fake.client);
 
   assert.equal(
-    await findEditBranch("t", { username: "octocat", texPath: "clash/secret_bomb_stash.tex" }),
+    await findEditBranch("t", { username: "octocat", sourcePath: "clash/secret_bomb_stash.typ" }),
     "scenario-editor/octocat/updates/secret-bomb-stash",
   );
-  assert.equal(await findEditBranch("t", { username: "octocat", texPath: "clash/other.tex" }), null);
+  assert.equal(await findEditBranch("t", { username: "octocat", sourcePath: "clash/other.typ" }), null);
 });
 
 test("a resumable draft says whether it is an in-place edit or a new draft, by its branch name", async () => {
@@ -736,8 +729,8 @@ test("a resumable draft says whether it is an in-place edit or a new draft, by i
     push: true,
     branchNames: ["scenario-editor/octocat/updates/secret-bomb-stash", "scenario-editor/octocat/valley"],
     branchTexFiles: {
-      "scenario-editor/octocat/updates/secret-bomb-stash": ["clash/secret_bomb_stash.tex"],
-      "scenario-editor/octocat/valley": ["draft-scenarios/clash/valley.tex"],
+      "scenario-editor/octocat/updates/secret-bomb-stash": ["clash/secret_bomb_stash.typ"],
+      "scenario-editor/octocat/valley": ["draft-scenarios/clash/valley.typ"],
     },
   });
   setHttpClient(fake.client);
@@ -745,10 +738,10 @@ test("a resumable draft says whether it is an in-place edit or a new draft, by i
   const { drafts } = await discoverGithubContext("t");
 
   assert.deepEqual(
-    drafts.map((draft) => [draft.texPath, draft.kind]),
+    drafts.map((draft) => [draft.sourcePath, draft.kind]),
     [
-      ["clash/secret_bomb_stash.tex", "edit"],
-      ["draft-scenarios/clash/valley.tex", "new"],
+      ["clash/secret_bomb_stash.typ", "edit"],
+      ["draft-scenarios/clash/valley.typ", "new"],
     ],
   );
 });
@@ -757,7 +750,7 @@ test("findBranchDraft answers one branch's draft with its asset list", async () 
   const fake = createGithubFake({
     push: true,
     branchTexFiles: {
-      "scenario-editor/octocat/valley": ["draft-scenarios/clash/valley.tex", "assets/images/valley.png", "README.md"],
+      "scenario-editor/octocat/valley": ["draft-scenarios/clash/valley.typ", "assets/images/valley.png", "README.md"],
     },
   });
   setHttpClient(fake.client);
@@ -770,7 +763,7 @@ test("findBranchDraft answers one branch's draft with its asset list", async () 
     username: "octocat",
   });
 
-  assert.equal(draft?.texPath, "draft-scenarios/clash/valley.tex");
+  assert.equal(draft?.sourcePath, "draft-scenarios/clash/valley.typ");
   assert.equal(draft?.kind, "new");
   assert.deepEqual(
     draft?.assets.map((asset) => asset.path),
@@ -778,7 +771,7 @@ test("findBranchDraft answers one branch's draft with its asset list", async () 
   );
 });
 
-test("findBranchDraft answers null for a branch that touches no .tex file", async () => {
+test("findBranchDraft answers null for a branch that touches no .typ file", async () => {
   const fake = createGithubFake({
     push: true,
     branchTexFiles: { "scenario-editor/octocat/valley": ["README.md"] },
@@ -798,7 +791,7 @@ test("findBranchDraft answers null for a branch that touches no .tex file", asyn
 
 test("findBranchDraft calls a branch under updates/ an in-place edit", async () => {
   const branch = "scenario-editor/octocat/updates/secret-bomb-stash";
-  const fake = createGithubFake({ push: true, branchTexFiles: { [branch]: ["clash/secret_bomb_stash.tex"] } });
+  const fake = createGithubFake({ push: true, branchTexFiles: { [branch]: ["clash/secret_bomb_stash.typ"] } });
   setHttpClient(fake.client);
 
   const draft = await findBranchDraft("t", {
@@ -812,17 +805,17 @@ test("findBranchDraft calls a branch under updates/ an in-place edit", async () 
   assert.equal(draft?.kind, "edit");
 });
 
-test("a resumable draft keeps the .tex blob sha from the compare", async () => {
+test("a resumable draft keeps the .typ blob sha from the compare", async () => {
   const fake = createGithubFake({
     push: true,
     branchNames: ["scenario-editor/octocat/valley"],
-    branchTexFiles: { "scenario-editor/octocat/valley": ["draft-scenarios/clash/valley.tex"] },
+    branchTexFiles: { "scenario-editor/octocat/valley": ["draft-scenarios/clash/valley.typ"] },
   });
   setHttpClient(fake.client);
 
   const { drafts, draftsComplete } = await discoverGithubContext("t");
 
-  assert.equal(drafts[0].texSha, "sha-of-draft-scenarios/clash/valley.tex");
+  assert.equal(drafts[0].sourceSha, "sha-of-draft-scenarios/clash/valley.typ");
   assert.equal(draftsComplete, true);
 });
 
@@ -831,8 +824,8 @@ test("the draft lookup is incomplete when a compare fails", async () => {
     push: true,
     branchNames: ["scenario-editor/octocat/valley", "scenario-editor/octocat/castle"],
     branchTexFiles: {
-      "scenario-editor/octocat/valley": ["draft-scenarios/clash/valley.tex"],
-      "scenario-editor/octocat/castle": ["draft-scenarios/clash/castle.tex"],
+      "scenario-editor/octocat/valley": ["draft-scenarios/clash/valley.typ"],
+      "scenario-editor/octocat/castle": ["draft-scenarios/clash/castle.typ"],
     },
     failingCompares: ["scenario-editor/octocat/castle"],
   });
@@ -841,8 +834,8 @@ test("the draft lookup is incomplete when a compare fails", async () => {
   const { drafts, draftsComplete } = await discoverGithubContext("t");
 
   assert.deepEqual(
-    drafts.map((draft) => draft.texPath),
-    ["draft-scenarios/clash/valley.tex"],
+    drafts.map((draft) => draft.sourcePath),
+    ["draft-scenarios/clash/valley.typ"],
   );
   assert.equal(draftsComplete, false);
 });
@@ -864,7 +857,7 @@ test("a resumable draft carries its header, map images and map-editor files, and
     branchNames: ["scenario-editor/octocat/valley"],
     branchTexFiles: {
       "scenario-editor/octocat/valley": [
-        "draft-scenarios/clash/valley.tex",
+        "draft-scenarios/clash/valley.typ",
         "assets/images/valley.png",
         "assets/maps/valley_2p.png",
         "assets/map-files/valley_2p.map",
@@ -930,11 +923,11 @@ test("a new pull request without a body gets the fixed editor line", async () =>
 });
 
 test("startOver resets the edit branch to the default branch and commits the new content on top", async () => {
-  const fake = createGithubFake({ push: true, files: { "clash/secret_bomb_stash.tex": "main copy" } });
+  const fake = createGithubFake({ push: true, files: { "clash/secret_bomb_stash.typ": "main copy" } });
   setHttpClient(fake.client);
   const request = {
     scenarioName: "Secret Bomb Stash",
-    texPath: "clash/secret_bomb_stash.tex",
+    sourcePath: "clash/secret_bomb_stash.typ",
     uploadedFiles: new Map(),
     context: context({ isMember: true, fork: null }),
     mode: "edit" as const,
@@ -942,76 +935,85 @@ test("startOver resets the edit branch to the default branch and commits the new
 
   const first = await saveScenarioToRepo("t", {
     ...request,
-    texContent: "earlier edit",
+    sourceText: "earlier edit",
     uploadedFiles: new Map([["assets/images/old.png", new Uint8Array([1])]]),
   });
-  assert.equal(fake.fileOn(first.branch, "clash/secret_bomb_stash.tex"), "earlier edit");
+  assert.equal(fake.fileOn(first.branch, "clash/secret_bomb_stash.typ"), "earlier edit");
 
-  const second = await saveScenarioToRepo("t", { ...request, texContent: "fresh edit", startOver: true });
+  const second = await saveScenarioToRepo("t", { ...request, sourceText: "fresh edit", startOver: true });
 
   assert.equal(second.branch, first.branch);
-  assert.equal(fake.fileOn(second.branch, "clash/secret_bomb_stash.tex"), "fresh edit");
+  assert.equal(fake.fileOn(second.branch, "clash/secret_bomb_stash.typ"), "fresh edit");
   assert.equal(fake.fileOn(second.branch, "assets/images/old.png"), undefined);
 });
 
-// --- the idempotent main.tex append --------------------------------------
+// --- the idempotent drafts.typ entry -------------------------------------
 
-test("the first save appends one \\clearpage and one \\input line to the group file", async () => {
-  const fake = createGithubFake({ files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
-  setHttpClient(fake.client);
-
-  await saveScenarioToRepo("t", {
-    scenarioName: "Dragon Valley",
-    texPath: "draft-scenarios/clash/dragon-valley.tex",
-    texContent: "\\section{Dragons}",
-    uploadedFiles: new Map(),
-    context: context(),
-  });
-
-  const groupFile = lastCommitFiles(fake).find((file) => file.path === CLASH_MAIN);
-  assert.ok(groupFile, "the group file was not committed");
-  assert.ok(groupFile.content.endsWith("\\clearpage\n\n\\input{\\clashpath/dragon-valley.tex}\n"));
-  // The macro is the one the group file's own lines already use.
-  assert.ok(groupFile.content.includes("\\input{\\clashpath/secret_bomb_stash.tex}"));
-  assert.equal(groupFile.content.includes("clashpathpath"), false);
+test("a draft is added after the last one of its category, once", () => {
+  const added = withDraftEntry(DRAFT_BOOK_SOURCE, "draft-scenarios/clash/dragon-valley.typ");
+  assert.equal(
+    added,
+    DRAFT_BOOK_SOURCE.replace('bomb_stash")\n', 'bomb_stash")\n  #add("draft-scenarios/clash/dragon-valley")\n'),
+  );
+  assert.equal(withDraftEntry(added!, "draft-scenarios/clash/dragon-valley.typ"), null);
 });
 
-test("a second save of the same scenario does not append the \\input line again", async () => {
-  const fake = createGithubFake({ files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
+test("the first draft of a category goes before the closing rules", () => {
+  const added = withDraftEntry(DRAFT_BOOK_SOURCE, "draft-scenarios/coops/a.typ")!;
+  assert.ok(added.indexOf('coops/a")') < added.indexOf("coop_campaign_rules"));
+  assert.equal(withDraftEntry("nothing to anchor on", "draft-scenarios/coops/a.typ"), null);
+});
+
+test("a second save of the same scenario does not add its entry again", async () => {
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
 
-  const save = (texContent: string) =>
+  const save = (sourceText: string) =>
     saveScenarioToRepo("t", {
       scenarioName: "Dragon Valley",
-      texPath: "draft-scenarios/clash/dragon-valley.tex",
-      texContent,
+      sourcePath: "draft-scenarios/clash/dragon-valley.typ",
+      sourceText,
       uploadedFiles: new Map(),
       context: context(),
     });
 
-  const first = await save("\\section{Dragons}");
-  // A genuine edit, not a repeat of the first save's content, so this second
-  // save still pushes a real commit and exercises the append-once logic.
-  await save("\\section{Dragons, again}");
+  const first = await save("== Dragons");
+  await save("== Dragons, again");
 
   assert.equal(fake.commits.length, 2);
   assert.deepEqual(
     lastCommitFiles(fake).map((file) => file.path),
-    ["draft-scenarios/clash/dragon-valley.tex"],
-    "the second save should carry the .tex only",
+    ["draft-scenarios/clash/dragon-valley.typ"],
+    "the second save should carry the scenario only",
   );
+  const onBranch = fake.fileOn(first.branch, DRAFT_BOOK) || "";
+  assert.equal(onBranch.split('#add("draft-scenarios/clash/dragon-valley")').length - 1, 1);
+});
 
-  const onBranch = fake.fileOn(first.branch, CLASH_MAIN) || "";
-  const occurrences = onBranch.split("\\input{\\clashpath/dragon-valley.tex}").length - 1;
-  assert.equal(occurrences, 1);
+test("an old .tex draft saves to its own path and touches no book", async () => {
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
+  setHttpClient(fake.client);
+
+  await saveScenarioToRepo("t", {
+    scenarioName: "Old Draft",
+    sourcePath: "draft-scenarios/clash/old-draft.tex",
+    sourceText: "\\section{Old}",
+    uploadedFiles: new Map(),
+    context: context(),
+  });
+
+  assert.deepEqual(
+    lastCommitFiles(fake).map((file) => file.path),
+    ["draft-scenarios/clash/old-draft.tex"],
+  );
 });
 
 test("getRepoFile reads the branch's own copy, and answers null for a path that is not there", async () => {
-  const fake = createGithubFake({ files: { [CLASH_MAIN]: CLASH_MAIN_SOURCE } });
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
   setHttpClient(fake.client);
 
-  assert.equal(await getRepoFile("t", "octocat", UPSTREAM_REPO, CLASH_MAIN), CLASH_MAIN_SOURCE);
-  assert.equal(await getRepoFile("t", "octocat", UPSTREAM_REPO, "draft-scenarios/clash/nothing.tex"), null);
+  assert.equal(await getRepoFile("t", "octocat", UPSTREAM_REPO, DRAFT_BOOK), DRAFT_BOOK_SOURCE);
+  assert.equal(await getRepoFile("t", "octocat", UPSTREAM_REPO, "draft-scenarios/clash/nothing.typ"), null);
 });
 
 // --- ensurePullRequest ---------------------------------------------------

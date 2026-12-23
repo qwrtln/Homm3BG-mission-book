@@ -1,11 +1,11 @@
 // Shapes the app passes between its own modules. These are the contracts
 // app/modules/* agree on (the shared state itself, AppState, is in app/store.ts); the GitHub API's own payload shapes live in
-// types/github.d.ts, and the LaTeX engine's in
-// shared/vendor/texlyre-busytex.d.ts.
+// types/github.d.ts, and the compiler worker's in
+// app/engine/typst-worker.ts.
 
 /** One scenario the search can offer. Built by app/modules/entries.ts. */
 interface ScenarioEntry {
-  /** Repository-relative path of the .tex file, e.g. "clash/astral_run.tex". */
+  /** Repository-relative path of the file, e.g. "clash/astral_run.typ". */
   path: string;
   /** Which book it came from: the published mission book, or the draft book. */
   book: "mission" | "draft";
@@ -23,12 +23,6 @@ interface TemplateEntry {
   isTemplate: true;
 }
 
-/** One file staged for the build: repository text, or uploaded bytes. */
-interface StagedFile {
-  path: string;
-  content: string | Uint8Array;
-}
-
 /** The outcome of one build, as the status bar and error panel read it. */
 interface BuildRecord {
   ok: boolean;
@@ -39,7 +33,7 @@ interface BuildRecord {
   notFound?: string[];
   /** Paths the engine itself reported as missing. */
   missing?: string[];
-  /** The first real LaTeX error line, or null when none was found. */
+  /** The first real error line, or null when none was found. */
   firstError: string | null;
   /** The scenario spot behind firstError (1-based line, 0-based columns); null when the error is elsewhere or has no line. */
   errorSpot?: { line: number; from: number; to: number } | null;
