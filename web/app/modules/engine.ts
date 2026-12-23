@@ -3,6 +3,7 @@
 
 import { isLatexDraft, planBuild } from "../../shared/build-plan.ts";
 import type { EngineReply, EngineRequest } from "../engine/typst-worker.ts";
+import { store } from "../store.ts";
 import { REPO } from "./config.ts";
 
 /** What one build asks of the compiler. */
@@ -28,6 +29,7 @@ function startEngine(): Engine {
   // Vite bundles the worker from this exact expression; the tests stand in for it by its name.
   const worker = new Worker(new URL("../engine/typst-worker.ts", import.meta.url), { type: "module", name: "typst" });
   const started: Engine = { worker, ready: Promise.resolve(), started: false, pending: new Map() };
+  store.setState({ download: null }); // the last worker's counts are not this one's
   const fail = (message: string): Error => {
     const error = new Error(message);
     worker.terminate();
@@ -44,6 +46,9 @@ function startEngine(): Engine {
       if (data.type === "ready") {
         started.started = true;
         resolve();
+      } else if (data.type === "progress") {
+        const { type, ...download } = data;
+        store.setState({ download });
       } else if (data.type === "failed") {
         reject(fail(`The compiler did not start: ${data.message}`));
       } else if (data.type === "spoiled") {

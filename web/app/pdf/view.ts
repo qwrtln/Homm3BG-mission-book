@@ -433,7 +433,9 @@ async function renderPages(
   const ticket = renderTicket;
   // A hidden pane has no width yet; the resize observer redraws once it has one.
   const paneWidth = body.clientWidth;
-  const fitWidth = Math.max(paneWidth - 2 * PAGE_MARGIN, 100);
+  // 1px spare: clientWidth rounds a fractional pane width, up as well as down,
+  // and pages half a pixel too wide get a sideways scroll bar.
+  const fitWidth = Math.max(paneWidth - 2 * PAGE_MARGIN - 1, 100);
 
   /** Whether the page was drawn and this is still the newest render. */
   const draw = async (sheet: Sheet): Promise<boolean> => {

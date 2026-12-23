@@ -23,6 +23,9 @@
      section builds on. Depends on tokens.css. */
   * { box-sizing: border-box; }
   html, body { height: 100%; }
+  /* Scroll bars and form controls the browser draws follow the theme. */
+  html { color-scheme: light; }
+  html[data-theme="dark"] { color-scheme: dark; }
   body {
     margin: 0;
     padding: 0;
@@ -146,6 +149,9 @@
     justify-content: center;
     padding: clamp(2rem, 6vh, 4rem) 1.25rem 2rem;
     overflow: auto;
+    /* Keeps screen-reader-only text inside this scroll area: without it, that
+       text stretches the page, which then gets a second scroll bar. */
+    position: relative;
   }
   /* One column, top to bottom: every heading shares its left edge. */
   .welcome-inner { max-width: 36rem; width: 100%; }
