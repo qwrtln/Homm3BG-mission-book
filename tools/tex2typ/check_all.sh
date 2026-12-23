@@ -5,7 +5,7 @@
 #
 # The LaTeX PDFs are book-<language>-color.pdf, drafts-en-color.pdf and
 # <scenario>-<language>-color-feedback.pdf, all built from the same commit.
-# Needs typst, po4a, poppler, and Python with pymupdf and polib. Takes about two minutes.
+# Needs typst, po4a, poppler, and Python with pymupdf and polib. Takes about three minutes.
 # Differences that are known and explained are in report.md of the change; a check that finds
 # only those still says "differs".
 set -uo pipefail
@@ -51,6 +51,11 @@ echo "== Single Scenarios against the book"
 python3 $here/same_as_book.py "$out/singles" "$out"
 
 echo "== Translations"
-python3 $here/po_counts.py
+if python3 -c "import polib" 2> /dev/null; then
+  python3 $here/po_counts.py
+  python3 $here/po_words.py
+else
+  echo "Not checked: the Python package polib is missing. Run po_counts.py and po_words.py where it is installed."
+fi
 echo "== LaTeX left in the Typst sources"
-grep -nE '\\(svg|text(bf|it)|item|begin|end|section|vspace|node)\b' $(git ls-files '*.typ') || echo "none"
+grep -nE '\\(svg|text(bf|it)|item|begin|end|section|vspace|node)\b' -r --include='*.typ' --exclude-dir=exp --exclude-dir=translated . || echo "none"
