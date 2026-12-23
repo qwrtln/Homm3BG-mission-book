@@ -73,7 +73,7 @@ export async function forgetEngineCalls(page: Page): Promise<void> {
 
 /**
  * Walks the welcome screen into the workspace: pick the first offered
- * scenario, name it, press "Let's go!".
+ * scenario, name it, press "Open editor".
  *
  * Never asserts *which* scenario — it reads the row the app rendered and
  * carries that title forward, so writing a new scenario cannot break this.

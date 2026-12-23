@@ -98,7 +98,7 @@ function createdPulls(seen: RecordedRequest[]): { title: string; body: string }[
   return seen.filter((r) => r.method === "POST" && r.url.endsWith("/pulls")).map((r) => JSON.parse(r.body ?? "{}"));
 }
 
-/** Picks the blank Clash template, names it and presses "Let's go!". */
+/** Picks the blank Clash template, names it and presses "Open editor". */
 async function pickBlankClash(page: Page): Promise<void> {
   await page.locator("#scratch-clash").click();
   await page.locator("#scenario-name").fill("Checklist Probe");
