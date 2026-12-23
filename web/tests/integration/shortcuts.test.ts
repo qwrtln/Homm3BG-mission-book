@@ -11,7 +11,7 @@ import { forgetEngineCalls, holdCompiles, stopOpeningBuild } from "./workspace.t
 
 const SCENARIO_NAME = "shortcut probe";
 
-/** Picks the blank Clash template, names it and presses "Let's go!". */
+/** Picks the blank Clash template, names it and presses "Open editor". */
 async function startBlank(page: Page): Promise<void> {
   await page.locator("#scratch-clash").click();
   await page.locator("#scenario-name").fill(SCENARIO_NAME);
