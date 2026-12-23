@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type RefObject, useEffect, useState } from "react";
 import { curvePath, type Fork, forkedArrow, headingAtEnd, type Point } from "../../shared/arrow-path.ts";
 
 /** How long the reader has with the text before the arrow appears. */
@@ -16,12 +16,11 @@ function besideText(element: HTMLElement): Point {
 }
 
 /** The arrow from the text to just below each target that is on screen. */
-function measure(textId: string, targetIds: readonly string[]): Fork | null {
-  const text = document.getElementById(textId);
+function measure(text: HTMLElement | null, elements: readonly HTMLElement[]): Fork | null {
   if (!text) return null;
-  const targets = targetIds
-    .map((id) => document.getElementById(id)?.getBoundingClientRect())
-    .filter((box): box is DOMRect => box !== undefined && box.width > 0)
+  const targets = elements
+    .map((element) => element.getBoundingClientRect())
+    .filter((box) => box.width > 0)
     .map((box) => ({ x: box.left + box.width / 2, y: box.bottom + GAP }));
   return forkedArrow(besideText(text), targets);
 }
@@ -31,11 +30,18 @@ function measure(textId: string, targetIds: readonly string[]): Fork | null {
  * about. It belongs inside the dialog: nothing outside shows above a modal's
  * backdrop.
  */
-export function ForkArrow({ textId, targetIds }: { textId: string; targetIds: readonly string[] }) {
+export function ForkArrow({
+  text,
+  targets,
+}: {
+  text: RefObject<HTMLElement | null>;
+  /** read when the arrow is drawn; must be the same function on every render */
+  targets: () => HTMLElement[];
+}) {
   const [fork, setFork] = useState<Fork | null>(null);
 
   useEffect(() => {
-    const update = () => setFork(measure(textId, targetIds));
+    const update = () => setFork(measure(text.current, targets()));
     let timer: number | undefined = window.setTimeout(() => {
       timer = undefined;
       update();
@@ -48,7 +54,7 @@ export function ForkArrow({ textId, targetIds }: { textId: string; targetIds: re
       window.clearTimeout(timer);
       window.removeEventListener("resize", resized);
     };
-  }, [textId, targetIds]);
+  }, [text, targets]);
 
   if (!fork) return null;
 

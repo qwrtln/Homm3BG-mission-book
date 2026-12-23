@@ -1,3 +1,4 @@
+import { isScenarioFile, withoutExtension } from "./scenario-name.ts";
 import { pullRequestBody } from "./submit-checklist.ts";
 
 export const UPSTREAM_OWNER = "qwrtln";
@@ -377,9 +378,6 @@ export async function validateTokenContext(token: string): Promise<GithubContext
 /** GitHub's page size for the branch list; a full page may hide more branches. */
 const BRANCH_PAGE_SIZE = 100;
 
-/** A scenario's source, in a category directory of either book. */
-const SCENARIO_FILE = /^(?:draft-scenarios\/)?(?:coops|clash|campaigns|alliances)\/[^/]+\.(?:typ|tex)$/;
-
 /**
  * One work branch's draft, read by diffing it against the default branch.
  *
@@ -404,7 +402,7 @@ export async function findBranchDraft(
   );
   const files = (compare.files || []).filter((f) => f.status !== "removed");
   // A .tex one is from a branch made before the book moved to Typst.
-  const scenarios = files.filter((f) => SCENARIO_FILE.test(f.filename) && !f.filename.endsWith("/main.tex"));
+  const scenarios = files.filter((f) => isScenarioFile(f.filename) && !f.filename.endsWith("/main.tex"));
   const sourceFile = scenarios.find((f) => f.filename.endsWith(".typ")) ?? scenarios[0];
   if (!sourceFile) return null;
   const assets = files
@@ -715,7 +713,7 @@ async function commitOnto(
  * typed name, so every session editing that file finds the same branch.
  */
 export function editBranchName(username: string, sourcePath: string): string {
-  const basename = (sourcePath.split("/").pop() ?? sourcePath).replace(/\.(typ|tex)$/, "");
+  const basename = withoutExtension(sourcePath.split("/").pop() ?? sourcePath);
   return `scenario-editor/${username}/updates/${slugify(basename)}`;
 }
 

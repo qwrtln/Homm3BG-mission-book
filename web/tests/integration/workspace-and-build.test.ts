@@ -306,6 +306,30 @@ test("a build after a stop compiles on the fresh engine", async ({ app }) => {
   expect(appErrors(errors), "the page reported errors across stop and rebuild").toEqual([]);
 });
 
+test("a compiler that breaks down is replaced, and the next build works", async ({ app }) => {
+  const { page, errors } = app;
+  await enterWorkspace(page);
+  await page.evaluate(() => {
+    const crash = { path: "", range: "", severity: "error", message: "The compiler stopped: unreachable" };
+    globalThis.__stubCompileResult = () => ({ pdf: null, diagnostics: [crash], stale: true });
+  });
+
+  await page.locator("#build").click();
+  await expect(page.locator("#status-text")).toHaveText("Build failed.");
+  await expect(page.locator("#first-error")).toContainText("The compiler stopped");
+  expect(await callsTo(page, "Worker.terminate")).toHaveLength(1);
+  await expect.poll(async () => (await callsTo(page, "Worker.init")).length).toBe(2);
+
+  await page.evaluate(() => {
+    delete globalThis.__stubCompileResult;
+  });
+  await page.locator("#build").click();
+  await expect(page.locator("#status-text")).toHaveText(/^Built /);
+  expect(await callsTo(page, "Worker.terminate")).toHaveLength(1);
+
+  expect(appErrors(errors), "the page reported errors around the breakdown").toEqual([]);
+});
+
 test("a finished build leaves the engine running", async ({ app }) => {
   const { page, errors } = app;
   await enterWorkspace(page);

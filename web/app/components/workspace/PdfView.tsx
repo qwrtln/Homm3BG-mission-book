@@ -5,6 +5,7 @@ import { ErrorPanel } from "./ErrorPanel.tsx";
 
 /** What the pane says in place of the pages: nothing built yet, a message, or the loading spinner with its caption. */
 function Placeholder({ content }: { content: PdfPaneContent }) {
+  const path = useAppStore((s) => s.chosenPath);
   if (content.kind === "pages") return null;
   if (content.kind === "loading") {
     return (
@@ -16,7 +17,7 @@ function Placeholder({ content }: { content: PdfPaneContent }) {
   }
   return (
     <div className="empty-pdf" id="pdf-empty">
-      {content.kind === "empty" ? emptyMessage() : content.text}
+      {content.kind === "empty" ? emptyMessage(path) : content.text}
     </div>
   );
 }

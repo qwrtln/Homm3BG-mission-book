@@ -122,6 +122,7 @@ worker.onmessage = async ({ data }) => {
     worker.postMessage({ type: "compiled", id, pdf, diagnostics, stale }, pdf ? [pdf.buffer] : []);
   } catch (error) {
     const diagnostic = { path: "", range: "", severity: "error", message: `The compiler stopped: ${error}` };
-    worker.postMessage({ type: "compiled", id, pdf: null, diagnostics: [diagnostic] });
+    // A compiler that threw may stay broken, so the page starts a new one.
+    worker.postMessage({ type: "compiled", id, pdf: null, diagnostics: [diagnostic], stale: true });
   }
 };

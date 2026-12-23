@@ -28,6 +28,7 @@ test("an old .tex draft opens and downloads, and does not build", async ({ app }
   await expect(page.locator("#fork-arrow")).toHaveCount(0);
   await expect(notice).toBeHidden();
   await expect(page.locator("#status-text")).toContainText("LaTeX draft");
+  await expect(page.locator("#pdf-empty")).toHaveText("LaTeX draft: it cannot be built.");
   await expect(page.locator("#build")).toBeDisabled();
   await page.keyboard.press("Control+Enter");
   expect((await engineCalls(page)).filter((call) => call.method === "Worker.compile")).toEqual([]);

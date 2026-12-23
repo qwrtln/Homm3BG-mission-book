@@ -147,7 +147,7 @@ function restageHeader(id: UploadPanelId): void {
 }
 
 /**
- * Takes one header file, picked or dropped. Anything LaTeX cannot include
+ * Takes one header file, picked or dropped. Anything Typst cannot include
  * is refused, and the header staged before stays.
  */
 export async function addHeaderFile(id: UploadPanelId, file: File | undefined): Promise<void> {

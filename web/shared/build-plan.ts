@@ -1,6 +1,7 @@
 // Pure logic around the Typst build: which scenarios the two books hold, what
 // to compile, and how to read what the compiler answers. No DOM, no engine.
 
+import { isScenarioFile } from "./scenario-name.ts";
 import { escapeMarkup, headerArgument, markupToText, withHeaderArgument, withoutComments } from "./typst-source.ts";
 
 /** The book's fonts, under assets/fonts/, which the compiler gets and nothing else. */
@@ -32,8 +33,6 @@ export const BOOK_FILES: readonly BookFile[] = [
   { path: "draft-scenarios/drafts.typ", book: "draft" },
 ];
 
-const SCENARIO_DIR = /^(?:draft-scenarios\/)?(?:coops|clash|campaigns|alliances)$/;
-
 /**
  * The scenarios a book file adds with `#add("...")`. Its other parts, such as
  * the sections, are not scenarios and are left out.
@@ -43,8 +42,8 @@ const SCENARIO_DIR = /^(?:draft-scenarios\/)?(?:coops|clash|campaigns|alliances)
 export function parseBook(source: string): { path: string; dir: string }[] {
   const scenarios: { path: string; dir: string }[] = [];
   for (const [, name] of withoutComments(source).matchAll(/#add\("([^"]+)"\)/g)) {
-    const dir = name.slice(0, name.lastIndexOf("/"));
-    if (SCENARIO_DIR.test(dir)) scenarios.push({ path: `${name}.typ`, dir });
+    const path = `${name}.typ`;
+    if (isScenarioFile(path)) scenarios.push({ path, dir: name.slice(0, name.lastIndexOf("/")) });
   }
   return scenarios;
 }

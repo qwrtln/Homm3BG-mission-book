@@ -43,7 +43,8 @@ browser, so a change to `lib/` or `templates/` reaches it too.
 cover. `draft-scenarios/drafts.typ` does the same for the Draft Scenarios. For
 adding a scenario (templates, registration) see `docs/scenarios.md`.
 
-All layout is in `lib/book.typ`. Scenario files hold text and a few plain
+All layout is in `lib/book.typ` (the Random Scenario's drawings have their own
+`lib/random-scenario.typ`). Scenario files hold text and a few plain
 commands from it; people who don't program write and translate them. The syntax
 and the commands are in `docs/typst.md`. Fix a layout problem in the shared
 place, or with a visible spacing or break command in the scenario. Never put a

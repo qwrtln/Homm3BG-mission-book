@@ -19,7 +19,6 @@ help() {
 
     Optional Arguments:
       -s, --scenario                Compare against a single scenario.
-      -p, --printable               Compares your build against 'printable' build.
       -m, --mono                    Uses monochrome version of files for baseline comparison.
                                     Only affects GitHub downloads, not local files.
       -g, --highlight               Mark the changed areas: added text in green on your build (right),
@@ -327,7 +326,8 @@ while [[ "$1" != "" ]]; do
       DRAFTS=1
       ;;
     -p | --printable )
-      PRINTABLE=1
+      echo "Error: the printable mode is not available with Typst." >&2
+      exit 1
       ;;
     -r | --range )
       shift

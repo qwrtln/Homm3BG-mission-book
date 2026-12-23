@@ -1,5 +1,6 @@
 import { getToken } from "../../shared/github-auth.ts";
 import { parseRoute, slugToPath } from "../../shared/route.ts";
+import { latexPath } from "../../shared/scenario-name.ts";
 import { syncCategoryControl } from "../modules/category.ts";
 import { markClean } from "../modules/dirty.ts";
 import { basenameNoExt, readyStatus } from "../modules/dom.ts";
@@ -82,7 +83,7 @@ async function resolveRoute(): Promise<void> {
   const context = getGithubContext();
   const path = slugToPath(route.kind, route.slug);
   // A draft from before the book moved to Typst has the same address and a .tex file.
-  const old = path.replace(/typ$/, "tex");
+  const old = latexPath(path);
   // Signed in but the account lookup failed: the address may still be valid, so keep it.
   if (getToken() && !context) {
     if (!(await reopenLocalDraft(path))) await reopenLocalDraft(old);

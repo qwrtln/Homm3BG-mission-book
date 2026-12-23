@@ -241,6 +241,8 @@ export function escapeTypst(text: string, mode: "full" | "keep-markup"): string 
   let out = text
     .replace(/\\.|[#$<>@`[\]]/g, (match) => (match.length > 1 ? match : `\\${match}`))
     .replace(/(?<!:)\/(?=[/*](?!\s|$))/g, "\\/")
+    // And `*/` would end a comment that never began.
+    .replace(/(?<=\*)\//g, "\\/")
     .replace(/(\d) (?=:[a-z][a-z0-9_-]*:)/g, "$1~")
     .replace(/(?<!\\)\\$/, "\\\\");
   for (const sign of ["*", "_"]) {

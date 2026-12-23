@@ -25,7 +25,7 @@ import {
 import { store } from "../store.ts";
 import { basenameNoExt, LATEX_DRAFT_NOTICE } from "./dom.ts";
 import { requireEditor } from "./editor-api.ts";
-import { compile, engineReady, ensureEngine, restartEngine } from "./engine.ts";
+import { type CompileJob, compile, engineReady, ensureEngine, restartEngine } from "./engine.ts";
 import { setBuilding, setBuildPhase, setStatus } from "./status.ts";
 
 // client-zip is imported lazily, when the first PNG export with more than one
@@ -121,8 +121,10 @@ export async function runBuild(): Promise<void> {
     // reach this compile, or the PDF would not match the proof it records.
     const source = editor.getText();
     const uploads = new Map(store.getState().uploadedFiles);
-    const files = [...uploads].filter(([path]) => path !== chosenPath).map(([path, content]) => ({ path, content }));
-    files.push({ path: chosenPath, content: source as string & Uint8Array });
+    const files: CompileJob["files"] = [...uploads]
+      .filter(([path]) => path !== chosenPath)
+      .map(([path, content]) => ({ path, content }));
+    files.push({ path: chosenPath, content: source });
 
     const started = performance.now();
     // Only the worker can end a compile, so a stop from here on ends it.

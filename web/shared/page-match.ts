@@ -13,6 +13,8 @@ export interface TextRun {
   y: number;
   width: number;
   height: number;
+  /** a word of its own, however close its neighbours stand */
+  glyph?: boolean;
 }
 
 /**
@@ -101,7 +103,8 @@ export function wordsAt(runs: TextRun[], point: { x: number; y: number }): Click
   let previous: TextRun | null = null;
   for (const run of line) {
     const gap = previous ? run.x - (previous.x + previous.width) : 0;
-    if (previous && gap > run.height * 0.15 && !/\s$/.test(text) && !/^\s/.test(run.str)) text += " ";
+    const apart = gap > run.height * 0.15 || run.glyph || previous?.glyph;
+    if (previous && apart && !/\s$/.test(text) && !/^\s/.test(run.str)) text += " ";
     if (run === hit) {
       const share = hit.width > 0 ? (found.x - hit.x) / hit.width : 0;
       hitStart = text.length;

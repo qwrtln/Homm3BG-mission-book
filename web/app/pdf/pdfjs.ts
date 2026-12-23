@@ -21,10 +21,17 @@ export function loadPdfJs(): Promise<PdfJsModule> {
   return pdfjsReady;
 }
 
-/** Hands PDF bytes to pdf.js. It sends its data to a worker, which detaches it, so this copy is its own and the blob stays whole. */
-export async function openDocument(blob: Blob): Promise<{ task: PdfLoadingTask; ready: Promise<PdfDocument> }> {
+/**
+ * Hands PDF bytes to pdf.js. It sends its data to a worker, which detaches it, so this copy is its own and the blob stays whole.
+ *
+ * @param options pictures false leaves out the bitmaps, which take most of the time, for a document that is only read
+ */
+export async function openDocument(
+  blob: Blob,
+  { pictures = true }: { pictures?: boolean } = {},
+): Promise<{ task: PdfLoadingTask; ready: Promise<PdfDocument> }> {
   const pdfjs = await loadPdfJs();
   const data = new Uint8Array(await blob.arrayBuffer());
-  const task = pdfjs.getDocument({ data, verbosity: 0 });
+  const task = pdfjs.getDocument({ data, verbosity: 0, maxImageSize: pictures ? -1 : 1 });
   return { task, ready: task.promise };
 }

@@ -4,11 +4,12 @@
 // (a message, the loading spinner, the pages) and the zoom live in the store.
 
 import { flushSync } from "react-dom";
+import { isLatexDraft } from "../../shared/build-plan.ts";
 import { mapLine } from "../../shared/line-diff.ts";
 import type { PageRect } from "../../shared/page-diff.ts";
 import { sourceLine, type TextRun } from "../../shared/page-match.ts";
 import { anchorScrollTop, scrollAnchor, ZOOM_STEPS, zoomStep } from "../../shared/pdf-viewport.ts";
-import { buildKeyLabel } from "../modules/dom.ts";
+import { buildKeyLabel, LATEX_DRAFT_NOTICE } from "../modules/dom.ts";
 import { getEditor, requireEditor } from "../modules/editor-api.ts";
 import { type BuildErrorState, type PdfPaneContent, store, type WorkspaceState } from "../store.ts";
 import { pageText } from "./page-text.ts";
@@ -71,7 +72,8 @@ function commit(partial: Partial<WorkspaceState>): void {
 }
 
 /** What the PDF pane says with nothing built yet. */
-export function emptyMessage(): string {
+export function emptyMessage(path: string | null): string {
+  if (isLatexDraft(path)) return LATEX_DRAFT_NOTICE;
   return `No PDF yet. Press Build PDF or ${buildKeyLabel()}.`;
 }
 

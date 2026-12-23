@@ -6,6 +6,12 @@ on:
     paths:
       - 'web/**'
       - 'templates/**'
+      # The builder compiles the book itself.
+      - 'lib/**'
+      - 'main.typ'
+      - 'draft-scenarios/drafts.typ'
+      - 'assets/fonts/**'
+      - 'assets/glyphs/**'
       - '.github/workflows/test-web.yaml'
 
 jobs:

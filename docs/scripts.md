@@ -137,7 +137,7 @@ Visually compares pages between your local PDF build and a reference version fro
 
 - [cURL](https://curl.se/) for downloading reference files
 - [Poppler Utils](https://poppler.freedesktop.org/) (pdftoppm, pdfinfo) for PDF to image conversion
-- [ImageMagick](https://imagemagick.org/) (montage) for creating comparison images
+- [ImageMagick](https://imagemagick.org/) (magick) for creating comparison images
 - [Python](https://www.python.org/) and [uv](https://docs.astral.sh/uv/) (optional) for `--highlight`; uv installs the Python packages it needs.
 
 **Usage:**

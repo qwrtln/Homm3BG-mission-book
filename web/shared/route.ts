@@ -7,6 +7,8 @@
 // A hash, not a path: the app is served as static files, where a path such as
 // "/drafts/<name>" would 404 on reload.
 
+import { withoutExtension } from "./scenario-name.ts";
+
 export type RouteKind = "drafts" | "updates";
 
 export interface Route {
@@ -45,7 +47,7 @@ export function buildRoute(kind: RouteKind, slug: string): string {
  * @returns e.g. "clash/x" for a draft, "draft-scenarios/clash/x" for an update
  */
 export function pathToSlug(kind: RouteKind, sourcePath: string): string {
-  const bare = sourcePath.replace(/\.(typ|tex)$/, "");
+  const bare = withoutExtension(sourcePath);
   return kind === "drafts" && bare.startsWith(DRAFT_ROOT) ? bare.slice(DRAFT_ROOT.length) : bare;
 }
 

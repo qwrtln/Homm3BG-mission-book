@@ -71,6 +71,24 @@ export function categoryOfPath(path: string): string | null {
   return DRAFT_CATEGORIES.includes(category) ? category : null;
 }
 
+/** A scenario file's ending; .tex is one from before the book moved to Typst. */
+const EXTENSION = /\.(?:typ|tex)$/;
+
+/** A path without its .typ (or, for an old draft, .tex) ending. */
+export function withoutExtension(path: string): string {
+  return path.replace(EXTENSION, "");
+}
+
+/** Whether a path is a scenario's source, in a category directory of either book. */
+export function isScenarioFile(path: string): boolean {
+  return EXTENSION.test(path) && categoryOfPath(path) !== null;
+}
+
+/** Where a scenario's source was before the book moved to Typst. */
+export function latexPath(path: string): string {
+  return `${withoutExtension(path)}.tex`;
+}
+
 /**
  * Directory a new scenario's file lands in. A new scenario is always a draft,
  * so it never goes into a published directory, whatever it starts from.

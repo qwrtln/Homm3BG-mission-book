@@ -2,6 +2,8 @@
 // here so tier 1 can test them without a DOM. app/modules/dom.ts re-exports
 // these for its existing callers.
 
+import { withoutExtension } from "./scenario-name.ts";
+
 /**
  * Escapes the characters that could break out of an HTML text node or a
  * quoted attribute value.
@@ -18,7 +20,7 @@ export function escapeHtml(text: unknown): string {
 export function basenameNoExt(path: string): string {
   // split always yields at least one element, so pop never returns undefined.
   const base = path.split("/").pop() as string;
-  return base.replace(/\.(typ|tex)$/, "");
+  return withoutExtension(base);
 }
 
 /**

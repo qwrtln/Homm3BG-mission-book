@@ -9,6 +9,7 @@ import {
   UPSTREAM_REPO,
 } from "../../shared/github-contrib.ts";
 import { type BranchKnowledge, classifyEntries, type WelcomeEntry } from "../../shared/local-drafts.ts";
+import { latexPath } from "../../shared/scenario-name.ts";
 import { assetsSignature } from "../../shared/unsaved.ts";
 import { syncCategoryControl } from "../modules/category.ts";
 import { markClean } from "../modules/dirty.ts";
@@ -141,7 +142,7 @@ export async function startEdit(path: string, title: string): Promise<void> {
         const read = (name: string) => getRepoFile(token, UPSTREAM_OWNER, UPSTREAM_REPO, name, branch);
         source = await read(file);
         // A branch from before the book moved to Typst holds the scenario as .tex.
-        if (source == null) source = await read((file = path.replace(/typ$/, "tex")));
+        if (source == null) source = await read((file = latexPath(path)));
       } else {
         source = await fetchRepoText(file);
       }

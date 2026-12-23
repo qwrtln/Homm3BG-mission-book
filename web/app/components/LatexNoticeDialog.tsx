@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { isLatexDraft } from "../../shared/build-plan.ts";
+import { saveButtons } from "../modules/save-buttons.ts";
 import { useAppStore } from "../store.ts";
 import { ForkArrow } from "./ForkArrow.tsx";
 import { Button } from "./ui/Button.tsx";
 import { Checkbox } from "./ui/Checkbox.tsx";
 import { Dialog, DialogActions, DialogTitle } from "./ui/Dialog.tsx";
-
-/** Save and Open PR; signed out, the button that signs in to save stands in for both. */
-const SAVE_BUTTONS = ["github-save", "github-open-pr", "github-signin"] as const;
 
 export const LATEX_NOTICE_KEY = "wasm-scenario-builder:latex-notice-muted";
 
@@ -37,6 +35,8 @@ export function LatexNoticeDialog() {
     if (open) ok.current?.focus();
   }, [open]);
 
+  const help = useRef<HTMLParagraphElement>(null);
+
   const close = () => {
     setClosed(opening);
     if (!ticked) return;
@@ -52,7 +52,7 @@ export function LatexNoticeDialog() {
     <Dialog id="latex-dialog" labelledBy="latex-title" open={open} onClose={close}>
       <DialogTitle id="latex-title">This draft is LaTeX, not Typst</DialogTitle>
       <p className="mb-2">The Mission Book moved to Typst, so this draft cannot be built here.</p>
-      <p id="latex-help" className="mb-2">
+      <p ref={help} className="mb-2">
         If you need help, save it and send it as a pull request. A maintainer will convert it to Typst.
       </p>
       <Checkbox
@@ -66,7 +66,7 @@ export function LatexNoticeDialog() {
           OK
         </Button>
       </DialogActions>
-      {open && <ForkArrow textId="latex-help" targetIds={SAVE_BUTTONS} />}
+      {open && <ForkArrow text={help} targets={saveButtons} />}
     </Dialog>
   );
 }

@@ -43,7 +43,7 @@ function startEngine(): Engine {
       } else {
         started.pending.get(data.id)?.resolve(data);
         started.pending.delete(data.id);
-        // A download failed in this worker; only a new one asks for the file again.
+        // A download failed in this worker, or its compiler broke: start a new one.
         if (data.stale) restartEngine();
       }
     };

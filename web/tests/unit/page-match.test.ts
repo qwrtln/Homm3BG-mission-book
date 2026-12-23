@@ -52,3 +52,19 @@ test("a click on a page resolves to a source line", () => {
   assert.equal(sourceLine(SOURCE, runs, { x: 41, y: 96 }), 7);
   assert.equal(sourceLine(SOURCE, runs, { x: 500, y: 500 }), null);
 });
+
+test("glyphs that touch each other or a number stay words of their own", () => {
+  const source = ["Pay 2:gold: now", "[:silver::silver::azure:]", "[:silver::silver::golden:]"].join("\n");
+  const at = (str: string, x: number, width: number, glyph?: boolean): TextRun => ({
+    str,
+    x,
+    y: 100,
+    width,
+    height: 10,
+    glyph,
+  });
+  const stars = [at("silver", 40, 12, true), at("silver", 52, 12, true), at("golden", 64, 12, true)];
+  assert.equal(sourceLine(source, stars, { x: 70, y: 96 }), 3);
+  assert.equal(sourceLine(source, stars, { x: 45, y: 96 }), 3);
+  assert.equal(sourceLine(source, [at("Pay 2", 40, 25), at("gold", 65, 12, true)], { x: 70, y: 96 }), 1);
+});
