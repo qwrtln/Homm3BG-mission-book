@@ -46,9 +46,9 @@
   == Timed Events
 
   *2nd, 6th, and 10th Round:*
-  - The 2nd player gains 1~:movement:
+  - The 2nd player gains 1~:damage:
 
-  == Additional Rules
+  == Additional Dudes
 
   - At the start of each Resource Round, choose either extra 1~:valuables: or 2~:building_materials:.
   - You don't need to pay :gold: to defend your Town and can use Cards during siege.
