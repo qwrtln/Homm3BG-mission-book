@@ -202,31 +202,96 @@ sub text {
     my $translated = $self->translate($string, "$self->{typst}{file}:$line", 'text', wrap => 0);
     return $source if $translated eq $string;
     $translated =~ s/\s*\n\s*/ /g;
-    if (my $problem = $self->unbalanced($translated)) {
+    my ($safe, $problem) = $self->safe($translated, $string);
+    if ($problem) {
         warn wrap_mod("po4a::typst", "%s:%d: the translation has %s, so the English text is used: %s",
             $self->{typst}{file}, $line, $problem, $translated);
         return $source;
     }
+    $translated = $safe;
     # A sentence that happens to start like a list item or a heading.
     $translated =~ s{^([-+=/]|\d+\.)(?=\s)}{\\$1};
     return $translated . $tail;
 }
 
-# Marks that a translation has to close. The text says what is wrong.
-sub unbalanced {
-    my ($self, $string) = @_;
-    $string =~ s/\\.//g;
-    $string =~ s/"[^"]*"(?=[,)])//g;
-    my $depth = 0;
-    for my $c ($string =~ /[\[\]]/g) {
-        $depth += $c eq '[' ? 1 : -1;
-        return "a ] without a [" if $depth < 0;
+# Makes a translation safe to put into the book, whatever signs it has. Returns the text to
+# print, and what is wrong with it if it can't be printed.
+#
+# In plain text, the signs $ < @ # ` and // are printed as they are. Typst would read them as
+# the start of something, and then stop, or print nothing.
+sub safe {
+    my ($self, $string, $english) = @_;
+    my %names = (%{ commands() }, map { $_ => 1 } $english =~ /#([a-zA-Z][\w-]*)/g);
+    my ($out, @open) = ('');
+    # Plain text ends here. A command would go on with a ( or a . that follows it.
+    my $stop = sub { $string =~ /\G(?=\(|\.[a-zA-Z])/ ? ';' : '' };
+    pos($string) = 0;
+    while (pos($string) < length $string) {
+        if ($string =~ /\G\\([a-zA-Z]+)/gc) { return (undef, "\\$1, which is not Typst") }
+        if ($string =~ /\G\\$/gc) { return (undef, "a \\ at its end") }
+        if ($string =~ /\G(\\.|https?:\/\/[^\s\[\]()<>"]+)/gcs) { $out .= $1; next }
+        if ($string =~ /\G:([a-z][a-z0-9_-]*):/gc) {
+            my $name = $1;
+            return (undef, "the unknown glyph :$name:")
+                unless $english =~ /:\Q$name\E:/ || -e "assets/glyphs/" . $name =~ s/-\d+$//r . ".svg";
+            $out .= ":$name:";
+            next;
+        }
+        if ($string =~ /\G#([a-zA-Z][\w-]*)/gc) {
+            my ($name, $next) = ($1, substr($string, pos $string, 1));
+            my $called = $next eq '(' || $next eq '[';
+            if (!$called && $name ne 'none' && $english !~ /#\Q$name\E(?![\w(\[-])/) { $out .= "\\#$name"; next }
+            return (undef, "the unknown command #$name") if $called && !$names{$name};
+            $out .= "#$name";
+            if ($next eq '(') {
+                return (undef, "a ( without a ) after #$name") unless $string =~ /\G(\((?:"(?:[^"\\]|\\.)*"|[^()"]|(?1))*\))/gcs;
+                my $settings = $1;
+                $out .= $settings;
+                if (index($english, $settings) < 0) {
+                    return (undef, "a link to $1, which the English text does not have") if $settings =~ /(<[^<>]*>)/;
+                    return (undef, "the wrong kind of quotation marks after #$name") if $settings =~ s/"(?:[^"\\]|\\.)*"//gr =~ /[^\x00-\x7f]/;
+                }
+            }
+            if ($string =~ /\G\[/gc) { $out .= '['; push @open, 'command' }
+            else { $out .= $stop->() }
+            next;
+        }
+        $string =~ /\G(.)/gcs;
+        my $c = $1;
+        if ($c =~ /[\$<@#`]/) { $out .= "\\$c" }
+        elsif ($c eq '/' && $string =~ /\G([\/*])/gc) { $out .= "\\/\\$1" }
+        elsif ($c eq '[') { $out .= $c; push @open, $c }
+        elsif ($c eq ']') {
+            return (undef, "a ] without a [") unless @open;
+            my $last = pop @open;
+            return (undef, "a $last that is not closed") if $last =~ /[*_]/;
+            $out .= $c;
+            if ($last eq 'command') {
+                if ($string =~ /\G\[/gc) { $out .= '['; push @open, 'command' }
+                else { $out .= $stop->() }
+            }
+        }
+        # In the middle of a word these two are plain signs.
+        elsif ($c =~ /[*_]/ && !(substr($string, 0, pos($string) - 1) =~ /[\p{L}\p{N}]$/ && $string =~ /\G(?=[\p{L}\p{N}])/)) {
+            if (@open && $open[-1] eq $c) { pop @open }
+            else { push @open, $c }
+            $out .= $c;
+        }
+        else { $out .= $c }
     }
-    return "a [ without a ]" if $depth;
-    return "an odd number of *" if (() = $string =~ /\*/g) % 2;
-    $string =~ s/:[a-z][a-z0-9_-]*:|<[\w-]+>//g;
-    return "an odd number of _" if (() = $string =~ /_/g) % 2;
-    return "";
+    return ($out, "") unless @open;
+    return (undef, $open[-1] =~ /[*_]/ ? "a $open[-1] that is not closed" : "a [ without a ]");
+}
+
+# The commands a translator can use: all of lib/book.typ, and a few of Typst itself.
+sub commands {
+    state $commands = do {
+        my %found = map { $_ => 1 } qw(box emph footnote h highlight linebreak link smallcaps strong sub super text underline v);
+        open my $file, '<', 'lib/book.typ' or die wrap_mod("po4a::typst", "run this in the folder of the book: no lib/book.typ here");
+        while (<$file>) { $found{$1} = 1 if /^#let ([a-zA-Z][\w-]*)/ }
+        \%found;
+    };
+    return $commands;
 }
 
 1;
