@@ -50,7 +50,7 @@
   #game-table(
     title: [Central Map Tile(s)],
     narrow: true,
-    height: 9.68cm,
+    height: per-language(9.68cm, pl: 10.19cm),
     width: 99%,
     columns: (1.7em, 1fr, 1fr, 1fr),
     header: ([], [Free-for-All], [King of the Hill], [Capture the Grail]),
@@ -99,7 +99,7 @@ Choose your *starting conditions* and *Town strength*.
     width: 99%,
     columns: (per-language(12%, fr: 14%), 1fr, 1fr, 1fr),
     header: ([], [Stingy], [Fair], [Generous]),
-    heights: per-language((1.8cm, 1.4cm), pl: (2.1cm, 1.1cm), fr: (2.1cm, 1.1cm)),
+    heights: per-language((1.8cm, 1.4cm), pl: (2.4cm, 1.4cm), fr: (2.4cm, 1.4cm)),
     align-cells: left,
     [Army],
       [2 × "Few" cheapest :bronze: Units],

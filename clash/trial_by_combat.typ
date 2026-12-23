@@ -76,7 +76,7 @@
     title-gap: 19.6pt,
     narrow: true,
     tier-size: 10pt,
-    height: 16.31cm,
+    height: per-language(16.31cm, fr: 16.82cm),
     columns: (15%, 1fr),
     heights: per-language(
       (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),

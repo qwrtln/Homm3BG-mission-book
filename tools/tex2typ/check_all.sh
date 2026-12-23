@@ -36,6 +36,7 @@ one() {
   { python3 tools/tex2typ/starts.py "$latex" "$typst"
     python3 tools/tex2typ/compare.py "$latex" "$typst" --words
     python3 tools/tex2typ/features.py "$latex" "$typst"
+    python3 tools/tex2typ/frames.py "$latex" "$typst"
     python3 tools/tex2typ/covered.py "$typst"
     [[ "$typst" == */drafts.pdf || "$typst" == */main.pdf ]] || python3 tools/tex2typ/stranded.py "$typst"
   } > "$log" 2>&1

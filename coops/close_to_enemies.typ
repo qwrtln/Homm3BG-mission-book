@@ -122,7 +122,7 @@
 
 #game-table(
   title: [Enemy Clan Armies],
-  height: per-language(9.17cm, de: 8.4cm),
+  height: per-language(9.17cm, fr: 8.66cm, cs: 8.66cm, de: 8.4cm),
   columns: (20%, 1fr, 1fr, 1fr, 1fr),
   header: ([], [Easy], [Normal], [Hard], [Impossible]),
   heights: 1.2cm,

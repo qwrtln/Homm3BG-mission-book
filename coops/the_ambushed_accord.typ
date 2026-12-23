@@ -97,7 +97,7 @@
   #game-table(
     title: [Difficulty Settings],
     narrow: true,
-    height: 11.21cm,
+    height: per-language(11.21cm, pl: 11.72cm),
     width: 93%,
     columns: (28%, 1fr),
     header: ([Difficulty], [Changes to #box[Timed] Event Fights]),
