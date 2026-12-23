@@ -124,7 +124,7 @@ Leave an empty line before and after a line such as `#per-language(none, de: col
 
 ## Bringing over a LaTeX scenario
 
-The [Scenario Builder](scenarios.md) and older branches still bring `.tex` files.
+Old [Scenario Builder](scenarios.md) drafts and older branches can still bring `.tex` files.
 A check named "A maintainer converts this scenario to Typst" fails on such a pull request, and lists the steps with the right file names.
 The Python scripts need the packages `pymupdf` and `polib`.
 

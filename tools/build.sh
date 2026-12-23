@@ -27,12 +27,12 @@ usage() {
   echo "  --args             Additional arguments for Typst (e.g., \"--pages 2\")"
   echo "  -h, --help         Show this help message"
   echo
-  echo "Not available yet: -p|--printable."
+  echo "Not available: -p|--printable."
   exit 1
 }
 
-not_yet() {
-  echo "Error: $1 is not available with Typst yet." >&2
+not_available() {
+  echo "Error: $1 is not available with Typst." >&2
   exit 1
 }
 
@@ -56,7 +56,7 @@ while [[ $# -gt 0 ]]; do
     -f|--feedback) FEEDBACK_PAGE=1 ;;
     -n|--no-optimize|--no-gs) OPTIMIZE=0 ;;
     -m|--mono) MONO=1 ;;
-    -p|--printable) not_yet "the printable mode" ;;
+    -p|--printable) not_available "the printable mode" ;;
     -s|--scenario|--args)
       if [[ $# -lt 1 ]]; then
         echo "Error: $arg requires an argument" >&2

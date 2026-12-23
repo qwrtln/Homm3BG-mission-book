@@ -1,21 +1,7 @@
-# LaTeX artifacts
+# Build results
 *.pdf
-!assets/glyphs-inkscape/*.pdf
-**.aux
-*.bbl
-*.blg
 *.csv
-*.fdb_latexmk
-*.fls
-*.idx
-*.ilg
-*.ind
 *.log
-*.out
-*.synctex(busy)
-*.synctex.gz
-*.toc
-**/svg-inkscape/*
 cache
 screenshots/
 
@@ -27,7 +13,6 @@ coops/translated
 sections/translated
 
 # Web editor
-assets/glyphs-inkscape/glyph-usage.json
 /web/dist/
 .wrangler/
 node_modules/

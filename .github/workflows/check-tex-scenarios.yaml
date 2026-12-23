@@ -1,7 +1,6 @@
 name: Scenario waits for a maintainer
 
-# The Scenario Builder still writes .tex files, and the books are made from .typ files.
-# Remove this workflow once the builder writes Typst.
+# The books are made from .typ files. Old Scenario Builder drafts and forks can still send .tex.
 on:
   pull_request:
     branches: [main]

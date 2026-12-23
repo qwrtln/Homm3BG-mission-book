@@ -83,11 +83,14 @@ scenario_file_path() {
   local scenario="$2"
   local monochrome="$3"
   local file_suffix=""
+  local other_suffix="_mono"
 
+  # A color name is the start of the monochrome one, which has to be left out.
   if [[ "$monochrome" -eq 1 ]]; then
     file_suffix="_mono"
+    other_suffix="_color"
   fi
-  find "${cache_dir}" -name "${scenario}_${language}${file_suffix}*"
+  find "${cache_dir}" -name "${scenario}_${language}${file_suffix}*" ! -name "*${other_suffix}*"
 }
 
 _sha_from_filename() {
@@ -156,8 +159,10 @@ download_scenario() {
   local filename="$2"
   local monochrome="$3"
   local file_suffix=""
+  local other_suffix="_mono"
   if [[ "$monochrome" -eq 1 ]]; then
     file_suffix="_mono"
+    other_suffix="_color"
   fi
   if [[ "$filename" == "" ]]; then
     filename="${SCENARIO_NAME}_${LANGUAGE}${file_suffix}.pdf"
@@ -178,7 +183,7 @@ download_scenario() {
   curl -o "$cache_dir/$output_filename" "$url"
 
   # Ensure old file is deleted
-  find "$cache_dir" -maxdepth 1 -name "${SCENARIO_NAME}_${LANGUAGE}${file_suffix}*.pdf" ! -name "$output_filename" -delete &> /dev/null
+  find "$cache_dir" -maxdepth 1 -name "${SCENARIO_NAME}_${LANGUAGE}${file_suffix}*.pdf" ! -name "*${other_suffix}*" ! -name "$output_filename" -delete &> /dev/null
 
   echo "$cache_dir/$output_filename"
 }

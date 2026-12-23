@@ -18,7 +18,6 @@ It lets you:
 
 You don't need Typst, git, or a copy of the repository.
 You only need a [GitHub account](https://github.com/signup) to send your scenario.
-The builder still writes the older LaTeX format. You don't need to do anything about it: a maintainer converts your scenario to Typst before it goes into the book.
 Read the [**how-to guide**](scenarios.md) for what a good scenario contains.
 
 Use a local setup (below) only if you want to work on the book itself, run the [**scripts**](scripts.md), or translate.

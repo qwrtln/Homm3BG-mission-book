@@ -1,6 +1,6 @@
 ---
 name: editor-update
-description: Build a feature or fix a bug in the browser scenario builder under web/ — app, shared parsers, compile/PDF preview, GitHub pull-request flow, picker, search, routes — with tests and every test-web.yaml gate. Use for any add, change, fix or debug request there, even when "web/" isn't named. Not for Mission Book .tex scenarios.
+description: Build a feature or fix a bug in the browser scenario builder under web/ — app, shared parsers, compile/PDF preview, GitHub pull-request flow, picker, search, routes — with tests and every test-web.yaml gate. Use for any add, change, fix or debug request there, even when "web/" isn't named. Not for Mission Book scenarios.
 ---
 
 # Web scenario editor: feature or bugfix

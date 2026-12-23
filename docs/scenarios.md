@@ -3,7 +3,6 @@
 The fastest way to write a scenario is the [**Scenario Builder**](https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=docs&utm_medium=referral).
 It runs in your browser, compiles the PDF for you, and opens the pull request.
 The guidelines below apply to it too.
-The builder still writes the older LaTeX format. You don't need to do anything about it: a maintainer converts your scenario to Typst before it goes into the book.
 Until then, one check on your pull request is red. That is expected.
 
 If you work locally, the easiest way to start is to copy one of the existing scenarios (be it clash or coop) and edit it.

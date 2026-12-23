@@ -20,7 +20,7 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     --cmyk)
-      echo "Error: CMYK is not available with Typst yet." >&2
+      echo "Error: CMYK is not available with Typst." >&2
       exit 1
       ;;
     *)

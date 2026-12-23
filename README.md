@@ -25,7 +25,7 @@ It will help us improve them.
 > [!TIP]
 > **Have a scenario of your own?** Write it in the [🧙 **Scenario Builder**](https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=github.com&utm_medium=referral&utm_content=readme).
 > It runs in your browser: fill in your scenario, see the PDF right away, and send it to us as a pull request.
-> You don't need to install LaTeX or know git.
+> You don't need to install anything or know git.
 
 If your intention is to **print in black and white**, download the **monochrome** version.
 
@@ -794,7 +794,6 @@ This repository serves as a means to version the scenarios and for the community
 
 The easiest way to add a scenario is the [**Scenario Builder**](https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=github.com&utm_medium=referral&utm_content=readme).
 It works in your browser and opens the pull request for you.
-The builder still writes the older LaTeX format. You don't need to do anything about it: a maintainer converts your scenario to Typst before it goes into the book.
 
 If you prefer to work on your own computer, we have compiled some documents to help you get started.
 See the [local setup](https://qwrtln.github.io/Homm3BG-mission-book/) document to install the tools with your operating system's packages.

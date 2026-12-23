@@ -1,16 +1,16 @@
 # Homm3BG Mission Book
 
-Two projects share this repository. They share no tooling, no language and no
-build. A change touches either the book (repository root) or `web/`, not
-both; only the repository-wide lint rules span the two.
+Two projects share this repository. They share no tooling. A change touches
+either the book (repository root) or `web/`, not both; only the repository-wide
+lint rules span the two. The builder compiles the book's `.typ` files in the
+browser, so a change to `lib/` or `templates/` reaches it too.
 
 1. **The Mission Book** — a fan-made book of scenarios, written in Typst, for *Heroes of
    Might & Magic III: The Board Game*, built at the repository root. This file
    covers it.
 2. **The scenario builder** — a browser app under `web/` that lets a
    contributor write a scenario, compile it in-browser and open a pull request
-   without a local toolchain. It still works with the `.tex` files; see
-   "What is left of LaTeX". See `web/CLAUDE.md`; nothing below applies
+   without a local toolchain. See `web/CLAUDE.md`; nothing below applies
    to it except the repository-wide lint rules.
 
 ## The book
@@ -116,15 +116,12 @@ screenshots. Build the scenario (`./run.sh tools/build.sh [<lang>] -s
 Images land in `screenshots/`, and the agent cannot upload them: after
 creating the pull request, tell the user to drag them into its description.
 
-### What is left of LaTeX
+### Contributions in LaTeX
 
-The `.tex` files, `metadata.tex`, `latexmkrc`, `structure.tex`, `main_*.tex`,
-`assets/glyphs-inkscape/`, `tools/precompile_glyphs.sh` and
-`translations/*.tex/` are what the book was before. No build of the book reads
-them; the scenario builder in `web/` still does. Do not edit them. A
-contribution that arrives as `.tex` comes over with `tools/tex2typ/convert.py`
-(`docs/typst.md`, "Bringing over a LaTeX scenario"); until that is done,
-`check-tex-scenarios.yaml` fails its pull request.
+The book was LaTeX before. Old builder drafts and forks can still send `.tex`
+files. They come over with `tools/tex2typ/convert.py` (`docs/typst.md`,
+"Bringing over a LaTeX scenario"); until that is done,
+`check-tex-scenarios.yaml` fails the pull request.
 
 ## Repository-wide lint rules
 

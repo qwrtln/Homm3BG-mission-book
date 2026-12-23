@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Fails when a pull request adds or changes a scenario in LaTeX, as the ones of the Scenario
-# Builder do. The books are made from the .typ files, so the scenario would be merged and be in
+# Fails when a pull request adds or changes a scenario in LaTeX, as old drafts of the Scenario
+# Builder and forks can. The books are made from the .typ files, so the scenario would be merged and be in
 # no book. BASE is what the pull request is compared with; in the workflow, the commit before it.
 set -euo pipefail
 
