@@ -5,6 +5,7 @@ import { createTypstCompiler, type TypstCompiler } from "@myriaddreamin/typst.ts
 import { loadFonts, withAccessModel } from "@myriaddreamin/typst.ts/options.init";
 import wasmUrl from "@myriaddreamin/typst-ts-web-compiler/pkg/typst_ts_web_compiler_bg.wasm?url";
 import { type Diagnostic, FONT_FILES } from "../../shared/build-plan.ts";
+import { type DownloadProgress, WASM_BYTES } from "../../shared/download-progress.ts";
 import { encodePng, type Faded, fadedPictures } from "../../shared/faded.ts";
 import { addedFiles, COMMON_FILES, namedAssets } from "../../shared/prefetch.ts";
 
@@ -28,6 +29,7 @@ export type EngineReply =
   | { type: "failed"; message: string }
   /** a warm-up met a failed download or broke the compiler: this worker must not serve a build */
   | { type: "spoiled" }
+  | ({ type: "progress" } & DownloadProgress)
   | { type: "compiled"; id: number; pdf: Uint8Array | null; diagnostics: Diagnostic[]; stale?: boolean };
 
 // The page's tsconfig has no WebWorker lib, so the two members used are named here.
@@ -46,6 +48,29 @@ let stale = false;
 /** Where the repository serves a file. */
 function fileUrl(path: string): string {
   return bookUrl + path.split("/").map(encodeURIComponent).join("/");
+}
+
+const progress: DownloadProgress = { compiler: 0, done: 0, total: 0 };
+
+function report(change: Partial<DownloadProgress>): void {
+  Object.assign(progress, change);
+  worker.postMessage({ type: "progress", ...progress });
+}
+
+/** The compiler's download, reporting each percent that arrives. */
+function counted(response: Response): Response {
+  if (!response.ok || !response.body) return response;
+  let received = 0;
+  const count = new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      received += chunk.byteLength;
+      const compiler = Math.min(99, Math.floor((received / WASM_BYTES) * 100));
+      if (compiler !== progress.compiler) report({ compiler });
+      controller.enqueue(chunk);
+    },
+    flush: () => report({ compiler: 100 }),
+  });
+  return new Response(response.body.pipeThrough(count), { headers: { "content-type": "application/wasm" } });
 }
 
 // Downloads under way, by path: one fetch per file, whoever asks.
@@ -68,8 +93,12 @@ function prefetch(paths: Iterable<string>): Promise<unknown> {
             else if (response.status === 404) files.set(key, null);
           })
           .catch(() => {})
-          .finally(() => fetching.delete(key));
+          .finally(() => {
+            fetching.delete(key);
+            report({ done: progress.done + 1 });
+          });
         fetching.set(key, pending);
+        report({ total: progress.total + 1 });
       }
       return pending;
     }),
@@ -116,7 +145,7 @@ function read(path: string): Uint8Array | null {
 
 async function start(): Promise<TypstCompiler> {
   // Asked for first: it is the largest download, and need not wait for the fonts.
-  const wasm = fetch(wasmUrl);
+  const wasm = fetch(wasmUrl).then(counted);
   wasm.catch(() => {}); // getModule reports the failure
   const fonts = await Promise.all(
     FONT_FILES.map(async (name) => {

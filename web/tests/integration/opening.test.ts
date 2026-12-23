@@ -139,3 +139,22 @@ test("a scenario opened while another one's build hangs is the only one shown", 
   expect(await page.evaluate(() => globalThis.__state?.pdfPath)).toBe("draft-scenarios/clash/second_probe.typ");
   expect(errors).toEqual([]);
 });
+
+test("a first build says how far the download is", async ({ app }) => {
+  const { page, errors } = app;
+  const release = await holdCompiles(page);
+  await enterWorkspace(page, { wait: false });
+  const send = (download: { compiler: number; done: number; total: number }) =>
+    page.evaluate((data) => globalThis.__stubEngine?.reply({ type: "progress", ...data }), download);
+
+  await send({ compiler: 45, done: 1, total: 9 });
+  await expect(page.locator("#status-text")).toHaveText("Downloading the compiler, 45%…");
+  await send({ compiler: 100, done: 3, total: 9 });
+  await expect(page.locator("#status-text")).toHaveText("Downloading the book, 3 of 9 files…");
+  await send({ compiler: 100, done: 9, total: 9 });
+  await expect(page.locator("#status-text")).toHaveText("Compiling…");
+
+  await release();
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
+  expect(errors).toEqual([]);
+});

@@ -14,6 +14,9 @@
 // A test that needs a particular result (a failed build, given diagnostics)
 // sets globalThis.__stubCompileResult to a function; every compile then
 // answers with what it returns for the request: { pdf, diagnostics }.
+//
+// globalThis.__stubEngine is the running worker; its reply() sends the page any
+// message the real one could.
 
 (() => {
   if (!globalThis.__stubEngineCalls) globalThis.__stubEngineCalls = [];
@@ -81,6 +84,7 @@
     async postMessage(request) {
       record(`Worker.${request.type}`, [request]);
       if (request.type === "init") {
+        globalThis.__stubEngine = this;
         queueMicrotask(() => this.reply({ type: "ready" }));
         return;
       }

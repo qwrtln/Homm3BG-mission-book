@@ -7,6 +7,7 @@ import {
   isLatexDraft,
   planBuild,
 } from "../../shared/build-plan.ts";
+import { downloadPhase } from "../../shared/download-progress.ts";
 import { errorMessage, errorTrace } from "../../shared/errors.ts";
 import { pageArchiveName, pageImageName } from "../../shared/page-images.ts";
 import type { TextRun } from "../../shared/page-match.ts";
@@ -153,10 +154,15 @@ export async function runBuild({ quiet = false }: BuildOptions = {}): Promise<vo
 /** Shows that a build runs. The last PDF stays readable meanwhile; with none, the pane says why it waits. */
 function showProgress(): void {
   if (!store.getState().building) setBuilding(true);
-  const phase = engineReady() ? "Compiling…" : "Waiting for the compiler…";
-  if (!store.getState().lastPdf) showPdfLoading(phase);
-  reportPhase(phase, engineReady() ? phase : "Downloading the compiler (first time only)…");
+  const phase = downloadPhase(store.getState().download) ?? (engineReady() ? "Compiling…" : "Starting the compiler…");
+  if (!store.getState().lastPdf && store.getState().pdfPane.kind !== "loading") showPdfLoading(phase);
+  reportPhase(phase);
 }
+
+// Downloads move on while a build waits for them.
+store.subscribe((current, previous) => {
+  if (current.building && current.download !== previous.download) showProgress();
+});
 
 /** One build, from the editor's text to the pages on screen. */
 async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {

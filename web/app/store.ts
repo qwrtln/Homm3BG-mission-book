@@ -1,6 +1,7 @@
 import { useStore } from "zustand";
 import { createStore } from "zustand/vanilla";
 import type { ErrorSpot } from "../shared/build-plan.ts";
+import type { DownloadProgress } from "../shared/download-progress.ts";
 import type { WelcomeEntry } from "../shared/local-drafts.ts";
 import type { WizardAnswers } from "../shared/scenario-wizard.ts";
 import type { ChecklistItem } from "../shared/submit-checklist.ts";
@@ -302,6 +303,8 @@ export interface WorkspaceState {
   status: StatusState;
   /** The build's current step, short; shown over the pages while a build runs. */
   buildPhase: string;
+  /** What the compiler's worker has downloaded; null before it says. */
+  download: DownloadProgress | null;
   buildError: BuildErrorState | null;
   pdfPane: PdfPaneContent;
   /** Share of the fit-to-width size the pages draw at. Kept across rebuilds and scenarios. */
@@ -416,6 +419,7 @@ export function initialState(): StoreState {
 
     status: { text: "Ready.", spinning: false, tone: "" },
     buildPhase: "",
+    download: null,
     buildError: null,
     pdfPane: { kind: "empty" },
     pdfZoom: 1,

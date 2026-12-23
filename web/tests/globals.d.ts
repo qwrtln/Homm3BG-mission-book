@@ -48,3 +48,6 @@ declare var __lastDefaultPrevented: boolean | null | undefined;
 /** The app's store state, read through `window.__state` (types/globals.d.ts). */
 declare var __state: import("../app/store.ts").AppState | undefined;
 declare var __localStore: Window["__localStore"];
+
+/** The stub compiler worker that runs; reply() sends the page a message as the real one would. */
+declare var __stubEngine: { reply(data: unknown): void } | undefined;
