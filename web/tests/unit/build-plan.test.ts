@@ -61,6 +61,8 @@ test("plain text stays plain in markup", () => {
   assert.equal(escapeMarkup("= not a heading"), "\\= not a heading");
   assert.equal(escapeMarkup("see https://x.org // no"), "see https://x.org \\// no");
   assert.equal(escapeMarkup("II--III"), "II--III");
+  assert.equal(escapeMarkup("a :unit_flying: at 10:30"), "a :#h(0pt)unit\\_flying: at 10:30");
+  assert.equal(markupToText(escapeMarkup("a :foo: b")), "a :foo: b");
   assert.equal(markupToText(escapeMarkup("a*b #c")), "a*b #c");
 });
 

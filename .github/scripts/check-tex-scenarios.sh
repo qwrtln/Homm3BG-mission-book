@@ -8,10 +8,9 @@ base=${BASE:-HEAD^1}
 folders=(clash coops campaigns alliances sections draft-scenarios 'translations/*.tex/*')
 changed() { git diff --name-only --no-renames --diff-filter="$1" "$base" -- "${folders[@]}" | grep -E '\.(tex|po|pot)$' || true; }
 
-new=$(changed A | grep -v '/main\.tex$' || true)
-edited=$(changed M | grep -v '/main\.tex$' || true)
+files=$(changed AM | grep -v '/main\.tex$' || true)
 lists=$(changed AM | grep '/main\.tex$' || true)
-if [[ -z "$new$edited$lists" ]]; then
+if [[ -z "$files$lists" ]]; then
   echo "No scenario in LaTeX was added or changed."
   exit 0
 fi
@@ -26,33 +25,35 @@ message=$(
   echo "### For the maintainer"
   echo
   echo "Work on the branch of this pull request. More in \`docs/typst.md\`, \"Bringing over a LaTeX scenario\"."
-  for file in $new; do
+  for file in $files; do
     echo
     if [[ "$file" == translations/* ]]; then
-      echo "New translation \`$file\`: see \"Translations\" in that section. Then remove the file: \`git rm $file\`"
+      echo "Translation \`$file\`: see \"Translations\" in that section. Then remove the file: \`git rm $file\`"
+      continue
+    fi
+    typ=${file%.tex}.typ
+    # A scenario that has a .typ file is in the book already, however git sees the .tex one.
+    if [[ -f "$typ" ]]; then
+      echo "Changed: \`$file\`"
+      echo
+      echo "1. See how it differs from the last LaTeX version of the book:"
+      echo "   \`git diff \"\$(git log -1 --format=%H --diff-filter=D origin/main -- $file)^\" -- $file\`"
+      echo "2. Make the same change in \`$typ\` by hand. Don't convert the file: that would undo the work on its layout."
+      echo "3. \`git rm -f $file\`"
       continue
     fi
     echo "New: \`$file\`"
     echo
-    echo "1. \`python3 tools/tex2typ/convert.py $file\` writes \`${file%.tex}.typ\`."
+    echo "1. \`python3 tools/tex2typ/convert.py $file\` writes \`$typ\`."
     if [[ "$file" == draft-scenarios/* ]]; then book=draft-scenarios/drafts.typ; else book=main.typ; fi
     echo "2. Add \`#add(\"${file%.tex}\")\` to \`$book\`."
     echo "3. Build it, and look at the pages: \`./run.sh tools/build.sh -s $(basename "$file" .tex)\`"
     echo "4. Add its row to \`README.md\` and its title to \`.github/scripts/scenario-authors.json\`."
     echo "5. \`git rm $file\`"
   done
-  for file in $edited; do
-    echo
-    echo "Changed: \`$file\`"
-    echo
-    typ=${file/.tex/.typ}
-    echo "1. See what changed: \`git diff origin/main... -- $file\`"
-    echo "2. Make the same change in \`$typ\` by hand. Don't convert the file again: that would undo the work on its layout."
-    echo "3. Take the old file back: \`git checkout origin/main -- $file\`"
-  done
   for file in $lists; do
     echo
-    echo "Take the old list of scenarios back: \`git checkout origin/main -- $file\`"
+    echo "The old list of scenarios is no longer used: \`git rm $file\`"
   done
 )
 echo "$message"

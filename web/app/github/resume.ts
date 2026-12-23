@@ -135,12 +135,18 @@ export async function startEdit(path: string, title: string): Promise<void> {
 
     const open = async (startOver: boolean): Promise<void> => {
       store.setState({ editBranch: null });
-      const source =
-        branch && !startOver
-          ? await getRepoFile(token, UPSTREAM_OWNER, UPSTREAM_REPO, path, branch)
-          : await fetchRepoText(path);
+      let file = path;
+      let source: string | null;
+      if (branch && !startOver) {
+        const read = (name: string) => getRepoFile(token, UPSTREAM_OWNER, UPSTREAM_REPO, name, branch);
+        source = await read(file);
+        // A branch from before the book moved to Typst holds the scenario as .tex.
+        if (source == null) source = await read((file = path.replace(/typ$/, "tex")));
+      } else {
+        source = await fetchRepoText(file);
+      }
       if (source == null) throw new Error(`"${path}" is not in the repository.`);
-      const opened = await openForEdit(path, title, source, { startOver: branch !== null && startOver });
+      const opened = await openForEdit(file, title, source, { startOver: branch !== null && startOver });
       if (!opened) return;
       if (branch && !startOver) {
         githubSaveState.lastSaveTarget = { owner: UPSTREAM_OWNER, repo: UPSTREAM_REPO, branch, isMember: true };

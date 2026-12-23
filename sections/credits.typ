@@ -5,12 +5,12 @@
 #v(12pt)
 
 #columns(2)[
-  This project shamelessly borrows best practices from the #link("https://github.com/Heegu-sama/Homm3BG")[*Rule Book Rewrite Project*], including LaTeX code, GitHub engineering, and translation framework.
+  This project shamelessly borrows best practices from the #link("https://github.com/Heegu-sama/Homm3BG")[*Rule Book Rewrite Project*], including GitHub engineering, and translation framework.
   You should check it out if you haven't seen it yet.
 
   *Scenario templating, tooling and automation*: Andrzej Wiącek, Tomáš Zeman
 
-  *Contributing scenarios in LaTeX:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski. // no-check-caps
+  *Contributing scenarios:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski. // no-check-caps
 
   #translators[Translators placeholder]
 

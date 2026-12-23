@@ -27,8 +27,8 @@ msgstr "Mitwirkende"
 #. type: text
 #: sections/credits.typ:6
 #, no-wrap
-msgid "This project shamelessly borrows best practices from the #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], including LaTeX code, GitHub engineering, and translation framework. You should check it out if you haven't seen it yet."
-msgstr "Dieses Projekt übernimmt schamlos bewährte Methoden aus dem #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], einschließlich LaTeX-Code, GitHub-Engineering und Übersetzungsframework. Schaut es euch an, falls ihr es noch nicht gesehen habt."
+msgid "This project shamelessly borrows best practices from the #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], including GitHub engineering, and translation framework. You should check it out if you haven't seen it yet."
+msgstr "Dieses Projekt übernimmt schamlos bewährte Methoden aus dem #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], einschließlich GitHub-Engineering und Übersetzungsframework. Schaut es euch an, falls ihr es noch nicht gesehen habt."
 
 #. type: text
 #: sections/credits.typ:9
@@ -38,10 +38,9 @@ msgstr "*Szenario-Vorlagen, Tools und Automatisierung*: Andrzej Wiącek, Tomáš
 
 #. type: text
 #: sections/credits.typ:11
-#, fuzzy, no-wrap
-#| msgid "*Contributing scenarios in LaTeX:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen."
-msgid "*Contributing scenarios in LaTeX:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
-msgstr "*Szenarien in LaTeX beigesteuert:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen."
+#, no-wrap
+msgid "*Contributing scenarios:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
+msgstr "*Szenarien beigesteuert:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
 
 #. type: text
 #: sections/credits.typ:13

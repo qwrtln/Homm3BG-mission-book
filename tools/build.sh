@@ -104,15 +104,16 @@ if [[ -n "$HOMM3_GITHUB_BUILD" ]]; then
   INPUTS+=(--input "commit=$(git rev-parse HEAD)")
 fi
 
-# Recolored copies of the maps, for the monochrome mode. A copy is made again when its map changes.
+# Recolored copies of the maps, for the monochrome mode. A copy is made again when its map or the converter changes.
 MAPS_CACHE=cache/monochrome-maps
 monochrome_map() {
   local map=$1 copy="$MAPS_CACHE/${1##*/}" hash
-  hash=$(md5sum "$map" | cut -d ' ' -f 1)
+  hash=$(cat "$map" tools/to_monochrome.py | md5sum | cut -d ' ' -f 1)
   [[ -f "$copy" && "$(cat "${copy%.png}.hash" 2>/dev/null)" == "$hash" ]] && return
   echo "Converting $map to monochrome..."
   : > "${copy%.png}.hash"
-  cp "$map" "$copy" && tools/to_monochrome.sh "$copy" && echo "$hash" > "${copy%.png}.hash"
+  # shellcheck disable=SC2086  # $CONVERT holds several words
+  cp "$map" "$copy" && $CONVERT "$copy" && echo "$hash" > "${copy%.png}.hash"
 }
 
 if [[ "$MONO" -eq 1 ]]; then
@@ -127,7 +128,12 @@ if [[ "$MONO" -eq 1 ]]; then
   fi
   if [[ ${#MAPS[@]} -gt 0 ]]; then
     mkdir -p "$MAPS_CACHE"
-    export MAPS_CACHE
+    # The container ships OpenCV; elsewhere uv installs it.
+    CONVERT="python3 tools/to_monochrome.py"
+    if [[ -z "$HOMM3BG_CONTAINER" ]]; then
+      CONVERT="uv run -q --with numpy --with opencv-python-headless python3 tools/to_monochrome.py"
+    fi
+    export MAPS_CACHE CONVERT
     export -f monochrome_map
     jobs=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
     printf '%s\0' "${MAPS[@]}" | xargs -0 -P "$jobs" -I{} bash -c 'monochrome_map "$1"' _ {} || {

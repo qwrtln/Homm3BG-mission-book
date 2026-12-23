@@ -128,6 +128,19 @@ Old [Scenario Builder](scenarios.md) drafts and older branches can still bring `
 A check named "A maintainer converts this scenario to Typst" fails on such a pull request, and lists the steps with the right file names.
 The Python scripts need the packages `pymupdf` and `polib`.
 
+**If GitHub says the pull request has conflicts,** no check runs on it, so that list is missing.
+This happens to a branch made before the book moved to Typst: it changes files that `main` no longer has.
+Merge `main` into the branch, and remove the old list of scenarios:
+
+```bash
+git fetch origin
+git merge origin/main
+git rm -f draft-scenarios/clash/main.tex
+```
+
+Git names each such file in a line that starts with `CONFLICT (modify/delete)`.
+A scenario or a translation named there stays in your folder: follow its steps below before you commit the merge.
+
 **A new scenario**, for example `draft-scenarios/clash/my_scenario.tex`:
 
 1. Run `python3 tools/tex2typ/convert.py draft-scenarios/clash/my_scenario.tex`. It writes the `.typ` file, and names every LaTeX command it did not carry over.
@@ -135,11 +148,17 @@ The Python scripts need the packages `pymupdf` and `polib`.
 2. Add `#add("draft-scenarios/clash/my_scenario")` to `draft-scenarios/drafts.typ`.
 3. Build it and look at the pages. Text, lists, tables and maps come over; a page break or a space may need your eye.
 4. Add its row to `README.md` and its title to `.github/scripts/scenario-authors.json`.
-5. Remove the `.tex` file, and take back the change to `main.tex`: `git checkout origin/main -- draft-scenarios/clash/main.tex`.
+5. Remove the `.tex` file and the old list of scenarios: `git rm -f draft-scenarios/clash/my_scenario.tex draft-scenarios/clash/main.tex`.
 
-**A change to a scenario that is already in Typst:** look at the change with `git diff origin/main... -- <file>.tex`, and make it in the `.typ` file by hand.
-Don't convert the file again: that would undo the work on its layout.
-Then take the old file back with `git checkout origin/main -- <file>.tex`.
+**A change to a scenario that is already in Typst:** compare the file with its last LaTeX version on `main`, and make the change in the `.typ` file by hand:
+
+```bash
+git diff "$(git log -1 --format=%H --diff-filter=D origin/main -- <file>.tex)^" -- <file>.tex
+```
+
+A line that only `main` had at the end shows as removed; leave it as it is.
+Don't convert the file: that would undo the work on its layout.
+Then remove it with `git rm -f <file>.tex`.
 
 **Translations in `translations/my_scenario.tex/`** of a scenario in the Mission Book:
 

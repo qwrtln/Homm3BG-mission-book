@@ -92,12 +92,14 @@ export function withHeaderArgument(source: string, name: "type" | "title" | "ima
 
 /**
  * Plain text made safe inside markup: every sign Typst reads is escaped,
- * the ones that only count at a line's start too. `--` stays, a dash.
+ * the ones that only count at a line's start too. `--` stays, a dash. An
+ * empty space keeps the book from reading `:name:` as a glyph; `\:` does not.
  */
 export function escapeMarkup(text: string): string {
   return text
     .replace(/[\\#$*_<>@`~[\]]/g, "\\$&")
     .replace(/(?<!:)\/(?=[/*])/g, "\\/")
+    .replace(/:(?=[a-z](?:[a-z0-9-]|\\_)*:)/g, ":#h(0pt)")
     .replace(/^[-+/=](?!-)/, "\\$&")
     .replace(/^(\d+)\./, "$1\\.");
 }

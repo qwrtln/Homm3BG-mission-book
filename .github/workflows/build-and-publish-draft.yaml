@@ -34,7 +34,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: cache/monochrome-maps
-          key: monochrome-maps-${{ hashFiles('assets/maps/*.png', 'tools/to_monochrome.sh') }}
+          key: monochrome-maps-${{ hashFiles('assets/maps/*.png', 'tools/to_monochrome.py') }}
           restore-keys: |
             monochrome-maps-
 

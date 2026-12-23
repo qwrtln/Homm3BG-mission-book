@@ -22,7 +22,7 @@ export type EngineRequest =
 export type EngineReply =
   | { type: "ready" }
   | { type: "failed"; message: string }
-  | { type: "compiled"; id: number; pdf: Uint8Array | null; diagnostics: Diagnostic[] };
+  | { type: "compiled"; id: number; pdf: Uint8Array | null; diagnostics: Diagnostic[]; stale?: boolean };
 
 // The page's tsconfig has no WebWorker lib, so the two members used are named here.
 const worker = self as unknown as {
@@ -33,6 +33,9 @@ const worker = self as unknown as {
 let bookUrl = "";
 
 const files = new Map<string, Uint8Array | null>();
+// Set when a download failed in a way that may pass. The compiler remembers a
+// missing file for its whole life, so the page then needs a new worker.
+let stale = false;
 
 /** One repository file, or null. Synchronous, as the compiler asks; a worker may. */
 function read(path: string): Uint8Array | null {
@@ -41,9 +44,14 @@ function read(path: string): Uint8Array | null {
     const request = new XMLHttpRequest();
     request.open("GET", bookUrl + path.split("/").map(encodeURIComponent).join("/"), false);
     request.responseType = "arraybuffer";
-    request.send();
+    try {
+      request.send();
+    } catch {
+      // No connection: the status stays 0.
+    }
     bytes = request.status === 200 ? new Uint8Array(request.response) : null;
     files.set(path, bytes);
+    if (request.status !== 200 && request.status !== 404) stale = true;
   }
   return bytes;
 }
@@ -111,7 +119,7 @@ worker.onmessage = async ({ data }) => {
       ...d,
       message: d.message.replace("failed to load file (is a directory)", "file not found"),
     }));
-    worker.postMessage({ type: "compiled", id, pdf, diagnostics }, pdf ? [pdf.buffer] : []);
+    worker.postMessage({ type: "compiled", id, pdf, diagnostics, stale }, pdf ? [pdf.buffer] : []);
   } catch (error) {
     const diagnostic = { path: "", range: "", severity: "error", message: `The compiler stopped: ${error}` };
     worker.postMessage({ type: "compiled", id, pdf: null, diagnostics: [diagnostic] });

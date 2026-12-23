@@ -26,8 +26,8 @@ msgstr "Crédits"
 #. type: text
 #: sections/credits.typ:6
 #, no-wrap
-msgid "This project shamelessly borrows best practices from the #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], including LaTeX code, GitHub engineering, and translation framework. You should check it out if you haven't seen it yet."
-msgstr "Ce projet s'inspire sans complexe des meilleures pratiques du #link(\"https://github.com/Heegu-sama/Homm3BG\")[*projet de réécriture des règles*], notamment le code LaTeX, l'ingénierie GitHub et le cadre de traduction. Si vous ne le connaissez pas encore, jetez-y un œil."
+msgid "This project shamelessly borrows best practices from the #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], including GitHub engineering, and translation framework. You should check it out if you haven't seen it yet."
+msgstr "Ce projet s'inspire sans complexe des meilleures pratiques du #link(\"https://github.com/Heegu-sama/Homm3BG\")[*projet de réécriture des règles*], notamment l'ingénierie GitHub et le cadre de traduction. Si vous ne le connaissez pas encore, jetez-y un œil."
 
 #. type: text
 #: sections/credits.typ:9
@@ -38,8 +38,8 @@ msgstr "*Modèle de Scénario, outils et automatisation*: Andrzej Wiącek, Tomá
 #. type: text
 #: sections/credits.typ:11
 #, no-wrap
-msgid "*Contributing scenarios in LaTeX:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
-msgstr "*Contribution aux scénarios en LaTeX:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
+msgid "*Contributing scenarios:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
+msgstr "*Contribution aux scénarios:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
 
 #. type: text
 #: sections/credits.typ:13

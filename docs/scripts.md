@@ -13,7 +13,7 @@ The main script for generating PDF files from the `.typ` source files.
 - [Typst](https://github.com/typst/typst) 0.15 or newer
 - [po4a](https://github.com/mquinson/po4a) for translation handling - only if building in a language other than English
 - [Python](https://www.python.org/) with [PyMuPDF](https://pymupdf.readthedocs.io/) for `-s`, see [optimize.sh](#optimizesh)
-- [ImageMagick](https://imagemagick.org/) 7 for `-m`, see [to_monochrome.sh](#to_monochromesh)
+- [uv](https://docs.astral.sh/uv/) for `-m`, outside the container, see [to_monochrome.py](#to_monochromepy)
 
 **Usage:**
 ```bash
@@ -271,20 +271,23 @@ translations/the_ambushed_accord.typ/cs.po-23-msgid "Cooperative Scenario"
 
 This will search through all Czech translation files and display any translations marked as "fuzzy" with their context.
 
-## **to_monochrome.sh**
+## **to_monochrome.py**
 
-Turns the light and dark parts of a map into black and white, and leaves the colored marks on it in color. It changes the file you give it.
+Draws the dark blue tile backs of a map in black on white. Terrain tiles, cubes, tokens and teal tile backs keep their colors. It changes the files you give it.
 
-`build.sh --mono` runs it on copies of the maps in `cache/monochrome-maps/`, and keeps them for the next build.
-The first build converts every map and takes several minutes.
+`build.sh --mono` runs it on copies of the maps in `cache/monochrome-maps/`, and keeps them for the next build. A copy is made again when its map or the script changes.
+
+The underground tile has teeth all over it. The script remembers the shapes of the teeth and of the tile (`OUTLINE` and `TEETH`, lists of points), and finds the blue tile on any map by them, at any size and turned any way. A new map needs nothing for it, as long as the light outline around the tile is there.
+
+Other waves and spikes cannot be told from terrain art by color. The maps that have them are named in `ALL_BLUE` and `BLUE_AND_TEAL` at the top of the script. Add the name of a new such map there. A map whose round portrait comes out ragged goes into `PORTRAITS`.
 
 **Dependencies:**
 
-- [ImageMagick](https://imagemagick.org/) 7
+- [NumPy](https://numpy.org/) and [OpenCV](https://opencv.org/): the container has them, outside it `build.sh` gets them through [uv](https://docs.astral.sh/uv/)
 
 **Usage:**
 ```bash
-tools/to_monochrome.sh <image.png>
+uv run --with numpy --with opencv-python-headless python3 tools/to_monochrome.py <map.png>...
 ```
 
 ## **clean.sh**

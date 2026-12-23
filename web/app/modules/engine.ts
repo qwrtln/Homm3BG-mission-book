@@ -43,6 +43,8 @@ function startEngine(): Engine {
       } else {
         started.pending.get(data.id)?.resolve(data);
         started.pending.delete(data.id);
+        // A download failed in this worker; only a new one asks for the file again.
+        if (data.stale) restartEngine();
       }
     };
     worker.onerror = (event) => reject(fail(event.message || "The compiler could not be loaded."));
