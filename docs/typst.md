@@ -124,18 +124,27 @@ Leave an empty line before and after a line such as `#per-language(none, de: col
 
 ## Bringing over a LaTeX scenario
 
-Somebody may still have a scenario in LaTeX, or a change to one.
-
-1. Put the `.tex` file where the `.typ` file will be, for example `draft-scenarios/clash/my_scenario.tex`.
-2. Run `python3 tools/tex2typ/convert.py draft-scenarios/clash/my_scenario.tex`.
-   With `--pdf my_scenario.pdf`, a PDF of the LaTeX version, maps keep their places.
-3. Add the scenario to the book, build it, and compare it with the PDF. Text, lists, tables and maps come over; a page break or a space may need your eye.
-
-If it has translations in `translations/my_scenario.tex/`:
-
-4. Add its line to `po4a.cfg` and run `tools/translate.sh -s my_scenario --no-translations`. It writes the empty `.po` files.
-5. Run `python3 tools/tex2typ/convert.py --po clash/my_scenario.tex`. It fills them. Fuzzy strings stay fuzzy. It prints every string it finds no place for.
-6. Run the command of step 4 again.
-
-For a small change to a scenario that already is in Typst, look at the change in the `.tex` file and make it in the `.typ` file by hand.
+The [Scenario Builder](scenarios.md) and older branches still bring `.tex` files.
+A check named "A maintainer converts this scenario to Typst" fails on such a pull request, and lists the steps with the right file names.
 The Python scripts need the packages `pymupdf` and `polib`.
+
+**A new scenario**, for example `draft-scenarios/clash/my_scenario.tex`:
+
+1. Run `python3 tools/tex2typ/convert.py draft-scenarios/clash/my_scenario.tex`. It writes the `.typ` file, and names every LaTeX command it did not carry over.
+   With `--pdf my_scenario.pdf`, a PDF of the LaTeX version, maps keep their places.
+2. Add `#add("draft-scenarios/clash/my_scenario")` to `draft-scenarios/drafts.typ`.
+3. Build it and look at the pages. Text, lists, tables and maps come over; a page break or a space may need your eye.
+4. Add its row to `README.md` and its title to `.github/scripts/scenario-authors.json`.
+5. Remove the `.tex` file, and take back the change to `main.tex`: `git checkout origin/main -- draft-scenarios/clash/main.tex`.
+
+**A change to a scenario that is already in Typst:** look at the change with `git diff origin/main... -- <file>.tex`, and make it in the `.typ` file by hand.
+Don't convert the file again: that would undo the work on its layout.
+Then take the old file back with `git checkout origin/main -- <file>.tex`.
+
+**Translations in `translations/my_scenario.tex/`** of a scenario in the Mission Book:
+
+1. Add the scenario to `po4a.cfg` and run `tools/translate.sh -s my_scenario --no-translations`. It writes the empty `.po` files.
+2. Run `python3 tools/tex2typ/convert.py --po clash/my_scenario.tex`. It fills them. Fuzzy strings stay fuzzy. It prints every string it finds no place for.
+3. Run the command of step 1 again.
+
+For a change to a translation that is already in Typst, make the change in the `.typ` folder by hand.

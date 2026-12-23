@@ -43,6 +43,10 @@ The strings contain a few signs that must stay in your translation:
 | `#text(dark-red)[Bloody Knight]` | `#text(dark-red)[Chevalier Sanglant]` | color: translate only what is in `[ ]` |
 | `II--III` | `II--III` | a dash |
 
+You can use any other sign as you like: `$`, `@`, `<` or `#5` are printed as you type them.
+Only `*`, `_`, `[` and `]` must come in pairs, or have a `\` before them.
+If something can't be printed, the book shows the English text there, and `tools/translate.sh` says why.
+
 Write quotation marks as `"..."`. The book turns them into those of your language.
 If your text needs more room than the English one, see [**Writing in Typst**](typst.md#when-a-translation-needs-another-layout).
 

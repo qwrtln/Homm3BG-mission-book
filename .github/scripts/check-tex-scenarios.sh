@@ -29,7 +29,7 @@ message=$(
   for file in $new; do
     echo
     if [[ "$file" == translations/* ]]; then
-      echo "New translation \`$file\`: steps 4 to 6 in \`docs/typst.md\`. Then remove the file: \`git rm $file\`"
+      echo "New translation \`$file\`: see \"Translations\" in that section. Then remove the file: \`git rm $file\`"
       continue
     fi
     echo "New: \`$file\`"
@@ -38,7 +38,8 @@ message=$(
     if [[ "$file" == draft-scenarios/* ]]; then book=draft-scenarios/drafts.typ; else book=main.typ; fi
     echo "2. Add \`#add(\"${file%.tex}\")\` to \`$book\`."
     echo "3. Build it, and look at the pages: \`./run.sh tools/build.sh -s $(basename "$file" .tex)\`"
-    echo "4. \`git rm $file\`"
+    echo "4. Add its row to \`README.md\` and its title to \`.github/scripts/scenario-authors.json\`."
+    echo "5. \`git rm $file\`"
   done
   for file in $edited; do
     echo

@@ -18,6 +18,7 @@ It lets you:
 
 You don't need Typst, git, or a copy of the repository.
 You only need a [GitHub account](https://github.com/signup) to send your scenario.
+The builder still writes the older LaTeX format. You don't need to do anything about it: a maintainer converts your scenario to Typst before it goes into the book.
 Read the [**how-to guide**](scenarios.md) for what a good scenario contains.
 
 Use a local setup (below) only if you want to work on the book itself, run the [**scripts**](scripts.md), or translate.
@@ -53,6 +54,10 @@ If you'd rather not install these tools, use the [**container**](#3-container) i
      - [**delta**](https://dandavison.github.io/delta/installation.html) - download the tool, unzip it, and put the `delta.exe` file into the `C:\Program Files\Git\mingw64\bin` directory. It helps you to view updates in the files to translate.
 
     To edit the files conveniently, install [**VSCode**](https://code.visualstudio.com/Download) with the [**Tinymist Typst extension**](https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist).
+
+    Building a book or a scenario in **another language than English** also needs po4a, which has no version for Windows.
+    Use the [**container**](#3-container) for that.
+    You can translate in Poedit without it, and see the finished pages once your pull request is merged.
 
     #### GitHub Account
 

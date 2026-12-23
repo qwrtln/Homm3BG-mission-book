@@ -122,7 +122,8 @@ The `.tex` files, `metadata.tex`, `latexmkrc`, `structure.tex`, `main_*.tex`,
 `translations/*.tex/` are what the book was before. No build of the book reads
 them; the scenario builder in `web/` still does. Do not edit them. A
 contribution that arrives as `.tex` comes over with `tools/tex2typ/convert.py`
-(`docs/typst.md`, "Bringing over a LaTeX scenario").
+(`docs/typst.md`, "Bringing over a LaTeX scenario"); until that is done,
+`check-tex-scenarios.yaml` fails its pull request.
 
 ## Repository-wide lint rules
 

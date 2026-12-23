@@ -2,6 +2,7 @@
 
 If you only want to add a scenario, try the [**Scenario Builder**](https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=docs&utm_medium=referral) first.
 It needs no setup at all.
+The builder still writes the older LaTeX format. You don't need to do anything about it: a maintainer converts your scenario to Typst before it goes into the book.
 
 Instead of installing all the dependencies directly on your system, you can use our container-based setup that works across all operating systems (see the [Containerfile](https://github.com/qwrtln/Homm3BG-mission-book/blob/main/tools/container-typst/Containerfile)).
 The built image weighs ~730 MB.

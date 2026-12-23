@@ -7,6 +7,8 @@ so a string gets the same Typst form in both places.
 """
 
 import re
+import sys
+import unicodedata
 
 COLORS = {
     "darkcandyapplered": "dark-red",
@@ -18,6 +20,17 @@ COLORS = {
     "green!70!black": "green",
 }
 TIERS = ("bronze", "silver", "golden", "azure")
+SIGNS = {
+    "textasciitilde": "\\~", "textasciicircum": "^", "textbackslash": "\\\\", "LaTeX": "LaTeX",
+    "ldots": "…", "dots": "…", "textellipsis": "…", "textendash": "–", "textemdash": "—",
+    "infty": "∞", "rightarrow": "→", "textbar": "|", "textless": "\\<", "textgreater": ">",
+}
+ACCENTS = {"'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302", "~": "\u0303", "=": "\u0304", ".": "\u0307",
+           "v": "\u030c", "r": "\u030a", "c": "\u0327", "k": "\u0328", "H": "\u030b", "u": "\u0306"}
+# Commands without text that need no place in the .typ file.
+WITHOUT_TEXT = set("""tiny scriptsize footnotesize small normalsize large Large LARGE huge Huge bfseries itshape
+    centering raggedright noindent par medskip bigskip smallskip bigbreak vfill hfill clearpage newpage pagebreak
+    columnbreak phantomsection strut null protect relax left right quad qquad item begin end""".split())
 SIZED_GLYPHS = {"movement_token_green": "12", "movement_token_red": "12"}
 
 
@@ -83,6 +96,7 @@ class Inline:
         self.lang = lang
         self.links = links or {}
         self.in_table = in_table
+        self.reported = set()
 
     def convert(self, tex):
         out = self._run(tex, bold=False, italic=False)
@@ -90,6 +104,7 @@ class Inline:
         out = re.sub(r" ?\n ?", "\n", out).strip()
         out = re.sub(r"( \\ )+$", "", out)
         out = re.sub(r"( \\)+$", "", out)
+        out = re.sub(r"(?<=\d) (?=:[a-z][a-z0-9_-]*:)", "~", out)
         # Characters that would start a list or a heading at the start of a line.
         out = re.sub(r"(?m)^([+\-=/])(?=\s)", r"\\\1", out)
         out = re.sub(r"(?m)^(\d+)\.(?=\s)", r"\1\\.", out)
@@ -170,14 +185,18 @@ class Inline:
                 out += "\\_"
             elif c == "#":
                 out += "\\#"
-            elif c == "@":
-                out += "\\@"
+            elif c in "@<":
+                out += "\\" + c
             elif c == "/" and out.endswith("/"):
                 out += "\\/"
             else:
                 out += c
             i += 1
         return out
+
+    def _accent(self, name, tex, i):
+        m = re.match(r"\s*\{?(\w)\}?", tex[i:]) if tex[i:].lstrip()[:1] == "{" else re.match(r"\s*(\w)", tex[i:])
+        return unicodedata.normalize("NFC", m[1] + ACCENTS[name]), i + m.end()
 
     def _math(self, tex, italic, previous="", following=""):
         tex = tex.strip()
@@ -208,6 +227,10 @@ class Inline:
     def _command(self, name, tex, i, out, bold, italic):
         run = lambda body, b=bold, t=italic: self._run(body, b, t)
         if len(name) == 1 and not name.isalpha():
+            if name in "^~" and tex.startswith("{}", i):
+                return ("^" if name == "^" else "\\~"), i + 2
+            if name in ACCENTS and re.match(r"\s*(\{\w\}|\w)", tex[i:]):
+                return self._accent(name, tex, i)
             if name in "%&{}":
                 return name, i
             if name in "#$_":
@@ -243,7 +266,7 @@ class Inline:
             usual = "12" if self.in_table and glyph in TIERS else SIZED_GLYPHS.get(glyph, "10")
             if size == usual or (self.in_table and size in ("10", "12")):
                 return f":{glyph}:", i
-            return self._call(f'#glyph("{glyph}", size: {size}pt)', tex, i), i
+            return f":{glyph}-{size}:", i
         if name == "nth":
             _, (number,), i = arguments(tex, i, 1, optional=False)
             value = int(number)
@@ -300,20 +323,18 @@ class Inline:
             keep = r"\\svg(\[\w*\])?\{[^}]*\}|\\[a-zA-Z]+|[^\\]"
             body = re.sub(keep, lambda m: m[0] if m[0][0] == "\\" else m[0].upper(), body)
             return run(body), i
-        if name == "LaTeX":
-            return "LaTeX", i
+        if name in SIGNS:
+            return SIGNS[name], i
+        if name in ACCENTS and re.match(r"\s*(\{\w\}|(?<=\s)\w)", tex[i:]):
+            return self._accent(name, tex, i)
         if name in ("repourl", "discordurl", "formurl"):
             return {"repourl": "#repository-url", "discordurl": "#discord-url", "formurl": "#form-url"}[name], i
-        if name == "ldots":
-            return "…", i
-        if name == "infty":
-            return "∞", i
-        if name == "rightarrow":
-            return "→", i
         if name == "color":
             _, _, i = arguments(tex, i, 1, optional=False)
             return "", i
-        # Font sizes, \centering, \noindent, \par and the like carry no text.
+        if name not in WITHOUT_TEXT and name not in self.reported:
+            self.reported.add(name)
+            print(f"Not carried over, look at it: \\{name}", file=sys.stderr)
         while i < len(tex) and tex[i] == " " and out.endswith((" ", "")):
             i += 1
         return "", i
