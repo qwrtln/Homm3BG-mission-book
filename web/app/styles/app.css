@@ -25,6 +25,8 @@
   html, body { height: 100%; }
   /* Scroll bars and form controls the browser draws follow the theme. */
   html { color-scheme: light; }
+  /* iOS Safari enlarges text on rotation to landscape without this. */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   html[data-theme="dark"] { color-scheme: dark; }
   body {
     margin: 0;
@@ -520,7 +522,9 @@
 
   /* --- Workspace --------------------------------------------------------- */
 
-  #workspace { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+  /* min-width: 0, or pages drawn for a wider screen hold the workspace open after
+     a rotation: the pane then never shrinks, so they never redraw. */
+  #workspace { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   main {
     --divider: 5px;
     flex: 1 1 auto;
@@ -549,7 +553,10 @@
   main.resizing .pane-divider { background: var(--accent); outline: none; }
   /* A drag would select text. */
   main.resizing { cursor: col-resize; user-select: none; }
-  @media (max-width: 850px) {
+  /* Stacked panes on a narrow screen. A short one that still fits both panes (a
+     phone held sideways) keeps them side by side; 644px is under two panes and
+     the divider. */
+  @media (max-width: 644px), (max-width: 850px) and (min-height: 501px) {
     main { flex-direction: column; overflow-y: auto; gap: 1px; }
     .pane { min-width: 0; min-height: 24rem; }
     #editor-pane, #pdf-pane { flex: 1 1 50%; }

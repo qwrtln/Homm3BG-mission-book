@@ -250,3 +250,22 @@ test.describe("signed in", () => {
     await expect(page.locator("#github-open-pr-menu")).toHaveAccessibleName("Open PR");
   });
 });
+
+test("turning the phone to landscape and back redraws the pages to fit", async ({ app }) => {
+  const { page } = app;
+  await openLongScenario(page);
+  const portrait = page.viewportSize() as { width: number; height: number };
+  const firstPage = page.locator("#pdf-body canvas.pdf-page").first();
+  const pageWidth = async () => (await firstPage.boundingBox())?.width ?? 0;
+  const before = await pageWidth();
+
+  await page.setViewportSize({ width: portrait.height, height: portrait.width });
+  // Side by side on the short, wide screen.
+  await expect(page.locator("#pane-divider")).toBeVisible();
+  await expect.poll(pageWidth).not.toBe(before);
+  await expectNoHorizontalScroll(page);
+
+  await page.setViewportSize(portrait);
+  await expect.poll(pageWidth).toBe(before);
+  await expectNoHorizontalScroll(page);
+});
