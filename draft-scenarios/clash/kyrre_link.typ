@@ -2,7 +2,7 @@
 
 #scenario(
   type: [No Scenario],
-  title: [Kyrre Link],
+  title: [Kyrre Typst],
   image: "images/kyrre.png",
 ) <kyrre-link>
 
