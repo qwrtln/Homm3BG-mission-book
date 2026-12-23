@@ -14,17 +14,9 @@ import cv2
 import numpy as np
 
 
-# Waves and spikes are too much like the art of a terrain tile to tell apart by color, so the
-# maps that have them are named here.
-# These have nothing but blue backs: the whole map is drawn.
-ALL_BLUE = {"rise-from-exile", "rise-from-exile-3p", "rise-from-exile-6p", "rise-from-exile-short"}
-# These have teal backs as well.
-BLUE_AND_TEAL = {"mystical_foreland"}
-
-
 # The underground tile has teeth all over it. Their shapes are remembered here, as corners of
 # polygons in thousandths of the width of the tile, from its center. The tile is found by these
-# shapes, at any size and turned any way.
+# shapes, at any size and turned any way. Every tile has the same outline.
 OUTLINE = [
     (-167, -473), (-330, -386), (-330, -191), (-500, -93), (-500, 97), (-331, 193), (-329, 388),
     (-163, 473), (5, 386), (175, 473), (333, 387), (333, 195), (500, 95), (500, -92), (333, -191),
@@ -61,7 +53,103 @@ TEETH = [
         (-79, -385), (-61, -388), (-29, -303), (-22, -309),
     ],
 ]
-# Where its numeral is: half the width and half the height of the box.
+# The crescents of a wave tile, remembered the same way.
+WAVES = [
+    [
+        (451, 111), (439, 91), (407, 109), (373, 106), (367, 119), (348, 107), (342, 85), (318, 105), (287,
+        111), (283, 122), (254, 114), (246, 93), (213, 112), (181, 110), (175, 123), (153, 108), (148, 88),
+        (127, 107), (92, 117), (91, 128), (58, 115), (53, 96), (1, 129), (-36, 121), (15, 145), (60, 134),
+        (116, 147), (155, 130), (174, 142), (216, 146), (253, 123), (275, 141), (313, 142), (354, 116),
+        (367, 136), (400, 144),
+    ],
+    [
+        (321, -317), (253, -277), (227, -291), (224, -308), (190, -288), (160, -289), (150, -277), (131,
+        -291), (127, -311), (74, -285), (74, -273), (36, -286), (32, -303), (-14, -272), (-57, -281), (-13,
+        -257), (37, -265), (98, -254), (136, -272), (151, -259), (189, -254), (229, -270), (295, -260),
+        (325, -275),
+    ],
+    [
+        (-326, 269), (-277, 254), (-214, 264), (-170, 237), (-158, 259), (-121, 264), (-81, 250), (-79,
+        237), (-69, 253), (-41, 258), (-14, 252), (10, 233), (-51, 230), (-55, 240), (-78, 229), (-84, 212),
+        (-119, 231), (-151, 228), (-159, 241), (-176, 231), (-182, 206), (-210, 227), (-239, 234), (-243,
+        246), (-273, 236), (-281, 216), (-329, 235),
+    ],
+    [
+        (-333, -358), (-331, -337), (-305, -348), (-252, -336), (-206, -353), (-153, -336), (-117, -349),
+        (-66, -342), (-25, -366), (-87, -358), (-123, -385), (-145, -372), (-181, -370), (-188, -358),
+        (-213, -373), (-218, -392), (-276, -355), (-305, -365), (-314, -385), (-331, -374),
+    ],
+    [
+        (332, -199), (326, -227), (297, -217), (270, -234), (267, -249), (226, -219), (197, -225), (180,
+        -245), (108, -212), (84, -224), (72, -245), (40, -216), (2, -215), (28, -202), (81, -213), (129,
+        -190), (182, -214), (228, -205), (276, -217), (302, -199),
+    ],
+    [
+        (-492, -100), (-448, -78), (-401, -94), (-336, -79), (-300, -92), (-247, -85), (-209, -110), (-277,
+        -103), (-298, -114), (-302, -129), (-338, -111), (-367, -112), (-373, -100), (-395, -114), (-402,
+        -135), (-457, -107), (-452, -97),
+    ],
+    [
+        (343, 178), (314, 182), (288, 153), (235, 182), (210, 172), (205, 156), (169, 179), (138, 180),
+        (128, 190), (104, 177), (94, 157), (56, 189), (21, 188), (62, 200), (108, 184), (128, 206), (155,
+        212), (188, 202), (210, 180), (223, 193), (252, 197), (288, 186), (293, 176), (333, 203),
+    ],
+    [
+        (-331, -287), (-264, -295), (-214, -272), (-184, -278), (-160, -297), (-105, -286), (-82, -300),
+        (-128, -309), (-138, -302), (-164, -326), (-236, -294), (-262, -307), (-272, -328), (-309, -298),
+        (-329, -299),
+    ],
+    [
+        (-332, 288), (-330, 314), (-320, 299), (-299, 317), (-267, 318), (-229, 298), (-182, 329), (-144,
+        320), (-124, 295), (-92, 314), (-48, 303), (-114, 295), (-123, 274), (-163, 297), (-194, 297),
+        (-198, 308), (-230, 295), (-235, 274), (-277, 305), (-318, 296), (-321, 277),
+    ],
+    [
+        (-500, -26), (-444, -43), (-424, -20), (-394, -14), (-346, -38), (-289, -28), (-264, -43), (-323,
+        -45), (-346, -68), (-422, -35), (-445, -46), (-456, -68), (-500, -37),
+    ],
+    [
+        (337, 361), (335, 342), (312, 326), (312, 308), (285, 329), (251, 334), (250, 347), (223, 338),
+        (216, 317), (160, 341), (160, 349), (124, 341), (165, 364), (206, 359), (222, 341), (260, 356),
+        (246, 362), (276, 365), (301, 355), (316, 332), (336, 347),
+    ],
+    [
+        (247, -437), (223, -450), (203, -433), (164, -447), (162, -461), (130, -440), (66, -422), (112,
+        -405), (160, -429), (215, -420),
+    ],
+    [
+        (67, -165), (97, -142), (131, -154), (169, -144), (195, -163), (144, -158), (130, -179), (84, -158),
+    ],
+    [
+        (-463, 17), (-436, 35), (-400, 24), (-357, 34), (-333, 12), (-382, 21), (-402, -1), (-440, 20),
+    ],
+    [
+        (88, 238), (118, 261), (155, 246), (192, 259), (217, 240), (166, 246), (152, 223), (124, 240),
+    ],
+    [
+        (260, -168), (293, -146), (323, -157), (362, -148), (388, -165), (337, -163), (324, -184), (282,
+        -160),
+    ],
+    [
+        (44, -379), (57, -362), (80, -356), (107, -368), (151, -359), (172, -377), (123, -372), (108, -394),
+        (67, -370),
+    ],
+    [
+        (-243, 361), (-217, 378), (-195, 377), (-179, 361), (-142, 377), (-114, 356), (-169, 361), (-181,
+        342), (-204, 357),
+    ],
+    [
+        (328, -371), (302, -385), (301, -398), (261, -374), (236, -383), (270, -361), (302, -374), (319,
+        -365),
+    ],
+    [
+        (284, 407), (261, 394), (255, 377), (217, 407), (182, 408), (231, 417), (255, 396),
+    ],
+    [
+        (334, 253), (333, 228), (298, 239), (283, 234), (306, 254),
+    ],
+]
+# Where a numeral is: half the width and half the height of the box.
 NUMERAL = (330, 100)
 
 
@@ -104,8 +192,8 @@ def filled(mask, smallest):
     return hulls
 
 
-def underground_shapes(shape, pose):
-    """The tile, its teeth and the box of its numeral, drawn at a place: x, y, angle and width."""
+def tile_shapes(shape, pose, marks):
+    """A tile, what is drawn on it and the box of its numeral, at a place: x, y, angle and width."""
     x, y, angle, width = pose
     turn = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
 
@@ -118,33 +206,32 @@ def underground_shapes(shape, pose):
 
     across, down = NUMERAL
     box = [(-across, -down), (across, -down), (across, down), (-across, down)]
-    return draw([OUTLINE]), draw(TEETH), draw([box])
+    return draw([OUTLINE]), draw(marks), draw([box])
 
 
-def fit_underground(warm, navy, contour):
-    """Lay the remembered teeth on a patch of the map; how well they fit, and where."""
-    left, top, across, down = cv2.boundingRect(contour)
-    margin = max(across, down) // 4
-    left, top = max(left - margin, 0), max(top - margin, 0)
-    window = (slice(top, top + down + 2 * margin), slice(left, left + across + 2 * margin))
-    warm, navy = warm[window], navy[window]
+def underground_shapes(shape, pose):
+    return tile_shapes(shape, pose, TEETH)
 
-    def score(pose):
-        tile, teeth, box = underground_shapes(warm.shape, pose)
-        # Only what is gold or blue counts: a token or a star says nothing about the teeth.
-        known = tile & ~box & (warm | navy)
-        either = ((teeth | warm) & known).sum()
-        return (teeth & warm & known).sum() / either if either else 0
 
-    # A first guess from the middle and the size of the patch, then turn it all the way round.
-    moments = cv2.moments(contour)
-    remembered = cv2.moments(np.int32(OUTLINE))
-    width = 1000 * np.sqrt(moments["m00"] / remembered["m00"])
-    guess = [moments["m10"] / moments["m00"] - left, moments["m01"] / moments["m00"] - top, 0, width]
-    pose = max(([*guess[:2], angle, width] for angle in np.radians(range(0, 360, 4))), key=score)
+def laid(gold, ground, marks, pose):
+    """How well remembered marks fit the map at a place."""
+    tile, shapes, box = tile_shapes(gold.shape, pose, marks)
+    # Only what is gold or behind the gold counts: a token or a star says nothing about the marks.
+    known = tile & ~box & (gold | ground)
+    either = ((shapes | gold) & known).sum()
+    return (shapes & gold & known).sum() / either if either else 0
 
-    # Then move, turn and resize in ever smaller steps while the fit gets better.
+
+def window(shape, x, y, reach):
+    """A square of the map around a place, and the offset of its corner."""
+    left, top = max(int(x - reach), 0), max(int(y - reach), 0)
+    return (slice(top, int(y + reach)), slice(left, int(x + reach))), left, top
+
+
+def settle(score, pose):
+    """Move, turn and resize in ever smaller steps while the fit gets better."""
     best = score(pose)
+    width = pose[3]
     steps = [width / 40, width / 40, np.radians(2), width / 40]
     for _ in range(5):
         better = True
@@ -157,6 +244,28 @@ def fit_underground(warm, navy, contour):
                     if (result := score(tried)) > best:
                         pose, best, better = tried, result, True
         steps = [step / 2 for step in steps]
+    return best, pose
+
+
+def fit_underground(warm, navy, contour):
+    """Lay the remembered teeth on a patch of the map; how well they fit, and where."""
+    left, top, across, down = cv2.boundingRect(contour)
+    margin = max(across, down) // 4
+    left, top = max(left - margin, 0), max(top - margin, 0)
+    part = (slice(top, top + down + 2 * margin), slice(left, left + across + 2 * margin))
+    warm, navy = warm[part], navy[part]
+
+    def score(pose):
+        return laid(warm, navy, TEETH, pose)
+
+    # A first guess from the middle and the size of the patch, then turn it all the way round.
+    moments = cv2.moments(contour)
+    remembered = cv2.moments(np.int32(OUTLINE))
+    width = 1000 * np.sqrt(moments["m00"] / remembered["m00"])
+    guess = [moments["m10"] / moments["m00"] - left, moments["m01"] / moments["m00"] - top, 0, width]
+    pose = max(([*guess[:2], angle, width] for angle in np.radians(range(0, 360, 4))), key=score)
+
+    best, pose = settle(score, pose)
     return best, (pose[0] + left, pose[1] + top, pose[2], pose[3])
 
 
@@ -177,6 +286,75 @@ def underground_tiles(h, s, v, solid):
         fit, pose = fit_underground(warm, navy, max(contours, key=cv2.contourArea))
         if fit > 0.75:
             found.append(pose)
+    return found
+
+
+def outline_of(contour):
+    """Length, middle, direction of the long axis, length to height and fill of a shape."""
+    m = cv2.moments(contour)
+    (_, _), (a, b), _ = cv2.minAreaRect(contour)
+    hull = cv2.contourArea(cv2.convexHull(contour))
+    middle = np.array([m["m10"], m["m01"]]) / m["m00"]
+    axis = np.arctan2(2 * m["mu11"], m["mu20"] - m["mu02"]) / 2
+    return max(a, b), middle, axis, max(a, b) / max(min(a, b), 1), m["m00"] / max(hull, 1)
+
+
+def teal_backs(h, s, v, solid):
+    teal = solid & (h >= 60) & (h <= 100) & (s >= 60)
+    return cv2.morphologyEx(teal.astype(np.uint8), cv2.MORPH_OPEN, square(5)) > 0
+
+
+def wave_tiles(h, s, v, solid):
+    """Where the blue tiles with waves lie."""
+    gold = solid & (h >= 8) & (h <= 40) & (s >= 40) & (v >= 110)
+    # What is behind the waves: the blue of a back, and its black corners.
+    ground = solid & (((h >= 105) & (h <= 165)) | (v < 60))
+    navy = solid & (h >= 105) & (h <= 150) & (s >= 25) & (v >= 40)
+    teal = teal_backs(h, s, v, solid)
+    remembered = [outline_of(np.int32(crescents)) for crescents in WAVES]
+
+    n, labels, stats = components(gold)
+    found, covered = [], np.zeros(h.shape, bool)
+    for i in np.argsort(-stats[:, cv2.CC_STAT_AREA]):
+        if i == 0 or stats[i, cv2.CC_STAT_AREA] < 40:
+            continue
+        x, y, across, down = stats[i, :4]
+        # Look around the shape, a little way off: its edge is a blur.
+        reach = max(5, down // 2)
+        part = (slice(max(y - reach, 0), y + down + reach), slice(max(x - reach, 0), x + across + reach))
+        blob = labels[part] == i
+        ring = dilate(blob, reach) & ~dilate(blob, 3)
+        if covered[part][blob].any() or ground[part][ring].mean() < 0.5:
+            continue
+        contours, _ = cv2.findContours(blob.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        long, middle, axis, length, fill = outline_of(max(contours, key=cv2.contourArea))
+        if length < 2.5:
+            continue
+        middle += (part[1].start, part[0].start)
+
+        # Every remembered row of crescents of the same look says where its tile would be.
+        guesses = []
+        for crescents, (its_long, its_middle, its_axis, its_length, its_fill) in zip(WAVES, remembered):
+            if abs(np.log(length / its_length)) < 0.2 and abs(fill - its_fill) < 0.1:
+                width = 1000 * long / its_long
+                for angle in (axis - its_axis, axis - its_axis + np.pi):
+                    turn = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+                    guesses.append([*(middle - turn @ its_middle * width / 1000), angle, width])
+
+        def score(pose):
+            part, left, top = window(h.shape, pose[0], pose[1], 0.6 * pose[3])
+            return laid(gold[part], ground[part], WAVES, [pose[0] - left, pose[1] - top, *pose[2:]])
+
+        if guesses:
+            pose = max(guesses, key=score)
+            if score(pose) > 0.3:
+                fit, pose = settle(score, pose)
+                tile = tile_shapes(h.shape, pose, WAVES)[0]
+                if fit > 0.5:
+                    covered |= tile
+                    # A teal back with waves keeps its colors.
+                    if navy[tile].sum() > teal[tile].sum():
+                        found.append(pose)
     return found
 
 
@@ -263,22 +441,6 @@ def figures(h, s, v, solid, portraits):
     return kept > 0
 
 
-def blue_side_and_tokens(h, s, v, solid, back):
-    """For a map with teal backs, which stay: what is nearer to blue than to teal, and what to keep."""
-    teal = solid & (h >= 60) & (h <= 100) & (s >= 60)
-    teal = cv2.morphologyEx(teal.astype(np.uint8), cv2.MORPH_OPEN, square(5)) > 0
-
-    def distance(mask):
-        return cv2.distanceTransform(1 - mask.astype(np.uint8), cv2.DIST_L2, 5)
-
-    # Closed, the blue also covers the waves and spikes drawn on it.
-    closed = cv2.morphologyEx(back.astype(np.uint8), cv2.MORPH_CLOSE, square(61)) > 0
-    blue = solid & (distance(closed & ~dilate(teal, 9)) < distance(teal))
-
-    border = ((h < 5) | (h > 172)) & (s > 150) & (v > 150)
-    return blue & ~border, teal | dilate(hex_tokens(h, s, v), 3)
-
-
 def convert(path):
     img = cv2.imread(path, cv2.IMREAD_UNCHANGED)
     if img is None:
@@ -314,12 +476,18 @@ def convert(path):
     spread = cv2.dilate(labels.astype(np.float32), square(5)).astype(int) * ring
     mask |= pick(labels, (stats[:, cv2.CC_STAT_AREA] < 600) & (share(spread, n, gold | mask) > 0.6))
 
-    name = Path(path).stem
-    if name in ALL_BLUE:
-        mask |= solid
-    elif name in BLUE_AND_TEAL:
-        blue, keep = blue_side_and_tokens(h, s, v, solid, back)
-        mask = (mask | blue) & ~keep
+    # A tile with waves is all drawn, outline and all. A token or a red border on it stays, and so
+    # does a teal back beside it.
+    waves = np.zeros(h.shape, bool)
+    for pose in wave_tiles(h, s, v, solid):
+        waves |= tile_shapes(h.shape, pose, WAVES)[0]
+    waves = dilate(waves, 5) & solid
+    red = ((h < 5) | (h > 172)) & (s > 150) & (v > 150)
+    teal = teal_backs(h, s, v, solid)
+    # With the shaded rim between the two.
+    rim = dilate(red, 7) & dilate(teal, 7)
+    keep = (dilate(hex_tokens(h, s, v), 3) | red | rim | teal) & dilate(waves, 5)
+    mask |= waves & ~keep
 
     # What the drawing closes in: the middle of thick numerals and outlines, and the glow of stars.
     n, labels, stats = components(solid & ~mask)
@@ -338,11 +506,13 @@ def convert(path):
     white = solid & (s < 60) & (v > 150)
     thin = white & (cv2.morphologyEx(white.astype(np.uint8), cv2.MORPH_OPEN, square(9)) == 0)
     mask |= thin & dilate(mask, 9)
+    # On a map with waves some outlines are greyed over, too dim for that.
+    if waves.any():
+        colored = solid & (s >= 60) & (v > 70) & ((h < 100) | (h > 165))
+        mask |= solid & (s < 60) & (v > 70) & dilate(mask, 9) & ~dilate(colored | teal, 9)
 
-    mask = dilate(mask, 3)
-    if name in BLUE_AND_TEAL:
-        mask &= ~keep
-    mask &= ~figures(h, s, v, solid, name in PORTRAITS)
+    mask = dilate(mask, 3) & ~keep
+    mask &= ~figures(h, s, v, solid, Path(path).stem in PORTRAITS)
 
     # White paper; what is light on a back is black ink. One decision per pixel, so no colored fringes.
     # Threshold at three times the size and scale back, so small numerals keep their shape.

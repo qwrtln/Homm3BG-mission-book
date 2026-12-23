@@ -279,7 +279,9 @@ Draws the dark blue tile backs of a map in black on white. Terrain tiles, cubes,
 
 The underground tile has teeth all over it. The script remembers the shapes of the teeth and of the tile (`OUTLINE` and `TEETH`, lists of points), and finds the blue tile on any map by them, at any size and turned any way. A new map needs nothing for it, as long as the light outline around the tile is there.
 
-Other waves and spikes cannot be told from terrain art by color. The maps that have them are named in `ALL_BLUE` and `BLUE_AND_TEAL` at the top of the script. Add the name of a new such map there. A map whose round portrait comes out ragged goes into `PORTRAITS`.
+A blue tile with waves is found the same way: the script remembers the shapes of its crescents (`WAVES`), looks for one on the map, lays the whole tile on it and checks the fit. A teal back with waves or teeth keeps its colors. A new map needs no entry anywhere. Very small maps are a limit: with tiles under about 150 pixels wide the waves may be missed.
+
+A map whose round portrait comes out ragged goes into `PORTRAITS`.
 
 **Dependencies:**
 
