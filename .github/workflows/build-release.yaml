@@ -24,7 +24,7 @@ jobs:
             language_name: Francais
     steps:
       - name: Set up repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set version
         run: echo "VERSION=$(cat .version | tr . _)" >> $GITHUB_ENV
@@ -70,7 +70,7 @@ jobs:
             language_name: Francais
     steps:
       - name: Set up repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set version
         run: echo "VERSION=$(cat .version | tr . _)" >> $GITHUB_ENV
@@ -84,7 +84,7 @@ jobs:
           echo "FILE_NAME=${FILE_NAME}" >> "$GITHUB_OUTPUT"
 
       - name: Cache monochrome maps
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: cache/monochrome-maps
           key: monochrome-maps-${{ hashFiles('assets/maps/*.png', 'tools/to_monochrome.py') }}

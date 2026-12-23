@@ -56,10 +56,12 @@ jobs:
       matrix: ${{ fromJson(needs.matrix-setup.outputs.matrix) }}
     steps:
       - name: Set up repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
+      # Pull requests build the color version only.
       - name: Cache monochrome maps
-        uses: actions/cache@v5
+        if: github.event_name != 'pull_request'
+        uses: actions/cache@v6
         with:
           path: cache/monochrome-maps
           key: monochrome-maps-${{ hashFiles('assets/maps/*.png', 'tools/to_monochrome.py') }}
@@ -68,11 +70,13 @@ jobs:
 
       # The monochrome book goes first: both builds write main_<language>.pdf
       - name: Compile monochrome mission book
+        if: github.event_name != 'pull_request'
         run: |
           docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" -e HOMM3_GITHUB_BUILD=1 "$IMAGE" \
             tools/build.sh ${{ matrix.language }} --mono
 
       - name: Optimize monochrome PDF
+        if: github.event_name != 'pull_request'
         run: |
           docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
             tools/optimize.sh ${{ matrix.language }}
@@ -136,6 +140,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     needs: [matrix-setup, build]
+    if: github.event_name != 'pull_request'
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.matrix-setup.outputs.matrix) }}
@@ -153,8 +158,7 @@ jobs:
           merge-multiple: true
 
       - name: Publish ${{ matrix.language }} in artifacts repository
-        uses: peaceiris/actions-gh-pages@v4.1.0
-        if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
         with:
           deploy_key: ${{ secrets.SSH_DEPLOY_KEY_BUILD_ARTIFACTS }}
           external_repository: qwrtln/Homm3BG-mission-book-build-artifacts
@@ -169,7 +173,7 @@ jobs:
 
   call_build:
     needs: publish
-    if: ${{ needs.publish.outputs.should_trigger == 'true' && github.event_name != 'pull_request' }}
+    if: needs.publish.outputs.should_trigger == 'true'
     uses: ./.github/workflows/build-individual-scenarios.yaml
     strategy:
       fail-fast: false

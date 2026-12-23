@@ -11,7 +11,7 @@ jobs:
 
     steps:
       - name: Set up repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run po4a
         run: |
