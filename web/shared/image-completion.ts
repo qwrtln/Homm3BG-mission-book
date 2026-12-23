@@ -1,37 +1,39 @@
-// What the .tex editor offers while a contributor types an image path. The
-// book reaches its images through two macros from metadata.tex: \images for
-// assets/images/ (a scenario's header, the last argument of
-// \addscenariosection) and \maps for assets/maps/ (a layout, drawn with
-// \includegraphics). Only files uploaded in this session are offered; the
+// What the editor offers while a contributor types an image path. A scenario
+// names an image in three places, each from its own root: the header's
+// `image:` under assets/, `#map(...)` under assets/maps/, and `#picture(...)`
+// under assets/. Only files uploaded in this session are offered; the
 // repository's own images are already referenced by the scenarios using them.
 
-/** Repository folder of an uploadable image, and the macro the book reaches it by. */
-const IMAGE_FOLDERS = [
-  { dir: "assets/maps/", macro: "\\maps/" },
-  { dir: "assets/images/", macro: "\\images/" },
-];
+const IMAGES = "assets/images/";
+const MAPS = "assets/maps/";
 
-// Text before the cursor, ending inside the argument being typed.
-// \addscenariosection{1}{Clash Scenario}{Chain Link}{\images/...
-const HEADER_ARGUMENT = /\\addscenariosection\s*(?:\{[^{}]*\}\s*){3}\{([^{}]*)$/;
-// \includegraphics[width=\linewidth]{\maps/...
-const GRAPHICS_ARGUMENT = /\\includegraphics\s*(?:\[[^\]]*\]\s*)?\{([^{}]*)$/;
+// Text before the cursor, ending inside the string being typed.
+const ARGUMENTS = [
+  { kind: "header", pattern: /\bimage:\s*"([^"]*)$/ },
+  { kind: "map", pattern: /\bmap\(\s*"([^"]*)$/ },
+  { kind: "picture", pattern: /\bpicture\(\s*"([^"]*)$/ },
+] as const;
+
+/** The folders each argument takes files from, and the root its path starts at. */
+const SOURCES = {
+  header: { folders: [IMAGES], root: "assets/" },
+  map: { folders: [MAPS], root: MAPS },
+  picture: { folders: [MAPS, IMAGES], root: "assets/" },
+} as const;
 
 /** Where the cursor sits inside an image argument, if it does. */
 export interface CompletionContext {
-  /** header: \addscenariosection's image; graphics: any \includegraphics */
-  kind: "header" | "graphics";
-  /** the argument's text before the cursor */
+  kind: keyof typeof SOURCES;
+  /** the string's text before the cursor */
   typed: string;
-  /** column where the argument's text starts */
+  /** column where the string's text starts */
   from: number;
   /** column where the replaced text ends: the cursor, plus any path running on after it */
   to: number;
 }
 
 /**
- * The image argument the cursor is in, read from its line alone: both
- * commands keep their arguments on one line throughout the book.
+ * The image argument the cursor is in, read from its line alone.
  *
  * @param line the cursor's whole line
  * @param ch the cursor's column
@@ -39,52 +41,32 @@ export interface CompletionContext {
  */
 export function completionContext(line: string, ch: number): CompletionContext | null {
   const before = line.slice(0, ch);
-  const header = HEADER_ARGUMENT.exec(before);
-  const graphics = header ? null : GRAPHICS_ARGUMENT.exec(before);
-  const match = header ?? graphics;
-  if (!match) return null;
-  const typed = match[1];
-  const rest = /^[^{}\s]*/.exec(line.slice(ch));
-  return {
-    kind: header ? "header" : "graphics",
-    typed,
-    from: ch - typed.length,
-    to: ch + (rest ? rest[0].length : 0),
-  };
+  for (const { kind, pattern } of ARGUMENTS) {
+    const match = pattern.exec(before);
+    if (!match) continue;
+    const typed = match[1];
+    const rest = /^[^"\s)]*/.exec(line.slice(ch));
+    return { kind, typed, from: ch - typed.length, to: ch + (rest ? rest[0].length : 0) };
+  }
+  return null;
 }
 
 /**
- * The macro path of an uploaded file, as a scenario writes it:
- * "assets/maps/x_2p.png" is "\maps/x_2p.png". Null for anything else
- * uploaded, such as a map-editor file.
- *
- * @param path repository path
- */
-export function macroPath(path: string): string | null {
-  const folder = IMAGE_FOLDERS.find(({ dir }) => path.startsWith(dir));
-  return folder ? `${folder.macro}${path.slice(folder.dir.length)}` : null;
-}
-
-/**
- * The paths to offer, best first. A header argument offers header images
- * only; \includegraphics offers maps, then header images. Paths starting
+ * The paths to offer, best first, as the argument writes them. Paths starting
  * with what was typed come before paths merely containing it, ignoring case.
  * A path already typed out in full is not offered again.
  *
  * @param uploadedPaths repository paths of every upload
  */
 export function imageCompletions(uploadedPaths: Iterable<string>, context: CompletionContext): string[] {
-  const folders = context.kind === "header" ? ["assets/images/"] : IMAGE_FOLDERS.map(({ dir }) => dir);
+  const { folders, root } = SOURCES[context.kind];
+  const uploaded = [...uploadedPaths];
   const typed = context.typed.toLowerCase();
   const starting: string[] = [];
   const containing: string[] = [];
   for (const dir of folders) {
-    const candidates = [...uploadedPaths]
-      .filter((path) => path.startsWith(dir))
-      .map(macroPath)
-      .filter((candidate): candidate is string => candidate !== null)
-      .sort();
-    for (const candidate of candidates) {
+    for (const path of uploaded.filter((path) => path.startsWith(dir)).sort()) {
+      const candidate = path.slice(root.length);
       const lower = candidate.toLowerCase();
       if (lower === typed) continue;
       if (lower.startsWith(typed)) starting.push(candidate);

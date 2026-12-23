@@ -8,7 +8,7 @@ function snap(overrides: Partial<LocalSnapshot> = {}): LocalSnapshot {
 }
 
 function branch(overrides: Partial<ResumableDraft> = {}): ResumableDraft {
-  return { branch: "b", kind: "new", texPath: "a.tex", texSha: "B", assets: [], ...overrides };
+  return { branch: "b", kind: "new", sourcePath: "a.tex", sourceSha: "B", assets: [], ...overrides };
 }
 
 const states = (entries: ReturnType<typeof classifyEntries>) => entries.map((e) => [e.path, e.state]);
@@ -41,7 +41,7 @@ test("an edited copy on the branch's current text is unsaved", () => {
 });
 
 test("an edited copy whose branch moved is a conflict", () => {
-  const entries = classifyEntries([snap()], [branch({ texSha: "NEW" })], "complete");
+  const entries = classifyEntries([snap()], [branch({ sourceSha: "NEW" })], "complete");
   assert.deepEqual(states(entries), [["a.tex", "conflict"]]);
 });
 
@@ -105,7 +105,7 @@ test("entries sort newest first by the later of local and branch time, undated l
     snap({ path: "b-undated.tex" }),
     snap({ path: "a-undated.tex" }),
   ];
-  const remote = [branch({ branch: "x", texPath: "mid.tex", lastEdit: "2026-02-01T00:00:00Z" })];
+  const remote = [branch({ branch: "x", sourcePath: "mid.tex", lastEdit: "2026-02-01T00:00:00Z" })];
   assert.deepEqual(
     classifyEntries(local, remote, "complete").map((e) => e.path),
     ["new.tex", "mid.tex", "old.tex", "a-undated.tex", "b-undated.tex"],
@@ -117,7 +117,7 @@ test("a paired entry sorts by the later of its two times", () => {
     snap({ path: "p.tex", updatedAt: "2026-05-01T00:00:00Z" }),
     snap({ path: "q.tex", updatedAt: "2026-04-01T00:00:00Z" }),
   ];
-  const remote = [branch({ texPath: "q.tex", lastEdit: "2026-06-01T00:00:00Z" })];
+  const remote = [branch({ sourcePath: "q.tex", lastEdit: "2026-06-01T00:00:00Z" })];
   assert.deepEqual(
     classifyEntries(local, remote, "complete").map((e) => e.path),
     ["q.tex", "p.tex"],
@@ -125,7 +125,7 @@ test("a paired entry sorts by the later of its two times", () => {
 });
 
 test("two branches on one path: the newest pairs with the local copy, the other is synced alone", () => {
-  const older = branch({ branch: "older", lastEdit: "2026-01-01T00:00:00Z", texSha: "OLD" });
+  const older = branch({ branch: "older", lastEdit: "2026-01-01T00:00:00Z", sourceSha: "OLD" });
   const newer = branch({ branch: "newer", lastEdit: "2026-02-01T00:00:00Z" });
   const entries = classifyEntries([snap()], [older, newer], "complete");
   assert.equal(entries.length, 2);

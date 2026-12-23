@@ -1,0 +1,314 @@
+# German translations for PACKAGE package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-06-23 13:01+0000\n"
+"Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/clash-scenarios/force_of_will/de/>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13-dev\n"
+
+#. type: text
+#: clash/force_of_will.typ:4
+#, no-wrap
+msgid "Clash Scenario"
+msgstr "Konfliktmodus"
+
+#. type: text
+#: clash/force_of_will.typ:5
+#, no-wrap
+msgid "Force of Will"
+msgstr "Willenskraft"
+
+#. type: text
+#: clash/force_of_will.typ:10
+#, no-wrap
+msgid "*Author:* Shakajiub"
+msgstr "*Autor:* Shakajiub"
+
+#. type: text
+#: clash/force_of_will.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1237891632448278618\")[Archon Studios Discord]"
+msgstr "*Quelle:* #link(\"https://discord.com/channels/740870068178649108/1237891632448278618\")[Archon Studios Discord]"
+
+#. type: text
+#: clash/force_of_will.typ:14
+#, no-wrap
+msgid "_Wild Dragons are terrorizing the countryside. Farmers are unable to grow their crops in peace, caravans are scared to move their goods. You must strike at their core and defeat the beasts. If by nothing else, then by sheer force of will._"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:19
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Szenariolänge"
+
+#. type: text
+#: clash/force_of_will.typ:21
+#, no-wrap
+msgid "10 Rounds"
+msgstr "10 Runden"
+
+#. type: text
+#: clash/force_of_will.typ:23
+#, no-wrap
+msgid "Player Setup"
+msgstr "Spielvorbereitung"
+
+#. type: text
+#: clash/force_of_will.typ:25
+#, no-wrap
+msgid "*Player Count:* 2 or 3"
+msgstr "*Fraktionsanzahl:* 2 oder 3"
+
+#. type: text
+#: clash/force_of_will.typ:27
+#, no-wrap
+msgid "*Starting Resources:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Startressourcen:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/force_of_will.typ:29
+#, no-wrap
+msgid "*Starting Income:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Starteinkommen:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/force_of_will.typ:31
+#, fuzzy, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Starteinheiten:*"
+
+#. type: text
+#: clash/force_of_will.typ:32
+#, fuzzy, no-wrap
+msgid "2 × A \"Few\" of the cheapest :bronze: Units"
+msgstr "3 × :bronze:-Einheiten auf der ”Wenige”-Seite"
+
+#. type: text
+#: clash/force_of_will.typ:34
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Startgebäude:* :bronze:-Behausung"
+
+#. type: text
+#: clash/force_of_will.typ:36
+#, no-wrap
+msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile"
+msgstr "*Kartenteilvorrat:* Jede Fraktion erhält 1 zufälligtes Fernes (II--III) Gebiet"
+
+#. type: text
+#: clash/force_of_will.typ:38
+#, no-wrap
+msgid "Map Setup"
+msgstr "Vorbereitung der Abenteuerkarte"
+
+#. type: text
+#: clash/force_of_will.typ:40
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt:"
+
+#. type: text
+#: clash/force_of_will.typ:42
+#, no-wrap
+msgid "*For a 2-player Scenario:*"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:43
+#, no-wrap
+msgid "2 × Starting (I) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:44
+#, no-wrap
+msgid "2 × Near (IV--V) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:45
+#, no-wrap
+msgid "4 × Far (II--III) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:46 clash/force_of_will.typ:54
+#, no-wrap
+msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:50
+#, no-wrap
+msgid "*For a 3-player Scenario:*"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:51
+#, no-wrap
+msgid "3 × Starting (I) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:52
+#, no-wrap
+msgid "3 × Near (IV--V) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:53
+#, no-wrap
+msgid "6 × Far (II--III) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:56
+#, no-wrap
+msgid "Victory Conditions"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:58
+#, no-wrap
+msgid "To win the Scenario, a Hero must Flag the Dragon Utopia Field."
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:60
+#, fuzzy, no-wrap
+#| msgid "Defeat Conditions"
+msgid "Defeat Conditions"
+msgstr "Niederlage"
+
+#. type: text
+#: clash/force_of_will.typ:62
+#, no-wrap
+msgid "At the end of the 10th Round, if there is no winner, all players lose the Scenario."
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:64
+#, no-wrap
+msgid "Timed Events"
+msgstr "Besondere Ereignisse"
+
+#. type: text
+#: clash/force_of_will.typ:66
+#, no-wrap
+msgid "*4th and 8th Rounds:*"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:67
+#, no-wrap
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:69
+#, no-wrap
+msgid "*5th and 9th Rounds (2-player Scenario only):*"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:70
+#, no-wrap
+msgid "The second player gains 1~:movement:."
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:72
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Zusätzliche Regeln"
+
+#. type: text
+#: clash/force_of_will.typ:74
+#, no-wrap
+msgid "During this Scenario:"
+msgstr "Während dieses Szenarios:"
+
+#. type: text
+#: clash/force_of_will.typ:75
+#, no-wrap
+msgid "When a player Visits an Obelisk, they roll 2~:treasure: and choose one to resolve."
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:76
+#, no-wrap
+msgid "A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia Field."
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:80
+#, no-wrap
+msgid "When a Hero moves to the Dragon Utopia Field, they must fight, depending on chosen difficulty, the following number of Neutral Units:"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:81
+#, no-wrap
+msgid "*Easy:* 1 × :azure:, 2 × :silver:, 1 × :bronze:"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:82
+#, no-wrap
+msgid "*Normal:* 1 × :azure:, 1 × :golden:, 2 × :silver:"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:83
+#, no-wrap
+msgid "*Hard:* 1 × :azure:, 3 × :golden:"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:84
+#, no-wrap
+msgid "*Impossible:* 2 × :azure:, 2 × :golden:"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:85
+#, no-wrap
+msgid "Follow these steps when Combat begins against Neutral Units at the Dragon Utopia:"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:86
+#, no-wrap
+msgid "Place up to 4 of your Unit Cards freely onto the center row of the Combat Board."
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:87
+#, no-wrap
+msgid "The enemy player controlling the Neutral Units places each Neutral Unit in each of the 4 corners of the Combat Board."
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:90
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr ""
+
+#. type: text
+#: clash/force_of_will.typ:94
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr ""

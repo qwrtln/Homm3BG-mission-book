@@ -1,0 +1,193 @@
+# Polish translations for Homm package
+# Copyright (C) 2024 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2024.
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"PO-Revision-Date: 2024-10-29 15:06+0000\n"
+"Last-Translator: krazanas <krazi321@gmail.com>\n"
+"Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/sections/what_to_play/pl/>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.8.2-dev\n"
+
+#. type: text
+#: sections/introduction.typ:3
+#, no-wrap
+msgid "Introduction"
+msgstr "Wprowadzenie"
+
+#. type: text
+#: sections/introduction.typ:6
+#, no-wrap
+msgid "This booklet is a labor of love made for players, by players. We decided to gather some of the awesome Scenarios the community has created, and put them in a single place. Whether you're playing solo or with friends, cooperatively or competitively, we've got you covered. Keep reading to learn how to make the most out of your game, or jump straight into a Scenario of your choice."
+msgstr "Niniejsza księga jest tworzona przez graczy, dla graczy. Postanowiliśmy zebrać w~jednym miejscu najlepsze Scenariusze stworzone przez społeczność. Niezależnie od tego, czy grasz solo, ze znajomymi, kooperacyjnie czy rywalizacyjnie, znajdziesz tu coś dla siebie. Zapoznaj się ze wskazówkami poniżej lub przejdź od razu do wybranego Scenariusza."
+
+#. type: text
+#: sections/introduction.typ:11
+#, no-wrap
+msgid "Play Time"
+msgstr "Czas Gry"
+
+#. type: text
+#: sections/introduction.typ:13
+#, no-wrap
+msgid "You can estimate your *minimal* play time using the following formula:"
+msgstr "Możesz oszacować swój *minimalny* czas gry, korzystając z~następującego wzoru:"
+
+#. type: text
+#: sections/introduction.typ:15
+#, no-wrap
+msgid "Play Time = *_P_×_R_×5* [min]"
+msgstr "Czas Gry = *_G_×_R_×5* [min]"
+
+#. type: text
+#: sections/introduction.typ:17
+#, no-wrap
+msgid "Where:"
+msgstr "Gdzie:"
+
+#. type: text
+#: sections/introduction.typ:19
+#, no-wrap
+msgid "*P* -- number of players"
+msgstr "*G* -- liczba graczy"
+
+#. type: text
+#: sections/introduction.typ:21
+#, no-wrap
+msgid "*R* -- number of Rounds"
+msgstr "*R* -- liczba Rund"
+
+#. type: text
+#: sections/introduction.typ:23
+#, no-wrap
+msgid "For example, if you're playing a 3-player Scenario consisting of 12 Rounds, you can easily calculate that 3 × 12 × 5 = 180. Your expected minimal play time would be around 3 hours. One hour per player for 12 Rounds (roughly 5 min for every turn) is possible with competent players."
+msgstr "Dla przykładu, jeśli grasz w~Scenariusz dla trzech graczy składający się z~12 Rund, możesz łatwo obliczyć, że 3 × 12 × 5 = 180. Twój przewidywany minimalny czas gry wyniesie około trzech godzin. Godzina na gracza przy 12 Rundach (około 5 minut na turę) jest osiągalna, jeśli gracze dobrze znają grę."
+
+#. type: text
+#: sections/introduction.typ:27
+#, no-wrap
+msgid "To calculate the *upper bound* of your play time (more realistic if there are people playing for the first time), simply double the result. In this case, that would be 6 hours."
+msgstr "Aby obliczyć *górną granicę* czasu gry (bardziej realistyczną, jeśli ktoś gra po raz pierwszy), po prostu pomnóż wynik razy dwa. W~tym przypadku będzie to 6 godzin."
+
+#. type: text
+#: sections/introduction.typ:30
+#, no-wrap
+msgid "Cooperative Mode"
+msgstr "Tryb Kooperacyjny"
+
+#. type: text
+#: sections/introduction.typ:32
+#, no-wrap
+msgid "In our experience, this is the best mode to enjoy with friends on the tabletop. It makes for a relaxed game, where you strategize together how to achieve the victory conditions. Every cooperative Scenario in this book brings its own unique mechanics to the game."
+msgstr "Z~naszego doświadczenia wynika, że to najlepszy tryb do wspólnej gry ze znajomymi przy stole. To spokojne rozgrywki, w~których wspólnie planujecie, jak spełnić warunki zwycięstwa. Każdy kooperacyjny Scenariusz w~tej księdze wnosi do gry własne, unikalne mechaniki."
+
+#. type: text
+#: sections/introduction.typ:38
+#, no-wrap
+msgid "If you're new to the game and want to try *learning the rules*, start with a gentle treasure hunt in #link(<emerald-island>)[Emerald Island]. In #link(<close-to-enemies>)[Close to Enemies], enemy Settlements regularly besiege every player's Town, and you must conquer all of them before time runs out. In the two-player #link(<sentinels>)[Sentinels], enemy armies spawn on random Obelisks and move each Round, destroying every Field they pass through. In #link(<stand-united>)[Stand United], players build a shared army that everyone can use in Combat, and each player must defeat the Dragon Utopia. In #link(<wandering-dragons>)[Wandering Dragons], an army of dragons moves erratically on the map, and you must defeat it. In #link(<the-ambushed-accord>)[The Ambushed Accord], players take turns fighting increasingly strong ambushes, pool Resources to reveal the Center Map Tile, and each must defeat its Level VII Neutral Army. In #link(<titans-stronghold>)[Titans' Stronghold], for *up to 6 players*, you flag every Level VII Field to unlock a Titans' fortress, then defeat its garrison in an epic final battle over several attacks."
+msgstr "Jeśli dopiero poznajesz grę i~chcesz *nauczyć się zasad*, zacznij od poszukiwania skarbów na #link(<emerald-island>)[Wyspie Szmaragdów]. W~Scenariuszu #link(<close-to-enemies>)[Wrogowie u~bram] wrogie Osady oblegają Miasta graczy, a~wy musicie zdobyć je wszystkie na czas. W~#link(<sentinels>)[Strażnikach] wrogie armie pojawiają się na losowych Obeliskach i~co Rundę się przemieszczają, niszcząc Pola na swojej drodze. W~Scenariuszu #link(<stand-united>)[Stańcie Zjednoczeni] gracze budują wspólną armię, a~każdy musi zwyciężyć w~Smoczej Utopii. W~#link(<wandering-dragons>)[Wędrownych Smokach] musicie pokonać armię smoków krążącą chaotycznie po mapie. W~#link(<the-ambushed-accord>)[Zdradzieckim Pakcie] gracze odpierają coraz silniejsze zasadzki, łączą Zasoby, by odkryć Centralny Kafelek Mapy, a~każdy z~nich musi pokonać jego Neutralną Armię VII Poziomu. W~#link(<titans-stronghold>)[Twierdzy Tytanów] dla *do 6 graczy* oflagowujecie Pola VII Poziomu, aby odblokować warownię Tytanów, a~następnie pokonujecie jej armię w~epickiej, finałowej bitwie rozłożonej na kilka fal."
+
+#. type: text
+#: sections/introduction.typ:46
+#, no-wrap
+msgid "Clash Mode"
+msgstr "Tryb Starcia"
+
+#. type: text
+#: sections/introduction.typ:48
+#, no-wrap
+msgid "This mode is truly competitive and unforgiving. In this mode, games tend to get lengthy, especially on the tabletop. Don't start them too late, unless you're prepared to play all night, or you can spare more than one day. Luck can decide a competitive game, so check out the custom rules in #link(<competitive-play>)[Competitive Play] at the end of this book. They reduce randomness and keep the game fair."
+msgstr "Ten tryb to prawdziwa rywalizacja, która nie wybacza błędów. Rozgrywki bywają długie, zwłaszcza przy stole (w~przeciwieństwie do symulatora). Nie zaczynajcie ich zbyt późno, chyba że jesteście gotowi grać całą noc lub możecie poświęcić na grę więcej niż jeden dzień. O~wyniku rozgrywki może przesądzić szczęście, dlatego zapoznajcie się z~niestandardowymi zasadami w~rozdziale #link(<competitive-play>)[Gra Rywalizacyjna] na końcu tej księgi. Ograniczają one losowość i~dbają o~uczciwość rozgrywki."
+
+#. type: text
+#: sections/introduction.typ:54
+#, no-wrap
+msgid "In the 2- or 4-player #link(<bloody-grail>)[Bloody Grail], Obelisks offer you a boon or a bloody sacrifice, and you must bring the Grail to your Faction Town. In the king of the hill #link(<trial-by-combat>)[Trial by Combat], for 2--4 players, the first flag on the hill starts a countdown of two Rounds, and the player who controls the hill at its end wins. In #link(<astral-run>)[Astral Run], for 2--6 players, Obelisks open Astral Gates across the map, and you win by flagging all 6 Obelisks or by scoring the most Victory Points. In the two-player #link(<chain-link>)[Chain Link], a Level V Main Hero gives all your Heroes extra Movement Points, and you must capture the enemy Town before the game ends in a draw. In #link(<force-of-will>)[Force of Will], for 2 or 3 players, you race to flag the Dragon Utopia, where Neutral Units attack your army from all four corners of the Combat Board. #link(<the-fractured-kingdoms>)[The Fractured Kingdoms] offers a balanced map for 5 players, where the borders between Starting Tiles fall in the 4th Round, one-way monoliths connect the map, and you must score the most Victory Points. In #link(<arcane-artillery>)[Arcane Artillery], for 2--6 players free-for-all or in teams, your Obelisks give you Arcane Spikes, which you can spend to disrupt even your opponents' Combats, and the first player to flag the Dragon Utopia wins."
+msgstr "W~#link(<bloody-grail>)[Krwawym Graalu] dla 2 lub 4 graczy Obeliski oferują ci dar lub krwawą ofiarę, a~ty musisz przynieść Graala do Miasta swojej Frakcji. W~Scenariuszu typu Król wzgórza #link(<trial-by-combat>)[Próba Walki] dla 2--4 graczy pierwsza flaga na wzgórzu rozpoczyna odliczanie dwóch Rund, a~wygrywa gracz, który kontroluje wzgórze po jego zakończeniu. W~#link(<astral-run>)[Astralnym Biegu] dla 2--6 graczy Obeliski otwierają Wrota Astralne na całej mapie, a~ty wygrywasz, oflagowując wszystkie 6 Obelisków lub zdobywając najwięcej Punktów Zwycięstwa. W~dwuosobowym #link(<chain-link>)[Ogniwie] Bohater Główny na V Poziomie daje wszystkim twoim Bohaterom dodatkowe Punkty Ruchu, a~ty musisz zdobyć Miasto przeciwnika, zanim gra zakończy się remisem. W~#link(<force-of-will>)[Sile Woli] dla 2 lub 3 graczy ścigacie się, aby oflagować Smoczą Utopię, gdzie Jednostki Neutralne atakują twoją armię ze wszystkich czterech rogów Planszy Walki. #link(<the-fractured-kingdoms>)[Rozbite Królestwa] oferują zbalansowaną mapę dla 5 graczy, na której granice między Kafelkami Początkowymi znikają w~4. Rundzie, jednokierunkowe monolity łączą mapę, a~ty musisz zdobyć najwięcej Punktów Zwycięstwa. W~#link(<arcane-artillery>)[Mistycznej Artylerii] dla 2--6 graczy, każdy na każdego lub drużynowo, twoje Obeliski dają ci Mistyczne Pociski, którymi możesz zakłócić Walki przeciwników, a~wygrywa pierwszy gracz, który oflaguje Smoczą Utopię."
+
+#. type: text
+#: sections/introduction.typ:62
+#, no-wrap
+msgid "Can't decide on a specific Scenario? The #link(<random-scenario>)[Random Scenario generator] gives you plenty of options to build your own Clash on the fly."
+msgstr "Nie możesz zdecydować się na konkretny Scenariusz? #link(<random-scenario>)[Generator Losowego Scenariusza] daje mnóstwo możliwości, by na bieżąco stworzyć własne Starcie."
+
+#. type: text
+#: sections/introduction.typ:64
+#, no-wrap
+msgid "Campaign"
+msgstr "Kampania"
+
+#. type: text
+#: sections/introduction.typ:66
+#, no-wrap
+msgid "This is the only mode with zero downtime. The game flows very smoothly. The downside is that you can enjoy it only by yourself, or maybe with your kids."
+msgstr "To jedyny tryb, w~którym nie czekasz na swoją turę. Rozgrywka toczy się bardzo płynnie. Minusem jest to, że możesz się nim cieszyć tylko samodzielnie, ewentualnie ze swoimi dziećmi."
+
+#. type: text
+#: sections/introduction.typ:70
+#, no-wrap
+msgid "If you enjoy a well-written story, follow Catherine Ironfist across the 3-Scenario Castle Campaign #link(<castle-greek-gift>)[The Queen's Gambit] which blends well with the game lore, or fight through the 3-Scenario Inferno Campaign #link(<inferno-devilish-plan>)[Dungeons and Devils], which predates the official one (the Inferno expansion was released without its own campaign)."
+msgstr "Jeśli lubisz dobrze napisane historie, pokieruj Katarzyną Ironfist w~3-Scenariuszowej Kampanii Zamku #link(<castle-greek-gift>)[Gambit Królowej], która dobrze wpisuje się w~fabułę gry, lub przejdź 3-Scenariuszową Kampanię Inferna #link(<inferno-devilish-plan>)[Podziemia i~Diabły], powstałą przed oficjalną (dodatek Inferno ukazał się bez własnej kampanii)."
+
+#. type: text
+#: sections/introduction.typ:72
+#, no-wrap
+msgid "More Scenarios"
+msgstr "Więcej Scenariuszy"
+
+#. type: text
+#: sections/introduction.typ:74
+#, no-wrap
+msgid "Check out the #link(\"https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/drafts/drafts.pdf\")[Draft Scenarios] booklet. It collects new Scenarios that wait for playtests before they graduate into this book. Play them and share your feedback to help them get here."
+msgstr "Zajrzyj do książeczki #link(\"https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/drafts/drafts.pdf\")[Draft Scenarios] (w~języku angielskim). Zawiera ona nowe Scenariusze, które czekają na testy, zanim trafią do tej księgi. Zagraj w~nie i~podziel się opinią, aby pomóc autorom."
+
+#. type: text
+#: sections/introduction.typ:80
+#, no-wrap
+msgid "General Recommendations"
+msgstr "Ogólne Zalecenia"
+
+#. type: text
+#: sections/introduction.typ:82
+#, no-wrap
+msgid "The following are not custom rules, but rather recommendations to help you get the most out of your game:"
+msgstr "Poniższe zalecenia nie są zasadami, lecz mają na celu maksymalne wykorzystanie potencjału gry:"
+
+#. type: text
+#: sections/introduction.typ:83
+#, no-wrap
+msgid "When deciding which building to construct in your Town, especially in the early game, it is _usually_ best to prioritize Units over the City Hall, Citadel, Mage Guild, or other Faction-specific buildings."
+msgstr "Decydując, który budynek wybudować w~swoim Mieście, szczególnie na początku gry, _zazwyczaj_ najlepiej jest wybierać Jednostki ponad Ratusz, Cytadelę, Gildię Magów lub inne budynki."
+
+#. type: text
+#: sections/introduction.typ:84
+#, no-wrap
+msgid "If you're unsure which Spell, Artifact, or Ability to choose, prioritize those that help you cycle through your Deck. This includes any Cards that allow you to draw Cards or retrieve Cards from your Discard Pile."
+msgstr "Jeśli nie jesteś pewien, które Zaklęcie, Artefakt lub Zdolność wybrać, celuj w~te, które pomagają szybciej przechodzić przez Talię. Obejmuje to Karty, które pozwalają ci dobierać Karty lub odzyskiwać Karty ze Stosu Kart Odrzuconych."
+
+#. type: text
+#: sections/introduction.typ:86
+#, no-wrap
+msgid "As Movement Points :movement_token_green: are the most precious resources in the game, try to avoid using your Main Hero's MPs for Actions that your Secondary Hero can handle, such as flipping the Map Tiles, visiting Water Wheels, and so on."
+msgstr "Ponieważ Punkty Ruchu :movement_token_green: są najcenniejszym zasobem w~grze, staraj się unikać zużywania PR Bohatera Głównego na akcje, które może wykonać Bohater Pomocniczy, takie jak odkrywanie Kafelków Mapy, odwiedzanie Młynów Wodnych i~tym podobne."
+
+#. type: text
+#: sections/introduction.typ:87
+#, no-wrap
+msgid "Economy Cards (especially those granting :gold: and :valuables:) are some of the most powerful Cards in the game."
+msgstr "Karty Ekonomii (zwłaszcza te dające :gold: i~:valuables:) należą do najsilniejszych Kart w~grze."
+
+#. type: text
+#: sections/introduction.typ:88
+#, no-wrap
+msgid "More often than not, it's not worth holding onto a Card for too long. It's better to cycle through your Deck quickly rather than keep that special Card for multiple Rounds for the best occasion."
+msgstr "Na ogół nie opłaca się zbyt długo trzymać Karty na ręce. Lepiej szybko przechodzić przez Talię, niż przez wiele Rund trzymać specjalną Kartę w~oczekiwaniu na najlepszą okazję."

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-po4a po4a.cfg
+tools/translate.sh --no-translations || exit 1
 git add translations
 git commit -m "po4a"
 git log -1 @

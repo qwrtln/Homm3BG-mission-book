@@ -1,0 +1,517 @@
+# Polish translations for Homm package
+# Copyright (C) 2024 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2024.
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-01-22 14:01+0000\n"
+"Last-Translator: Damian Sobkowiak <sopek1996@gmail.com>\n"
+"Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/campaigns/castle_two_knights_defense/pl/>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.10-dev\n"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:4
+#, no-wrap
+msgid "Castle Campaign − The Queen's Gambit"
+msgstr "Kampania Zamku − Gambit Królowej"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:5
+#, no-wrap
+msgid "3\\. Two Knights Defense"
+msgstr "3\\. Obrona Dwóch Skoczków"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:10
+#, no-wrap
+msgid "*Author:* Tyson Heckert"
+msgstr "*Autor:* Tyson Heckert"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://travelledtales.com\")[travelledtales.com]"
+msgstr "*Źródło:* #link(\"https://travelledtales.com\")[travelledtales.com]"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:14
+#, no-wrap
+msgid "_With Vhidhax's stronghold in her grasp, Catherine needs to discover and halt the necromancer's next move._"
+msgstr "_Mając twierdzę Vhidhaxa w swoim posiadaniu, Katarzyna musi odkryć i powstrzymać następny ruch nekromanty._"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:16
+#, no-wrap
+msgid "Scenario length"
+msgstr "Długość Scenariusza"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:18
+#, no-wrap
+msgid "This Scenario plays out over 8 Rounds."
+msgstr "Ten Scenariusz rozgrywany jest w 8 Rundach."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:20
+#, no-wrap
+msgid "Player setup"
+msgstr "Przygotowanie Graczy"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:22
+#, no-wrap
+msgid "*Faction:* Castle"
+msgstr "*Frakcja:* Zamek"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:24
+#, no-wrap
+msgid "*Faction Hero:* The same Hero you played in Scenario 2"
+msgstr "*Bohater Frakcji:* Ten sam, którym grałeś w poprzednim Scenariuszu"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:26
+#, no-wrap
+msgid "*Starting Resources:* The resources you ended Scenario 2 with, plus 10~:gold:"
+msgstr "*Zasoby Początkowe:* Te, z którymi zakończyłeś poprzedni Scenariusz plus 10~:gold:"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:28
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr "*Początkowy Przychód:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:30
+#, no-wrap
+msgid "*Starting Units:* The army you ended Scenario 2 with"
+msgstr "*Jednostki Początkowe:* Armia, z którą zakończyłeś poprzedni Scenariusz"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:32
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling, :silver: Dwelling, Citadel"
+msgstr "*Budynki Początkowe:* :bronze: Siedlisko, :silver: Siedlisko, Cytadela"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:34
+#, no-wrap
+msgid "*Bonus:* Begin the Scenario at Hero Level 3, but do not take new Ability Cards."
+msgstr "*Bonus:* Rozpocznij z Bohaterem na Poziomie 3, ale nie dobieraj nowych Kart Zdolności."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:36
+#, no-wrap
+msgid "AI Hero setup"
+msgstr "Przygotowanie AI"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:38
+#, no-wrap
+msgid "*Faction:* Necropolis"
+msgstr "*Frakcja:* Nekropolia"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:40
+#, no-wrap
+msgid "*Enemy Army:* A \"Pack\" of Skeletons, a \"Pack\" of Zombies, a \"Pack\" of Liches, a \"Pack\" of Dread Knights"
+msgstr "*Armia Wroga:* „Grupa” Szkieletów, „Grupa” Zombie, „Grupa” Liczy, „Grupa” Rycerzy Grozy"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:42
+#, no-wrap
+msgid "*Enemy Deck:* 3 × Might Cards, 3 × Magic Cards, 1 × Skill Card"
+msgstr "*Talia Wroga:* 3 × Karty Mocy, 3 × Karty Magii, 1 × Karta Umiejętności"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:44
+#, no-wrap
+msgid "*Enemy Spells:* 2 × Lightning Bolt, 1 × Curse"
+msgstr "*Zaklęcia Wroga:* 2 × Błyskawica, 1 × Klątwa"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:46
+#, no-wrap
+msgid "*Enemy Skills:* Cloak of the Undead King IV and VI, the enemy will play whichever it can"
+msgstr "*Umiejętności Wroga:* Płaszcz Króla Nieumarłych IV i VI, wróg zagra tę, którą może"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:48
+#, no-wrap
+msgid "Map setup"
+msgstr "Przygotowanie Mapy"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:50
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Ułóż poniższe Kafelki Mapy zgodnie z układem pokazanym na mapie Scenariusza:"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:52
+#, no-wrap
+msgid "*1 × Starting (I) Map Tile*"
+msgstr "*1 × Początkowy (I) Kafelek Mapy*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:53
+#, no-wrap
+msgid "1 × Necropolis (S1)"
+msgstr "1 × Nekropolia (S1)"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:55
+#, no-wrap
+msgid "*2 × Far (II--III) Map Tile*"
+msgstr "*2 × Daleki (II--III) Kafelek Mapy*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:56
+#, no-wrap
+msgid "2 × random Tiles from Necropolis or Dungeon (F1, F2, F4, F5, F7, F8)"
+msgstr "2 × losowe Kafelki Nekropolii lub Lochu (F1, F2, F4, F5, F7, F8)"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:58
+#, no-wrap
+msgid "*4 × Near (IV--V) Map Tile*"
+msgstr "*4 × Bliski (IV--V) Kafelek Mapy*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:59
+#, no-wrap
+msgid "2 × Necropolis (N1, N4)"
+msgstr "2 × Nekropolia (N1, N4)"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:60
+#, no-wrap
+msgid "2 × Dungeon (N2, N5)"
+msgstr "2 × Lochy (N2, N5)"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:62
+#, no-wrap
+msgid "*1 × Center (VI--VII) Map Tile*"
+msgstr "*1 × Centralny (VI--VII) Kafelek Mapy*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:63
+#, no-wrap
+msgid "1 × Dragon Utopia Tile (C1)"
+msgstr "1 × Kafelek ze Smoczą Utopią (C1)"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:65
+#, no-wrap
+msgid "Heroes placement"
+msgstr "Ustawienie Bohaterów"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:67
+#, no-wrap
+msgid "Place your Castle Hero on the center Field of the Necropolis start Tile S1."
+msgstr "Umieść swojego Bohatera na środkowym polu Początkowego Kafelka Mapy Nekropolii S1."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:69
+#, no-wrap
+msgid "Place a Necropolis Hero on the bottom left Field of the leftmost Far Tile. Reveal the Tile when the game begins."
+msgstr "Umieść Bohatera Nekropolii na dolnym lewym Polu najbardziej wysuniętego na lewo Dalekiego Kafelka. Odkryj Kafelek na początku gry."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:72
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Warunki Zwycięstwa"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:74
+#, no-wrap
+msgid "Defeat the enemy army"
+msgstr "Pokonaj wrogą armię"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:76
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Warunki Przegranej"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:78
+#, no-wrap
+msgid "You lose one combat encounter"
+msgstr "Przegrywasz jakąkolwiek walkę"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:79
+#, no-wrap
+msgid "You run out of time at the end of the 8th Round"
+msgstr "Kończy się czas na końcu 8. Rundy"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:85
+#, no-wrap
+msgid "Timed Events"
+msgstr "Wydarzenia Czasowe"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:87
+#, no-wrap
+msgid "*1st Round:*"
+msgstr "*Runda 1.:*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:88
+#, no-wrap
+msgid "Read \"The Race\" section"
+msgstr "Przeczytaj fragment „Wyścig”"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:90
+#, no-wrap
+msgid "*When you complete the Scenario:*"
+msgstr "*Kiedy ukończysz Scenariusz:*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:91
+#, no-wrap
+msgid "Read \"Checkmate\" section"
+msgstr "Przeczytaj fragment „Szach-mat”"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:93
+#, no-wrap
+msgid "Additional rules"
+msgstr "Dodatkowe Zasady"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:95
+#, no-wrap
+msgid "During this Castle campaign Scenario, the following rules apply:"
+msgstr "W trakcie tego Scenariusza kampanii Zamku obowiązują następujące zasady:"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:96
+#, no-wrap
+msgid "The Glory of Erathia building is unavailable."
+msgstr "Budynek Chwała Erathii jest niedostępny."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:99
+#, no-wrap
+msgid "Each time you visit a Trading Post, draw the top Cards from the :bronze: bronze, :silver: silver, and :golden: golden neutral enemy Decks. You may recruit any, or all of them by paying their cost. Shuffle any un-hired ones back into their Decks."
+msgstr "Za każdym razem, gdy odwiedzasz Punkt Handlowy, dobierz po dwie wierzchnie Karty z talii Neutralnych Jednostek :bronze: brązowych, :silver: srebrnych i :golden: złotych. Możesz zrekrutować dowolne liczbę z nich, płacąc ich koszt. Potasuj wszystkie niezatrudnione jednostki z powrotem do ich Talii."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:102
+#, no-wrap
+msgid "After defeating the neutral army at the Dragon Utopia, add a random dragon from the :azure: Azure neutral Deck to your army."
+msgstr "Po pokonaniu neutralnej armii w Smoczej Utopii, dodaj losowego smoka z neutralnej Talii :azure: do swojej armii."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:103
+#, no-wrap
+msgid "The enemy army follows the normal AI movement rules, stopping to capture Settlements and Mines, with its ultimate goal to reach the Dragon Utopia."
+msgstr "Wroga armia porusza się zgodnie z normalnymi zasadami ruchu AI, zatrzymując się, by przejąć Osady i Kopalnie, a jej ostatecznym celem jest dotarcie do Smoczej Utopii."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:104
+#, no-wrap
+msgid "If the enemy army reaches the Dragon Utopia before you do, flip the \"Pack\" side of Dread Knights to \"Few\" and add a \"Pack\" of Ghost Dragons."
+msgstr "Jeśli wroga armia dotrze do Smoczej Utopii przed tobą, odwróć „Grupę” Rycerzy Grozy na stronę „Garstki” i dodaj „Grupę” Upiornych Smoków."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:112
+#, no-wrap
+msgid "The story"
+msgstr "Opowieść"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:114
+#, no-wrap
+msgid "*The Race*"
+msgstr "*Wyścig*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:116
+#, no-wrap
+msgid "Stacks of dry, cracked parchment sat next to dusty tomes on a table's blackened, rough-cut stone slab. Catherine slumped over the numerous texts stashed throughout the necromancer's chambers while her eyes frantically scanned the pages. She was searching for any clue to her enemy's plans."
+msgstr "Stosy suchego, popękanego pergaminu leżały obok zakurzonych woluminów na sczerniałej, grubo ciosanej kamiennej płycie stołu. Katarzyna pochylała się nad licznymi tekstami ukrytymi w komnatach nekromanty, podczas gdy jej oczy gorączkowo przeglądały strony. Szukała jakiejkolwiek wskazówki dotyczącej planów swojego wroga."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:120
+#, no-wrap
+msgid "After fruitless hours, she huffed and sent a moldering volume crashing through a stack of paper as exhaustion threatened to overcome her. She was about to spin and leave the room when the corner of her eye caught a particular scribbling, revealed by her destructive act. An ornate diagram, hastily scribbled, depicted what Catherine supposed might be some kind of necromantic summoning ritual. Pulling the frail parchment closer, while most of it didn't make sense to her, it didn't take a mage to know what the dark drawings detailed. They were the ritual instructions for raising Ghost Dragons from dead dragons."
+msgstr "Po bezowocnych godzinach prychnęła i cisnęła butwiejący tom w stos papierów, gdy prawie zmogło ją wyczerpanie. Miała właśnie opuścić pomieszczenie, gdy kątem oka dostrzegła szczególny bazgroł, ujawniony przez jej destrukcyjny czyn. Ozdobny diagram, pośpiesznie naszkicowany, przedstawiał coś, co -- Katarzyna przypuszczała -- mogło być rodzajem nekromantycznego rytuału przyzwania. Przyciągnęła kruchy pergamin bliżej. Choć większość treści nie miała dla niej sensu, nie trzeba było być magiem, by zrozumieć, co przedstawiały mroczne rysunki. Były to instrukcje rytuału ożywiania Upiornych Smoków z martwych smoków."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:126
+#, no-wrap
+msgid "Then it dawned on her. Old tales told of an ancient Dragon Utopia in the badlands. Vhidhax must be attempting to overtake the majestic creatures and use them against her in a last-ditch effort. She frowned at the thought of her weakened enemy being able to defeat the dragons. But if he did… If she missed something, he would have newfound strength enough to overpower her battered forces. She clenched her fist, crushing the frail paper to dust before rushing to the doorway to gather who she could."
+msgstr "Wtedy ją olśniło. Stare legendy mówiły o pradawnej Smoczej Utopii na pustkowiach. Vhidhax zapewne usiłuje pokonać majestatyczne stworzenia i użyć ich przeciwko niej w desperackim akcie. Zmarszczyła brwi na myśl o tym, że jej osłabiony wróg miałby pokonać smoki. Ale jeśli mu się uda… Jeśli coś przeoczła, wróg odzyska dość sił, by pokonać jej nadwątlone wojska. Zacisnęła pięść, miażdżąc kruchy papier w proch, po czym pobiegła do drzwi, by zebrać kogo się da."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:133
+#, no-wrap
+msgid "To her surprise, the necropolis' courtyard was abuzz with energy. She placed her hands on the overlook's railing and peered over the edge to spy a host of knights in the color and flair of various baronies."
+msgstr "Ku jej zaskoczeniu dziedziniec nekropolii tętnił życiem. Oparła dłonie na poręczy punktu obserwacyjnego i wyjrzała za krawędź, dostrzegając zastęp rycerzy w barwach i strojach różnych baronii."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:136
+#, no-wrap
+msgid "Rion came rushing up to her a moment later, intent on delivering news of their new guests. \"Queen Catherine!\" he said excitedly. \"Lordships around Steadwick heard of the tragedy and have sent their champions to aid us. The knights spent days tracking and catching up to us, and they mean to join us and see the campaign through.\""
+msgstr "Chwilę później Rion podbiegł do niej, chcąc przekazać wieści o nowych gościach. \\ #dialogue -- Królowo Katarzyno! -- zawołał podekscytowany -- Lordowie z okolic Steadwick dowiedzieli się o tragedii i przysłali nam swoich czempionów na pomoc. Rycerze spędzili dni tropiąc i próbując nas dogonić, by do nas dołączyć i towarzyszyć do końca kampanii."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:141
+#, no-wrap
+msgid "Catherine smiled wide. \"Then tell them to get ready; the race is on.\""
+msgstr "Katarzyna uśmiechnęła się szeroko. \\ #dialogue -- W takim razie powiedz im, żeby się przygotowali; wyścig się zaczyna."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:144
+#, no-wrap
+msgid "Add a \"Few\" Champions to your army."
+msgstr "Dodaj „Garstkę” Czempionów do swojej armii."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:146
+#, no-wrap
+msgid "*Checkmate*"
+msgstr "*Szach-mat*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:148
+#, no-wrap
+msgid "The broken remains of Vhidhax looked no grander than any of his many minions. Necromantic energy had stripped the flesh from him long ago; without that power, his presence and ill-willed malevolence were gone as well."
+msgstr "Połamane szczątki Vhidhaxa nie wyglądały bardziej okazale niż jakiekolwiek należące do jego wielu sług. Energia nekrotyczna pozbawiła go ciała już dawno temu; bez tej mocy zniknęła też jego złowroga obecność i nikczemność."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:151
+#, no-wrap
+msgid "Catherine wiped blood, sweat, and dirt from her face. Rion had been right; the necromancer was not her father, but perhaps his slaying would ease the sting of her family discord and the sting of betrayal, at least a little."
+msgstr "Katarzyna otarła z twarzy krew, pot i brud. Rion miał rację; nekromanta nie był jej ojcem, ale być może jego zabicie złagodzi nieco ból rodzinnego rozłamu i choć trochę zdradę."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:154
+#, no-wrap
+msgid "Rion approached, and Catherine turned before embracing him in a rare moment of emotion. The last time he'd seen his queen like this was when they were in Steadwick together, and he looked a little embarrassed as he was lost for words. The two studied each other momentarily, silently checking on each other. Rion thought she looked much older and weathered from the ordeal, but he was happy to see a twinkle in his queen's eyes again."
+msgstr "Rion podszedł do Katarzyny, a ta odwróciła się, by uściskać go w rzadkim momencie wzruszenia. Ostatni raz widział swoją królową w takim stanie, gdy byli razem w Steadwick. Wyglądał na nieco zakłopotanego, nie mogąc znaleźć słów. Przez chwilę przyglądali się sobie nawzajem, w~milczeniu oceniając swój stan. Rion pomyślał, że wyglądała na znacznie starszą i bardziej zmęczoną po takiej gehennie, ale cieszył się, widząc znów błysk w oczach swej królowej."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:159
+#, no-wrap
+msgid "Her duty fulfilled and her seat secure, Catherine would see Steadwick rebuilt with Erathia just a little safer… for now."
+msgstr "Wypełniwszy obowiązek i zabezpieczywszy tron, Katarzyna dopilnuje, by Steadwick zostało odbudowane, a Erathia stała się nieco bezpieczniejsza… przynajmniej na razie."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:160
+#, no-wrap
+msgid "If neither you or the enemy reached the Dragon Utopia, read \"A Queen's Right\""
+msgstr "Jeśli ani ty, ani wróg nie dotarliście do Smoczej Utopii, przeczytaj „Prawo Królowej”"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:161
+#, no-wrap
+msgid "If the enemy army reached the Dragon Utopia before being defeated, read \"A Queen's Lament\""
+msgstr "Jeśli wroga armia dotarła do Smoczej Utopii przed tobą, przeczytaj „Lament Królowej”"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:162
+#, no-wrap
+msgid "If you reached the Dragon Utopia and defeated the dragons within before defeating the enemy, read \"A Queen's Fury\""
+msgstr "Jeśli dotarłeś do Smoczej Utopii i pokonałeś smoki przed pokonaniem wroga, przeczytaj „Gniew Królowej”"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:164
+#, no-wrap
+msgid "*A Queen's Fury*"
+msgstr "*Gniew królowej*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:166
+#, no-wrap
+msgid "Catherine's hard eyes scanned the badlands from a window high on the Dragon Utopia. While coming to blows with the famed dragon guardians was regrettable, she'd brought even them to heel, and the palace was hers. No one would challenge her reign, not with the badlands under her control or the remaining dragons in her retinue."
+msgstr "Zimne oczy Katarzyny spoglądały na pustkowia z wysokiego okna Smoczej Utopii. Chociaż starcie ze słynnymi smoczymi strażnikami było godne potępienia, nawet ich zdołała podporządkować swojej woli, a pałac należał do niej. Nikt nie zakwestionuje jej panowania, podczas gdy pustkowia są pod jej kontrolą, a pozostałe smoki w jej orszaku."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:170
+#, no-wrap
+msgid "Worn and tired faces looked up at her outside the fortress, like beggars asking for scraps. What was left of who she'd brought into the hostile landscape was silently requesting the right to return home, yet the badlands were an enticing prize, and the bloodlust whipped up in the Queen of Erathia hadn't subsided yet."
+msgstr "Zmęczone i umorusane twarze spoglądały na nią spod twierdzy, niczym żebracy proszący o coś do jedzenia. Ci, co pozostali z tych, których przywiodła na te wrogie ziemie, milcząco błagali o powrotu do domu. Niemniej jednak pustkowia były kuszącą nagrodą, a żądza krwi, która zawładnęła Królową Erathii, jeszcze nie opadła."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:173
+#, no-wrap
+msgid "It took much convincing from Rion before Catherine finally softened. Reports from Steadwick were thrust in her face, and the mage's gentle nature reminded her that there were still those in her lands who needed her guidance. So, finally, she ordered only a select few to watch over the badlands with the remaining mercenaries and dragons while she returned home with the rest."
+msgstr "Dopiero po długich namowach Riona Katarzyna w końcu złagodniała. Raporty ze Steadwick zostały jej przekazane, a łagodna natura maga przypomniała jej, że na jej ziemiach wciąż są ci, którzy potrzebują jej przewodnictwa. W końcu rozkazała jedynie garstce, by wraz z pozostałymi najemnikami i smokami pilnowali pustkowi, podczas gdy ona sama powróciła do domu z resztą wojsk."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:177
+#, no-wrap
+msgid "*A Queen's Right*"
+msgstr "*Prawo królowej*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:179
+#, no-wrap
+msgid "A strange, deep calling swelled within Catherine. She turned her focus to the majestic Dragon Utopia, with its rust-colored walls and pointed turrets. It was an odd place for dragons to call home, yet its sheer presence was undeniable."
+msgstr "Dziwne, wewnętrzne wołanie wezbrało w Katarzynie. Skierowała wzrok na majestatyczną Smoczą Utopię, z jej rdzawymi murami i strzelistymi wieżyczkami. Było to dziwne miejsce jak na dom smoków, jednak jego obecność była niepodważalna."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:183
+#, no-wrap
+msgid "Catherine approached slowly, with the remains of her battered forces following cautiously. Reaching the foot of the fortress, it was only a moment before the majestic snout of an azure dragon crawled into view from the large, curved, open entry to the stony fortress. The rest of the creature soon followed, and with a stretch of wings, it stared down at the human queen. While many fell to their knees, Catherine looked up to meet the dragon's gaze, and the two shared a moment of understanding between royalty. It appeared the dragon knew what fate it had been spared from, and in thanks, it bowed to the human. After a reflective moment, Catherine nodded, then turned, satisfied with the interaction."
+msgstr "Katarzyna zbliżała się powoli, a resztki jej skołotanych sił ostrożnie podążały za nią. Gdy dotarła do stóp fortecy, po chwili majestatyczny błękitny pysk wyłonił się z wielkiego, łukowatego wejścia do kamiennej twierdzy. Wkrótce ukazała się cała smoczyca, a po rozpostarciu skrzydeł spojrzała z góry na ludzką królową. Podczas gdy wielu padło na kolana, Katarzyna uniosła wzrok, by spotkać spojrzenie stworzenia. Między dwoma istotami królewskiej krwi nastąpiła chwila zrozumienia. Zdawało się, że smoczyca wiedziała, jak straszny los właśnie ją ominął, a w podzięce ukłoniła się człowiekowi. Po chwili zadumy Katarzyna skinęła głową, po czym odwróciła się, usatysfakcjonowana tym spotkaniem."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:190
+#, no-wrap
+msgid "His steed at a trot, Rion quickly approached. \"Well? Are we going inside?\" he asked curiously."
+msgstr "Rion szybko podjechał, jadąc kłusem na swoim wierzchowcu. \\ #dialogue -- I co? Wchodzimy do środka? -- zapytał."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:193
+#, no-wrap
+msgid "\"There's no need,\" Catherine replied. \"I saw it in her eyes; the dragon knows what we did today. We have their thanks and perhaps a favor to call on in the future. Gods know we need it…\""
+msgstr "#dialogue -- Nie ma takiej potrzeby -- odparła Katarzyna -- Widziałam to w jej oczach; smoczyca wie, co dziś zrobiliśmy. Mamy ich wdzięczność, a być może i przysługę do wykorzystania w przyszłości. Bogowie raczą wiedzieć, że jej potrzebujemy…"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:198
+#, no-wrap
+msgid "Catherine drew her sword and reared her own steed high, presenting herself before her remaining forces with the dragon silhouetted behind her. After a rousing speech that stirred the hearts of man and beast alike, she galloped to the rear lines to turn the formation toward home."
+msgstr "Katarzyna dobyła miecz i poderwała konia na tylne nogi, ukazując się przed resztą swoich sił na tle sylwetki smoczycy. Po porywającej przemowie, która poruszyła serca zarówno ludzi jak i bestii, pogalopowała na tyły formacji, by skierować ją w stronę domu."
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:201
+#, no-wrap
+msgid "*A Queen's Lament*"
+msgstr "*Lament królowej*"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:203
+#, no-wrap
+msgid "Reality set in after the adrenaline and euphoria of a hard-fought victory wore off. The battlefield was a nightmare of horrors. Ghost Dragon corpses faded away as the last of their power died with them, and the scattered, broken bodies of both sides lay in clumps of gory remains. The cost had been high…"
+msgstr "Rzeczywistość uderzyła do głowy, gdy opadła adrenalina i euforia po ciężko wywalczonym zwycięstwie. Pole bitwy było potwornym koszmarem. Zwłoki Upiornych Smoków rozwiewały się w nicość, gdy ostatki ich mocy umierały wraz z nimi, a porozrzucane, połamane ciała obu stron leżały w krwawych skupiskach. Cena zwycięstwa była wysoka…"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:208
+#, no-wrap
+msgid "Catherine regretted she couldn't save the dragons from their fate. If things had been different, they might have been strong allies or at least sentinels to keep the local badland creatures in check. Now, it was hard to tell what would leak from the unchecked wilds into other regions or townships under her charge. Caution had won her the day, but she wondered if it was enough. Would actions like this cause her downfall one day?"
+msgstr "Katarzyna żałowała, że nie mogła ocalić smoków. Gdyby sprawy potoczyły się inaczej, mogłyby być silnymi sojusznikami, albo przynajmniej strażnikami trzymającymi w ryzach stwory z lokalnych pustkowi. Teraz trudno było przewidzieć, co wypełznie z niekontrolowanej dziczy do innych regionów czy osad pod jej panowaniem. Ostrożność przyniosła jej zwycięstwo, lecz zastanawiała się, czy aby na pewno? Czy takie działania nie sprowadzą na nią pewnego dnia zguby?"
+
+#. type: text
+#: campaigns/castle_two_knights_defense.typ:214
+#, no-wrap
+msgid "Home felt distant in the haze of fury that Catherine had been prisoner to. As she trotted past the remains of those who had fought for her, her heart swelled with emotion. It was war, and loss was inevitable. She turned to the remaining few and threw a weak hand forward out of the badlands. It was time to pick up the pieces."
+msgstr "Dom był daleko, a Katarzynę wciąż pętała furia. Gdy przejeżdżała obok szczątków tych, którzy za nią walczyli, jej serce nieomal pękło. To była wojna, a na wojnie są ofiary. Zwróciła się do garstki ocalałych i słabym gestem dłoni wskazała drogę z pustkowi. Nadszedł czas, by wziąć się w garść."

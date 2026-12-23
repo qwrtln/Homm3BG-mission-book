@@ -1,16 +1,13 @@
-// What the .tex editor offers while a contributor types a glyph name into
-// \svg{...}. The names come from assets/glyphs-inkscape/manifest.json, which
-// tools/precompile_glyphs.sh writes. How often the book uses each one comes
-// from glyph-usage.json, which web/glyph-usage.ts writes at deploy time and
-// on every web/serve.sh start. The app works without it: every count is zero.
+// What the editor offers while a contributor types a glyph as `:name:`, and
+// what it offers on a `.tex` draft: nothing. The names are the files under
+// assets/glyphs/, and how often the book uses each comes from
+// web/glyph-usage.ts, both read when the app is built.
 
-import { CORE_GLYPHS } from "./build-plan.ts";
+/** Glyphs every scenario's template already holds: resources and unit tiers. */
+export const CORE_GLYPHS = ["gold", "building_materials", "valuables", "bronze", "silver", "golden", "azure"];
 
-/** Where web/glyph-usage.ts writes the use counts, next to the manifest. */
-export const GLYPH_USAGE_PATH = "assets/glyphs-inkscape/glyph-usage.json";
-
-// metadata.tex's \svg swaps these in by itself: -mono for a unit glyph in the
-// printable build. A scenario never names one.
+// The book swaps these in by itself: -mono for a glyph in the monochrome
+// build. A scenario never names one.
 const MONO_SUFFIX = /-mono$/;
 // Colored variants of a plain glyph. Offered as the plain glyph, and counted
 // as it too.
@@ -18,11 +15,10 @@ const COLOR_SUFFIX = /(?:-yellow|-red|_gray)$/;
 // The variant drawn in the dark theme, where a black glyph does not show.
 const DARK_SUFFIX = "-yellow";
 
-// Text before the cursor. `\svg` alone, or `\svg[12]{` and the name so far.
-const COMMAND = /\\svg$/;
-const ARGUMENT = /\\svg\s*(?:\[[^\]]*\]\s*)?\{([\w-]*)$/;
+// A colon that opens a glyph: not one ending a word, as in "Count:" or "https:".
+const OPENING = /(?<![\p{L}\p{N}]):([a-z0-9_-]*)$/iu;
 
-/** Where the cursor sits in a \svg call, and what a pick writes there. */
+/** Where the cursor sits in a glyph's name, and what a pick writes there. */
 export interface GlyphContext {
   /** the name's text before the cursor */
   typed: string;
@@ -30,56 +26,28 @@ export interface GlyphContext {
   from: number;
   /** column where the replaced text ends: the cursor, plus any name running on after it */
   to: number;
-  /** written before the name: "{" right after `\svg` */
-  open: string;
-  /** written after the name: "}" unless one is there */
+  /** written after the name: ":" unless one is there */
   close: string;
 }
 
 /**
- * The \svg call the cursor is in, read from its line alone.
+ * The glyph name the cursor is in, read from its line alone.
  *
  * @param line the cursor's whole line
  * @param ch the cursor's column
- * @returns null outside a \svg call
+ * @returns null outside a glyph name
  */
 export function glyphContext(line: string, ch: number): GlyphContext | null {
-  const before = line.slice(0, ch);
-  const after = line.slice(ch);
-  // `\svgs` is metadata.tex's path macro, not the command.
-  if (COMMAND.test(before) && !/^[A-Za-z]/.test(after)) {
-    return { typed: "", from: ch, to: ch, open: "{", close: "}" };
-  }
-  const match = ARGUMENT.exec(before);
+  const match = OPENING.exec(line.slice(0, ch));
   if (!match) return null;
+  const after = line.slice(ch);
   const rest = /^[\w-]*/.exec(after)?.[0] ?? "";
   return {
     typed: match[1],
     from: ch - match[1].length,
     to: ch + rest.length,
-    open: "",
-    close: after.slice(rest.length).startsWith("}") ? "" : "}",
+    close: after.slice(rest.length).startsWith(":") ? "" : ":",
   };
-}
-
-/**
- * A name character typed straight after `\svg`, as in `\svgg`: the braces
- * the contributor skipped, to write around it. A scenario never writes a
- * longer command starting `\svg`; metadata.tex's `\svgs` is undone with one
- * Ctrl-Z. Null anywhere else, and inside a word already there.
- *
- * @param line the cursor's whole line, the character already in it
- * @param ch the cursor's column, just after that character
- * @returns the range to replace, its replacement, and the cursor's column
- *   after it: inside the braces, after the character
- */
-export function missingBrace(
-  line: string,
-  ch: number,
-): { from: number; to: number; text: string; cursor: number } | null {
-  const match = /\\svg([\w-])$/.exec(line.slice(0, ch));
-  if (!match || /^[\w-]/.test(line.slice(ch))) return null;
-  return { from: ch - 1, to: ch, text: `{${match[1]}}`, cursor: ch + 1 };
 }
 
 /**
@@ -167,45 +135,15 @@ export function glyphCompletions(
 }
 
 /**
- * Every glyph name a source's \svg calls literally name, with how often.
- * Like collectReferencedGlyphs in build-plan.ts, it misses a name built from
- * a macro; that only lowers a count.
+ * Every glyph name a source writes as `:name:`, with how often. A size after
+ * the name, as in `:might-12:`, counts for the glyph.
  *
- * @param source one .tex file's text
+ * @param source one .typ file's text
  * @param counts adds to these
  */
 export function countGlyphUses(source: string, counts: Map<string, number> = new Map()): Map<string, number> {
-  for (const match of source.matchAll(/\\svg\s*(?:\[[^\]]*\])?\{([\w-]+)\}/g)) {
-    counts.set(match[1], (counts.get(match[1]) ?? 0) + 1);
+  for (const [, name] of source.matchAll(/:([a-z][a-z0-9_-]*?)(?:-\d+)?:/g)) {
+    counts.set(name, (counts.get(name) ?? 0) + 1);
   }
   return counts;
-}
-
-/**
- * The manifest, checked: a list of names.
- *
- * @param payload parsed manifest.json
- */
-export function parseGlyphManifest(payload: unknown): string[] {
-  if (!Array.isArray(payload) || !payload.every((name) => typeof name === "string")) {
-    throw new Error("glyph manifest: expected a list of names");
-  }
-  return payload;
-}
-
-/**
- * The use counts, checked: names to non-negative whole numbers.
- *
- * @param payload parsed glyph-usage.json
- */
-export function parseGlyphUsage(payload: unknown): Record<string, number> {
-  if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
-    throw new Error("glyph usage: expected an object");
-  }
-  const usage: Record<string, number> = {};
-  for (const [name, count] of Object.entries(payload)) {
-    if (!Number.isInteger(count) || count < 0) throw new Error(`glyph usage: bad count for ${name}`);
-    usage[name] = count;
-  }
-  return usage;
 }

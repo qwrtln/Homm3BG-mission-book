@@ -4,11 +4,12 @@
 // (a message, the loading spinner, the pages) and the zoom live in the store.
 
 import { flushSync } from "react-dom";
+import { isLatexDraft } from "../../shared/build-plan.ts";
 import { mapLine } from "../../shared/line-diff.ts";
+import type { PageRect } from "../../shared/page-diff.ts";
+import { sourceLine, type TextRun } from "../../shared/page-match.ts";
 import { anchorScrollTop, scrollAnchor, ZOOM_STEPS, zoomStep } from "../../shared/pdf-viewport.ts";
-import { sourceLine, type TextRun } from "../../shared/source-match.ts";
-import { type PageRect, type Synctex, sourceAt } from "../../shared/synctex.ts";
-import { buildKeyLabel } from "../modules/dom.ts";
+import { buildKeyLabel, LATEX_DRAFT_NOTICE } from "../modules/dom.ts";
 import { getEditor, requireEditor } from "../modules/editor-api.ts";
 import { type BuildErrorState, type PdfPaneContent, store, type WorkspaceState } from "../store.ts";
 import { pageText } from "./page-text.ts";
@@ -31,8 +32,8 @@ let pane: PaneElements | null = null;
 /**
  * The document the pane shows, or is about to show, with the task that
  * loaded it: destroying the task is what frees the document, and the number
- * of its pages the pane draws. Its SyncTeX, and the text of each page a
- * double-click has read, go with it. Null for a placeholder.
+ * of its pages the pane draws. The text of each page a double-click has read
+ * goes with it. Null for a placeholder.
  */
 let shown: {
   task: PdfLoadingTask;
@@ -41,7 +42,8 @@ let shown: {
   /** The source and scenario the document was built from, for the double-click. */
   source: string;
   path: string | null;
-  synctex: Synctex | null;
+  /** false for the published PDF, which was not built from this source */
+  jumps: boolean;
   text: Map<number, Promise<TextRun[]>>;
 } | null = null;
 
@@ -70,7 +72,8 @@ function commit(partial: Partial<WorkspaceState>): void {
 }
 
 /** What the PDF pane says with nothing built yet. */
-export function emptyMessage(): string {
+export function emptyMessage(path: string | null): string {
+  if (isLatexDraft(path)) return LATEX_DRAFT_NOTICE;
   return `No PDF yet. Press Build PDF or ${buildKeyLabel()}.`;
 }
 
@@ -122,22 +125,17 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
 }
 
 /**
- * A double-click on a page moves the editor to the source line behind that
- * spot and flashes it. Silent when the shown PDF has no SyncTeX (the published
- * one), is not the open scenario's, or the spot maps to no line.
- *
- * SyncTeX tags a multi-line macro argument (an italic blurb, a table) with its
- * last line, so the words under the point, read from the page's text, narrow
- * the line down, or, with no words to match, the point's row and column in a
- * table. A page whose text cannot be read keeps SyncTeX's line.
+ * A double-click on a page moves the editor to the source line that holds the
+ * words under the pointer and flashes it. Silent when the shown PDF was not
+ * built here, is not the open scenario's, or the words are in no line.
  */
 async function jumpFromPage(event: MouseEvent): Promise<void> {
   const current = shown;
   const target = event.target;
-  if (!current?.synctex || !(target instanceof HTMLElement) || !target.classList.contains("pdf-page")) return;
+  if (!current?.jumps || !(target instanceof HTMLElement) || !target.classList.contains("pdf-page")) return;
   // The document's own source and path, not the store's: a newer build sets
   // those before its document replaces this one.
-  const { synctex, source, path } = current;
+  const { source, path } = current;
   if (path === null || path !== store.getState().chosenPath || !getEditor()) return;
   const index = [...requirePane().pages.querySelectorAll(".pdf-page")].indexOf(target);
   const size = drawnSizes[index];
@@ -148,25 +146,23 @@ async function jumpFromPage(event: MouseEvent): Promise<void> {
     x: ((event.clientX - rect.left) * size.width) / rect.width,
     y: ((event.clientY - rect.top) * size.height) / rect.height,
   };
-  const built = sourceAt(synctex, path, index + 1, point, size);
-  if (built === null) return;
-
-  let refined = built;
+  let built: number | null;
   try {
     let text = current.text.get(index + 1);
     if (!text) {
       text = pageText(current.doc, index + 1);
       current.text.set(index + 1, text);
     }
-    refined = sourceLine(source, built, await text, point);
+    built = sourceLine(source, await text, point);
   } catch (error) {
     current.text.delete(index + 1);
     console.warn("The page's text could not be read:", error);
+    return;
   }
   // Another document or scenario may have come while reading.
   const editor = getEditor();
-  if (shown !== current || path !== store.getState().chosenPath || !editor) return;
-  const line = mapLine(source, editor.getText(), refined);
+  if (built === null || shown !== current || path !== store.getState().chosenPath || !editor) return;
+  const line = mapLine(source, editor.getText(), built);
   editor.revealLine(line);
   editor.flashLine(line);
 
@@ -234,7 +230,7 @@ export function clearErrorLine(): void {
   getEditor()?.markError(null);
 }
 
-/** Puts the editor's cursor on a line and scrolls it into view, 1-based as TeX counts. */
+/** Puts the editor's cursor on a line and scrolls it into view, counted from 1. */
 export function jumpToLine(line: number): void {
   requireEditor().revealLine(line);
 }
@@ -256,8 +252,7 @@ export function jumpToLine(line: number): void {
  *   names the download; it defaults to the one in the editor. changes are the
  *   places, by 1-based page, to mark briefly once the pages are drawn. uploads
  *   is the uploadsSignature an in-app build compiled with; a published PDF
- *   has none. synctex is the build's parsed SyncTeX, which a double-click on a
- *   page reads to find the source line; a published PDF has none
+ *   has none, and no double-click jump
  */
 export async function showPdf(
   blob: Blob,
@@ -267,13 +262,11 @@ export async function showPdf(
     path = store.getState().chosenPath,
     changes,
     uploads,
-    synctex = null,
   }: {
     dropLastPage?: boolean;
     path?: string | null;
     changes?: Map<number, PageRect[]>;
     uploads?: string;
-    synctex?: Synctex | null;
   } = {},
 ): Promise<void> {
   store.setState({
@@ -298,7 +291,7 @@ export async function showPdf(
     // The old pages are already drawn, so the old document can go now.
     shown?.task.destroy();
     const pageCount = dropLastPage ? Math.max(doc.numPages - 1, 1) : doc.numPages;
-    shown = { task, doc, pageCount, source, path, synctex, text: new Map() };
+    shown = { task, doc, pageCount, source, path, jumps: uploads !== undefined, text: new Map() };
     const drawn = await renderPages();
     if (drawn && changes) markChanges(requirePane().pages, drawnSizes, changes);
   } catch (error) {
@@ -385,7 +378,7 @@ export function zoomLimits(zoom: number): { min: boolean; max: boolean } {
  */
 export function showError(record: Pick<BuildRecord, "firstError" | "errorSpot" | "log">, source?: string): void {
   clearErrorLine();
-  const firstError = record.firstError || "The build failed, but no specific LaTeX error line was found in the log.";
+  const firstError = record.firstError || "The build failed, but the compiler named no error.";
   const error: BuildErrorState = {
     id: (errorSeq += 1),
     firstError,

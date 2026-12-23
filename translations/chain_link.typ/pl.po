@@ -1,0 +1,252 @@
+# Polish translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2026-04-11 13:53+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#. type: text
+#: clash/chain_link.typ:4
+#, no-wrap
+msgid "Clash Scenario"
+msgstr "Tryb Starcia"
+
+#. type: text
+#: clash/chain_link.typ:5
+#, no-wrap
+msgid "Chain Link"
+msgstr "Ogniwo"
+
+#. type: text
+#: clash/chain_link.typ:10
+#, no-wrap
+msgid "*Author:* NeuroN"
+msgstr "*Autor:* NeuroN"
+
+#. type: text
+#: clash/chain_link.typ:12
+#, no-wrap
+msgid "_Power struggle at the border escalates. This trade route is incredibly important as a supply line, and you cannot allow it to fall into enemy hands._"
+msgstr "_Walka o władzę na rubieżach eskaluje. Ten szlak handlowy jest bardzo cenną linią zaopatrzenia. Nie możesz pozwolić, by wpadł w ręce wroga._"
+
+#. type: text
+#: clash/chain_link.typ:14
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Długość Scenariusza"
+
+#. type: text
+#: clash/chain_link.typ:16
+#, no-wrap
+msgid "12 Rounds"
+msgstr "12 Rund"
+
+#. type: text
+#: clash/chain_link.typ:18
+#, no-wrap
+msgid "Player Setup"
+msgstr "Przygotowanie Graczy"
+
+#. type: text
+#: clash/chain_link.typ:20
+#, no-wrap
+msgid "*Player Count:* 2"
+msgstr "*Liczba Graczy:* 2"
+
+#. type: text
+#: clash/chain_link.typ:22
+#, no-wrap
+msgid "*Starting Resources:* 20~:gold:, 6~:building_materials:, 1~:valuables:"
+msgstr "*Zasoby Początkowe:* 20~:gold:, 6~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/chain_link.typ:24
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr "*Początkowy Przychód:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: clash/chain_link.typ:26
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Jednostki Początkowe:*"
+
+#. type: text
+#: clash/chain_link.typ:27
+#, no-wrap
+msgid "A \"Pack\" of the cheapest :bronze: Units"
+msgstr "„Grupa” najtańszych :bronze: Jednostek"
+
+#. type: text
+#: clash/chain_link.typ:28
+#, no-wrap
+msgid "A \"Few\" of the most expensive :bronze: Units"
+msgstr "„Garstka” najdroższych :bronze: Jednostek"
+
+#. type: text
+#: clash/chain_link.typ:30
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Budynki Początkowe:* :bronze: Siedlisko"
+
+#. type: text
+#: clash/chain_link.typ:32
+#, no-wrap
+msgid "Map Setup"
+msgstr "Przygotowanie Mapy"
+
+#. type: text
+#: clash/chain_link.typ:34
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Ułóż poniższe Kafelki Mapy zgodnie z układem pokazanym na mapie Scenariusza:"
+
+#. type: text
+#: clash/chain_link.typ:35
+#, no-wrap
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Początkowy (I) Kafelek Mapy"
+
+#. type: text
+#: clash/chain_link.typ:36
+#, no-wrap
+msgid "4 × Far (II--III) Map Tiles, 2 of which must contain a Settlement"
+msgstr "4 × Daleki (II--III) Kafelek Mapy, 2~z nich muszą mieć Osadę"
+
+#. type: text
+#: clash/chain_link.typ:37
+#, no-wrap
+msgid "4 × Near (IV--V) Map Tiles: 2 with an Obelisk, 2 with a Settlement"
+msgstr "4 × Bliski (IV--V) Kafelek Mapy: 2~z Obeliskiem, 2~z Osadą"
+
+#. type: text
+#: clash/chain_link.typ:38
+#, no-wrap
+msgid "1 × Center (VI--VII) Map Tile with a Grail"
+msgstr "1 × Centralny (VI--VII) Kafelek z~Graalem"
+
+#. type: text
+#: clash/chain_link.typ:40
+#, no-wrap
+msgid "Place Far and Near Tiles symmetrically, so that Obelisks and Settlements aren't adjacent."
+msgstr "Rozmieść Dalekie i Bliskie Kafelki symetrycznie, aby Obeliski i Osady nie sąsiadowały ze sobą."
+
+#. type: text
+#: clash/chain_link.typ:42
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Warunki Zwycięstwa"
+
+#. type: text
+#: clash/chain_link.typ:44
+#, no-wrap
+msgid "Take control of the enemy Town."
+msgstr "Zdobądź Miasto przeciwnika."
+
+#. type: text
+#: clash/chain_link.typ:46
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Warunki Przegranej"
+
+#. type: text
+#: clash/chain_link.typ:48
+#, no-wrap
+msgid "At end of Round 12 the game ends in a draw."
+msgstr "Na koniec 12. Rundy gra kończy się remisem."
+
+#. type: text
+#: clash/chain_link.typ:50
+#, no-wrap
+msgid "Timed Events"
+msgstr "Wydarzenia Czasowe"
+
+#. type: text
+#: clash/chain_link.typ:52
+#, no-wrap
+msgid "*2nd, 6th, and 10th Round:*"
+msgstr "*Rundy 2., 6. i 10.:*"
+
+#. type: text
+#: clash/chain_link.typ:53
+#, no-wrap
+msgid "The 2nd player gains 1~:movement:"
+msgstr "Drugi gracz zyskuje 1~:movement:."
+
+#. type: text
+#: clash/chain_link.typ:55
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatkowe Zasady"
+
+#. type: text
+#: clash/chain_link.typ:57
+#, no-wrap
+msgid "At the start of each Resource Round, choose either extra 1~:valuables: or 2~:building_materials:."
+msgstr "Na początku każdej Rundy Zasobów wybierz: dodatkowe 1~:valuables: albo 2~:building_materials:."
+
+#. type: text
+#: clash/chain_link.typ:58
+#, no-wrap
+msgid "You don't need to pay :gold: to defend your Town and can use Cards during siege."
+msgstr "Nie musisz płacić :gold:, aby bronić Miasta. Możesz używać Kart podczas oblężenia."
+
+#. type: text
+#: clash/chain_link.typ:59
+#, no-wrap
+msgid "Once your Main Hero reaches Level V, all your Heroes gain +1~:movement: at the start of every Turn."
+msgstr "Gdy twój Bohater Główny osiągnie Poziom V, wszyscy twoi Bohaterowie zyskują +1~:movement: na początku każdej Tury."
+
+#. type: text
+#: clash/chain_link.typ:60
+#, no-wrap
+msgid "When visiting an Obelisk, choose one:"
+msgstr "Odwiedzając Obelisk, wybierz jedną opcję:"
+
+#. type: text
+#: clash/chain_link.typ:61
+#, no-wrap
+msgid "Remove a Card from your hand"
+msgstr "Odrzuć Kartę z ręki"
+
+#. type: text
+#: clash/chain_link.typ:62
+#, no-wrap
+msgid "Gain :morale_positive:"
+msgstr "Zyskaj :morale_positive:"
+
+#. type: text
+#: clash/chain_link.typ:63
+#, no-wrap
+msgid "Gain 1~:movement:"
+msgstr "Zyskaj 1~:movement:"
+
+#. type: text
+#: clash/chain_link.typ:64
+#, no-wrap
+msgid "After winning a combat on the Grail Field, you may recruit one of the Units you just defeated for free."
+msgstr "Po wygraniu walki na polu Graala możesz bezpłatnie zrekrutować jedną z Jednostek, które właśnie pokonałeś."
+
+#. type: text
+#: clash/chain_link.typ:67 clash/chain_link.typ:70
+#, no-wrap
+msgid "Obelisk"
+msgstr "Obelisk"
+
+#. type: text
+#: clash/chain_link.typ:68 clash/chain_link.typ:69
+#, no-wrap
+msgid "Settlement"
+msgstr "Osada"

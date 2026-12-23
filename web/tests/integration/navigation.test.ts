@@ -57,7 +57,7 @@ test("a first visit shows the open intro and the create section, with no New pro
 test("with a local draft the intro is closed, and New project reveals the create section", async ({ app }) => {
   const { page } = app;
   await page.evaluate(() =>
-    localStorage.setItem("wasm-scenario-builder:draft:draft-scenarios/clash/nav_probe.tex", "% local only\n"),
+    localStorage.setItem("wasm-scenario-builder:draft:draft-scenarios/clash/nav_probe.typ", "% local only\n"),
   );
   await page.reload();
 
@@ -172,7 +172,7 @@ test.describe("signed in", () => {
     const { page } = app;
     await page.evaluate(() => {
       localStorage.setItem("github_token", "t");
-      localStorage.setItem("wasm-scenario-builder:draft:draft-scenarios/clash/nav_probe.tex", "% local only\n");
+      localStorage.setItem("wasm-scenario-builder:draft:draft-scenarios/clash/nav_probe.typ", "% local only\n");
     });
     await page.reload();
     await expect(page.locator("#resume-drafts")).toBeVisible();
@@ -223,11 +223,11 @@ test.describe("an address opened while GitHub is slow", () => {
       {
         method: "GET",
         path: /\/compare\//,
-        body: { files: [{ filename: "draft-scenarios/clash/half_written.tex", sha: "s", status: "added" }] },
+        body: { files: [{ filename: "draft-scenarios/clash/half_written.typ", sha: "s", status: "added" }] },
       },
       {
         method: "GET",
-        path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+        path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
         body: { content: btoa("% from branch\n") },
       },
     ]),
@@ -282,7 +282,7 @@ test.describe("going back to a welcome screen that already has data", () => {
       {
         method: "GET",
         path: /\/compare\//,
-        body: { files: [{ filename: "draft-scenarios/clash/half_written.tex", sha: "s", status: "added" }] },
+        body: { files: [{ filename: "draft-scenarios/clash/half_written.typ", sha: "s", status: "added" }] },
       },
     ]),
   });
@@ -315,7 +315,7 @@ test("the header and the resume row name the scenario by its heading's title", a
   const { page } = app;
   await startClash(page);
   const source = await editorText(page);
-  await setEditorText(page, source.replace(/(\\addscenariosection\{[^}]*\}\{[^}]*\}\{)[^}]*/, "$1Renamed V\\r{u}le"));
+  await setEditorText(page, source.replace(/(title: \[)[^\]]*/, "$1Renamed Vůle"));
 
   await expect(page.locator("#scenario-title")).toHaveText("Renamed Vůle");
   await page.locator("#back-to-welcome").click();
@@ -409,11 +409,11 @@ test.describe("resuming the branch just left", () => {
       {
         method: "GET",
         path: /\/compare\//,
-        body: { files: [{ filename: "draft-scenarios/clash/half_written.tex", sha: "s", status: "added" }] },
+        body: { files: [{ filename: "draft-scenarios/clash/half_written.typ", sha: "s", status: "added" }] },
       },
       {
         method: "GET",
-        path: /\/contents\/draft-scenarios\/clash\/half_written\.tex/,
+        path: /\/contents\/draft-scenarios\/clash\/half_written\.typ/,
         body: { content: btoa("% from branch\n") },
       },
       { method: "GET", path: /\/pulls/, body: [] },

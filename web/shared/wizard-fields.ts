@@ -1,7 +1,7 @@
 // What the start wizard's panes hold, and the DOM-free rules for reading it:
 // the raw field values (text, as a contributor typed it), the stepper
 // arithmetic, and the Map Tile count syntax. app/modules/wizard.ts turns these
-// into answers and drives the panes; the LaTeX itself is scenario-wizard.ts's.
+// into answers and drives the panes; the Typst itself is scenario-wizard.ts's.
 
 import { INCOME_TRACK, MAX_PER_PLAYER, type TileCount } from "./scenario-wizard.ts";
 
@@ -31,22 +31,22 @@ export const DEFAULT_RESOURCES: Readonly<Record<Resource, number>> = { gold: 10,
 
 /** What the Starting Units field holds until the contributor changes it: Chain Link's two lines. */
 export const DEFAULT_UNITS = [
-  String.raw`A "Pack" of the cheapest \svg{bronze} Units`,
-  String.raw`A "Few" of the most expensive \svg{bronze} Units`,
+  'A "Pack" of the cheapest :bronze: Units',
+  'A "Few" of the most expensive :bronze: Units',
 ].join("\n");
 
 /** The three inspiration chips offered above the Timed Events fields. */
 export const EVENT_CHIPS: readonly string[] = [
   "Remove all Black Cubes from the map.",
-  String.raw`All Heroes gain +1 \svg{movement}.`,
-  String.raw`Each player may Search (2) \svg{artifact}.`,
+  "All Heroes gain +1~:movement:.",
+  "Each player may Search (2) :artifact:.",
 ];
 
 /** The inspiration chips offered above the rule fields: rules the book's scenarios use most. */
 export const RULE_CHIPS: readonly string[] = [
   "Level VII Neutral Combats cannot be skipped.",
   "You cannot recruit a Secondary Hero.",
-  String.raw`\textbf{Obelisk:} Roll 1 \svg{resource} or \svg{treasure}.`,
+  "*Obelisk:* Roll 1~:resource: or :treasure:.",
 ];
 
 export const CHIPS_HINT = "Drag a chip onto a Round below, or click one to add it to the last-focused Round.";

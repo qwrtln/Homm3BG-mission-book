@@ -47,7 +47,7 @@ export const test = base.extend<Fixtures>({
   /**
    * The app, stubbed and loaded. Stubs are installed before the navigation:
    * navigate first and the real engine wrapper is already in flight, and a
-   * ~341 MB engine download starts.
+   * ~30 MB compiler download starts.
    */
   app: async ({ page, githubRoutes, pageErrors }, use) => {
     await installEngineStub(page);

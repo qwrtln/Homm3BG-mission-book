@@ -1,27 +1,25 @@
 // Playwright request interception for tier-2 tests. Installs three independent
 // stubs on a page:
 //
-//   - installEngineStub:  replaces the vendored BusyTeX wrapper with
-//     texlyre-busytex-stub.js, so no WASM engine and no texlive-*.data ever
-//     load in a browser test.
+//   - installEngineStub:  replaces the compiler's worker with
+//     typst-worker-stub.js, so no WASM compiler ever loads in a browser test.
 //   - installGithubStub:  replaces api.github.com calls with canned
 //     responses, so no test makes a real network call to GitHub.
 //   - installPublishedPdfStub:  answers the published-PDF CDN with a 404, so
 //     no test downloads a real published PDF.
 //
-// Each stub registers its own page.route(); Playwright dispatches routes in
+// The routing stubs each register their own page.route(); Playwright dispatches routes in
 // registration order and lets each handler decide whether to fulfill or fall
 // through, so no shared router, no Fetch.enable, and no manual continue are
 // needed.
 
-import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { Page } from "@playwright/test";
 
 const STUB_DIR = dirname(fileURLToPath(import.meta.url));
-const ENGINE_STUB_PATH = join(STUB_DIR, "texlyre-busytex-stub.js");
+const ENGINE_STUB_PATH = join(STUB_DIR, "typst-worker-stub.js");
 
 export interface GithubRoute {
   /** HTTP method to match, case-insensitive. Omit to match any method. */
@@ -45,26 +43,13 @@ export interface GithubRoute {
 }
 
 /**
- * Installs interception for the vendored BusyTeX engine wrapper: any
- * request whose URL path ends in "/shared/vendor/texlyre-busytex.js" is
- * fulfilled with the contents of texlyre-busytex-stub.js instead of the
- * real file, so no WASM engine and no texlive-*.data ever load.
+ * Stands typst-worker-stub.js in for the compiler's worker, for every page
+ * load from here on, so no WASM compiler ever loads.
  * @param page - the page to install the stub on.
- * @returns resolves once interception is active.
+ * @returns resolves once the stub is registered.
  */
 export async function installEngineStub(page: Page): Promise<void> {
-  const stubSource = await readFile(ENGINE_STUB_PATH, "utf8");
-
-  await page.route(
-    (url) => url.pathname.endsWith("/shared/vendor/texlyre-busytex.js"),
-    async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: "text/javascript",
-        body: stubSource,
-      });
-    },
-  );
+  await page.addInitScript({ path: ENGINE_STUB_PATH });
 }
 
 /**

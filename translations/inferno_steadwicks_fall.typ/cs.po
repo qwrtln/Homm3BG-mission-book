@@ -1,0 +1,753 @@
+# Czech translations for Homm package
+# Copyright (C) 2024 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-03-29 17:21+0000\n"
+"Last-Translator: Vojtěch Růžička <kelghor@gmail.com>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/campaigns/inferno_steadwicks_fall/cs/>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"X-Generator: Weblate 5.11-dev\n"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:4
+#, no-wrap
+msgid "Inferno Campaign − Dungeons and Devils"
+msgstr "Kampaň Peklo − Kobky a Ďáblové"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:5
+#, no-wrap
+msgid "2\\. Steadwick's Fall"
+msgstr "2\\. Pád Steadwicku"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:10
+#, no-wrap
+msgid "*Author:* Tm335"
+msgstr "*Autor:* Tm335"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1246353361456861276/1246353361456861276\")[Archon Studios Discord]"
+msgstr "*Zdroj:* #link(\"https://discord.com/channels/740870068178649108/1246353361456861276/1246353361456861276\")[Archon Studios Discord]"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:14
+#, no-wrap
+msgid "_Catherine Ironfist has enlisted aid from Bracada and AvLee. She knows we are close to Steadwick. We must occupy Steadwick before she arrives. Once we own Erathia's capitol, not even Catherine Ironfist will wrench it from our hands._"
+msgstr "_Catherine Ironfist si zajistila pomoc od Bracady a AvLee. Ví, že jsme blízko Steadwicku. Musíme obsadit Steadwick, než dorazí. Jakmile budeme mít erathijské hlavní město, ani Catherine Ironfist nám ho nevytrhne z rukou._"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:19
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Délka Scénáře"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:21
+#, no-wrap
+msgid "This Scenario plays out over 16 Rounds."
+msgstr "Tento Scénář se hraje na 16 Kol."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:23
+#, no-wrap
+msgid "Player Setup"
+msgstr "Příprava Hráče"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:25
+#, no-wrap
+msgid "*Faction:* Inferno"
+msgstr "*Frakce:* Peklo"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:27
+#, no-wrap
+msgid "*Faction Hero:* Choose any"
+msgstr "*Hrdina Frakce:* Libovolný"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:29
+#, no-wrap
+msgid "*Starting Resources:* 15~:gold:, 1~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Suroviny:* 15~:gold:, 1~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:31
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
+msgstr "*Počáteční Příjem:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:33
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Úvodní Jednotky:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:34
+#, no-wrap
+msgid "A \"Few\" Troglodytes"
+msgstr "Hrstka Troglodytů"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:35
+#, no-wrap
+msgid "A \"Few\" Evil Eyes"
+msgstr "Hrstka Zlých Očí"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:36
+#, no-wrap
+msgid "A \"Pack\" of Familiars"
+msgstr "Tlupa Rarášků"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:38
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling, :silver: Dwelling"
+msgstr "*Městské Budovy:* :bronze: Obydlí, :silver: Obydlí"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:40
+#, no-wrap
+msgid "*Bonus:* Choose one of the following options:"
+msgstr "*Bonus:* Vyberte jednu z následujících možností:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:41
+#, no-wrap
+msgid "Add a \"Pack\" of Harpies to your hand."
+msgstr "Přidejte si do ruky Tlupu Harpyjí."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:42
+#, no-wrap
+msgid "Add a \"Pack\" of Magogs to your hand."
+msgstr "Přidejte si do ruky Tlupu Magogů."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:43
+#, no-wrap
+msgid "Add an Ammo Cart to your hand."
+msgstr "Přidejte si do ruky Vozík s Municí."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:44
+#, no-wrap
+msgid "Search (4) the Spell Deck."
+msgstr "Hledejte (4) v Balíčku Kouzel."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:46
+#, no-wrap
+msgid "AI Hero Setup"
+msgstr "Příprava AI Hrdiny"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:48
+#, no-wrap
+msgid "*General Kendal (Castle):*"
+msgstr "*Generál Kendal (hrad):*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:49
+#, no-wrap
+msgid "*Army:*"
+msgstr "*Armáda:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:50
+#, no-wrap
+msgid "A \"Pack\" of Archangels"
+msgstr "Tlupa Archandělů"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:51
+#, no-wrap
+msgid "A \"Pack\" of Champions"
+msgstr "Tlupa Šampionů"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:52
+#, no-wrap
+msgid "A \"Pack\" of Zealots"
+msgstr "Tlupa Fanatiků"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:53
+#, no-wrap
+msgid "A \"Pack\" of Crusaders"
+msgstr "Tlupa Křižáků"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:54
+#, no-wrap
+msgid "A \"Pack\" of Griffins"
+msgstr "Tlupa Grifinů"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:55
+#, no-wrap
+msgid "A Ballista War Machine"
+msgstr "Balista"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:56
+#: campaigns/inferno_steadwicks_fall.typ:68
+#, no-wrap
+msgid "*AI Deck:*"
+msgstr "*AI Balíček:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:57
+#, no-wrap
+msgid "5 × Might :might-12: Card"
+msgstr "5 × Karta Moci :might-12:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:58
+#, no-wrap
+msgid "1 × Magic :magic: Card"
+msgstr "1 × Karta Magie :magic:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:59
+#, no-wrap
+msgid "3 × Skill :skill: Card"
+msgstr "3 × Karta Schopnost :skill:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:60
+#: campaigns/inferno_steadwicks_fall.typ:71
+#, no-wrap
+msgid "*Spells:*"
+msgstr "*Kouzla:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:61
+#, no-wrap
+msgid "2 × Haste"
+msgstr "2 × Zrychlení"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:62
+#, no-wrap
+msgid "*Abilities:*"
+msgstr "*Dovednosti:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:63
+#, no-wrap
+msgid "Artillery#footnote[For General Kendal, the Artillery Ability Card always resolves the Expert effect and the Ballista War Machine Activates every time the Artillery Ability Card is drawn, as well as at the beginning of a Combat Round.]"
+msgstr "Artilérie#footnote[Generál Kendal používá Kartu Artilérie pouze na úrovni Expert. Balista a Válečný stroj jsou aktivovány vždy při dobráni Karty Artilerie i na začátku Bojového Kola.]"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:65
+#, no-wrap
+msgid "*Charging Heroes (Rampart, Tower, Castle):*"
+msgstr "*Napadající Hrdinové (Bašta, Věž, Hrad):*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:66
+#, no-wrap
+msgid "*Army:* Neutral Army one Level higher than your Hero Level (Max Level VI)#footnote[See page 35, \"Field Difficulty Level Table\" in the Core Rulebook, for further details on the number of Neutral Units you have to draw for this Neutral Army.]"
+msgstr "*Armáda:* Neutrální Armáda o Úroveň vyšší než váš Hrdina#footnote[Viz “Tabulka Obtížností” na straně 35 Knihy Základních Pravidel.]"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:69
+#, no-wrap
+msgid "2 × :might-12: Might Card"
+msgstr "2 × Karta Moci :might-12:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:70
+#, no-wrap
+msgid "2 × :magic: Magic Card"
+msgstr "2 × Karta Magie :magic:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:72
+#, no-wrap
+msgid "2 × Slow#footnote[All the Charging Heroes' Enemies use the same AI and Spell Decks. Reset them after every Combat.]"
+msgstr "2 × Zpomalení#footnote[Napadající Hrdinové všech Nepřátel používají společný Balíček AI i Karet Kouzel. Tyto balíčky připravte znovu po každém Boji.]"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:74
+#, no-wrap
+msgid "Map Setup"
+msgstr "Příprava Mapy"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:76
+#, no-wrap
+msgid "Take the following Map Tiles and set them up as shown in the Scenario map layout:"
+msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:78
+#, no-wrap
+msgid "*2 × Starting (I) Map Tile*"
+msgstr "*2 × Startovní (I) Dílek Mapy*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:79
+#, no-wrap
+msgid "1 × Inferno (S6)"
+msgstr "1 × Peklo (S6)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:80
+#, no-wrap
+msgid "1 × Castle (S3)"
+msgstr "1 × Hrad (S3)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:82
+#, no-wrap
+msgid "*6 × Far (II--III) Map Tile*"
+msgstr "*6 × Vzdálený (II--III) Dílek Mapy*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:83
+#, no-wrap
+msgid "1 × Castle (F3)"
+msgstr "1 × Hrad (F3)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:84
+#, no-wrap
+msgid "1 × Rampart (F10)"
+msgstr "1 × Bašta (F10)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:85
+#, no-wrap
+msgid "1 × Dungeon (F2)"
+msgstr "1 × Kobka (F2)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:86
+#, no-wrap
+msgid "1 × Tower (\\#F1)"
+msgstr "1 × Věž (\\#F1)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:87
+#, no-wrap
+msgid "1 × Rampart (choose from: F11, F12)"
+msgstr "1 × Bašta (vyberte z: F11, F12)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:88
+#, no-wrap
+msgid "1 × Necropolis (choose from: F4, \\#F6, F7)"
+msgstr "1 × Nekropole (vyberte z: F4, \\#F6, F7)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:90
+#, no-wrap
+msgid "*4 × Near (IV--V) Map Tile*"
+msgstr "*4 × Blízký (IV--V) Dílek Mapy*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:91
+#, no-wrap
+msgid "2 × Castle (N3, choose from: \\#N3, N6)"
+msgstr "2 × Hrad (N3, vyberte z: \\#N3, N6)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:92
+#, no-wrap
+msgid "1 × Rampart (N8)"
+msgstr "1 × Bašta (N8)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:93
+#, no-wrap
+msgid "1 × Necropolis (N4)"
+msgstr "1 × Nekropole (N4)"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:95
+#, no-wrap
+msgid "Heroes Placement"
+msgstr "Umístění Hrdinů"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:97
+#, no-wrap
+msgid "The Enemy Hero General Kendal is represented by a Castle Faction Hero model and appears on the center Field of the S3 Starting Map Tile."
+msgstr "Nepřátelský Hrdina Generál Kendal je reprezentován jedním modelem Hrdiny Frakce Hrad a objeví se na středovém Poli Startovního Dílku S3."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:99
+#, no-wrap
+msgid "The Castle Charging Hero is represented by a Castle Faction Hero model and appears on (and owns) the Settlement of the F3 Map Tile."
+msgstr "Napadající Hrdina Frakce Hradu je reprezentován jedním modelem Hrdiny Frakce Hrad a objeví se na Poli Osady Dílku F3 (a obsadí ho)."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:101
+#, no-wrap
+msgid "The Rampart Charging Hero is represented by a Rampart Faction Hero model and appears on (and owns) the Settlement of the F10 Map Tile."
+msgstr "Napadající Hrdina Bašty je reprezentován jedním modelem Hrdiny Frakce Bašta a objeví se na Poli Osady Dílku F10 (a obsadí ho)."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:103
+#, no-wrap
+msgid "The Tower Charging Hero is represented by one Tower Faction Hero model and appears on (and owns) the Settlement of the \\#F1 Map Tile."
+msgstr "Napadající Hrdina Věže je reprezentován jedním modelem Hrdiny Frakce Věž a objeví se na Poli Osady Dílku \\#F1 (a obsadí ho)."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:105
+#, no-wrap
+msgid "Place your Main Hero on the center Field of the Inferno Starting S6 Map Tile."
+msgstr "Umístěte svého Hlavního Hrdinu na středové Pole Startovního Dílku Peklo S6."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:107
+#, no-wrap
+msgid "Place your Secondary Hero, represented by one Dungeon Faction Hero model of your choice, on the Settlement of the F2 Map Tile. This Settlement produces no resources."
+msgstr "Umístěte svého Sekundárního Hrdinu, reprezentovaného jedním modelem Hrdiny Frakce Kobka (podle vašeho výběru), na Pole Osady Dílku F2. Tato Osada neprodukuje žádné suroviny."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:109
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Podmínky Vítězství"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:111
+#, no-wrap
+msgid "Capture all Enemy Settlements (F3, F10, \\#F1) and Steadwick (S3) before Queen Catherine Ironfist arrives at the end of Round 16."
+msgstr "Obsaďte všechny nepřáteli ovládané Osady (F3, F10, \\#F1) a dobyjte Steadwick (S3) dříve, než dorazí královna Catherine Ironfistová na konci 16. Kola."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:113
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Podmínky Porážky"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:115
+#, no-wrap
+msgid "You lose if any of the following occur:"
+msgstr "Scénář prohrajete nastane-li libovolná událost z:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:116
+#, no-wrap
+msgid "You lose one Combat encounter with your Main Hero (Surrendering costs 10~:gold:, and does not count as a defeat)."
+msgstr "Prohrajete Souboj se svým Hlavním Hrdinou (Kapitulace stojí 10~:gold: a nepočítá se jako porážka)."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:117
+#, no-wrap
+msgid "You lose your Faction Town on the S6 Map Tile."
+msgstr "Ztratíte kontrolu nad svým Frakčním Městem na Dílku Mapy S6."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:118
+#, no-wrap
+msgid "You run out of time -- you have time till the end of Round 16."
+msgstr "Dojde vám čas -- misi musíte splnit do konce 16. Kola."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:120
+#, no-wrap
+msgid "Timed Events"
+msgstr "Časované Události"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:122
+#, no-wrap
+msgid "*1st Round:*"
+msgstr "*1. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:123
+#, no-wrap
+msgid "Read \"Congratulations\" section."
+msgstr "Přečtěte sekci \"Gratulujeme\"."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:125
+#, no-wrap
+msgid "*2nd Round:*"
+msgstr "*2. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:126
+#, no-wrap
+msgid "Read \"News\" section."
+msgstr "Přečtete sekci \"Novinky\""
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:128
+#, no-wrap
+msgid "*5th Round:*"
+msgstr "*5. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:129
+#, no-wrap
+msgid "Read: \"First Report\" section."
+msgstr "Přečtěte sekci \"První Hlášení\""
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:131
+#, no-wrap
+msgid "*10th Round:*"
+msgstr "*10. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:132
+#, no-wrap
+msgid "For any Enemy Settlements (F3, F10, \\#F1) that have not been defeated, an additional Enemy Charging Hero of that Faction appears on each Settlement at the beginning of this Round."
+msgstr "Za každou Nepřátelskou Osadu (F3, F10, \\#F1), která nebyla poražena, se na začátku tohoto Kola objeví v každé takové Osadě další Útočící Hrdina této Frakce."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:135
+#, no-wrap
+msgid "*11th Round:*"
+msgstr "*1. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:136
+#, no-wrap
+msgid "Read \"Second Report\" section."
+msgstr "Přečtěte sekci \"Druhé Hlášení\""
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:138
+#, no-wrap
+msgid "*13th Round:*"
+msgstr "*13. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:139
+#, no-wrap
+msgid "Read \"First Warning\" section."
+msgstr "Přečtěte sekci \"První Varování\"."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:141
+#, no-wrap
+msgid "*15th Round:*"
+msgstr "*15. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:142
+#, no-wrap
+msgid "Read \"Second Warning\" section."
+msgstr "Přečtěte sekci \"Druhé Varování\"."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:144
+#, no-wrap
+msgid "*16th Round:*"
+msgstr "*16. Kolo:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:145
+#, no-wrap
+msgid "Read \"The Ending\" section *at the end of the Round*."
+msgstr "*Na konci Kola* přečtěte sekci \"Konec\""
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:147
+#, no-wrap
+msgid "*When you complete the Scenario:*"
+msgstr "*Když dokončíte Scénář:*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:148
+#, no-wrap
+msgid "Read: \"Congratulations! You captured Steadwick and are victorious!\""
+msgstr "Čtěte: \"Gratulujeme! Dobyli jste Steadwick a zvítězili jste!\""
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:150
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatečná Pravidla"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:152
+#, no-wrap
+msgid "During this \"Inferno\" Campaign Scenario, the following rules apply:"
+msgstr "Během tohoto Scénáře Kampaně \"Peklo\" platí následující pravidla:"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:153
+#, no-wrap
+msgid "General Kendal does not move and only waits in his Town. He starts with Walls, Gate, and Arrow Tower on his side of the Combat Board."
+msgstr "Hrdina Generál Kendal se nepohybuje a čeká pouze ve svém Městě. Začíná se Hradbami, Bránou a Střílnou na jejich straně Desky Bojiště."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:155
+#, no-wrap
+msgid "The difficulty Level of every Combat encounter on the map increases by one till the end of the Scenario (see page 35, \"Field Difficulty Level Table\" in the Core Rulebook)."
+msgstr "Úroveň obtížnosti každého Souboje se do konce Scénáře zvýší o jednu Úroveň (viz strana 35, \"Tabulka Obtížnosti Pole\" v Základních Pravidlech)."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:157
+#, no-wrap
+msgid "The Enemy Charging Heroes have only 2 Movement Points, instead of 3. They ignore everything else (including Mines and Settlements if possible) and go straight for the player's Faction Town (on Map Tile S6). They do not pursue the player directly, but if they happen to be on the same Map Tile, they will attack the player's Main Hero (not Secondary)."
+msgstr "Nepřátelští Hrdinové mají pouze 2 BP, místo 3. Ignorují vše ostatní (včetně Dolů a Osad, pokud je to možné) a jdou přímo do hráčova Frakčního Města (na Dílku Mapy S6). Nepokračují přímo za hráčem, ale pokud se náhodou nacházejí na stejném Dílku Mapy, zaútočí na Hlavního Hrdinu hráče (ne Sekundárního)."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:161
+#, no-wrap
+msgid "The borders on the Castle Starting Map Tile S3 cannot be crossed by any means until all Enemy Settlements (F3, F10, \\#F1) have been defeated."
+msgstr "Hranice na Startovním Dílku Mapy Hrad S3 nelze překročit žádným způsobem, dokud všechny Nepřátelské Osady (F3, F10, \\#F1) nebudou poraženy."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:163
+#, no-wrap
+msgid "Gain 2~:valuables: every time you defeat Enemy Charging Heroes."
+msgstr "Porážka Nepřátelských Hrdinů poskytuje 2~:valuables:."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:164
+#, no-wrap
+msgid "Obelisks give you 1~:valuables: and function as a \"Castle Gate\" location (only if you have the \"Castle Gate\" built in your Town)."
+msgstr "Obelisky vám dávají 1~:valuables: a fungují jako lokace \"Hradní Brána\" (pouze pokud ji máte postavenou ve svém Městě)."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:166
+#, no-wrap
+msgid "The Story"
+msgstr "Příběh"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:168
+#, no-wrap
+msgid "*Congratulations*"
+msgstr "*Gratulujeme*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:170
+#, no-wrap
+msgid "You are to be congratulated on your progress so far. You have laid waste to Eastern Erathia, and are now within striking distance of the Erathian capital of Steadwick. You must capture the capital quickly!"
+msgstr "Musíme vám poblahopřát k dosavadnímu pokroku. Zpustošili jste východní Erathii a nyní jste na dosah erathijského hlavního města Steadwick. Musíte jej rychle dobýt!"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:174
+#, no-wrap
+msgid "*News*"
+msgstr "*Novinky*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:176
+#, no-wrap
+msgid "Not only have Bracada and AvLee sent reinforcements, but we have received news that Queen Catherine Ironfist is marching a sizeable army from the south. We must control the capital and its garrisons before she arrives."
+msgstr "Nejenže Bracada a AvLee poslali posily, ale dostali jsme zprávy, že královna Catherine Ironfistová pochoduje s početnou armádou z jihu. Musíme ovládnout hlavní město a jeho posádky dříve, než královna dorazí."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:179
+#, no-wrap
+msgid "You have just received a report on the progress of Queen Catherine. Forces from Nighon and Eeofol are attempting to delay her march to Steadwick, but doubt that they can delay her more than two or three months."
+msgstr "Právě jste obdrželi zprávu o postupu královny Catherine. Síly z Nighonu a Eeofolu se pokoušejí zdržet její postup, ale pochybují, že ji dokážou zdržet déle než dva nebo tři měsíce."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:182
+#, no-wrap
+msgid "*First Report*"
+msgstr "*První Hlášení*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:184
+#, no-wrap
+msgid "You receive a report from the south. Queen Catherine's forces have been sufficiently delayed, allowing you at least two months more to reach the capitol, but our own forces have suffered significant losses. Do not let their sacrifice go to waste."
+msgstr "Obdrželi jste hlášení z jihu. Síly královny Catherine byly dostatečně zdrženy, což vám poskytuje nejméně dva měsíce navíc k dosažení hlavního města, ale naše vlastní síly utrpěly značné ztráty. Nenechte jejich oběť přijít vniveč."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:188
+#, no-wrap
+msgid "*Second Report*"
+msgstr "*Druhé Hlášení*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:190
+#, no-wrap
+msgid "You receive a report from the south. Our forces continue to throw themselves in the path of Queen Catherine's armies, yet she continues to march northward. You have, at most, three or four weeks before she can reach the capital."
+msgstr "Obdrželi jste hlášení z jihu. Naše síly se nadále vrhají do cesty armádám královny Catherine, ale ona stále pochoduje na sever. Máte nanejvýš tři nebo čtyři týdny, než se dostane do hlavního města."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:194
+#, no-wrap
+msgid "*First Warning*"
+msgstr "*První Varování*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:196
+#, no-wrap
+msgid "Queen Catherine's march continues -- her forces are just two weeks away. If you do not hurry, we will not have time to secure the capital before her arrival."
+msgstr "Pochod královny Catherine pokračuje -- její síly jsou jen dva týdny daleko. Pokud si nepospíšíte, nebudeme mít čas zabezpečit hlavní město před jejím příjezdem."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:199
+#, no-wrap
+msgid "*Second Warning*"
+msgstr "*Druhé Varování*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:201
+#, no-wrap
+msgid "Your scouts report sighting Queen Catherine's army seven days to the southwest. If she reaches the capitol before you, all is lost."
+msgstr "Vaši zvědové hlásí, že spatřili armádu královny Catherine sedm dní na jihozápad. Pokud dorazí do hlavního města před vámi, je vše ztraceno."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:204
+#, no-wrap
+msgid "*The Ending*"
+msgstr "*Konec*"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:206
+#, no-wrap
+msgid "This morning, a massive army lead by Queen Catherine Ironfist arrived at the Erathian capitol of Steadwick. We have no choice but to retreat our forces. You have failed us... miserably."
+msgstr "Dnes ráno dorazila do erathijského hlavního města Steadwick obrovská armáda vedená královnou Catherine Ironfistovou. Nemáme jinou možnost než stáhnout naše síly. Zklamali jste nás... žalostně."
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:210
+#, no-wrap
+msgid "If Steadwick has not been captured, the Scenario is lost!"
+msgstr "Pokud nebyl Steadwick dobyt, prohráli jste Scénář!"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:224
+#, no-wrap
+msgid "Steadwick"
+msgstr "Steadwick"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:226
+#, no-wrap
+msgid "Rampart \\ Map Tiles"
+msgstr "Dílky Mapy \\ Bašty"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:227
+#, no-wrap
+msgid "Necropolis \\ Map Tiles"
+msgstr "Dílky Mapy \\ Nekropole"
+
+#. type: text
+#: campaigns/inferno_steadwicks_fall.typ:228
+#, no-wrap
+msgid "Castle \\ Map Tiles"
+msgstr "Dílky Mapy \\ Hradu"

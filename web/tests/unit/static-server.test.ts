@@ -64,17 +64,11 @@ test("a malformed percent-encoding is refused, not a server error", async () => 
 });
 
 test("the rest of web/ is served where it sits, for the page's ../ URLs", async () => {
-  const response = await get("/web/shared/vendor/texlyre-busytex.js");
+  const response = await get("/web/LICENSE");
   assert.equal(response.status, 200);
 });
 
-test("every response carries the headers the engine needs", async () => {
-  const response = await get("/web/app/");
-  assert.equal(response.headers.get("cross-origin-opener-policy"), "same-origin");
-  assert.equal(response.headers.get("cross-origin-embedder-policy"), "require-corp");
-});
-
 test("/web/repo/ maps to the repository root", async () => {
-  const response = await get("/web/repo/metadata.tex");
+  const response = await get("/web/repo/main.typ");
   assert.equal(response.status, 200);
 });

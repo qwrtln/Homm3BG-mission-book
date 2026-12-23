@@ -1,0 +1,295 @@
+# Czech translations for Homm package
+# Copyright (C) 2024 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-05-06 14:05+0000\n"
+"Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/coop-scenarios/emerald_island/cs/>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"X-Generator: Weblate 5.12-dev\n"
+
+#. type: text
+#: coops/emerald_island.typ:4
+#, no-wrap
+msgid "Cooperative Scenario"
+msgstr "Kooperativní Scénář"
+
+#. type: text
+#: coops/emerald_island.typ:5
+#, no-wrap
+msgid "Emerald Island"
+msgstr "Smaragdový Ostrov"
+
+#. type: text
+#: coops/emerald_island.typ:10
+#, no-wrap
+msgid "*Author:* Invoceusse"
+msgstr "*Autor:* Invoceusse"
+
+#. type: text
+#: coops/emerald_island.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1222679455261261986\")[Archon Studio Discord]"
+msgstr "*Zdroj:* #link(\"https://discord.com/channels/740870068178649108/1222679455261261986\")[Archon Studio Discord]"
+
+#. type: text
+#: coops/emerald_island.typ:14
+#, no-wrap
+msgid "_Lord Markham has decided to organize a treasure hunt and you and your friends are going to take part. But hurry up! Other teams are also on the trail, and one of them is almost finished! And above all, beware: it seems that a creature identified as a dragon lurks on this island!_"
+msgstr "_Lord Markham se rozhodl uspořádat honbu za pokladem a vy a vaši přátelé se jí zúčastníte. Ale pospěšte si! Další týmy jsou také na stopě a jeden z nich je téměř u konce! Dávajte si ale pozor: zdá se, že na tomto ostrově číhá tvor vypadající jako drak!_"
+
+#. type: text
+#: coops/emerald_island.typ:18
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Délka Scénáře"
+
+#. type: text
+#: coops/emerald_island.typ:20
+#, no-wrap
+msgid "This Scenario is played over 8 Rounds."
+msgstr "Tento Scénář se hraje na 8 Kol."
+
+#. type: text
+#: coops/emerald_island.typ:22
+#, no-wrap
+msgid "Player Setup"
+msgstr "Příprava Hráče"
+
+#. type: text
+#: coops/emerald_island.typ:24
+#, no-wrap
+msgid "*Player Count:* 1 -- 4"
+msgstr "*Počet Hráčů:* 1 -- 4"
+
+#. type: text
+#: coops/emerald_island.typ:26
+#, no-wrap
+msgid "*Starting Resources:* 5~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Suroviny:* 5~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/emerald_island.typ:28
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Příjem:* 10~:gold:, 0~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/emerald_island.typ:30
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Úvodní Jednotky:*"
+
+#. type: text
+#: coops/emerald_island.typ:31
+#, no-wrap
+msgid "A \"Pack\" of chosen :bronze: Units"
+msgstr "Tlupa :bronze: Jednotek dle tvého výběru"
+
+#. type: text
+#: coops/emerald_island.typ:32
+#, no-wrap
+msgid "A \"Few\" chosen :bronze: Units"
+msgstr "Hrstka :bronze: Jednotek dle tvého výběru"
+
+#. type: text
+#: coops/emerald_island.typ:34
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Městské Budovy:* :bronze: Obydlí"
+
+#. type: text
+#: coops/emerald_island.typ:36
+#, no-wrap
+msgid "*Map Tile Pool:* If you wish, you can distribute the II--III Tiles equally to each player rather than laying them out as proposed."
+msgstr "*Dílky Mapy na ruce:* Pokud si přejete, můžete Dílky II--III rozdělit rovnoměrně mezi každého hráče, místo aby byly rozmístěny podle návrhu ve Scénáři."
+
+#. type: text
+#: coops/emerald_island.typ:38
+#, no-wrap
+msgid "Map Setup"
+msgstr "Příprava Mapy"
+
+#. type: text
+#: coops/emerald_island.typ:40
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři (_H_ znamená počet hráčů):"
+
+#. type: text
+#: coops/emerald_island.typ:41
+#, no-wrap
+msgid "P × Starting (I) Map Tile"
+msgstr "H × Startovní (I) Dílek Mapy"
+
+#. type: text
+#: coops/emerald_island.typ:42
+#, no-wrap
+msgid "4P × Far (II--III) Map Tile"
+msgstr "4H × Vzdálený (II--III) Dílek Mapy"
+
+#. type: text
+#: coops/emerald_island.typ:44
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Podmínky Vítězství"
+
+#. type: text
+#: coops/emerald_island.typ:46
+#, no-wrap
+msgid "Flag all Mines and Settlements. (Don't forget the Building Materials Mine in Tile I. Each Tile II--III contains one Mine or Settlement with a Level III fight.)"
+msgstr "Obsaďte všechny Doly a Osady. (Nezapomeňte na Důl na Stavební Materiály na Dílku I. Každý Dílek II--III obsahuje jeden Důl nebo Osadu s Soubojem na Úrovni III.)"
+
+#. type: text
+#: coops/emerald_island.typ:48
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Podmínky Porážky"
+
+#. type: text
+#: coops/emerald_island.typ:50
+#, no-wrap
+msgid "There are unflagged Mines or Settlements left in map at the end of Round 8."
+msgstr "Na konci 8. Kola zůstanou na mapě neobsazené Doly nebo Osady."
+
+#. type: text
+#: coops/emerald_island.typ:52
+#, no-wrap
+msgid "Timed Events"
+msgstr "Časované Události"
+
+#. type: text
+#: coops/emerald_island.typ:54
+#, no-wrap
+msgid "*5th Round:*"
+msgstr "*5. Kolo:*"
+
+#. type: text
+#: coops/emerald_island.typ:55
+#, no-wrap
+msgid "Gain again the result of one Field with a Black Cube."
+msgstr "Získejte znovu výsledek jednoho Pole s Černou Kostičkou."
+
+#. type: text
+#: coops/emerald_island.typ:57
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatečná Pravidla"
+
+#. type: text
+#: coops/emerald_island.typ:59
+#, no-wrap
+msgid "Ignore any yellow lines between Tiles I (but not between Tiles I and Tiles II--III)."
+msgstr "Ignorujte jakékoliv žluté čáry mezi Dílky I (ale ne mezi Dílky I a Dílky II--III)"
+
+#. type: text
+#: coops/emerald_island.typ:60
+#, no-wrap
+msgid "You can't build a :golden: Dwelling."
+msgstr "Nemůžete postavit :golden: Obydlí."
+
+#. type: text
+#: coops/emerald_island.typ:61
+#, no-wrap
+msgid "You can give Units to another player, even outside your Turn, if one of your Heroes is:"
+msgstr "Můžete předat Jednotky jinému hráči, dokonce i mimo svůj Tah, pokud je jeden z vašich Hrdinů:"
+
+#. type: text
+#: coops/emerald_island.typ:62
+#, no-wrap
+msgid "On the same Map Tile as another player's Hero."
+msgstr "Na stejném Dílku Mapy jako Hrdina jiného hráče."
+
+#. type: text
+#: coops/emerald_island.typ:63
+#, no-wrap
+msgid "In another player's Town."
+msgstr "Ve Městě jiného hráče."
+
+#. type: text
+#: coops/emerald_island.typ:64
+#, no-wrap
+msgid "Next to another player's Hero."
+msgstr "Vedle Hrdiny jiného hráče."
+
+#. type: text
+#: coops/emerald_island.typ:65
+#, no-wrap
+msgid "If you have no Units in your Unit Deck (after a battle or if you do not keep at least one Unit), return all your Units to your Faction's Unit pool (even if another player has one or more of your Units). This includes Units you've previously given to another player."
+msgstr "Pokud nemáte žádné Jednotky ve svém Balíčku Jednotek (po bitvě nebo pokud si neuchováte alespoň jednu Jednotku), vraťte všechny své Jednotky do Balíčku Jednotek své Frakce (i když jiný hráč má jednu nebo více vašich Jednotek). To zahrnuje i Jednotky, které jste dříve předali jinému hráči."
+
+#. type: text
+#: coops/emerald_island.typ:68
+#, no-wrap
+msgid "When in another player's Town, you may Recruit or Reinforce their Units, either for them or for yourself. You need the other player's permission for it. Corresponding Dwellings or Citadel must be built to do so."
+msgstr "Když jste ve Městě jiného hráče, můžete Naverbovat nebo Posílit jejich Jednotky, buď pro daného hráče nebo pro sebe. Potřebujete k tomu povolení druhého hráče, a musí k tomu být postavena odpovídající Obydlí nebo Citadela."
+
+#. type: text
+#: coops/emerald_island.typ:69
+#, no-wrap
+msgid "For the last Mine/Settlement battle, add a :golden: Neutral Unit. You have unlimited Turns for this battle. You can't use Expert Diplomacy to skip this battle!"
+msgstr "Pro poslední Souboj o Důl/Osadu přidejte :golden: Neutrální Jednotku. Pro tento Souboj máte neomezený počet Tahů. K přeskočení tohoto Souboje nemůžete použít Pokročilou Diplomacii!"
+
+#. type: text
+#: coops/emerald_island.typ:72
+#, no-wrap
+msgid "The first time you reach Level IV, gain your second specialty."
+msgstr "Poprvé, když dosáhnete Úrovně IV, získáte svou druhou Kartu Zaměření."
+
+#. type: text
+#: coops/emerald_island.typ:73
+#, no-wrap
+msgid "When you reach Level IV, move your Token on the Level tracker to Level III."
+msgstr "Když dosáhnete Úrovně IV, přesuňte svůj Žeton na počítadle Úrovní na Úroveň III."
+
+#. type: text
+#: coops/emerald_island.typ:74
+#, no-wrap
+msgid "Additionally, no player can:"
+msgstr "Navíc žádný hráč nemůže:"
+
+#. type: text
+#: coops/emerald_island.typ:75
+#, no-wrap
+msgid "Attack other Heroes."
+msgstr "Útočit na jiné Hrdiny."
+
+#. type: text
+#: coops/emerald_island.typ:76
+#, no-wrap
+msgid "Capture a Mine or Settlement that is already Flagged."
+msgstr "Zmocnit se Dolu nebo Osady, které jsou již Obsazeny."
+
+#. type: text
+#: coops/emerald_island.typ:84
+#, no-wrap
+msgid "1-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 1 HRÁČE"
+
+#. type: text
+#: coops/emerald_island.typ:85
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 2 HRÁČE"
+
+#. type: text
+#: coops/emerald_island.typ:86
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 3 HRÁČE"
+
+#. type: text
+#: coops/emerald_island.typ:87
+#, no-wrap
+msgid "4-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 4 HRÁČE"

@@ -10,9 +10,11 @@ However, there is a set of predefined [**templates**](https://github.com/qwrtln/
 
 ## Common guidelines
 
+- Scenarios are written in Typst, which is plain text with a few signs. [**Writing in Typst**](typst.md) lists them.
+
 - New scenarios are contributed to the Draft Book (in the `draft-scenarios/` directory).
 
-- Each scenario type has its own root directory where it belongs: `coops`, `clash`, `campaigns`, or `alliances`. Apart from adding the scenario itself, you have to register it in the directory's `main.tex`.
+- Each scenario type has its own root directory where it belongs: `coops`, `clash`, `campaigns`, or `alliances`. Apart from adding the scenario itself, you have to add it to `draft-scenarios/drafts.typ`: copy a line such as `#add("draft-scenarios/clash/obelisk")`.
 
 - Register the scenario in two more places, or the pull request checks fail:
   - a row in `README.md` with a link containing `en-<file name>-color/` (copy an existing row);
@@ -41,14 +43,15 @@ However, there is a set of predefined [**templates**](https://github.com/qwrtln/
 
 ## Solo Campaign
 
-Your first scenario should start with the following line that adds a record to the table of contents:
+The `type` of each scenario is the name of the campaign.
+The first scenario also has a line `campaign:`, which adds the campaign to the table of contents, above its scenarios.
+Other game types (Clash, Alliance, Cooperative) don't need it.
 
-```latex
-\cleardoublepage\phantomsection\addcontentsline{toc}{section}{\protect\numberline{} {} {} {} {}<Campaign Name Here>}
-```
-
-The `\addscenariosection` has to set its default parameter to `subsection` to appear correctly in table of contents. Other game types (Clash, Alliance, Cooperative) don't need the extra parameter.
-
-```latex
-\addscenariosection[subsection]{1}{Campaign name}{Scenario name}{\images/title.png}
+```typst
+#scenario(
+  type: [Castle Campaign − The Queen's Gambit],
+  title: [1\. Greek Gift],
+  image: "images/catherine.png",
+  campaign: [The Queen's Gambit],
+) <castle-greek-gift>
 ```

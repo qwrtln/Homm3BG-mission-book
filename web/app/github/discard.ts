@@ -62,9 +62,9 @@ async function discard(): Promise<void> {
       username: context.username,
     });
     if (!draft) throw new Error(`"${target.branch}" has no scenario file on GitHub.`);
-    if (draft.texPath !== path) throw new Error(`"${target.branch}" holds "${draft.texPath}", not "${path}".`);
+    if (draft.sourcePath !== path) throw new Error(`"${target.branch}" holds "${draft.sourcePath}", not "${path}".`);
     const [content, assets] = await Promise.all([
-      getRepoFile(token, target.owner, target.repo, draft.texPath, target.branch),
+      getRepoFile(token, target.owner, target.repo, draft.sourcePath, target.branch),
       Promise.all(
         draft.assets.map(async (a) => ({
           path: a.path,
@@ -72,7 +72,7 @@ async function discard(): Promise<void> {
         })),
       ),
     ]);
-    if (content == null) throw new Error(`"${draft.texPath}" is no longer on that branch.`);
+    if (content == null) throw new Error(`"${draft.sourcePath}" is no longer on that branch.`);
     // Superseded while this was in flight: another scenario is open, or the user signed out.
     if (store.getState().chosenPath !== path || githubSaveState.lastSaveTarget !== target || getToken() !== token) {
       setStatus(readyStatus());
@@ -86,7 +86,7 @@ async function discard(): Promise<void> {
     resetUploads();
     restoreUploads(assets);
     saveDraft(path, content);
-    await saveOpenedText(path, content, draft.texSha);
+    await saveOpenedText(path, content, draft.sourceSha);
     await clearUploads(path);
     markClean();
     githubSaveState.committedUploads = new Set(draft.assets.map((asset) => asset.path));

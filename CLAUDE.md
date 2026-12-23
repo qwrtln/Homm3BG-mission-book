@@ -1,15 +1,16 @@
 # Homm3BG Mission Book
 
-Two projects share this repository. They share no tooling, no language and no
-build. A change touches either the book (repository root) or `web/`, not
-both; only the repository-wide lint rules span the two.
+Two projects share this repository. They share no tooling. A change touches
+either the book (repository root) or `web/`, not both; only the repository-wide
+lint rules span the two. The builder compiles the book's `.typ` files in the
+browser, so a change to `lib/` or `templates/` reaches it too.
 
-1. **The Mission Book** — a fan-made LaTeX book of scenarios for *Heroes of
+1. **The Mission Book** — a fan-made book of scenarios, written in Typst, for *Heroes of
    Might & Magic III: The Board Game*, built at the repository root. This file
    covers it.
 2. **The scenario builder** — a browser app under `web/` that lets a
    contributor write a scenario, compile it in-browser and open a pull request
-   without a local LaTeX toolchain. See `web/CLAUDE.md`; nothing below applies
+   without a local toolchain. See `web/CLAUDE.md`; nothing below applies
    to it except the repository-wide lint rules.
 
 ## The book
@@ -17,7 +18,7 @@ both; only the repository-wide lint rules span the two.
 ### Vocabulary
 
 - **Mission Book** — the finished, community-vetted, playtested document
-  (`main_<lang>.tex`, assembled from `structure.tex`).
+  (`main.typ`, one file for all languages).
 - **Draft Scenarios** — the companion booklet (`draft-scenarios/`), where a
   scenario incubates before it graduates into the Mission Book. Use the
   `graduate-scenario` skill to promote one.
@@ -28,55 +29,66 @@ both; only the repository-wide lint rules span the two.
   - **Campaign** (`campaigns/`) — linked multi-scenario stories, grouped into
     Castle-named subsections (e.g. "The Queen's Gambit").
   `draft-scenarios/` mirrors these and adds `alliances/`.
-- **Random Scenario** (`sections/random_scenario.tex`) — guidelines for
+- **Random Scenario** (`sections/random_scenario.typ`) — guidelines for
   generating an ad-hoc scenario instead of playing a fixed one. Every type it
   generates (Free-for-All, Grail, King of the Hill) is Clash-style; it has no
   Coop or Campaign equivalent.
-- **Competitive Play** (@sections/competitive_play.tex) — custom rules for
+- **Competitive Play** (@sections/competitive_play.typ) — custom rules for
   *fair competitive play*.
 
 ### Structure
 
-`structure.tex` fixes the assembly order: title page → intro/ToC → Introduction
+`main.typ` lists every file in book order: title page → intro/ToC → Introduction
 → Coop → Clash → Random Scenario → Campaign → Competitive Play → Credits → back
-cover. Each category's `main.tex` `\input`s its scenarios in book order. For
-adding a scenario (templates, registration, campaign `[subsection]` quirk) see
-`docs/scenarios.md`.
+cover. `draft-scenarios/drafts.typ` does the same for the Draft Scenarios. For
+adding a scenario (templates, registration) see `docs/scenarios.md`.
 
-A scenario file opens with `\addscenariosection{...}` and carries an Author, a
-Source link, an italic flavor-text blurb, and Player Setup (including Player
-Count). That header block is the source for a scenario's "hook" elsewhere in
+All layout is in `lib/book.typ` (the Random Scenario's drawings have their own
+`lib/random-scenario.typ`). Scenario files hold text and a few plain
+commands from it; people who don't program write and translate them. The syntax
+and the commands are in `docs/typst.md`. Fix a layout problem in the shared
+place, or with a visible spacing or break command in the scenario. Never put a
+long calculation into a scenario file.
+
+A scenario file opens with `#scenario(...)` and carries an Author, a Source
+link, an italic flavor-text blurb, and Player Setup (including Player Count). That header block is the source for a scenario's "hook" elsewhere in
 the book — do not invent a second one.
 
-Icons come from `\svg{<name>}`, resolved against `assets/glyphs*` and
-precompiled into `svg-inkscape/`.
+Icons are written `:<name>:` and come from `assets/glyphs/<name>.svg`.
 
 ### Building
 
-Never run LaTeX directly. Run every `tools/` script through the container
-wrapper: `./run.sh tools/build.sh [args]` (see `docs/container.md`). Script
-flags and examples are in `docs/scripts.md`.
+Run every `tools/` script through the container wrapper:
+`./run.sh tools/build.sh [args]` (see `docs/container.md`). Script flags and
+examples are in `docs/scripts.md`. A book builds in seconds: build and look at
+the pages after every change to `lib/book.typ`, in every language.
 
-`latexmkrc` turns `HOMM3_*` environment variables into LaTeX toggles
-(`printable`, `noartbackground`, `githubbuild`, `individualscenario`); the
-build flags set them. Build artifacts (`*.aux`, `*.fls`, `*.pdf`, …) litter the
-repository root and are ignored — do not commit them, and do not mistake them
-for sources.
+`tools/build.sh` passes its choices to Typst as `--input`: `lang`, `scenario`,
+`feedback`, `commit`, `mono`. The printable mode is not ported. A change to
+`lib/book.typ` can break the monochrome book (`-m`) alone, so build that too.
+PDF files in the repository root are build results and ignored — do not commit
+them.
 
 ### Translations
 
-English is the only source. `po4a.cfg` maps each `.tex` file to
-`translations/<file>.tex/<lang>.po`, and po4a generates
-`<dir>/translated/<lang>/`. Languages: pl, fr, cs, de, ru.
+English is the only source. `po4a.cfg` maps each `.typ` file to
+`translations/<file>.typ/<lang>.po`, and `tools/translate.sh` generates
+`<dir>/translated/<lang>/`. Languages: pl, fr, cs, de, ru. Never run `po4a
+po4a.cfg` itself; the script says why. How a `.typ` file is cut into strings is
+in `tools/po4a/Locale/Po4a/Typst.pm`.
 
 - Never hand-edit a file under a `translated/` directory. It is generated.
-- Adding a `.tex` file to the book means adding its `po4a.cfg` entry too;
+- Adding a `.typ` file to the book means adding its `po4a.cfg` entry too;
   `check-po4a-entries.yaml` fails the pull request otherwise.
+- Changing only the markup of an English string makes its translations fuzzy.
+  Change the `msgid` in the `.po` files along with it.
+- A translation keeps its own places for maps, pictures and table rows, with
+  `per-language(...)` in the English file. Do not make it follow English.
 
 ### Translating
 
-- Edit only `translations/<file>.tex/<lang>.po` of the target language. The
-  `.tex` files, the `.pot` and other languages' `.po` stay untouched, even
+- Edit only `translations/<file>.typ/<lang>.po` of the target language. The
+  `.typ` files, the `.pot` and other languages' `.po` stay untouched, even
   for a layout fix; an English source change belongs in a separate pull
   request, which the user opens.
 - Terminology comes from the language's glossary,
@@ -105,21 +117,28 @@ screenshots. Build the scenario (`./run.sh tools/build.sh [<lang>] -s
 Images land in `screenshots/`, and the agent cannot upload them: after
 creating the pull request, tell the user to drag them into its description.
 
+### Contributions in LaTeX
+
+The book was LaTeX before. Old builder drafts and forks can still send `.tex`
+files. They come over with `tools/tex2typ/convert.py` (`docs/typst.md`,
+"Bringing over a LaTeX scenario"); until that is done,
+`check-tex-scenarios.yaml` fails the pull request.
+
 ## Repository-wide lint rules
 
 `.github/workflows/lint-files.yaml` runs on every pull request and fails on:
 
 - Whitespace that breaks @.editorconfig, in any tracked file.
-- In `.tex` files, an uncapitalized book term: Card, Cube, Deck, Faction,
+- In `.typ` files, an uncapitalized book term: Card, Cube, Deck, Faction,
   Field, Grail, Hero, Level, Round, Scenario, Tile, Unit. Append
-  `% no-check-caps` to exempt a line.
-- In `.tex` files, a plain space between a number and a glyph: write
-  `2~\svg{gold}`, not `2 \svg{gold}`. Append `% no-check-hard-space` to
+  `// no-check-caps` to exempt a line.
+- In `.typ` files, a plain space between a number and a glyph: write
+  `2~:gold:`, not `2 :gold:`. Append `// no-check-hard-space` to
   exempt a line. A `.po` string that copies such a source line keeps the `~`
   too, or po4a marks it fuzzy.
-- In `.tex` files, a Roman numeral range with a hyphen: write `(IV--V)`, not
+- In `.typ` files, a Roman numeral range with a hyphen: write `(IV--V)`, not
   `(IV-V)`.
-- A scenario (a file with `\addscenariosection`) missing its `README.md` row
+- A scenario (a file with `#scenario(`) missing its `README.md` row
   (a link containing `en-<file name>-color/`) or, outside campaigns, its exact
   title in `.github/scripts/scenario-authors.json`.
 

@@ -1,0 +1,77 @@
+# Polish translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:09+0100\n"
+"PO-Revision-Date: 2025-10-13 21:50+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#. type: text
+#: sections/language_metadata.typ:3
+#, no-wrap
+msgid "Heroes of Might & Magic III Fan-Made Mission Book"
+msgstr "Heroes of Might & Magic III Fanowska Księga Misji"
+
+#. type: text
+#: sections/language_metadata.typ:5
+#, no-wrap
+msgid "Cooperative Scenarios"
+msgstr "Tryb Kooperacyjny"
+
+#. type: text
+#: sections/language_metadata.typ:7
+#, no-wrap
+msgid "Clash Scenarios"
+msgstr "Tryb Starcia"
+
+#. type: text
+#: sections/language_metadata.typ:9
+#, no-wrap
+msgid "Campaigns"
+msgstr "Kampanie"
+
+#. type: text
+#: sections/language_metadata.typ:11
+#, no-wrap
+msgid "Alliances"
+msgstr "Tryb Sojuszu"
+
+#. type: text
+#: sections/language_metadata.typ:13
+#, no-wrap
+msgid "Community rating: :azure: Overwhelmingly positive"
+msgstr "Ocena społeczności: :azure: Przytłaczająco pozytywna"
+
+#. type: text
+#: sections/language_metadata.typ:15
+#, no-wrap
+msgid "Community rating: :golden: Very positive"
+msgstr "Ocena społeczności: :golden: Bardzo pozytywna"
+
+#. type: text
+#: sections/language_metadata.typ:17
+#, no-wrap
+msgid "Community rating: :silver: Mostly positive"
+msgstr "Ocena społeczności: :silver: W większości pozytywna"
+
+#. type: text
+#: sections/language_metadata.typ:19
+#, no-wrap
+msgid "Community rating: :bronze: Mixed"
+msgstr "Ocena społeczności: :bronze: Mieszana"
+
+#. type: text
+#: sections/language_metadata.typ:22
+#, no-wrap
+msgid "p."
+msgstr "str."

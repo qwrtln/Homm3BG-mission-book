@@ -19,7 +19,6 @@ help() {
 
     Optional Arguments:
       -s, --scenario                Compare against a single scenario.
-      -p, --printable               Compares your build against 'printable' build.
       -m, --mono                    Uses monochrome version of files for baseline comparison.
                                     Only affects GitHub downloads, not local files.
       -g, --highlight               Mark the changed areas: added text in green on your build (right),
@@ -83,11 +82,14 @@ scenario_file_path() {
   local scenario="$2"
   local monochrome="$3"
   local file_suffix=""
+  local other_suffix="_mono"
 
+  # A color name is the start of the monochrome one, which has to be left out.
   if [[ "$monochrome" -eq 1 ]]; then
     file_suffix="_mono"
+    other_suffix="_color"
   fi
-  find "${cache_dir}" -name "${scenario}_${language}${file_suffix}*"
+  find "${cache_dir}" -name "${scenario}_${language}${file_suffix}*" ! -name "*${other_suffix}*"
 }
 
 _sha_from_filename() {
@@ -156,8 +158,10 @@ download_scenario() {
   local filename="$2"
   local monochrome="$3"
   local file_suffix=""
+  local other_suffix="_mono"
   if [[ "$monochrome" -eq 1 ]]; then
     file_suffix="_mono"
+    other_suffix="_color"
   fi
   if [[ "$filename" == "" ]]; then
     filename="${SCENARIO_NAME}_${LANGUAGE}${file_suffix}.pdf"
@@ -178,7 +182,7 @@ download_scenario() {
   curl -o "$cache_dir/$output_filename" "$url"
 
   # Ensure old file is deleted
-  find "$cache_dir" -maxdepth 1 -name "${SCENARIO_NAME}_${LANGUAGE}${file_suffix}*.pdf" ! -name "$output_filename" -delete &> /dev/null
+  find "$cache_dir" -maxdepth 1 -name "${SCENARIO_NAME}_${LANGUAGE}${file_suffix}*.pdf" ! -name "*${other_suffix}*" ! -name "$output_filename" -delete &> /dev/null
 
   echo "$cache_dir/$output_filename"
 }
@@ -322,7 +326,8 @@ while [[ "$1" != "" ]]; do
       DRAFTS=1
       ;;
     -p | --printable )
-      PRINTABLE=1
+      echo "Error: the printable mode is not available with Typst." >&2
+      exit 1
       ;;
     -r | --range )
       shift
@@ -369,9 +374,8 @@ if [[ -z "$RANGE" && -z "$SCENARIO_SEARCH" && "$ALL" -eq 0 ]]; then
 fi
 
 if [[ "$SCENARIO_SEARCH" ]]; then
-  tools/_find_scenario.sh "$SCENARIO_SEARCH"
-  SCENARIO_NAME=$(grep -o "/[a-z_]*\.tex" structure.tex | sed -e "s@/@@" -e "s@.tex@@")
-  git restore structure.tex
+  scenario_file=$(tools/_find_scenario.sh "$SCENARIO_SEARCH") || exit 1
+  SCENARIO_NAME=$(basename "$scenario_file" .typ)
 fi
 
 # Set the identifier for file paths and naming
@@ -478,7 +482,7 @@ for page in "${pages[@]}"; do
   fi
 
   echo "Combining pages $(printf %02d "$page")..."
-  magick montage "$aa_file" "$bb_file" -tile 2x1 -geometry +0+0 "${tmp_dir}/${identifier}-$(printf %02d "$page").png" && \
+  magick "$aa_file" "$bb_file" +append "${tmp_dir}/${identifier}-$(printf %02d "$page").png" && \
   rm "$aa_file" "$bb_file" &
 done
 wait

@@ -1,0 +1,23 @@
+name: Scenario waits for a maintainer
+
+# The books are made from .typ files. Old Scenario Builder drafts and forks can still send .tex.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.tex'
+      - 'translations/*.tex/**'
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    name: A maintainer converts this scenario to Typst
+    steps:
+      # The commit GitHub tests is the merge into main: its first parent is main.
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Check for scenarios in LaTeX
+        run: .github/scripts/check-tex-scenarios.sh

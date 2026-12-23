@@ -1,6 +1,6 @@
 ---
 name: editor-update
-description: Build a feature or fix a bug in the browser scenario builder under web/ — app, shared parsers, compile/PDF preview, GitHub pull-request flow, picker, search, routes — with tests and every test-web.yaml gate. Use for any add, change, fix or debug request there, even when "web/" isn't named. Not for Mission Book .tex scenarios.
+description: Build a feature or fix a bug in the browser scenario builder under web/ — app, shared parsers, compile/PDF preview, GitHub pull-request flow, picker, search, routes — with tests and every test-web.yaml gate. Use for any add, change, fix or debug request there, even when "web/" isn't named. Not for Mission Book scenarios.
 ---
 
 # Web scenario editor: feature or bugfix
@@ -111,8 +111,7 @@ web/serve.sh        # run in the background, or in a Herdr pane
 ```
 
 Wait for the line `Open http://127.0.0.1:8000/web/app/`, then open
-`http://127.0.0.1:8000/web/app/` with `xdg-open`. First run fetches the
-BusyTeX engine (a few hundred MB) — warn the user. If port 8000 is taken,
+`http://127.0.0.1:8000/web/app/` with `xdg-open`. If port 8000 is taken,
 pass another port as the first argument and open that one instead.
 
 Tell the user how to stop the server when they are done.

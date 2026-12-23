@@ -1,22 +1,18 @@
-// Tier 1 check of what the .tex editor offers inside \svg{...}.
+// Tier 1 check of what the editor offers inside a `:name:`.
 
 import assert from "node:assert/strict";
-import { existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
 import test from "node:test";
 
-import { CORE_GLYPHS } from "../../shared/build-plan.ts";
+import { glyphCatalog } from "../../glyph-usage.ts";
 import {
+  CORE_GLYPHS,
   countGlyphUses,
   glyphCompletions,
   glyphContext,
   matchGlyph,
-  missingBrace,
-  parseGlyphManifest,
-  parseGlyphUsage,
   plainGlyph,
 } from "../../shared/glyph-completion.ts";
-import { readRepoFile, repoRoot } from "../helpers/repo.ts";
+import { repoRoot } from "../helpers/repo.ts";
 
 /**
  * The context at the "|" in `marked`, with the "|" taken out.
@@ -39,37 +35,19 @@ function names(manifest: string[], usage: Record<string, number>, typed: string)
   return glyphCompletions(manifest, usage, typed).map(({ name }) => name);
 }
 
-test("right after \\svg, a pick writes the braces too", () => {
-  assert.deepEqual(contextAt("Pay 2 \\svg|"), { typed: "", from: 10, to: 10, open: "{", close: "}" });
-  assert.deepEqual(contextAt("Pay \\svg| now")?.open, "{");
+test("a colon that opens a glyph offers names, and a pick closes it", () => {
+  assert.deepEqual(contextAt("Pay 2~:|"), { typed: "", from: 7, to: 7, close: ":" });
+  assert.deepEqual(contextAt("Gain :go|"), { typed: "go", from: 6, to: 8, close: ":" });
+  assert.deepEqual(contextAt("Gain :go|ld: now"), { typed: "go", from: 6, to: 10, close: "" });
+  assert.equal(contextAt(":bronze::sil|")?.typed, "sil", "right after another glyph");
 });
 
-test("\\svgs, the path macro, and other commands are not \\svg", () => {
-  assert.equal(contextAt("\\svgs|"), null);
-  assert.equal(contextAt("\\svg|s/gold.svg"), null, "a letter runs on: the command is \\svgs");
-  assert.equal(contextAt("\\includesvg{|}"), null);
+test("a colon that ends a word opens nothing", () => {
+  assert.equal(contextAt("Player Count:|"), null);
+  assert.equal(contextAt("https:|"), null);
+  assert.equal(contextAt("Ilość:|"), null);
+  assert.equal(contextAt(":gold:|"), null, "past the closing colon");
   assert.equal(contextAt("Plain text|"), null);
-});
-
-test("inside the argument, a pick replaces the whole name and closes a missing brace", () => {
-  assert.deepEqual(contextAt("Gain \\svg{go|"), { typed: "go", from: 10, to: 12, open: "", close: "}" });
-  assert.deepEqual(contextAt("Gain \\svg{go|ld} now"), { typed: "go", from: 10, to: 14, open: "", close: "" });
-  assert.deepEqual(contextAt("\\svg[14]{|}")?.typed, "");
-  assert.deepEqual(contextAt("\\svg [14] {attack-y|")?.typed, "attack-y");
-  assert.equal(contextAt("\\svg{gold}|"), null, "past the closing brace");
-  assert.equal(contextAt("\\svg{gold} and |"), null);
-});
-
-test("a name character typed straight after \\svg gets the braces it skipped", () => {
-  const at = (marked: string) => missingBrace(marked.replace("|", ""), marked.indexOf("|"));
-  assert.deepEqual(at("Gain \\svgg|"), { from: 9, to: 10, text: "{g}", cursor: 11 });
-  assert.deepEqual(at("\\svg_|, then")?.text, "{_}");
-  assert.equal(at("Gain \\svg{g|"), null, "the brace is there");
-  assert.equal(at("Gain \\svg|"), null, "no name character yet");
-  assert.equal(at("Gain \\svg [|"), null, "a size, not a name");
-  assert.equal(at("Gain \\svggo|"), null, "only the first character: the braces were taken back out");
-  assert.equal(at("\\svgp|ath"), null, "typed inside a word already there");
-  assert.equal(at("\\includesvgg|"), null);
 });
 
 test("-mono glyphs are dropped, colored ones stand for their plain glyph", () => {
@@ -144,39 +122,20 @@ test("a glyph with a yellow variant names it for the dark theme", () => {
   assert.equal(offered.find(({ name }) => name === "arrow_right")?.dark, null);
 });
 
-test("uses are counted per literal \\svg call, with or without a size", () => {
-  const counts = countGlyphUses("Pay \\svg{gold} and \\svg[14]{gold}, gain \\svg{attack-yellow}. \\svg{#2} \\svgs/x");
+test("uses are counted per :name:, with or without a size", () => {
+  const counts = countGlyphUses("Pay :gold: and :gold-14:, gain :attack-yellow:. Count: 2, https://x");
   assert.deepEqual(Object.fromEntries(counts), { gold: 2, "attack-yellow": 1 });
-  countGlyphUses("\\svg{gold}", counts);
+  countGlyphUses(":gold:", counts);
   assert.equal(counts.get("gold"), 3, "adds to the counts it is given");
 });
 
-test("the manifest and use counts are checked at entry", () => {
-  assert.deepEqual(parseGlyphManifest(["gold"]), ["gold"]);
-  assert.throws(() => parseGlyphManifest({ gold: 1 }));
-  assert.throws(() => parseGlyphManifest(["gold", 3]));
-  assert.deepEqual(parseGlyphUsage({ gold: 3 }), { gold: 3 });
-  assert.throws(() => parseGlyphUsage(["gold"]));
-  assert.throws(() => parseGlyphUsage({ gold: -1 }));
-  assert.throws(() => parseGlyphUsage({ gold: "3" }));
-});
-
-test("the real manifest offers gold for \\svg{go and no -mono glyph", () => {
-  const manifest = parseGlyphManifest(JSON.parse(readRepoFile("assets/glyphs-inkscape/manifest.json")));
-  assert.ok(names(manifest, {}, "go").includes("gold"));
-  assert.ok(!names(manifest, {}, "").some((name) => name.endsWith("-mono")));
-});
-
-test("the manifest lists every glyph, each with its precompiled pair", () => {
-  const manifest = parseGlyphManifest(JSON.parse(readRepoFile("assets/glyphs-inkscape/manifest.json")));
-  const sources = readdirSync(join(repoRoot, "assets/glyphs"))
-    .filter((file) => file.endsWith(".svg"))
-    .map((file) => file.slice(0, -".svg".length));
-  assert.deepEqual([...manifest].sort(), sources.sort(), "rerun tools/precompile_glyphs.sh");
-  const unbuilt = manifest.filter(
-    (name) =>
-      !existsSync(join(repoRoot, `assets/glyphs-inkscape/${name}_svg-tex.pdf`)) ||
-      !existsSync(join(repoRoot, `assets/glyphs-inkscape/${name}_svg-tex.pdf_tex`)),
+test("the catalog built from the repository offers gold and no -mono glyph", () => {
+  const { names: manifest, usage } = glyphCatalog(repoRoot);
+  assert.ok(names(manifest, usage, "go").includes("gold"));
+  assert.ok(!names(manifest, usage, "").some((name) => name.endsWith("-mono")));
+  assert.ok((usage.gold ?? 0) > 0, "the book writes :gold:");
+  assert.ok(
+    Object.keys(usage).every((name) => manifest.includes(name)),
+    "a counted name is not a glyph",
   );
-  assert.deepEqual(unbuilt, [], "rerun tools/precompile_glyphs.sh");
 });

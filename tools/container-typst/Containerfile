@@ -1,0 +1,94 @@
+# The container for the Typst version of the Mission Book, built for linux/amd64
+# and linux/arm64. It holds no fonts for the book: those are in assets/fonts,
+# and Typst is told to ignore the others. ImageMagick needs one to run montage.
+#
+# Nothing is pinned: a build takes the latest stable release of everything.
+# On a machine that has built it before, build with --pull --no-cache.
+#
+# Debian, not Alpine: PyMuPDF has an Alpine (musllinux) wheel for x86_64, but
+# none for arm64.
+
+FROM docker.io/library/debian:stable-slim AS downloads
+
+RUN <<EOT
+  set -eu
+  apt-get update
+  apt-get install -y --no-install-recommends ca-certificates curl xz-utils
+
+  curl -fsSLo /tmp/typst.tar.xz "https://github.com/typst/typst/releases/latest/download/typst-$(uname -m)-unknown-linux-musl.tar.xz"
+  tar -xJf /tmp/typst.tar.xz -C /usr/local/bin --strip-components=1 --wildcards '*/typst'
+
+  # The name of the po4a file has the version in it: read it from the redirect.
+  po4a=$(basename "$(curl -fsSLo /dev/null -w '%{url_effective}' https://github.com/mquinson/po4a/releases/latest)")
+  curl -fsSLo /tmp/po4a.tar.gz "https://github.com/mquinson/po4a/releases/download/${po4a}/po4a-${po4a#v}.tar.gz"
+  mkdir /opt/po4a
+  tar -xzf /tmp/po4a.tar.gz -C /opt/po4a --strip-components=1 --wildcards '*/po4a' '*/lib' '*/COPYING'
+EOT
+
+FROM docker.io/library/debian:stable-slim AS python
+
+# --only-binary makes the build fail instead of compiling a package.
+# PyMuPDF asks for onnxruntime, networkx and more, for reading the structure of
+# documents. Nothing here does that, so --no-deps leaves them out.
+RUN <<EOT
+  set -eu
+  apt-get update
+  apt-get install -y --no-install-recommends python3-venv
+  python3 -m venv /opt/venv
+  /opt/venv/bin/pip install --no-cache-dir --only-binary=:all: numpy opencv-python-headless
+  /opt/venv/bin/pip install --no-cache-dir --only-binary=:all: --no-deps pymupdf
+  /opt/venv/bin/pip uninstall -y pip
+EOT
+
+FROM docker.io/library/debian:stable-slim
+
+RUN <<EOT
+  set -eu
+  apt-get update
+  apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    entr \
+    fonts-urw-base35 \
+    gettext \
+    git \
+    git-delta \
+    imagemagick \
+    less \
+    liblocale-gettext-perl \
+    libterm-readkey-perl \
+    libtext-wrapi18n-perl \
+    libunicode-linebreak-perl \
+    perl \
+    poppler-utils \
+    python3
+  rm -rf /var/lib/apt/lists/* /usr/share/doc/* /usr/share/man/*
+
+  # --system, so that it also applies when the container runs with --user.
+  git config --system --add safe.directory /data
+
+  # /etc/bash.bashrc, so that the aliases also work with --user.
+  cat >> /etc/bash.bashrc <<'ALIASES'
+alias build="tools/build.sh"
+alias compare="tools/compare_pages.sh"
+alias cpo4a="tools/po4a_commit.sh"
+alias scrshot="tools/pdf2image.sh"
+ALIASES
+EOT
+
+COPY --from=downloads /usr/local/bin/typst /usr/local/bin/typst
+COPY --from=downloads /opt/po4a /opt/po4a
+COPY --from=python /opt/venv /opt/venv
+
+WORKDIR /data
+
+# The font path is relative: run Typst from the root of the repository.
+ENV PATH="/opt/venv/bin:/opt/po4a:${PATH}" \
+    PERL5LIB="/opt/po4a/lib" \
+    LANG=C.UTF-8 \
+    TERM=xterm-256color \
+    TYPST_FONT_PATHS=assets/fonts \
+    TYPST_IGNORE_SYSTEM_FONTS=true \
+    HOMM3BG_CONTAINER=1
+
+CMD ["/bin/bash"]

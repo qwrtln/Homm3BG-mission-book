@@ -29,8 +29,8 @@ const LICENSES = {
   "react-dom": "Permission is hereby granted",
   scheduler: "Permission is hereby granted",
   zustand: "Permission is hereby granted",
-  "TeXlyre BusyTeX": "GNU AFFERO GENERAL PUBLIC LICENSE",
-  "BusyTeX and TeX Live": "LaTeX engine: third-party notices",
+  "@myriaddreamin/typst-ts-web-compiler": "Apache License",
+  "@myriaddreamin/typst.ts": "Apache License",
 };
 
 /**
@@ -92,10 +92,10 @@ test("a click on the backdrop closes the dialog, a click inside it does not", as
   expect(errors).toEqual([]);
 });
 
-test("the bundled libraries come after the LaTeX engine", async ({ app }) => {
+test("the bundled libraries come after the app itself", async ({ app }) => {
   const { page } = app;
   const dialog = await openAbout(page);
-  await expect(dialog.locator(".license-group h4")).toHaveText(["This app", "LaTeX engine", "Bundled libraries"]);
+  await expect(dialog.locator(".license-group h4")).toHaveText(["This app", "Bundled libraries"]);
 });
 
 test("the bundled libraries are listed before any license text loads", async ({ app }) => {
@@ -115,7 +115,7 @@ test("the bundled libraries are listed before any license text loads", async ({ 
   const dialog = await openAbout(page);
   const bundled = dialog.locator("#license-bundled");
   await expect(bundled.locator(".license-name", { hasText: /^zustand$/ })).toBeVisible();
-  await expect(bundled.locator("details.license")).toHaveCount(Object.keys(LICENSES).length - 3);
+  await expect(bundled.locator("details.license")).toHaveCount(Object.keys(LICENSES).length - 1);
   expect(fetched).toEqual([]);
 
   const row = bundled

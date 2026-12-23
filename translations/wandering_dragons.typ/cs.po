@@ -1,0 +1,360 @@
+# Czech translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2026-03-23 23:03+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. type: text
+#: coops/wandering_dragons.typ:4
+#, fuzzy, no-wrap
+#| msgid "Cooperative Scenario"
+msgid "Cooperative Scenario"
+msgstr "Kooperativní Scénář"
+
+#. type: text
+#: coops/wandering_dragons.typ:5
+#, fuzzy, no-wrap
+#| msgid "Stand United"
+msgid "Wandering Dragons"
+msgstr "Sjednoťme se"
+
+#. type: text
+#: coops/wandering_dragons.typ:10
+#, fuzzy, no-wrap
+#| msgid "*Author:* NeuroN"
+msgid "*Authors:* Niilo Salonen, Juhani Salonen"
+msgstr "*Autor:* NeuroN"
+
+#. type: text
+#: coops/wandering_dragons.typ:12
+#, no-wrap
+msgid "_The dragons of this region have grown increasingly erratic and dangerous. You and your allies have decided that the time has come to end their threat once and for all. Beware, however -- some dragons have strayed from the Dragon Utopia and now roam the land. They will strike without hesitation if they feel threatened. Your mission is to slay all dragons in the area, both those guarding the Utopia and those wandering free._"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:18
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Délka Scénáře"
+
+#. type: text
+#: coops/wandering_dragons.typ:20
+#, no-wrap
+msgid "10 Rounds"
+msgstr "10 Kol"
+
+#. type: text
+#: coops/wandering_dragons.typ:22
+#, fuzzy, no-wrap
+#| msgid "Player Setup"
+msgid "Player Setup"
+msgstr "Příprava Hráče"
+
+#. type: text
+#: coops/wandering_dragons.typ:24
+#, fuzzy, no-wrap
+#| msgid "*Player Count:* 2 or 3"
+msgid "*Player Count:* 2--3"
+msgstr "*Počet Hráčů:* 2 nebo 3"
+
+#. type: text
+#: coops/wandering_dragons.typ:26
+#, fuzzy, no-wrap
+#| msgid "*Starting Resources:* 6~:gold:, 2~:building_materials:, 1~:valuables:"
+msgid "*Starting Resources:* 6~:gold:, 2~:building_materials:"
+msgstr "*Úvodní Suroviny:* 6~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/wandering_dragons.typ:28
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Příjem:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/wandering_dragons.typ:30
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Úvodní Jednotky:*"
+
+#. type: text
+#: coops/wandering_dragons.typ:31
+#, fuzzy, no-wrap
+msgid "2 × A \"Few\" of the cheapest :bronze: Units"
+msgstr "*Úvodní Jednotky:* 3 × Hrstku :bronze: Jednotek"
+
+#. type: text
+#: coops/wandering_dragons.typ:33
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling, Citadel"
+msgstr "*Budovy ve Městě:* :bronze: Obydlí, Citadela"
+
+#. type: text
+#: coops/wandering_dragons.typ:35
+#, no-wrap
+msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile."
+msgstr "*Dílky Mapy na ruce:* Každý hráč si vezme 1 náhodný Vzdálený (II--III) Dílek Mapy"
+
+#. type: text
+#: coops/wandering_dragons.typ:37
+#, fuzzy, no-wrap
+msgid "Map Setup"
+msgstr "Příprava Mapy"
+
+#. type: text
+#: coops/wandering_dragons.typ:39
+#, fuzzy, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
+
+#. type: text
+#: coops/wandering_dragons.typ:40
+#, fuzzy, no-wrap
+#| msgid "2 × Starting (I) Map Tile"
+msgid "_P_ × Starting (I) Map Tiles"
+msgstr "2 × Startovní (I) Dílek Mapy"
+
+#. type: text
+#: coops/wandering_dragons.typ:41
+#, fuzzy, no-wrap
+#| msgid "4 × Far (II--III) Map Tile"
+msgid "_P_ × Far (II–III) Map Tiles"
+msgstr "4 × Vzdálený (II--III) Dílek Mapy"
+
+#. type: text
+#: coops/wandering_dragons.typ:42
+#, fuzzy, no-wrap
+#| msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
+msgid "2#emph[P] × Near (IV–V) Map Tiles"
+msgstr "4 × Blízký (IV--V) Dílek Mapy"
+
+#. type: text
+#: coops/wandering_dragons.typ:43
+#, no-wrap
+msgid "1 × Center (VI–VII) Map Tile with Dragon Utopia"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:45
+#, fuzzy, no-wrap
+#| msgid "Victory Conditions"
+msgid "Victory Conditions"
+msgstr "Podmínky Vítězství"
+
+#. type: text
+#: coops/wandering_dragons.typ:47
+#, fuzzy, no-wrap
+#| msgid "To win the Scenario, a Hero must Flag the Dragon Utopia Field."
+msgid "Defeat the wandering dragons and flag the Dragon Utopia."
+msgstr "Pro výhru ve Scénáři musí Hrdina obsadit Pole Dračí Utopie."
+
+#. type: text
+#: coops/wandering_dragons.typ:49
+#, fuzzy, no-wrap
+msgid "Timed Events"
+msgstr "Časované Události"
+
+#. type: text
+#: coops/wandering_dragons.typ:51
+#, fuzzy, no-wrap
+msgid "*4th Round:*"
+msgstr "*4. Kolo:*"
+
+#. type: text
+#: coops/wandering_dragons.typ:52
+#, fuzzy, no-wrap
+msgid "Remove all Black Cubes from all Water Wheels and Windmills on the map."
+msgstr "Hodtě :resource: a vyhodnoťte výsledek."
+
+#. type: text
+#: coops/wandering_dragons.typ:53
+#, fuzzy, no-wrap
+msgid "The wandering dragons gain +1 to the movement dice roll this Round (see Additional Rules below)."
+msgstr "*6. Kolo:*"
+
+#. type: text
+#: coops/wandering_dragons.typ:55
+#, fuzzy, no-wrap
+msgid "*8th Round:*"
+msgstr "Zopakujte Událost 4. Kola."
+
+#. type: text
+#: coops/wandering_dragons.typ:56
+#, fuzzy, no-wrap
+msgid "Repeat events of the 4th Round."
+msgstr "*8. Kolo:* Zopakujte Událost 4. Kola."
+
+#. type: text
+#: coops/wandering_dragons.typ:58
+#, no-wrap
+msgid "Additional Rules"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:60
+#, no-wrap
+msgid "Randomly draw the following Neutral dragon Unit Cards into two *Dragon Decks*: Dragon Utopia (DU) and wandering dragons (WD):"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:62
+#, no-wrap
+msgid "*Easy:*"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:63
+#, no-wrap
+msgid "DU: 2 × :azure:"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:64
+#, no-wrap
+msgid "WD: 2 × :golden: (+1~:golden: if 3 players)"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:66
+#, no-wrap
+msgid "*Normal:*"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:67
+#, no-wrap
+msgid "DU: 2 × :azure:, 1 × :golden:"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:68
+#, no-wrap
+msgid "WD: 1 × :azure:, 1 × :golden: (+1~:golden: if 3 players)"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:70
+#, no-wrap
+msgid "*Hard:*"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:71
+#, no-wrap
+msgid "DU: 3 × :azure:"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:72
+#, no-wrap
+msgid "WD: 1 × :azure:, 2 × :golden: (+1~:golden: if 3 players)"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:74
+#, no-wrap
+msgid "*Impossible:*"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:75
+#, no-wrap
+msgid "DU: 3 × :azure:, 1 × :golden:"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:76
+#, no-wrap
+msgid "WD: 2 × :azure:, 1 × :golden: (+1~:golden: if 3 players)"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:80
+#, no-wrap
+msgid "The WD start at the center of the undiscovered Center Map Tile and are marked with a :morale_negative: token."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:81
+#, no-wrap
+msgid "The WD *do not discover* Map Tiles they move through."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:82
+#, no-wrap
+msgid "The WD move at the end of every Round. Roll 2 Attack Dice and add 1 to the result. On a result of:"
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:83
+#, no-wrap
+msgid "*1 or more*, the WD move that amount of Fields toward the player asset (Hero, Town, or Settlement) that is closest to them."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:84
+#, no-wrap
+msgid "*0*, the WD stay in place."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:85
+#, no-wrap
+msgid "*--1*, the WD move one Field toward the DU."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:89
+#, no-wrap
+msgid "If two or more player assets are equidistant, the WD prioritize 1)~Heroes, 2)~Towns and 3)~Settlements. If this does not resolve which direction the WD should move, roll a die to determine the target."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:91
+#, no-wrap
+msgid "The WD attack if they reach a Field with a Hero, a Town, or a Settlement with a Hero. In this case, the battle is fought until the end without a chance for retreat. If the WD reach a Settlement without a Hero in it, remove the Faction Cube from it."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:94
+#, no-wrap
+msgid "The WD may move through Blocked Fields but cannot end their movement on one."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:95
+#, no-wrap
+msgid "The player who defeats the WD gains :morale_positive:."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:96
+#, no-wrap
+msgid "*Obelisk:* Roll :treasure: and :resource: and resolve both."
+msgstr ""
+
+#. type: text
+#: coops/wandering_dragons.typ:102
+#, fuzzy, no-wrap
+#| msgid "2-PLAYER SCENARIO"
+msgid "2-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 2 HRÁČE"
+
+#. type: text
+#: coops/wandering_dragons.typ:106
+#, fuzzy, no-wrap
+#| msgid "4-PLAYER SCENARIO"
+msgid "3-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 4 HRÁČE"

@@ -5,7 +5,7 @@ description: Graduate a draft scenario — move it from draft-scenarios/ into th
 
 # Graduate a draft scenario
 
-Reference graduation: commit `accc072` ("Graduate arcane artillery"). Mirror its diff shape.
+Reference graduation: commit `accc072` ("Graduate arcane artillery"). Mirror its diff shape; it was made when the book was in LaTeX, so the file names differ.
 
 Leave changes unstaged for the user to commit. The one exception is the rename that `git mv` stages in step 2.
 
@@ -13,38 +13,38 @@ Throughout, copy the **neighbor** line: every file you edit already holds entrie
 
 ## 1. Identify the scenario and ask up front
 
-Find `draft-scenarios/<cat>/<slug>.tex`, where `<cat>` is one of clash, coops, campaigns, alliances. The category stays the same in the Mission Book. Read the title from the file's `\addscenariosection{..}{..}{<Title>}{..}` line.
+Find `draft-scenarios/<cat>/<slug>.typ`, where `<cat>` is one of clash, coops, campaigns, alliances. The category stays the same in the Mission Book. Read the title from the file's `title: [<Title>],` line.
 
 Then ask both questions in one `AskUserQuestion` call, so the rest runs uninterrupted:
 
-- **Placement:** which scenario in `<cat>/main.tex` to insert it after (default: last). The README row uses the same placement.
-- **po4a:** local `po4a po4a.cfg` (default) or container `./run.sh po4a po4a.cfg`.
+- **Placement:** which scenario of `<cat>` in `main.typ` to insert it after (default: last). The README row uses the same placement.
+- **po4a:** local `tools/translate.sh` (default) or container `./run.sh tools/translate.sh`.
 
 If the slug matches more than one file, resolve that in the same call.
 
 ## 2. Move the file
 
 ```
-git mv draft-scenarios/<cat>/<slug>.tex <cat>/<slug>.tex
+git mv draft-scenarios/<cat>/<slug>.typ <cat>/<slug>.typ
 ```
 
-Map images live in the shared `assets/` (`draft-scenarios/assets` is a symlink), so the `.tex` file is the only thing to move.
+Map images live in the shared `assets/` (`draft-scenarios/assets` is a symlink), so the `.typ` file is the only thing to move.
 
-## 3. Update both main.tex files
+## 3. Update both book files
 
-- `draft-scenarios/<cat>/main.tex`: remove the scenario's `\input{...}` line and one adjacent `\clearpage` with its blank line. Done when the file shows no double `\clearpage` and no double blank line.
-- `<cat>/main.tex`: insert at the chosen placement a `\clearpage` + `\input{...}` block that copies its neighbor, including the path macro (`\clashpath`, `\coopspath`, ...).
+- `draft-scenarios/drafts.typ`: remove the line `#add("draft-scenarios/<cat>/<slug>")`. If its group is now empty, remove the group's `#scenario-group(...)` line too.
+- `main.typ`: insert `#add("<cat>/<slug>")` at the chosen placement, below the `#scenario-group(...)` of its category.
 
 ## 4. Add the po4a.cfg entry
 
-Add one line inside the category's block of `po4a.cfg`, in the same order as `<cat>/main.tex`, copying its neighbor.
+Add one line inside the category's block of `po4a.cfg`, in the same order as `main.typ`, copying its neighbor.
 
 ## 5. Run po4a
 
 Run the command chosen in step 1 (local setup: `docs/index.md`). Done when these exist:
 
-- `translations/<slug>.tex/<slug>.tex.pot` and one `.po` per language in `po4a.cfg`'s `[po4a_langs]`.
-- `<cat>/translated/<lang>/<slug>.tex` for each of those languages.
+- `translations/<slug>.typ/<slug>.typ.pot` and one `.po` per language in `po4a.cfg`'s `[po4a_langs]`.
+- `<cat>/translated/<lang>/<slug>.typ` for each of those languages.
 
 po4a also rewrites `.pot`/`.po` files of other scenarios. That churn is normal; keep it.
 
@@ -55,6 +55,6 @@ po4a also rewrites `.pot`/`.po` files of other scenarios. That churn is normal; 
 
 ## 7. Verify
 
-- `grep -rn "<slug>\|<Title>" draft-scenarios/ README.md sections/` — done when every hit is a Mission Book reference. Fix or remove any leftover draft reference (credits, cross-links, campaign text). No other scenario registry exists.
-- `git status` — expect exactly: the staged rename, both `main.tex` files, `po4a.cfg`, `README.md`, new `translations/<slug>.tex/` and `<cat>/translated/*/<slug>.tex`, plus po4a churn in `translations/`. Report anything else.
+- `grep -rn "<slug>\|<Title>" draft-scenarios/ README.md sections/` — done when every hit is a Mission Book reference. Fix or remove any leftover draft reference (credits, cross-links, campaign text). Links use the label of the scenario, `<slug>` with `-` for `_`, and need no change. No other scenario registry exists.
+- `git status` — expect exactly: the staged rename, `main.typ`, `draft-scenarios/drafts.typ`, `po4a.cfg`, `README.md`, new `translations/<slug>.typ/`, plus po4a churn in `translations/`. Report anything else.
 - Offer to build: `tools/build.sh -s <slug>` locally, or `./run.sh tools/build.sh -s <slug>` in the container.

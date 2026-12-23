@@ -1,0 +1,44 @@
+# German translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:09+0100\n"
+"PO-Revision-Date: 2025-09-30 01:09+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. type: text
+#: sections/feedback_page.typ:3
+#, fuzzy, no-wrap
+#| msgid "Notes"
+msgid "Got any feedback?"
+msgstr "Notizen"
+
+#. type: text
+#: sections/feedback_page.typ:7
+#, no-wrap
+msgid "We hope you enjoyed this scenario. It was created by hobbyists in their free time, for hobbyists just like yourself. Did you enjoy playing it? Was there anything that could be improved? The authors would really appreciate your feedback. Please reach out using one of the channels below. Cheers!"
+msgstr ""
+
+#. type: text
+#: sections/feedback_page.typ:19
+#, fuzzy, no-wrap
+#| msgid "Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
+msgid "Scan to open a *feedback form*. \\ #link(form-url)[https:/\\/docs.google.com/forms/..\\.]"
+msgstr "Link zum *GitHub* Verzeichnis. \\ #link(repository-url)[#repository-url]"
+
+#. type: text
+#: sections/feedback_page.typ:22 sections/intro_and_toc.typ:15
+#, fuzzy, no-wrap
+#| msgid "Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
+msgid "Scan to join the Heroes III Board Game community *Discord* server. \\ #link(discord-url)[#discord-url]"
+msgstr "Link zum *GitHub* Verzeichnis. \\ #link(repository-url)[#repository-url]"

@@ -204,7 +204,7 @@ test.describe("a member with work to resume", () => {
       {
         method: "GET",
         path: /\/compare\//,
-        body: { files: [{ filename: "draft-scenarios/clash/half_written.tex", sha: "s", status: "added" }] },
+        body: { files: [{ filename: "draft-scenarios/clash/half_written.typ", sha: "s", status: "added" }] },
       },
     ]),
   });
@@ -348,6 +348,28 @@ test.describe("editing in place", () => {
 
       await expect(page.locator("#workspace")).toBeVisible();
       await expect(editorBox(page)).toContainText("the copy on the earlier edit branch");
+    });
+
+    test.describe("made before the book moved to Typst", () => {
+      test.use({
+        githubRoutes: routes([
+          ...identityRoutes({ push: true }),
+          { method: "GET", path: /\/git\/ref\/heads\//, body: { object: { sha: "base-sha" } } },
+          { method: "GET", path: /\/contents\/.*\.typ\?ref=.*updates/, status: 404, body: { message: "Not Found" } },
+          { method: "GET", path: /\/contents\/.*\.tex\?ref=.*updates/, body: { content: btoa(BRANCH_COPY) } },
+          ...BASE_ROUTES,
+        ]),
+      });
+
+      test("Continue opens the branch's .tex", async ({ app }) => {
+        const { page } = app;
+        await pickFirstScenario(page);
+        await page.locator("#go").click();
+        await page.locator("#edit-continue").click();
+
+        await expect(editorBox(page)).toContainText("the copy on the earlier edit branch");
+        await expect(page.locator("#build")).toBeDisabled();
+      });
     });
 
     test("asks, and Start over opens main's copy and force-resets the branch only on the first save", async ({

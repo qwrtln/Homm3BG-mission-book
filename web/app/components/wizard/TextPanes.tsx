@@ -34,8 +34,8 @@ export function UnitsPane({ hidden }: PaneProps) {
       <h3>Starting units</h3>
       <p className="hint">
         One Unit per line. Glyphs are kept as typed: the Unit glyphs are <Glyph name="bronze" inline />{" "}
-        <code>{"\\svg{bronze}"}</code>, <Glyph name="silver" inline /> <code>{"\\svg{silver}"}</code> and{" "}
-        <Glyph name="golden" inline /> <code>{"\\svg{golden}"}</code>.
+        <code>{":bronze:"}</code>, <Glyph name="silver" inline /> <code>{":silver:"}</code> and{" "}
+        <Glyph name="golden" inline /> <code>{":golden:"}</code>.
       </p>
       <div className="wizard-field">
         <label htmlFor="wizard-units">Starting units</label>

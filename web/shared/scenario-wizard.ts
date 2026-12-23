@@ -1,10 +1,11 @@
-// Turns the start wizard's answers into a scenario's .tex source, filled into
-// templates/wizard.tex. Every LaTeX rule the wizard needs lives here, free of
+// Turns the start wizard's answers into a scenario's .typ source, filled into
+// templates/wizard.typ. Every Typst rule the wizard needs lives here, free of
 // the DOM, so the wizard's panes only collect plain answers and a template
 // edit that moves a placeholder fails a tier 1 test instead of a build.
 
 import { withScenarioTitle } from "./build-plan.ts";
 import { DRAFT_CATEGORIES, withScenarioKind } from "./scenario-name.ts";
+import { escapeMarkup, headerArgument, withHeaderArgument } from "./typst-source.ts";
 
 /** One value per resource. null means the contributor left it unset. */
 export interface ResourceValues {
@@ -22,7 +23,7 @@ export interface TilePool {
 
 /**
  * A Map Setup count: a fixed number of Map Tiles, or a multiple of the player
- * count. `{perPlayer: 1}` writes $P$, `{perPlayer: 2}` writes $2P$, up to
+ * count. `{perPlayer: 1}` writes P, `{perPlayer: 2}` writes 2P, up to
  * MAX_PER_PLAYER.
  */
 export type TileCount = number | { perPlayer: number };
@@ -75,28 +76,28 @@ export interface WizardAnswers {
   playerCounts?: number[];
   income?: ResourceValues;
   resources?: ResourceValues;
-  /** one Unit line per text line; LaTeX commands kept */
+  /** one Unit line per text line; Typst markup kept */
   startingUnits?: string;
   /** keys of BUILDINGS */
   buildings?: string[];
   /** absent, null or false: no Map Tile Pool line */
   tilePool?: TilePool | false | null;
-  /** a per-player count writes $kP$ and explains P in the intro line */
+  /** a per-player count writes kP and explains P in the intro line */
   mapSetup?: MapSetup;
   victory?: string;
   defeat?: string;
   timedEvents?: TimedEvent[];
-  /** one Additional Rule each; LaTeX commands kept */
+  /** one Additional Rule each; Typst markup kept */
   rules?: string[];
   /** one captioned block each, in order */
   maps?: MapImage[];
 }
 
 /**
- * The wizard's own template: templates/default.tex without its commented
+ * The wizard's own template: templates/default.typ without its commented
  * guidance, so a generated file holds only what the wizard asked about.
  */
-export const WIZARD_TEMPLATE_PATH = "templates/wizard.tex";
+export const WIZARD_TEMPLATE_PATH = "templates/wizard.typ";
 
 /**
  * The categories the wizard offers. A campaign's template differs, so
@@ -140,7 +141,7 @@ export interface Building {
  * The Town Buildings the wizard offers, in the order the line writes them.
  * Only a Dwelling or a faction building carries its glyph in the book, joined
  * to its name by a hard space so a line break never parts them. A Dwelling
- * star keeps \svg's default 10 points; a faction building glyph is drawn at 12.
+ * star keeps the default 10 points; a faction building glyph is drawn at 12.
  */
 export const BUILDINGS: readonly Building[] = Object.freeze(
   (
@@ -150,21 +151,21 @@ export const BUILDINGS: readonly Building[] = Object.freeze(
         label: "Bronze Dwelling",
         glyph: "bronze",
         darkGlyph: null,
-        output: String.raw`\svg{bronze}~Dwelling`,
+        output: ":bronze:~Dwelling",
       },
       {
         key: "silver",
         label: "Silver Dwelling",
         glyph: "silver",
         darkGlyph: null,
-        output: String.raw`\svg{silver}~Dwelling`,
+        output: ":silver:~Dwelling",
       },
       {
         key: "golden",
         label: "Golden Dwelling",
         glyph: "golden",
         darkGlyph: null,
-        output: String.raw`\svg{golden}~Dwelling`,
+        output: ":golden:~Dwelling",
       },
       {
         key: "city_hall",
@@ -192,14 +193,14 @@ export const BUILDINGS: readonly Building[] = Object.freeze(
         label: "Faction-specific Building",
         glyph: "building_special_tent",
         darkGlyph: "building_special_tent-yellow",
-        output: String.raw`\svg[12]{building_special_tent}~Building`,
+        output: ":building_special_tent-12:~Building",
       },
       {
         key: "building_special_gears",
         label: "Faction-specific Building",
         glyph: "building_special_gears",
         darkGlyph: "building_special_gears-yellow",
-        output: String.raw`\svg[12]{building_special_gears}~Building`,
+        output: ":building_special_gears-12:~Building",
       },
     ] satisfies Building[]
   ).map((building) => Object.freeze(building)),
@@ -224,102 +225,30 @@ export class TemplateAnchorError extends Error {
 
 // --- escaping -----------------------------------------------------------------
 
-/** What full mode writes for each character LaTeX treats as special. */
-const FULL_ESCAPES: Record<string, string> = {
-  "\\": String.raw`\textbackslash{}`,
-  "{": String.raw`\{`,
-  "}": String.raw`\}`,
-  "&": String.raw`\&`,
-  "%": String.raw`\%`,
-  "#": String.raw`\#`,
-  $: String.raw`\$`,
-  _: String.raw`\_`,
-  "~": String.raw`\textasciitilde{}`,
-  "^": String.raw`\textasciicircum{}`,
-};
-
-/** The characters keep-commands mode escapes outside a command. */
-const KEEP_ESCAPED = new Set(["&", "%", "#", "$", "_", "^"]);
-
 /**
- * The TeX quote a straight double quote stands for: opening at the start or
- * after a space or an opening bracket, closing otherwise.
+ * Makes plain text safe to place in a .typ file.
  *
- * @param previous the character before it, "" at the start
- */
-function texQuote(previous: string): string {
-  return previous === "" || /[\s([{]/.test(previous) ? "``" : "''";
-}
-
-/**
- * The index just past the group opening at `start`, or -1 when it never
- * closes. Braces nest, and a backslashed character never counts.
- *
- * @param start index of the opening "[" or "{"
- */
-function groupEnd(text: string, start: number): number {
-  const open = text[start];
-  const close = open === "[" ? "]" : "}";
-  let depth = 0;
-  for (let i = start; i < text.length; i++) {
-    const ch = text[i];
-    if (ch === "\\") {
-      i++;
-      continue;
-    }
-    if (ch === open) depth++;
-    else if (ch === close && --depth === 0) return i + 1;
-  }
-  return -1;
-}
-
-/**
- * Makes plain text safe to place in a .tex file.
- *
- * Full mode escapes every LaTeX special character, for fields that hold prose
- * only. Keep-commands mode passes a backslash command through verbatim,
- * together with the `[…]` and `{…}` groups directly after it, so
- * `\svg{building_materials}` survives; it escapes `& % # $ _ ^` elsewhere.
- * Both modes turn straight double quotes into ``…'' pairs and keep Unicode
- * dashes and apostrophes as typed.
+ * Full mode escapes every sign Typst reads, for fields that hold prose only.
+ * Keep-markup mode leaves `*bold*`, `_italic_`, `:glyph:` names and `\`
+ * escapes as typed, escapes the signs that would start code or a label, and
+ * escapes a `*` or `_` left without its partner, which would stop the build.
+ * It also joins a number to the glyph after it with `~`, as the book writes it.
  *
  * @param text what the contributor typed
  */
-export function escapeLatex(text: string, mode: "full" | "keep-commands"): string {
-  let out = "";
-  let i = 0;
-  while (i < text.length) {
-    const ch = text[i];
-    const previous = i > 0 ? text[i - 1] : "";
-    if (ch === '"') {
-      out += texQuote(previous);
-      i++;
-      continue;
-    }
-    if (mode === "full") {
-      out += FULL_ESCAPES[ch] ?? ch;
-      i++;
-      continue;
-    }
-    if (ch === "\\") {
-      const command = /^\\(?:[A-Za-z]+|[^A-Za-z])/.exec(text.slice(i));
-      if (!command) {
-        out += FULL_ESCAPES["\\"];
-        i++;
-        continue;
-      }
-      let end = i + command[0].length;
-      while (end < text.length && (text[end] === "[" || text[end] === "{")) {
-        const next = groupEnd(text, end);
-        if (next < 0) break;
-        end = next;
-      }
-      out += text.slice(i, end);
-      i = end;
-      continue;
-    }
-    out += KEEP_ESCAPED.has(ch) ? `\\${ch}` : ch;
-    i++;
+export function escapeTypst(text: string, mode: "full" | "keep-markup"): string {
+  if (mode === "full") return escapeMarkup(text);
+  let out = text
+    .replace(/\\.|[#$<>@`[\]]/g, (match) => (match.length > 1 ? match : `\\${match}`))
+    .replace(/(?<!:)\/(?=[/*](?!\s|$))/g, "\\/")
+    // And `*/` would end a comment that never began.
+    .replace(/(?<=\*)\//g, "\\/")
+    .replace(/(\d) (?=:[a-z][a-z0-9_-]*:)/g, "$1~")
+    .replace(/(?<!\\)\\$/, "\\\\");
+  for (const sign of ["*", "_"]) {
+    // Inside a word, or a glyph's name, neither sign opens or closes anything.
+    const loose = new RegExp(`(?<!\\\\)[${sign}](?![\\p{L}\\p{N}])|(?<![\\\\\\p{L}\\p{N}])[${sign}]`, "gu");
+    if ((out.match(loose)?.length ?? 0) % 2) out = out.replace(loose, `\\${sign}`);
   }
   return out;
 }
@@ -347,6 +276,12 @@ export function formatPlayerCount(counts: number[]): string {
   return `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
 }
 
+/** @returns "1st", "2nd", "3rd", "4th", "11th", "21st" */
+function ordinal(number: number): string {
+  const suffix = number % 100 >= 11 && number % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][number % 10] ?? "th");
+  return `${number}${suffix}`;
+}
+
 /** @returns the trimmed lines that hold anything */
 function nonEmptyLines(text: string): string[] {
   return text
@@ -365,19 +300,19 @@ function paragraphs(text: string): string[] {
 }
 
 /** @returns escaped paragraphs separated by a blank line */
-function prose(text: string, mode: "full" | "keep-commands"): string {
+function prose(text: string, mode: "full" | "keep-markup"): string {
   return paragraphs(text)
-    .map((paragraph) => escapeLatex(paragraph, mode))
-    .join("\n\n");
+    .map((paragraph) => escapeTypst(paragraph, mode))
+    .join("\n\n  ");
 }
 
 /**
  * @param type e.g. "Far (II--III)"
- * @returns "1 × Far (II--III) Map Tile", "2 × … Map Tiles", "$2P$ × … Map Tiles"
+ * @returns "1 × Far (II--III) Map Tile", "2 × … Map Tiles", "2P × … Map Tiles"
  */
 function tiles(count: TileCount, type: string): string {
   if (typeof count === "object") {
-    return `$${count.perPlayer === 1 ? "" : count.perPlayer}P$ × ${type} Map Tiles`;
+    return `${count.perPlayer === 1 ? "" : count.perPlayer}P × ${type} Map Tiles`;
   }
   return `${count} × ${type} Map Tile${count === 1 ? "" : "s"}`;
 }
@@ -391,13 +326,11 @@ function usesTiles(count: TileCount): boolean {
  * The caption under a map image, as the book writes it: one layout for the
  * whole Scenario, or the player counts a layout is for.
  *
- * @returns e.g. "\textbf{SCENARIO MAP LAYOUT}", "\textbf{2/4-PLAYER SCENARIO}"
+ * @returns e.g. "SCENARIO MAP LAYOUT", "2/4-PLAYER SCENARIO"
  */
 export function mapCaption(counts: number[]): string {
   const sorted = [...new Set(counts)].sort((a, b) => a - b);
-  return sorted.length
-    ? String.raw`\textbf{${sorted.join("/")}-PLAYER SCENARIO}`
-    : String.raw`\textbf{SCENARIO MAP LAYOUT}`;
+  return sorted.length ? `${sorted.join("/")}-PLAYER SCENARIO` : "SCENARIO MAP LAYOUT";
 }
 
 /** @returns whether the contributor set any of the three */
@@ -416,76 +349,47 @@ function resourceLine(values: ResourceValues, unset: ResourceValues, skipZero = 
   const parts = keys
     .map((key) => ({ key, value: typeof values[key] === "number" ? (values[key] as number) : unset[key] }))
     .filter(({ value }) => !skipZero || value !== 0)
-    .map(({ key, value }) => String.raw`${value} \svg{${key}}`);
+    .map(({ key, value }) => `${value}~:${key}:`);
   return parts.length ? parts.join(", ") : "None";
 }
 
-/**
- * @param dir the directory the path macro stands for
- * @param macro e.g. "images"
- * @returns e.g. "\images/foo.png"
- */
-function macroPath(path: string, dir: string, macro: string): string {
-  if (!path.startsWith(`${dir}/`)) throw new Error(`"${path}" is not under ${dir}/.`);
-  return `\\${macro}/${path.slice(dir.length + 1)}`;
+/** @returns the path as the book names it from `dir`, e.g. "images/foo.png" under assets/ */
+function relativeTo(path: string, under: string, dir: string): string {
+  if (!path.startsWith(`${under}/`)) throw new Error(`"${path}" is not under ${under}/.`);
+  return path.slice(dir.length + 1);
 }
 
 // --- the template's placeholders ----------------------------------------------
 
 const ANCHORS = {
-  author: String.raw`\textbf{Author:} ...`,
-  lore: String.raw`\textit{... 1--2 two paragraphs to set the story ...}`,
+  author: "*Author:* ...",
+  lore: "_... 1--2 two paragraphs to set the story ..._",
   rounds: "... Rounds",
-  playerCounts: String.raw`\textbf{Player Count:} ...`,
-  resources: String.raw`\textbf{Starting Resources:} X \svg{gold}, Y \svg{building_materials}, Z \svg{valuables}`,
-  income: String.raw`\textbf{Starting Income:} A \svg{gold}, B \svg{building_materials}, C \svg{valuables}`,
+  playerCounts: "*Player Count:* ...",
+  resources: "*Starting Resources:* X~:gold:, Y~:building_materials:, Z~:valuables:",
+  income: "*Starting Income:* A~:gold:, B~:building_materials:, C~:valuables:",
   startingUnits: [
-    String.raw`\textbf{Starting Units:}`,
-    String.raw`\begin{itemize}`,
-    String.raw`  \item A Few \svg{bronze}...`,
-    String.raw`  \item A Pack \svg{silver}...`,
-    String.raw`  \item \svg{golden}`,
-    String.raw`  \item \svg{azure}`,
-    String.raw`\end{itemize}`,
+    "*Starting Units:*",
+    '  - A "Few" :bronze: ...',
+    '  - A "Pack" of :silver: ...',
+    "  - :golden:",
+    "  - :azure:",
   ].join("\n"),
-  buildings: String.raw`\textbf{Town Buildings:} \svg{bronze} Dwelling...`,
-  tilePool: String.raw`\textbf{Map Tile Pool:} Each player takes X [random] Near/Far Map (A--B) Tiles...`,
+  buildings: "*Town Buildings:* :bronze: Dwelling ...",
+  tilePool: "*Map Tile Pool:* Each player takes X [random] Near/Far Map (A--B) Tiles ...",
   mapSetup: [
     "Take the following Map Tiles and arrange them as shown in the Scenario map layout:",
-    String.raw`\begin{itemize}`,
-    String.raw`  \item W × Starting (I) Map Tile`,
-    String.raw`  \item X × Far (II--III) Map Tile`,
-    String.raw`  \item Y × Near (IV--V) Map Tile`,
-    String.raw`  \item Z × Center (VI--VII) Map Tile`,
-    String.raw`\end{itemize}`,
+    "  - W × Starting (I) Map Tile",
+    "  - X × Far (II--III) Map Tile",
+    "  - Y × Near (IV--V) Map Tile",
+    "  - Z × Center (VI--VII) Map Tile",
   ].join("\n"),
-  victory: [String.raw`\subsection*{\MakeUppercase{Victory Conditions}}`, "..."].join("\n"),
-  defeat: [String.raw`\subsection*{\MakeUppercase{Defeat Conditions}}`, "..."].join("\n"),
-  timedEvents: [
-    String.raw`\textbf{\nth{2} Round:}`,
-    String.raw`\begin{itemize}`,
-    String.raw`  \item ...`,
-    String.raw`  \item ...`,
-    String.raw`\end{itemize}`,
-  ].join("\n"),
-  rules: [
-    String.raw`\subsection*{\MakeUppercase{Additional Rules}}`,
-    "",
-    String.raw`\begin{itemize}`,
-    String.raw`    \item ...`,
-    String.raw`\end{itemize}`,
-  ].join("\n"),
-  maps: [
-    "% Uncomment and link a map image",
-    String.raw`% \vspace{3em}`,
-    String.raw`% \begin{center}`,
-    String.raw`%   \includegraphics[width=0.6\paperwidth]{\_assets/maps/your_map.png}`,
-    String.raw`% \end{center}`,
-  ].join("\n"),
+  victory: "== Victory Conditions\n\n  ...",
+  defeat: "== Defeat Conditions\n\n  ...",
+  timedEvents: "*2nd Round:*\n  - ...\n  - ...",
+  rules: "== Additional Rules\n\n  - ...",
+  maps: '// Name your map in assets/maps/ and remove the // signs:\n// #map("your_map.png", width: 12.6cm)',
 };
-
-/** The heading, up to the opening brace of its picture argument. */
-const HEADING_IMAGE = /(\\addscenariosection(?:\[[^\]]*\])?\{[^}]*\}\{[^}]*\}\{[^}]*\}\{)[^}]*(\})/;
 
 /**
  * Replaces the first occurrence of `anchor`. Plain slicing, so a `$` in the
@@ -497,29 +401,25 @@ function replaceAnchor(text: string, field: string, anchor: string, replacement:
   return text.slice(0, at) + replacement + text.slice(at + anchor.length);
 }
 
-/** @returns an itemize block, one \item per line */
-function itemize(lines: string[], indent: string): string {
-  return [
-    String.raw`\begin{itemize}`,
-    ...lines.map((line) => `${indent}\\item ${line}`),
-    String.raw`\end{itemize}`,
-  ].join("\n");
+/** @returns a list, one item per line, indented as the template's body; an item's later lines follow it */
+function itemize(items: string[]): string {
+  return items.map((item) => `  - ${item.replaceAll("\n\n  ", "\n\n    ")}`).join("\n");
 }
 
 /**
- * Fills templates/wizard.tex with the wizard's answers. Each answered field
+ * Fills templates/wizard.typ with the wizard's answers. Each answered field
  * replaces its placeholder; a skipped one leaves the template text exactly as
  * it was. The title and the category's kind are always set.
  *
- * @param template the text of templates/wizard.tex
- * @returns the scenario's .tex source
+ * @param template the text of templates/wizard.typ
+ * @returns the scenario's .typ source
  * @throws {TemplateAnchorError} when a placeholder an answer needs is missing
  */
 export function fillScenarioTemplate(template: string, answers: WizardAnswers): string {
   if (!WIZARD_CATEGORIES.includes(answers.category)) {
     throw new Error(`The wizard cannot start a scenario in "${answers.category}".`);
   }
-  if (!HEADING_IMAGE.test(template)) throw new TemplateAnchorError("name", String.raw`\addscenariosection{…}{…}{…}{…}`);
+  if (!headerArgument(template, "image")) throw new TemplateAnchorError("name", "#scenario(…, image: …)");
 
   let text = template;
   const fill = (field: keyof typeof ANCHORS, replacement: string) => {
@@ -527,24 +427,23 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
   };
 
   if (answers.headerImage) {
-    const picture = macroPath(answers.headerImage, "assets/images", "images");
-    text = text.replace(HEADING_IMAGE, (_, head, tail) => `${head}${picture}${tail}`);
+    text = withHeaderArgument(text, "image", relativeTo(answers.headerImage, "assets/images", "assets"));
   }
 
   const author = answers.author?.trim();
-  if (author) fill("author", String.raw`\textbf{Author:} ${escapeLatex(author, "full")}`);
+  if (author) fill("author", `*Author:* ${escapeTypst(author, "full")}`);
 
   const lore = nonEmptyLines(answers.lore ?? "").join(" ");
-  if (lore) fill("lore", String.raw`\textit{${escapeLatex(lore, "full")}}`);
+  if (lore) fill("lore", `_${escapeTypst(lore, "full")}_`);
 
   if (typeof answers.rounds === "number") fill("rounds", `${answers.rounds} Rounds`);
 
   const playerCount = formatPlayerCount(answers.playerCounts ?? []);
-  if (playerCount) fill("playerCounts", String.raw`\textbf{Player Count:} ${playerCount}`);
+  if (playerCount) fill("playerCounts", `*Player Count:* ${playerCount}`);
 
   if (answers.resources && anySet(answers.resources)) {
     const zero: ResourceValues = { gold: 0, building_materials: 0, valuables: 0 };
-    fill("resources", String.raw`\textbf{Starting Resources:} ${resourceLine(answers.resources, zero, true)}`);
+    fill("resources", `*Starting Resources:* ${resourceLine(answers.resources, zero, true)}`);
   }
   if (answers.income && anySet(answers.income)) {
     const minimum: ResourceValues = {
@@ -552,29 +451,29 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
       building_materials: INCOME_TRACK.building_materials[0],
       valuables: INCOME_TRACK.valuables[0],
     };
-    fill("income", String.raw`\textbf{Starting Income:} ${resourceLine(answers.income, minimum)}`);
+    fill("income", `*Starting Income:* ${resourceLine(answers.income, minimum)}`);
   }
 
-  const units = nonEmptyLines(answers.startingUnits ?? "").map((line) => escapeLatex(line, "keep-commands"));
-  if (units.length) fill("startingUnits", `\\textbf{Starting Units:}\n${itemize(units, "  ")}`);
+  const units = nonEmptyLines(answers.startingUnits ?? "").map((line) => escapeTypst(line, "keep-markup"));
+  if (units.length) fill("startingUnits", `*Starting Units:*\n${itemize(units)}`);
 
   if (answers.buildings) {
     const chosen = BUILDINGS.filter((building) => answers.buildings?.includes(building.key));
     const list = chosen.length ? chosen.map((building) => building.output).join(", ") : "None";
-    fill("buildings", String.raw`\textbf{Town Buildings:} ${list}`);
+    fill("buildings", `*Town Buildings:* ${list}`);
   }
 
   if (!answers.tilePool) {
     // Skipped or No: the line goes, and the blank line after it too, so one
     // blank line stays between its neighbors.
-    text = replaceAnchor(text, "tilePool", `${ANCHORS.tilePool}\n\n`, "");
+    text = replaceAnchor(text, "tilePool", `${ANCHORS.tilePool}\n\n  `, "");
   } else if (answers.tilePool) {
     const { far, near } = answers.tilePool;
     const plural = (n: number) => (n === 1 ? "" : "s");
     const parts: string[] = [];
     if (far > 0) parts.push(`${far} random Far (II--III) Map Tile${plural(far)}`);
     if (near > 0) parts.push(`${near} random Near (IV--V) Map Tile${plural(near)}`);
-    if (parts.length) fill("tilePool", String.raw`\textbf{Map Tile Pool:} Each player takes ${parts.join(" and ")}`);
+    if (parts.length) fill("tilePool", `*Map Tile Pool:* Each player takes ${parts.join(" and ")}`);
   }
 
   if (answers.mapSetup) {
@@ -588,43 +487,40 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
     const used = counts.filter(([count]) => usesTiles(count));
     if (used.length) {
       const perPlayer = used.some(([count]) => typeof count === "object")
-        ? " ($P$ stands for the number of players)"
+        ? " (P stands for the number of players)"
         : "";
       const intro = `Take the following Map Tiles and arrange them as shown in the Scenario map layout${perPlayer}:`;
       const items = used.map(([count, type]) => tiles(count, type));
-      fill("mapSetup", `${intro}\n${itemize(items, "  ")}`);
+      fill("mapSetup", `${intro}\n${itemize(items)}`);
     }
   }
 
   const victory = prose(answers.victory ?? "", "full");
-  if (victory) fill("victory", `\\subsection*{\\MakeUppercase{Victory Conditions}}\n${victory}`);
+  if (victory) fill("victory", `== Victory Conditions\n\n  ${victory}`);
 
   const defeat = prose(answers.defeat ?? "", "full");
-  if (defeat) fill("defeat", `\\subsection*{\\MakeUppercase{Defeat Conditions}}\n${defeat}`);
+  if (defeat) fill("defeat", `== Defeat Conditions\n\n  ${defeat}`);
 
   const events = [...(answers.timedEvents ?? [])]
     .sort((a, b) => a.round - b.round)
     .map((event) => ({
       round: event.round,
-      lines: nonEmptyLines(event.text).map((line) => escapeLatex(line, "keep-commands")),
+      lines: nonEmptyLines(event.text).map((line) => escapeTypst(line, "keep-markup")),
     }))
     .filter((event) => event.lines.length);
   if (events.length) {
-    const blocks = events.map((event) => `\\textbf{\\nth{${event.round}} Round:}\n${itemize(event.lines, "  ")}`);
-    fill("timedEvents", blocks.join("\n\n"));
+    const blocks = events.map((event) => `*${ordinal(event.round)} Round:*\n${itemize(event.lines)}`);
+    fill("timedEvents", blocks.join("\n\n  "));
   }
 
-  const rules = (answers.rules ?? []).map((rule) => prose(rule, "keep-commands")).filter(Boolean);
-  if (rules.length) fill("rules", `\\subsection*{\\MakeUppercase{Additional Rules}}\n\n${itemize(rules, "    ")}`);
+  const rules = (answers.rules ?? []).map((rule) => prose(rule, "keep-markup")).filter(Boolean);
+  if (rules.length) fill("rules", `== Additional Rules\n\n${itemize(rules)}`);
 
   if (answers.maps?.length) {
     const blocks = answers.maps.map((map) =>
       [
-        String.raw`\vspace{3em}`,
-        String.raw`\begin{center}`,
-        String.raw`  \includegraphics[width=0.6\paperwidth]{${macroPath(map.path, "assets/maps", "maps")}}`,
-        String.raw`  \captionof{figure}{${mapCaption(map.counts)}}`,
-        String.raw`\end{center}`,
+        "#v(3em)",
+        `#map("${relativeTo(map.path, "assets/maps", "assets/maps")}", width: 12.6cm, caption: [${mapCaption(map.counts)}])`,
       ].join("\n"),
     );
     fill("maps", blocks.join("\n\n"));

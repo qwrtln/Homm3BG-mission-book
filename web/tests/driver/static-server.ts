@@ -1,6 +1,6 @@
-// Static file server for the tier-2 tests: COOP/COEP headers, the /web/repo
+// Static file server for the tier-2 tests: the /web/repo
 // alias, /web/app/ mapped to the build output (web/dist/), and a cache policy
-// for engine payloads. The rest of web/ (shared/, core/) is served from where
+// for the compiler. The rest of web/ is served from where
 // it sits, which is where the page's ../ URLs land.
 //
 // No dependencies. node:http only.
@@ -22,14 +22,13 @@ const CONTENT_TYPES: Record<string, string> = {
   ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
-  ".tex": "text/plain; charset=utf-8",
+  ".typ": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".woff2": "font/woff2",
   ".wasm": "application/wasm",
-  ".data": "application/octet-stream",
   ".map": "application/json; charset=utf-8",
 };
 
@@ -71,13 +70,13 @@ function resolveRequestPath(requestPath: string, appRoot: string): string | null
 }
 
 /**
- * Determine whether a request path is for the engine payload, which alone
- * may be cached.
+ * Determine whether a request path is for the compiler, which alone may be
+ * cached.
  * @param requestPath - the raw pathname portion of the request URL.
  * @returns true if the response may carry a long cache lifetime.
  */
 function isCacheable(requestPath: string): boolean {
-  return requestPath.endsWith(".data") || requestPath.endsWith(".wasm") || requestPath.includes("/busytex/");
+  return requestPath.endsWith(".wasm");
 }
 
 export interface StaticServer {
@@ -91,7 +90,7 @@ export interface StaticServer {
 
 /**
  * Start a static file server over the repository root, with the app's
- * headers, cache policy and /web/repo alias, and /web/app/ served from the
+ * cache policy and /web/repo alias, and /web/app/ served from the
  * build output.
  * @param options - port to bind,
  *   defaulting to 0 (let the OS pick a free port); and the directory
@@ -145,8 +144,6 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse, appRoot:
   const resolved = resolveRequestPath(requestPath, appRoot);
 
   const headers = {
-    "Cross-Origin-Opener-Policy": "same-origin",
-    "Cross-Origin-Embedder-Policy": "require-corp",
     "Cache-Control": isCacheable(requestPath) ? "public, max-age=3600" : "no-store",
   };
 

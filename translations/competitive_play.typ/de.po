@@ -1,0 +1,177 @@
+# German translations for PACKAGE package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"PO-Revision-Date: 2025-06-23 13:01+0000\n"
+"Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/sections/recommendations/de/>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13-dev\n"
+
+#. type: text
+#: sections/competitive_play.typ:3
+#, fuzzy, no-wrap
+#| msgid "Recommendations"
+msgid "Competitive Play"
+msgstr "Empfehlungen"
+
+#. type: text
+#: sections/competitive_play.typ:8
+#, fuzzy, no-wrap
+#| msgid "We've compiled some custom rules and best practices to enhance your gaming experience. Keep in mind that these are just the *opinions of the authors* of this book. Enjoy!"
+msgid "We've compiled some custom rules and best practices for fair competitive play. They are intended for Clash Scenarios, where they reduce randomness and the luck factor. Keep in mind that these are just the *opinions of the authors* of this book. Enjoy!"
+msgstr "Wir haben einige spezielle Regeln und bewährte Methoden zusammengestellt, um euer Spielerlebnis zu verbessern. Beachtet, dass dies lediglich die *Meinungen der Autoren* dieses Buches darstellt. Viel Spaß!"
+
+#. type: text
+#: sections/competitive_play.typ:13
+#, no-wrap
+msgid "Magic Arrows"
+msgstr "Magische Pfeile"
+
+#. type: text
+#: sections/competitive_play.typ:15
+#, no-wrap
+msgid "Except for the Magic Arrow, each Spell appears exactly twice in the Spell Deck. After players prepare their starting M&M Decks, it is recommended to remove Magic Arrows from the Spell Deck until no more than two remain."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:18
+#, no-wrap
+msgid "_(Optional)_~Guaranteed~Settlement"
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:20
+#, no-wrap
+msgid "When distributing Far Tiles (II--III) between players, each player's pool of Map Tiles must include one Settlement."
+msgstr "Beim Verteilen von Fernen Gebieten (II--III) unter den Fraktionen muss jede Fraktion ein Gebiet mit einer Siedlung enthalten."
+
+#. type: text
+#: sections/competitive_play.typ:22
+#, no-wrap
+msgid "_(Optional)_ War Machines as Artifacts"
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:24
+#, no-wrap
+msgid "Before the match, shuffle one Card of each War Machine into the Artifact Deck (or the Major Artifact Deck, if you split it as in Tournament Mode)."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:26
+#, no-wrap
+msgid "Round One Mulligan"
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:28
+#, no-wrap
+msgid "At the start of your turn in the 1st Round, you may once reshuffle your hand back into your M&M Deck and draw a new starting hand."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:30
+#, no-wrap
+msgid "Trading Post"
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:32
+#, no-wrap
+msgid "Although rules as written state that you can remove only one Card from your hand while visiting a Trading Post, it is recommended to allow removing as many as you like."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:34
+#, no-wrap
+msgid "Tier V--VII Combat on Hard+ \\ Difficulty"
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:36
+#, no-wrap
+msgid "Treat Level V--VII Combats as one difficulty step lower when playing on Hard or Impossible. For example, a Level VII Combat on Hard will be against 2 × :azure: Neutral Units."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:39
+#, no-wrap
+msgid "Victory Points"
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:41
+#, no-wrap
+msgid "When playing with the optional Victory Points from the Tournament book, the following rules apply (unless overruled by the Scenario):"
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:42
+#, no-wrap
+msgid "Faction Towns grant 1 VP."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:43
+#, no-wrap
+msgid "Possessing the Grail at the end of the match grants 3 VPs. If the Grail was transported to that player's Faction Town, it grants 5 VPs instead."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:44
+#, no-wrap
+msgid "Capturing a Dragon Utopia grants 3 VPs."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:46
+#, no-wrap
+msgid "Combat with Neutral Units"
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:48
+#, no-wrap
+msgid "During Combat with Neutral Units in Clash Scenarios, if a player decides to deploy their Units only on one half (left or right) of the Combat Board, the player positioning the Neutral Units must do the same."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:50
+#, no-wrap
+msgid "Placing Neutral Units far apart only makes the other player waste :movement:, which slows the game down. The exception to this rule is when there are three Neutral :unit_ground: or :unit_flying: Units to position, as all of them must go to the front line. See examples that follow."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:61
+#, no-wrap
+msgid "Neutral Units are positioned correctly."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:62
+#, no-wrap
+msgid "Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:63
+#, no-wrap
+msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
+msgstr ""
+
+#. type: text
+#: sections/competitive_play.typ:64
+#, no-wrap
+msgid "The Boars must occupy one of the green Fields."
+msgstr ""

@@ -1,7 +1,7 @@
 // The start wizard: a fourth way onto a new scenario, beside resume, copy and
 // blank. It asks one pane of questions at a time, collects the answers into a
 // WizardAnswers object, and hands the text shared/scenario-wizard.ts makes
-// from them to the workspace. It holds no LaTeX knowledge of its own.
+// from them to the workspace. It holds no Typst knowledge of its own.
 //
 // The wizard is state (`store.wizard`: the current and furthest pane, the
 // answers of the panes passed, and every field as typed); components/wizard/
@@ -50,7 +50,7 @@ import { initialWizard, store, type UploadPanelState, type WizardState } from ".
 import { CATEGORY_LABELS } from "./config.ts";
 import { sanitizeFilename } from "./dom.ts";
 import { loadDraft } from "./drafts.ts";
-import { preloadText } from "./files.ts";
+import { fetchRepoText } from "./files.ts";
 import {
   configureUploadPanel,
   followUploadSlug,
@@ -639,7 +639,7 @@ async function create(): Promise<void> {
   if (!name || !category) return;
   setWizard({ creating: true, error: null });
   try {
-    const template = await preloadText(WIZARD_TEMPLATE_PATH);
+    const template = await fetchRepoText(WIZARD_TEMPLATE_PATH);
     const source = fillScenarioTemplate(template, { ...answers, name, category });
     const files = [...wizardFiles.entries()].map(([path, bytes]) => ({ path, bytes }));
     await commitGeneratedEntry(name, category, source, files);

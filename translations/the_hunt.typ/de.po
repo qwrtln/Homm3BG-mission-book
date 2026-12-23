@@ -1,0 +1,653 @@
+# German translations for PACKAGE package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"PO-Revision-Date: 2025-06-23 13:01+0000\n"
+"Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/clash-scenarios/the_hunt/de/>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13-dev\n"
+
+#. type: text
+#: clash/the_hunt.typ:4
+#, no-wrap
+msgid "Clash Scenario"
+msgstr "Konfliktmodus"
+
+#. type: text
+#: clash/the_hunt.typ:5
+#, no-wrap
+msgid "The Hunt"
+msgstr "Die Jagd"
+
+#. type: text
+#: clash/the_hunt.typ:10
+#, no-wrap
+msgid "*Author:* Mateusz \"MATMOT\" Motyka"
+msgstr "*Autor:* Mateusz “MATMOT” Motyka"
+
+#. type: text
+#: clash/the_hunt.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://boardgamegeek.com/filepage/277736/clash-scenario-the-hunt-v10\")[BoardGameGeek]"
+msgstr "*Quelle:* #link(\"https://boardgamegeek.com/filepage/277736/clash-scenario-the-hunt-v10\")[BoardGameGeek]"
+
+#. type: text
+#: clash/the_hunt.typ:14
+#, no-wrap
+msgid "_The land quivers under the reign of the fearsome Dragon. The one who dares to slay this monstrous beast shall ascend to the throne, crowned as the rightful ruler of the shattered kingdom._"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:17
+#, no-wrap
+msgid "Scenario Length"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:19
+#, no-wrap
+msgid "This Scenario is played over 14 Rounds."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:21
+#, no-wrap
+msgid "Player Setup"
+msgstr "Spielvorbereitung"
+
+#. type: text
+#: clash/the_hunt.typ:23
+#, no-wrap
+msgid "*Player Count:* 2 or 3"
+msgstr "*Fraktionsanzahl:* 2 oder 3"
+
+#. type: text
+#: clash/the_hunt.typ:25
+#, no-wrap
+msgid "*Starting Resources:* 15~:gold:, 4~:building_materials:, 2~:valuables:"
+msgstr "*Startressourcen:* 15~:gold:, 4~:building_materials:, 2~:valuables:"
+
+#. type: text
+#: clash/the_hunt.typ:27
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Starteinkommen:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/the_hunt.typ:29
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Starteinheiten:*"
+
+#. type: text
+#: clash/the_hunt.typ:30
+#, no-wrap
+msgid "A \"Pack\" of the cheapest :bronze: Units"
+msgstr "Ein Rudel der günstigsten :bronze:-Einheiten"
+
+#. type: text
+#: clash/the_hunt.typ:31
+#, no-wrap
+msgid "A \"Few\" of the most expensive :bronze: Units"
+msgstr "Wenige der teuersten :bronze:-Einheiten"
+
+#. type: text
+#: clash/the_hunt.typ:33
+#, fuzzy, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling, City Hall"
+msgstr "*Startgebäude:* :bronze:-Behausung, Zitadelle"
+
+#. type: text
+#: clash/the_hunt.typ:35
+#, no-wrap
+msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile"
+msgstr "*Kartenteilvorrat:* Jede Fraktion erhält 1 zufälligtes Fernes (II--III) Gebiet"
+
+#. type: text
+#: clash/the_hunt.typ:37
+#, no-wrap
+msgid "Map Setup"
+msgstr "Vorbereitung der Karte"
+
+#. type: text
+#: clash/the_hunt.typ:39
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:41
+#, fuzzy, no-wrap
+#| msgid "P × Starting (I) Map Tile"
+msgid "*For a 2-player Scenario:*"
+msgstr "S × Startgebiete (I)"
+
+#. type: text
+#: clash/the_hunt.typ:42
+#, fuzzy, no-wrap
+#| msgid "2P × Far (II--III) Map Tile"
+msgid "2 × Starting (I) Map Tile"
+msgstr "2S × Ferne Gebiete (II--III)"
+
+#. type: text
+#: clash/the_hunt.typ:43
+#, fuzzy, no-wrap
+#| msgid "2P × Near (IV--V) Map Tile"
+msgid "2 × Far (II--III) Map Tile"
+msgstr "2S × Nahe Gebiete (IV--V)"
+
+#. type: text
+#: clash/the_hunt.typ:44
+#, fuzzy, no-wrap
+#| msgid "(P + 1) × Center (VI--VII) Map Tile"
+msgid "2 × Near (IV--V) Map Tile"
+msgstr "(S + 1) × Zentrale Gebiete (VI--VII)"
+
+#. type: text
+#: clash/the_hunt.typ:45 clash/the_hunt.typ:53
+#, no-wrap
+msgid "1 × Center (VI--VII) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:49
+#, no-wrap
+msgid "*For a 3-player Scenario:*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:50
+#, no-wrap
+msgid "3 × Starting (I) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:51
+#, no-wrap
+msgid "3 × Far (II--III) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:52
+#, no-wrap
+msgid "3 × Near (IV--V) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:55
+#, no-wrap
+msgid "Victory Conditions"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:57
+#, no-wrap
+msgid "Slay the Dragon Boss with your Main Hero."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:59
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:61
+#, no-wrap
+msgid "If the Dragon Boss still lives at the end of the 14th Round, all players lose the Scenario."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:63
+#, no-wrap
+msgid "Timed Events"
+msgstr "Besondere Ereignisse"
+
+#. type: text
+#: clash/the_hunt.typ:65
+#, no-wrap
+msgid "*4th, 8th and 12th Rounds:*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:66
+#, no-wrap
+msgid "Remove all Black Cubes from all the Water Wheels, Windmills and Mystical Gardens on the map."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:68
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Zusätzliche Regeln"
+
+#. type: text
+#: clash/the_hunt.typ:70
+#, no-wrap
+msgid "Before the start of this Scenario:"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:71
+#, no-wrap
+msgid "Select one of the Dragons from the boss list: Azure Dragon, Crystal Dragon, Rust Dragon, or Faerie Dragon. You can choose randomly by picking one of the four shuffled Statistic Cards: _Attack_ -- Azure, _Defense_ -- Crystal, _Knowledge_ -- Rust, _Power_ -- Faerie."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:73
+#, no-wrap
+msgid "Place a Black Cube or a Miniature representing the Dragon in the center of the Center Map Tile."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:77
+#, no-wrap
+msgid "During this Scenario:"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:78
+#, no-wrap
+msgid "Only a Main Hero can kill the Dragon."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:79
+#, no-wrap
+msgid "The final battle with the Dragon occurs at the center Field of the Center Map Tile. Please refer to the encounter rules specified in the rules of the selected Dragon Boss."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:81
+#, no-wrap
+msgid "While fighting a Dragon Boss, ignore Gorgon's special ability."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:82
+#, no-wrap
+msgid "Heroes are unable to retreat from battles with the Dragon Boss."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:83
+#, no-wrap
+msgid "When each player Visits an Obelisk, they can choose to roll a Treasure Die or receive 1~:experience:."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:84
+#, no-wrap
+msgid "Players can Visit each Obelisk only once. Afterwards, they must place their Faction Cube on the Field."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:86
+#, no-wrap
+msgid "In the boss encounter, there is no battle Round limit."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:90
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:93
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:100
+#, no-wrap
+msgid "*BOSS: AZURE DRAGON*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:104
+#, no-wrap
+msgid "_Little is known of the Azure Dragon. It is both rare and mighty, thus few have seen it, and fewer still have survived its attacks. This powerful creature is not much bigger than most dragons, but is said to be capable of enduring prolonged physical attack. It is said those standing face-to-face with an Azure Dragon tend to freeze from pure fear._"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:111
+#, no-wrap
+msgid "*Fighting the Azure Dragon:*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:112
+#, no-wrap
+msgid "Place the Azure Dragon Miniature/Card on the battlefield. Ignore its ability."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:114
+#, no-wrap
+msgid "Prepare a pile of discarded Artifacts and shuffle it."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:118 clash/the_hunt.typ:161 clash/the_hunt.typ:209
+#: clash/the_hunt.typ:258
+#, no-wrap
+msgid "*Rules:*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:119
+#, no-wrap
+msgid "_Hoarding Tendency:_ At the start of each Turn, randomly choose a Card from the shuffled pile of discarded Artifacts. If the Artifact is:"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:121
+#, no-wrap
+msgid "A weapon: The Dragon gains one Breath attack that targets three creatures in a row. The Unit directly hit in the middle suffers full damage, while the Units on both sides suffer 3~:damage: less."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:123
+#, no-wrap
+msgid "A piece of armor, shield, or clothing: The Dragon gains 3~:defense:, represented with spare Faction Cubes. Remove them after they have absorbed damage."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:125
+#, no-wrap
+msgid "A trinket: The Azure Dragon roars and summons an ice storm, causing all creatures to freeze in fear. This results in every Unit moving only 1 Field per Round, while the Azure Dragon can fly to any Field on the Combat Board."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:127
+#, no-wrap
+msgid "The Azure Dragon is immune to all Spells cast against it."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:128
+#, no-wrap
+msgid "Buffs and enhancements cast on player's Units remain effective."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229
+#: clash/the_hunt.typ:279
+#, no-wrap
+msgid ":bronze-20: Easy"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229
+#: clash/the_hunt.typ:279
+#, no-wrap
+msgid ":silver-20: Normal"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229
+#: clash/the_hunt.typ:279
+#, no-wrap
+msgid ":golden-20: Hard"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229
+#: clash/the_hunt.typ:279
+#, no-wrap
+msgid ":azure-20: Impossible"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:139 clash/the_hunt.typ:183 clash/the_hunt.typ:232
+#: clash/the_hunt.typ:282
+#, no-wrap
+msgid "No additional \\ changes"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:145
+#, no-wrap
+msgid "*BOSS: CRYSTAL DRAGON*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:149
+#, no-wrap
+msgid "_Made entirely from red crystal and brought to life through magical means, the Crystal Dragon is literally semitransparent, lit from the center by its magical heart. Used frequently as a training tool for young dragon slayers, many wizards also create these creatures for the crystal they shed._"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:154
+#, no-wrap
+msgid "*Fighting the Crystal Dragon:*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:155
+#, no-wrap
+msgid "Place the Crystal Dragon Miniature/Card on the battlefield. Ignore its ability."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:157
+#, no-wrap
+msgid "Place two Gold Golems and two Diamond Golems on the battlefield."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:162
+#, no-wrap
+msgid "At the start of every battle Round, check if any of the Golems were removed in the previous Round. If so, spawn one new Diamond or Gold Golem (chosen randomly) in the last row of the battlefield."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:164
+#, no-wrap
+msgid "_Golem Devour:_ The Crystal Dragon can consume Golems to regain health. During its Turn, if the Crystal Dragon is adjacent to a Golem, it can choose to consume it, removing a certain amount of :damage: based on the type of Golem consumed:"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:166
+#, no-wrap
+msgid "Consuming a Gold Golem: Remove 2~:damage:."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:167
+#, no-wrap
+msgid "Consuming a Diamond Golem: Remove 4~:damage:."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:169
+#, no-wrap
+msgid "*Note:* The Crystal Dragon can only consume one Golem per Turn."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:170
+#, no-wrap
+msgid "Golem Abilities: Gold and Diamond Golems do not possess any additional abilities beyond those specified on their Cards. They primarily serve as fodder for the Crystal Dragon's health regeneration."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:172
+#, no-wrap
+msgid "The Crystal Dragon _retaliates twice_ per battle Round."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:185
+#, no-wrap
+msgid ":hp: 26 \\ +1 Retaliation"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:186
+#, no-wrap
+msgid ":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ consuming Golems"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:192
+#, no-wrap
+msgid "*BOSS: RUST DRAGON #small-note[REQUIRES FORTRESS EXPANSION]*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:196
+#, no-wrap
+msgid "_Rust Dragons are known to hunt Gorgons, and live and feed in sulfur mines. With this appetite, Rust Dragons spew a concentrated acid as their primary attack. This acid is capable of eating through the strongest armor, lowering the defense of its target while inflicting further damage._"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:202
+#, no-wrap
+msgid "*Fighting the Rust Dragon:*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:203
+#, no-wrap
+msgid "Place the Rust Dragon Miniature/Card on the battlefield. Ignore its ability."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:205
+#, no-wrap
+msgid "Prepare four spare M&M Deck Cards to mark pools of acid."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:210
+#, no-wrap
+msgid "The Rust Dragon is immune to basic Spells."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:211
+#, no-wrap
+msgid "_Corrosive Vomit:_ The Rust Dragon has a powerful crowd control ability that allows it to spew four pools of sulfuric acid onto the battlefield _at the beginning_ of each Combat Round. Use M&M Deck Cards placed face down to mark their locations."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:213
+#, no-wrap
+msgid "The Rust Dragon cannot place pools on the same Fields as in the previous Round. Mark the Fields with spare Faction Cubes to indicate where the pools were located."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:215
+#, no-wrap
+msgid "The pools of sulfuric acid block battlefield Fields and impede movement for one Round only. They serve as Obstacles for both players and the Dragon."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:217
+#, no-wrap
+msgid "The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to indicate this effect. Corrosion stacks up to \\-4~:defense:."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:232
+#, no-wrap
+msgid ":hp: 40 \\ +1 to Corrosion armor decrease"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:238
+#, no-wrap
+msgid "*BOSS: FAERIE DRAGON #small-note[REQUIRES RAMPART EXPANSION]*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:242
+#, no-wrap
+msgid "_Faerie Dragons are deceptively cute, but in truth, are mischievous tricksters. Little is known about these notorious troublemakers. What is known is found more in storybooks than magical tomes. Some say they are invisible. Some say they can cast spells. Some say Magic Mirror is one of their natural defensive traits._"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:251
+#, no-wrap
+msgid "*Fighting the Faerie Dragon:*"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:252
+#, no-wrap
+msgid "Place 2 Faerie Dragon Cards on the battlefield. Ignore their abilities."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:254
+#, no-wrap
+msgid "Place 1 Dendroid Card from the :silver: Neutral Units Deck onto the battlefield, and place 3 additional Cards face down to represent the other 3 Dendroids."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:259
+#, no-wrap
+msgid "The Faerie Dragon is immune to basic Spells."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:260
+#, no-wrap
+msgid "The Faerie Dragon can cast up to two different Spells per battle Round."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:261
+#, no-wrap
+msgid "All Spells are displayed visibly next to the Combat Board:"
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:262
+#, no-wrap
+msgid "The first Spell is _Lightning_."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:263
+#, no-wrap
+msgid "The second Spell is _Cure_."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:264
+#, no-wrap
+msgid "For the third Spell, the Faerie Dragon randomly picks an expert Spell from the Spell Deck, excluding Map :map: Spells. If a Map :map: Spell is picked, draw another Spell."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:266
+#, no-wrap
+msgid "_Trickster:_ In the first Round of the battle, the first targeted Faerie Dragon is a mere mirage. It inflicts damage, but disappears from the battlefield when hit by an enemy."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:268
+#, no-wrap
+msgid "Dendroids' Ability: Each Dendroid holds a key to the Faerie Dragon's power. After the second Dendroid dies, start removing one Spell from the Faerie Dragon's spellbook, beginning with the third Spell. Decrease the dragon's Spell Empowerment :empower: by one (starting from its maximum) upon vanquishing the #plain(\"2nd\"), #plain(\"3rd\"), and #plain(\"4th\") Dendroids. When there are no Dendroids left, the dragon loses the ability to cast Spells."
+msgstr ""
+
+#. type: text
+#: clash/the_hunt.typ:282
+#, no-wrap
+msgid ":hp: 32 \\ +1 Mirage"
+msgstr ""

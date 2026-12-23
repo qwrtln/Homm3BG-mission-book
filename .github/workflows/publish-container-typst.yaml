@@ -1,0 +1,149 @@
+name: Build and Push Typst Container Image
+
+# One image name for linux/amd64 and linux/arm64. Each architecture is built and
+# tested on a runner of its own kind, then the two are joined into one manifest
+# list with two tags: "latest" and the Typst version. No tag moves unless both
+# architectures pass. Pull requests build and test, and push nothing.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'tools/container-typst/**'
+      - '.github/workflows/publish-container-typst.yaml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'tools/container-typst/**'
+      - '.github/workflows/publish-container-typst.yaml'
+  schedule:
+    - cron: '47 3 1 * *'
+  workflow_dispatch:
+
+# One run at a time, so that an older run cannot move the tags back.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/homm3bg-typst
+  PUBLISH: ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') }}
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-24.04
+            machine: x86_64
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+            machine: aarch64
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the image
+        uses: docker/build-push-action@v7
+        with:
+          context: tools/container-typst
+          file: tools/container-typst/Containerfile
+          platforms: ${{ matrix.platform }}
+          load: true
+          tags: homm3bg-typst:test
+
+      - name: Smoke test
+        run: |
+          docker run --rm --network=none --user "$(id -u):$(id -g)" -v "$PWD:/data" \
+            homm3bg-typst:test tools/container-typst/smoke-test.sh ${{ matrix.machine }}
+
+      - name: Login to GitHub Container Registry
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The same builder has the layers of the tested image in its cache.
+      - name: Push by digest
+        if: env.PUBLISH == 'true'
+        id: push
+        uses: docker/build-push-action@v7
+        with:
+          context: tools/container-typst
+          file: tools/container-typst/Containerfile
+          platforms: ${{ matrix.platform }}
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+
+      # One line for the manifest job: the digest and the Typst version.
+      - name: Save the digest
+        if: env.PUBLISH == 'true'
+        run: |
+          mkdir digests
+          version=$(docker run --rm homm3bg-typst:test typst --version | cut -d' ' -f2)
+          echo "${{ steps.push.outputs.digest }} ${version}" > "digests/${{ matrix.machine }}"
+
+      - name: Upload the digest
+        if: env.PUBLISH == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: digest-${{ matrix.machine }}
+          path: digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  # Runs only if both architectures passed.
+  manifest:
+    needs: build
+    if: >-
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+
+    steps:
+      - name: Download the digests
+        uses: actions/download-artifact@v8
+        with:
+          path: digests
+          pattern: digest-*
+          merge-multiple: true
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Join the images into one manifest list
+        working-directory: digests
+        run: |
+          cat -- *
+          version=$(cut -d' ' -f2 -- * | sort -u)
+          if [[ $(wc -l <<< "${version}") -ne 1 ]]; then
+            echo "The two images have different Typst versions. Run the workflow again." >&2
+            exit 1
+          fi
+          images=()
+          while read -r digest _; do
+            images+=("${IMAGE}@${digest}")
+          done < <(cat -- *)
+          docker buildx imagetools create \
+            --tag "${IMAGE}:latest" --tag "${IMAGE}:${version}" "${images[@]}"
+          docker buildx imagetools inspect "${IMAGE}:latest"

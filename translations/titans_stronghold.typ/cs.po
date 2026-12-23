@@ -1,0 +1,487 @@
+# Czech translations for Homm package
+# Copyright (C) 2024 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-05-04 14:05+0000\n"
+"Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/coop-scenarios/titans_stronghold/cs/>\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"X-Generator: Weblate 5.12-dev\n"
+
+#. type: text
+#: coops/titans_stronghold.typ:4
+#, no-wrap
+msgid "Cooperative Scenario"
+msgstr "Kooperativní Scénář"
+
+#. type: text
+#: coops/titans_stronghold.typ:5
+#, no-wrap
+msgid "Titans' Stronghold"
+msgstr "Pevnost Titánů"
+
+#. type: text
+#: coops/titans_stronghold.typ:10
+#, no-wrap
+msgid "*Author:* Invoceusse"
+msgstr "*Autor:* Invoceusse"
+
+#. type: text
+#: coops/titans_stronghold.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1219333721019256943\")[Archon Studio Discord]"
+msgstr "*Zdroj:* #link(\"https://discord.com/channels/740870068178649108/1219333721019256943\")[Archon Studio Discord]"
+
+#. type: text
+#: coops/titans_stronghold.typ:14
+#, no-wrap
+msgid "_A long time ago, a mighty fortress was built to house the fantastic and murderous Titans. No one has ever entered and returned to tell the tale. Now, there are rumors about the death of the guardians and an incredible amount of treasures, potentially including the best bow in the world. \\ If this legend of the empty fort is true, it's time for excavation. \\ But for now, you and your allies need to find the keys spread across Antagarich to open the gate of the Titans' Stronghold._"
+msgstr "_Před dávnými časy byla postavena mocná pevnost, aby v ní žili fantastičtí a vražední Titáni. Nikdo, kdo do ní vstoupil, se už nevrátil, aby mohl příběh vyprávět. Nyní kolují zvěsti o smrti strážců a neuvěřitelném množství pokladů, možná včetně nejlepšího luku na světě. \\ Pokud je tato legenda o prázdné pevnosti pravdivá, je čas na vykopávky. \\ Nejprve ale vy a vaši spojenci musíte najít klíče roztroušené po Antagarichu, abyste otevřeli bránu Pevnosti Titánů._"
+
+#. type: text
+#: coops/titans_stronghold.typ:20
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Délka Scénáře"
+
+#. type: text
+#: coops/titans_stronghold.typ:22
+#, no-wrap
+msgid "This Scenario is played over 16 Rounds (15 on Impossible difficulty)."
+msgstr "Tento Scénář se hraje na 16 Kol (15 na Nemožnou obtížnost)."
+
+#. type: text
+#: coops/titans_stronghold.typ:24
+#, no-wrap
+msgid "Player Setup"
+msgstr "Příprava Hráče"
+
+#. type: text
+#: coops/titans_stronghold.typ:26
+#, no-wrap
+msgid "*Player Count:* 1 -- 6"
+msgstr "*Počet Hráčů:* 1 -- 6"
+
+#. type: text
+#: coops/titans_stronghold.typ:28
+#, no-wrap
+msgid "*Starting Resources:* 30~:gold:, 8~:building_materials:, 2~:valuables:"
+msgstr "*Úvodní Suroviny:* 30~:gold:, 8~:building_materials:, 2~:valuables:"
+
+#. type: text
+#: coops/titans_stronghold.typ:30
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Příjem:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/titans_stronghold.typ:32
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Úvodní Jednotky:*"
+
+#. type: text
+#: coops/titans_stronghold.typ:33
+#, no-wrap
+msgid "A \"Pack\" of chosen :bronze: Units"
+msgstr "Tlupa :bronze: Jednotek dle tvého výběru"
+
+#. type: text
+#: coops/titans_stronghold.typ:34
+#, no-wrap
+msgid "A \"Few\" chosen :bronze: Units"
+msgstr "Hrstka :bronze: Jednotek dle tvého výběru"
+
+#. type: text
+#: coops/titans_stronghold.typ:36
+#, no-wrap
+msgid "*Town Buildings:* None"
+msgstr "*Městské Budovy:* Žádné"
+
+#. type: text
+#: coops/titans_stronghold.typ:38
+#, no-wrap
+msgid "*Map Tile Pool:* None"
+msgstr "*Dílky Mapy na ruce:* Žádné"
+
+#. type: text
+#: coops/titans_stronghold.typ:40
+#, no-wrap
+msgid "*Additional Bonus:* None"
+msgstr "*Dodatečný Bonus:* Žádný"
+
+#. type: text
+#: coops/titans_stronghold.typ:44
+#, no-wrap
+msgid "Map Setup"
+msgstr "Příprava Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:46
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři (_H_ znamená počet hráčů):"
+
+#. type: text
+#: coops/titans_stronghold.typ:47
+#, no-wrap
+msgid "P × Starting (I) Map Tile"
+msgstr "H × Startovní (I) Dílek Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:48
+#, no-wrap
+msgid "2P × Far (II--III) Map Tile"
+msgstr "2H × Vzdálený (II--III) Dílek Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:49
+#, no-wrap
+msgid "2P × Near (IV--V) Map Tile"
+msgstr "2H × Blízký (IV--V) Dílek Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:50
+#, no-wrap
+msgid "(P + 1) × Center (VI--VII) Map Tile"
+msgstr "(H+1) × Středový (VI--VII) Dílek Mapy"
+
+#. type: text
+#: coops/titans_stronghold.typ:52
+#, no-wrap
+msgid "*NOTE:* If you don’t have enough VI--VII Tiles, you can use another Tile near I Tiles. The center of this Tile is the Titans’ Stronghold."
+msgstr "*POZNÁMKA:* Pokud nemáte dostatek Dílků VI--VII, můžete použít jiný Dílek blízko Dílku I. Střed tohoto Dílku je Pevnost Titánů."
+
+#. type: text
+#: coops/titans_stronghold.typ:56
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Podmínky Vítězství"
+
+#. type: text
+#: coops/titans_stronghold.typ:58
+#, no-wrap
+msgid "Kill all Units in the Titans' Stronghold (the center of Tile VI--VII next to Tiles I)."
+msgstr "Zabijte všechny Jednotky v Pevnosti Titánů (střed Dílku VI--VII vedle Dílků I)."
+
+#. type: text
+#: coops/titans_stronghold.typ:60
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Podmínky Porážky"
+
+#. type: text
+#: coops/titans_stronghold.typ:62
+#, no-wrap
+msgid "There are undefeated Units left in the Titans' Stronghold at the end of Round 16 (15 on Impossible difficulty)."
+msgstr "Na konci 16. Kola (15. na Nemožné obtížnosti) zůstanou v Pevnosti Titánů neporažené Jednotky."
+
+#. type: text
+#: coops/titans_stronghold.typ:66
+#, no-wrap
+msgid "Timed Events"
+msgstr "Časované Události"
+
+#. type: text
+#: coops/titans_stronghold.typ:68
+#, no-wrap
+msgid "*4th, 8th and 12th Rounds:*"
+msgstr "*4., 8. a 12. Kolo:*"
+
+#. type: text
+#: coops/titans_stronghold.typ:69
+#, no-wrap
+msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
+msgstr "Odstraňte všechny Černé Kostičky ze všech Větrných Mlýnů, Vodních Kol a Mystických Zahrad na mapě."
+
+#. type: text
+#: coops/titans_stronghold.typ:73
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatečná Pravidla"
+
+#. type: text
+#: coops/titans_stronghold.typ:75
+#, no-wrap
+msgid "Remember: the center of VI--VII Tile next to all I Tiles is the Titans' Stronghold."
+msgstr "Pamatujte: střed Dílku VI--VII vedle všech Dílků I je Pevnost Titánů."
+
+#. type: text
+#: coops/titans_stronghold.typ:76
+#, no-wrap
+msgid "No one can enter the Titans' Stronghold until all other VII Fields are flagged by any player."
+msgstr "Nikdo nesmí vstoupit do Pevnosti Titánů, dokud všechny ostatní Dílky VII nejsou obsazeny kterýmkoliv hráčem."
+
+#. type: text
+#: coops/titans_stronghold.typ:77
+#, no-wrap
+msgid "After defeating a Level VII Neutral army, instead of resolving the Field, the player chooses an option three times from the following list (an option may be chosen multiple times):"
+msgstr "Po poražení Neutrální Armády úrovně VII, místo vyřešení Pole, si hráč třikrát vybere jednu možnost z následujícího seznamu (možnost může být vybrána vícekrát):"
+
+#. type: text
+#: coops/titans_stronghold.typ:78
+#, no-wrap
+msgid "Another player (your choice) gains 5~:gold:"
+msgstr "Jiný hráč (váš výběr) získá 5~:gold:"
+
+#. type: text
+#: coops/titans_stronghold.typ:79
+#, no-wrap
+msgid "Another player (your choice) gains 2~:building_materials:"
+msgstr "Jiný hráč (váš výběr) získá 2~:building_materials:"
+
+#. type: text
+#: coops/titans_stronghold.typ:80
+#, no-wrap
+msgid "Another player (your choice) gains 1~:valuables:"
+msgstr "Jiný hráč (váš výběr) získá 1~:valuables:"
+
+#. type: text
+#: coops/titans_stronghold.typ:82
+#, no-wrap
+msgid "Then, flag the VII Field with a Faction Cube. (There is no bonus in solo play!)"
+msgstr "Poté označte Pole VII Kostičkou Frakce. (Ve hře pro jednoho hráče není žádný bonus!)"
+
+#. type: text
+#: coops/titans_stronghold.typ:84
+#, no-wrap
+msgid "Ignore all yellow borders on Starting Tiles I."
+msgstr "Ignorujte všechny žluté okraje na dílcích I."
+
+#. type: text
+#: coops/titans_stronghold.typ:85
+#, no-wrap
+msgid "You can use your build Token to give your resources to another player."
+msgstr "Svůj Žeton Stavby můžete použít k předání svých surovin jinému hráči."
+
+#. type: text
+#: coops/titans_stronghold.typ:86
+#, no-wrap
+msgid "Two players can use their build Tokens to exchange Artifacts and/or Spells."
+msgstr "Dva hráči mohou použít své Žetony Stavby k výměně Artefaktů a/nebo Kouzel."
+
+#. type: text
+#: coops/titans_stronghold.typ:87
+#, no-wrap
+msgid "Whenever a player Visits an Obelisk, that player rolls one treasure Die and one resource Die, and resolves one of them."
+msgstr "Kdykoliv hráč navštíví Obelisk, hodí si jednou Kostkou Pokladu, jednou Kostkou Surovin a vyřeší jednu z nich."
+
+#. type: text
+#: coops/titans_stronghold.typ:88
+#, no-wrap
+msgid "When all VII Fields (excluding the Titans' Stronghold) are flagged, randomly draw and shuffle the specified number (see the next page) of Neutral Unit Cards from each of their corresponding Decks to create a separate Deck of Neutral Units for the Titans' Stronghold (the Deck of the Titans' Stronghold is sometimes split in two because certain Scenarios are otherwise impossible to implement with the Cards from certain expansions)."
+msgstr "Když jsou všechny Dílky VII (s výjimkou Pevnosti Titánů) obsazeny, náhodně vytáhněte a zamíchejte určený počet (viz další strana) Karet Neutrálních Jednotek z odpovídajících Balíčků, abyste vytvořili samostatný Balíček Neutrálních Jednotek pro Pevnost Titánů (Balíček Pevnosti Titánů je někdy rozdělen na dvě části, protože určité Scénáře by jinak nebylo možné s Kartami z určitých rozšíření implementovat)."
+
+#. type: text
+#: coops/titans_stronghold.typ:89
+#, no-wrap
+msgid "Any time a Hero enters the Titans' Stronghold, they draw 5 Cards from the Titans' Stronghold Deck instead of from the Neutral Unit Card Decks. The Units are placed on the Combat Board (see page 29, \"Neutral Unit Setup\" in the Core Rulebook). Players attempt to defeat the Units they find in the Titans' Stronghold. Any Neutral Units defeated during Combat in the Titans' Stronghold are returned to their respective Neutral Unit Decks instead of the Titans' Stronghold Deck. Any Neutral Units surviving Combat in the Titans' Stronghold are shuffled back into the Titans' Stronghold Deck. If there are not enough Unit Cards in this Deck, draw as many Unit Cards as are available and place them on the Combat Board."
+msgstr "Kdykoliv Hrdina vstoupí do Pevnosti Titánů, vytáhne 5 Karet z Balíčku Pevnosti Titánů místo z Balíčků Karet Neutrálních Jednotek. Jednotky jsou umístěny na Desku Bojiště (viz \"Rozmístění Neutrálních Jednotek\" na str. 29 v základních pravidlech). Hráči se pokoušejí porazit Jednotky, které najdou v Pevnosti Titánů. Jakékoliv Neutrální Jednotky poražené během Souboje v Pevnosti Titánů jsou vráceny do svých příslušných Balíčků Neutrálních Jednotek místo do Balíčku Pevnosti Titánů. Jakékoliv Neutrální Jednotky, které přežijí Souboj v Pevnosti Titánů jsou zamíchány zpět do Balíčku Pevnosti Titánů. Pokud v tomto Balíčku není dostatek Karet Jednotek, vytáhněte tolik Karet Jednotek, kolik je k dispozici, a umístěte je na Desku Bojiště."
+
+#. type: text
+#: coops/titans_stronghold.typ:90
+#, no-wrap
+msgid "Combat in the Titans' Stronghold now costs 1~:movement: to extend per Combat Round, just like Combat against non-Azure tier Units."
+msgstr "Souboj v Pevnosti Titánů nyní stojí 1~:movement: za prodloužení o další Kolo Souboje, stejně jako Souboj proti Jednotkám nižší než Azurové úrovně."
+
+#. type: text
+#: coops/titans_stronghold.typ:91
+#, no-wrap
+msgid "Additionally, no player can:"
+msgstr "Navíc žádný hráč nemůže:"
+
+#. type: text
+#: coops/titans_stronghold.typ:92
+#, no-wrap
+msgid "Attack other Heroes."
+msgstr "Útočit na jiné Hrdiny."
+
+#. type: text
+#: coops/titans_stronghold.typ:93
+#, no-wrap
+msgid "Capture a Mine or Settlement that is already controlled."
+msgstr "Obsadit Důl nebo Osadu, která je již obsazena jiným hráčem."
+
+#. type: text
+#: coops/titans_stronghold.typ:103
+#, no-wrap
+msgid "Strength of Titans' Stronghold Armies"
+msgstr "Síla Armád Pevnosti Titánů"
+
+#. type: text
+#: coops/titans_stronghold.typ:106
+#, no-wrap
+msgid "Easy"
+msgstr "Lehká"
+
+#. type: text
+#: coops/titans_stronghold.typ:106
+#, no-wrap
+msgid "Normal"
+msgstr "Normální"
+
+#. type: text
+#: coops/titans_stronghold.typ:106
+#, no-wrap
+msgid "Hard"
+msgstr "Těžká"
+
+#. type: text
+#: coops/titans_stronghold.typ:106
+#, no-wrap
+msgid "Impossible"
+msgstr "Nemožná"
+
+#. type: text
+#: coops/titans_stronghold.typ:108
+#, no-wrap
+msgid "1 player"
+msgstr "1 Hráč"
+
+#. type: text
+#: coops/titans_stronghold.typ:113
+#, no-wrap
+msgid "2 players"
+msgstr "2 Hráči"
+
+#. type: text
+#: coops/titans_stronghold.typ:118
+#, no-wrap
+msgid "3 players"
+msgstr "3 Hráči"
+
+#. type: text
+#: coops/titans_stronghold.typ:121
+#, no-wrap
+msgid "2:bronze: 3:silver: 4:golden: 3:azure: \\ Then \\ 2:bronze: 4:silver: 3:golden: 2:azure:"
+msgstr "2:bronze: 3:silver: 4:golden: 3:azure: \\ Poté \\ 2:bronze: 4:silver: 3:golden: 2:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:122
+#, no-wrap
+msgid "1:bronze: 3:silver: 5:golden: 3:azure: \\ Then \\ 1:bronze: 4:silver: 5:golden: 3:azure:"
+msgstr "1:bronze: 3:silver: 5:golden: 3:azure: \\ Poté \\ 1:bronze: 4:silver: 5:golden: 3:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:123
+#, no-wrap
+msgid "4 players"
+msgstr "4 Hráči"
+
+#. type: text
+#: coops/titans_stronghold.typ:126
+#, no-wrap
+msgid "2:bronze: 5:silver: 5:golden: 3:azure: \\ Then \\ 2:bronze: 5:silver: 5:golden: 3:azure:"
+msgstr "2:bronze: 5:silver: 5:golden: 3:azure: \\ Poté \\ 2:bronze: 5:silver: 5:golden: 3:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:127
+#, no-wrap
+msgid "1:bronze: 5:silver: 7:golden: 4:azure: \\ Then \\ 1:bronze: 5:silver: 7:golden: 4:azure:"
+msgstr "1:bronze: 5:silver: 7:golden: 4:azure: \\ Poté \\ 1:bronze: 5:silver: 7:golden: 4:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:128
+#, no-wrap
+msgid "5 players"
+msgstr "5 Hráčů"
+
+#. type: text
+#: coops/titans_stronghold.typ:129
+#, no-wrap
+msgid "6:bronze: 6:silver: 4:golden: 1:azure: \\ Then \\ 7:bronze: 6:silver: 3:golden: 2:azure:"
+msgstr "6:bronze: 6:silver: 4:golden: 1:azure: \\ Poté \\ 7:bronze: 6:silver: 3:golden: 2:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:130
+#, no-wrap
+msgid "5:bronze: 6:silver: 4:golden: 2:azure: \\ Then \\ 5:bronze: 6:silver: 4:golden: 3:azure:"
+msgstr "5:bronze: 6:silver: 4:golden: 2:azure: \\ Poté \\ 5:bronze: 6:silver: 4:golden: 3:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:131
+#, no-wrap
+msgid "3:bronze: 6:silver: 6:golden: 4:azure: \\ Then \\ 3:bronze: 6:silver: 6:golden: 4:azure:"
+msgstr "3:bronze: 6:silver: 6:golden: 4:azure: \\ Poté \\ 3:bronze: 6:silver: 6:golden: 4:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:132
+#, no-wrap
+msgid "1:bronze: 6:silver: 8:golden: 6:azure: \\ Then \\ 2:bronze: 6:silver: 8:golden: 5:azure:"
+msgstr "1:bronze: 6:silver: 8:golden: 6:azure: \\ Poté \\ 2:bronze: 6:silver: 8:golden: 5:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:133
+#, no-wrap
+msgid "6 players"
+msgstr "6 Hráčů"
+
+#. type: text
+#: coops/titans_stronghold.typ:134
+#, no-wrap
+msgid "8:bronze: 8:silver: 4:golden: 1:azure: \\ Then \\ 7:bronze: 7:silver: 5:golden: 2:azure:"
+msgstr "8:bronze: 8:silver: 4:golden: 1:azure: \\ Poté \\ 7:bronze: 7:silver: 5:golden: 2:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:135
+#, no-wrap
+msgid "6:bronze: 8:silver: 4:golden: 3:azure: \\ Then \\ 6:bronze: 7:silver: 5:golden: 3:azure:"
+msgstr "6:bronze: 8:silver: 4:golden: 3:azure: \\ Poté \\ 6:bronze: 7:silver: 5:golden: 3:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:136
+#, no-wrap
+msgid "3:bronze: 8:silver: 7:golden: 5:azure: \\ Then \\ 3:bronze: 7:silver: 8:golden: 4:azure:"
+msgstr "3:bronze: 8:silver: 7:golden: 5:azure: \\ Poté \\ 3:bronze: 7:silver: 8:golden: 4:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:137
+#, no-wrap
+msgid "3:bronze: 7:silver: 11:golden: 6:azure: \\ Then \\ 3:bronze: 8:silver: 10:golden: 6:azure:"
+msgstr "3:bronze: 7:silver: 11:golden: 6:azure: \\ Poté \\ 3:bronze: 8:silver: 10:golden: 6:azure:"
+
+#. type: text
+#: coops/titans_stronghold.typ:151
+#, no-wrap
+msgid "1-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 1 HRÁČE"
+
+#. type: text
+#: coops/titans_stronghold.typ:152
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 2 HRÁČE"
+
+#. type: text
+#: coops/titans_stronghold.typ:153
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 3 HRÁČE"
+
+#. type: text
+#: coops/titans_stronghold.typ:154
+#, no-wrap
+msgid "4-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 4 HRÁČE"
+
+#. type: text
+#: coops/titans_stronghold.typ:155
+#, no-wrap
+msgid "5-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 5 HRÁČŮ"
+
+#. type: text
+#: coops/titans_stronghold.typ:156
+#, no-wrap
+msgid "6-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 6 HRÁČŮ"

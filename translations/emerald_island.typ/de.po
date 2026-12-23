@@ -1,0 +1,295 @@
+# German translations for PACKAGE package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-07-16 18:04+0200\n"
+"Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/coop-scenarios/emerald_island/de/>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 3.6\n"
+
+#. type: text
+#: coops/emerald_island.typ:4
+#, no-wrap
+msgid "Cooperative Scenario"
+msgstr "Kooperatives Szenario"
+
+#. type: text
+#: coops/emerald_island.typ:5
+#, no-wrap
+msgid "Emerald Island"
+msgstr "Smaragdinsel"
+
+#. type: text
+#: coops/emerald_island.typ:10
+#, no-wrap
+msgid "*Author:* Invoceusse"
+msgstr "*Autor:* Invoceusse"
+
+#. type: text
+#: coops/emerald_island.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1222679455261261986\")[Archon Studio Discord]"
+msgstr "*Quelle:* #link(\"https://discord.com/channels/740870068178649108/1222679455261261986\")[Archon Studio Discord]"
+
+#. type: text
+#: coops/emerald_island.typ:14
+#, no-wrap
+msgid "_Lord Markham has decided to organize a treasure hunt and you and your friends are going to take part. But hurry up! Other teams are also on the trail, and one of them is almost finished! And above all, beware: it seems that a creature identified as a dragon lurks on this island!_"
+msgstr "_Lord Markham hat beschlossen, eine Schatzsuche zu organisieren und du und deine Freunde nehmt teil. Aber beeilt euch! Andere Teams sind ebenfalls unterwegs und eines ist bald am Ziel! Und vor allem: Vorsicht! Es scheint, eine als Drache identifizierte Kreatur lauert auf dieser Insel!_"
+
+#. type: text
+#: coops/emerald_island.typ:18
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Szenariolänge"
+
+#. type: text
+#: coops/emerald_island.typ:20
+#, no-wrap
+msgid "This Scenario is played over 8 Rounds."
+msgstr "8 Runden"
+
+#. type: text
+#: coops/emerald_island.typ:22
+#, no-wrap
+msgid "Player Setup"
+msgstr "Spielervorbereitung"
+
+#. type: text
+#: coops/emerald_island.typ:24
+#, no-wrap
+msgid "*Player Count:* 1 -- 4"
+msgstr "*Spieleranzahl:* 1 -- 4"
+
+#. type: text
+#: coops/emerald_island.typ:26
+#, no-wrap
+msgid "*Starting Resources:* 5~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Startressourcen:* 5~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/emerald_island.typ:28
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 1~:valuables:"
+msgstr "*Starteinkommen:* 10~:gold:, 0~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: coops/emerald_island.typ:30
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Starteinheiten:*"
+
+#. type: text
+#: coops/emerald_island.typ:31
+#, no-wrap
+msgid "A \"Pack\" of chosen :bronze: Units"
+msgstr "Ein Rudel :bronze:-Einheiten eurer Wahl"
+
+#. type: text
+#: coops/emerald_island.typ:32
+#, no-wrap
+msgid "A \"Few\" chosen :bronze: Units"
+msgstr "Wenige :bronze:-Einheiten eurer Wahl"
+
+#. type: text
+#: coops/emerald_island.typ:34
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Startgebäude:* :bronze:-Behausung"
+
+#. type: text
+#: coops/emerald_island.typ:36
+#, no-wrap
+msgid "*Map Tile Pool:* If you wish, you can distribute the II--III Tiles equally to each player rather than laying them out as proposed."
+msgstr "*Gebietsvorrat:* Wenn ihr es wünscht, könnt ihr die II--III-Gebiete gleichmäßig an die Spieler verteilen, statt sie wie vorgeschlagen zu platzieren."
+
+#. type: text
+#: coops/emerald_island.typ:38
+#, no-wrap
+msgid "Map Setup"
+msgstr "Vorbereitung der Karte"
+
+#. type: text
+#: coops/emerald_island.typ:40
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_S_ steht für die Spieleranzahl):"
+
+#. type: text
+#: coops/emerald_island.typ:41
+#, no-wrap
+msgid "P × Starting (I) Map Tile"
+msgstr "S × Startgebiete (I)"
+
+#. type: text
+#: coops/emerald_island.typ:42
+#, no-wrap
+msgid "4P × Far (II--III) Map Tile"
+msgstr "4S × Ferne Gebiete (II--III)"
+
+#. type: text
+#: coops/emerald_island.typ:44
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Sieg"
+
+#. type: text
+#: coops/emerald_island.typ:46
+#, no-wrap
+msgid "Flag all Mines and Settlements. (Don't forget the Building Materials Mine in Tile I. Each Tile II--III contains one Mine or Settlement with a Level III fight.)"
+msgstr "Kontrolliert alle Minen und Siedlungen. (Vergesst nicht die Baumaterialien-Mine in Gebiet I. Jedes II--III-Gebiet beinhaltet eine Mine oder Siedlung mit einem Level III-Kampf.)"
+
+#. type: text
+#: coops/emerald_island.typ:48
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Niederlage"
+
+#. type: text
+#: coops/emerald_island.typ:50
+#, no-wrap
+msgid "There are unflagged Mines or Settlements left in map at the end of Round 8."
+msgstr "Ihr kontrolliert am Ende von Runde 8 nicht alle Minen und Siedlungen auf der Karte."
+
+#. type: text
+#: coops/emerald_island.typ:52
+#, no-wrap
+msgid "Timed Events"
+msgstr "Besondere Ereignisse"
+
+#. type: text
+#: coops/emerald_island.typ:54
+#, no-wrap
+msgid "*5th Round:*"
+msgstr "*Runde 5:*"
+
+#. type: text
+#: coops/emerald_island.typ:55
+#, no-wrap
+msgid "Gain again the result of one Field with a Black Cube."
+msgstr "Erhaltet erneut den Effekt eines Felds mit Statuswürfel."
+
+#. type: text
+#: coops/emerald_island.typ:57
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Zusätzliche Regeln"
+
+#. type: text
+#: coops/emerald_island.typ:59
+#, no-wrap
+msgid "Ignore any yellow lines between Tiles I (but not between Tiles I and Tiles II--III)."
+msgstr "Ignoriert alle gelben Linien auf Startgebieten (aber nicht zwischen I- und II--III-Gebieten)."
+
+#. type: text
+#: coops/emerald_island.typ:60
+#, no-wrap
+msgid "You can't build a :golden: Dwelling."
+msgstr "Ihr könnt keine :golden:-Behausungen bauen."
+
+#. type: text
+#: coops/emerald_island.typ:61
+#, no-wrap
+msgid "You can give Units to another player, even outside your Turn, if one of your Heroes is:"
+msgstr "Ihr könnt anderen Spielern (auch außerhalb eures Zuges) Einheiten geben, wenn einer eurer Helden:"
+
+#. type: text
+#: coops/emerald_island.typ:62
+#, no-wrap
+msgid "On the same Map Tile as another player's Hero."
+msgstr "Auf dem selben Gebiet wie ein Held eines anderen Spielers steht."
+
+#. type: text
+#: coops/emerald_island.typ:63
+#, no-wrap
+msgid "In another player's Town."
+msgstr "In der Stadt eines anderen Spielers steht."
+
+#. type: text
+#: coops/emerald_island.typ:64
+#, no-wrap
+msgid "Next to another player's Hero."
+msgstr "Neben einem Helden eines anderen Spielers steht."
+
+#. type: text
+#: coops/emerald_island.typ:65
+#, no-wrap
+msgid "If you have no Units in your Unit Deck (after a battle or if you do not keep at least one Unit), return all your Units to your Faction's Unit pool (even if another player has one or more of your Units). This includes Units you've previously given to another player."
+msgstr "Wenn ihr keine Einheiten in eurem Einheitendeck habt (nach einem Kampf oder wenn ihr keine Einheit behaltet), legt alle Einheiten in den Einheitenstapel eurer Fraktion zurück (auch, wenn ein anderer Spieler eine oder mehrere eurer Einheiten hat). Das beinhaltet Einheiten, die ihr anderen Spielern gegeben habt."
+
+#. type: text
+#: coops/emerald_island.typ:68
+#, no-wrap
+msgid "When in another player's Town, you may Recruit or Reinforce their Units, either for them or for yourself. You need the other player's permission for it. Corresponding Dwellings or Citadel must be built to do so."
+msgstr "Wenn ihr euch in der Stadt eines anderen Spielers befindet, könnt ihr für ihn oder euch Einheiten rekrutieren oder verstärken. Ihr benötigt dazu die Einwilligung dieses Spielers. Benötigte Behausungen oder die Zitadelle müssen dafür gebaut sein."
+
+#. type: text
+#: coops/emerald_island.typ:69
+#, no-wrap
+msgid "For the last Mine/Settlement battle, add a :golden: Neutral Unit. You have unlimited Turns for this battle. You can't use Expert Diplomacy to skip this battle!"
+msgstr "Dem Kampf um die letzte Mine/Siedlung wird eine neutrale :golden:-Einheit hinzugefügt. Der Kampf kann beliebig viele Runden dauern. Ihr könnt nicht die Experten-Diplomatie benutzen, um diesen Kampf zu überspringen!"
+
+#. type: text
+#: coops/emerald_island.typ:72
+#, no-wrap
+msgid "The first time you reach Level IV, gain your second specialty."
+msgstr "Wenn ihr zum ersten Mal Stufe 4 erreicht, erhaltet die Stufe 4-Sonderfähigkeitenkarte."
+
+#. type: text
+#: coops/emerald_island.typ:73
+#, no-wrap
+msgid "When you reach Level IV, move your Token on the Level tracker to Level III."
+msgstr "Wenn ihr Stufe 4 erreicht, bewegt euren Stufenmarker zurück auf Stufe 3."
+
+#. type: text
+#: coops/emerald_island.typ:74
+#, no-wrap
+msgid "Additionally, no player can:"
+msgstr "Zusätzlich kann kein Spieler:"
+
+#. type: text
+#: coops/emerald_island.typ:75
+#, no-wrap
+msgid "Attack other Heroes."
+msgstr "Andere Helden angreifen."
+
+#. type: text
+#: coops/emerald_island.typ:76
+#, no-wrap
+msgid "Capture a Mine or Settlement that is already Flagged."
+msgstr "Minen oder Siedlungen einnehmen, die bereits eingenommen wurden."
+
+#. type: text
+#: coops/emerald_island.typ:84
+#, no-wrap
+msgid "1-PLAYER SCENARIO"
+msgstr "1-SPIELER-SZENARIO"
+
+#. type: text
+#: coops/emerald_island.typ:85
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr "2-SPIELER-SZENARIO"
+
+#. type: text
+#: coops/emerald_island.typ:86
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr "3-SPIELER-SZENARIO"
+
+#. type: text
+#: coops/emerald_island.typ:87
+#, no-wrap
+msgid "4-PLAYER SCENARIO"
+msgstr "4-SPIELER-SZENARIO"

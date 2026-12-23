@@ -1,89 +1,67 @@
 #!/usr/bin/env bash
+# Finds a Scenario by a part of its title or file name, and prints the path of its file.
+# Questions and messages go to the terminal, not into the output.
 
-# Check if input is provided
 if [[ -z "$1" ]]; then
-  echo "Usage: $0 <search_term>"
+  echo "Usage: $0 <search_term>" >&2
   exit 1
 fi
 
 INPUT=$1
 SEARCH_DIRS="campaigns clash coops sections draft-scenarios"
-SEARCH_PATTERN="addscenariosection{\|addsection{\|addscenariosection\[subsection\]{"
 
-find_latex_references() {
-  local FILENAME="$1"
-  local SEARCH_DIRS="$2"
-  local FILE_PATH="$3"
-
-  # Look for \input{...} or \include{...} references to this file in the search directories
-  local INPUT_REFERENCES
-  INPUT_REFERENCES=$(grep -r ".\(input\|include\){.*$FILENAME" $SEARCH_DIRS structure.tex --include="*.tex" --exclude-dir "*translated*")
-
-  if [[ -n "$INPUT_REFERENCES" ]]; then
-    # Extract the path from the first reference
-    local REFERENCED_PATH
-    REFERENCED_PATH=$(echo "$INPUT_REFERENCES" | head -n 1 | grep -E '(\\input|\\include)\{[^}]*\}' | sed -E 's/.*\\(input|include)\{([^}]*)\}.*/\2/')
-
-    # Check if file path is in draft-scenarios
-    if [[ "$FILE_PATH" == draft-scenarios/* ]]; then
-      if [[ "$REFERENCED_PATH" != draft-scenarios/* ]]; then
-        REFERENCED_PATH="draft-scenarios/$REFERENCED_PATH"
-      fi
-    fi
-
-    echo "Found reference: $REFERENCED_PATH"
-    echo "\\include{$REFERENCED_PATH}" > structure.tex
-    return 0
-  else
-    # Should never happen
-    directory=$(find . -name "$FILENAME" -print0 | sed 's|^\./||; s|/[^/]*$||')
-    echo -e "No reference found. Did you add your scenario to the \033[1;32m$directory/main.tex\033[0m file?"
-    return 1
-  fi
+# One line for every Scenario and section that has a title: path:title
+list_titles() {
+  local file title
+  find $SEARCH_DIRS -name "*.typ" -not -path "*/translated/*" | sort | while read -r file; do
+    title=$(sed -n -E 's/^(#chapter\(| *)title: \[(.*)\],.*/\2/p' "$file" | head -n 1)
+    [[ -n "$title" ]] && echo "$file:${title//\\/}"
+  done
 }
 
-mapfile -t RESULTS < <(grep -rn "$SEARCH_PATTERN" $SEARCH_DIRS --include="*.tex" --exclude-dir "*translated*" | grep -i "$INPUT")
+RESULTS=()
+while IFS= read -r line; do
+  RESULTS+=("$line")
+done < <(list_titles | grep -i -F -- "$INPUT")
 COUNT=${#RESULTS[@]}
 
-# Handle based on number of results
 if [[ "$COUNT" -eq 0 ]]; then
-  echo "No files found matching '$INPUT'."
+  echo "No files found matching '$INPUT'." >&2
   exit 1
-elif [[ "$COUNT" -eq 1 ]]; then
-  # Extract just the file path (everything before the first colon)
-  FILE_PATH=$(echo "${RESULTS[0]}" | cut -d':' -f1)
-  FILENAME=$(basename "$FILE_PATH")
+fi
 
-  find_latex_references "$FILENAME" "$SEARCH_DIRS" "$FILE_PATH"
-else
-  echo "Found $COUNT files matching '$INPUT':"
-  echo ""
+SELECTION=1
+# The full name of a file needs no question, even if other names contain it.
+for i in "${!RESULTS[@]}"; do
+  if [[ "$(basename "${RESULTS[$i]%%:*}" .typ)" == "$INPUT" ]]; then
+    SELECTION=$((i + 1))
+    COUNT=1
+  fi
+done
 
-  # Display numbered list of results
-  for i in "${!RESULTS[@]}"; do
-    # Extract just the file path (everything before the first colon)
-    FILE_PATH=$(echo "${RESULTS[$i]}" | cut -d':' -f1)
-    CONTENT=$(echo "${RESULTS[$i]}" | cut -d':' -f3)
-    echo -e "[$((i+1))] \033[1;32m$FILE_PATH\033[0m"
-    echo "    $CONTENT" | grep -i "$INPUT" --color=always
+if [[ "$COUNT" -gt 1 ]]; then
+  {
+    echo "Found $COUNT files matching '$INPUT':"
     echo ""
-  done
-
-  # Prompt for selection
-  echo -n "Select a file (1-$COUNT) or press Enter to cancel: "
+    for i in "${!RESULTS[@]}"; do
+      echo -e "[$((i + 1))] \033[1;32m${RESULTS[$i]%%:*}\033[0m"
+      echo "    ${RESULTS[$i]#*:}"
+      echo ""
+    done
+    echo -n "Select a file (1-$COUNT) or press Enter to cancel: "
+  } >&2
   read -r SELECTION
-  if [[ "$SELECTION" =~ ^[0-9]+$ && "$SELECTION" -ge 1 && "$SELECTION" -le "$COUNT" ]]; then
-    FILE_PATH=$(echo "${RESULTS[$((SELECTION-1))]}" | cut -d':' -f1)
-    if [[ "$FILE_PATH" == */sections/* ]]; then
-      echo "Found reference: $FILE_PATH"
-      echo "\\include{$FILE_PATH}" > structure.tex
-      exit 0
-    fi
-
-    FILENAME=$(basename "$FILE_PATH")
-    find_latex_references "$FILENAME" "$SEARCH_DIRS" "$FILE_PATH"
-  else
-    echo "Selection cancelled or invalid."
+  if ! [[ "$SELECTION" =~ ^[0-9]+$ && "$SELECTION" -ge 1 && "$SELECTION" -le "$COUNT" ]]; then
+    echo "Selection cancelled or invalid." >&2
     exit 1
   fi
 fi
+
+FILE="${RESULTS[$((SELECTION - 1))]%%:*}"
+BOOK=main.typ
+[[ "$FILE" == draft-scenarios/* ]] && BOOK=draft-scenarios/drafts.typ
+if ! grep -q "add(\"${FILE%.typ}\")" "$BOOK"; then
+  echo -e "Note: \033[1;32m$BOOK\033[0m does not list this file yet, so the whole book will not contain it." >&2
+  echo "Add this line there: #add(\"${FILE%.typ}\")" >&2
+fi
+echo "$FILE"

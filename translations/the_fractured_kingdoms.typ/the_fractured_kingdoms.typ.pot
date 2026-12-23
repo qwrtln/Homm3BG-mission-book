@@ -1,0 +1,269 @@
+# SOME DESCRIPTIVE TITLE
+# Copyright (C) YEAR Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:4
+#, no-wrap
+msgid "Clash Scenario"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:5
+#, no-wrap
+msgid "The Fractured Kingdoms"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:10
+#, no-wrap
+msgid "*Author:* mopo"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:12
+#, no-wrap
+msgid "_A terrible Armageddon has struck the lands. Five rulers have found their kingdoms broken and torn apart, but after some time has passed, they discovered their lands had drifted in the magic-laden space of this universe to collide with one another. All five recognize that their first priority must be to rebuild and regrow, and they form a five-kingdom alliance. However, each also knows in the back of their minds that whoever breaks the alliance first, would gain a sharp first-strike advantage..._"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:14
+#, no-wrap
+msgid "Scenario Length"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:16
+#, no-wrap
+msgid "This Scenario is played over 16 Rounds."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:18
+#, no-wrap
+msgid "Player Setup"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:20
+#, no-wrap
+msgid "*Player Count:* 5 free-for-all"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:22
+#, no-wrap
+msgid "*Starting Resources:* 10~:gold:, 6~:building_materials:, 1~:valuables:"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:24
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:26
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:27
+#, no-wrap
+msgid "3 × A \"Few\" :bronze: Units"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:29
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:31
+#, no-wrap
+msgid "Map Setup"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:33
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:34
+#, no-wrap
+msgid "5 × Starting (I) Map Tile; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:35
+#, no-wrap
+msgid "10 × Near (IV--V) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:36
+#, no-wrap
+msgid "10 × Far (II--III) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:37
+#, no-wrap
+msgid "5 × Center (VI--VII) Map Tile"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:39
+#, no-wrap
+msgid "Victory Conditions"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:41
+#, no-wrap
+msgid "Score the most Victory Points (VPs) by the end of the 16th Round."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:43
+#, no-wrap
+msgid "Timed Events"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:45
+#, no-wrap
+msgid "*4th Round:*"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:46
+#, no-wrap
+msgid "All yellow borders on the Starting (I) Map Tiles are ignored until the end of the game."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:48
+#, no-wrap
+msgid "*6th, 9th and 12th Rounds:*"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:49
+#, no-wrap
+msgid "Remove all Black Cubes from every Water Wheel and Windmill."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:51
+#, no-wrap
+msgid "Additional Rules"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:53
+#, no-wrap
+msgid "Before this Scenario:"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:54
+#, no-wrap
+msgid "Split the Artifact Deck by rarity into 3 separate Decks (Minor, Major, and Relic). A player may gain only Minor Artifacts on Starting or Far Tiles, Minor or Major Artifacts on Near Tiles, and Major or Relic Artifacts on Center Tiles."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:56
+#, no-wrap
+msgid "Split the Spell Deck into 2 separate Decks (Basic and Expert Spells). Magic Arrow is a Basic Spell. A player may gain only Basic Spells on Starting or Far Tiles, Expert Spells on Near or Center Tiles."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:59
+#, no-wrap
+msgid "During this Scenario:"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:60
+#, no-wrap
+msgid "Each :movement_token_green: in the map layout is a one-way monolith. Any Hero on the Field an :movement_token_green: points away from can pay 1~:movement: to go to the Field that :movement_token_green: is pointing to."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:62
+#, no-wrap
+msgid "You can defend your Town with your Hero if you have your Main Hero on your Starting (I) Map Tile."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:66
+#, no-wrap
+msgid "Victory Points are counted in accordance to the Tournament book. Additionally, you get:"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:67
+#, no-wrap
+msgid "2 VP for flagging a Dragon Utopia for the first time"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:68
+#, no-wrap
+msgid "2 VP for having the Dragon Utopia flagged at the end of the game"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:69
+#, no-wrap
+msgid "5 VP for bringing the Grail to your Faction Town OR 3 VP for being in possession of the Grail at the end of the game"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:73
+#, no-wrap
+msgid "Optional Rules"
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:75
+#, no-wrap
+msgid "All :movement_token_green: indicate two-way monoliths instead of one-way. Heroes can travel in either direction by paying 1~:movement:."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:77
+#, no-wrap
+msgid "The monoliths start inactive (place them the inactive :movement_token_red: side up). Heroes must pay 1~:building_materials: and 1~:movement: to activate them."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:79
+#, no-wrap
+msgid "Heroes can destroy monoliths by paying 1~:movement:. Flip a destroyed monolith to the :movement_token_red: side up."
+msgstr ""
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:86
+#, no-wrap
+msgid "Green borders mean adjacent Tiles."
+msgstr ""

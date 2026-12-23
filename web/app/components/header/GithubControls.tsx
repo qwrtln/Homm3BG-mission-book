@@ -1,4 +1,5 @@
 import { openPullRequest, saveToGithub } from "../../github/save.ts";
+import { registerSaveButton } from "../../modules/save-buttons.ts";
 import { openDialog, useAppStore } from "../../store.ts";
 import { Button, buttonClasses } from "../ui/Button.tsx";
 import { FloppyIcon, GitPullRequestIcon, LinkExternalIcon, MarkGithubIcon } from "./icons.tsx";
@@ -40,6 +41,7 @@ function GithubStatus() {
       {scenarioOpen && (
         <span className="inline-flex items-stretch">
           <Button
+            ref={registerSaveButton}
             id="github-save"
             variant="withIcon"
             size="compact"
@@ -53,6 +55,7 @@ function GithubStatus() {
           </Button>
           {openPrVisible && (
             <Button
+              ref={registerSaveButton}
               id="github-open-pr"
               variant="withIcon"
               size="compact"
@@ -91,6 +94,7 @@ export function GithubControls() {
   if (signedIn) return <GithubStatus />;
   return (
     <Button
+      ref={registerSaveButton}
       id="github-signin"
       variant="withIcon"
       size="compact"

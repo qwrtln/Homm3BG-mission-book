@@ -4,20 +4,19 @@ source tools/.language_base.sh
 
 usage() {
   echo "Usage: $0 [LANGUAGE] [--container|-c]"
-  echo "Watch all sections/*.tex files and automatically rebuild when changed."
+  echo "Watch the .typ files of all Scenarios and rebuild the one that changes."
   echo "In case of non-English languages, watch po files instead."
   echo ""
-  echo "Each file gets its own entr process, so editing sections/setup.tex triggers:"
-  echo "  tools/build.sh -s setup --args \"-silent\""
+  echo "Each file gets its own entr process, so editing coops/sentinels.typ triggers:"
+  echo "  tools/build.sh en -s sentinels --no-optimize"
   echo ""
   echo "Options:"
   echo "  LANGUAGE           Two-letter language code (default: en)"
   echo "  --container, -c    Run build.sh via ./run.sh container wrapper"
-  echo "  --printable, -p    Enable printable mode"
   echo "  --help, -h         Show this help message"
   echo ""
   echo "Examples:"
-  echo "  $0 -p        # Watch English files in printable mode"
+  echo "  $0           # Watch English files"
   echo "  $0 fr -c     # Watch French translations, build in container"
   echo ""
   echo "Press Ctrl-C to stop all watchers."
@@ -25,37 +24,31 @@ usage() {
 }
 
 CONTAINER=""
-PRINTABLE=""
 
 while [[ $# -gt 0 ]]; do
   case $1 in
-    -p|--printable)
-        PRINTABLE="--printable"
-        shift
-        ;;
     -c|--container)
         CONTAINER="./run.sh"
         shift
         ;;
+    *) usage ;;
   esac
 done
 
 if [[ "$LANGUAGE" == "en" ]]; then
-  BASE_PATH="sections"
-  TARGET=".tex"
+  files=$(grep -l -E '^#(scenario|chapter)\(' coops/*.typ clash/*.typ campaigns/*.typ sections/*.typ draft-scenarios/*/*.typ)
 else
-  BASE_PATH="translations"
-  TARGET="/$LANGUAGE.po"
+  files=$(ls translations/*.typ/"$LANGUAGE.po")
 fi
 
-for file in "$BASE_PATH"/*"$TARGET"; do
+for file in $files; do
   if [[ "$LANGUAGE" == "en" ]]; then
-    name=$(basename "$file" "$TARGET")
+    name=$(basename "$file" .typ)
   else
-    name=$(basename "$(dirname "$file")" .tex)
+    name=$(basename "$(dirname "$file")" .typ)
   fi
-  echo "$file" | entr -cps "echo 'Detected changes in \"$file\"'; $CONTAINER tools/build.sh $LANGUAGE -s $name $PRINTABLE --args \"-silent\"" &
+  echo "$file" | entr -cps "echo 'Detected changes in \"$file\"'; $CONTAINER tools/build.sh $LANGUAGE -s $name --no-optimize" &
 done
 
-echo "Waiting for changes in ${TARGET:1} files"
+echo "Waiting for changes in $(wc -w <<< "$files") files"
 wait

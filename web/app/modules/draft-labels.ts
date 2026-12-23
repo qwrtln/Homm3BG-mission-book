@@ -8,10 +8,10 @@ const CATEGORY_LABELS: Record<string, string> = {
   alliances: "Alliance",
 };
 
-/** "draft-scenarios/clash/kyrre_link.tex" -> {title: "Kyrre Link", mode: "Clash"}; mode is null outside a known category. */
-export function draftParts(texPath: string): { title: string; mode: string | null } {
-  const dir = texPath.split("/").slice(-2, -1)[0] ?? "";
-  const title = basenameNoExt(texPath)
+/** "draft-scenarios/clash/kyrre_link.typ" -> {title: "Kyrre Link", mode: "Clash"}; mode is null outside a known category. */
+export function draftParts(sourcePath: string): { title: string; mode: string | null } {
+  const dir = sourcePath.split("/").slice(-2, -1)[0] ?? "";
+  const title = basenameNoExt(sourcePath)
     .replace(/[-_]+/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
   return { title, mode: CATEGORY_LABELS[dir] ?? null };

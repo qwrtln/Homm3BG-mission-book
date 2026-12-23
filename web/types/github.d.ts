@@ -68,14 +68,14 @@ interface GithubPullRequest {
   number: number;
 }
 
-/** One of this user's own scenario-editor branches, with the .tex it touches. */
+/** One of this user's own scenario-editor branches, with the scenario file it touches. */
 interface ResumableDraft {
   branch: string;
   /** "edit" for a member's in-place edit of an existing scenario, "new" for a draft of a new one. */
   kind: "edit" | "new";
-  texPath: string;
-  /** Git blob SHA of the .tex on the branch, from the compare. */
-  texSha: string;
+  sourcePath: string;
+  /** Git blob SHA of the scenario file on the branch, from the compare. */
+  sourceSha: string;
   assets: { path: string; sha: string }[];
   /** ISO date of the newest commit on the branch; absent if unknown. */
   lastEdit?: string;

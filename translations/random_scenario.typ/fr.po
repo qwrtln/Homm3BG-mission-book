@@ -1,0 +1,408 @@
+# French translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-09-30 12:02+0000\n"
+"PO-Revision-Date: 2025-07-02 10:40+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 3.6\n"
+
+#. type: text
+#: sections/random_scenario.typ:4
+#, no-wrap
+msgid "Random Scenario"
+msgstr "Scénario Aléatoire"
+
+#. type: text
+#: sections/random_scenario.typ:7
+#, no-wrap
+msgid "_As dice roll and fortunes shift, the lands of Antagarich spread before you in all their splendor. Your destiny follows these celestial rolls, each battle and treasure determined by chance. Will you emerge victorious in this battle royale, claim the sacred grail, or stand alone as the king of the hill when the final die settles?_"
+msgstr "_Alors que les dés roulent et la chance tourne, les terres d'Antagarich s'étendent devant vous dans toute leur splendeur. Votre destin suit ces dés célestes, chaque bataille et trésor sont déterminés par la chance. Allez-vous émerger victorieux de cette mêlée, réclamer le Graal sacré ou vous tenir seul, Roi sur la Colline, quand le dernier dé s'arrêtera?_"
+
+#. type: text
+#: sections/random_scenario.typ:11
+#, no-wrap
+msgid "Instead of playing a specific Scenario, you can follow these guidelines to create a random one. Of course, you can adjust everything at will."
+msgstr "Au lieu de jouer un Scénario spécifique, vous pouvez suivre ces règles pour en créer un aléatoire. Vous pouvez aussi l'ajuster librement."
+
+#. type: text
+#: sections/random_scenario.typ:14
+#, no-wrap
+msgid "Scenario Type"
+msgstr "Type de Scénario"
+
+#. type: text
+#: sections/random_scenario.typ:16
+#, no-wrap
+msgid "Choose one of the following types for your play:"
+msgstr "Choisissez un de ces types pour votre partie:"
+
+#. type: text
+#: sections/random_scenario.typ:18
+#, no-wrap
+msgid "*Free-for-All* -- Win by eliminating your opponents or gaining more Victory Points (VPs) than them. VPs are counted in accordance to the Tournament book. Additionally, you get:"
+msgstr "*Chacun pour Soi* -- Gagner en éliminant vos opposants ou en gagnant le plus de Points de Victoire (VPs). Les VP sont décomptés comme dans le Livre de Tournoi. De plus, gagnez:"
+
+#. type: text
+#: sections/random_scenario.typ:21
+#, no-wrap
+msgid "5 VPs for flagging a Dragon Utopia for the first time."
+msgstr "5 VP en revendiquant des Terres Désolées pour la première fois."
+
+#. type: text
+#: sections/random_scenario.typ:22
+#, no-wrap
+msgid "2 VPs for controlling the Dragon Utopia at the end of the game."
+msgstr "2 VP en contrôlant des Terres Désolées à la fin de la partie."
+
+#. type: text
+#: sections/random_scenario.typ:23
+#, no-wrap
+msgid "5 VPs for bringing the Grail to your Faction Town _OR_ 3 VPs for owning the Grail at the end of the game."
+msgstr "5 VP en ayant le Graal dans votre Ville de Faction _OU_ 3 VP en possédant le Graal à la fin de la partie."
+
+#. type: text
+#: sections/random_scenario.typ:25
+#, no-wrap
+msgid "*King of the Hill* -- Start a map with a Dragon Utopia in the middle. You don't need to fight the Level 7 Combat to capture it. You get 1 VP for each Round you hold the Dragon Utopia under your control, no VPs from anything else."
+msgstr "*Roi de la Colline* -- Commencez un Plateau avec des Terres Désolées au centre. Vous n'avez pas à faire le combat Niveau 7 pour les revendiquer. Vous gagnez 1 VP à chaque Manche où vous contrôlez les Terres Désolées."
+
+#. type: text
+#: sections/random_scenario.typ:29
+#, no-wrap
+msgid "*Capture the Grail* -- Start a map with the Grail in the middle. Standard Grail rules apply: spend 2~:movement: to dig it up, and bring it to your Town."
+msgstr "*Capture du Graal* -- Commencez un Plateau avec le Graal au centre. Appliquez les règles standards du Graal: dépensez 2~:movement: pour obtenir le Jeton et l'apporter à votre Ville."
+
+#. type: text
+#: sections/random_scenario.typ:34
+#, no-wrap
+msgid "Map Size"
+msgstr "Taille du Plateau"
+
+#. type: text
+#: sections/random_scenario.typ:36
+#, no-wrap
+msgid "*Small (S) Map:* 8 Rounds, and give every player:"
+msgstr "*Petit Plateau (S):* 8 Manches et donnez à chaque Joueur:"
+
+#. type: text
+#: sections/random_scenario.typ:37 sections/random_scenario.typ:41 sections/random_scenario.typ:46
+#, no-wrap
+msgid "1 × Starting (I) Map Tile"
+msgstr "1 × Tuile de Départ (I)"
+
+#. type: text
+#: sections/random_scenario.typ:38 sections/random_scenario.typ:42 sections/random_scenario.typ:47
+#, no-wrap
+msgid "2 × Far (II--III) Map Tile"
+msgstr "2 × Tuiles Lointaines (II--III)"
+
+#. type: text
+#: sections/random_scenario.typ:40
+#, no-wrap
+msgid "*Medium (M) Map:* 12 Rounds, and give every player:"
+msgstr "*Plateau Moyen (M):* 12 Manches et donnez à chaque Joueur:"
+
+#. type: text
+#: sections/random_scenario.typ:43
+#, no-wrap
+msgid "1 × Near (IV--V) Map Tile"
+msgstr "1 × Tuile Proche (IV--V)"
+
+#. type: text
+#: sections/random_scenario.typ:45
+#, no-wrap
+msgid "*Large (XL) Map:* 16 Rounds, and give every player:"
+msgstr "*Grand Plateau (XL):* 16 Manches et donnez à chaque Joueur:"
+
+#. type: text
+#: sections/random_scenario.typ:48
+#, no-wrap
+msgid "2 × Near (IV--V) Map Tile"
+msgstr "2 × Tuiles Proches (IV--V)"
+
+#. type: text
+#: sections/random_scenario.typ:51
+#, no-wrap
+msgid "Central Map Tile(s)"
+msgstr "Tuile(s) Centre"
+
+#. type: text
+#: sections/random_scenario.typ:55
+#, no-wrap
+msgid "Free-for-All"
+msgstr "Chacun pour Soi"
+
+#. type: text
+#: sections/random_scenario.typ:55
+#, no-wrap
+msgid "King of the Hill"
+msgstr "Roi de la Colline"
+
+#. type: text
+#: sections/random_scenario.typ:55
+#, no-wrap
+msgid "Capture the Grail"
+msgstr "Capture du Graal"
+
+#. type: text
+#: sections/random_scenario.typ:58
+#, no-wrap
+msgid "with a Dragon Utopia #box[(C1 or C3)]"
+msgstr "avec Terres Désolées #box[(C1 ou C3)]"
+
+#. type: text
+#: sections/random_scenario.typ:58
+#, no-wrap
+msgid "with a \\ Grail \\ #box[(C2 or C4)]"
+msgstr "avec un \\ Graal \\ #box[(C2 ou C4)]"
+
+#. type: text
+#: sections/random_scenario.typ:66
+#, no-wrap
+msgid "Map Setup"
+msgstr "PRÉPARATION DU PLATEAU"
+
+#. type: text
+#: sections/random_scenario.typ:68
+#, no-wrap
+msgid "First, place the Central Map Tile(s) for your Scenario type and size in the middle. Decide player order before placing the remaining Tiles. In reverse player order, each player places one Tile in descending level (Near → Far → Starting). Every new Tile needs to connect to at least one existing Tile."
+msgstr "Placez en premier la Tuile Centrale pour la taille et le type de Scénario. Décidez de l'ordre des Joueurs avant de placer les Tuiles. Dans l'ordre inverse, chaque Joueur place une Tuile par ordre décroissant de rang (Proche → Lointaine → Départ). Chaque nouvelle Tuile doit se connecter à au moins une Tuile déjà placée."
+
+#. type: text
+#: sections/random_scenario.typ:73
+#, no-wrap
+msgid "The following *example* shows building the map for a *3-player XL Free-for-All*, with player 1 playing as #text(rampart-green)[*Rampart*], player 2 as #text(inferno-red)[*Inferno*], and player 3 as #text(castle-blue)[*Castle*]. First, put the Center (VI--VII) Map Tile in the middle, and then proceed to distribute Near (IV--V) Map Tiles in the following order:"
+msgstr "L'*exemple* suivant montre la construction du Plateau pour *3-Joueurs XL Chacun pour Soi*, avec le Joueur 1 #text(rampart-green)[*Rempart*], le Joueur 2 #text(inferno-red)[*Hadès*] et le Joueur 3 #text(castle-blue)[*Château*]. Placez en premier la Tuile Centrale (VI--VII) au centre, puis placez les Tuiles Proches (IV--V) dans l'ordre suivant:"
+
+#. type: text
+#: sections/random_scenario.typ:77
+#, no-wrap
+msgid "Player 3: Castle"
+msgstr "Joueur 3: Château"
+
+#. type: text
+#: sections/random_scenario.typ:78
+#, no-wrap
+msgid "Player 2: Inferno"
+msgstr "Joueur 2: Hadès"
+
+#. type: text
+#: sections/random_scenario.typ:79
+#, no-wrap
+msgid "Player 1: Rampart"
+msgstr "Joueur 1: Rempart"
+
+#. type: text
+#: sections/random_scenario.typ:82
+#, no-wrap
+msgid "Then, keeping the same order, place Far (II--III) Map Tiles, and finally Starting (I) Map Tiles:"
+msgstr "Puis, continuez avec le même ordre pour les Tuiles Lointaines (II--III), et Les Tuiles de Départ (I):"
+
+#. type: text
+#: sections/random_scenario.typ:88
+#, no-wrap
+msgid "Player Setup"
+msgstr "PRÉPARATION DES JOUEURS"
+
+#. type: text
+#: sections/random_scenario.typ:90
+#, no-wrap
+msgid "Choose your *starting conditions* and *Town strength*."
+msgstr "Choisissez vos *Conditions de Départ* et la *Force de la Ville*."
+
+#. type: text
+#: sections/random_scenario.typ:95
+#, no-wrap
+msgid "Starting Conditions"
+msgstr "Conditions de Départ"
+
+#. type: text
+#: sections/random_scenario.typ:97
+#, no-wrap
+msgid "Stingy"
+msgstr "Avare"
+
+#. type: text
+#: sections/random_scenario.typ:97
+#, no-wrap
+msgid "Fair"
+msgstr "Honnête"
+
+#. type: text
+#: sections/random_scenario.typ:97
+#, no-wrap
+msgid "Generous"
+msgstr "Généreux"
+
+#. type: text
+#: sections/random_scenario.typ:100
+#, no-wrap
+msgid "Army"
+msgstr "Armée"
+
+#. type: text
+#: sections/random_scenario.typ:101
+#, no-wrap
+msgid "2 × \"Few\" cheapest :bronze: Units"
+msgstr "2 × Unités «Quelques» :bronze: les moins chers"
+
+#. type: text
+#: sections/random_scenario.typ:102
+#, no-wrap
+msgid "\"Pack\" of cheap :bronze: Units \\ \"Few\" chosen :bronze: Units"
+msgstr "Unité «Groupe» :bronze: la moins chère \\ Unité «Quelques» :bronze: au choix"
+
+#. type: text
+#: sections/random_scenario.typ:103
+#, no-wrap
+msgid "\"Pack\" of chosen :bronze: Units \\ \"Few\" cheap :silver: Units"
+msgstr "Unité «Groupe» :bronze: au choix \\ Unité «Quelques» :silver: la moins chère"
+
+#. type: text
+#: sections/random_scenario.typ:104
+#, no-wrap
+msgid "Starting Resources"
+msgstr "Ressources de Départ"
+
+#. type: text
+#: sections/random_scenario.typ:110
+#, no-wrap
+msgid "Town Strength"
+msgstr "Force de la Ville"
+
+#. type: text
+#: sections/random_scenario.typ:112
+#, no-wrap
+msgid "Settlement"
+msgstr "Campement"
+
+#. type: text
+#: sections/random_scenario.typ:112
+#, no-wrap
+msgid "City"
+msgstr "Cité"
+
+#. type: text
+#: sections/random_scenario.typ:112
+#, no-wrap
+msgid "Capitol"
+msgstr "Capitale"
+
+#. type: text
+#: sections/random_scenario.typ:115
+#, no-wrap
+msgid "Starting Income"
+msgstr "Revenus de Départ"
+
+#. type: text
+#: sections/random_scenario.typ:119
+#, no-wrap
+msgid "Town Buildings"
+msgstr "Bâtiments de Départ"
+
+#. type: text
+#: sections/random_scenario.typ:120
+#, no-wrap
+msgid ":bronze: Dwelling"
+msgstr "Demeure :bronze:"
+
+#. type: text
+#: sections/random_scenario.typ:121
+#, no-wrap
+msgid ":bronze: Dwelling \\ City Hall"
+msgstr "Demeure :bronze: \\ Salle du Conseil"
+
+#. type: text
+#: sections/random_scenario.typ:122
+#, no-wrap
+msgid ":bronze: Dwelling \\ City Hall \\ Citadel"
+msgstr "Demeure :bronze: \\ Salle du Conseil \\ Citadelle"
+
+#. type: text
+#: sections/random_scenario.typ:129
+#, no-wrap
+msgid "Timed Events"
+msgstr "Événements programmés"
+
+#. type: text
+#: sections/random_scenario.typ:131
+#, no-wrap
+msgid "*1st Round:*"
+msgstr "*Manche 1:*"
+
+#. type: text
+#: sections/random_scenario.typ:132
+#, no-wrap
+msgid "All Heroes gain +1~:movement:."
+msgstr "Les Héros gagnent +1~:movement:."
+
+#. type: text
+#: sections/random_scenario.typ:134
+#, no-wrap
+msgid "*6th and 9th Rounds:*"
+msgstr "*Manches 6 et 9:*"
+
+#. type: text
+#: sections/random_scenario.typ:135
+#, no-wrap
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
+msgstr "Retirez les Cubes Noirs de chaque Moulin à Eau et Moulin à Vent sur le Plateau."
+
+#. type: text
+#: sections/random_scenario.typ:137
+#, no-wrap
+msgid "*10th Round:*"
+msgstr "*Manche 10:*"
+
+#. type: text
+#: sections/random_scenario.typ:138
+#, no-wrap
+msgid "Player(s) whose Main Hero has the least experience roll 2~:resource:."
+msgstr "Le Joueur dont le Héros Principal a le moins d'expérience lance 2~:resource:."
+
+#. type: text
+#: sections/random_scenario.typ:140
+#, no-wrap
+msgid "*12th Round:*"
+msgstr "*Manche 12:*"
+
+#. type: text
+#: sections/random_scenario.typ:141
+#, no-wrap
+msgid "Repeat event of Round 6."
+msgstr "Répétez les événements de la Manche 6."
+
+#. type: text
+#: sections/random_scenario.typ:145
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Règles Additionnelles"
+
+#. type: text
+#: sections/random_scenario.typ:147
+#, no-wrap
+msgid "When Visiting a an Obelisk, roll 2~:treasure: and choose 1 to resolve."
+msgstr "En Visitant un Obélisque, lancez 2~:treasure: et choisissez un résultat."
+
+#. type: text
+#: sections/random_scenario.typ:148
+#, no-wrap
+msgid "Players can spend their Build Token at any time to perform Trading Post actions."
+msgstr "Les Joueurs peuvent utiliser leurs Jetons Construction librement pour faire les actions du Comptoir."
+
+#. type: text
+#: sections/random_scenario.typ:149
+#, no-wrap
+msgid "Level VII Combat cannot be skipped by Diplomacy or any other means."
+msgstr "Les Combats Niveau VII ne peuvent pas être évités par Diplomatie ou d'autres moyens."

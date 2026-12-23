@@ -1,0 +1,369 @@
+# Czech translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"PO-Revision-Date: 2025-06-22 00:57+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. type: text
+#: clash/trial_by_combat.typ:4
+#, fuzzy, no-wrap
+#| msgid "Clash Scenario"
+msgid "King of the Hill Scenario"
+msgstr "Střet"
+
+#. type: text
+#: clash/trial_by_combat.typ:5
+#, fuzzy, no-wrap
+#| msgid "The Hunt"
+msgid "Trial by Combat"
+msgstr "Lov"
+
+#. type: text
+#: clash/trial_by_combat.typ:10
+#, fuzzy, no-wrap
+msgid "*Author:* Laamakala"
+msgstr "*Autor:* Shakajiub"
+
+#. type: text
+#: clash/trial_by_combat.typ:12
+#, no-wrap
+msgid "_There is no honor — only victory or death. The weak will fall, the strong will fight, and only one will rule._"
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:14
+#, fuzzy, no-wrap
+#| msgid "Scenario Length"
+msgid "Scenario Length"
+msgstr "Délka Scénáře"
+
+#. type: text
+#: clash/trial_by_combat.typ:16
+#, fuzzy, no-wrap
+#| msgid "This Scenario is played over 13 Rounds."
+msgid "This Scenario plays out over 8-10 Rounds."
+msgstr "Tento Scénář se hraje na 13 Kol."
+
+#. type: text
+#: clash/trial_by_combat.typ:18
+#, fuzzy, no-wrap
+#| msgid "Player Setup"
+msgid "Player Setup"
+msgstr "Příprava Hráče"
+
+#. type: text
+#: clash/trial_by_combat.typ:20
+#, fuzzy, no-wrap
+#| msgid "*Player Count:* 2 or 4"
+msgid "*Player Count:* 2 -- 4"
+msgstr "*Počet Hráčů:* 2 nebo 4"
+
+#. type: text
+#: clash/trial_by_combat.typ:22
+#, no-wrap
+msgid "*Starting Resources:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Suroviny:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/trial_by_combat.typ:24
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Úvodní Příjem:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/trial_by_combat.typ:26
+#, fuzzy, no-wrap
+#| msgid "*Starting Units:*"
+msgid "*Starting Units:*"
+msgstr "*Úvodní Jednotky:*"
+
+#. type: text
+#: clash/trial_by_combat.typ:27
+#, fuzzy, no-wrap
+#| msgid "1 × A Few cheapest :bronze: Units"
+msgid "A \"Few\" of the cheapest :silver: Units"
+msgstr "1 × Hrstku nejlevnějších :bronze: Jednotek"
+
+#. type: text
+#: clash/trial_by_combat.typ:28
+#, fuzzy, no-wrap
+#| msgid "1 × A Few cheapest :silver: Units"
+msgid "A chosen Neutral :bronze: Unit matching the player's Faction"
+msgstr "1 × Hrstku nejlevnějších :silver: Jednotek"
+
+#. type: text
+#: clash/trial_by_combat.typ:30
+#, fuzzy, no-wrap
+#| msgid "*Town Buildings:* :bronze: Dwelling, Citadel"
+msgid "*Town Buildings:* :bronze: Dwelling, Mage Guild"
+msgstr "*Budovy ve Městě:* :bronze: Obydlí, Citadela"
+
+#. type: text
+#: clash/trial_by_combat.typ:32
+#, fuzzy, no-wrap
+msgid "Map Setup"
+msgstr "Příprava Mapy"
+
+#. type: text
+#: clash/trial_by_combat.typ:34
+#, fuzzy, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
+
+#. type: text
+#: clash/trial_by_combat.typ:35
+#, fuzzy, no-wrap
+#| msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tile"
+msgstr "H × Startovní (I) Dílek Mapy"
+
+#. type: text
+#: clash/trial_by_combat.typ:36
+#, fuzzy, no-wrap
+#| msgid "P × Far (II--III) Map Tile"
+msgid "2P × Far (II--III) Map Tiles"
+msgstr "H × Vzdálený (II--III) Dílek Mapy"
+
+#. type: text
+#: clash/trial_by_combat.typ:37
+#, fuzzy, no-wrap
+#| msgid "P × Near (IV--V) Map Tile, all of which must contain an Obelisk"
+msgid "P × Near (IV--V) Map Tiles with Obelisk adjacent to Center Map Tile"
+msgstr "H × Blízký (IV--V) Dílek Mapy, všechny musí obsahovat pole Obelisk"
+
+#. type: text
+#: clash/trial_by_combat.typ:38
+#, fuzzy, no-wrap
+#| msgid "1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia"
+msgid "P × Near (IV--V) Map Tiles without Obelisk"
+msgstr "1 × Středový (VI--VII) Dílek Mapy, který musí obsahovat Pole Dračí Utopie"
+
+#. type: text
+#: clash/trial_by_combat.typ:39
+#, no-wrap
+msgid "1 × Center Map Tile. The center Field is \"The Hill\""
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:41
+#, no-wrap
+msgid "Victory Condition"
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:43
+#, no-wrap
+msgid "When any player first flags \"The Hill\", each player, including the one who flagged it, gets two more full turns. After all players have completed their turns, the game ends, and the player who controls \"The Hill\" at that time wins. However, if \"The Hill\" has not been flagged by the start of Round 9, the first player to flag it during or after Round 9 immediately wins the game."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:45
+#, fuzzy, no-wrap
+#| msgid "Timed Events"
+msgid "Timed Events"
+msgstr "Časované Události"
+
+#. type: text
+#: clash/trial_by_combat.typ:47
+#, fuzzy, no-wrap
+#| msgid "*4th Round:*"
+msgid "*1st Round:*"
+msgstr "*4. Kolo:*"
+
+#. type: text
+#: clash/trial_by_combat.typ:48 clash/trial_by_combat.typ:60
+#, fuzzy, no-wrap
+#| msgid "Roll a :resource: and resolve the result."
+msgid "All Heroes gain +1~:movement:."
+msgstr "Hodtě :resource: a vyhodnoťte výsledek."
+
+#. type: text
+#: clash/trial_by_combat.typ:50
+#, fuzzy, no-wrap
+#| msgid "*6th Round:*"
+msgid "*2nd Round:*"
+msgstr "*6. Kolo:*"
+
+#. type: text
+#: clash/trial_by_combat.typ:51
+#, fuzzy, no-wrap
+#| msgid "Repeat the event of Round 4."
+msgid "Players may gain 10~:gold:, 4~:building_materials: or 2~:valuables:."
+msgstr "Zopakujte Událost 4. Kola."
+
+#. type: text
+#: clash/trial_by_combat.typ:53
+#, fuzzy, no-wrap
+#| msgid "*8th Round:*"
+msgid "*4th Round:*"
+msgstr "*8. Kolo:*"
+
+#. type: text
+#: clash/trial_by_combat.typ:54
+#, fuzzy, no-wrap
+#| msgid "Repeat the event of Round 4."
+msgid "Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, Camp Fire and Pandora's Box."
+msgstr "Zopakujte Událost 4. Kola."
+
+#. type: text
+#: clash/trial_by_combat.typ:56
+#, no-wrap
+msgid "*7th Round:*"
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:57
+#, no-wrap
+msgid "Repeat the Timed Event of Round 4."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:59
+#, no-wrap
+msgid "*8th Round:*"
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:62
+#, no-wrap
+msgid "Additional Rules"
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:64
+#, no-wrap
+msgid "All players gain income every Round."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:65
+#, no-wrap
+msgid "The blocked Field on the Center Map Tile is a Magic Spring and does not count as blocked."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:66
+#, no-wrap
+msgid "All Fields on the Center Map Tile are visitable once per Faction."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:67
+#, no-wrap
+msgid "Players do not lose :gold: for losing or retreating from any Combat."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:68
+#, no-wrap
+msgid "After winning Combat against another player’s Main Hero or Level VII Neutrals, you may recruit or reinforce one of your Units that was defeated (reduced to 0 hitpoints) during the battle, at no cost."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:69
+#, no-wrap
+msgid "*Obelisk:* You may spawn your defeated Main Hero on an Obelisk you have flagged. _Flaggable for all players._"
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:70
+#, no-wrap
+msgid "_Optional:_ At the beginning of each Round, roll two Attack Dice separately and apply the effect from the table below."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:75
+#, no-wrap
+msgid "Battlefield Conditions"
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:82
+#, no-wrap
+msgid "Dense Fog – All :unit_ranged-yellow: Units gain disadvantage."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:83
+#, no-wrap
+msgid "Raining Ash – All :unit_flying-yellow: Units gain \\-2~:initiative-yellow:."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:84
+#, no-wrap
+msgid "Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:85
+#, no-wrap
+msgid "Sinking Mud – All :unit_ground-yellow: Units move one space less."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:86
+#, no-wrap
+msgid "Clear Skies – No effect."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:87
+#, no-wrap
+msgid "Rocky Terrain – All :unit_ground-yellow: Units gain :defense-yellow: Token."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:88
+#, no-wrap
+msgid "Fey Trickery – Players Activate their Units in ascending order of Unit Initiative."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:89
+#, no-wrap
+msgid "Tail Wind – :unit_flying-yellow: Units gain +1 Movement."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:90
+#, no-wrap
+msgid "Perfect Conditions – All :unit_ranged-yellow: Units gain advantage."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:97
+#, no-wrap
+msgid "After winning a Neutral Combat, you may sacrifice 2~:bronze: Units to gain 1~:silver: Unit you defeated."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:98
+#, no-wrap
+msgid "When a Main Hero is defeated, at the start of that player's next turn, they may Empower any Statistic Card from their M&M Deck, and Search (2) the :silver: Neutral Deck."
+msgstr ""
+
+#. type: text
+#: clash/trial_by_combat.typ:102
+#, fuzzy, no-wrap
+#| msgid "2-PLAYER SCENARIO"
+msgid "2/4-PLAYER SCENARIO"
+msgstr "SCÉNÁŘ PRO 2 HRÁČE"
+
+#. type: text
+#: clash/trial_by_combat.typ:106
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr ""

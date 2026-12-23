@@ -204,9 +204,9 @@ test("a crash then a restore of an updates address reopens the edit with the loc
 }, testInfo) => {
   const { page } = app;
   const seeded = "% local edit of a Mission Book scenario, crash probe\n";
-  await seedLocalRecord(page, "clash/arcane_artillery.tex", { text: seeded });
+  await seedLocalRecord(page, "clash/arcane_artillery.typ", { text: seeded });
   // Sync gate: the seed is committed before the crash.
-  await expect.poll(async () => (await readLocalRecord(page, "clash/arcane_artillery.tex")).text).toBe(seeded);
+  await expect.poll(async () => (await readLocalRecord(page, "clash/arcane_artillery.typ")).text).toBe(seeded);
 
   const next = await crashAndRelaunch(browser, page, githubRoutes, testInfo);
   try {

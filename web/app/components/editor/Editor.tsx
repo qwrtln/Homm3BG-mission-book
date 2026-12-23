@@ -13,6 +13,7 @@ import {
   lineNumbers,
 } from "@codemirror/view";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { isLatexDraft } from "../../../shared/build-plan.ts";
 import { refreshUnsavedNote } from "../../modules/dirty.ts";
 import { isMac } from "../../modules/dom.ts";
 import { saveDraft, scheduleSave } from "../../modules/drafts.ts";
@@ -24,17 +25,23 @@ import { completions } from "./completions.ts";
 import { errorLineMark, markedLines, markLine } from "./error-line.ts";
 import { flashedLines, flashLine, flashLineMark } from "./flash-line.ts";
 import { editorTheme } from "./theme.ts";
+import { typst } from "./typst-mode.ts";
 
 const INDENT = "  ";
 
 /**
- * LaTeX through the `stex` mode. closeBrackets pairs only these: LaTeX quotes
+ * For a draft from before the book moved to Typst: LaTeX through the `stex` mode. closeBrackets pairs only these: LaTeX quotes
  * are `` and '', and a paired `'` or `$` would be in the way.
  */
 const latex = StreamLanguage.define({
   ...stex,
   languageData: { ...stex.languageData, closeBrackets: { brackets: ["{", "[", "("] } },
 });
+
+/** Swaps the language between Typst and an old draft's LaTeX. */
+const languageSlot = new Compartment();
+
+const languageOf = (path: string | null) => (isLatexDraft(path) ? latex : typst);
 
 /** Swaps the editor's look when the app's theme changes. */
 const themeSlot = new Compartment();
@@ -76,7 +83,7 @@ function extensions(dark: boolean) {
     EditorState.allowMultipleSelections.of(true),
     EditorState.tabSize.of(INDENT.length),
     indentUnit.of(INDENT),
-    latex,
+    languageSlot.of(languageOf(store.getState().chosenPath)),
     closeBrackets(),
     bracketMatching(),
     search({ top: true }),
@@ -142,7 +149,7 @@ function probeOf(view: EditorView): EditorProbe {
 }
 
 /**
- * The source editor: one CodeMirror 6 view over the scenario's LaTeX, made
+ * The source editor: one CodeMirror 6 view over the scenario's source, made
  * when the component mounts and held in a ref, so a re-render never touches
  * it. The rest of the app reaches it through modules/editor-api.ts.
  */
@@ -150,6 +157,7 @@ export function Editor() {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const dark = useAppStore((s) => s.theme) === "dark";
+  const path = useAppStore((s) => s.chosenPath);
 
   useLayoutEffect(() => {
     if (!host.current) return;
@@ -165,6 +173,10 @@ export function Editor() {
       view.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    view.current?.dispatch({ effects: languageSlot.reconfigure(languageOf(path)) });
+  }, [path]);
 
   useEffect(() => {
     view.current?.dispatch({ effects: themeSlot.reconfigure(editorTheme(dark)) });

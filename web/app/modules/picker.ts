@@ -3,13 +3,11 @@
 // the store fields this writes; this module holds the behavior they and the
 // GitHub modules (github/*.ts) call into.
 
-import { collectReferencedAssets, collectReferencedGlyphs, glyphFilesFor } from "../../shared/build-plan.ts";
 import { errorMessage } from "../../shared/errors.ts";
 import { categoryOfPath } from "../../shared/scenario-name.ts";
 import { store } from "../store.ts";
 import { publishedPdfUrl, TEMPLATES } from "./config.ts";
 import { basenameNoExt } from "./dom.ts";
-import { preloadFile, preloadText } from "./files.ts";
 import { showPicker } from "./wizard.ts";
 
 /**
@@ -106,9 +104,8 @@ export function chooseCategory(category: string): void {
 }
 
 // commitEntry awaits this same promise rather than fetching again. Picking a
-// second scenario aborts the first's in-flight requests (one AbortController
-// per prefetch); nothing already finished is discarded, since preloadFile
-// only writes to the cache once its own fetch has completed.
+// second scenario aborts the first's request (one AbortController per
+// prefetch).
 export function startScenarioPrefetch(path: string): void {
   const running = store.getState().scenarioPrefetch;
   if (running) {
@@ -119,24 +116,9 @@ export function startScenarioPrefetch(path: string): void {
   store.setState({ scenarioPrefetch: { path, controller, promise: prefetchScenario(path, controller.signal) } });
 }
 
-/**
- * Downloads one scenario's pictures and its published PDF, if there is one.
- * Never throws: a miss here is retried at build time.
- */
+/** Downloads one scenario's published PDF, if there is one. Never throws. */
 export async function prefetchScenario(path: string, signal: AbortSignal): Promise<{ pdfBlob: Blob | null }> {
   try {
-    const source = await preloadText(path, signal);
-    const filePaths = [...collectReferencedAssets(source), ...glyphFilesFor(collectReferencedGlyphs(source))];
-    for (const filePath of filePaths) {
-      if (signal.aborted) return { pdfBlob: null };
-      try {
-        await preloadFile(filePath, signal);
-      } catch {
-        // genuine miss: retried at Build time through the same cache
-      }
-    }
-    if (signal.aborted) return { pdfBlob: null };
-
     const response = await fetch(publishedPdfUrl(basenameNoExt(path)), { signal });
     if (!response.ok) return { pdfBlob: null };
     // GitHub's raw CDN serves this as octet-stream. pdf.js reads the bytes

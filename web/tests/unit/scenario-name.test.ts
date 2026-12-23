@@ -5,7 +5,7 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
-import { DRAFT_GROUP_FILES } from "../../shared/build-plan.ts";
+import { parseBook } from "../../shared/build-plan.ts";
 import {
   categoryOfPath,
   DRAFT_CATEGORIES,
@@ -59,10 +59,11 @@ test('the name "Updates" is reserved, whatever its case, because its branch woul
   assert.equal(validateScenarioName("Updates to the Valley").valid, true);
 });
 
-test("the draft categories are exactly the draft book's group directories", () => {
-  const dirs = DRAFT_GROUP_FILES.map((group) => group.dir.replace(/^draft-scenarios\//, ""));
+test("the draft categories are exactly the draft book's directories", () => {
+  const dirs = parseBook(readRepoFile("draft-scenarios/drafts.typ")).map((entry) =>
+    entry.dir.replace(/^draft-scenarios\//, ""),
+  );
   assert.deepEqual(new Set(DRAFT_CATEGORIES), new Set(dirs));
-  assert.equal(DRAFT_CATEGORIES.length, dirs.length);
 });
 
 test("the welcome screen offers the draft categories, in order, under their labels", () => {
@@ -81,16 +82,16 @@ test("the welcome screen offers the draft categories, in order, under their labe
 });
 
 test("a published or draft scenario's path names its category", () => {
-  assert.equal(categoryOfPath("clash/x.tex"), "clash");
-  assert.equal(categoryOfPath("coops/wandering_pretzels.tex"), "coops");
-  assert.equal(categoryOfPath("campaigns/inferno_devilish_plan.tex"), "campaigns");
+  assert.equal(categoryOfPath("clash/x.typ"), "clash");
+  assert.equal(categoryOfPath("coops/wandering_pretzels.typ"), "coops");
+  assert.equal(categoryOfPath("campaigns/inferno_devilish_plan.typ"), "campaigns");
   for (const category of DRAFT_CATEGORIES) {
-    assert.equal(categoryOfPath(`draft-scenarios/${category}/x.tex`), category);
+    assert.equal(categoryOfPath(`draft-scenarios/${category}/x.typ`), category);
   }
 });
 
 test("a path outside every category has none", () => {
-  for (const path of ["templates/scenario.tex", "sections/credits.tex", "draft-scenarios/x.tex", "structure.tex"]) {
+  for (const path of ["templates/scenario.typ", "sections/credits.typ", "draft-scenarios/x.typ", "structure.typ"]) {
     assert.equal(categoryOfPath(path), null, path);
   }
 });
@@ -103,71 +104,63 @@ test("a new scenario always lands under draft-scenarios, in the category chosen"
 });
 
 test("a draft moves between categories and back, keeping its file name", () => {
-  const path = "draft-scenarios/clash/my_scenario.tex";
+  const path = "draft-scenarios/clash/my_scenario.typ";
   const moved = withCategory(path, "campaigns");
-  assert.equal(moved, "draft-scenarios/campaigns/my_scenario.tex");
+  assert.equal(moved, "draft-scenarios/campaigns/my_scenario.typ");
   assert.equal(withCategory(moved, "clash"), path);
-  assert.throws(() => withCategory("clash/my_scenario.tex", "coops"), /not a draft scenario path/);
+  assert.throws(() => withCategory("clash/my_scenario.typ", "coops"), /not a draft scenario path/);
   assert.throws(() => withCategory(path, "templates"), /Unknown scenario category/);
 });
 
-test("a heading's standard kind follows the category it is filed under", () => {
-  const coop = "\\addscenariosection{1}{Cooperative Scenario}{Emerald Island}{\\images/logistics.png}\n";
-  assert.equal(
-    withScenarioKind(coop, "clash"),
-    "\\addscenariosection{1}{Clash Scenario}{Emerald Island}{\\images/logistics.png}\n",
-  );
-  assert.equal(withScenarioKind(coop, "alliances"), coop.replace("Cooperative Scenario", "Alliance Scenario"));
+const header = (type: string, title: string) =>
+  `#scenario(\n  type: [${type}],\n  title: [${title}],\n  image: "images/x.png",\n) <x>\n`;
+
+test("a header's standard kind follows the category it is filed under", () => {
+  const coop = header("Cooperative Scenario", "Emerald Island");
+  assert.equal(withScenarioKind(coop, "clash"), header("Clash Scenario", "Emerald Island"));
+  assert.equal(withScenarioKind(coop, "alliances"), header("Alliance Scenario", "Emerald Island"));
   assert.equal(withScenarioKind(coop, "coops"), coop);
   for (const category of Object.keys(SCENARIO_KINDS)) {
     assert.ok(DRAFT_CATEGORIES.includes(category), category);
   }
 });
 
-test("a hand-written kind, a campaign heading and a move into campaigns keep the heading as it is", () => {
-  const custom = "\\addscenariosection{1}{Clash/Alliance Scenario}{Gold Rush}{\\images/gold-mine.png}";
+test("a hand-written kind, a campaign header and a move into campaigns keep the header as it is", () => {
+  const custom = header("Clash/Alliance Scenario", "Gold Rush");
   assert.equal(withScenarioKind(custom, "coops"), custom);
-  const campaign = "\\addscenariosection[subsection]{1}{Castle Campaign $-$ The Queen's Gambit}{1. Greek Gift}{x}";
+  const campaign = header("Castle Campaign --- The Queen's Gambit", "1\\. Greek Gift");
   assert.equal(withScenarioKind(campaign, "clash"), campaign);
-  const clash = "\\addscenariosection{1}{Clash Scenario}{Chain Link}{x}";
+  const clash = header("Clash Scenario", "Chain Link");
   assert.equal(withScenarioKind(clash, "campaigns"), clash);
-  assert.equal(withScenarioKind("no heading here", "clash"), "no heading here");
+  assert.equal(withScenarioKind("no header here", "clash"), "no header here");
 });
 
-test("scenarioTitle reads the heading's third argument", () => {
-  const source =
-    "% !TeX spellcheck = en_US\n\\addscenariosection{1}{Alliance Scenario}{Wur}{\\images/shackles_of_war.png}\n";
-  assert.equal(scenarioTitle(source), "Wur");
+test("scenarioTitle reads the header's title, past comments and other arguments", () => {
+  assert.equal(scenarioTitle(header("Alliance Scenario", "Wur")), "Wur");
+  const commented = `// #scenario(title: [Gone])\n/* title: [Gone] */\n${header("K", "Kept")}`;
+  assert.equal(scenarioTitle(commented), "Kept");
+  assert.equal(scenarioTitle('#scenario(image: "a)title:", title: [Kept])'), "Kept");
 });
 
-test("scenarioTitle skips the optional argument and a commented-out heading", () => {
-  const source = "% \\addscenariosection{1}{Old}{Gone}{x}\n\\addscenariosection[subsection]{1}{Kind}{Kept}{x}";
-  assert.equal(scenarioTitle(source), "Kept");
+test("scenarioTitle prints escapes, dashes, calls and line breaks as text", () => {
+  assert.equal(scenarioTitle(header("K", "1\\. Greek Gift")), "1. Greek Gift");
+  assert.equal(scenarioTitle(header("K", "Kampaň Hradu -- Dámský\n  Gambit")), "Kampaň Hradu – Dámský Gambit");
+  assert.equal(scenarioTitle(header("K", "Fire & #text(dark-red)[Ice]")), "Fire & Ice");
+  assert.equal(scenarioTitle(header("K", "A \\ B~C")), "A B C");
 });
 
-test("scenarioTitle prints accents, dashes and line breaks as text", () => {
-  assert.equal(scenarioTitle("\\addscenariosection{1}{K}{S\\'{i}la V\\r{u}le}{x}"), "Síla Vůle");
-  assert.equal(
-    scenarioTitle("\\addscenariosection{1}{K}{Kampa\\v{n} Hradu $-$ Dámský\n  Gambit}{x}"),
-    "Kampaň Hradu – Dámský Gambit",
-  );
-  assert.equal(scenarioTitle("\\addscenariosection{1}{K}{Fire \\& {\\textit{Ice}}}{x}"), "Fire & Ice");
-});
-
-test("scenarioTitle is null with no heading, an unfinished one or an empty title", () => {
-  assert.equal(scenarioTitle("\\section{Rules}"), null);
-  assert.equal(scenarioTitle("\\addscenariosection{1}{K}{Unfinished"), null);
-  assert.equal(scenarioTitle("\\addscenariosection{1}{K}{ }{x}"), null);
+test("scenarioTitle is null with no header, an unfinished one or an empty title", () => {
+  assert.equal(scenarioTitle("== Rules"), null);
+  assert.equal(scenarioTitle("#scenario(title: [Unfinished"), null);
+  assert.equal(scenarioTitle(header("K", " ")), null);
 });
 
 test("scenarioTitle reads a plain title from every scenario in the book", () => {
   for (const dir of ["clash", "coops", "campaigns"]) {
-    for (const file of readdirSync(join(repoRoot, dir)).filter(
-      (name) => name.endsWith(".tex") && name !== "main.tex",
-    )) {
+    for (const file of readdirSync(join(repoRoot, dir)).filter((name) => name.endsWith(".typ"))) {
       const title = scenarioTitle(readRepoFile(`${dir}/${file}`));
-      if (title === null) continue; // a campaign part file may carry no heading of its own
-      assert.doesNotMatch(title, /[\\{}$~%]/, `${dir}/${file}: ${title}`);
+      assert.ok(title, `${dir}/${file} has no title`);
+      assert.doesNotMatch(title, /[\\#$~[\]]/, `${dir}/${file}: ${title}`);
     }
   }
 });

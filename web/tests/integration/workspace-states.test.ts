@@ -70,12 +70,12 @@ const STATES: Record<string, State> = {
   default: buildPdf,
   "error-line": async (page) => {
     // The stub log's context is `l.3 \foo`: put that token at the end of line 3.
-    await appendToEditorLine(page, 2, " \\foo");
+    await appendToEditorLine(page, 2, " #foo");
     await buildFailing(page, "scenario");
-    await expect(page.locator("#first-error button.error-jump")).toHaveText(/^Line 3! /);
+    await expect(page.locator("#first-error button.error-jump")).toContainText("unknown variable: foo");
     expect(await markedLines(page)).toEqual([3]);
     // The cue is not the colour alone: a squiggle under the token and a marker in the lint gutter.
-    await expect(page.locator(".cm-lintRange-error")).toHaveText("\\foo");
+    await expect(page.locator(".cm-lintRange-error")).toHaveText("#foo");
     const marker = page.locator(".cm-lint-marker-error");
     await expect(marker).toHaveCount(1);
     const number = page.locator(".cm-lineNumbers .cm-gutterElement", { hasText: /^3$/ });

@@ -16,8 +16,7 @@ on:
        required: true
 
 env:
-  ARTIFACT_RETENTION_DAYS: 1
-  IMAGEMAGICK_URL: https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-22/ImageMagick-7.1.2-22-gcc-x86_64.AppImage
+  IMAGE: ghcr.io/qwrtln/homm3bg-typst:latest
   MIN_TRANSLATION_PERCENT: 88
   EXCLUDE_LIST: title_page\|back_cover\|competitive_play\|credits\|introduction\|notes\|feedback_page\|intro_and_toc\|language_metadata
 
@@ -28,24 +27,22 @@ jobs:
       scenarios: ${{ steps.find_scenarios.outputs.scenarios }}
     steps:
       - name: Set up repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Find scenarios
         id: find_scenarios
         run: |
-          SCENARIOS=$(find ${{ inputs.scenario_type }} -type f -name "*tex" -not -regex ".*main.*" -exec basename -s .tex {} \; | grep -v "${{ env.EXCLUDE_LIST }}" || true)
+          SCENARIOS=$(find ${{ inputs.scenario_type }} -type f -name "*.typ" -not -path "*/translated/*" -exec basename -s .typ {} \; | grep -v "${{ env.EXCLUDE_LIST }}" || true)
 
           if [[ "${{ inputs.language }}" != "en" ]]; then
-            # Same image as qwrtln/po4a-action, run directly to capture the per-file statistics
-            PO4A_OUTPUT=$(docker run --rm -v "$GITHUB_WORKSPACE:/github/workspace" -w /github/workspace \
-              ghcr.io/qwrtln/po4a-action:0.74-1.3 \
-              po4a.cfg "--no-update" "${{ inputs.language }}")
+            PO4A_OUTPUT=$(docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
+              tools/translate.sh "${{ inputs.language }}" --no-update -v)
             TRANSLATED=$(echo "$PO4A_OUTPUT" | awk \
               -v prefix="${{ inputs.scenario_type }}/translated/${{ inputs.language }}/" \
               -v min="${{ env.MIN_TRANSLATION_PERCENT }}" '
                 index($1, prefix) == 1 && $3 ~ /%$/ && $4 == "translated" {
                   name = substr($1, length(prefix) + 1)
-                  sub(/\.tex$/, "", name)
+                  sub(/\.typ$/, "", name)
                   pct = $3
                   sub(/%$/, "", pct)
                   if (pct + 0 >= min) print name
@@ -68,7 +65,7 @@ jobs:
         language: ["${{ inputs.language }}"]
     steps:
       - name: Set up repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set filename
         id: set-filename
@@ -80,161 +77,24 @@ jobs:
           fi
           echo "filename=$FILENAME" >> $GITHUB_OUTPUT
 
-      - name: Cache po4a entries [${{ inputs.language }}]
-        if: ${{ inputs.language != 'en' }}
-        id: cache-po4a
-        uses: actions/cache@v5
+      - name: Cache monochrome maps
+        if: matrix.variant == 'mono'
+        uses: actions/cache@v6
         with:
-          path: |
-            ${{ inputs.scenario_type }}/translated/${{ inputs.language }}/${{ matrix.scenario }}.tex
-            sections/translated/${{ inputs.language }}/feedback_page.tex
-            sections/translated/${{ inputs.language }}/language_metadata.tex
-          key: >-
-            po4a-${{ matrix.scenario }}-${{ inputs.language }}-${{
-              hashFiles(
-                'po4a.cfg',
-                format('translations/{0}.tex/{1}.po', matrix.scenario, inputs.language),
-                format('translations/{0}.tex/{0}.pot', matrix.scenario),
-                format('translations/feedback_page.tex/{0}.po', inputs.language),
-                format('translations/language_metadata.tex/{0}.po', inputs.language)
-              )
-            }}
+          path: cache/monochrome-maps
+          key: monochrome-maps-${{ hashFiles('assets/maps/*.png', 'tools/to_monochrome.py') }}
           restore-keys: |
-            po4a-${{ matrix.scenario }}-${{ inputs.language }}-
-
-      - name: Generate translations for ${{ inputs.language }}
-        if: inputs.language != 'en' && steps.cache-po4a.outputs.cache-hit != 'true'
-        uses: qwrtln/po4a-action@v1.3
-        with:
-          version: "0.74"
-          config: "po4a.cfg"
-          args: "--no-update"
-          language: ${{ inputs.language }}
-
-      - name: Find and use only assets referenced in ${{ matrix.scenario }}
-        id: find-assets
-        run: |
-          SCENARIO_FILE="${{ inputs.scenario_type }}/${{ matrix.scenario }}.tex"
-          ASSET_PATHS=$(grep -hPo '(images|art|maps)/[^}]*\.(png|jpg|jpeg)' "$SCENARIO_FILE" "sections/feedback_page.tex" | sort | uniq)
-
-          KEEP_FILES=""
-          for asset_path in $ASSET_PATHS; do
-            FULL_PATH="assets/$asset_path"
-            if [[ -f "$FULL_PATH" ]]; then
-              KEEP_FILES="$KEEP_FILES $FULL_PATH"
-            fi
-          done
-
-          for dir in assets/maps assets/images assets/art; do
-            for file in "$dir"/*; do
-              if [[ -f "$file" ]] && [[ ! " $KEEP_FILES " =~ " $file " ]]; then
-                rm "$file"
-              else
-                echo "Keeping $file"
-              fi
-            done
-          done
-
-      - name: Adjust document structure
-        run: tools/_find_scenario.sh ${{ matrix.scenario }}
-
-      - name: Cache built PDF
-        uses: actions/cache@v5
-        id: cache-pdf
-        with:
-          path: |
-            ./${{ steps.set-filename.outputs.filename }}
-          key: >-
-            pdf-${{ matrix.scenario }}-${{ inputs.language }}-${{ matrix.variant }}-${{
-            inputs.language == 'en'
-            && hashFiles(
-                'main_en.tex',
-                'metadata.tex',
-                'structure.tex',
-                'sections/feedback_page.tex',
-                format('{0}/{1}.tex', inputs.scenario_type, matrix.scenario),
-                'assets/**/*',
-                '!assets/map-files/*'
-              )
-            || hashFiles(
-                format('main_{0}.tex', inputs.language),
-                'metadata.tex',
-                'structure.tex',
-                format('{0}/translated/{1}/{2}.tex', inputs.scenario_type, inputs.language, matrix.scenario),
-                format('translations/feedback_page.tex/{0}.po', inputs.language),
-                'assets/**/*',
-                '!assets/map-files/*'
-              )
-            }}
-          restore-keys: |
-            pdf-${{ matrix.scenario }}-${{ inputs.language }}-${{ matrix.variant }}-
-
-      - name: Cache Inkscape artifacts
-        if: steps.cache-pdf.outputs.cache-hit != 'true'
-        uses: actions/cache@v5
-        with:
-          path: |
-            ./svg-inkscape
-          key: >-
-            inkscape-${{ hashFiles('assets/glyphs/*') }}
-          restore-keys: |
-            inkscape-
-
-      - name: Cache processed maps
-        if: matrix.variant == 'mono' && steps.cache-pdf.outputs.cache-hit != 'true'
-        uses: actions/cache@v5
-        id: cache-maps
-        with:
-          path: assets/maps/
-          key: >-
-            maps-${{ matrix.scenario }}-${{ hashFiles('assets/maps/*.png') }}
-          restore-keys: |
-            maps-${{ matrix.scenario }}-
-
-      - name: Install magick
-        if: matrix.variant == 'mono' && steps.cache-pdf.outputs.cache-hit != 'true' && steps.cache-maps.outputs.cache-hit != 'true'
-        run: |
-          sudo add-apt-repository universe
-          sudo apt-get install -qq -y --no-install-recommends libfuse2t64  # FUSE is required for GH runners to run AppImages
-          wget --quiet ${{ env.IMAGEMAGICK_URL }} -O magick
-          chmod +x magick
-          mv magick /usr/local/bin/magick
-
-      - name: Process map files
-        if: matrix.variant == 'mono' && steps.cache-pdf.outputs.cache-hit != 'true' && steps.cache-maps.outputs.cache-hit != 'true'
-        run: |
-          MAP_FILES=$(grep -Po "maps[^}]*\.png" ${{ inputs.scenario_type }}/${{ matrix.scenario }}.tex | sort | uniq)
-          for map in $MAP_FILES; do
-            tools/to_monochrome.sh "assets/$map"
-          done
-          git status
+            monochrome-maps-
 
       - name: Compile scenario
-        if: steps.cache-pdf.outputs.cache-hit != 'true'
-        uses: xu-cheng/latex-action@v4
-        with:
-          docker_image: ghcr.io/qwrtln/homm3bg:latest
-          latexmk_use_lualatex: true
-          latexmk_shell_escape: true
-          root_file: main_${{ inputs.language }}.tex
-          pre_compile: export HOMM3_INDIVIDUAL_SCENARIO=1 ${{ matrix.variant == 'mono' && 'HOMM3_NO_ART_BACKGROUND=1' || '' }}
-
-      - name: Optimize PDF
-        if: steps.cache-pdf.outputs.cache-hit != 'true'
-        uses: qwrtln/optimize-pdf@v10.08
-        with:
-          file-name: main_${{ inputs.language }}.pdf
-          quality-level: prepress
-          output-file: ${{ steps.set-filename.outputs.filename }}
-
-      - name: Put PDFs in a directory
-        if: steps.cache-pdf.outputs.cache-hit != 'true'
         run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" "$IMAGE" \
+            tools/build.sh ${{ inputs.language }} -s ${{ matrix.scenario }} --feedback ${{ matrix.variant == 'mono' && '--mono' || '' }}
           mkdir -p ${{ matrix.scenario }}
-          cp ${{ steps.set-filename.outputs.filename }} ${{ matrix.scenario }}
+          mv ${{ matrix.scenario }}.pdf ${{ matrix.scenario }}/${{ steps.set-filename.outputs.filename }}
 
       - name: Publish ${{ matrix.scenario }} [${{ inputs.language }}] in artifacts repository
-        if: steps.cache-pdf.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request'
         uses: peaceiris/actions-gh-pages@v4
         with:
           deploy_key: ${{ secrets.SSH_DEPLOY_KEY_BUILD_ARTIFACTS }}

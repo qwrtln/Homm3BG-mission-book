@@ -232,7 +232,7 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     });
     await page.locator("#build").click();
     await expect
-      .poll(async () => (await engineCalls(page)).some((call) => call.method === "LuaLatex.compile"))
+      .poll(async () => (await engineCalls(page)).some((call) => call.method === "Worker.compile"))
       .toBe(true);
 
     await openDialog(page);

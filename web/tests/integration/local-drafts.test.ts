@@ -15,10 +15,10 @@ const TOKEN = "gh-tier2-token";
 const REPO_PATH = `/repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`;
 const DRAFT_KEY_PREFIX = "wasm-scenario-builder:draft:";
 
-const TEX_PATH = "draft-scenarios/clash/half_written.tex";
+const TEX_PATH = "draft-scenarios/clash/half_written.typ";
 const BRANCH = `scenario-editor/${LOGIN}/half-written`;
-const OTHER_PATH = "draft-scenarios/clash/local_only.tex";
-const BOOK_PATH = "clash/arcane_artillery.tex";
+const OTHER_PATH = "draft-scenarios/clash/local_only.typ";
+const BOOK_PATH = "clash/arcane_artillery.typ";
 
 const BRANCH_TEXT = "% on the branch\n";
 const LOCAL_TEXT = "% edited in this browser\n";

@@ -1,0 +1,66 @@
+# Czech translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"PO-Revision-Date: 2025-10-09 21:48+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Poedit 3.7\n"
+
+#. type: text
+#: sections/intro_and_toc.typ:4
+#, no-wrap
+msgid "Fan-Made Mission Book"
+msgstr "Fanouškovská Kniha Misí"
+
+#. type: text
+#: sections/intro_and_toc.typ:5
+#, no-wrap
+msgid "By The Community"
+msgstr "V komunitním vydání"
+
+#. type: text
+#: sections/intro_and_toc.typ:6
+#, no-wrap
+msgid "Version"
+msgstr "Verze"
+
+#. type: text
+#: sections/intro_and_toc.typ:7
+#, no-wrap
+msgid "This is an unreleased version built on GitHub from commit"
+msgstr "Toto je nepublikovaná verze vyrobená z GitHub commitu"
+
+#. type: text
+#: sections/intro_and_toc.typ:9
+#, no-wrap
+msgid "This project is licensed under #link(\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\")[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International]. It is community-driven, and has a #link(repository-url)[GitHub repository]. Everyone is welcome to contribute Scenarios, make changes, and fix errors."
+msgstr "Tento projekt je vydáván pod licencí #link(\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\")[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International]. Je to komunitní projekt, který má #link(repository-url)[GitHub repozitář]. Všichni jsou vítáni, aby přispívali novými scénáři, prováděli změny a opravovali chyby."
+
+#. type: text
+#: sections/intro_and_toc.typ:13
+#, no-wrap
+msgid "Scan to open Scenario *feedback form*. \\ #one-line(link(form-url)[https:/\\/docs.google.com/forms/..\\.])"
+msgstr "Naskenuj pro otevření *formuláře pro zpětnou vazbu* scenáře. \\ #one-line(link(form-url)[https:/\\/docs.google.com/forms/..\\.])"
+
+#. type: text
+#: sections/intro_and_toc.typ:15
+#, no-wrap
+msgid "Scan to join the Heroes III Board Game community *Discord* server. \\ #link(discord-url)[#discord-url]"
+msgstr "Naskenuj pro přidání se ke komunitnímu *Discord* serveru hry Heroes III Board Game. \\ #link(discord-url)[#discord-url]"
+
+#. type: text
+#: sections/intro_and_toc.typ:17
+#, no-wrap
+msgid "Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
+msgstr "Naskenuj pro otevření *GitHub* repozitáře. \\ #link(repository-url)[#repository-url]"

@@ -172,6 +172,20 @@
   @media (prefers-reduced-motion: no-preference) {
     .name-step, .scratch-row { transition: opacity 0.2s, filter 0.2s; }
   }
+  /* The arrow over the LaTeX notice: the trunk, a pause, then a branch to each button. */
+  .fork-arrow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow-stroke { stroke-dasharray: 1 2; animation: arrow-draw 0.4s ease-out both; }
+    .arrow-head { animation: arrow-show 0.1s 0.35s both; }
+    .arrow-trunk { animation-duration: 0.8s; }
+    .arrow-first > * { animation-delay: 1.3s; }
+    .arrow-first > .arrow-head { animation-delay: 1.65s; }
+    .arrow-second > * { animation-delay: 1.7s; }
+    .arrow-second > .arrow-head { animation-delay: 2.05s; }
+    /* Past 1, so that no round cap shows before the stroke starts. */
+    @keyframes arrow-draw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+    @keyframes arrow-show { from { opacity: 0; } to { opacity: 1; } }
+  }
   .mode-label { margin: 0 0 0.5rem; color: var(--muted); }
   .resume-drafts[hidden] { display: none; }
   .resume-drafts { margin-bottom: 1.5rem; }

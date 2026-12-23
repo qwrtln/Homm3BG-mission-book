@@ -1,9 +1,4 @@
 // Tier 1 unit tests for web/app/modules/config.ts.
-//
-// The module is importable under Node only because busytexBase() reads
-// `document` inside the function instead of at module scope. That is what this
-// file's very existence proves; busytexBase() itself is browser-only and is
-// covered by tier 2, not here.
 
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -21,7 +16,7 @@ test("publishedPdfUrl points at the branch the nightly build publishes to", () =
   assert.equal(publishedPdfUrl("astral_run"), `${PUBLISHED_PDF_REPO}/en-astral_run-color/astral_run_en.pdf`);
 });
 
-test("publishedPdfUrl takes a bare basename, not a path and not a .tex name", () => {
+test("publishedPdfUrl takes a bare basename, not a path and not a file name", () => {
   // The caller is expected to have run basenameNoExt first; the two branch
   // names below are what a path or an extension would produce.
   assert.equal(
@@ -46,7 +41,7 @@ test("every CATEGORY_LABELS value has a place in CATEGORY_ORDER", () => {
 test("the constants that cross into a URL stay relative to this page", () => {
   assert.equal(REPO, "../repo");
   for (const [kind, template] of Object.entries(TEMPLATES)) {
-    assert.ok(template.path.endsWith(".tex"), `${kind} must be a scenario-shaped .tex file`);
+    assert.ok(template.path.endsWith(".typ"), `${kind} must be a .typ scenario`);
     assert.ok(!template.path.startsWith("/"), `${kind} must not be root-absolute`);
     assert.ok(template.title.length > 0);
   }

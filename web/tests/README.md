@@ -57,35 +57,33 @@ never gated behind tier 2.
   root, so a health-check against `baseURL` alone times out.
 - `driver/static-server.ts` and `driver/serve.ts` — a dependency-free
   `node:http` server. It maps `/web/app/` to `web/dist/`, serves `/web/repo/`
-  from the repository root and the rest of `web/` (`shared/`, `core/`) where it
-  sits, with the COOP/COEP headers the engine needs. `serve.ts` is the entry
-  point `webServer` runs; `PORT` overrides the default 8322.
+  from the repository root and the rest of `web/` where it sits. `serve.ts` is
+  the entry point `webServer` runs; `PORT` overrides the default 8322.
 - `helpers/editor.ts` — `editorText(page)`, `setEditorText(page, text)`,
   `editorCursor(page)` and the rest of the reads and writes a test needs on the
   source editor, built on `window.__editor`. A test never reaches into the
   editor's own markup for its text: only the lines in view are drawn. The
   suggestion list is `completionList(page)`, the find bar `searchPanel(page)`.
 - `stubs/` — `installEngineStub(page)`, `installGithubStub(page, routes)` and
-  `installPublishedPdfStub(page)` in `install-stubs.ts`, all built on
-  `page.route`. `texlyre-busytex-stub.js` is the engine stand-in the page loads,
-  so it stays plain JavaScript.
-- `tools/probe-carried-texmf.ts` — a hand-run tool, not a test.
+  `installPublishedPdfStub(page)` in `install-stubs.ts`.
+  `typst-worker-stub.js` is the compiler stand-in the page loads, so it stays
+  plain JavaScript.
 
-### The engine is stubbed, never loaded
+### The compiler is stubbed, never loaded
 
-No test compiles a real PDF, and no test downloads `texlive-*.data`.
-`installEngineStub` routes the request for
-`web/shared/vendor/texlyre-busytex.js` and fulfills it with
-`stubs/texlyre-busytex-stub.js`. The app's own code is not changed, not
-branched, and not aware of it. The stub records every call on
-`globalThis.__stubEngineCalls`, so a test can assert the app asked the engine to
-compile without a compile happening. A test that needs a compile in flight,
-to press Stop on, sets `globalThis.__stubCompileHold` to a promise, and every
-compile waits on it. A compile answers with a real three-page PDF that pdf.js
-can draw; its bytes are on `globalThis.__stubPdfBytes`.
+No test compiles a real PDF or loads the compiler's WASM. `installEngineStub`
+adds `stubs/typst-worker-stub.js` to the page before the app: it replaces the
+`Worker` named `typst` and leaves every other worker alone. The app's own code
+is not changed, not branched, and not aware of it. The stub records every
+message on `globalThis.__stubEngineCalls`, so a test can assert the app asked
+for a compile without one happening. A test that needs a compile in flight, to
+press Stop on, sets `globalThis.__stubCompileHold` to a promise, and every
+compile waits on it. `globalThis.__stubCompileResult` replaces the answer. By
+default a compile answers with a real three-page PDF that pdf.js can draw; its
+bytes are on `globalThis.__stubPdfBytes`.
 
-**Install the stubs before `page.goto`.** Navigate first and the real engine
-wrapper is already in flight, and a large engine payload starts downloading.
+**Install the stubs before `page.goto`.** Navigate first and the real worker is
+already in flight, and the compiler starts downloading.
 
 `installGithubStub` works the same way for `api.github.com`. An unstubbed call
 is fulfilled with a 599 naming the method and URL, so it fails loudly instead of
@@ -101,9 +99,9 @@ Playwright runs the newest route first, so it overrides the default.
 - **File name**: `<subject>.test.ts`, named after the module or the area under
   test, in `web/tests/unit/`.
 - **Extension**: `.ts`, always, for tests, helpers and tools alike. The one
-  exception is the page-side stub, `texlyre-busytex-stub.js`.
+  exception is the page-side stub, `typst-worker-stub.js`.
 - **Imports**: tier 1 imports the application's modules by relative path —
-  `import { pageCount } from "../../shared/build-plan.ts";`. No loader, no
+  `import { planBuild } from "../../shared/build-plan.ts";`. No loader, no
   transform, no import map. Node reads `.ts` modules on its native type
   stripping, and `.js` ones as plain ES modules (`web/package.json` has
   `"type": "module"`).
@@ -116,6 +114,6 @@ Playwright runs the newest route first, so it overrides the default.
   touch the DOM *inside* a function body, never at import time.
 - **Fixtures**: inline strings for logic tests, so an assertion states exactly
   what it tests. `real-book.test.ts` is the exception: it reads the
-  repository's own `.tex` files through `helpers/repo.ts`, and asserts only
+  repository's own `.typ` files through `helpers/repo.ts`, and asserts only
   invariants — never a specific scenario title — so writing a new scenario does
   not break it, while a parser regression does.

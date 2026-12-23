@@ -1,0 +1,78 @@
+# Czech translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:09+0100\n"
+"PO-Revision-Date: 2025-10-13 21:50+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. type: text
+#: sections/language_metadata.typ:3
+#, no-wrap
+msgid "Heroes of Might & Magic III Fan-Made Mission Book"
+msgstr ""
+
+#. type: text
+#: sections/language_metadata.typ:5
+#, no-wrap
+msgid "Cooperative Scenarios"
+msgstr "Kooperativní Scénáře"
+
+#. type: text
+#: sections/language_metadata.typ:7
+#, no-wrap
+msgid "Clash Scenarios"
+msgstr "Střety"
+
+#. type: text
+#: sections/language_metadata.typ:9
+#, no-wrap
+msgid "Campaigns"
+msgstr "Kampaně"
+
+#. type: text
+#: sections/language_metadata.typ:11
+#, fuzzy, no-wrap
+#| msgid "Clash Scenarios"
+msgid "Alliances"
+msgstr "Střety"
+
+#. type: text
+#: sections/language_metadata.typ:13
+#, no-wrap
+msgid "Community rating: :azure: Overwhelmingly positive"
+msgstr "Hodnocení komunity: :azure: Drtivě kladné"
+
+#. type: text
+#: sections/language_metadata.typ:15
+#, no-wrap
+msgid "Community rating: :golden: Very positive"
+msgstr "Hodnocení komunity: :golden: Velmi kladné"
+
+#. type: text
+#: sections/language_metadata.typ:17
+#, no-wrap
+msgid "Community rating: :silver: Mostly positive"
+msgstr "Hodnocení komunity: :silver: Převážně kladné"
+
+#. type: text
+#: sections/language_metadata.typ:19
+#, no-wrap
+msgid "Community rating: :bronze: Mixed"
+msgstr "Hodnocení komunity: :bronze: Smíšené"
+
+#. type: text
+#: sections/language_metadata.typ:22
+#, no-wrap
+msgid "p."
+msgstr "s."

@@ -58,7 +58,7 @@ async function selectLines(page: Page, from: number, to: number): Promise<void> 
   await setEditorSelection(page, { line: from, ch: 0 }, { line: to, ch: end });
 }
 
-test("Ctrl+/ toggles a % comment on the selected lines, round trip", async ({ app }) => {
+test("Ctrl+/ toggles a // comment on the selected lines, round trip", async ({ app }) => {
   const { page } = app;
   await openWorkspace(page);
   const original = "one\ntwo\nthree";
@@ -66,9 +66,9 @@ test("Ctrl+/ toggles a % comment on the selected lines, round trip", async ({ ap
   await selectLines(page, 0, 2);
 
   await page.keyboard.press("Control+/");
-  expect(await editorLine(page, 0)).toBe("% one");
-  expect(await editorLine(page, 1)).toBe("% two");
-  expect(await editorLine(page, 2)).toBe("% three");
+  expect(await editorLine(page, 0)).toBe("// one");
+  expect(await editorLine(page, 1)).toBe("// two");
+  expect(await editorLine(page, 2)).toBe("// three");
 
   await page.keyboard.press("Control+/");
   expect(await editorText(page)).toBe(original);
@@ -175,7 +175,7 @@ test("the cursor beside a brace marks it and its pair; an unpaired brace is mark
   const matching = page.locator(".cm-matchingBracket");
   const nonmatching = page.locator(".cm-nonmatchingBracket");
 
-  await setEditorValue(page, "\\textbf{bold}");
+  await setEditorValue(page, "#strong{bold}");
   await setCursor(page, 0, 7);
   await expect(matching).toHaveCount(2);
   await expect(matching).toHaveText(["{", "}"]);
@@ -184,7 +184,7 @@ test("the cursor beside a brace marks it and its pair; an unpaired brace is mark
   await setCursor(page, 0, 2);
   await expect(matching).toHaveCount(0);
 
-  await setEditorValue(page, "\\textbf{bold");
+  await setEditorValue(page, "#strong{bold");
   await setCursor(page, 0, 7);
   await expect(nonmatching).toHaveCount(1);
   await expect(nonmatching).toHaveText("{");
@@ -277,10 +277,10 @@ test("with the completion list open, Tab still picks the completion", async ({ a
 
   const list = completionList(page);
   const options = list.getByRole("option");
-  await page.keyboard.type("\\svg{go");
+  await page.keyboard.type(":go");
   await expect(options.first()).toBeVisible();
 
   await page.keyboard.press("Tab");
   await expect(list).toBeHidden();
-  expect(await editorLine(page, 0)).toBe("Gain \\svg{gold}");
+  expect(await editorLine(page, 0)).toBe("Gain :gold:");
 });

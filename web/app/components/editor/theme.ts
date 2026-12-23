@@ -136,11 +136,14 @@ function chrome(dark: boolean): Extension {
   );
 }
 
-/** The colors of the tokens the LaTeX mode names, from the syntax tokens. */
+/** The colors of the tokens the language modes name, from the syntax tokens. */
 function tokens(): Extension {
   return syntaxHighlighting(
     HighlightStyle.define([
       { tag: tags.comment, color: "var(--syntax-comment)" },
+      { tag: tags.heading, color: "var(--syntax-keyword)", fontWeight: "700" },
+      { tag: tags.strong, fontWeight: "700" },
+      { tag: tags.emphasis, fontStyle: "italic" },
       { tag: [tags.tagName, tags.standard(tags.variableName)], color: "var(--syntax-command)" },
       { tag: tags.keyword, color: "var(--syntax-keyword)" },
       {

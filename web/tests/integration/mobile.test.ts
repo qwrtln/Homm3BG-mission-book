@@ -73,7 +73,7 @@ test("the welcome screen has no horizontal page scroll", async ({ app }) => {
 
 test("the resume list has no horizontal page scroll, and a local draft shows the phone", async ({ app }) => {
   const { page } = app;
-  await seedLocalRecord(page, "draft-scenarios/coops/the_unbearably_long_siege_of_the_crimson_citadel_at_dawn.tex", {
+  await seedLocalRecord(page, "draft-scenarios/coops/the_unbearably_long_siege_of_the_crimson_citadel_at_dawn.typ", {
     text: "% edited on a phone\n",
   });
   await page.reload();

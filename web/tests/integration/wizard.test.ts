@@ -195,7 +195,7 @@ test("pane 1 needs a valid name and a game mode, and refuses a name with a local
   const { page, errors } = app;
   await page.evaluate(
     (path) => localStorage.setItem(`wasm-scenario-builder:draft:${path}`, "% an earlier draft\n"),
-    `draft-scenarios/coops/${SLUG}.tex`,
+    `draft-scenarios/coops/${SLUG}.typ`,
   );
   await openWizard(page);
   const next = page.locator("#wizard-next");
@@ -325,16 +325,16 @@ test("creating after panes 1-3 opens the editor at #/drafts/<category>/<file> wi
   });
   await expect.poll(() => editorText(page), { message: "the generated text never reached the editor" }).toBe(expected);
   const text = await editorText(page);
-  expect(text).toContain(String.raw`\addscenariosection{1}{Alliance Scenario}{Wizard Probe}`);
-  expect(text).toContain(String.raw`\textbf{Author:} Tier Two`);
-  expect(text).toContain("\\textit{A ``grim'' tale. Of 50\\% luck \\& \\#1 heroes.}");
-  expect(text).toContain("\n9 Rounds\n");
-  expect(text).toContain(String.raw`\textbf{Player Count:} 2--4 or 6`);
+  expect(text).toContain("type: [Alliance Scenario],\n  title: [Wizard Probe]");
+  expect(text).toContain(String.raw`*Author:* Tier Two`);
+  expect(text).toContain('_A "grim" tale. Of 50% luck & \\#1 heroes._');
+  expect(text).toContain("\n  9 Rounds\n");
+  expect(text).toContain(String.raw`*Player Count:* 2--4 or 6`);
 
   // Saved to the local draft at once.
   const draft = await page.evaluate(
     (path) => localStorage.getItem(`wasm-scenario-builder:draft:${path}`),
-    `draft-scenarios/alliances/${SLUG}.tex`,
+    `draft-scenarios/alliances/${SLUG}.typ`,
   );
   expect(draft).toBe(expected);
 
@@ -360,9 +360,7 @@ test("the header image appears in the upload popover and the generated title ima
   await page.locator("#wizard-next").click();
   await runSetup(page);
 
-  await expect
-    .poll(() => editorText(page))
-    .toContain(String.raw`\addscenariosection{1}{Clash Scenario}{Wizard Probe}{\images/${SLUG}.png}`);
+  await expect.poll(() => editorText(page)).toContain(String.raw`image: "images/${SLUG}.png"`);
 
   await page.locator("#upload-open").click();
   await expect(page.locator("#upload-dialog")).toBeVisible();
@@ -386,7 +384,7 @@ test("a reload after creating reopens the generated text from the local draft", 
   await runSetup(page);
 
   await expect(page).toHaveURL(new RegExp(`#/drafts/coops/${SLUG}$`));
-  await expect.poll(() => editorText(page)).toContain(String.raw`\textit{Reload probe.}`);
+  await expect.poll(() => editorText(page)).toContain("_Reload probe._");
   const generated = await editorText(page);
 
   await page.reload();
@@ -478,12 +476,8 @@ test("income and resources write both lines with glyphs, and income offers no em
   // Answered above, so runSetup leaves it as it is.
   await runSetup(page, { resources: async () => {} });
   const text = await editorText(page);
-  expect(text).toContain(
-    String.raw`\textbf{Starting Resources:} 20 \svg{gold}, 6 \svg{building_materials}, 1 \svg{valuables}`,
-  );
-  expect(text).toContain(
-    String.raw`\textbf{Starting Income:} 10 \svg{gold}, 4 \svg{building_materials}, 0 \svg{valuables}`,
-  );
+  expect(text).toContain(String.raw`*Starting Resources:* 20~:gold:, 6~:building_materials:, 1~:valuables:`);
+  expect(text).toContain(String.raw`*Starting Income:* 10~:gold:, 4~:building_materials:, 0~:valuables:`);
 
   expect(errors, "the page reported errors on the resources pane").toEqual([]);
 });
@@ -500,7 +494,7 @@ test("the starting resources fields are prefilled 10/0/0 and answered by default
 
   await runSetup(page, { resources: async () => {} });
   const text = await editorText(page);
-  expect(text).toContain(String.raw`\textbf{Starting Resources:} 10 \svg{gold}`);
+  expect(text).toContain(String.raw`*Starting Resources:* 10~:gold:`);
 
   expect(errors, "the page reported errors on the prefilled resources pane").toEqual([]);
 });
@@ -510,16 +504,16 @@ test("the starting units hint names the three Unit glyphs", async ({ app }) => {
   await reachSetup(page);
   await page.locator("#wizard-next").click();
   const hint = page.locator("#wizard-pane-units .hint");
-  await expect(hint).toContainText(String.raw`\svg{bronze}`);
-  await expect(hint).toContainText(String.raw`\svg{silver}`);
-  await expect(hint).toContainText(String.raw`\svg{golden}`);
+  await expect(hint).toContainText(String.raw`:bronze:`);
+  await expect(hint).toContainText(String.raw`:silver:`);
+  await expect(hint).toContainText(String.raw`:golden:`);
   await expect(hint.locator("img.wizard-glyph")).toHaveCount(3);
   await expect(hint.locator("img.wizard-glyph").last()).toHaveAttribute("src", /assets\/glyphs\/golden\.svg$/);
 
   expect(errors, "the page reported errors on the starting units pane").toEqual([]);
 });
 
-test("the prefilled starting units pass \\svg{bronze} through", async ({ app }) => {
+test("the prefilled starting units pass :bronze: through", async ({ app }) => {
   const { page, errors } = app;
   await reachSetup(page);
   await runSetup(page, {
@@ -527,8 +521,8 @@ test("the prefilled starting units pass \\svg{bronze} through", async ({ app }) 
     units: async () => {
       await expect(page.locator("#wizard-units")).toHaveValue(
         [
-          String.raw`A "Pack" of the cheapest \svg{bronze} Units`,
-          String.raw`A "Few" of the most expensive \svg{bronze} Units`,
+          String.raw`A "Pack" of the cheapest :bronze: Units`,
+          String.raw`A "Few" of the most expensive :bronze: Units`,
         ].join("\n"),
       );
       await expect(page.locator("#wizard-next")).toHaveText("Next");
@@ -537,11 +531,9 @@ test("the prefilled starting units pass \\svg{bronze} through", async ({ app }) 
   const text = await editorText(page);
   expect(text).toContain(
     [
-      String.raw`\textbf{Starting Units:}`,
-      String.raw`\begin{itemize}`,
-      "  \\item A ``Pack'' of the cheapest \\svg{bronze} Units",
-      "  \\item A ``Few'' of the most expensive \\svg{bronze} Units",
-      String.raw`\end{itemize}`,
+      "*Starting Units:*",
+      '  - A "Pack" of the cheapest :bronze: Units',
+      '  - A "Few" of the most expensive :bronze: Units',
     ].join("\n"),
   );
 
@@ -586,7 +578,7 @@ test("no buildings ticked writes None; ticked buildings follow the fixed order w
       await expect(page.locator("#wizard-next")).toBeEnabled();
     },
   });
-  expect(await editorText(page)).toContain(String.raw`\textbf{Town Buildings:} None`);
+  expect(await editorText(page)).toContain(String.raw`*Town Buildings:* None`);
 
   await backToWelcome(page);
   await reachSetup(page, { name: "Wizard Probe Two" });
@@ -599,9 +591,7 @@ test("no buildings ticked writes None; ticked buildings follow the fixed order w
       await page.getByLabel("Bronze Dwelling").check();
     },
   });
-  expect(await editorText(page)).toContain(
-    String.raw`\textbf{Town Buildings:} \svg{bronze}~Dwelling, \svg{golden}~Dwelling, Citadel`,
-  );
+  expect(await editorText(page)).toContain(String.raw`*Town Buildings:* :bronze:~Dwelling, :golden:~Dwelling, Citadel`);
 
   expect(errors, "the page reported errors on the buildings pane").toEqual([]);
 });
@@ -622,7 +612,7 @@ test("tile pool No removes the line; Yes with 2 Far writes the random Far senten
   const without = await editorText(page);
   expect(without).not.toContain("Map Tile Pool");
   expect(without).not.toContain("Additional Bonus");
-  expect(without).toContain("\\textbf{Town Buildings:} None\n\n\\subsection*{\\MakeUppercase{Map Setup}}");
+  expect(without).toContain("*Town Buildings:* None\n\n  == Map Setup");
 
   await backToWelcome(page);
   await reachSetup(page, { name: "Wizard Probe Two" });
@@ -642,9 +632,7 @@ test("tile pool No removes the line; Yes with 2 Far writes the random Far senten
       await expect(next).toHaveText("Next");
     },
   });
-  expect(await editorText(page)).toContain(
-    "\\textbf{Map Tile Pool:} Each player takes 2 random Far (II--III) Map Tiles\n",
-  );
+  expect(await editorText(page)).toContain("*Map Tile Pool:* Each player takes 2 random Far (II--III) Map Tiles\n");
 
   expect(errors, "the page reported errors on the tile pool pane").toEqual([]);
 });
@@ -667,11 +655,9 @@ test("map setup writes one item per non-zero tile type", async ({ app }) => {
   expect(await editorText(page)).toContain(
     [
       "Take the following Map Tiles and arrange them as shown in the Scenario map layout:",
-      String.raw`\begin{itemize}`,
-      String.raw`  \item 2 × Starting (I) Map Tiles`,
-      String.raw`  \item 4 × Far (II--III) Map Tiles`,
-      String.raw`  \item 1 × Center (VI--VII) Map Tile`,
-      String.raw`\end{itemize}`,
+      "  - 2 × Starting (I) Map Tiles",
+      "  - 4 × Far (II--III) Map Tiles",
+      "  - 1 × Center (VI--VII) Map Tile",
     ].join("\n"),
   );
 
@@ -742,12 +728,10 @@ test("map setup accepts a fixed count or a multiple of the players, and explains
   });
   expect(await editorText(page)).toContain(
     [
-      "Take the following Map Tiles and arrange them as shown in the Scenario map layout ($P$ stands for the number of players):",
-      String.raw`\begin{itemize}`,
-      String.raw`  \item $P$ × Starting (I) Map Tiles`,
-      String.raw`  \item $2P$ × Near (IV--V) Map Tiles`,
-      String.raw`  \item 1 × Center (VI--VII) Map Tile`,
-      String.raw`\end{itemize}`,
+      "Take the following Map Tiles and arrange them as shown in the Scenario map layout (P stands for the number of players):",
+      "  - P × Starting (I) Map Tiles",
+      "  - 2P × Near (IV--V) Map Tiles",
+      "  - 1 × Center (VI--VII) Map Tile",
     ].join("\n"),
   );
 
@@ -773,14 +757,12 @@ test("skipping panes 5 and 8 leaves their template text unchanged, skipping pane
   });
   await expect.poll(() => editorText(page)).toBe(expected);
   const text = await editorText(page);
-  expect(text).toContain(String.raw`\textbf{Starting Resources:} 10 \svg{gold}`);
-  expect(text).toContain(
-    String.raw`\textbf{Starting Income:} 10 \svg{gold}, 0 \svg{building_materials}, 0 \svg{valuables}`,
-  );
+  expect(text).toContain(String.raw`*Starting Resources:* 10~:gold:`);
+  expect(text).toContain(String.raw`*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:`);
   for (const placeholder of [
-    String.raw`  \item A Few \svg{bronze}...`,
-    String.raw`  \item W × Starting (I) Map Tile`,
-    String.raw`  \item Z × Center (VI--VII) Map Tile`,
+    '  - A "Few" :bronze: ...',
+    "  - W × Starting (I) Map Tile",
+    "  - Z × Center (VI--VII) Map Tile",
   ]) {
     expect(text, `a skipped pane changed ${placeholder}`).toContain(placeholder);
   }
@@ -808,11 +790,9 @@ test("victory and defeat bodies replace the placeholders; an empty one keeps ...
   });
   const text = await editorText(page);
   expect(text).toContain(
-    "\\subsection*{\\MakeUppercase{Victory Conditions}}\nHold the ``Obelisk'' for 2 Rounds.\n\nOr take 100\\% of the Towns.\n",
+    '== Victory Conditions\n\n  Hold the "Obelisk" for 2 Rounds.\n\n  Or take 100% of the Towns.\n',
   );
-  expect(text, "an empty defeat field changed its placeholder").toContain(
-    "\\subsection*{\\MakeUppercase{Defeat Conditions}}\n...\n",
-  );
+  expect(text, "an empty defeat field changed its placeholder").toContain("== Defeat Conditions\n\n  ...\n");
 
   expect(errors, "the page reported errors on the victory and defeat pane").toEqual([]);
 });
@@ -849,7 +829,7 @@ test("timed events list Rounds 2 to the chosen length, and only picked Rounds ar
       await round(5).click();
       await expect(events(5)).toBeVisible();
       await expect(next).toHaveText("Skip");
-      await events(5).fill("Each player gains 1 \\svg{gold} & 2 \\svg{building_materials}\n\nThe Obelisk opens");
+      await events(5).fill("Each player gains 1 :gold: & 2 :building_materials:\n\nThe Obelisk opens");
       await expect(next).toHaveText("Next");
       // From the keyboard, and the field lands before Round 5's, in order.
       await round(3).focus();
@@ -869,22 +849,18 @@ test("timed events list Rounds 2 to the chosen length, and only picked Rounds ar
   const text = await editorText(page);
   expect(text).toContain(
     [
-      String.raw`\subsection*{\MakeUppercase{Timed Events}}`,
+      "== Timed Events",
       "",
-      String.raw`\textbf{\nth{3} Round:}`,
-      String.raw`\begin{itemize}`,
-      String.raw`  \item Neutral Units move`,
-      String.raw`\end{itemize}`,
+      "  *3rd Round:*",
+      "  - Neutral Units move",
       "",
-      String.raw`\textbf{\nth{5} Round:}`,
-      String.raw`\begin{itemize}`,
-      String.raw`  \item Each player gains 1 \svg{gold} \& 2 \svg{building_materials}`,
-      String.raw`  \item The Obelisk opens`,
-      String.raw`\end{itemize}`,
+      "  *5th Round:*",
+      "  - Each player gains 1~:gold: & 2~:building_materials:",
+      "  - The Obelisk opens",
     ].join("\n"),
   );
   expect(text).not.toContain("Never written");
-  expect(text).not.toContain(String.raw`\nth{2} Round`);
+  expect(text).not.toContain("2nd Round:*\n  - Neutral");
 
   expect(errors, "the page reported errors on the timed events pane").toEqual([]);
 });
@@ -925,7 +901,7 @@ test("lowering the length drops Timed Events rounds above it, together with thei
   await page.locator("#wizard-next").click();
   await expect(page.locator("#workspace")).toBeVisible();
   const text = await editorText(page);
-  expect(text).toContain("\\textbf{\\nth{3} Round:}\n\\begin{itemize}\n  \\item Kept\n\\end{itemize}");
+  expect(text).toContain("*3rd Round:*\n  - Kept\n");
   expect(text).not.toContain("Dropped");
 
   expect(errors, "the page reported errors while changing the length").toEqual([]);
@@ -958,9 +934,7 @@ test("an inspiration chip clicked lands in the last-focused Round, and needs a R
   await page.getByLabel("Round 3 events, one per line").focus();
   const chip2 = page.locator("#wizard-chips .wizard-chip").nth(1);
   await chip2.click();
-  await expect(page.getByLabel("Round 3 events, one per line")).toHaveValue(
-    String.raw`All Heroes gain +1 \svg{movement}.`,
-  );
+  await expect(page.getByLabel("Round 3 events, one per line")).toHaveValue("All Heroes gain +1~:movement:.");
   await expect(page.getByLabel("Round 5 events, one per line")).toHaveValue(
     "Existing line\nRemove all Black Cubes from the map.",
   );
@@ -1002,8 +976,8 @@ test("dragging a chip onto two Rounds' fields lands it in both, without consumin
 
   await dragChip(page, 2, "#wizard-event-2");
   await dragChip(page, 2, "#wizard-event-4");
-  await expect(page.locator("#wizard-event-2")).toHaveValue(String.raw`Each player may Search (2) \svg{artifact}.`);
-  await expect(page.locator("#wizard-event-4")).toHaveValue(String.raw`Each player may Search (2) \svg{artifact}.`);
+  await expect(page.locator("#wizard-event-2")).toHaveValue("Each player may Search (2) :artifact:.");
+  await expect(page.locator("#wizard-event-4")).toHaveValue("Each player may Search (2) :artifact:.");
   // The chip itself is still there, ready to be dragged again.
   await expect(page.locator("#wizard-chips .wizard-chip").nth(2)).toBeVisible();
 
@@ -1035,20 +1009,13 @@ test("additional rules start at three fields, grow to eight, then show the limit
         "That's the limit here. You can add more rules in the editor.",
       );
 
-      await page.getByLabel("Rule 2", { exact: true }).fill("Heroes cannot enter the \\svg{gold} Mine & its Field");
+      await page.getByLabel("Rule 2", { exact: true }).fill("Heroes cannot enter the :gold: Mine & its Field");
       await page.getByLabel("Rule 8", { exact: true }).fill("The last rule");
       await expect(next).toHaveText("Next");
     },
   });
   expect(await editorText(page)).toContain(
-    [
-      String.raw`\subsection*{\MakeUppercase{Additional Rules}}`,
-      "",
-      String.raw`\begin{itemize}`,
-      String.raw`    \item Heroes cannot enter the \svg{gold} Mine \& its Field`,
-      String.raw`    \item The last rule`,
-      String.raw`\end{itemize}`,
-    ].join("\n"),
+    ["== Additional Rules", "", "  - Heroes cannot enter the :gold: Mine & its Field", "  - The last rule"].join("\n"),
   );
 
   expect(errors, "the page reported errors on the additional rules pane").toEqual([]);
@@ -1075,7 +1042,7 @@ test("rule chips fill the next empty rule field on click, or the field they are 
       // Three fields were full, so a fourth one opens for the chip.
       await expect(page.locator("#wizard-rules textarea")).toHaveCount(4);
       await expect(page.getByLabel("Rule 4", { exact: true })).toHaveValue(
-        String.raw`\textbf{Obelisk:} Roll 1 \svg{resource} or \svg{treasure}.`,
+        "*Obelisk:* Roll 1~:resource: or :treasure:.",
       );
 
       // Dropped on a field, a chip joins it.
@@ -1099,9 +1066,7 @@ test("rule chips fill the next empty rule field on click, or the field they are 
       await expect(page.locator("#wizard-next")).toHaveText("Next");
     },
   });
-  expect(await editorText(page)).toContain(
-    String.raw`    \item \textbf{Obelisk:} Roll 1 \svg{resource} or \svg{treasure}.`,
-  );
+  expect(await editorText(page)).toContain("  - *Obelisk:* Roll 1~:resource: or :treasure:.");
 
   expect(errors, "the page reported errors using the rule chips").toEqual([]);
 });
@@ -1113,7 +1078,7 @@ test("the map editor link reads as a themed link, not the browser default", asyn
   expect(color, "the link keeps the browser's default blue").not.toBe("rgb(0, 0, 238)");
 });
 
-test("uploaded maps appear in the wizard, the popover, and as captioned \\includegraphics blocks", async ({ app }) => {
+test("uploaded maps appear in the wizard, the popover, and as captioned #map blocks", async ({ app }) => {
   const { page, errors } = app;
   const next = page.locator("#wizard-next");
   const rows = page.locator("#wizard-maps-names .upload-map");
@@ -1158,19 +1123,11 @@ test("uploaded maps appear in the wizard, the popover, and as captioned \\includ
   expect(
     text.endsWith(
       [
-        String.raw`\end{multicols*}`,
+        "#v(3em)",
+        `#map("${SLUG}_2p.png", width: 12.6cm, caption: [2-PLAYER SCENARIO])`,
         "",
-        String.raw`\vspace{3em}`,
-        String.raw`\begin{center}`,
-        String.raw`  \includegraphics[width=0.6\paperwidth]{\maps/${SLUG}_2p.png}`,
-        String.raw`  \captionof{figure}{\textbf{2-PLAYER SCENARIO}}`,
-        String.raw`\end{center}`,
-        "",
-        String.raw`\vspace{3em}`,
-        String.raw`\begin{center}`,
-        String.raw`  \includegraphics[width=0.6\paperwidth]{\maps/${SLUG}_3-4p.png}`,
-        String.raw`  \captionof{figure}{\textbf{3/4-PLAYER SCENARIO}}`,
-        String.raw`\end{center}`,
+        "#v(3em)",
+        `#map("${SLUG}_3-4p.png", width: 12.6cm, caption: [3/4-PLAYER SCENARIO])`,
         "",
       ].join("\n"),
     ),
@@ -1271,8 +1228,8 @@ test("a full run through all twelve panes produces a file with no answered place
     income: { gold: 10, building_materials: 0, valuables: 0 },
     resources: { gold: 20, building_materials: 0, valuables: 0 },
     startingUnits: [
-      String.raw`A "Pack" of the cheapest \svg{bronze} Units`,
-      String.raw`A "Few" of the most expensive \svg{bronze} Units`,
+      String.raw`A "Pack" of the cheapest :bronze: Units`,
+      String.raw`A "Few" of the most expensive :bronze: Units`,
     ].join("\n"),
     buildings: ["citadel"],
     tilePool: { far: 0, near: 1 },
@@ -1286,19 +1243,12 @@ test("a full run through all twelve panes produces a file with no answered place
   await expect.poll(() => editorText(page)).toBe(expected);
   const text = await editorText(page);
   expect(text, "an answered placeholder is left").not.toContain("...");
-  for (const placeholder of [
-    "X \\svg{gold}",
-    "A \\svg{gold}",
-    "Near/Far",
-    "W ×",
-    "your_map.png",
-    "\\images/title.png",
-  ]) {
+  for (const placeholder of ["X~:gold:", "A~:gold:", "Near/Far", "W ×", "your_map.png", "images/title.png"]) {
     expect(text, `${placeholder} is left`).not.toContain(placeholder);
   }
   const draft = await page.evaluate(
     (path) => localStorage.getItem(`wasm-scenario-builder:draft:${path}`),
-    `draft-scenarios/clash/${SLUG}.tex`,
+    `draft-scenarios/clash/${SLUG}.typ`,
   );
   expect(draft).toBe(expected);
 
@@ -1397,18 +1347,8 @@ test("map captions: a layout for every player count gets the Scenario layout cap
     },
   });
   const text = await editorText(page);
-  expect(text).toContain(
-    [
-      String.raw`  \includegraphics[width=0.6\paperwidth]{\maps/${SLUG}.png}`,
-      String.raw`  \captionof{figure}{\textbf{SCENARIO MAP LAYOUT}}`,
-    ].join("\n"),
-  );
-  expect(text).toContain(
-    [
-      String.raw`  \includegraphics[width=0.6\paperwidth]{\maps/${SLUG}_2-3p.png}`,
-      String.raw`  \captionof{figure}{\textbf{2/3-PLAYER SCENARIO}}`,
-    ].join("\n"),
-  );
+  expect(text).toContain(`#map("${SLUG}.png", width: 12.6cm, caption: [SCENARIO MAP LAYOUT])`);
+  expect(text).toContain(`#map("${SLUG}_2-3p.png", width: 12.6cm, caption: [2/3-PLAYER SCENARIO])`);
 
   expect(errors, "the page reported errors on map captions").toEqual([]);
 });

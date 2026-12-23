@@ -1,0 +1,262 @@
+# German translations for PACKAGE package
+# Copyright (C) 2026 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2026-04-11 13:53+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. type: text
+#: clash/chain_link.typ:4
+#, fuzzy, no-wrap
+#| msgid "Clash Scenario"
+msgid "Clash Scenario"
+msgstr "Konfliktmodus"
+
+#. type: text
+#: clash/chain_link.typ:5
+#, fuzzy, no-wrap
+#| msgid "The Hunt"
+msgid "Chain Link"
+msgstr "Die Jagd"
+
+#. type: text
+#: clash/chain_link.typ:10
+#, no-wrap
+msgid "*Author:* NeuroN"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:12
+#, no-wrap
+msgid "_Power struggle at the border escalates. This trade route is incredibly important as a supply line, and you cannot allow it to fall into enemy hands._"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:14
+#, fuzzy, no-wrap
+msgid "Scenario Length"
+msgstr "Szenariolänge"
+
+#. type: text
+#: clash/chain_link.typ:16
+#, no-wrap
+msgid "12 Rounds"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:18
+#, fuzzy, no-wrap
+#| msgid "Player Setup"
+msgid "Player Setup"
+msgstr "Spielvorbereitung"
+
+#. type: text
+#: clash/chain_link.typ:20
+#, fuzzy, no-wrap
+#| msgid "*Player Count:* 2 -- 4"
+msgid "*Player Count:* 2"
+msgstr "*Fraktionsanzahl:* 2 -- 4"
+
+#. type: text
+#: clash/chain_link.typ:22
+#, fuzzy, no-wrap
+#| msgid "*Starting Resources:* 15~:gold:, 3~:building_materials:, 1~:valuables:"
+msgid "*Starting Resources:* 20~:gold:, 6~:building_materials:, 1~:valuables:"
+msgstr "*Startressourcen:* 15~:gold:, 3~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/chain_link.typ:24
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr "*Starteinkommen:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: clash/chain_link.typ:26
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:27
+#, fuzzy, no-wrap
+msgid "A \"Pack\" of the cheapest :bronze: Units"
+msgstr "*Starteinheiten:*"
+
+#. type: text
+#: clash/chain_link.typ:28
+#, fuzzy, no-wrap
+msgid "A \"Few\" of the most expensive :bronze: Units"
+msgstr "Ein Rudel der günstigsten :bronze:-Einheiten Wenige der teuersten :bronze:-Einheiten"
+
+#. type: text
+#: clash/chain_link.typ:30
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Startgebäude:* :bronze:-Behausung"
+
+#. type: text
+#: clash/chain_link.typ:32
+#, no-wrap
+msgid "Map Setup"
+msgstr "Vorbereitung der Karte"
+
+#. type: text
+#: clash/chain_link.typ:34
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Karte gezeigt:"
+
+#. type: text
+#: clash/chain_link.typ:35
+#, fuzzy, no-wrap
+#| msgid "P × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "S × Startgebiete (I)"
+
+#. type: text
+#: clash/chain_link.typ:36
+#, fuzzy, no-wrap
+#| msgid "2P × Far (II--III) Map Tile"
+msgid "4 × Far (II--III) Map Tiles, 2 of which must contain a Settlement"
+msgstr "2S × Ferne Gebiete (II--III)"
+
+#. type: text
+#: clash/chain_link.typ:37
+#, fuzzy, no-wrap
+#| msgid "2P × Near (IV--V) Map Tile"
+msgid "4 × Near (IV--V) Map Tiles: 2 with an Obelisk, 2 with a Settlement"
+msgstr "2S × Nahe Gebiete (IV--V)"
+
+#. type: text
+#: clash/chain_link.typ:38
+#, fuzzy, no-wrap
+#| msgid "(P + 1) × Center (VI--VII) Map Tile"
+msgid "1 × Center (VI--VII) Map Tile with a Grail"
+msgstr "(S + 1) × Zentrale Gebiete (VI--VII)"
+
+#. type: text
+#: clash/chain_link.typ:40
+#, no-wrap
+msgid "Place Far and Near Tiles symmetrically, so that Obelisks and Settlements aren't adjacent."
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:42
+#, fuzzy, no-wrap
+#| msgid "Victory Conditions"
+msgid "Victory Conditions"
+msgstr "Sieg"
+
+#. type: text
+#: clash/chain_link.typ:44
+#, no-wrap
+msgid "Take control of the enemy Town."
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:46
+#, fuzzy, no-wrap
+#| msgid "Defeat Conditions"
+msgid "Defeat Conditions"
+msgstr "Niederlage"
+
+#. type: text
+#: clash/chain_link.typ:48
+#, no-wrap
+msgid "At end of Round 12 the game ends in a draw."
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:50
+#, no-wrap
+msgid "Timed Events"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:52
+#, no-wrap
+msgid "*2nd, 6th, and 10th Round:*"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:53
+#, no-wrap
+msgid "The 2nd player gains 1~:movement:"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:55
+#, no-wrap
+msgid "Additional Rules"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:57
+#, no-wrap
+msgid "At the start of each Resource Round, choose either extra 1~:valuables: or 2~:building_materials:."
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:58
+#, no-wrap
+msgid "You don't need to pay :gold: to defend your Town and can use Cards during siege."
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:59
+#, no-wrap
+msgid "Once your Main Hero reaches Level V, all your Heroes gain +1~:movement: at the start of every Turn."
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:60
+#, no-wrap
+msgid "When visiting an Obelisk, choose one:"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:61
+#, no-wrap
+msgid "Remove a Card from your hand"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:62
+#, no-wrap
+msgid "Gain :morale_positive:"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:63
+#, no-wrap
+msgid "Gain 1~:movement:"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:64
+#, no-wrap
+msgid "After winning a combat on the Grail Field, you may recruit one of the Units you just defeated for free."
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:67 clash/chain_link.typ:70
+#, no-wrap
+msgid "Obelisk"
+msgstr ""
+
+#. type: text
+#: clash/chain_link.typ:68 clash/chain_link.typ:69
+#, no-wrap
+msgid "Settlement"
+msgstr ""

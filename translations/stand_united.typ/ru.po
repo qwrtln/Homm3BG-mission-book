@@ -1,0 +1,303 @@
+# Russian translations for PACKAGE package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-07-24 22:34+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. type: text
+#: coops/stand_united.typ:4
+#, no-wrap
+msgid "Cooperative Scenario"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:5
+#, no-wrap
+msgid "Stand United"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:10
+#, no-wrap
+msgid "*Author:* NeuroN"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1332731339614453802/1332731339614453802\")[Archon Studio Discord]"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:14
+#, no-wrap
+msgid "_Evil Dragon Lords threaten the entire Enroth. Heroes, with their armies united, march against them in an epic final stand._"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:16
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Длительность сценария"
+
+#. type: text
+#: coops/stand_united.typ:18
+#, no-wrap
+msgid "This Scenario is played over 9 Rounds."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:20
+#, no-wrap
+msgid "Player Setup"
+msgstr "Подготовка игроков"
+
+#. type: text
+#: coops/stand_united.typ:22
+#, no-wrap
+msgid "*Player Count:* 2--4"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:24
+#, no-wrap
+msgid "*Starting Resources:* 6~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:26
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:28
+#, fuzzy, no-wrap
+#| msgid "*Starting Units:*"
+msgid "*Starting Units:*"
+msgstr "*Стартовые отряды:*"
+
+#. type: text
+#: coops/stand_united.typ:29
+#, fuzzy, no-wrap
+#| msgid "A Pack of :bronze: Units with the _lowest_ Recruitment cost"
+msgid "A \"Few\" of the cheapest :bronze: Units"
+msgstr "«pack» :bronze: отрядов с _наименьшей_ стоимостью найма"
+
+#. type: text
+#: coops/stand_united.typ:30
+#, fuzzy, no-wrap
+#| msgid "A Few :bronze: Units with the _highest_ Recruitment cost"
+msgid "A \"Few\" of the cheapest :silver: Units"
+msgstr "«few» :bronze: отрядов с _наибольшей_ стоимостью найма"
+
+#. type: text
+#: coops/stand_united.typ:32
+#, fuzzy, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Городские постройки:* :bronze: Жилища, Цитадель"
+
+#. type: text
+#: coops/stand_united.typ:34
+#, no-wrap
+msgid "Map Setup"
+msgstr "Подготовка карты"
+
+#. type: text
+#: coops/stand_united.typ:36
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:37
+#, no-wrap
+msgid "P × Starting (I) Map Tile"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:38
+#, no-wrap
+msgid "P × Far (II--III) Map Tile"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:39
+#, no-wrap
+msgid "P × Near (IV--V) Map Tile, all of which must contain an Obelisk"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:40
+#, no-wrap
+msgid "1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:42
+#, no-wrap
+msgid "AI Enemy Setup"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:44
+#, no-wrap
+msgid "*Enemy Deck:* 6 × Might Card, 4 × Magic Card, 4 × Skill Card"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:46
+#, no-wrap
+msgid "*Enemy Spells:* 1 × Fireball, 1 × Lightning Bolt, 1 × Weakness, 1 × Curse"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:48
+#, no-wrap
+msgid "*Enemy Skill:* Sorcery"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:50
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Условия победы"
+
+#. type: text
+#: coops/stand_united.typ:52
+#, no-wrap
+msgid "All players win the Scenario when each player has won a fight in the Dragon Utopia."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:54
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Условия поражения"
+
+#. type: text
+#: coops/stand_united.typ:56
+#, no-wrap
+msgid "If at least one player has failed to defeat the Dragon Utopia by the end of Round 9, the Scenario is lost."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:58
+#, no-wrap
+msgid "Timed Events"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:60
+#, no-wrap
+msgid "*4th Round:*"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:61
+#, no-wrap
+msgid "Roll a :resource: and resolve the result."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:63
+#, no-wrap
+msgid "*6th Round:*"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:64 coops/stand_united.typ:67
+#, no-wrap
+msgid "Repeat the event of Round 4."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:66
+#, no-wrap
+msgid "*8th Round:*"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:69
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Дополнительные правила"
+
+#. type: text
+#: coops/stand_united.typ:71
+#, no-wrap
+msgid "Remove both Azure Dragons Cards from the :azure: Neutral Units Deck and set one of them aside for later use."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:72
+#, no-wrap
+msgid "Players cannot recruit Secondary Heroes."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:73
+#, no-wrap
+msgid "Level VII Combat cannot be skipped by Diplomacy or any other means."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:74
+#, no-wrap
+msgid "Players can use their Build Token to initiate trade with one other chosen player. The two players can freely exchange Resources and can exchange Artifacts or Spells from their hand as if their Heroes were adjacent."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:75
+#, no-wrap
+msgid "During the game, players assemble a shared army. Every player can field Units from the shared army during Combat (shared Units' :map: abilities can be activated each Round by only one player)."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:76
+#, no-wrap
+msgid "Upon flagging an Obelisk, discard the top Card from each Neutral Units Deck except :azure:. You can recruit one of these Units. Units recruited this way go into the shared army."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:77
+#, no-wrap
+msgid "During Combat at the Dragon Utopia, one of the Neutral :azure: Units is always the Azure Dragon and the Neutral army uses the AI Deck. Reshuffle the AI Deck and AI Spell Deck at the end of Combat."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:78
+#, no-wrap
+msgid "After winning Combat at the Dragon Utopia, no Faction Cube is placed on the Dragon Utopia Field. The victorious player puts one of their surviving Faction Units into the shared army and can redistribute their remaining Resources among other players, after which that player gets removed from the game."
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:82
+#, no-wrap
+msgid "2-PLAYER SCENARIO"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:88
+#, no-wrap
+msgid "3-PLAYER SCENARIO"
+msgstr ""
+
+#. type: text
+#: coops/stand_united.typ:92
+#, no-wrap
+msgid "4-PLAYER SCENARIO"
+msgstr ""

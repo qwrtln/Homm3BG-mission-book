@@ -10,15 +10,15 @@ jobs:
     name: Check po4a.cfg entries
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Check po4a.cfg entries
         run: |
           ERRORS=0
-          for file in $(find . -type f -name "*.tex" | grep -v 'main\|metadata\|templates\|draft-scenarios\|structure')
+          for file in $(git ls-files 'campaigns/*.typ' 'clash/*.typ' 'coops/*.typ' 'sections/*.typ')
           do
-            if ! grep -q "${file:2}" po4a.cfg; then
-              echo "${file:2} not found in po4a.cfg"
+            if ! grep -qF "] $file " po4a.cfg; then
+              echo "$file not found in po4a.cfg"
               ERRORS=1
             fi
           done

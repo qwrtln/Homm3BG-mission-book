@@ -1,0 +1,241 @@
+# Polish translations for Homm package
+# Copyright (C) 2024 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2024.
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2024-10-29 23:06+0000\n"
+"Last-Translator: krazanas <krazi321@gmail.com>\n"
+"Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/clash-scenarios/dragoncurse_castle/pl/>\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.8.2-dev\n"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:4
+#, no-wrap
+msgid "Clash Scenario"
+msgstr "Tryb Starcia"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:5
+#, no-wrap
+msgid "Dragoncurse Castle"
+msgstr "Zamek Smoczej Klątwy"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:10
+#, no-wrap
+msgid "*Author:* profmamadu"
+msgstr "*Autor:* profmamadu"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:12
+#, no-wrap
+msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1253016693517717714/1253016693517717714\")[Archon Studios Discord]"
+msgstr "*Źródło:* #link(\"https://discord.com/channels/740870068178649108/1253016693517717714/1253016693517717714\")[Discord Archon Studio]"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:14
+#, no-wrap
+msgid "_The majestic castle on the hill overlooks this rich province, and the local ruler is temporarily missing, leaving only his army to defend the castle walls. Both neighboring rulers suddenly decide that these lands are theirs by right and must be secured before the local ruler returns. However, legend speaks of a wild dragon bound to this land. Will you dismiss the curse as a mere distraction, or can the dragon be tamed to give you the necessary edge over your opponent?_"
+msgstr "_Majestatyczny zamek na wzgórzu góruje nad tą bogatą prowincją, a lokalny władca wyjechał, zostawiwszy tylko swoją armię do obrony zamkowych murów. Obaj sąsiedni władcy nagle decydują, że te ziemie prawnie należą się im i muszą zostać zabezpieczone, zanim lokalny władca powróci. Jednak legenda mówi o dzikim smoku związanym z tą ziemią. Czy zlekceważysz klątwę jako zwykły przesąd, czy też zdołasz oswoić smoka, aby uzyskać przewagę nad przeciwnikiem?_"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:19
+#, no-wrap
+msgid "Scenario Length"
+msgstr "Długość Scenariusza"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:21
+#, no-wrap
+msgid "This Scenario is played over a maximum of 11 Rounds."
+msgstr "Ten Scenariusz jest rozgrywany maksymalnie w 11 Rundach."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:23
+#, no-wrap
+msgid "Player Setup"
+msgstr "Przygotowanie Graczy"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:25
+#, no-wrap
+msgid "*Player Count:* 2"
+msgstr "*Liczba Graczy:* 2"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:27
+#, no-wrap
+msgid "*Starting Resources:* 20~:gold:, 4~:building_materials:, 2~:valuables:"
+msgstr "*Zasoby Początkowe:* 20~:gold:, 4~:building_materials:, 2~:valuables:"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:29
+#, no-wrap
+msgid "*Starting Income:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+msgstr "*Początkowy Przychód:* 15~:gold:, 2~:building_materials:, 1~:valuables:"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:31
+#, no-wrap
+msgid "*Starting Units:*"
+msgstr "*Jednostki Początkowe:*"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:32
+#, no-wrap
+msgid "2 × A \"Few\" of the cheapest :bronze: Units"
+msgstr "2 × „Garstka” najtańszych :bronze: Jednostek"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:34
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling"
+msgstr "*Budynki Początkowe:* :bronze: Siedlisko"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:42
+#, no-wrap
+msgid "Map Setup"
+msgstr "Przygotowanie Mapy"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:44
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza:"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:45
+#, no-wrap
+msgid "2 × Starting (I) Map Tile"
+msgstr "2 × Początkowy (I) Kafelek Mapy"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:46
+#, no-wrap
+msgid "2 × Far (II--III) Map Tile"
+msgstr "2 × Daleki (II--III) Kafelek Mapy"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:47
+#, no-wrap
+msgid "5 × Near (IV--V) Map Tile"
+msgstr "5 × Bliski (IV--V) Kafelek Mapy"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:48
+#, no-wrap
+msgid "2 × Center (VI--VII) Map Tiles, blindly choosing one with the Random Town Field and the other with a Dragon Utopia Field."
+msgstr "2 × Centralny (VI--VII) Kafelek Mapy, wybierając losowo jeden z Losowym Miastem, a drugi ze Smoczą Utopią."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:50
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Warunki Zwycięstwa"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:52
+#, no-wrap
+msgid "When the Random Town is captured for the first time, players continue playing the current Round and then play *one additional final Round*. The player controlling the Random Town at the end of that final Round is the winner."
+msgstr "Gdy Losowe Miasto zostanie zdobyte po raz pierwszy, gracze kontynuują grę w bieżącej Rundzie, a następnie rozgrywają *jedną dodatkową Rundę końcową*. Gracz kontrolujący Losowe Miasto na koniec tej Rundy końcowej zostaje zwycięzcą."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:55
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr "Warunki Przegranej"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:57
+#, no-wrap
+msgid "At the end of the 10th Round, if no player controls the Random Town, both players lose the game (_the local ruler returns to the castle and regains control of the province_). However, if the Random Town is first captured in the 10th Round, the game proceeds as normal to its additional final Round (in this case, the 11th Round)."
+msgstr "Na koniec 10. Rundy, jeśli żaden gracz nie kontroluje Losowego Miasta, obaj gracze przegrywają grę (_lokalny władca wraca do zamku i odzyskuje kontrolę nad prowincją_). Jednakże, jeśli Losowe Miasto zostanie zdobyte po raz pierwszy w 10. Rundzie, gra toczy się normalnie do końca dodatkowej Rundy (w tym przypadku 11.)."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:60
+#, no-wrap
+msgid "Timed Events"
+msgstr "Wydarzenia Czasowe"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:62
+#, no-wrap
+msgid "*4th and 8th Round:*"
+msgstr "*4. i 8. Runda:*"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:63
+#, no-wrap
+msgid "Remove all Black Cubes from Water Wheels and Windmills on the map."
+msgstr "Usuń wszystkie Czarne Kostki z Młynów Wodnych i Wiatraków na mapie."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:64
+#, no-wrap
+msgid "All Heroes gain +1~:movement:"
+msgstr "Wszyscy Bohaterowie zyskują +1~:movement:"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:70
+#, no-wrap
+msgid "Additional Rules"
+msgstr "Dodatkowe Zasady"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:72
+#, no-wrap
+msgid "During this Scenario:"
+msgstr "Podczas tego Scenariusza:"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:73
+#, no-wrap
+msgid "Whenever an Obelisk is Visited for the first time, the Visiting player rolls 2~:resource: and resolves both results."
+msgstr "Za każdym razem, gdy Obelisk jest odwiedzany po raz pierwszy, odwiedzający gracz rzuca 2~:resource: i rozpatruje oba wyniki."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:74
+#, no-wrap
+msgid "The Random Town is defended by Walls and a Gate when owned by a player, but it only has an Arrow Tower if that player already has a Citadel."
+msgstr "Losowe Miasto jest bronione przez Mury i Bramę, gdy jest w posiadaniu gracza, ale ma tylko Wieżę Łuczników, jeśli ten gracz ma już Cytadelę."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:75
+#, no-wrap
+msgid "Like any other Town, when the Random Town is owned by a player, it is a valid location for that player to:"
+msgstr "Jak każde inne Miasto, gdy Losowe Miasto jest w posiadaniu gracza, umożliwia ono:"
+
+#. type: text
+#: clash/dragoncurse_castle.typ:76
+#, no-wrap
+msgid "Place a newly Recruited Secondary Hero."
+msgstr "Umieścić nowo zrekrutowanego Bohatera Pomocniczego."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:77
+#, no-wrap
+msgid "Place the Main Hero when defeated."
+msgstr "Umieścić Bohatera Głównego, gdy został pokonany."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:78
+#, no-wrap
+msgid "Temporarily transport the army to, for 8~:gold:, when the Random Town is attacked."
+msgstr "Tymczasowo przetransportować armię za 8~:gold:, gdy Losowe Miasto jest atakowane."
+
+#. type: text
+#: clash/dragoncurse_castle.typ:79
+#, no-wrap
+msgid "The first player to Visit the Dragon Utopia (after defeating the defending :azure: Unit(s)) draws Cards from the Neutral Units :azure: Deck until a Dragon not associated with any Faction is drawn. The player may immediately Recruit that Dragon for free."
+msgstr "Pierwszy gracz, który odwiedzi Smoczą Utopię (po pokonaniu broniących :azure: Jednostek), ciągnie Karty z Talii Neutralnych :azure: Jednostek do momentu, aż wylosuje Smoka niepowiązanego z żadną frakcją. Gracz może natychmiastowo zrekrutować tego Smoka za darmo."

@@ -147,14 +147,14 @@ function restageHeader(id: UploadPanelId): void {
 }
 
 /**
- * Takes one header file, picked or dropped. Anything LaTeX cannot include
+ * Takes one header file, picked or dropped. Anything Typst cannot include
  * is refused, and the header staged before stays.
  */
 export async function addHeaderFile(id: UploadPanelId, file: File | undefined): Promise<void> {
   if (!file) return;
   if (!HEADER_EXTENSIONS.includes(fileExtension(file.name))) {
     patch(id, {
-      headerStatus: { kind: "text", text: `${file.name} is not a PNG or JPG — LaTeX cannot include it. Pick another.` },
+      headerStatus: { kind: "text", text: `${file.name} is not a PNG or JPG — Typst cannot include it. Pick another.` },
     });
     return;
   }

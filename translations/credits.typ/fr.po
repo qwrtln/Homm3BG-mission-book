@@ -1,0 +1,66 @@
+# French translations for Homm package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the Homm package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Homm 3BG-mission-book\n"
+"POT-Creation-Date: 2026-09-30 12:02+0000\n"
+"PO-Revision-Date: 2025-11-14 18:09+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 3.8\n"
+
+#. type: text
+#: sections/credits.typ:3
+#, no-wrap
+msgid "Credits"
+msgstr "Crédits"
+
+#. type: text
+#: sections/credits.typ:6
+#, no-wrap
+msgid "This project shamelessly borrows best practices from the #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], including GitHub engineering, and translation framework. You should check it out if you haven't seen it yet."
+msgstr "Ce projet s'inspire sans complexe des meilleures pratiques du #link(\"https://github.com/Heegu-sama/Homm3BG\")[*projet de réécriture des règles*], notamment l'ingénierie GitHub et le cadre de traduction. Si vous ne le connaissez pas encore, jetez-y un œil."
+
+#. type: text
+#: sections/credits.typ:9
+#, no-wrap
+msgid "*Scenario templating, tooling and automation*: Andrzej Wiącek, Tomáš Zeman"
+msgstr "*Modèle de Scénario, outils et automatisation*: Andrzej Wiącek, Tomáš Zeman"
+
+#. type: text
+#: sections/credits.typ:11
+#, no-wrap
+msgid "*Contributing scenarios:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
+msgstr "*Contribution aux scénarios:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
+
+#. type: text
+#: sections/credits.typ:13
+#, no-wrap
+msgid "Translators placeholder"
+msgstr "*Traduction Française:* Nicolas Matoub, #box[Arnaud Amedeo]"
+
+#. type: text
+#: sections/credits.typ:15
+#, no-wrap
+msgid "*Special thanks*: Patrick Kersten for #link(\"https://zedero.github.io/homm3boardgame/\")[Scenario Map Editor]. Everyone from Archon Studio, for producing the game and answering our incessant queries about rules and other topics. Jon Van Caneghem and everyone involved with the development of the original video game. Everyone who has supported the project with suggestions, corrections, image resources, and words of encouragement either on Discord or BoardGameGeek."
+msgstr "*Remerciements*: Patrick Kersten pour #link(\"https://zedero.github.io/homm3boardgame/\")[l'éditeur de cartes de scénario]. Archon Studio, pour la production du jeu et les réponses à nos requêtes incessantes sur les règles et d'autres sujets. Jon Van Caneghem et tous ceux impliqués dans le développement du jeu vidéo original. Tous ceux qui ont soutenu le projet par leurs suggestions, corrections, ressources graphiques et mots d'encouragement sur Discord ou BoardGameGeek."
+
+#. type: text
+#: sections/credits.typ:20
+#, no-wrap
+msgid "*Cover art*: Iana Vengerova"
+msgstr "*Illustration de couverture*: Iana Vengerova"
+
+#. type: text
+#: sections/credits.typ:22
+#, no-wrap
+msgid "*Artwork borrowed from the official release was made by*: Tomasz Badalski, Yoann Boissonnet, Shen Fei, Viviane Tybusch Souza, Iana Vengerova, Bartosz Winkler"
+msgstr "*Illustrations empruntées à la version officielle réalisées par*: Tomasz Badalski, Yoann Boissonnet, Shen Fei, Viviane Tybusch Souza, Iana Vengerova, Bartosz Winkler"

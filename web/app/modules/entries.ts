@@ -1,31 +1,16 @@
-import {
-  DRAFT_GROUP_FILES,
-  GROUP_FILES,
-  type GroupFile,
-  parseScenarioIndex,
-  scenarioHeading,
-} from "../../shared/build-plan.ts";
+import { BOOK_FILES, type BookFile, parseBook, scenarioHeading } from "../../shared/build-plan.ts";
 import { store } from "../store.ts";
 import { CATEGORY_LABELS } from "./config.ts";
-import { fetchRepoFile } from "./files.ts";
+import { fetchRepoText } from "./files.ts";
 
 /**
- * Reads one book's group files and turns every scenario they list into an
- * entry the search can offer.
+ * Reads one book's file and turns every scenario it adds into an entry the
+ * search can offer.
  */
-export async function loadGroup(groupFiles: GroupFile[], book: "mission" | "draft"): Promise<ScenarioEntry[]> {
-  const sources: { path: string; source: string }[] = [];
-  for (const group of groupFiles) {
-    sources.push({
-      path: group.path,
-      source: (await fetchRepoFile(group.path)).content as string,
-    });
-  }
-  const index = parseScenarioIndex(sources, groupFiles);
+export async function loadBook({ path, book }: BookFile): Promise<ScenarioEntry[]> {
   return Promise.all(
-    index.map(async (item) => {
-      const source = (await fetchRepoFile(item.path)).content as string;
-      const heading = scenarioHeading(source);
+    parseBook(await fetchRepoText(path)).map(async (item) => {
+      const heading = scenarioHeading(await fetchRepoText(item.path));
       // split always yields at least one element, so pop never returns undefined.
       const categoryKey = item.dir.split("/").pop() as string;
       return {
@@ -41,9 +26,6 @@ export async function loadGroup(groupFiles: GroupFile[], book: "mission" | "draf
 
 /** Loads both books into store.getState().entries, mission first. */
 export async function loadEntries(): Promise<void> {
-  const [mission, draft] = await Promise.all([
-    loadGroup(GROUP_FILES, "mission"),
-    loadGroup(DRAFT_GROUP_FILES, "draft"),
-  ]);
-  store.setState({ entries: [...mission, ...draft] });
+  const books = await Promise.all(BOOK_FILES.map(loadBook));
+  store.setState({ entries: books.flat() });
 }

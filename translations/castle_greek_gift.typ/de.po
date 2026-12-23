@@ -1,0 +1,567 @@
+# German translations for PACKAGE package
+# Copyright (C) 2025 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"PO-Revision-Date: 2025-06-23 13:01+0000\n"
+"Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
+"mission-book/campaigns/castle_greek_gift/de/>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13-dev\n"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:4
+#, no-wrap
+msgid "Castle Campaign − The Queen's Gambit"
+msgstr "Schloss-Kampagne − Das Damengambit"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:5
+#, no-wrap
+msgid "1\\. Greek Gift"
+msgstr "1\\. Das Danaergeschenk"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:7
+#, no-wrap
+msgid "The Queen's Gambit"
+msgstr "Das Damengambit"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:11
+#, no-wrap
+msgid "*Author:* Tyson Heckert"
+msgstr "*Autor:* Tyson Heckert"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:13
+#, no-wrap
+msgid "*Source:* #link(\"https://travelledtales.com\")[travelledtales.com]"
+msgstr "*Quelle:* #link(\"https://travelledtales.com\")[travelledtales.com]"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:15
+#, no-wrap
+msgid "_Steadwick is free, but that doesn't mean it is safe. Dark powers still roam Erathia, and one now moves its pieces into position. While Catherine grapples with her responsibility — and her demons — she must be a bulwark against evil._"
+msgstr "_Steadwick ist befreit, aber das heißt nicht, dass es dort sicher ist. Dunkle Mächte treiben noch immer ihr Unwesen in Erathia, und eine bringt nun ihre Figuren in Position. Während Catherine mit ihrer Verantwortung – und ihren Dämonen – ringt, muss sie ein Bollwerk gegen das Böse sein._"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:19
+#, no-wrap
+msgid "Scenario length"
+msgstr "Szenariolänge"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:21
+#, no-wrap
+msgid "This Scenario plays out over 8 Rounds."
+msgstr "Dieses Szenario dauert 8 Runden."
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:23
+#, no-wrap
+msgid "Player setup"
+msgstr "Spielvorbereitung"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:25
+#, no-wrap
+msgid "*Faction:* Castle"
+msgstr "*Fraktion:* Schloss"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:27
+#, no-wrap
+msgid "*Faction Hero:* Any Castle Hero. If you are not Catherine, you are in her entourage for this story."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:29
+#, no-wrap
+msgid "*Starting Resources:* 10~:gold:, 3~:building_materials:, 1~:valuables:"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:31
+#, no-wrap
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgstr "*Starteinkommen:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:33
+#, fuzzy, no-wrap
+#| msgid "*Starting Units:*"
+msgid "*Starting Units:*"
+msgstr "*Starteinheiten:*"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:34
+#, fuzzy, no-wrap
+#| msgid "3 × A Few :bronze: Units"
+msgid "A \"Few\" Halberdiers"
+msgstr "3 × :bronze:-Einheiten auf der ”Wenige”-Seite"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:35
+#, no-wrap
+msgid "A \"Few\" Marksmen"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:37
+#, no-wrap
+msgid "*Town Buildings:* :bronze: Dwelling, Citadel"
+msgstr "*Startgebäude:* :bronze:-Behausung, Zitadelle"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:39
+#, no-wrap
+msgid "AI Hero setup"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:41
+#, no-wrap
+msgid "*Faction:* Necropolis"
+msgstr "*Fraktion:* Nekropolis"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:43
+#, no-wrap
+msgid "*Enemy Army:* A \"Pack\" of Skeletons, a \"Pack\" of Zombies, a \"Few\" Dread Knights, a \"Few\" Ghost Dragons"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:45
+#, no-wrap
+msgid "*Enemy Deck:* 4 × Might Cards"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:47
+#, no-wrap
+msgid "*Special:* Place the Cloak of the Undead King IV and VI Cards aside"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:49
+#, no-wrap
+msgid "Map setup"
+msgstr "Vorbereitung der Abenteuerkarte"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:51
+#, no-wrap
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Karte gezeigt:"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:53
+#, no-wrap
+msgid "*1 × Starting (I) Map Tile*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:54
+#, no-wrap
+msgid "1 × Castle (S3)"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:56
+#, no-wrap
+msgid "*3 × Far (II--III) Map Tile*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:57
+#, no-wrap
+msgid "3 × Castle (F3, F6, F9)"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:59
+#, no-wrap
+msgid "*2 × Near (IV--V) Map Tile*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:60
+#, no-wrap
+msgid "2 × Castle (N3, N6)"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:62
+#, no-wrap
+msgid "Heroes placement"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:64
+#, no-wrap
+msgid "Place your Castle Hero on the center Field of the S3 Castle starting map Tile."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:66
+#, no-wrap
+msgid "Place a Necropolis Hero on the center Field of the N3 Castle Tile."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:68
+#, no-wrap
+msgid "Victory Conditions"
+msgstr "Sieg"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:70
+#, no-wrap
+msgid "Defeat the enemy army."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:72
+#, no-wrap
+msgid "Defeat Conditions"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:74
+#, no-wrap
+msgid "You lose one combat encounter"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:75
+#, no-wrap
+msgid "You run out of time at the end of the 8th Round"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:81
+#, no-wrap
+msgid "Timed Events"
+msgstr "Besondere Ereignisse"
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:83
+#, no-wrap
+msgid "*1st Round:*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:84
+#, no-wrap
+msgid "Read \"Distant Threat\" section"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:86
+#, no-wrap
+msgid "*If entering the settlement on F3:*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:87
+#, no-wrap
+msgid "Read \"Reverent Allies\" section"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:89
+#, no-wrap
+msgid "*Before combat with the enemy Hero:*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:90
+#, no-wrap
+msgid "Read \"Bait and Switch\" section"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:92
+#, no-wrap
+msgid "*When you complete the Scenario:*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:93
+#, no-wrap
+msgid "Read \"The Chase Begins\" section"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:95
+#, no-wrap
+msgid "Additional rules"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:97
+#, no-wrap
+msgid "During this Castle campaign Scenario, the following rules apply:"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:98
+#, no-wrap
+msgid "The enemy army does not move"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:99
+#, no-wrap
+msgid "Your Hero's maximum Level is 4"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:100
+#, no-wrap
+msgid "The Glory of Erathia building is unavailable"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:101
+#, no-wrap
+msgid "The Settlement on F3 does not have neutral enemies"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:115
+#, no-wrap
+msgid "The story"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:117
+#, no-wrap
+msgid "*Distant Threat*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:119
+#, no-wrap
+msgid "Catherine Ironfist rubbed her tired, worn thumb across the image of her father, King Gryphonheart, in a locket. She wanted to remember the good, valiant parts of his life rather than his actions in unlife. Her gaze turned to her cracked skin and mangled thumbnail, and it reminded her of how hard she had fought to be where she was."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:123
+#, no-wrap
+msgid "The weight of Erathia rested on her shoulders. It had only been weeks since the siege and recapture of Steadwick, and resources, as well as manpower, were in short supply. Still, with time, the stony seat of the castle would be sufficient to further liberate the realm."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:127
+#, no-wrap
+msgid "One such problem was weighing on her mind. After replacing the locket in her hand with a missive, she re-read a particular entry about a rising necromancer named Vhidhax. Rumors were that the fiend had stolen precious artifacts that further enhanced his power over the dead. While rumors are usually best left to fishwives and children, this one aligned with information about an army growing in strength, and she dreaded the thought of the two problems colliding and crashing over her weary crown."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:132
+#, no-wrap
+msgid "Late that evening, Catherine was venting to Rion about the relative drudgery of rebuilding Steadwick. She'd just about fallen asleep in her chair when a heavy knock turned her attention to the room's large door that sported intricately carved shields from various long-gone baronies."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:135
+#, no-wrap
+msgid "The wooden portal flung open before she could spring up, revealing a wide-eyed and panicked guard. No words came from the man; whatever haunted him seemed absolute. Instead, he merely pointed with a trembling hand toward the window across the room."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:139
+#, no-wrap
+msgid "Catherine shot a look at Rion before the two darted toward the open air of the rectangular window. What they saw shocked them, too, and while Catherine's heart sank, she gripped Rion's shoulder with surprising strength. When he looked back at her with a slight wince, she only returned a stony look of resolve."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:143
+#, no-wrap
+msgid "Danger had come to Steadwick again. Atop a hill in the far distance, overlooking many of the defenseless farmsteads Catherine had in her charge, a predator swept its gaze like a wolf might hungrily eye sheep. A magnificently terrifying azure hue wafted from a Ghost Dragon's massive, extended wings like an ethereal heat haze."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:147
+#, no-wrap
+msgid "*Reverent Allies*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:149
+#, no-wrap
+msgid "While Catherine trusted her horse, having fought tooth and nail with the battle-hardened steed for as long as she could remember, it shuddered in hesitation as they approached the majestic, columned main building of the settlement. Catherine had also felt the almost unsettling holy power in the area when, suddenly, the sound of rushing wings caught her attention. Her gaze snapped upward to catch sight of something approaching."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:153
+#, no-wrap
+msgid "The early morning sun was bright, and the figure that swooped low was in front of it. The silhouette of wings was visible, and Catherine thought it to be a Gryphon at first. However, as it closed in on them, it became apparent it was the shape of a man with wings instead. It caught Catherine's horse off guard, and she had to catch the reins and wrench them hard to steady herself and calm the frightened animal before it could fling her from her seat."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:158
+#, no-wrap
+msgid "With lightning speed, the figure landed mere feet from them to reveal the stubbled, handsome face of a young man with golden, curled locs and impressively robust bronze armor sculpted to his muscular form. He was one of the famed Archangels to have stayed near Steadwick after Catherine's victory. While the forces behind her fell to their knees in reverence, she only nodded with stern resolve."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:162
+#, no-wrap
+msgid "With a deeper, and more reverberating voice than any man, the angel was first to speak. \"Queen Catherine. I expected you might come when I spied the rot taking form in the hills.\""
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:166
+#, no-wrap
+msgid "Catherine responded with a smile. It was good to see she still had allies; her forces would need bolstering to take on the undead. \"It's good to see you, my friend,\" she said. \"It seems Steadwick is threatened again, and I ride to root out the evil before it can seed. Would you join me at my side?\""
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:172
+#, no-wrap
+msgid "\"Of course, my queen!\" the angel barked. \"Combined, no evil can thwart our advance!\" As the final words left his lips and began to echo, he drew his weapon. The longsword ignited as it left its sheath, and its blazing glory had most of those kneeling averting their eyes. Immediately after, he took to the air and began circling the area again. Catherine smiled wide as she watched more angels appear, then looked back to her forces and extended an open palmed arm forward in a command to march."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:178
+#, no-wrap
+msgid "Add a \"Few\" Archangels to your army."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:180
+#, no-wrap
+msgid "*Bait And Switch*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:182
+#, no-wrap
+msgid "Catherine couldn't wait to drive her sword through the heart of the Ghost Dragon, then lop the head from the one commanding it. She pushed her powerful mount forward, charging toward the waiting, taunting foes. While the great number of shambling undead, mostly animated citizens from nearby townships, was impossible to ignore, they wouldn't stop her. With a thunderous crash, she slammed past the forward lines, knocking off limbs and cracking bones."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:187
+#, no-wrap
+msgid "Seconds later, she was halfway through the mass of bodies when the stench of rotten flesh and the true immensity of her enemy's numbers hit her. Dread Knights flanked the dragon she'd been racing towards. Worse still, a robed, decrepit-looking figure was watching from the rear of the enemy lines. Despite its wretched appearance, it had an immensely powerful presence to it. A stinging tingle shot up Catherine's spine as she felt, more than saw, its eyes return her gaze. More than she could take on alone, she swung her steed in a circle to reform with her mounted allies, then looked to the sky just as an Archangel came crashing down onto the dragon."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:194
+#, no-wrap
+msgid "Shockingly, instead of slamming into the beast, the angel flew through it like it was made of air. He hit the ground with a crunching thud before, suddenly, the dragon's image began to shift and shimmer, then disintegrate. The Dread Knights did the same, and replacing them were throngs of further undead that now threatened to encircle Catherine and her forward forces."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:198
+#, no-wrap
+msgid "Catherine's eyes shot toward what she believed was the necromancer. It stood motionless a moment longer before cackling laughter cut through the air, and its image wafted away into the night air just as the others had."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:201
+#, no-wrap
+msgid "It was a trap. The necromancer and his strongest forces were not there, and Catherine would have to fight her way out from under a crush of undead, wasting precious time and lives."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:203
+#, no-wrap
+msgid "Replace the Ghost Dragons and Dread Knights with :bronze: neutral Zombies and Skeletons."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:204
+#, no-wrap
+msgid "Play \"Cloak of the Undead King IV\" and \"Cloak of the Undead King VI\" onto the packs of Zombies and Skeletons, respectively."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:205
+#, no-wrap
+msgid "Remove the AI Might and Magic Deck from the game, the undead fight on their own."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:207
+#, no-wrap
+msgid "*The Chase Begins*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:209
+#, no-wrap
+msgid "Catherine huffed, sweat beading on her forehead as the last undead fell with wet thuds. Her forces were strong, and simple reanimations weren't the kind of threat to stop them. She just hoped… Her stomach churned as her gaze turned back to Steadwick."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:213
+#, no-wrap
+msgid "An orange glow, far too bright for torchlight, was coming from the castle. As she watched in horror, thick black smoke began to rise from the towers and parapets. Steadwick was burning."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:217
+#, no-wrap
+msgid "Rion quickly caught up to her, his horse panting as hard as he was. He began to speak but couldn't find the words as his mind raced. Instead, he placed a hand on his queen's shoulder."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:221
+#, no-wrap
+msgid "The necromancer had played his opening move and won."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:223
+#, no-wrap
+msgid "Just before Catherine turned to her regrouping forces, she spotted the spectral blue of the real Ghost Dragon in the distance. Its work destroying Steadwick's defenses had been finished."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:226
+#, no-wrap
+msgid "Archangels circled overhead, and Catherine threw her head to the sky, tears welling at the thought of losing what she had worked so hard to build. \"Find him!\" she roared, addressing whatever gods were listening as well as the angels above."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:229
+#, no-wrap
+msgid "\"Is that… wise?\" Rion asked softly."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:231
+#, no-wrap
+msgid "Catherine responded with fire in her eyes. \"What good is rebuilding a ruin when the fiend will just continue to play his tricks?\" she said. \"No. If we want to save Steadwick, we have to end him before he can further strengthen himself.\""
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:235
+#, no-wrap
+msgid "Remove Archangels from your army."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:236
+#, no-wrap
+msgid "Keep the rest of your forces and resources for the next Scenario."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_greek_gift.typ:237
+#, no-wrap
+msgid "Reset your Hero per the normal campaign rules."
+msgstr ""
