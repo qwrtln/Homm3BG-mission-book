@@ -164,11 +164,15 @@ elif [[ -n "$SCENARIO" ]]; then
   PDF="${SCENARIO}.pdf"
 fi
 
+printf 'Compiling...'
 # shellcheck disable=SC2086  # $ARGS holds several arguments
-if ! typst compile --root . --font-path assets/fonts --ignore-system-fonts "${INPUTS[@]}" $ARGS "$BOOK" "$PDF"; then
+if ! LOG=$(typst compile --root . --font-path assets/fonts --ignore-system-fonts "${INPUTS[@]}" $ARGS "$BOOK" "$PDF" 2>&1); then
+  printf 'failed\n%s\n' "$LOG"
   echo -e "\nFailed to build the document. See the error above."
   exit 1
 fi
+echo "done"
+[[ -n "$LOG" ]] && echo "$LOG"  # warnings
 
 if [[ -n "$SCENARIO" && "$OPTIMIZE" -eq 1 ]]; then
   tools/optimize.sh -f "$PDF" && mv "${PDF%.pdf}_optimized.pdf" "$PDF"
