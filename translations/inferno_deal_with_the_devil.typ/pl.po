@@ -420,7 +420,7 @@ msgstr "Twój Bohater Główny przemieszcza się tylko po Kafelkach mapy Inferno
 #: campaigns/inferno_deal_with_the_devil.typ:124
 #, no-wrap
 msgid "You cannot recruit a Secondary Hero."
-msgstr ""
+msgstr "Nie możesz rekrutować Bohatera Pomocniczego."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:125

@@ -28,7 +28,10 @@ concurrency:
 
 env:
   IMAGE: ghcr.io/${{ github.repository_owner }}/homm3bg-typst
-  PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+  # TEMPORARY: the pull request from typst-migration publishes too, because its other checks need the
+  # image. Before the merge, remove the line with head_ref here and in the manifest job.
+  PUBLISH: ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
+    || (github.head_ref == 'typst-migration' && github.event.pull_request.head.repo.full_name == github.repository) }}
 
 jobs:
   build:
@@ -107,7 +110,9 @@ jobs:
   # Runs only if both architectures passed.
   manifest:
     needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
+      || (github.head_ref == 'typst-migration' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     permissions:
       packages: write
