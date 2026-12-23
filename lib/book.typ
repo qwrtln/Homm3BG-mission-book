@@ -600,6 +600,10 @@
 //   #v(per-language(0pt, pl: -0.5em))
 #let per-language(usual, ..others) = others.named().at(language, default: usual)
 
+// The indent of a line that somebody says, in languages that write dialogue with dashes:
+//   #dialogue -- Find it! -- she roared.
+#let dialogue = h(10pt)
+
 // Sets the text of a Scenario closer together in some languages, so that a longer translation
 // takes as many pages as the English text. Goes near the top of the file; 80% means that all
 // spaces between paragraphs, list items and headings have 80% of their usual height:
@@ -713,6 +717,12 @@
       let ending = it.text.find(regex("(er|e)$"))
       it.text.trim(ending, at: end) + super(typographic: false, size: 8pt, baseline: -4.3pt, ending)
     }
+    body
+  } else { body }
+  // Polish and Czech: a word of one letter never ends a line, so the space behind it does not break.
+  let short-words = per-language(none, pl: "aiouwz", cs: "aikosuvz")
+  show: body => if short-words != none {
+    show regex("(?i)\\b[" + short-words + "] "): it => it.text.slice(0, -1) + sym.space.nobreak
     body
   } else { body }
   // French puts a space before these marks and inside its quotes.

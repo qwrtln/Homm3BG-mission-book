@@ -40,6 +40,8 @@
   - P × Near (IV--V) Map Tile, all of which must contain an Obelisk
   - 1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia
 
+  #per-language(none, cs: colbreak())
+
   == AI Enemy Setup
 
   *Enemy Deck:* 6 × Might Card, 4 × Magic Card, 4 × Skill Card

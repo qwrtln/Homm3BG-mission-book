@@ -93,6 +93,8 @@
     [+1/+1], [Perfect Conditions – All :unit_ranged-yellow: Units gain advantage.],
   )
 
+  #per-language(none, pl: v(-13pt))
+
   #v(-3.2pt)
 
   #next-column()

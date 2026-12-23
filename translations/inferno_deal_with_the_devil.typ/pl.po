@@ -618,7 +618,7 @@ msgstr "Szarżująca Armia Zamku \\ \\#2"
 #: campaigns/inferno_deal_with_the_devil.typ:220
 #, no-wrap
 msgid "\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" Griffins \\ \"Pack\" of Halberdiers"
-msgstr "„Grupa” Czempionów \\ „Grupa” Kapłanów \\ „Garstka” Krzyżowców \\ „Garstka” Gryfów \\ „Grupa” Halabardników"
+msgstr "„Grupa” Czempionów \\ „Grupa” Kapłanów \\ „Garstka” Krzyżowców \\ „Garstka” Gryfów \\ „Grupa”~Halabardników"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:222

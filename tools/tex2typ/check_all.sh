@@ -45,6 +45,9 @@ for l in en pl fr cs de ru; do one "$reference/book-$l-color.pdf" "$out/$([[ $l 
 one "$reference/drafts-en-color.pdf" "$out/drafts.pdf" "$out" & wait
 for f in main pl fr cs de ru drafts; do echo "-- $f"; grep -v 'words only\|{}$' "$out/$f.check" | cut -c1-200; done
 
+echo "== One-letter words at the end of a line"
+for l in pl cs; do python3 $here/short_words.py $l "$out/$l.pdf" "$out"/singles/*-$l.pdf; done
+
 echo "== Single Scenarios against LaTeX"
 ls "$out"/singles/*.pdf | xargs -P 6 -I{} bash -c 'python3 tools/tex2typ/compare.py "$1/$(basename "$2" .pdf)-color-feedback.pdf" "$2" > "$2.check" 2>&1' _ "$reference" {}
 grep -L '^same' "$out"/singles/*.check | while read -r f; do echo "-- $(basename "$f")"; grep -v '^DIFFERS' "$f" | cut -c1-200; done

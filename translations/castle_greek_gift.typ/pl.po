@@ -418,19 +418,19 @@ msgstr "Z błyskawiczną szybkością postać wylądowała tuż przed nimi, ukaz
 #: campaigns/castle_greek_gift.typ:162
 #, no-wrap
 msgid "With a deeper, and more reverberating voice than any man, the angel was first to speak. \"Queen Catherine. I expected you might come when I spied the rot taking form in the hills.\""
-msgstr "Głosem głębszym i bardziej donośnym niż u jakiegokolwiek mężczyzny, anioł jako pierwszy przemówił. \\ -- Królowo Katarzyno. Spodziewałem się, że przybędziesz, gdy dostrzegłem, jak zgnilizna na wzgórzach nabiera kształtów."
+msgstr "Głosem głębszym i bardziej donośnym niż u jakiegokolwiek mężczyzny, anioł jako pierwszy przemówił. \\ #dialogue -- Królowo Katarzyno. Spodziewałem się, że przybędziesz, gdy dostrzegłem, jak zgnilizna na wzgórzach nabiera kształtów."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:166
 #, no-wrap
 msgid "Catherine responded with a smile. It was good to see she still had allies; her forces would need bolstering to take on the undead. \"It's good to see you, my friend,\" she said. \"It seems Steadwick is threatened again, and I ride to root out the evil before it can seed. Would you join me at my side?\""
-msgstr "Katarzyna odpowiedziała uśmiechem. Dobrze było widzieć, że wciąż ma sojuszników; jej siły wymagały wzmocnienia, by stawić czoła nieumarłym. \\ -- Miło cię widzieć, przyjacielu -- powiedziała -- Wygląda na to, że Steadwick znów jest zagrożone, a ja ruszam, by wyplenić zło, zanim zdąży zapuścić korzenie. Czy dołączysz do mnie?"
+msgstr "Katarzyna odpowiedziała uśmiechem. Dobrze było widzieć, że wciąż ma sojuszników; jej siły wymagały wzmocnienia, by stawić czoła nieumarłym. \\ #dialogue -- Miło cię widzieć, przyjacielu -- powiedziała -- Wygląda na to, że Steadwick znów jest zagrożone, a ja ruszam, by wyplenić zło, zanim zdąży zapuścić korzenie. Czy dołączysz do mnie?"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:172
 #, no-wrap
 msgid "\"Of course, my queen!\" the angel barked. \"Combined, no evil can thwart our advance!\" As the final words left his lips and began to echo, he drew his weapon. The longsword ignited as it left its sheath, and its blazing glory had most of those kneeling averting their eyes. Immediately after, he took to the air and began circling the area again. Catherine smiled wide as she watched more angels appear, then looked back to her forces and extended an open palmed arm forward in a command to march."
-msgstr "-- Oczywiście, moja królowo! -- wykrzyknął anioł -- Razem żadne zło nas nie zatrzyma! \\ Gdy tylko ostatnie słowa opuściły jego usta i zaczęły rozbrzmiewać echem, dobył swoją broń. Ostrze długiego miecza zapłonęło, gdy tylko opuściło pochwę, a jego oślepiająca chwała sprawiła, że większość klęczących odwróciła wzrok. Zaraz potem wzbił się w powietrze i zaczął krążyć po okolicy. Katarzyna szeroko się uśmiechnęła, obserwując pojawiających się kolejnych aniołów, po czym spojrzała na swoje siły i wyciągnęła otwartą dłoń w geście rozkazu do marszu."
+msgstr "#dialogue -- Oczywiście, moja królowo! -- wykrzyknął anioł -- Razem żadne zło nas nie zatrzyma! \\ Gdy tylko ostatnie słowa opuściły jego usta i zaczęły rozbrzmiewać echem, dobył swoją broń. Ostrze długiego miecza zapłonęło, gdy tylko opuściło pochwę, a jego oślepiająca chwała sprawiła, że większość klęczących odwróciła wzrok. Zaraz potem wzbił się w powietrze i zaczął krążyć po okolicy. Katarzyna szeroko się uśmiechnęła, obserwując pojawiających się kolejnych aniołów, po czym spojrzała na swoje siły i wyciągnęła otwartą dłoń w geście rozkazu do marszu."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:178
@@ -532,19 +532,19 @@ msgstr "Zanim Katarzyna odwróciła się do swoich przegrupowujących się sił,
 #: campaigns/castle_greek_gift.typ:226
 #, no-wrap
 msgid "Archangels circled overhead, and Catherine threw her head to the sky, tears welling at the thought of losing what she had worked so hard to build. \"Find him!\" she roared, addressing whatever gods were listening as well as the angels above."
-msgstr "Katarzyna uniosła głowę ku niebu. Archanioły krążyły nad nią. Łzy zbierały się jej w oczach na myśl o utracie tego, nad czym tak ciężko pracowała. \\ -- Znajdźcie go! -- ryknęła, zwracając się do jakichkolwiek bogów, którzy mogli słyszeć, oraz do aniołów nad nią."
+msgstr "Katarzyna uniosła głowę ku niebu. Archanioły krążyły nad nią. Łzy zbierały się jej w oczach na myśl o utracie tego, nad czym tak ciężko pracowała. \\ #dialogue -- Znajdźcie go! -- ryknęła, zwracając się do jakichkolwiek bogów, którzy mogli słyszeć, oraz do aniołów nad nią."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:229
 #, no-wrap
 msgid "\"Is that… wise?\" Rion asked softly."
-msgstr "-- Czy to... rozsądne? -- spytał cicho Rion."
+msgstr "#dialogue -- Czy to... rozsądne? -- spytał cicho Rion."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:231
 #, no-wrap
 msgid "Catherine responded with fire in her eyes. \"What good is rebuilding a ruin when the fiend will just continue to play his tricks?\" she said. \"No. If we want to save Steadwick, we have to end him before he can further strengthen himself.\""
-msgstr "W oczach Katarzyny płonął ogień. \\ -- Na co zdać się może odbudowa, skoro ten nikczemnik będzie dalej knuł swoje intrygi? -- powiedziała -- Nie. Jeśli chcemy ocalić Steadwick, musimy go zniszczyć, zanim zdoła zebrać większe siły."
+msgstr "W oczach Katarzyny płonął ogień. \\ #dialogue -- Na co zdać się może odbudowa, skoro ten nikczemnik będzie dalej knuł swoje intrygi? -- powiedziała -- Nie. Jeśli chcemy ocalić Steadwick, musimy go zniszczyć, zanim zdoła zebrać większe siły."
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:235

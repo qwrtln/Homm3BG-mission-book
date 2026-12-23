@@ -16,6 +16,7 @@ PRINTED = {  # translation: what the page must say
     "mniej <3 oraz <abc> tu": "mniej <3 oraz <abc> tu",
     "pisz do ja@dom i @Ala": "pisz do ja@dom i @Ala",
     "Scenariusz #5 i #F6 i # sam": "Scenariusz #5 i #F6 i # sam",
+    "#dialogue -- Tak, prosze": "– Tak, prosze",
     "Znak #Haslo w tekscie": "Znak #Haslo w tekscie",
     "cudzy ` znak": "cudzy ` znak",
     "ukos // dalej /* i dalej": "ukos // dalej /* i dalej",

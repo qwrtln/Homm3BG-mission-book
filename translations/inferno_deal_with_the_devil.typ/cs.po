@@ -575,7 +575,7 @@ msgstr "Hrstka Jednorožců \\ Tlupa Pegasů \\ Tlupa Elfů \\ Tlupa Trpaslíků
 #: campaigns/inferno_deal_with_the_devil.typ:211
 #, no-wrap
 msgid "3~×~Might :might-yellow-12: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._"
-msgstr "3~×~Karta~Moci~:might-yellow-12: \\ 2~×~Karta~Dovednosti~:skill-yellow: \\ \\ _Armády používají společný Balíček. Zamíchejte po každém Souboji._"
+msgstr "3~×~Karta~Moci~:might-yellow-12: \\ 2~×~Karta Dovednosti~:skill-yellow: \\ \\ _Armády používají společný Balíček. Zamíchejte po každém Souboji._"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:212
@@ -635,7 +635,7 @@ msgstr "Hrstka Archandělů \\ Tlupa Jednorožců \\ Tlupa Šampionů \\ Tlupa F
 #: campaigns/inferno_deal_with_the_devil.typ:224
 #, no-wrap
 msgid "3~×~Might :might-yellow-12: Card \\ 3~×~Skill :skill-yellow: Card"
-msgstr "3~×~Karta~Moci :might-yellow-12: \\ 3~×~Karta~Dovednosti :skill-yellow:"
+msgstr "3~×~Karta~Moci :might-yellow-12: \\ 3~×~Karta Dovednosti~:skill-yellow:"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:225

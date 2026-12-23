@@ -17,6 +17,7 @@ package Locale::Po4a::Typst;
 use 5.16.0;
 use strict;
 use warnings;
+use Encode qw(encode);
 
 use parent qw(Locale::Po4a::TransTractor);
 use Locale::Po4a::Common qw(wrap_mod);
@@ -205,7 +206,7 @@ sub text {
     my ($safe, $problem) = $self->safe($translated, $string);
     if ($problem) {
         warn wrap_mod("po4a::typst", "%s:%d: the translation has %s, so the English text is used: %s",
-            $self->{typst}{file}, $line, $problem, $translated);
+            $self->{typst}{file}, $line, encode('UTF-8', $problem), encode('UTF-8', $translated));
         return $source;
     }
     $translated = $safe;
@@ -240,7 +241,7 @@ sub safe {
         if ($string =~ /\G#([a-zA-Z][\w-]*)/gc) {
             my ($name, $next) = ($1, substr($string, pos $string, 1));
             my $called = $next eq '(' || $next eq '[';
-            if (!$called && $name ne 'none' && $english !~ /#\Q$name\E(?![\w(\[-])/) { $out .= "\\#$name"; next }
+            if (!$called && $name !~ /^(?:none|dialogue)$/ && $english !~ /#\Q$name\E(?![\w(\[-])/) { $out .= "\\#$name"; next }
             return (undef, "the unknown command #$name") if $called && !$names{$name};
             $out .= "#$name";
             if ($next eq '(') {

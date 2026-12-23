@@ -47,6 +47,11 @@ You can use any other sign as you like: `$`, `@`, `<` or `#5` are printed as you
 Only `*`, `_`, `[` and `]` must come in pairs, or have a `\` before them.
 If something can't be printed, the book shows the English text there, and `tools/translate.sh` says why.
 
+In Polish and Czech, a line never ends in a one-letter word such as "z" or "v". The book sees to that, so you need no `~` for it.
+Only before a glyph, a link, bold or italic text does it need your help: write `z~:gold:` or `z~*Talii*`.
+
+If your language writes dialogue with dashes, put `#dialogue` before the first dash. It indents the line: `#dialogue -- Znajdźcie go! -- ryknęła.`
+
 Write quotation marks as `"..."`. The book turns them into those of your language.
 If your text needs more room than the English one, see [**Writing in Typst**](typst.md#when-a-translation-needs-another-layout).
 
