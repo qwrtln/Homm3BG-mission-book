@@ -39,6 +39,9 @@ or the deploy allow-list names it.
   `editBranch` (the edit-branch prompt). A module changes what shows by writing
   these, never by touching the DOM. `showWorkspace()` in `modules/workspace.ts`
   renders with `flushSync`, so a caller sees the final DOM when it returns.
+- `store.opening` is the slow or running open of a scenario, for its spinner.
+  `store.autoBuild` is "Build as you type": `modules/auto-build.ts` watches the
+  store and builds after a pause in the edits (`shared/auto-build.ts`).
 - `githubSaveState` in `modules/github-save-state.ts` is a proxy over the save
   fields of the store, kept for the GitHub modules. A change made inside a field
   (`map.set(...)`) does not notify subscribers; assign a new value.

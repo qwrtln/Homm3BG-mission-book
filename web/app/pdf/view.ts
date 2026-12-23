@@ -11,6 +11,7 @@ import { sourceLine, type TextRun } from "../../shared/page-match.ts";
 import {
   anchorScrollTop,
   drawOrder,
+  easeInOutCubic,
   type PdfAnchor,
   revealScrollTop,
   scrollAnchor,
@@ -29,6 +30,8 @@ export { renderPngPages } from "./pages.ts";
 
 /** How long a pane resize must settle before the pages redraw, in ms. */
 const RESIZE_SETTLE_MS = 150;
+/** How long the scroll to a change takes. */
+const SCROLL_MS = 300;
 
 /** The pane's two elements: the scrolling body, and the host the drawn pages go into. */
 interface PaneElements {
@@ -252,7 +255,7 @@ export function jumpToLine(line: number): void {
  * Shows a PDF in the pane. Each page it replaces stays on screen until the
  * new one is drawn, and the new ones open where the reader was: the same
  * page, the same spot on it, the same zoom. When something changed and none of
- * it is in view, they open at the nearest change instead.
+ * it is in view, they scroll to the nearest change and mark it on arrival.
  *
  * Resolves once the pages in view are drawn; the others follow. Never rejects: a PDF that cannot be
  * drawn leaves a message in the pane, and Download still offers its bytes.
@@ -312,16 +315,19 @@ export async function showPdf(
       if (shown === current) console.warn("The pages' text could not be read:", error);
     });
     const changes = before && text.then((read) => findChanges(current, before, read)).catch(() => null);
-    const { rest, onScreen } = await renderPages(changes);
+    const { rest, onScreen, scrolled } = await renderPages(changes);
     rest.catch((error) => showDrawFailure(ticket, error));
     const found = await changes;
     if (!onScreen || !found || shown !== current) return;
-    markChanges(requirePane().pages, drawnSizes, found.marks);
-    // Changed glyphs follow, as soon as their places are read.
-    found.placed?.then(
-      (marks) => shown === current && markChanges(requirePane().pages, drawnSizes, marks),
-      () => {},
-    );
+    scrolled.then(() => {
+      if (shown !== current) return;
+      markChanges(requirePane().pages, drawnSizes, found.marks);
+      // Changed glyphs follow, as soon as their places are read.
+      found.placed?.then(
+        (marks) => shown === current && markChanges(requirePane().pages, drawnSizes, marks),
+        () => {},
+      );
+    });
   } catch (error) {
     // A task that never became the shown document has nothing else to free it.
     if (task && shown?.task !== task) task.destroy();
@@ -372,17 +378,54 @@ function readerPlace(): { anchor: PdfAnchor; across: number } {
 }
 
 /**
+ * Scrolls the pane to `top`, easing in and out. Stops where it is when the
+ * reader takes over or a newer render starts; jumps for reduced motion.
+ */
+function scrollEased(body: HTMLElement, top: number, ticket: number): Promise<void> {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    body.scrollTop = top;
+    return Promise.resolve();
+  }
+  const from = body.scrollTop;
+  const by = Math.min(top, body.scrollHeight - body.clientHeight) - from;
+  const taken = new AbortController();
+  for (const type of ["wheel", "pointerdown", "touchstart", "keydown"]) {
+    body.addEventListener(type, () => taken.abort(), { signal: taken.signal, passive: true });
+  }
+  return new Promise((resolve) => {
+    let start: number | null = null;
+    const step = (now: number) => {
+      start ??= now;
+      const t = Math.min((now - start) / SCROLL_MS, 1);
+      if (!taken.signal.aborted && ticket === renderTicket) {
+        body.scrollTop = from + by * easeInOutCubic(t);
+        if (t < 1) {
+          requestAnimationFrame(step);
+          return;
+        }
+      }
+      taken.abort();
+      resolve();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+/**
  * Draws the shown document's pages at the current zoom into fresh canvases:
  * first the pages in view, which then go on screen at the reader's place, then
  * the others one by one. With changes to show and none in view, the reader's
- * place moves to the nearest one. Until its turn a page shows what it showed before,
+ * place scrolls to the nearest one. Until its turn a page shows what it showed before,
  * or a blank sheet. Dropped unfinished when a newer render starts.
  *
  * @param changes holds the pages back until it settles: the marks show together with them
- * @returns once the pages in view are on screen, or onScreen false when dropped; rest settles after the last page
+ * @returns once the pages in view are on screen, or onScreen false when dropped; scrolled settles when the
+ *   reader's place is the last, and rest after the last page
  */
-async function renderPages(changes?: Promise<Changes | null>): Promise<{ onScreen: boolean; rest: Promise<void> }> {
-  const dropped = { onScreen: false, rest: Promise.resolve() };
+async function renderPages(
+  changes?: Promise<Changes | null>,
+): Promise<{ onScreen: boolean; scrolled: Promise<void>; rest: Promise<void> }> {
+  const dropped = { onScreen: false, scrolled: Promise.resolve(), rest: Promise.resolve() };
   if (!shown) return dropped;
   const { doc, pageCount } = shown;
   const { body, pages: host } = requirePane();
@@ -464,16 +507,19 @@ async function renderPages(changes?: Promise<Changes | null>): Promise<{ onScree
   host.replaceChildren(container);
   drawnWidth = paneWidth;
   drawnSizes = sheets.map((sheet) => sheet.size);
-  body.scrollTop = moveTo ?? anchorScrollTop(pageBoxes(container), anchor);
+  body.scrollTop = anchorScrollTop(pageBoxes(container), anchor);
   body.scrollLeft = across * body.scrollWidth - body.clientWidth / 2;
 
+  const scrolled = moveTo === null ? Promise.resolve() : scrollEased(body, moveTo, ticket);
+
   const drawRest = async () => {
+    await scrolled; // drawing would make the scroll stutter
     for (const index of later) {
       if (!(await draw(sheets[index]))) return;
       standIns.get(index)?.replaceWith(sheets[index].canvas);
     }
   };
-  return { onScreen: true, rest: drawRest() };
+  return { onScreen: true, scrolled, rest: drawRest() };
 }
 
 /** Redraws the shown pages, if any, keeping the reader's place. */

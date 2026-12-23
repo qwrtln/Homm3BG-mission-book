@@ -7,6 +7,7 @@ import test from "node:test";
 import {
   anchorScrollTop,
   drawOrder,
+  easeInOutCubic,
   scrollAnchor,
   stackPages,
   ZOOM_STEPS,
@@ -82,4 +83,12 @@ test("the pages in view are drawn first, then the ones after, then the ones befo
 test("a hidden pane or a view past the end still draws one page first", () => {
   assert.deepEqual(drawOrder(PAGES, 0, 0), { order: [0, 1, 2], inView: 1 });
   assert.deepEqual(drawOrder(PAGES, 9000, 500), { order: [2, 0, 1], inView: 1 });
+});
+
+test("the eased scroll starts and ends slow, and is halfway at half time", () => {
+  assert.equal(easeInOutCubic(0), 0);
+  assert.equal(easeInOutCubic(0.5), 0.5);
+  assert.equal(easeInOutCubic(1), 1);
+  assert.ok(easeInOutCubic(0.1) < 0.01);
+  assert.ok(easeInOutCubic(0.9) > 0.99);
 });

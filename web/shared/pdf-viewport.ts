@@ -83,6 +83,11 @@ export function revealScrollTop(places: readonly PageBox[], scrollTop: number, v
   return nearest && Math.max(nearest.top - viewHeight / 3, 0);
 }
 
+/** Slow, fast, slow: how far along a move is at share `t` of its time, both 0 to 1. */
+export function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+}
+
 /**
  * The anchor for a scroll position. Above the first page (its margin) is the
  * first page's top; in a gap between pages it is the next page's top.

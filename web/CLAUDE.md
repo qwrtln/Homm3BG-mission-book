@@ -23,6 +23,11 @@ and the styling is Tailwind; see `web/app/CLAUDE.md`. All source is TypeScript.
   repository's copy and throws it away, to fill the caches.
 - The worker fetches the book's files from `../repo/` when the compiler asks
   for them. The editor text and the uploads shadow files of the same path.
+- Typst has no opacity for pictures, and the book's SVG stand-in is encoded
+  anew on every build. The worker makes faded PNGs itself, in memory, for what
+  the scenario fades (`shared/faded.ts`), maps them under `/cache/faded/` and
+  names them in the `faded` input. `picture()` in `lib/book.typ` uses those;
+  without the input it fades with the SVG, as every other build does.
 - A build compiles `main.typ` or `draft-scenarios/drafts.typ` with the
   `scenario` input, as `tools/build.sh -s` does (`planBuild()` in
   `shared/build-plan.ts`).
@@ -252,6 +257,8 @@ never shows a PDF never fetches it. The worker comes from
   longer than drawing a page. The PNG export has its own, so it does not hold up a build.
 - `renderPages()` in `pdf/view.ts` draws the pages in view first. The text
   for the change marks is read meanwhile, and marks and pages show together.
+  When no change is in view, it scrolls to the nearest one first
+  (`scrollEased()`), and the marks show on arrival.
   Never put other work between the compile and that moment: the reader waits for it.
 - Fonts, CMaps and WASM decoders are not shipped. Typst embeds its fonts, so
   the book's PDFs do not need them.

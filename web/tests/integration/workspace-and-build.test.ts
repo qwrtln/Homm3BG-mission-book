@@ -570,7 +570,11 @@ test("a rebuild briefly marks on the pages where the changed words landed", asyn
   await expect(marks).toHaveCount(0);
 
   await compileToText(page, rounds("14"));
-  // At the first frame that shows the new pages, the marks are there too.
+  // With the changed line in view there is nothing to scroll to, so at the
+  // first frame that shows the new pages, the marks are there too.
+  await page.locator("#pdf-body").evaluate((pane) => {
+    pane.scrollTop = pane.querySelectorAll<HTMLElement>("canvas.pdf-page")[1].offsetTop;
+  });
   await page.evaluate(() => {
     const old = document.querySelector("#pdf-body canvas.pdf-page");
     const look = () => {
