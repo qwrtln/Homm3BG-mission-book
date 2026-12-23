@@ -6,6 +6,7 @@ import { loadFonts, withAccessModel } from "@myriaddreamin/typst.ts/options.init
 import wasmUrl from "@myriaddreamin/typst-ts-web-compiler/pkg/typst_ts_web_compiler_bg.wasm?url";
 import { type Diagnostic, FONT_FILES } from "../../shared/build-plan.ts";
 import { encodePng, type Faded, fadedPictures } from "../../shared/faded.ts";
+import { addedFiles, COMMON_FILES, namedAssets } from "../../shared/prefetch.ts";
 
 /** What the page sends: first where the book is, then one job per build. */
 export type EngineRequest =
@@ -42,12 +43,64 @@ const files = new Map<string, Uint8Array | null>();
 // missing file for its whole life, so the page then needs a new worker.
 let stale = false;
 
+/** Where the repository serves a file. */
+function fileUrl(path: string): string {
+  return bookUrl + path.split("/").map(encodeURIComponent).join("/");
+}
+
+// Downloads under way, by path: one fetch per file, whoever asks.
+const fetching = new Map<string, Promise<void>>();
+
+/**
+ * Fetches files ahead of the compiler, all at once. A download that fails for
+ * now is left to read(), which tries again.
+ */
+function prefetch(paths: Iterable<string>): Promise<unknown> {
+  return Promise.all(
+    [...paths].map((path) => {
+      const key = `/${path}`;
+      if (files.has(key)) return undefined;
+      let pending = fetching.get(key);
+      if (!pending) {
+        pending = fetch(fileUrl(key))
+          .then(async (response) => {
+            if (response.ok) files.set(key, new Uint8Array(await response.arrayBuffer()));
+            else if (response.status === 404) files.set(key, null);
+          })
+          .catch(() => {})
+          .finally(() => fetching.delete(key));
+        fetching.set(key, pending);
+      }
+      return pending;
+    }),
+  );
+}
+
+/** A file's text, once fetched; empty when there is none. */
+function fetched(path: string): string {
+  return new TextDecoder().decode(files.get(`/${path}`) ?? undefined);
+}
+
+// What every build reads, fetched while the compiler loads.
+let common: Promise<unknown> = Promise.resolve();
+
+async function prefetchCommon(): Promise<void> {
+  await prefetch(COMMON_FILES);
+  await prefetch(["main.typ", "draft-scenarios/drafts.typ"].flatMap((book) => addedFiles(fetched(book))));
+}
+
+/** Fetches what one scenario names; `text` stands for the repository's copy. */
+async function prefetchScenario(path: string, text?: string): Promise<void> {
+  if (text === undefined) await prefetch([path]);
+  await prefetch(namedAssets(text ?? fetched(path)));
+}
+
 /** One repository file, or null. Synchronous, as the compiler asks; a worker may. */
 function read(path: string): Uint8Array | null {
   let bytes = files.get(path);
   if (bytes === undefined) {
     const request = new XMLHttpRequest();
-    request.open("GET", bookUrl + path.split("/").map(encodeURIComponent).join("/"), false);
+    request.open("GET", fileUrl(path), false);
     request.responseType = "arraybuffer";
     try {
       request.send();
@@ -62,6 +115,9 @@ function read(path: string): Uint8Array | null {
 }
 
 async function start(): Promise<TypstCompiler> {
+  // Asked for first: it is the largest download, and need not wait for the fonts.
+  const wasm = fetch(wasmUrl);
+  wasm.catch(() => {}); // getModule reports the failure
   const fonts = await Promise.all(
     FONT_FILES.map(async (name) => {
       const response = await fetch(`${bookUrl}/assets/fonts/${name}`);
@@ -71,7 +127,7 @@ async function start(): Promise<TypstCompiler> {
   );
   const compiler = createTypstCompiler();
   await compiler.init({
-    getModule: () => fetch(wasmUrl),
+    getModule: () => wasm,
     beforeBuild: [
       // No asset download: the book brings every font it names.
       loadFonts(fonts, { assets: false }),
@@ -153,9 +209,8 @@ async function compilePdf(
 }
 
 /** Answers one message. Never throws. */
-async function handle(data: EngineRequest): Promise<void> {
+async function handle(data: EngineRequest, ahead: Promise<unknown>): Promise<void> {
   if (data.type === "init") {
-    bookUrl = data.bookUrl;
     compiler = start();
     try {
       await compiler;
@@ -165,6 +220,9 @@ async function handle(data: EngineRequest): Promise<void> {
     }
     return;
   }
+  // The compiler waits for each file with the whole worker stopped, so the
+  // downloads under way must end first.
+  await ahead;
   if (data.type === "warm") {
     try {
       await compilePdf(data.main, data.inputs, []);
@@ -199,9 +257,21 @@ let queue = Promise.resolve();
 let newest: EngineRequest | null = null;
 worker.onmessage = ({ data }) => {
   newest = data;
+  // Downloads start on arrival, not on the message's turn: the compiler may
+  // still be loading, or busy.
+  let ahead: Promise<unknown> = Promise.resolve();
+  if (data.type === "init") {
+    bookUrl = data.bookUrl;
+    common = prefetchCommon();
+  } else {
+    const path = `${data.inputs.scenario}.typ`;
+    const content = data.type === "compile" ? data.files.find((file) => file.path === path)?.content : undefined;
+    const text = typeof content === "string" ? content : undefined;
+    ahead = Promise.all([common, prefetchScenario(path, text)]);
+  }
   queue = queue.then(() => {
     // A pick changed since, or a build came: the warm-up would only hold that up.
     if (data.type === "warm" && data !== newest) return;
-    return handle(data);
+    return handle(data, ahead);
   });
 };
