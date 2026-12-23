@@ -48,13 +48,3 @@ interface SaveTarget {
   isMember: boolean;
   commitSha?: string;
 }
-
-/**
- * A scenario's in-flight prefetch. Picking a second scenario aborts the
- * first through its controller.
- */
-interface ScenarioPrefetch {
-  path: string;
-  controller: AbortController;
-  promise: Promise<{ pdfBlob: Blob | null }> | null;
-}

@@ -85,7 +85,9 @@ or the deploy allow-list names it.
   `Panes.tsx` (the divider, `SPLIT_KEY`), `PdfView.tsx`, `ErrorPanel.tsx`, `StatusBar.tsx` and
   `SubmitDialog.tsx`. The status bar, the build's step, the error panel, the
   pane's content and its zoom render from the store; `modules/status.ts`,
-  `modules/build.ts` and `pdf/view.ts` write them. `pdf/` holds the pdf.js side:
+  `modules/build.ts` and `pdf/view.ts` write them. Code that
+  puts a scenario in the editor calls `dropBuild()` before it replaces
+  `chosenPath`, and `buildOpened()` as its last step. `pdf/` holds the pdf.js side:
   `pdfjs.ts` (lazy load), `pages.ts` (canvas drawing, change marks, PNG export),
   `page-text.ts` (a page's text runs, for the double-click jump)
   and `view.ts` (which document the pane shows, redraws, zoom). The pages are

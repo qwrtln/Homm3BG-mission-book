@@ -4,7 +4,7 @@
 
 import type { Page } from "@playwright/test";
 import { editorText, insertInEditor, setEditorText, undoInEditor } from "../helpers/editor.ts";
-import { EMPTY_PDF_TEXT, expect, type GithubRoute, OPEN_ROW, openCreate, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, expect, type GithubRoute, OPEN_ROW, openCreate, test } from "./fixtures.ts";
 
 const LOGIN = "octotester";
 const REPO_PATH = "/repos/qwrtln/Homm3BG-mission-book";
@@ -20,7 +20,7 @@ async function startClash(page: Page, name = "Nav Probe"): Promise<void> {
   await expect(page.locator("#workspace")).toBeVisible();
   // The workspace shows before the template's source arrives; typing earlier
   // is overwritten when it lands.
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 }
 
 async function typeInEditor(page: Page, text: string): Promise<void> {
@@ -182,7 +182,7 @@ test.describe("signed in", () => {
     await page.locator("#go").click();
     await expect(page.locator("#confirm-title")).toHaveText("Replace your draft?");
     await page.locator("#confirm-cancel").click();
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
     await expect(page.locator("#unsaved-note")).toBeVisible();
   });
 });
@@ -384,7 +384,7 @@ test("opening another scenario moves the open tag to its resume row", async ({ a
   await startClash(page, "First One");
   await page.locator("#back-to-welcome").click();
   await startClash(page, "Second One");
-  await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
   await page.locator("#back-to-welcome").click();
 
   await expect(page.locator(OPEN_ROW)).toHaveCount(1);
@@ -426,7 +426,7 @@ test.describe("resuming the branch just left", () => {
     await page.reload();
     await page.locator("#resume-list .combobox-item").first().click();
     await expect(page.locator("#workspace")).toBeVisible();
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
     await buildPdf(page);
 
     await page.locator("#back-to-welcome").click();

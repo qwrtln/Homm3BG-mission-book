@@ -1,6 +1,7 @@
 // The page's side of the compiler worker. One worker serves every build; Stop
 // ends it, and a fresh one starts for the next.
 
+import { isLatexDraft, planBuild } from "../../shared/build-plan.ts";
 import type { EngineReply, EngineRequest } from "../engine/typst-worker.ts";
 import { REPO } from "./config.ts";
 
@@ -20,6 +21,8 @@ interface Engine {
 
 let engine: Engine | null = null;
 let nextId = 0;
+/** The path the running worker was last warmed on. */
+let warmed: string | null = null;
 
 function startEngine(): Engine {
   // Vite bundles the worker from this exact expression; the tests stand in for it by its name.
@@ -28,7 +31,10 @@ function startEngine(): Engine {
   const fail = (message: string): Error => {
     const error = new Error(message);
     worker.terminate();
-    if (engine === started) engine = null; // let the next start try again
+    if (engine === started) {
+      engine = null; // let the next start try again
+      warmed = null;
+    }
     for (const waiting of started.pending.values()) waiting.reject(error);
     started.pending.clear();
     return error;
@@ -40,6 +46,9 @@ function startEngine(): Engine {
         resolve();
       } else if (data.type === "failed") {
         reject(fail(`The compiler did not start: ${data.message}`));
+      } else if (data.type === "spoiled") {
+        // A build already waiting gets its own answer, which says the same.
+        if (engine === started && !started.pending.size) restartEngine();
       } else {
         started.pending.get(data.id)?.resolve(data);
         started.pending.delete(data.id);
@@ -70,6 +79,18 @@ export function ensureEngine(): Promise<void> {
   return engine.ready;
 }
 
+/**
+ * Compiles the repository's copy of a scenario and throws the result away, so
+ * that its files are fetched and cached before it opens. Nothing answers, and
+ * a failure says nothing: the next build reports it.
+ */
+export function warmCompiler(path: string): void {
+  if (path === warmed || isLatexDraft(path)) return;
+  ensureEngine().catch(() => {}); // errors surface at the next Build
+  warmed = path;
+  engine?.worker.postMessage({ type: "warm", ...planBuild(path) } satisfies EngineRequest);
+}
+
 /** Compiles one job. Call after ensureEngine(). */
 export function compile(job: CompileJob): Promise<CompileResult> {
   const running = engine;
@@ -88,5 +109,6 @@ export function compile(job: CompileJob): Promise<CompileResult> {
 export function restartEngine(): void {
   engine?.worker.terminate();
   engine = null;
+  warmed = null;
   ensureEngine().catch(() => {}); // errors surface at the next Build, as on page load
 }

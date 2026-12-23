@@ -23,7 +23,7 @@
 import { devices, type Page } from "@playwright/test";
 import { editorBox } from "../helpers/editor.ts";
 import { seedLocalRecord } from "../helpers/local-store.ts";
-import { chooseFromMenu, expect, type GithubRoute, OPEN_ROW, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, chooseFromMenu, expect, type GithubRoute, OPEN_ROW, test } from "./fixtures.ts";
 
 test.use({ ...devices["Pixel 7"] });
 
@@ -62,7 +62,7 @@ async function openLongScenario(
   await page.locator("#scenario-name").fill(name);
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 }
 
 test("the welcome screen has no horizontal page scroll", async ({ app }) => {

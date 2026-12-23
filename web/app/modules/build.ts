@@ -8,11 +8,10 @@ import {
   planBuild,
 } from "../../shared/build-plan.ts";
 import { errorMessage, errorTrace } from "../../shared/errors.ts";
-import { changedRects, type PageRect } from "../../shared/page-diff.ts";
 import { pageArchiveName, pageImageName } from "../../shared/page-images.ts";
 import type { TextRun } from "../../shared/page-match.ts";
 import { uploadsSignature } from "../../shared/unsaved.ts";
-import { documentText } from "../pdf/page-text.ts";
+import { warmPdfJs } from "../pdf/pdfjs.ts";
 import {
   clearErrorLine,
   clearPdf,
@@ -52,24 +51,6 @@ let exporting = false;
 const textByScenario = new Map<string, TextRun[][]>();
 
 /**
- * Where on the new PDF's pages the words changed since the scenario's last
- * build. Empty when there is nothing to compare against or to read: the marks
- * are a courtesy, never a failure.
- */
-async function changeMarks(path: string, pdf: Blob): Promise<Map<number, PageRect[]>> {
-  const before = textByScenario.get(path);
-  try {
-    const after = await documentText(pdf);
-    textByScenario.set(path, after);
-    return before ? changedRects(before, after) : new Map();
-  } catch (error) {
-    console.warn("The pages' text could not be read:", error);
-    textByScenario.delete(path);
-    return new Map();
-  }
-}
-
-/**
  * Reports a build step twice: short on the PDF pane, where the reader looks,
  * and in full in the status bar.
  *
@@ -81,62 +62,153 @@ function reportPhase(short: string, full: string = short): void {
   setStatus(full, { spinning: true });
 }
 
-// The running build's controller; null when no build runs.
-let buildController: AbortController | null = null;
+/** How long a quiet build runs before the page shows it, in ms. */
+const QUIET_MS = 300;
+
+export interface BuildOptions {
+  /** Shows no progress and keeps the last error up, unless the build takes long: for builds nobody pressed. */
+  quiet?: boolean;
+}
+
+/** What one build is made from. */
+interface BuildInputs {
+  path: string;
+  text: string;
+  uploads: string;
+}
+
+// The running build; null when none runs. A dropped one ends without a trace.
+let running: { controller: AbortController; dropped: boolean } | null = null;
+// The build to run after it. At most one: it reads the editor when it starts.
+let next: BuildOptions | null = null;
+// What the last build that started was made from, whatever came of it.
+let lastInputs: BuildInputs | null = null;
+
+/** What a build started now would be made from; null with no scenario open. */
+function currentInputs(): BuildInputs | null {
+  const { chosenPath, uploadedFiles } = store.getState();
+  if (!chosenPath) return null;
+  return { path: chosenPath, text: requireEditor().getText(), uploads: uploadsSignature(uploadedFiles) };
+}
+
+/** Whether the scenario differs from what the last build, good, failed or stopped, was made from. */
+export function needsBuild(): boolean {
+  const now = currentInputs();
+  if (!now || isLatexDraft(now.path)) return false;
+  return now.path !== lastInputs?.path || now.text !== lastInputs.text || now.uploads !== lastInputs.uploads;
+}
 
 /**
  * Stops the running build, if any. The build ends at once with the PDF pane
  * as it was before Build was pressed.
  */
 export function stopBuild(): void {
-  buildController?.abort();
+  next = null;
+  running?.controller.abort();
+  if (!running?.dropped) return;
+  // Only a build waiting for a dropped one to end is on the page: nothing of its own runs yet.
+  if (!store.getState().lastPdf) clearPdf();
+  setStatus("Build stopped.");
+  setBuilding(false);
 }
 
-/** Compiles whatever is in the editor, with the uploads. stopBuild() ends it early. */
-export async function runBuild(): Promise<void> {
+/**
+ * Forgets the running build, if any: it writes nothing more to the page. Call
+ * it before another scenario takes the editor. The compiler finishes the job
+ * it has, which is faster than starting a new one.
+ */
+export function dropBuild(): void {
+  next = null;
+  if (!running) return;
+  running.dropped = true;
+  if (store.getState().building) setBuilding(false);
+}
+
+/**
+ * Compiles whatever is in the editor, with the uploads. stopBuild() ends it
+ * early. While a build runs, this one waits for its end; pressing Build again
+ * during a build that shows does nothing.
+ */
+export async function runBuild({ quiet = false }: BuildOptions = {}): Promise<void> {
   const { building, chosenPath } = store.getState();
-  if (building || !chosenPath) return;
+  if (!chosenPath) return;
   if (isLatexDraft(chosenPath)) {
-    setStatus(LATEX_DRAFT_NOTICE);
+    if (!quiet) setStatus(LATEX_DRAFT_NOTICE);
     return;
   }
-  const editor = requireEditor();
+  if (running) {
+    if (building && !quiet && !running.dropped) return;
+    next = { quiet: quiet && (next?.quiet ?? true) };
+    if (!quiet && !building) showProgress();
+    return;
+  }
+  next = { quiet };
+  while (next) {
+    const options: BuildOptions = next;
+    next = null;
+    await buildOnce(options);
+  }
+}
+
+/** Shows that a build runs. The last PDF stays readable meanwhile; with none, the pane says why it waits. */
+function showProgress(): void {
+  if (!store.getState().building) setBuilding(true);
+  const phase = engineReady() ? "Compiling…" : "Waiting for the compiler…";
+  if (!store.getState().lastPdf) showPdfLoading(phase);
+  reportPhase(phase, engineReady() ? phase : "Downloading the compiler (first time only)…");
+}
+
+/** One build, from the editor's text to the pages on screen. */
+async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
+  const inputs = currentInputs();
+  if (!inputs) return;
+  const { path: chosenPath, text: source } = inputs;
+  // The time the status bar gives is the one the reader waits: from here to the new pages.
+  const started = performance.now();
+  warmPdfJs().catch(() => {}); // the PDF pane reports a failure when it opens the PDF
+  // One snapshot of text and uploads: an upload changed mid-build must not
+  // reach this compile, or the PDF would not match the proof it records.
+  const uploads = new Map(store.getState().uploadedFiles);
   const controller = new AbortController();
   const { signal } = controller;
-  buildController = controller;
-  setBuilding(true);
-  store.setState({ buildError: null });
-  clearErrorLine();
-  // The last PDF stays readable while this builds; with none, the pane says why it waits.
-  const firstPhase = engineReady() ? "Compiling…" : "Waiting for the compiler…";
-  if (!store.getState().lastPdf) showPdfLoading(firstPhase);
-  setBuildPhase(firstPhase);
+  lastInputs = inputs;
+  const build = { controller, dropped: false };
+  running = build;
+  const quietTimer = quiet ? setTimeout(() => build.dropped || showProgress(), QUIET_MS) : undefined;
+  if (!quiet) {
+    store.setState({ buildError: null });
+    clearErrorLine();
+    showProgress();
+  }
   try {
-    if (!engineReady()) setStatus("Downloading the compiler (first time only)…", { spinning: true });
     // A stop here leaves the compiler warming: page load started it, not this build.
     await untilAborted(ensureEngine(), signal);
 
-    reportPhase("Compiling…");
-    // One snapshot of text and uploads: an upload changed mid-build must not
-    // reach this compile, or the PDF would not match the proof it records.
-    const source = editor.getText();
-    const uploads = new Map(store.getState().uploadedFiles);
+    if (build.dropped) return;
+    if (store.getState().building) showProgress();
     const files: CompileJob["files"] = [...uploads]
       .filter(([path]) => path !== chosenPath)
       .map(([path, content]) => ({ path, content }));
     files.push({ path: chosenPath, content: source });
 
-    const started = performance.now();
     // Only the worker can end a compile, so a stop from here on ends it.
     signal.addEventListener("abort", restartEngine, { once: true });
     const result = await untilAborted(compile({ ...planBuild(chosenPath), files }), signal);
     signal.removeEventListener("abort", restartEngine);
-    const seconds = Number(((performance.now() - started) / 1000).toFixed(1));
+
+    if (build.dropped) return;
 
     if (result.pdf) {
+      store.setState({ buildError: null });
+      clearErrorLine();
       const pdf = new Blob([result.pdf as Uint8Array<ArrayBuffer>], { type: "application/pdf" });
-      const changes = await untilAborted(changeMarks(chosenPath, pdf), signal);
-      await showPdf(pdf, source, { changes, uploads: uploadsSignature(uploads) });
+      await showPdf(pdf, source, {
+        uploads: inputs.uploads,
+        before: textByScenario.get(chosenPath),
+        onText: (text) => textByScenario.set(chosenPath, text),
+      });
+      if (build.dropped) return;
+      const seconds = Number(((performance.now() - started) / 1000).toFixed(1));
       setStatus(builtStatus(store.getState().pdfPageCount, seconds), { tone: "ok" });
     } else {
       // A last good PDF stays on screen, and downloadable, above the error.
@@ -152,6 +224,7 @@ export async function runBuild(): Promise<void> {
       setStatus("Build failed.", { tone: "bad" });
     }
   } catch (error) {
+    if (build.dropped) return;
     if (signal.aborted) {
       // A stop is not a failure: the pane goes back to what it showed before.
       if (!store.getState().lastPdf) clearPdf();
@@ -162,8 +235,10 @@ export async function runBuild(): Promise<void> {
     showError({ firstError: `Unexpected error: ${errorMessage(error)}`, log: errorTrace(error) });
     setStatus("Build failed.", { tone: "bad" });
   } finally {
-    buildController = null;
-    setBuilding(false);
+    clearTimeout(quietTimer);
+    running = null;
+    // A dropped build has left the page already; what shows is the next one's.
+    if (!build.dropped && store.getState().building) setBuilding(false);
   }
 }
 
@@ -194,14 +269,12 @@ function saveBlob(blob: Blob, name: string): void {
  *
  * @param blob captured up front, so a later build cannot change what this run exports
  * @param stem the download's base name, without extension
- * @param dropLastPage whether to exclude the shown PDF's last page
  */
-async function exportPng(blob: Blob, stem: string, dropLastPage: boolean): Promise<void> {
+async function exportPng(blob: Blob, stem: string): Promise<void> {
   exporting = true;
   store.setState({ downloadDisabled: true });
   try {
     const pages = await renderPngPages(blob, {
-      dropLastPage,
       onPage: (page, total) => setStatus(`Rendering page ${page} of ${total}…`, { spinning: true }),
     });
     let name: string;
@@ -252,8 +325,8 @@ export function downloadPdf(): void {
 
 /** Download > PNG: saves the shown PDF's pages as PNG. */
 export function downloadPng(): void {
-  const { lastPdf, pdfPath, chosenPath, pdfDropsLastPage } = store.getState();
+  const { lastPdf, pdfPath, chosenPath } = store.getState();
   const path = pdfPath ?? chosenPath;
   if (exporting || !lastPdf || !path) return;
-  exportPng(lastPdf, basenameNoExt(path), pdfDropsLastPage);
+  exportPng(lastPdf, basenameNoExt(path));
 }

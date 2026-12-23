@@ -14,7 +14,7 @@ import { UPSTREAM_OWNER, UPSTREAM_REPO } from "../../shared/github-contrib.ts";
 import { editorBox, editorText } from "../helpers/editor.ts";
 import { breakIndexedDb, crashAndRelaunch } from "../helpers/fresh-context.ts";
 import { seedLocalRecord } from "../helpers/local-store.ts";
-import { expect, type GithubRoute, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, expect, type GithubRoute, test } from "./fixtures.ts";
 
 const LOGIN = "octotester";
 const RELAY = "https://mission-book-oauth-relay.pages.dev/**";
@@ -59,7 +59,7 @@ async function openBlankClash(page: Page, name: string): Promise<void> {
   await page.locator("#scenario-name").fill(name);
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 }
 
 /**

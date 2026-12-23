@@ -5,7 +5,8 @@
 
 import { type ContentItem, glyphRuns, markedBoxes } from "../../shared/glyph-runs.ts";
 import type { TextRun } from "../../shared/page-match.ts";
-import { loadPdfJs, openDocument, type PdfDocument } from "./pdfjs.ts";
+import { PANE_INTENT } from "./pages.ts";
+import { loadPdfJs, type PdfDocument } from "./pdfjs.ts";
 
 interface StructNode {
   role?: string;
@@ -27,25 +28,23 @@ function glyphNames(node: StructNode | null, names = new Map<string, string>(), 
  * Reads one page's text runs.
  *
  * @param number 1-based page
+ * @param options places false leaves the glyphs unplaced: finding them takes longer than all the rest
  */
-export async function pageText(doc: PdfDocument, number: number): Promise<TextRun[]> {
+export async function pageText(
+  doc: PdfDocument,
+  number: number,
+  { places = true }: { places?: boolean } = {},
+): Promise<TextRun[]> {
   const page = await doc.getPage(number);
   const viewport = page.getViewport({ scale: 1 });
-  const glyphs = glyphNames((await page.getStructTree()) as StructNode | null);
-  const content = await page.getTextContent({ includeMarkedContent: true });
-  const boxes = glyphs.size ? markedBoxes(await page.getOperatorList(), (await loadPdfJs()).OPS) : new Map();
+  const [tree, content] = await Promise.all([
+    page.getStructTree(),
+    page.getTextContent({ includeMarkedContent: true }),
+  ]);
+  const glyphs = glyphNames(tree as StructNode | null);
+  const boxes =
+    places && glyphs.size
+      ? markedBoxes(await page.getOperatorList({ intent: PANE_INTENT }), (await loadPdfJs()).OPS)
+      : null;
   return glyphRuns(content.items as ContentItem[], glyphs, boxes, (x, y) => viewport.convertToViewportPoint(x, y));
-}
-
-/** Every page's text runs of a PDF, through a loading task of its own. */
-export async function documentText(blob: Blob): Promise<TextRun[][]> {
-  const { task, ready } = await openDocument(blob, { pictures: false });
-  try {
-    const doc = await ready;
-    const pages: TextRun[][] = [];
-    for (let number = 1; number <= doc.numPages; number += 1) pages.push(await pageText(doc, number));
-    return pages;
-  } finally {
-    task.destroy();
-  }
 }

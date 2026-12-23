@@ -1,5 +1,5 @@
 import type { EntryState, WelcomeEntry } from "../../../shared/local-drafts.ts";
-import { deleteResumeEntry, resumeEntry } from "../../github/resume.ts";
+import { deleteResumeEntry, entryKey, resumeEntry } from "../../github/resume.ts";
 import { entryLabel, entryParts, timeAgo } from "../../modules/draft-labels.ts";
 import { useAppStore } from "../../store.ts";
 import { DeviceDesktopIcon, DeviceMobileIcon, MarkGithubIcon } from "../header/icons.tsx";
@@ -41,13 +41,17 @@ function ResumeRow({ entry }: { entry: WelcomeEntry }) {
   const attention = ATTENTION_LABELS[entry.state];
   // The scenario left open behind the welcome screen: its row is the way back, with its PDF kept.
   const open = useAppStore((s) => s.parked && s.chosenPath === path);
+  // Past 300 ms: this row says it is opening, or it is one of the others that wait.
+  const busy = useAppStore((s) => s.opening?.slow === true && s.opening.key === entryKey(entry));
+  const waiting = useAppStore((s) => s.opening?.slow === true && s.opening.key !== entryKey(entry));
 
   return (
-    <div className="resume-row" data-open={open || undefined}>
+    <div className="resume-row" data-open={open || undefined} aria-busy={busy || undefined}>
       <button
         type="button"
         className="combobox-item text-body focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
         title={remote ? `Branch ${remote.branch}` : undefined}
+        aria-disabled={waiting || undefined}
         onClick={() => void resumeEntry(entry)}
       >
         <span className="resume-name text-body">
@@ -60,23 +64,32 @@ function ResumeRow({ entry }: { entry: WelcomeEntry }) {
           )}
         </span>
         <span className="resume-meta text-small">
-          {remote ? (
-            <span className="resume-where on-github">
-              <MarkGithubIcon />
-              On GitHub
+          {busy ? (
+            <span className="resume-where">
+              <span className="spinner" aria-hidden="true" />
+              Opening…
             </span>
           ) : (
-            <span className="resume-where">
-              {onTouchDevice() ? (
-                <DeviceMobileIcon className="device-mobile" />
+            <>
+              {remote ? (
+                <span className="resume-where on-github">
+                  <MarkGithubIcon />
+                  On GitHub
+                </span>
               ) : (
-                <DeviceDesktopIcon className="device-desktop" />
+                <span className="resume-where">
+                  {onTouchDevice() ? (
+                    <DeviceMobileIcon className="device-mobile" />
+                  ) : (
+                    <DeviceDesktopIcon className="device-desktop" />
+                  )}
+                  Local draft
+                </span>
               )}
-              Local draft
-            </span>
+              {kind && ` · ${kind}`}
+              {ago && ` · last edit ${ago}`}
+            </>
           )}
-          {kind && ` · ${kind}`}
-          {ago && ` · last edit ${ago}`}
         </span>
         {open && <span className="resume-state open text-small">Currently editing</span>}
         {attention && <span className="resume-state attention text-small">{attention}</span>}
@@ -86,6 +99,7 @@ function ResumeRow({ entry }: { entry: WelcomeEntry }) {
         className="resume-delete"
         aria-label={`Delete ${label}`}
         title="Delete this work in progress"
+        aria-disabled={busy || waiting || undefined}
         onClick={() => void deleteResumeEntry(entry)}
       >
         <TrashIcon />
@@ -96,25 +110,28 @@ function ResumeRow({ entry }: { entry: WelcomeEntry }) {
 
 /** "Resume your work": the contributor's unfinished scenarios, on GitHub and in this browser, from the store. */
 export function ResumeDrafts() {
-  const { visible, searching, entries } = useAppStore((s) => s.resume);
-  // A branch names its row; two branches can share a path. A row with no
-  // branch is the only one for its path.
-  const rows = entries.map((entry) => (
-    <ResumeRow key={entry.remote ? `branch:${entry.remote.branch}` : `path:${entry.path}`} entry={entry} />
-  ));
+  const { visible, searching, entries, error } = useAppStore((s) => s.resume);
+  const waiting = useAppStore((s) => s.opening?.slow === true);
+  const rows = entries.map((entry) => <ResumeRow key={entryKey(entry)} entry={entry} />);
 
   return (
-    <div className="resume-drafts" id="resume-drafts" hidden={!visible}>
-      <h2 className="text-title">Resume your work</h2>
-      <p className="hint text-small" id="resume-loading" hidden={!searching}>
-        <span className="spinner" /> Looking for work to resume…
-      </p>
-      <p className="hint text-small" id="resume-hint" hidden={searching}>
-        Your unfinished scenarios, on GitHub and in this browser.
-      </p>
-      <div className="combobox-list resume-list" id="resume-list">
-        {rows}
+    <>
+      <div className="resume-drafts" id="resume-drafts" hidden={!visible}>
+        <h2 className="text-title">Resume your work</h2>
+        <p className="hint text-small" id="resume-loading" hidden={!searching}>
+          <span className="spinner" /> Looking for work to resume…
+        </p>
+        <p className="hint text-small" id="resume-hint" hidden={searching}>
+          Your unfinished scenarios, on GitHub and in this browser.
+        </p>
+        <div className="combobox-list resume-list" id="resume-list" data-waiting={waiting || undefined}>
+          {rows}
+        </div>
       </div>
-    </div>
+      {/* Outside the block: a revoked sign-in hides the list, and the message must stay. */}
+      <p className="bad mt-2 mb-0 text-small" id="resume-error" role="alert" hidden={error === null}>
+        {error}
+      </p>
+    </>
   );
 }

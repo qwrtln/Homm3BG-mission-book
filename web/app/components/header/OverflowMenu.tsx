@@ -2,6 +2,7 @@ import { getSignInMethod } from "../../../shared/github-auth.ts";
 import { discardLocalChanges } from "../../github/discard.ts";
 import { openPullRequest } from "../../github/save.ts";
 import { handleSignOut, handleSignOutAndRevoke } from "../../github/session.ts";
+import { toggleAutoBuild } from "../../modules/auto-build.ts";
 import { toggleTheme } from "../../modules/theme.ts";
 import { openUploadDialog } from "../../modules/uploads.ts";
 import { openDialog, useAppStore } from "../../store.ts";
@@ -18,13 +19,15 @@ import {
   MoonIcon,
   QuestionIcon,
   SignOutIcon,
+  SyncIcon,
   UndoIcon,
 } from "./icons.tsx";
 import { PHONE_ONLY } from "./narrow.ts";
 
-/** The header's "More actions" menu: at phone width Upload images while a workspace is up and Open PR once saved, the theme toggle, Help, About, Send feedback, and Sign out once signed in (plus revoke, under a pasted token). */
+/** The header's "More actions" menu: at phone width Upload images while a workspace is up and Open PR once saved, the theme toggle, Build as you type, Help, About, Send feedback, and Sign out once signed in (plus revoke, under a pasted token). */
 export function OverflowMenu() {
   const dark = useAppStore((s) => s.theme === "dark");
+  const autoBuild = useAppStore((s) => s.autoBuild);
   const signedIn = useAppStore((s) => s.signedIn);
   const actionsVisible = useAppStore((s) => s.actionsVisible);
   const canOpenPr = useAppStore((s) => s.signedIn && s.scenarioHeaderVisible && s.openPrVisible);
@@ -67,6 +70,11 @@ export function OverflowMenu() {
         <MenuItem id="theme-toggle" role="menuitemcheckbox" aria-checked={dark} onClick={toggleTheme}>
           <MoonIcon />
           Dark mode
+          <CheckIcon className="menu-check invisible ml-auto group-aria-checked:visible" />
+        </MenuItem>
+        <MenuItem id="auto-build-toggle" role="menuitemcheckbox" aria-checked={autoBuild} onClick={toggleAutoBuild}>
+          <SyncIcon />
+          Build as you type
           <CheckIcon className="menu-check invisible ml-auto group-aria-checked:visible" />
         </MenuItem>
         <MenuItem id="help-open" onClick={() => openDialog("help")}>

@@ -11,7 +11,7 @@ import type { Page } from "@playwright/test";
 import { slugify, UPSTREAM_OWNER, UPSTREAM_REPO } from "../../shared/github-contrib.ts";
 import { editorBox, editorText } from "../helpers/editor.ts";
 import { blobSha } from "../helpers/local-store.ts";
-import { chooseFromMenu, expect, type GithubRoute, openScenarioList, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, chooseFromMenu, expect, type GithubRoute, openScenarioList, test } from "./fixtures.ts";
 
 // The localStorage key github-auth.ts persists the token in. It is a private
 // constant there, so it is repeated here rather than imported; if it changes,
@@ -304,7 +304,7 @@ test.describe("saving a scenario", () => {
     await page.locator("#scenario-name").fill(NAME);
     await page.locator("#go").click();
     await expect(page.locator("#workspace")).toBeVisible();
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
   }
 
   test("pushes one commit to this user's own branch, and offers the PR after", async ({ app }) => {
@@ -485,7 +485,7 @@ test.describe("saving a resumed draft", () => {
     await signInAs(page);
     await page.locator("#resume-list .combobox-item").first().click();
     await expect(page.locator("#workspace")).toBeVisible();
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 
     await expect(page.locator("#scenario-category")).toHaveValue("clash");
     await expect(page.locator("#scenario-category")).toBeDisabled();
@@ -496,7 +496,7 @@ test.describe("saving a resumed draft", () => {
     await signInAs(page);
     await page.locator("#resume-list .combobox-item").first().click();
     await expect(page.locator("#workspace")).toBeVisible();
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 
     // A resumed draft with no edits has nothing to push; make one so this
     // save actually goes out.
@@ -564,7 +564,7 @@ test.describe("saving a resumed draft after removing an upload", () => {
     const { page } = app;
     await signInAs(page);
     await page.locator("#resume-list .combobox-item").first().click();
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 
     await page.locator("#upload-open").click();
     const layouts = page.locator("#upload-maps-names .upload-map");
@@ -628,7 +628,7 @@ test.describe("discarding local changes", () => {
     await signInAs(page);
     await page.locator("#resume-list .combobox-item").first().click();
     await expect(page.locator("#workspace")).toBeVisible();
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
     await page.locator("#header-menu-toggle").click();
     await expect(page.locator("#discard-local")).toHaveCount(0);
     await page.keyboard.press("Escape");

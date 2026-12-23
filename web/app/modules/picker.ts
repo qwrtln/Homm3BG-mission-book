@@ -3,11 +3,10 @@
 // the store fields this writes; this module holds the behavior they and the
 // GitHub modules (github/*.ts) call into.
 
-import { errorMessage } from "../../shared/errors.ts";
 import { categoryOfPath } from "../../shared/scenario-name.ts";
 import { store } from "../store.ts";
-import { publishedPdfUrl, TEMPLATES } from "./config.ts";
-import { basenameNoExt } from "./dom.ts";
+import { TEMPLATES } from "./config.ts";
+import { warmCompiler } from "./engine.ts";
 import { showPicker } from "./wizard.ts";
 
 /**
@@ -61,7 +60,7 @@ export function settleModes(isMember: boolean): void {
 }
 
 /**
- * Marks a pick without fetching the source yet, and starts its prefetch.
+ * Marks a pick without fetching the source yet, and warms the compiler on it.
  *
  * @param path the entry's repository path
  * @param title what the picked row says
@@ -75,8 +74,8 @@ export function selectPending(path: string, title: string, category: string | nu
     pickerError: null,
     createOpen: true,
   });
-  // A template has no pictures and no published branch to fetch.
-  if (!isTemplatePath(path)) startScenarioPrefetch(path);
+  // A template has no pictures to fetch.
+  if (!isTemplatePath(path)) warmCompiler(path);
 }
 
 /**
@@ -101,34 +100,4 @@ export function chooseCategory(category: string): void {
     return;
   }
   store.setState({ chosenCategory: category });
-}
-
-// commitEntry awaits this same promise rather than fetching again. Picking a
-// second scenario aborts the first's request (one AbortController per
-// prefetch).
-export function startScenarioPrefetch(path: string): void {
-  const running = store.getState().scenarioPrefetch;
-  if (running) {
-    if (running.path === path) return; // already running (or done) for this exact pick
-    running.controller.abort();
-  }
-  const controller = new AbortController();
-  store.setState({ scenarioPrefetch: { path, controller, promise: prefetchScenario(path, controller.signal) } });
-}
-
-/** Downloads one scenario's published PDF, if there is one. Never throws. */
-export async function prefetchScenario(path: string, signal: AbortSignal): Promise<{ pdfBlob: Blob | null }> {
-  try {
-    const response = await fetch(publishedPdfUrl(basenameNoExt(path)), { signal });
-    if (!response.ok) return { pdfBlob: null };
-    // GitHub's raw CDN serves this as octet-stream. pdf.js reads the bytes
-    // either way; the tag is for Download, so the saved file opens as a PDF.
-    const raw = await response.blob();
-    return { pdfBlob: raw.type === "application/pdf" ? raw : raw.slice(0, raw.size, "application/pdf") };
-  } catch (error) {
-    if (signal.aborted) return { pdfBlob: null };
-    // Not fatal: opens normally without a preview until Build PDF is pressed.
-    console.warn(`No published PDF for "${basenameNoExt(path)}":`, errorMessage(error));
-    return { pdfBlob: null };
-  }
 }

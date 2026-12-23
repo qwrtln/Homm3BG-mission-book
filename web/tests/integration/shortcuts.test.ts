@@ -6,19 +6,26 @@
 
 import type { Page } from "@playwright/test";
 import { editorBox } from "../helpers/editor.ts";
-import { chooseFromMenu, EMPTY_PDF_TEXT, engineCalls, expect, OPEN_ROW, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, chooseFromMenu, EMPTY_PDF_TEXT, engineCalls, expect, OPEN_ROW, test } from "./fixtures.ts";
+import { forgetEngineCalls, holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
 const SCENARIO_NAME = "shortcut probe";
+
+/** Picks the blank Clash template, names it and presses "Let's go!". */
+async function startBlank(page: Page): Promise<void> {
+  await page.locator("#scratch-clash").click();
+  await page.locator("#scenario-name").fill(SCENARIO_NAME);
+  await page.locator("#go").click();
+}
 
 /**
  * Starts a blank Clash scenario, landing in the workspace.
  */
 async function openWorkspace(page: Page): Promise<void> {
-  await page.locator("#scratch-clash").click();
-  await page.locator("#scenario-name").fill(SCENARIO_NAME);
-  await page.locator("#go").click();
+  await startBlank(page);
   await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
+  await forgetEngineCalls(page); // the tests count the builds they ask for
 }
 
 /**
@@ -55,15 +62,6 @@ async function lastDefaultPrevented(page: Page): Promise<boolean | null | undefi
  */
 async function compileCalls(page: Page): Promise<unknown[]> {
   return (await engineCalls(page)).filter((call) => call.method === "Worker.compile");
-}
-
-/**
- * Makes every stub compile hang until released. See typst-worker-stub.js.
- */
-async function holdCompiles(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    globalThis.__stubCompileHold = new Promise(() => {});
-  });
 }
 
 test.describe("Ctrl/Cmd+Enter and Ctrl/Cmd+S build from the workspace", () => {
@@ -191,27 +189,23 @@ test.describe("the build key is named where a contributor looks for it", () => {
 
   test("the empty PDF text names the build key", async ({ app }) => {
     const { page } = app;
-    await openWorkspace(page);
+    const release = await holdCompiles(page);
+    await startBlank(page);
+    await stopOpeningBuild(page, release);
     await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
   });
 
-  test("the Ready status names the build key", async ({ app }) => {
-    const { page } = app;
-    await openWorkspace(page);
-    await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
-  });
-
-  test("on macOS the Ready status names the Cmd key", async ({ app }) => {
+  test("on macOS the empty PDF text names the Cmd key", async ({ app }) => {
     const { page } = app;
     await page.addInitScript(() => {
       Object.defineProperty(Navigator.prototype, "userAgentData", { get: () => undefined });
       Object.defineProperty(Navigator.prototype, "platform", { get: () => "MacIntel" });
     });
     await page.reload();
-    await page.locator("#scratch-clash").click();
-    await page.locator("#scenario-name").fill(SCENARIO_NAME);
-    await page.locator("#go").click();
-    await expect(page.locator("#status-text")).toHaveText("Ready. Press Build PDF or ⌘↩ to start.");
+    const release = await holdCompiles(page);
+    await startBlank(page);
+    await stopOpeningBuild(page, release);
+    await expect(page.locator("#pdf-empty")).toHaveText("No PDF yet. Press Build PDF or ⌘↩.");
   });
 
   test("the stale PDF status names the build key", async ({ app }) => {

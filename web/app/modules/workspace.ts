@@ -1,20 +1,20 @@
 import { flushSync } from "react-dom";
-import { withScenarioTitle } from "../../shared/build-plan.ts";
+import { isLatexDraft, withScenarioTitle } from "../../shared/build-plan.ts";
 import { gitBlobSha } from "../../shared/local-drafts.ts";
 import { newScenarioDir, withScenarioKind } from "../../shared/scenario-name.ts";
-import { clearPdf, showPdf, showPdfLoading } from "../pdf/view.ts";
+import { clearPdf } from "../pdf/view.ts";
 import { store } from "../store.ts";
+import { dropBuild, runBuild } from "./build.ts";
 import { syncCategoryControl } from "./category.ts";
 import { TEMPLATES } from "./config.ts";
 import { markClean } from "./dirty.ts";
-import { buildKeyLabel, readyStatus, sanitizeFilename } from "./dom.ts";
+import { readyStatus, sanitizeFilename } from "./dom.ts";
 import { cancelScheduledSave, flushDraft, saveDraft } from "./drafts.ts";
 import { type EditorApi, getEditor, requireEditor } from "./editor-api.ts";
 import { fetchRepoText } from "./files.ts";
 import { githubSaveState, resetGithubSaveState, setSaveControlsVisible } from "./github-save-state.ts";
 import { setScenarioTitle } from "./header.ts";
 import { clearUploads, saveOpenedText, saveText, saveUploads } from "./local-store.ts";
-import { prefetchScenario } from "./picker.ts";
 import { offerDraftOverCopy, offerLocalDraft } from "./recovery.ts";
 import { clearRoute, endRouteLoading, reflectRoute } from "./route.ts";
 import { setStatus } from "./status.ts";
@@ -29,6 +29,16 @@ import { resetUploads, restoreUploads } from "./uploads.ts";
  */
 export function isParked(): boolean {
   return store.getState().parked;
+}
+
+/**
+ * Builds the scenario just opened, without waiting for it: opening ends when
+ * the editor is ready. An old .tex draft does not build, and its status stays.
+ * Call it last, after any other status.
+ */
+export function buildOpened(): void {
+  const { chosenPath } = store.getState();
+  if (chosenPath && !isLatexDraft(chosenPath)) void runBuild();
 }
 
 /**
@@ -79,6 +89,7 @@ async function openNewScenario(name: string, category: string): Promise<{ editor
   const identity = newScenarioPath(name, category);
 
   resetGithubSaveState();
+  dropBuild();
   store.setState({ chosenPath: identity });
   // Always the typed name: a save must never stay tied to the entry it started from.
   setScenarioTitle(name.trim());
@@ -144,17 +155,8 @@ export async function commitEntry(path: string, name: string, category: string):
     await clearUploads(identity);
   }
 
-  // The draft may hold another scenario altogether: the published PDF goes
-  // only with a fresh copy.
-  const shown = !template && local === null && (await showPrefetchedPdf(path, pristineSource));
-
-  // The published PDF is the entry's own, never the renamed copy in the editor.
-  const differs = shown && editor.getText() !== pristineSource;
-  setStatus(
-    differs
-      ? `Published PDF of ${entry.title}. Press Build PDF or ${buildKeyLabel()} to see your changes.`
-      : readyStatus(),
-  );
+  setStatus(readyStatus());
+  buildOpened();
 }
 
 /**
@@ -190,34 +192,7 @@ export async function commitGeneratedEntry(
   await saveUploads(identity, uploads);
   markClean(null); // no clean copy anywhere: the text was never saved anywhere else
   setStatus(readyStatus());
-}
-
-/**
- * A real pick always has a prefetch already running (or done) by now, started
- * the moment it was picked. This just waits on that same promise. The
- * fallback (starting one fresh here) is only for a real pick this session
- * somehow never called selectPending for.
- *
- * @param path
- * @param source the text the published PDF was built from, before any rename or edit
- * @returns whether a published PDF is shown
- */
-async function showPrefetchedPdf(path: string, source: string): Promise<boolean> {
-  setStatus("Finishing this scenario's downloads…", { spinning: true });
-  showPdfLoading("Finishing this scenario's downloads…");
-  const stored = store.getState().scenarioPrefetch;
-  const prefetch = stored && stored.path === path ? stored : { path, controller: new AbortController(), promise: null };
-  const promise = prefetch.promise ?? prefetchScenario(path, prefetch.controller.signal);
-  prefetch.promise = promise;
-  const { pdfBlob } = await promise;
-  // The nightly build behind it appends a feedback page; drop it, so the
-  // pages match what Build PDF makes from the same source.
-  if (!pdfBlob) {
-    clearPdf();
-    return false;
-  }
-  await showPdf(pdfBlob, source, { dropLastPage: true, path });
-  return true;
+  buildOpened();
 }
 
 /**
@@ -255,6 +230,7 @@ export async function openForEdit(
 
   resetGithubSaveState();
   githubSaveState.edit = edit;
+  dropBuild();
   store.setState({ chosenPath: path });
   setScenarioTitle(title);
   syncCategoryControl();
@@ -280,8 +256,8 @@ export async function openForEdit(
     markClean();
   }
 
-  await showPrefetchedPdf(path, source);
   setStatus(readyStatus());
+  buildOpened();
   return true;
 }
 

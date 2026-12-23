@@ -82,20 +82,21 @@ export function markedBoxes({ fnArray, argsArray }: OperatorList, ops: OperatorC
  * The runs of a page in reading order.
  *
  * @param glyphs glyph name by marked content id, such as "p12R_mc3"
- * @param boxes from markedBoxes()
+ * @param boxes from markedBoxes(); null when not read, which leaves the glyphs unplaced
  * @param toPage from PDF coordinates to points from the page's top-left
  */
 export function glyphRuns(
   items: readonly ContentItem[],
   glyphs: ReadonlyMap<string, string>,
-  boxes: ReadonlyMap<number, Box>,
+  boxes: ReadonlyMap<number, Box> | null,
   toPage: (x: number, y: number) => number[],
 ): TextRun[] {
   const runs: TextRun[] = [];
   for (const item of items) {
     if (!("str" in item)) {
       const name = glyphs.get(item.id ?? "");
-      const box = boxes.get(Number(item.id?.split("_mc")[1]));
+      if (name && !boxes) runs.push({ str: name, x: 0, y: 0, width: 0, height: 0, glyph: true, unplaced: true });
+      const box = boxes?.get(Number(item.id?.split("_mc")[1]));
       if (!name || !box) continue;
       const [left, bottom, right, top] = box;
       const height = (top - bottom) * (1 - DESCENT);

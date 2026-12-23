@@ -22,6 +22,7 @@ export function Welcome() {
   const wizardOpen = useAppStore((s) => s.wizard.open);
   const resumeVisible = useAppStore((s) => s.resume.visible);
   const createOpen = useAppStore((s) => s.createOpen);
+  const opening = useAppStore((s) => (s.opening?.slow ? `Opening ${s.opening.label}…` : ""));
   // The intro follows the resume list until the author toggles it; then their choice wins.
   const [introChoice, setIntroChoice] = useState<boolean | null>(null);
   const introOpen = introChoice ?? !resumeVisible;
@@ -85,6 +86,9 @@ export function Welcome() {
           </div>
         </div>
         <EditBranchPrompt />
+        <p className="sr-only" id="opening-status" aria-live="polite">
+          {opening}
+        </p>
       </div>
     </section>
   );

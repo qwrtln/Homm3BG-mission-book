@@ -16,12 +16,16 @@ export type EngineRequest =
       inputs: Record<string, string>;
       /** files that stand in for, or beside, the repository's: the editor's text and the uploads */
       files: { path: string; content: string | Uint8Array }[];
-    };
+    }
+  /** Compiles the repository's copy to fill the caches. Nothing answers. */
+  | { type: "warm"; main: string; inputs: Record<string, string> };
 
 /** What the worker answers. `ready` and `failed` answer init. */
 export type EngineReply =
   | { type: "ready" }
   | { type: "failed"; message: string }
+  /** a warm-up met a failed download or broke the compiler: this worker must not serve a build */
+  | { type: "spoiled" }
   | { type: "compiled"; id: number; pdf: Uint8Array | null; diagnostics: Diagnostic[]; stale?: boolean };
 
 // The page's tsconfig has no WebWorker lib, so the two members used are named here.
@@ -83,7 +87,32 @@ async function start(): Promise<TypstCompiler> {
 
 let compiler: Promise<TypstCompiler> | null = null;
 
-worker.onmessage = async ({ data }) => {
+/** Compiles `main` with the files mapped over the repository's. */
+async function compilePdf(
+  main: string,
+  inputs: Record<string, string>,
+  shadows: { path: string; content: string | Uint8Array }[],
+) {
+  const typst = await (compiler as Promise<TypstCompiler>);
+  typst.resetShadow();
+  const encoder = new TextEncoder();
+  for (const { path, content } of shadows) {
+    typst.mapShadow(`/${path}`, typeof content === "string" ? encoder.encode(content) : content);
+  }
+  const result = await typst.compile({
+    mainFilePath: `/${main}`,
+    root: "/",
+    inputs,
+    format: 1, // PDF
+    diagnostics: "full",
+  });
+  // Without this, every version ever compiled stays in memory.
+  await typst.evictCache(10);
+  return result;
+}
+
+/** Answers one message. Never throws. */
+async function handle(data: EngineRequest): Promise<void> {
   if (data.type === "init") {
     bookUrl = data.bookUrl;
     compiler = start();
@@ -95,23 +124,19 @@ worker.onmessage = async ({ data }) => {
     }
     return;
   }
+  if (data.type === "warm") {
+    try {
+      await compilePdf(data.main, data.inputs, []);
+    } catch {
+      // Silent, but a compiler that threw may stay broken: the next answer says so.
+      stale = true;
+    }
+    if (stale) worker.postMessage({ type: "spoiled" });
+    return;
+  }
   const { id, main, inputs } = data;
   try {
-    const typst = await (compiler as Promise<TypstCompiler>);
-    typst.resetShadow();
-    const encoder = new TextEncoder();
-    for (const { path, content } of data.files) {
-      typst.mapShadow(`/${path}`, typeof content === "string" ? encoder.encode(content) : content);
-    }
-    const result = await typst.compile({
-      mainFilePath: `/${main}`,
-      root: "/",
-      inputs,
-      format: 1, // PDF
-      diagnostics: "full",
-    });
-    // Without this, every version ever compiled stays in memory.
-    await typst.evictCache(10);
+    const result = await compilePdf(main, inputs, data.files);
     const pdf = result.result ?? null;
     // The library has no way to say "not found": a missing file reads to the
     // compiler as a directory.
@@ -125,4 +150,17 @@ worker.onmessage = async ({ data }) => {
     // A compiler that threw may stay broken, so the page starts a new one.
     worker.postMessage({ type: "compiled", id, pdf: null, diagnostics: [diagnostic], stale: true });
   }
+}
+
+// Messages are handled one after the other: a compile shares the compiler's
+// mapped files with any other, and one can arrive while another runs.
+let queue = Promise.resolve();
+let newest: EngineRequest | null = null;
+worker.onmessage = ({ data }) => {
+  newest = data;
+  queue = queue.then(() => {
+    // A pick changed since, or a build came: the warm-up would only hold that up.
+    if (data.type === "warm" && data !== newest) return;
+    return handle(data);
+  });
 };

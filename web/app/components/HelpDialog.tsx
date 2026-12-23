@@ -63,6 +63,7 @@ export function HelpDialog() {
       <section>
         <h3 className="mt-5 mb-1 text-body font-bold">PDF preview</h3>
         <p>Double-click a spot on a page to move the editor to its source line.</p>
+        <p>The PDF rebuilds as soon as you stop typing. Switch this off under More actions, Build as you type.</p>
       </section>
       <DialogActions>
         <Button id="help-close" type="submit" value="close">

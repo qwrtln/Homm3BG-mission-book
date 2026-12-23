@@ -64,8 +64,9 @@ never gated behind tier 2.
   source editor, built on `window.__editor`. A test never reaches into the
   editor's own markup for its text: only the lines in view are drawn. The
   suggestion list is `completionList(page)`, the find bar `searchPanel(page)`.
-- `stubs/` — `installEngineStub(page)`, `installGithubStub(page, routes)` and
-  `installPublishedPdfStub(page)` in `install-stubs.ts`.
+- `stubs/` — `installEngineStub(page)`, `installGithubStub(page, routes)`,
+  `forbidRawDownloads(page, errors)` and `turnAutoBuildOff(page)` in
+  `install-stubs.ts`.
   `typst-worker-stub.js` is the compiler stand-in the page loads, so it stays
   plain JavaScript.
 
@@ -76,7 +77,8 @@ adds `stubs/typst-worker-stub.js` to the page before the app: it replaces the
 `Worker` named `typst` and leaves every other worker alone. The app's own code
 is not changed, not branched, and not aware of it. The stub records every
 message on `globalThis.__stubEngineCalls`, so a test can assert the app asked
-for a compile without one happening. A test that needs a compile in flight, to
+for a compile without one happening. A warm request is recorded as
+`Worker.warm` and gets no answer. A test that needs a compile in flight, to
 press Stop on, sets `globalThis.__stubCompileHold` to a promise, and every
 compile waits on it. `globalThis.__stubCompileResult` replaces the answer. By
 default a compile answers with a real three-page PDF that pdf.js can draw; its
@@ -89,10 +91,19 @@ already in flight, and the compiler starts downloading.
 is fulfilled with a 599 naming the method and URL, so it fails loudly instead of
 reaching the real API.
 
-`installPublishedPdfStub` answers every `raw.githubusercontent.com` request
-(the published-PDF CDN) with a 404, so a pick opens with no preview. A test
-that needs a published PDF registers its own `page.route` for that host;
-Playwright runs the newest route first, so it overrides the default.
+The app downloads no published PDF. `forbidRawDownloads` records any request
+to `raw.githubusercontent.com` as a page error. `turnAutoBuildOff` stores
+`off` under `wasm-scenario-builder:auto-build` unless a value is there, so no
+build starts after an edit unless the test turns it on.
+
+### Opening builds
+
+Opening a scenario starts a build, so the workspace ends on "Built 3 pages in
+…s." with pages drawn; `enterWorkspace()` in `integration/workspace.ts` waits
+for that. A test that needs the first build in flight calls `holdCompiles()`
+before it opens, and `enterWorkspace(page, { wait: false })`. One that needs an
+empty pane then calls `stopOpeningBuild()`. One that needs its own first result
+sets `__stubCompileResult` before it opens (`compileBlankPages()`).
 
 ## Conventions
 

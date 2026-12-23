@@ -16,15 +16,12 @@ export interface AppState {
   lastPdf: Blob | null;
   /** The editor source lastPdf was made from; null when no PDF is shown. */
   pdfSource: string | null;
-  /** The uploadsSignature of the in-app build lastPdf came from; null for a published PDF or none. */
+  /** The uploadsSignature of the build lastPdf came from; null when no PDF is shown. */
   pdfUploads: string | null;
   /** Repository path of the scenario lastPdf shows; names its download. */
   pdfPath: string | null;
-  /** Whether the pane drops lastPdf's last page (a published PDF's feedback page). */
-  pdfDropsLastPage: boolean;
   /** Repository path -> the bytes a contributor added from their own machine. */
   uploadedFiles: Map<string, Uint8Array>;
-  scenarioPrefetch: ScenarioPrefetch | null;
   /** What "nothing to save" looks like for the open scenario; null when none is open. */
   clean: Baseline | null;
 }
@@ -155,6 +152,18 @@ export interface ResumeState {
   /** Whether the lookup is running: the block shows its spinner instead of its hint. */
   searching: boolean;
   entries: WelcomeEntry[];
+  /** Why the last scenario from GitHub did not open; null when there is nothing to say. */
+  error: string | null;
+}
+
+/** The one opening under way from a resume row or an edit button. While it is set, no other one starts. */
+export interface OpeningState {
+  /** Which control was pressed: a resume row's key, or "edit:go", "edit:continue", "edit:start-over". */
+  key: string;
+  /** The scenario's name, for screen readers. */
+  label: string;
+  /** Whether the wait passed SLOW_WAIT_MS, so the control shows it. */
+  slow: boolean;
 }
 
 /** The question asked when an edit branch of the picked scenario already exists, with what each answer does. */
@@ -180,6 +189,7 @@ export interface ViewState {
   createOpen: boolean;
   /** The pending edit-branch question; null when none is asked. */
   editBranch: EditBranchPrompt | null;
+  opening: OpeningState | null;
 }
 
 /** The two places that draw an upload panel: the header's dialog, and the start wizard's panes. */
@@ -300,6 +310,8 @@ export interface WorkspaceState {
   pdfPageCount: number;
   /** The editor's text as of its last change, for the stale-PDF notice. */
   editorText: string;
+  /** Whether the PDF rebuilds by itself after a pause in typing. */
+  autoBuild: boolean;
   /** How many changes the editor has made; counts up on each one. */
   editCount: number;
   /** editCount when `status` was last written: a lower value than editCount means an edit came after it. */
@@ -344,9 +356,8 @@ export function initialState(): StoreState {
     building: false,
     lastPdf: null,
     pdfSource: null, // the editor source lastPdf was made from
-    pdfUploads: null, // the uploadsSignature of the in-app build lastPdf came from
+    pdfUploads: null, // the uploadsSignature of the build lastPdf came from
     pdfPath: null, // the scenario lastPdf shows, which names its download
-    pdfDropsLastPage: false, // whether the pane drops lastPdf's last page
 
     // Files a contributor added from their own machine, not the repository: a
     // new header image or new map art the scenario does not have committed
@@ -354,9 +365,6 @@ export function initialState(): StoreState {
     // build both fetches around them and prefers them outright when a path
     // collides with a real repo file.
     uploadedFiles: new Map(), // path -> Uint8Array
-
-    // {path, controller, promise}
-    scenarioPrefetch: null,
 
     clean: null,
 
@@ -398,9 +406,10 @@ export function initialState(): StoreState {
     workspaceShown: false,
     welcomeLeaving: false,
     workspaceEntrance: 0,
-    resume: { visible: false, searching: false, entries: [] },
+    resume: { visible: false, searching: false, entries: [], error: null },
     createOpen: false,
     editBranch: null,
+    opening: null,
 
     wizard: initialWizard(),
     uploadPanels: { dialog: initialUploadPanel(), wizard: initialUploadPanel() },
@@ -412,6 +421,7 @@ export function initialState(): StoreState {
     pdfZoom: 1,
     pdfPageCount: 0,
     editorText: "",
+    autoBuild: true,
     editCount: 0,
     statusEditCount: 0,
     submit: null,

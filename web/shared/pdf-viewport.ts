@@ -33,6 +33,57 @@ export interface PageBox {
 }
 
 /**
+ * Stacks pages of these heights as the pane does, with `margin` before,
+ * between and after them.
+ */
+export function stackPages(heights: readonly number[], margin: number): PageBox[] {
+  let top = margin;
+  return heights.map((height) => {
+    const box = { top, height };
+    top += height + margin;
+    return box;
+  });
+}
+
+/**
+ * The order to draw pages in: first those in a view of `viewHeight` at
+ * `scrollTop`, then the ones after them, then the ones before.
+ *
+ * @param pages in document order
+ * @returns zero-based page indexes, and how many of the first ones are in view, at least one
+ */
+export function drawOrder(
+  pages: readonly PageBox[],
+  scrollTop: number,
+  viewHeight: number,
+): { order: number[]; inView: number } {
+  const indexes = pages.map((_, index) => index);
+  const isBefore = (index: number) => pages[index].top + pages[index].height <= scrollTop;
+  // A view past the last page still shows that page's end.
+  const first = Math.min(indexes.filter(isBefore).length, Math.max(pages.length - 1, 0));
+  const inView = indexes.filter((index) => index >= first && pages[index].top < scrollTop + viewHeight).length;
+  return { order: [...indexes.slice(first), ...indexes.slice(0, first)], inView: Math.max(inView, 1) };
+}
+
+/**
+ * Where to scroll so that one of these places shows: the one nearest to the
+ * view, a third of the way down it.
+ *
+ * @param places in the same px as the scroll position
+ * @returns null when there is nothing to scroll for: no place, or one that shows already
+ */
+export function revealScrollTop(places: readonly PageBox[], scrollTop: number, viewHeight: number): number | null {
+  const bottom = scrollTop + viewHeight;
+  let nearest: { top: number; distance: number } | null = null;
+  for (const { top, height } of places) {
+    const distance = Math.max(scrollTop - top, top + height - bottom);
+    if (distance <= 0) return null;
+    if (!nearest || distance < nearest.distance) nearest = { top, distance };
+  }
+  return nearest && Math.max(nearest.top - viewHeight / 3, 0);
+}
+
+/**
  * The anchor for a scroll position. Above the first page (its margin) is the
  * first page's top; in a gap between pages it is the next page's top.
  *

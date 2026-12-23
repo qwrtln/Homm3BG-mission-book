@@ -1,61 +1,24 @@
 // Tier 2. The footer bar under both panes: the status on the left, the shown
-// PDF's page count and zoom on the right. The published PDF ends on a
-// feedback page an in-browser build does not make, so the pane drops it.
+// PDF's page count and zoom on the right.
 
 import type { Page } from "@playwright/test";
-import { expect, OPENED_STATUS, openScenarioList, test } from "./fixtures.ts";
+import { BUILT_STATUS, expect, openScenarioList, test } from "./fixtures.ts";
+import { compileBlankPages, holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
 const SCENARIO_NAME = "tier two probe";
 
 /**
- * A PDF of blank pages pdf.js can draw with no fonts: the stand-in published PDF.
- *
- * @param pages how many pages it has
- */
-function blankPdf(pages: number): string {
-  const kids = Array.from({ length: pages }, (_, i) => `${i + 3} 0 R`).join(" ");
-  const pageObjects = Array.from(
-    { length: pages },
-    (_, i) => `${i + 3} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj`,
-  );
-  return [
-    "%PDF-1.4",
-    "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",
-    `2 0 obj<</Type/Pages/Kids[${kids}]/Count ${pages}>>endobj`,
-    ...pageObjects,
-    "trailer<</Root 1 0 R>>",
-    "%%EOF",
-    "",
-  ].join("\n");
-}
-
-/**
- * Answers the published-PDF CDN with a blank PDF of `pages` pages, or with a
- * 404 when `pages` is 0. Either way the real network is never reached.
- *
- */
-async function stubPublishedPdf(page: Page, pages: number): Promise<void> {
-  await page.route(
-    (url) => url.hostname === "raw.githubusercontent.com",
-    (route) =>
-      pages > 0
-        ? route.fulfill({ status: 200, contentType: "application/pdf", body: blankPdf(pages) })
-        : route.fulfill({ status: 404, body: "" }),
-  );
-}
-
-/**
  * Picks the first offered scenario, names it, and opens the editor.
  *
+ * @param status what the status bar says once the opening build has started or ended
  */
-async function openFirstScenario(page: Page): Promise<void> {
+async function openFirstScenario(page: Page, status: RegExp = BUILT_STATUS): Promise<void> {
   const results = await openScenarioList(page);
   await results.first().click();
   await page.locator("#scenario-name").fill(SCENARIO_NAME);
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
-  // A published PDF is the original's, so the renamed pick says so instead.
-  await expect(page.locator("#status-text")).toHaveText(OPENED_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(status);
 }
 
 async function box(page: Page, selector: string): Promise<{ x: number; y: number; width: number; height: number }> {
@@ -79,27 +42,20 @@ function firstPageWidth(page: Page): Promise<number> {
   );
 }
 
-test("the published PDF shows without its feedback page, and a build shows every page", async ({ app }) => {
+test("the footer counts every page of the build", async ({ app }) => {
   const { page, errors } = app;
-  await stubPublishedPdf(page, 4);
   await openFirstScenario(page);
 
-  await expect(page.locator(PAGES)).toHaveCount(3);
-  await expect(page.locator("#pdf-page-count")).toHaveText("3 pages");
-
-  // The stub engine's PDF has three pages, and none is dropped.
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
   await expect(page.locator(PAGES)).toHaveCount(3);
   await expect(page.locator("#pdf-page-count")).toHaveText("3 pages");
 
   expect(errors).toEqual([]);
 });
 
-test("a one-page published PDF keeps its page", async ({ app }) => {
+test("a one-page PDF is counted as one page", async ({ app }) => {
   const { page } = app;
-  await stubPublishedPdf(page, 1);
-  await openFirstScenario(page);
+  await compileBlankPages(page, 1);
+  await openFirstScenario(page, /^Built 1 page/);
 
   await expect(page.locator(PAGES)).toHaveCount(1);
   await expect(page.locator("#pdf-page-count")).toHaveText("1 page");
@@ -107,8 +63,9 @@ test("a one-page published PDF keeps its page", async ({ app }) => {
 
 test("with no PDF shown, the footer holds no page count or zoom", async ({ app }) => {
   const { page } = app;
-  await stubPublishedPdf(page, 0);
-  await openFirstScenario(page);
+  const release = await holdCompiles(page);
+  await openFirstScenario(page, /^Compiling…$/);
+  await stopOpeningBuild(page, release);
 
   await expect(page.locator("#pdf-empty")).toBeVisible();
   await expect(page.locator("#status-bar")).toBeVisible();
@@ -117,9 +74,8 @@ test("with no PDF shown, the footer holds no page count or zoom", async ({ app }
 
 test("the zoom level reads Fit at the default zoom, and clicking it returns there", async ({ app }) => {
   const { page } = app;
-  await stubPublishedPdf(page, 3);
   await openFirstScenario(page);
-  await expect(page.locator(PAGES)).toHaveCount(2);
+  await expect(page.locator(PAGES)).toHaveCount(3);
 
   const level = page.locator("#pdf-zoom-level");
   await expect(level).toHaveText("Fit");
@@ -135,9 +91,8 @@ test("the zoom level reads Fit at the default zoom, and clicking it returns ther
 
 test("the footer spans both panes, and both panes end on its top edge", async ({ app }) => {
   const { page } = app;
-  await stubPublishedPdf(page, 3);
   await openFirstScenario(page);
-  await expect(page.locator(PAGES)).toHaveCount(2);
+  await expect(page.locator(PAGES)).toHaveCount(3);
 
   const footer = await box(page, "#status-bar");
   const source = await box(page, "#editor-pane");
@@ -156,9 +111,8 @@ test("the footer spans both panes, and both panes end on its top edge", async ({
 test("stacked under 850px, the footer stays below both panes", async ({ app }) => {
   const { page } = app;
   await page.setViewportSize({ width: 800, height: 900 });
-  await stubPublishedPdf(page, 3);
   await openFirstScenario(page);
-  await expect(page.locator(PAGES)).toHaveCount(2);
+  await expect(page.locator(PAGES)).toHaveCount(3);
 
   const footer = await box(page, "#status-bar");
   const main = await box(page, "#workspace-main");

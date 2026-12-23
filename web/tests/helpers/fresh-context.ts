@@ -14,10 +14,11 @@
 import { type Browser, type BrowserContext, devices, type Page, type TestInfo } from "@playwright/test";
 
 import {
+  forbidRawDownloads,
   type GithubRoute,
   installEngineStub,
   installGithubStub,
-  installPublishedPdfStub,
+  turnAutoBuildOff,
 } from "../stubs/install-stubs.ts";
 
 export interface FreshContext {
@@ -64,7 +65,8 @@ export async function crashAndRelaunch(
   }
   await installEngineStub(next);
   await installGithubStub(next, githubRoutes);
-  await installPublishedPdfStub(next);
+  await forbidRawDownloads(next, errors);
+  await turnAutoBuildOff(next);
   return { page: next, errors, context };
 }
 

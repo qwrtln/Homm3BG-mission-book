@@ -60,3 +60,9 @@ If your text needs more room than the English one, see [**Writing in Typst**](ty
 ```bash
 tools/build.sh fr -s "titans' stronghold"
 ```
+
+This needs po4a, which has no version for Windows. There, use the [**container**](container.md):
+
+```bash
+./run.sh tools/build.sh fr -s "titans' stronghold"
+```

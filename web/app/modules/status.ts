@@ -46,6 +46,7 @@ export function setBuildPhase(text: string): void {
 
 /** What the status bar says when the shown PDF no longer matches the editor. */
 export function staleMessage(): string {
+  if (store.getState().autoBuild) return "Source changed. The PDF rebuilds when you stop typing.";
   return `Source changed since last build. Press ${buildKeyLabel()} to rebuild.`;
 }
 

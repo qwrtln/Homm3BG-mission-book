@@ -6,7 +6,7 @@ import type { Locator, Page } from "@playwright/test";
 
 import { keyLabel, SHORTCUTS } from "../../shared/keymap.ts";
 import { editorBox } from "../helpers/editor.ts";
-import { chooseFromMenu, expect, READY_STATUS, test } from "./fixtures.ts";
+import { BUILT_STATUS, chooseFromMenu, expect, test } from "./fixtures.ts";
 
 const SCENARIO_NAME = "help probe";
 
@@ -20,7 +20,7 @@ async function openWorkspace(page: Page): Promise<void> {
   await page.locator("#scenario-name").fill(SCENARIO_NAME);
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#status-text")).toHaveText(READY_STATUS);
+  await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 }
 
 /**
@@ -92,4 +92,12 @@ test("the shortcuts table matches SHORTCUTS, in order, with Linux labels", async
     const labels = await tr.locator("kbd").evaluateAll((kbds) => kbds.map((kbd) => kbd.textContent));
     expect(labels).toEqual(expectedLabels);
   }
+});
+
+test("Help says when the PDF rebuilds and where to switch that off", async ({ app }) => {
+  const { page } = app;
+  await chooseFromMenu(page, "help-open");
+  await expect(helpDialog(page)).toContainText(
+    "The PDF rebuilds as soon as you stop typing. Switch this off under More actions, Build as you type.",
+  );
 });
