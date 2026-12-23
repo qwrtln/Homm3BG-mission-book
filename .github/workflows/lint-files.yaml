@@ -82,8 +82,8 @@ jobs:
           ERRORS=0
           for file in $(git grep -Il '' | grep typ$)
           do
-            if grep -v "// no-check-hard-space$" $file | grep -q -P '\d :[a-z_]+(-\d+)?:'; then
-              grep -nHP --color=always '\d :[a-z_]+(-\d+)?:' $file
+            if grep -v "// no-check-hard-space$" $file | grep -q -P '\d :[a-z][a-z0-9_-]*:'; then
+              grep -nHP --color=always '\d :[a-z][a-z0-9_-]*:' $file
               ERRORS=1
             fi
           done

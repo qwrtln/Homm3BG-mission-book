@@ -203,11 +203,6 @@
 // The name of a place on a map: small blue letters on a dark patch.
 #let tag(x, y, body) = label(x, y, color: sky-blue, size: 9.96pt, background: rgb(0, 0, 0, 30%), body)
 
-// Maps next to each other, two in a row.
-#let map-grid(columns: 2, ..maps) = grid(
-  columns: (1fr,) * columns, align: center + bottom, row-gutter: 14pt, column-gutter: 0pt, ..maps,
-)
-
 // Drawings on a map. Places are percentages of its width and height, like in #label.
 
 // An arrow along some points. A point is (x, y); a curved piece is ((x, y), (x, y), (x, y)):

@@ -180,7 +180,7 @@ class Writer:
             if kind == "image" or kind == "begin" and event[1] in ("minipage", "center", "figure"):
                 calls, after = self.neighbours(stream, i)
                 if calls:
-                    self.put("#map-grid(\n" + "".join(f"  {call}{caption}),\n" for call, caption in calls) + ")")
+                    self.put("#grid(columns: (1fr, 1fr), align: center + bottom, row-gutter: 14pt,\n" + "".join(f"  {call}{caption}),\n" for call, caption in calls) + ")")
                     i = after
                     continue
             if kind in ("par", "item", "item-plain"):

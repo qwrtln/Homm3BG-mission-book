@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Fails when a pull request adds or changes a scenario in LaTeX, as the ones of the Scenario
+# Builder do. The books are made from the .typ files, so the scenario would be merged and be in
+# no book. BASE is what the pull request is compared with; in the workflow, the commit before it.
+set -euo pipefail
+
+base=${BASE:-HEAD^1}
+folders=(clash coops campaigns alliances sections draft-scenarios 'translations/*.tex/*')
+changed() { git diff --name-only --no-renames --diff-filter="$1" "$base" -- "${folders[@]}" | grep -E '\.(tex|po|pot)$' || true; }
+
+new=$(changed A | grep -v '/main\.tex$' || true)
+edited=$(changed M | grep -v '/main\.tex$' || true)
+lists=$(changed AM | grep '/main\.tex$' || true)
+if [[ -z "$new$edited$lists" ]]; then
+  echo "No scenario in LaTeX was added or changed."
+  exit 0
+fi
+
+message=$(
+  echo "## Thank you for your contribution!"
+  echo
+  echo "**Your work is not lost, and you don't need to do anything.**"
+  echo "This red cross is a reminder for us. The book is now written in Typst, and your files are in the"
+  echo "older LaTeX format. A maintainer converts them, and then they can go into the book."
+  echo
+  echo "### For the maintainer"
+  echo
+  echo "Work on the branch of this pull request. More in \`docs/typst.md\`, \"Bringing over a LaTeX scenario\"."
+  for file in $new; do
+    echo
+    if [[ "$file" == translations/* ]]; then
+      echo "New translation \`$file\`: steps 4 to 6 in \`docs/typst.md\`. Then remove the file: \`git rm $file\`"
+      continue
+    fi
+    echo "New: \`$file\`"
+    echo
+    echo "1. \`python3 tools/tex2typ/convert.py $file\` writes \`${file%.tex}.typ\`."
+    if [[ "$file" == draft-scenarios/* ]]; then book=draft-scenarios/drafts.typ; else book=main.typ; fi
+    echo "2. Add \`#add(\"${file%.tex}\")\` to \`$book\`."
+    echo "3. Build it, and look at the pages: \`./run.sh tools/build.sh -s $(basename "$file" .tex)\`"
+    echo "4. \`git rm $file\`"
+  done
+  for file in $edited; do
+    echo
+    echo "Changed: \`$file\`"
+    echo
+    typ=${file/.tex/.typ}
+    echo "1. See what changed: \`git diff origin/main... -- $file\`"
+    echo "2. Make the same change in \`$typ\` by hand. Don't convert the file again: that would undo the work on its layout."
+    echo "3. Take the old file back: \`git checkout origin/main -- $file\`"
+  done
+  for file in $lists; do
+    echo
+    echo "Take the old list of scenarios back: \`git checkout origin/main -- $file\`"
+  done
+)
+echo "$message"
+[[ -z "${GITHUB_STEP_SUMMARY:-}" ]] || echo "$message" >> "$GITHUB_STEP_SUMMARY"
+echo "::error title=You don't need to do anything::Your scenario is not lost. It is in the older LaTeX format, and a maintainer converts it to Typst. The steps for the maintainer are in the summary of this check."
+exit 1

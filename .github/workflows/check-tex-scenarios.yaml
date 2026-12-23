@@ -1,0 +1,24 @@
+name: Scenario waits for a maintainer
+
+# The Scenario Builder still writes .tex files, and the books are made from .typ files.
+# Remove this workflow once the builder writes Typst.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.tex'
+      - 'translations/*.tex/**'
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    name: A maintainer converts this scenario to Typst
+    steps:
+      # The commit GitHub tests is the merge into main: its first parent is main.
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - name: Check for scenarios in LaTeX
+        run: .github/scripts/check-tex-scenarios.sh
