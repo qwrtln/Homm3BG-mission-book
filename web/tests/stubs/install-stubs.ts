@@ -120,6 +120,22 @@ export async function turnAutoBuildOff(page: Page): Promise<void> {
 }
 
 /**
+ * Marks the dialog that follows a download as dismissed before the page loads,
+ * unless the browser already holds a value.
+ * @param page - the page to set up.
+ */
+export async function muteDownloadCallout(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const key = "wasm-scenario-builder:download-callout";
+    try {
+      if (localStorage.getItem(key) === null) localStorage.setItem(key, "never");
+    } catch {
+      /* blocked storage: the app's default applies */
+    }
+  });
+}
+
+/**
  * Checks whether a route matches a paused request's method and URL.
  * @param route - the candidate route.
  * @param method - the request's HTTP method, upper-cased.

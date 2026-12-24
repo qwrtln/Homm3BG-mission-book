@@ -15,6 +15,7 @@ import {
   type GithubRoute,
   installEngineStub,
   installGithubStub,
+  muteDownloadCallout,
   turnAutoBuildOff,
 } from "../stubs/install-stubs.ts";
 
@@ -55,6 +56,7 @@ export const test = base.extend<Fixtures>({
     await installGithubStub(page, githubRoutes);
     await forbidRawDownloads(page, pageErrors);
     await turnAutoBuildOff(page);
+    await muteDownloadCallout(page);
     await page.goto("/web/app/");
     await use({ page, errors: pageErrors });
   },

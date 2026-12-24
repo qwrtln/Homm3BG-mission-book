@@ -18,6 +18,7 @@ import {
   type GithubRoute,
   installEngineStub,
   installGithubStub,
+  muteDownloadCallout,
   turnAutoBuildOff,
 } from "../stubs/install-stubs.ts";
 
@@ -67,6 +68,7 @@ export async function crashAndRelaunch(
   await installGithubStub(next, githubRoutes);
   await forbidRawDownloads(next, errors);
   await turnAutoBuildOff(next);
+  await muteDownloadCallout(next);
   return { page: next, errors, context };
 }
 

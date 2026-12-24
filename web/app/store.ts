@@ -124,6 +124,8 @@ export interface UiState extends HeaderState {
   dialogs: Record<DialogName, boolean>;
   confirm: ConfirmRequest | null;
   toast: ToastNotice | null;
+  /** What was downloaded before the dialog that asks for feedback; null means it is closed. */
+  downloadCallout: "pdf" | "project" | null;
 }
 
 /**
@@ -437,6 +439,7 @@ export function initialState(): StoreState {
     },
     confirm: null,
     toast: null,
+    downloadCallout: null,
 
     scenarioLanguage: "en",
     loadingLanguages: [],
