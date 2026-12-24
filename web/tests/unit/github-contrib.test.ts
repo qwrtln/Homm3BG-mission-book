@@ -429,8 +429,11 @@ test("slugify lowercases, collapses runs of non-alphanumerics, and trims them", 
   assert.equal(slugify("The Valley of Wild Magic"), "the-valley-of-wild-magic");
   assert.equal(slugify("  Grail & Glory!!  "), "grail-glory");
   assert.equal(slugify("Round 2 -- Hero's Return"), "round-2-hero-s-return");
-  // Lossy on non-ASCII by design: a branch name has to be safe, not faithful.
-  assert.equal(slugify("épée"), "p-e");
+  assert.equal(slugify("épée"), "epee");
+  assert.equal(slugify("Łąka Źródeł"), "laka-zrodel");
+  assert.equal(slugify("Щит и меч"), "shchit-i-mech");
+  // Lossy on any other script: a branch name has to be safe, not faithful.
+  assert.equal(slugify("a 龍 b"), "a-b");
 });
 
 test("a save pushes to scenario-editor/<username>/<slug>", async () => {

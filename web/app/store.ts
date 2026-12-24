@@ -2,6 +2,7 @@ import { useStore } from "zustand";
 import { createStore } from "zustand/vanilla";
 import type { ErrorSpot } from "../shared/build-plan.ts";
 import type { DownloadProgress } from "../shared/download-progress.ts";
+import type { Language } from "../shared/languages.ts";
 import type { WelcomeEntry } from "../shared/local-drafts.ts";
 import type { WizardAnswers } from "../shared/scenario-wizard.ts";
 import type { ChecklistItem } from "../shared/submit-checklist.ts";
@@ -80,6 +81,8 @@ export interface ToastNotice {
   id: number;
   message: string;
   tone: "ok" | "bad";
+  /** A button in the notice. */
+  action?: { label: string; run: () => void };
 }
 
 /** What the header renders from. The modules that open, build and save write it; the header components read it. */
@@ -129,6 +132,10 @@ export interface UiState extends HeaderState {
  * writes it (and github/resume.ts's edit flow).
  */
 export interface PickerState {
+  /** The language a new scenario starts in: it picks the list, the templates and the wizard's wording. */
+  scenarioLanguage: Language;
+  /** The languages whose scenario list is on its way. */
+  loadingLanguages: readonly Language[];
   /** Whether the signed-in contributor can edit existing scenarios, not only add new ones. */
   isMember: boolean;
   /** "new" starts a fresh scenario; "edit" changes one in place (members only). */
@@ -431,6 +438,8 @@ export function initialState(): StoreState {
     confirm: null,
     toast: null,
 
+    scenarioLanguage: "en",
+    loadingLanguages: [],
     isMember: false,
     pickerMode: "new",
     pendingPath: null,

@@ -1,10 +1,12 @@
 // Turns the start wizard's answers into a scenario's .typ source, filled into
-// templates/wizard.typ. Every Typst rule the wizard needs lives here, free of
-// the DOM, so the wizard's panes only collect plain answers and a template
+// its language's wizard.typ. Every Typst rule the wizard needs lives here, free
+// of the DOM, so the wizard's panes only collect plain answers and a template
 // edit that moves a placeholder fails a tier 1 test instead of a build.
 
 import { withScenarioTitle } from "./build-plan.ts";
+import { type Language, scenarioLanguage } from "./languages.ts";
 import { DRAFT_CATEGORIES, withScenarioKind } from "./scenario-name.ts";
+import { SCENARIO_TEXT, type ScenarioText, type TemplateAnchors, type TileKind } from "./scenario-text/index.ts";
 import { escapeMarkup, headerArgument, withHeaderArgument } from "./typst-source.ts";
 
 /** One value per resource. null means the contributor left it unset. */
@@ -94,12 +96,6 @@ export interface WizardAnswers {
 }
 
 /**
- * The wizard's own template: templates/default.typ without its commented
- * guidance, so a generated file holds only what the wizard asked about.
- */
-export const WIZARD_TEMPLATE_PATH = "templates/wizard.typ";
-
-/**
  * The categories the wizard offers. A campaign's template differs, so
  * campaign authors start from the blank template or a copy.
  */
@@ -126,22 +122,21 @@ export const INCOME_TRACK: Readonly<Record<"gold" | "building_materials" | "valu
 
 export interface Building {
   /** what WizardAnswers.buildings holds */
-  key: string;
+  key: keyof ScenarioText["buildings"];
   /** the name the wizard shows */
   label: string;
   /** the assets/glyphs basename the wizard shows */
   glyph: string;
   /** the glyph's -yellow variant for the dark theme, or null when it has none */
   darkGlyph: string | null;
-  /** what Town Buildings writes */
-  output: string;
 }
 
 /**
  * The Town Buildings the wizard offers, in the order the line writes them.
- * Only a Dwelling or a faction building carries its glyph in the book, joined
- * to its name by a hard space so a line break never parts them. A Dwelling
- * star keeps the default 10 points; a faction building glyph is drawn at 12.
+ * What the line says for each is in ScenarioText.buildings. Only a Dwelling or
+ * a faction building carries its glyph in the book, joined to its name by a
+ * hard space so a line break never parts them. A Dwelling star keeps the
+ * default 10 points; a faction building glyph is drawn at 12.
  */
 export const BUILDINGS: readonly Building[] = Object.freeze(
   (
@@ -151,56 +146,48 @@ export const BUILDINGS: readonly Building[] = Object.freeze(
         label: "Bronze Dwelling",
         glyph: "bronze",
         darkGlyph: null,
-        output: ":bronze:~Dwelling",
       },
       {
         key: "silver",
         label: "Silver Dwelling",
         glyph: "silver",
         darkGlyph: null,
-        output: ":silver:~Dwelling",
       },
       {
         key: "golden",
         label: "Golden Dwelling",
         glyph: "golden",
         darkGlyph: null,
-        output: ":golden:~Dwelling",
       },
       {
         key: "city_hall",
         label: "City Hall",
         glyph: "building_city_hall",
         darkGlyph: "building_city_hall-yellow",
-        output: "City Hall",
       },
       {
         key: "citadel",
         label: "Citadel",
         glyph: "building_citadel",
         darkGlyph: "building_citadel-yellow",
-        output: "Citadel",
       },
       {
         key: "mage_guild",
         label: "Mage Guild",
         glyph: "building_mage_guild",
         darkGlyph: "building_mage_guild-yellow",
-        output: "Mage Guild",
       },
       {
         key: "building_special_tent",
         label: "Faction-specific Building",
         glyph: "building_special_tent",
         darkGlyph: "building_special_tent-yellow",
-        output: ":building_special_tent-12:~Building",
       },
       {
         key: "building_special_gears",
         label: "Faction-specific Building",
         glyph: "building_special_gears",
         darkGlyph: "building_special_gears-yellow",
-        output: ":building_special_gears-12:~Building",
       },
     ] satisfies Building[]
   ).map((building) => Object.freeze(building)),
@@ -255,14 +242,20 @@ export function escapeTypst(text: string, mode: "full" | "keep-markup"): string 
 
 // --- formatting ---------------------------------------------------------------
 
+/** @returns the player counts in order, each once */
+function sortedCounts(counts: readonly number[]): number[] {
+  return [...new Set(counts)].sort((a, b) => a - b);
+}
+
 /**
  * The Player Count line's value: "2", "2--4", "2 or 3", "1, 2 or 4".
  * Duplicates are dropped; a run of three or more counts becomes a range.
  *
  * @returns "" for no counts
  */
-export function formatPlayerCount(counts: number[]): string {
-  const sorted = [...new Set(counts)].sort((a, b) => a - b);
+export function formatPlayerCount(counts: number[], language: Language | ScenarioText = "en"): string {
+  const text = typeof language === "string" ? SCENARIO_TEXT[language] : language;
+  const sorted = sortedCounts(counts);
   const items: string[] = [];
   let start = 0;
   while (start < sorted.length) {
@@ -272,14 +265,7 @@ export function formatPlayerCount(counts: number[]): string {
     else for (let k = start; k <= end; k++) items.push(`${sorted[k]}`);
     start = end + 1;
   }
-  if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`;
-}
-
-/** @returns "1st", "2nd", "3rd", "4th", "11th", "21st" */
-function ordinal(number: number): string {
-  const suffix = number % 100 >= 11 && number % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][number % 10] ?? "th");
-  return `${number}${suffix}`;
+  return items.length <= 1 ? items.join("") : text.either(items);
 }
 
 /** @returns the trimmed lines that hold anything */
@@ -306,31 +292,9 @@ function prose(text: string, mode: "full" | "keep-markup"): string {
     .join("\n\n  ");
 }
 
-/**
- * @param type e.g. "Far (II--III)"
- * @returns "1 × Far (II--III) Map Tile", "2 × … Map Tiles", "2P × … Map Tiles"
- */
-function tiles(count: TileCount, type: string): string {
-  if (typeof count === "object") {
-    return `${count.perPlayer === 1 ? "" : count.perPlayer}P × ${type} Map Tiles`;
-  }
-  return `${count} × ${type} Map Tile${count === 1 ? "" : "s"}`;
-}
-
 /** @returns whether the count asks for any Map Tile */
 function usesTiles(count: TileCount): boolean {
   return typeof count === "object" ? count.perPlayer > 0 : count > 0;
-}
-
-/**
- * The caption under a map image, as the book writes it: one layout for the
- * whole Scenario, or the player counts a layout is for.
- *
- * @returns e.g. "SCENARIO MAP LAYOUT", "2/4-PLAYER SCENARIO"
- */
-export function mapCaption(counts: number[]): string {
-  const sorted = [...new Set(counts)].sort((a, b) => a - b);
-  return sorted.length ? `${sorted.join("/")}-PLAYER SCENARIO` : "SCENARIO MAP LAYOUT";
 }
 
 /** @returns whether the contributor set any of the three */
@@ -340,17 +304,18 @@ function anySet(values: ResourceValues | undefined): boolean {
 
 /**
  * @param unset what an unset value writes
+ * @param none the word for an empty line
  * @param skipZero leave a 0 out, as Starting Resources do; the line reads
  *   None when every value is 0. Income keeps its 0s: each is a position on
  *   its track.
  */
-function resourceLine(values: ResourceValues, unset: ResourceValues, skipZero = false): string {
+function resourceLine(values: ResourceValues, unset: ResourceValues, none: string, skipZero = false): string {
   const keys: ("gold" | "building_materials" | "valuables")[] = ["gold", "building_materials", "valuables"];
   const parts = keys
     .map((key) => ({ key, value: typeof values[key] === "number" ? (values[key] as number) : unset[key] }))
     .filter(({ value }) => !skipZero || value !== 0)
     .map(({ key, value }) => `${value}~:${key}:`);
-  return parts.length ? parts.join(", ") : "None";
+  return parts.length ? parts.join(", ") : none;
 }
 
 /** @returns the path as the book names it from `dir`, e.g. "images/foo.png" under assets/ */
@@ -360,36 +325,6 @@ function relativeTo(path: string, under: string, dir: string): string {
 }
 
 // --- the template's placeholders ----------------------------------------------
-
-const ANCHORS = {
-  author: "*Author:* ...",
-  lore: "_... 1--2 two paragraphs to set the story ..._",
-  rounds: "... Rounds",
-  playerCounts: "*Player Count:* ...",
-  resources: "*Starting Resources:* X~:gold:, Y~:building_materials:, Z~:valuables:",
-  income: "*Starting Income:* A~:gold:, B~:building_materials:, C~:valuables:",
-  startingUnits: [
-    "*Starting Units:*",
-    '  - A "Few" :bronze: ...',
-    '  - A "Pack" of :silver: ...',
-    "  - :golden:",
-    "  - :azure:",
-  ].join("\n"),
-  buildings: "*Town Buildings:* :bronze: Dwelling ...",
-  tilePool: "*Map Tile Pool:* Each player takes X [random] Near/Far Map (A--B) Tiles ...",
-  mapSetup: [
-    "Take the following Map Tiles and arrange them as shown in the Scenario map layout:",
-    "  - W × Starting (I) Map Tile",
-    "  - X × Far (II--III) Map Tile",
-    "  - Y × Near (IV--V) Map Tile",
-    "  - Z × Center (VI--VII) Map Tile",
-  ].join("\n"),
-  victory: "== Victory Conditions\n\n  ...",
-  defeat: "== Defeat Conditions\n\n  ...",
-  timedEvents: "*2nd Round:*\n  - ...\n  - ...",
-  rules: "== Additional Rules\n\n  - ...",
-  maps: '// Name your map in assets/maps/ and remove the // signs:\n// #map("your_map.png", width: 12.6cm)',
-};
 
 /**
  * Replaces the first occurrence of `anchor`. Plain slicing, so a `$` in the
@@ -407,11 +342,12 @@ function itemize(items: string[]): string {
 }
 
 /**
- * Fills templates/wizard.typ with the wizard's answers. Each answered field
- * replaces its placeholder; a skipped one leaves the template text exactly as
- * it was. The title and the category's kind are always set.
+ * Fills a wizard.typ template with the wizard's answers, in the language the
+ * template names. Each answered field replaces its placeholder; a skipped one
+ * leaves the template text exactly as it was. The title and the category's kind
+ * are always set.
  *
- * @param template the text of templates/wizard.typ
+ * @param template the text of a language's wizard.typ
  * @returns the scenario's .typ source
  * @throws {TemplateAnchorError} when a placeholder an answer needs is missing
  */
@@ -421,9 +357,11 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
   }
   if (!headerArgument(template, "image")) throw new TemplateAnchorError("name", "#scenario(…, image: …)");
 
+  const words = SCENARIO_TEXT[scenarioLanguage(template)];
+  const { anchors, labels, headings } = words;
   let text = template;
-  const fill = (field: keyof typeof ANCHORS, replacement: string) => {
-    text = replaceAnchor(text, field, ANCHORS[field], replacement);
+  const fill = (field: keyof TemplateAnchors, replacement: string) => {
+    text = replaceAnchor(text, field, anchors[field], replacement);
   };
 
   if (answers.headerImage) {
@@ -431,19 +369,19 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
   }
 
   const author = answers.author?.trim();
-  if (author) fill("author", `*Author:* ${escapeTypst(author, "full")}`);
+  if (author) fill("author", `${labels.author} ${escapeTypst(author, "full")}`);
 
   const lore = nonEmptyLines(answers.lore ?? "").join(" ");
   if (lore) fill("lore", `_${escapeTypst(lore, "full")}_`);
 
-  if (typeof answers.rounds === "number") fill("rounds", `${answers.rounds} Rounds`);
+  if (typeof answers.rounds === "number") fill("rounds", words.rounds(answers.rounds));
 
-  const playerCount = formatPlayerCount(answers.playerCounts ?? []);
-  if (playerCount) fill("playerCounts", `*Player Count:* ${playerCount}`);
+  const playerCount = formatPlayerCount(answers.playerCounts ?? [], words);
+  if (playerCount) fill("playerCounts", `${labels.playerCount} ${playerCount}`);
 
   if (answers.resources && anySet(answers.resources)) {
     const zero: ResourceValues = { gold: 0, building_materials: 0, valuables: 0 };
-    fill("resources", `*Starting Resources:* ${resourceLine(answers.resources, zero, true)}`);
+    fill("resources", `${labels.resources} ${resourceLine(answers.resources, zero, words.none, true)}`);
   }
   if (answers.income && anySet(answers.income)) {
     const minimum: ResourceValues = {
@@ -451,55 +389,48 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
       building_materials: INCOME_TRACK.building_materials[0],
       valuables: INCOME_TRACK.valuables[0],
     };
-    fill("income", `*Starting Income:* ${resourceLine(answers.income, minimum)}`);
+    fill("income", `${labels.income} ${resourceLine(answers.income, minimum, words.none)}`);
   }
 
   const units = nonEmptyLines(answers.startingUnits ?? "").map((line) => escapeTypst(line, "keep-markup"));
-  if (units.length) fill("startingUnits", `*Starting Units:*\n${itemize(units)}`);
+  if (units.length) fill("startingUnits", `${labels.startingUnits}\n${itemize(units)}`);
 
   if (answers.buildings) {
     const chosen = BUILDINGS.filter((building) => answers.buildings?.includes(building.key));
-    const list = chosen.length ? chosen.map((building) => building.output).join(", ") : "None";
-    fill("buildings", `*Town Buildings:* ${list}`);
+    const list = chosen.length ? chosen.map((building) => words.buildings[building.key]).join(", ") : words.none;
+    fill("buildings", `${labels.buildings} ${list}`);
   }
 
   if (!answers.tilePool) {
     // Skipped or No: the line goes, and the blank line after it too, so one
     // blank line stays between its neighbors.
-    text = replaceAnchor(text, "tilePool", `${ANCHORS.tilePool}\n\n  `, "");
+    text = replaceAnchor(text, "tilePool", `${anchors.tilePool}\n\n  `, "");
   } else if (answers.tilePool) {
     const { far, near } = answers.tilePool;
-    const plural = (n: number) => (n === 1 ? "" : "s");
-    const parts: string[] = [];
-    if (far > 0) parts.push(`${far} random Far (II--III) Map Tile${plural(far)}`);
-    if (near > 0) parts.push(`${near} random Near (IV--V) Map Tile${plural(near)}`);
-    if (parts.length) fill("tilePool", `*Map Tile Pool:* Each player takes ${parts.join(" and ")}`);
+    if (far > 0 || near > 0) fill("tilePool", `${labels.tilePool} ${words.tilePool(far, near)}`);
   }
 
   if (answers.mapSetup) {
     const { starting, far, near, center } = answers.mapSetup;
-    const counts: [TileCount, string][] = [
-      [starting, "Starting (I)"],
-      [far, "Far (II--III)"],
-      [near, "Near (IV--V)"],
-      [center, "Center (VI--VII)"],
+    const counts: [TileCount, TileKind][] = [
+      [starting, "starting"],
+      [far, "far"],
+      [near, "near"],
+      [center, "center"],
     ];
     const used = counts.filter(([count]) => usesTiles(count));
     if (used.length) {
-      const perPlayer = used.some(([count]) => typeof count === "object")
-        ? " (P stands for the number of players)"
-        : "";
-      const intro = `Take the following Map Tiles and arrange them as shown in the Scenario map layout${perPlayer}:`;
-      const items = used.map(([count, type]) => tiles(count, type));
+      const intro = words.mapSetupIntro(used.some(([count]) => typeof count === "object"));
+      const items = used.map(([count, kind]) => words.tiles(count, kind));
       fill("mapSetup", `${intro}\n${itemize(items)}`);
     }
   }
 
   const victory = prose(answers.victory ?? "", "full");
-  if (victory) fill("victory", `== Victory Conditions\n\n  ${victory}`);
+  if (victory) fill("victory", `== ${headings.victory}\n\n  ${victory}`);
 
   const defeat = prose(answers.defeat ?? "", "full");
-  if (defeat) fill("defeat", `== Defeat Conditions\n\n  ${defeat}`);
+  if (defeat) fill("defeat", `== ${headings.defeat}\n\n  ${defeat}`);
 
   const events = [...(answers.timedEvents ?? [])]
     .sort((a, b) => a.round - b.round)
@@ -509,18 +440,18 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
     }))
     .filter((event) => event.lines.length);
   if (events.length) {
-    const blocks = events.map((event) => `*${ordinal(event.round)} Round:*\n${itemize(event.lines)}`);
+    const blocks = events.map((event) => `${words.eventHeading(event.round)}\n${itemize(event.lines)}`);
     fill("timedEvents", blocks.join("\n\n  "));
   }
 
   const rules = (answers.rules ?? []).map((rule) => prose(rule, "keep-markup")).filter(Boolean);
-  if (rules.length) fill("rules", `== Additional Rules\n\n${itemize(rules)}`);
+  if (rules.length) fill("rules", `== ${headings.rules}\n\n${itemize(rules)}`);
 
   if (answers.maps?.length) {
     const blocks = answers.maps.map((map) =>
       [
         "#v(3em)",
-        `#map("${relativeTo(map.path, "assets/maps", "assets/maps")}", width: 12.6cm, caption: [${mapCaption(map.counts)}])`,
+        `#map("${relativeTo(map.path, "assets/maps", "assets/maps")}", width: 12.6cm, caption: [${words.mapCaption(sortedCounts(map.counts))}])`,
       ].join("\n"),
     );
     fill("maps", blocks.join("\n\n"));

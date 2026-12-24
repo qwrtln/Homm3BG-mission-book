@@ -105,6 +105,12 @@ jobs:
             { print }
           ' "$page" > "$page.tmp" && mv "$page.tmp" "$page"
 
+      # The translated/ copies are not committed. --no-update leaves the .po files as they are.
+      - name: Generate the translations
+        run: |
+          docker run --rm -v "$PWD:/data" --user "$(id -u):$(id -g)" ghcr.io/qwrtln/homm3bg-typst:latest \
+            tools/translate.sh --no-update
+
       # What the compiler reads: the two books, the layout they import and
       # everything they add.
       - name: Copy scenario sources into repo/

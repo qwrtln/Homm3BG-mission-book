@@ -2,6 +2,7 @@
 // here so tier 1 can test them without a DOM. app/modules/dom.ts re-exports
 // these for its existing callers.
 
+import { toLatin } from "./latin-letters.ts";
 import { withoutExtension } from "./scenario-name.ts";
 
 /**
@@ -28,7 +29,7 @@ export function basenameNoExt(path: string): string {
  * if that leaves nothing.
  */
 export function sanitizeFilename(name: string): string {
-  const cleaned = name
+  const cleaned = toLatin(name)
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9_-]+/g, "_")

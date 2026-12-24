@@ -3,6 +3,8 @@
 // arithmetic, and the Map Tile count syntax. app/modules/wizard.ts turns these
 // into answers and drives the panes; the Typst itself is scenario-wizard.ts's.
 
+import type { Language } from "./languages.ts";
+import { SCENARIO_TEXT } from "./scenario-text/index.ts";
 import { INCOME_TRACK, MAX_PER_PLAYER, type TileCount } from "./scenario-wizard.ts";
 
 export const FIRST_ROUND = 4;
@@ -28,26 +30,6 @@ export const RESOURCE_LABELS: Readonly<Record<Resource, string>> = {
 
 /** What a Starting Resources field holds until the contributor changes it. */
 export const DEFAULT_RESOURCES: Readonly<Record<Resource, number>> = { gold: 10, building_materials: 0, valuables: 0 };
-
-/** What the Starting Units field holds until the contributor changes it: Chain Link's two lines. */
-export const DEFAULT_UNITS = [
-  'A "Pack" of the cheapest :bronze: Units',
-  'A "Few" of the most expensive :bronze: Units',
-].join("\n");
-
-/** The three inspiration chips offered above the Timed Events fields. */
-export const EVENT_CHIPS: readonly string[] = [
-  "Remove all Black Cubes from the map.",
-  "All Heroes gain +1~:movement:.",
-  "Each player may Search (2) :artifact:.",
-];
-
-/** The inspiration chips offered above the rule fields: rules the book's scenarios use most. */
-export const RULE_CHIPS: readonly string[] = [
-  "Level VII Neutral Combats cannot be skipped.",
-  "You cannot recruit a Secondary Hero.",
-  "*Obelisk:* Roll 1~:resource: or :treasure:.",
-];
 
 export const CHIPS_HINT = "Drag a chip onto a Round below, or click one to add it to the last-focused Round.";
 export const CHIPS_NEED_ROUND = "Pick a Round first.";
@@ -98,8 +80,16 @@ export interface WizardFields {
   ruleChipsHint: string;
 }
 
+/**
+ * The Starting Units after a change of language: the old language's default
+ * becomes the new one's, and typed text stays.
+ */
+export function relanguagedUnits(units: string, from: Language, to: Language): string {
+  return units === SCENARIO_TEXT[from].defaultUnits ? SCENARIO_TEXT[to].defaultUnits : units;
+}
+
 /** The fields of a wizard nobody has touched: empty, with the prefilled defaults. */
-export function initialWizardFields(): WizardFields {
+export function initialWizardFields(language: Language = "en"): WizardFields {
   return {
     name: "",
     category: null,
@@ -118,7 +108,7 @@ export function initialWizardFields(): WizardFields {
       building_materials: String(DEFAULT_RESOURCES.building_materials),
       valuables: String(DEFAULT_RESOURCES.valuables),
     },
-    units: DEFAULT_UNITS,
+    units: SCENARIO_TEXT[language].defaultUnits,
     buildings: [],
     pool: null,
     poolFar: "",

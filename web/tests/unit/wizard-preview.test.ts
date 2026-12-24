@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { AUTO_BUILD_DELAY_MS } from "../../shared/auto-build.ts";
-import { EVENT_CHIPS, initialWizardFields, RULE_CHIPS, type WizardFields } from "../../shared/wizard-fields.ts";
+import { SCENARIO_TEXT } from "../../shared/scenario-text/index.ts";
+import { initialWizardFields, type WizardFields } from "../../shared/wizard-fields.ts";
 import { PICK_DELAY_MS, type PreviewPanel, panelDelay, previewDelay } from "../../shared/wizard-preview.ts";
 
 const fields = (change: Partial<WizardFields> = {}): WizardFields => ({ ...initialWizardFields(), ...change });
@@ -33,8 +34,10 @@ test("a Round dropped with its text, and a new empty rule field, are picks", () 
 });
 
 test("a chip is a pick", () => {
-  assert.equal(delay({ rules: [""] }, { rules: [RULE_CHIPS[0]] }), PICK_DELAY_MS);
-  assert.equal(delay({ eventTexts: { 2: "a" } }, { eventTexts: { 2: `a\n${EVENT_CHIPS[0]}` } }), PICK_DELAY_MS);
+  for (const { ruleChips, eventChips } of Object.values(SCENARIO_TEXT)) {
+    assert.equal(delay({ rules: [""] }, { rules: [ruleChips[0]] }), PICK_DELAY_MS);
+    assert.equal(delay({ eventTexts: { 2: "a" } }, { eventTexts: { 2: `a\n${eventChips[0]}` } }), PICK_DELAY_MS);
+  }
 });
 
 const map = { preview: "blob:map", counts: [2], renameText: "a", mapCode: "" };

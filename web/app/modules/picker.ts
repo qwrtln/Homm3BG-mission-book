@@ -3,18 +3,19 @@
 // the store fields this writes; this module holds the behavior they and the
 // GitHub modules (github/*.ts) call into.
 
+import { parseTranslatedPath } from "../../shared/languages.ts";
 import { categoryOfPath } from "../../shared/scenario-name.ts";
 import { store } from "../store.ts";
-import { TEMPLATES } from "./config.ts";
+import { BLANK_TEMPLATES, blankTemplate } from "./config.ts";
 import { warmCompiler } from "./engine.ts";
 import { showPicker } from "./wizard.ts";
 
 /**
  * @param path
- * @returns whether path names one of config.ts's TEMPLATES rather than a real entry
+ * @returns whether path names one of config.ts's BLANK_TEMPLATES rather than a real entry
  */
 export function isTemplatePath(path: string): boolean {
-  return Object.values(TEMPLATES).some((t) => t.path === path);
+  return BLANK_TEMPLATES.some((t) => t.path === path);
 }
 
 /**
@@ -31,6 +32,19 @@ export function openCreate(): void {
 }
 
 /**
+ * Whether a pick has no place in a mode. Edit mode takes no blank template and
+ * no translated copy; a new scenario takes no scenario of another language.
+ */
+function outOfPlace(path: string, mode: "new" | "edit"): boolean {
+  const translation = parseTranslatedPath(path).language;
+  if (mode === "edit") return isTemplatePath(path) || translation !== "en";
+  if (isTemplatePath(path)) return false;
+  const { entries, scenarioLanguage } = store.getState();
+  const entry = entries.find((e) => e.path === path);
+  return entry !== undefined && entry.language !== scenarioLanguage;
+}
+
+/**
  * Switches between adding a new scenario and editing an existing one. Edit
  * mode has no name step and no blank templates: the scenario keeps its own
  * name and path. Both stay on screen, greyed out, so the picker looks the
@@ -44,8 +58,7 @@ export function setPickerMode(mode: "new" | "edit"): void {
   // the picker. The start choice (components/wizard/StartChoice.tsx) stays on screen.
   if (mode === "edit") showPicker();
   store.setState({ editBranch: null });
-  // A blank template picked in new mode is not something an edit can open.
-  if (mode === "edit" && pendingPath && isTemplatePath(pendingPath)) {
+  if (pendingPath && outOfPlace(pendingPath, mode)) {
     store.setState({ pendingPath: null, pendingTitle: "", chosenCategory: null });
   }
 }
@@ -70,7 +83,7 @@ export function selectPending(path: string, title: string, category: string | nu
   store.setState({
     pendingPath: path,
     pendingTitle: title,
-    chosenCategory: category ?? categoryOfPath(path),
+    chosenCategory: category ?? categoryOfPath(parseTranslatedPath(path).path),
     pickerError: null,
     createOpen: true,
   });
@@ -85,7 +98,8 @@ export function selectPending(path: string, title: string, category: string | nu
  * @param category draft-scenarios subdirectory, e.g. "clash" or "campaigns"
  */
 export function pickBlank(category: string): void {
-  const template = category === "campaigns" ? TEMPLATES.campaign : TEMPLATES.scenario;
+  const kind = category === "campaigns" ? "campaign" : "scenario";
+  const template = blankTemplate(kind, store.getState().scenarioLanguage);
   selectPending(template.path, template.title, category);
 }
 

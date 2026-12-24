@@ -6,7 +6,8 @@
 
 import type { Page } from "@playwright/test";
 
-import { fillScenarioTemplate, WIZARD_TEMPLATE_PATH } from "../../shared/scenario-wizard.ts";
+import { templatePath } from "../../shared/scenario-text/index.ts";
+import { fillScenarioTemplate } from "../../shared/scenario-wizard.ts";
 import { editorText } from "../helpers/editor.ts";
 import { expect, test } from "./fixtures.ts";
 
@@ -298,7 +299,7 @@ test("creating after panes 1-3 opens the editor at #/drafts/<category>/<file> wi
   await expect(page.locator("#scenario-title")).toHaveText(NAME);
   await expect(page.locator("#scenario-category")).toHaveValue("alliances");
 
-  const expected = fillScenarioTemplate(await repoFile(page, WIZARD_TEMPLATE_PATH), {
+  const expected = fillScenarioTemplate(await repoFile(page, templatePath("wizard", "en")), {
     name: NAME,
     category: "alliances",
     author: "Tier Two",
@@ -700,7 +701,7 @@ test("skipping panes 5 and 8 leaves their template text unchanged, skipping pane
   await reachSetup(page);
   await runSetup(page);
 
-  const template = await repoFile(page, WIZARD_TEMPLATE_PATH);
+  const template = await repoFile(page, templatePath("wizard", "en"));
   const expected = fillScenarioTemplate(template, {
     name: NAME,
     category: "clash",
@@ -1050,7 +1051,7 @@ test("uploaded maps appear in the wizard, the popover, and as captioned #map blo
     },
   });
 
-  const expected = fillScenarioTemplate(await repoFile(page, WIZARD_TEMPLATE_PATH), {
+  const expected = fillScenarioTemplate(await repoFile(page, templatePath("wizard", "en")), {
     name: NAME,
     category: "clash",
     rounds: 12,
@@ -1162,7 +1163,7 @@ test("a full run through all twelve panes produces a file with no answered place
     },
   });
 
-  const expected = fillScenarioTemplate(await repoFile(page, WIZARD_TEMPLATE_PATH), {
+  const expected = fillScenarioTemplate(await repoFile(page, templatePath("wizard", "en")), {
     name: NAME,
     category: "clash",
     author: "Full Run",

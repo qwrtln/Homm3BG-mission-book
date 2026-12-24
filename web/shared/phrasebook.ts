@@ -16,8 +16,10 @@ export interface Phrase {
   text: string;
   /** whether the text is a list item */
   item: boolean;
-  /** the `==` heading it stands under, spelled the same way across scenarios */
+  /** the `==` heading it stands under, in the scenario's language, spelled the same way across scenarios */
   section: string;
+  /** other ways the translations write that heading */
+  spellings?: string[];
   scenarios: PhraseSource[];
 }
 
@@ -26,6 +28,9 @@ export type Run = { glyph: string } | { text: string; bold: boolean; italic: boo
 
 /** Sections that hold flavor text rather than rules. */
 const STORY_HEADING = /\bstor(y|ies)\b/i;
+
+/** The section of a campaign that tells its story Round by Round, in wording of no use to another scenario. */
+const CAMPAIGN_EVENTS = "Timed Events";
 
 /** Headings that name the same section under another spelling. */
 const SECTION_NAMES: Record<string, string> = { "Victory Condition": "Victory Conditions" };
@@ -40,7 +45,7 @@ const WRAPPERS = new Set(["align", "balanced-columns", "box", "columns", "emph",
 const STATEMENTS = new Set(["import", "let", "set", "show"]);
 
 /** The offset just past the bracket that closes the one at `open`; the end of the source when none does. */
-function past(source: string, open: number): number {
+export function pastBracket(source: string, open: number): number {
   const opening = source[open];
   const close = opening === "(" ? ")" : "]";
   let depth = 0;
@@ -50,7 +55,7 @@ function past(source: string, open: number): number {
     else if (opening === "(" && char === '"') {
       const string = /^"(?:[^"\\\n]|\\.)*"/.exec(source.slice(at));
       if (string) at += string[0].length - 1;
-    } else if (opening === "(" && char === "[") at = past(source, at) - 1;
+    } else if (opening === "(" && char === "[") at = pastBracket(source, at) - 1;
     else if (char === opening) depth++;
     else if (char === close && --depth === 0) return at + 1;
   }
@@ -71,13 +76,13 @@ function withoutCommands(source: string): string {
     let at = match.index + match[0].length;
     if (STATEMENTS.has(name)) {
       while (at < source.length && source[at] !== "\n") {
-        at = source[at] === "(" || source[at] === "[" ? past(source, at) : at + 1;
+        at = source[at] === "(" || source[at] === "[" ? pastBracket(source, at) : at + 1;
       }
     } else {
-      if (source[at] === "(") at = past(source, at);
+      if (source[at] === "(") at = pastBracket(source, at);
       const blocks: string[] = [];
       while (source[at] === "[") {
-        const end = past(source, at);
+        const end = pastBracket(source, at);
         blocks.push(source.slice(at + 1, end - 1));
         at = end;
       }
@@ -104,24 +109,57 @@ function dedented(lines: string[]): string {
     .trim();
 }
 
-const ITEM = /^(\s*)[-+]\s+/;
+/** The start of a list item. */
+export const ITEM = /^(\s*)[-+]\s+/;
 const HEADING = /^\s*(=+)\s+(.*)$/;
+
+/** A scenario's lines without comments, commands and labels. */
+function contentLines(source: string): string[] {
+  return withoutCommands(withoutComments(source))
+    .replace(/(?<!\\)<[A-Za-z][\w:.-]*>/g, "")
+    .split("\n");
+}
+
+/** The heading a line holds when it starts a section, else null. A deeper heading only splits one. */
+export function sectionHeading(line: string): string | null {
+  const heading = HEADING.exec(line);
+  return heading && heading[1].length <= 2 ? markupToText(heading[2]) : null;
+}
+
+/** What two headings of one section have in common, however they are capitalized. */
+export function sectionKey(heading: string): string {
+  return sectionName(heading).replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+/** The text of each heading that starts a section, in order. A deeper heading splits one and does not count. */
+function sectionHeadings(lines: string[]): string[] {
+  return lines.flatMap((line) => {
+    const heading = HEADING.exec(line);
+    return heading && heading[1].length <= 2 ? [heading[2]] : [];
+  });
+}
 
 /** The phrases of one scenario's rules sections, in source order. A list item keeps the items nested in it. */
 export function extractPhrases(source: string): Omit<Phrase, "scenarios">[] {
-  const lines = withoutCommands(withoutComments(source))
-    .replace(/(?<!\\)<[A-Za-z][\w:.-]*>/g, "")
-    .split("\n");
+  const lines = contentLines(source);
+  return phrasesUnder(lines, sectionHeadings(lines));
+}
+
+/** The phrases of the lines, each under the English heading in `headings` at its own heading's place. */
+function phrasesUnder(lines: string[], headings: string[]): Omit<Phrase, "scenarios">[] {
   const phrases: Omit<Phrase, "scenarios">[] = [];
   // Null before the first heading, where the author, source and flavor text stand, and in a story.
   let section: string | null = null;
+  let sections = 0;
   let at = 0;
   while (at < lines.length) {
     const line = lines[at];
     const heading = HEADING.exec(line);
     if (heading) {
-      // A deeper heading splits a section; it does not start one.
-      if (heading[1].length <= 2) section = STORY_HEADING.test(heading[2]) ? null : sectionName(heading[2]);
+      if (heading[1].length <= 2) {
+        const english = headings[sections++];
+        section = STORY_HEADING.test(english) ? null : sectionName(english);
+      }
       at++;
       continue;
     }
@@ -157,12 +195,41 @@ export function extractPhrases(source: string): Omit<Phrase, "scenarios">[] {
   return phrases;
 }
 
-/** The phrases of several scenarios, an identical wording in one section listed once with every scenario using it. */
-export function mergePhrases(scenarios: { path: string; source: string }[]): Phrase[] {
+/** A scenario to take phrases from. */
+export interface PhraseScenario {
+  /** the English source's path */
+  path: string;
+  source: string;
+  /** the English source, when `source` is its translation */
+  english?: string;
+}
+
+/**
+ * The phrases of several scenarios in one language, an identical wording in
+ * one section listed once with every scenario using it. A campaign's Timed
+ * Events are left out. A translation has the headings of its English source in
+ * the same order, so that source says which section is which; one whose
+ * headings do not match adds nothing.
+ */
+export function mergePhrases(scenarios: PhraseScenario[]): Phrase[] {
   const merged = new Map<string, Phrase>();
-  for (const { path, source } of scenarios) {
+  // By English section name: how often the translations spell it each way.
+  const spellings = new Map<string, Map<string, number>>();
+  for (const { path, source, english } of scenarios) {
+    const lines = contentLines(source);
+    const own = sectionHeadings(lines);
+    const headings = english === undefined ? own : sectionHeadings(contentLines(english));
+    if (headings.length !== own.length) continue;
+    if (english !== undefined) {
+      headings.forEach((heading, index) => {
+        const counts = spellings.get(sectionName(heading)) ?? new Map<string, number>();
+        const spelling = markupToText(own[index]);
+        spellings.set(sectionName(heading), counts.set(spelling, (counts.get(spelling) ?? 0) + 1));
+      });
+    }
     const title = markupToText(headerArgument(source, "title")?.content ?? "") || path;
-    for (const phrase of extractPhrases(source)) {
+    for (const phrase of phrasesUnder(lines, headings)) {
+      if (path.startsWith("campaigns/") && phrase.section === CAMPAIGN_EVENTS) continue;
       const key = `${phrase.section}\n${phrase.text.replace(/\s+/g, " ")}`;
       let found = merged.get(key);
       if (!found) {
@@ -172,7 +239,10 @@ export function mergePhrases(scenarios: { path: string; source: string }[]): Phr
       if (!found.scenarios.some((scenario) => scenario.path === path)) found.scenarios.push({ title, path });
     }
   }
-  return [...merged.values()];
+  return [...merged.values()].map((phrase) => {
+    const [most, ...others] = [...(spellings.get(phrase.section) ?? [])].sort((a, b) => b[1] - a[1]);
+    return most ? { ...phrase, section: most[0], spellings: others.map(([spelling]) => spelling) } : phrase;
+  });
 }
 
 /** `#plain("2nd")` as it prints. */
@@ -286,21 +356,4 @@ export function phraseRuns(text: string): Run[] {
     else add(token);
   }
   return runs;
-}
-
-/**
- * What to write at the cursor for a phrase, given the line the cursor is on.
- * A blank line takes the phrase; after a used one it starts a new line, or a
- * new paragraph. Every line keeps the cursor line's indentation.
- *
- * @param line the cursor's whole line; the cursor is taken to be at its end
- */
-export function phraseInsertion(phrase: Pick<Phrase, "text" | "item">, line: string): string {
-  const indent = /^\s*/.exec(line)?.[0] ?? "";
-  const body = phrase.text
-    .split("\n")
-    .map((part) => (part ? indent + part : part))
-    .join("\n");
-  if (!line.trim()) return body.slice(indent.length);
-  return `${phrase.item ? "\n" : "\n\n"}${body}`;
 }

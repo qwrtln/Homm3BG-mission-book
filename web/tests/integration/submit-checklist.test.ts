@@ -8,7 +8,7 @@ import type { Locator, Page } from "@playwright/test";
 
 import { UPSTREAM_OWNER, UPSTREAM_REPO } from "../../shared/github-contrib.ts";
 import { CHECKLIST_ITEMS, pullRequestBody } from "../../shared/submit-checklist.ts";
-import { editorBox } from "../helpers/editor.ts";
+import { editorBox, editorText, setEditorText } from "../helpers/editor.ts";
 import { BUILT_STATUS, engineCalls, expect, type GithubRoute, openScenarioList, test } from "./fixtures.ts";
 import { holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
@@ -25,6 +25,7 @@ const UPSTREAM_PATH = `/repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`;
 const PR_URL = `https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/pull/7`;
 
 const UNSAVED = "Save your changes";
+const FOREIGN = /English only/;
 const UNBUILT = "Build the PDF from your saved text";
 const BUILDING = "Wait for the build to finish";
 
@@ -258,6 +259,28 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     await expect(page.locator("#submit-confirm")).toBeEnabled();
   });
 
+  test("a scenario in another language saves, but gets no pull request until it is in English", async ({ app }) => {
+    const { page } = app;
+    await signInAs(page);
+    await openBlankClash(page);
+    const english = await editorText(page);
+    await setEditorText(page, english.replace("#scenario(", '#set text(lang: "pl")\n\n#scenario('));
+    await save(page);
+    await build(page);
+    const seen = recordGithubRequests(page);
+
+    await openDialog(page);
+    await expect(page.locator("#submit-blockers li")).toHaveText([FOREIGN]);
+    await expect(page.locator("#submit-checklist")).toBeHidden();
+    await expect(page.locator("#submit-confirm")).toBeDisabled();
+    await page.locator("#submit-cancel").click();
+    expect(createdPulls(seen)).toEqual([]);
+
+    await setEditorText(page, english);
+    await openDialog(page);
+    await expectBlockers(page, [UNSAVED]);
+  });
+
   test("a save running when the dialog opens is re-checked when it ends", async ({ app }) => {
     const { page } = app;
     await signInAs(page);
@@ -382,5 +405,28 @@ test.describe("a member editing a scenario in place", () => {
     await expect(page.locator("#github-pr-link")).toBeVisible();
     await expect(page.locator("#submit-dialog")).toBeHidden();
     expect(createdPulls(seen)).toHaveLength(1);
+  });
+
+  test("changed to another language: the dialog stops the pull request", async ({ app }) => {
+    const { page } = app;
+    await signInAs(page);
+    await page.locator("#start-edit").click();
+    const results = await openScenarioList(page);
+    await results.first().dispatchEvent("mousedown");
+    await page.locator("#go").click();
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
+    const english = await editorText(page);
+    await setEditorText(page, `#set text(lang: "pl")\n${english}`);
+    await save(page);
+
+    await openDialog(page);
+    await expect(page.locator("#submit-blockers li")).toHaveText([FOREIGN]);
+    await expect(page.locator("#submit-confirm")).toBeDisabled();
+    await page.locator("#submit-cancel").click();
+
+    // The branch still holds the Polish text until the English one is saved.
+    await setEditorText(page, english);
+    await openDialog(page);
+    await expect(page.locator("#submit-confirm")).toBeDisabled();
   });
 });

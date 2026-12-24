@@ -5,6 +5,8 @@
 
 import type { Page } from "@playwright/test";
 
+import { withScenarioLanguage } from "../../shared/languages.ts";
+import { SCENARIO_TEXT, templatePath } from "../../shared/scenario-text/index.ts";
 import { editorText, setEditorText } from "../helpers/editor.ts";
 import { BUILT_STATUS, expect, OPEN_ROW, openCreate, test } from "./fixtures.ts";
 import { enterWorkspace, failCompiles, forgetEngineCalls, holdCompiles, SCENARIO_NAME } from "./workspace.ts";
@@ -323,4 +325,75 @@ test.describe("on a phone", () => {
 
     expect(errors, "the page reported errors on a phone").toEqual([]);
   });
+});
+
+/** The language the last compile was asked for, and the source it read. */
+async function lastLanguageCompile(page: Page): Promise<{ lang: string; text: string } | undefined> {
+  return page.evaluate(() => {
+    const call = (globalThis.__stubEngineCalls ?? []).filter((c) => c.method === "Worker.compile").at(-1);
+    if (!call) return undefined;
+    const { inputs, source, files } = call.args[0] as {
+      inputs: { lang: string };
+      source: string;
+      files: { path: string; content: unknown }[];
+    };
+    return { lang: inputs.lang, text: String(files.find((file) => file.path === source)?.content) };
+  });
+}
+
+test("the wizard writes in the scenario language, and follows a change of it", async ({ app }) => {
+  const { page, errors } = app;
+  const polish = SCENARIO_TEXT.pl;
+  // A checkout without the Polish template gets the English one under the Polish marker.
+  await page.route("**/repo/templates/pl/wizard.typ", async (route) => {
+    const response = await route.fetch();
+    if (response.ok()) return route.fulfill({ response });
+    const english = await page.request.get(`/web/repo/${templatePath("wizard", "en")}`);
+    return route.fulfill({ body: withScenarioLanguage(await english.text(), "pl") });
+  });
+  const units = page.locator("#wizard-units");
+  const choose = (language: string) => page.locator(`#language-choice input[value='${language}']`).check();
+
+  await openPreview(page);
+  await expect(units).toHaveValue(SCENARIO_TEXT.en.defaultUnits);
+
+  await test.step("Polish rebuilds the preview, with Polish units and chips", async () => {
+    await forgetEngineCalls(page);
+    await choose("pl");
+    await expect.poll(async () => (await lastLanguageCompile(page))?.lang).toBe("pl");
+    expect((await lastLanguageCompile(page))?.text).toContain('#set text(lang: "pl")');
+    expect((await lastLanguageCompile(page))?.text).toContain(polish.untitled);
+    await previewBuilt(page);
+    await expect(units).toHaveValue(polish.defaultUnits);
+    await expect(page.locator("#wizard-chips .wizard-chip")).toHaveText([...polish.eventChips]);
+    await expect(page.locator("#wizard-rule-chips .wizard-chip")).toHaveText([...polish.ruleChips]);
+  });
+
+  await test.step("typed units survive a change of language", async () => {
+    await page.locator("#wizard-name").fill("Language Probe");
+    await page.locator("#wizard-category").getByLabel("Clash").check();
+    await page.locator("#wizard-next").click();
+    await page.locator("#wizard-next").click();
+    await page.locator("#wizard-rounds button[data-value='12']").click();
+    await page.locator("#wizard-next").click();
+    await page.locator("#wizard-next").click();
+    await units.fill("My own Unit");
+    await choose("en");
+    await expect(units).toHaveValue("My own Unit");
+    await choose("pl");
+    await expect(units).toHaveValue("My own Unit");
+  });
+
+  await test.step("the created scenario names Polish", async () => {
+    const step = page.locator("#wizard-step");
+    for (let next = 5; next <= 12; next++) {
+      await expect(step).toHaveText(`Step ${next} of 12`);
+      await page.locator("#wizard-next").click();
+    }
+    await expect.poll(() => editorText(page)).toContain('#set text(lang: "pl")');
+    expect(await editorText(page)).toContain(polish.kinds.clash);
+    expect(await editorText(page)).toContain("My own Unit");
+  });
+
+  expect(errors, "the page reported errors while the language changed").toEqual([]);
 });

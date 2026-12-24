@@ -152,7 +152,7 @@ page. Reuse the primitive:
 | Text field | `<TextInput>` in `components/ui/TextInput.tsx`: one-line input, `aria-invalid` shows the error border |
 | Disclosure | `<Disclosure>` in `components/ui/Disclosure.tsx`: a native `<details>` with a chevron, controlled by `open` |
 | Hyperlink | `<Link>` in `components/ui/Link.tsx`: accent color, visible focus ring, `external` for a new tab |
-| Drop-down | `<Select>` in `components/ui/Select.tsx` |
+| Drop-down | `<ListSelect>` in `components/ui/ListSelect.tsx`: the open list is in the app's look too. `<Select>` in `components/ui/Select.tsx` is the native one, whose list the browser draws |
 | Menu | `<MenuList>`, `<MenuItem>` and `useMenu()` in `components/ui/Menu.tsx` and `useMenu.ts`: the ARIA menu behavior |
 | Dialog | `<Dialog>` in `components/ui/Dialog.tsx`, a native `<dialog>` |
 | Confirmation | `confirmAction()` / `confirmDelete()` in `modules/dom.ts`, shown by `ConfirmDialog` |

@@ -28,6 +28,7 @@
     "tests",
     "glyph-usage.ts",
     "phrasebook-index.ts",
+    "translations-index.ts",
     "vite.config.ts"
   ]
 }

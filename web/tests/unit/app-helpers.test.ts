@@ -28,6 +28,8 @@ test("sanitizeFilename produces a safe .tex basename", () => {
   assert.equal(sanitizeFilename("keep-the-dashes"), "keep-the-dashes");
   assert.equal(sanitizeFilename("!!!"), "untitled", "a name with nothing usable still yields a file name");
   assert.equal(sanitizeFilename(""), "untitled");
+  assert.equal(sanitizeFilename("Żółty Smok"), "zolty_smok");
+  assert.equal(sanitizeFilename("Битва за Грааль"), "bitva_za_graal");
 });
 
 test("storageKey namespaces a draft by its repository path", () => {

@@ -7,6 +7,7 @@ import wasmUrl from "@myriaddreamin/typst-ts-web-compiler/pkg/typst_ts_web_compi
 import { type Diagnostic, FONT_FILES } from "../../shared/build-plan.ts";
 import { type DownloadProgress, WASM_BYTES } from "../../shared/download-progress.ts";
 import { encodePng, type Faded, fadedPictures } from "../../shared/faded.ts";
+import { isLanguage, translatedPath } from "../../shared/languages.ts";
 import { addedFiles, COMMON_FILES, namedAssets } from "../../shared/prefetch.ts";
 
 /** What the page sends: first where the book is, then one job per build. */
@@ -17,11 +18,13 @@ export type EngineRequest =
       id: number;
       main: string;
       inputs: Record<string, string>;
+      /** where the compiler reads the scenario: translatedPath for a language other than English */
+      source: string;
       /** files that stand in for, or beside, the repository's: the editor's text and the uploads */
       files: { path: string; content: string | Uint8Array }[];
     }
   /** Compiles the repository's copy to fill the caches. Nothing answers. */
-  | { type: "warm"; main: string; inputs: Record<string, string> };
+  | { type: "warm"; main: string; inputs: Record<string, string>; source: string };
 
 /** What the worker answers. `ready` and `failed` answer init. */
 export type EngineReply =
@@ -213,6 +216,7 @@ async function mapFaded(typst: TypstCompiler, text: string, replaced: Set<string
 async function compilePdf(
   main: string,
   inputs: Record<string, string>,
+  scenario: string,
   shadows: { path: string; content: string | Uint8Array }[],
 ) {
   const typst = await (compiler as Promise<TypstCompiler>);
@@ -221,7 +225,6 @@ async function compilePdf(
   for (const { path, content } of shadows) {
     typst.mapShadow(`/${path}`, typeof content === "string" ? encoder.encode(content) : content);
   }
-  const scenario = `${inputs.scenario}.typ`;
   const shadow = shadows.find(({ path }) => path === scenario)?.content ?? read(`/${scenario}`) ?? "";
   const text = typeof shadow === "string" ? shadow : new TextDecoder().decode(shadow);
   const ready = await mapFaded(typst, text, new Set(shadows.map(({ path }) => path)));
@@ -254,7 +257,7 @@ async function handle(data: EngineRequest, ahead: Promise<unknown>): Promise<voi
   await ahead;
   if (data.type === "warm") {
     try {
-      await compilePdf(data.main, data.inputs, []);
+      await compilePdf(data.main, data.inputs, data.source, []);
     } catch {
       // Silent, but a compiler that threw may stay broken: the next answer says so.
       stale = true;
@@ -262,9 +265,9 @@ async function handle(data: EngineRequest, ahead: Promise<unknown>): Promise<voi
     if (stale) worker.postMessage({ type: "spoiled" });
     return;
   }
-  const { id, main, inputs } = data;
+  const { id, main, inputs, source } = data;
   try {
-    const result = await compilePdf(main, inputs, data.files);
+    const result = await compilePdf(main, inputs, source, data.files);
     const pdf = result.result ?? null;
     // The library has no way to say "not found": a missing file reads to the
     // compiler as a directory.
@@ -293,10 +296,13 @@ worker.onmessage = ({ data }) => {
     bookUrl = data.bookUrl;
     common = prefetchCommon();
   } else {
-    const path = `${data.inputs.scenario}.typ`;
+    const path = data.source;
     const content = data.type === "compile" ? data.files.find((file) => file.path === path)?.content : undefined;
     const text = typeof content === "string" ? content : undefined;
-    ahead = Promise.all([common, prefetchScenario(path, text)]);
+    // The book imports its short texts from the language's own copy.
+    const { lang } = data.inputs;
+    const texts = isLanguage(lang) && lang !== "en" ? [translatedPath("sections/language_metadata.typ", lang)] : [];
+    ahead = Promise.all([common, prefetch(texts), prefetchScenario(path, text)]);
   }
   queue = queue.then(() => {
     // A pick changed since, or a build came: the warm-up would only hold that up.

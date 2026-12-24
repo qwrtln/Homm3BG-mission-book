@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  atScenarioPath,
   builtStatus,
   type Diagnostic,
   diagnosticsLog,
@@ -77,8 +78,39 @@ test("a draft compiles the drafts book, anything else the Mission Book", () => {
   assert.deepEqual(planBuild("draft-scenarios/clash/x.typ"), {
     main: "draft-scenarios/drafts.typ",
     inputs: { lang: "en", scenario: "draft-scenarios/clash/x" },
+    source: "draft-scenarios/clash/x.typ",
   });
   assert.equal(planBuild("templates/default.typ").main, "main.typ");
+});
+
+test("a scenario in another language builds with it, read from the translated path", () => {
+  assert.deepEqual(planBuild("draft-scenarios/clash/x.typ", "pl"), {
+    main: "draft-scenarios/drafts.typ",
+    inputs: { lang: "pl", scenario: "draft-scenarios/clash/x" },
+    source: "draft-scenarios/clash/translated/pl/x.typ",
+  });
+});
+
+test("a translated path names its own language", () => {
+  const expected = {
+    main: "main.typ",
+    inputs: { lang: "pl", scenario: "clash/x" },
+    source: "clash/translated/pl/x.typ",
+  };
+  assert.deepEqual(planBuild("clash/translated/pl/x.typ"), expected);
+  assert.deepEqual(planBuild("clash/translated/pl/x.typ", "de"), expected);
+});
+
+test("diagnostics at the translated path are placed at the open scenario", () => {
+  const source = "clash/translated/pl/x.typ";
+  const diagnostics = [error(`/${source}`, "1:1-1:9", "boom"), error("/lib/book.typ", "1:0-1:1", "x")];
+  const placed = atScenarioPath(diagnostics, source, PATH);
+  assert.deepEqual(
+    placed.map((d) => d.path),
+    ["/clash/x.typ", "/lib/book.typ"],
+  );
+  assert.equal(firstError(placed), "clash/x.typ:2: boom");
+  assert.deepEqual(errorSpot(placed, PATH, "a\n#nonsense\n"), { line: 2, from: 1, to: 9 });
 });
 
 const PATH = "clash/x.typ";

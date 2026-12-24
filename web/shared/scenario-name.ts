@@ -1,3 +1,5 @@
+import { LANGUAGE_CODES, scenarioLanguage } from "./languages.ts";
+import { SCENARIO_TEXT } from "./scenario-text/index.ts";
 import { headerArgument, markupToText, withHeaderArgument } from "./typst-source.ts";
 
 // What a contributor may type as a scenario name on the welcome screen.
@@ -102,29 +104,30 @@ export function newScenarioDir(category: string): string {
 }
 
 /**
- * The kind a scenario names as its header's type, for each category with one
- * fixed kind. A campaign's kind names the campaign itself, so it has no entry.
+ * The kind a scenario names as its header's type, in English, for each category
+ * with one fixed kind. A campaign's kind names the campaign itself, so it has
+ * no entry.
  */
-export const SCENARIO_KINDS: Readonly<Record<string, string>> = Object.freeze({
-  clash: "Clash Scenario",
-  coops: "Cooperative Scenario",
-  alliances: "Alliance Scenario",
-});
+export const SCENARIO_KINDS: Readonly<Record<string, string>> = SCENARIO_TEXT.en.kinds;
 
 /**
- * Makes a scenario's header name the kind of its category. Only a standard
- * kind is replaced: a hand-written one such as "Clash/Alliance Scenario" and
- * every campaign header stay as they are, as does any source filed under
- * campaigns.
+ * Makes a scenario's header name the kind of its category, in the language the
+ * source names. Only a standard kind of some language is replaced: a
+ * hand-written one such as "Clash/Alliance Scenario" and every campaign header
+ * stay as they are, as does any source filed under campaigns.
  *
  * @param source one scenario's source
  * @param category one of DRAFT_CATEGORIES
  * @returns the source, with at most the header's kind changed
  */
 export function withScenarioKind(source: string, category: string): string {
-  const kind = SCENARIO_KINDS[category];
+  const kinds: Readonly<Record<string, string>> = SCENARIO_TEXT[scenarioLanguage(source)].kinds;
+  const kind = kinds[category];
   const current = headerArgument(source, "type");
-  if (!kind || !current || !Object.values(SCENARIO_KINDS).includes(current.content)) return source;
+  const standard = LANGUAGE_CODES.some((code) =>
+    Object.values(SCENARIO_TEXT[code].kinds).includes(current?.content ?? ""),
+  );
+  if (!kind || !standard) return source;
   return withHeaderArgument(source, "type", kind);
 }
 

@@ -1,18 +1,20 @@
 import glyphs from "virtual:glyphs";
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import { type Language, scenarioLanguage } from "../../shared/languages.ts";
 import { type Phrase, phraseRuns, phraseSections, searchPhrases } from "../../shared/phrasebook.ts";
 import { REPO } from "../modules/config.ts";
-import { insertPhrase, loadPhrases } from "../modules/phrasebook.ts";
+import { cursorSection, insertPhrase, loadPhrases, placeOf } from "../modules/phrasebook.ts";
 import { dialogClosed, useAppStore } from "../store.ts";
 import { Button } from "./ui/Button.tsx";
 import { Dialog, DialogActions, DialogTitle } from "./ui/Dialog.tsx";
-import { Select } from "./ui/Select.tsx";
+import { ListSelect } from "./ui/ListSelect.tsx";
 import { TextInput } from "./ui/TextInput.tsx";
 
 /** The most results drawn at once. */
 const MAX_ROWS = 30;
 
 const HINT = 'Type a word or two, such as "obelisk" or "treasure die". Or choose a section.';
+const HINT_TRANSLATED = "Type a word or two in the scenario's language. Or choose a section.";
 
 /** The two glyphs lib/book.typ draws from pictures outside assets/glyphs/. */
 const PICTURE_GLYPHS = new Set(["hp", "population_token"]);
@@ -57,14 +59,23 @@ function sourceLine({ section, scenarios }: Phrase): string {
   return `${section} · ${titles.join(", ")}${more > 0 ? ` and ${more} more` : ""}`;
 }
 
+/** What picking a phrase does, said before it is picked. */
+function actionLabel(phrase: Phrase): string {
+  const { section, line } = placeOf(phrase);
+  return section === null ? `Insert at line ${line}` : `Add to ${section}`;
+}
+
 /**
- * Search over the wording of the book's rules. The search box keeps the focus:
- * the arrow keys move the marked result, Enter or a click writes it into the
- * editor and closes the dialog.
+ * Search over the wording of the book's rules, in the language of the open
+ * scenario. It opens on the section the cursor is in. The search box keeps the
+ * focus: the arrow keys move the marked result, Enter or a click writes it into
+ * its section of the scenario and closes the dialog.
  */
 export function PhrasebookDialog() {
   const open = useAppStore((s) => s.dialogs.phrasebook);
-  const [phrases, setPhrases] = useState<Phrase[] | null>(null);
+  // Read while the dialog is open only: the text cannot change under it.
+  const language = useAppStore((s) => (s.dialogs.phrasebook ? scenarioLanguage(s.editorText) : null));
+  const [loaded, setLoaded] = useState<{ language: Language; phrases: Phrase[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
   const [section, setSection] = useState("");
@@ -75,14 +86,37 @@ export function PhrasebookDialog() {
   const picked = useRef<Phrase | null>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (language === null) return;
     setActive(0);
     setFailed(false);
     input.current?.focus();
     input.current?.select();
-    loadPhrases().then(setPhrases, () => setFailed(true));
-  }, [open]);
+    let current = true;
+    loadPhrases(language).then(
+      (phrases) => {
+        if (!current) return;
+        setLoaded({ language, phrases });
+        setSection(cursorSection(phrases));
+      },
+      () => {
+        if (current) setFailed(true);
+      },
+    );
+    return () => {
+      current = false;
+    };
+  }, [language]);
 
+  // The last search means nothing in another language.
+  const searched = useRef<Language | null>(null);
+  useEffect(() => {
+    if (language === null) return;
+    if (searched.current !== null && searched.current !== language) setQuery("");
+    searched.current = language;
+  }, [language]);
+
+  // Another language's phrases never show, not even while the right ones load.
+  const phrases = loaded !== null && loaded.language === language ? loaded.phrases : null;
   const sections = useMemo(() => phraseSections(phrases ?? []), [phrases]);
   const results = useMemo(
     () => (query.trim() || section ? searchPhrases(phrases ?? [], query, section) : []),
@@ -90,6 +124,10 @@ export function PhrasebookDialog() {
   );
   const shown = results.slice(0, MAX_ROWS);
   const hidden = results.length - shown.length;
+  const elsewhere = useMemo(
+    () => (query.trim() && section && !results.length ? searchPhrases(phrases ?? [], query).length : 0),
+    [phrases, query, section, results],
+  );
 
   useEffect(() => {
     list.current?.children[active]?.scrollIntoView({ block: "nearest" });
@@ -129,7 +167,8 @@ export function PhrasebookDialog() {
   let message = "";
   if (failed) message = "The phrasebook did not load. Close this and try again.";
   else if (!phrases) message = "Loading…";
-  else if (!query.trim() && !section) message = HINT;
+  else if (!query.trim() && !section) message = language === "en" ? HINT : HINT_TRANSLATED;
+  else if (elsewhere) message = `No rule in ${section} matches. Other sections have ${elsewhere}.`;
   else if (!results.length) message = "No rule matches. Try fewer or shorter words, or choose All sections.";
   else if (hidden > 0) message = `${hidden} more match. Type another word to narrow the list.`;
 
@@ -154,6 +193,7 @@ export function PhrasebookDialog() {
           aria-activedescendant={shown.length ? `phrasebook-result-${active}` : undefined}
           placeholder="Search the rules of the book…"
           autoComplete="off"
+          className="[font-family:inherit]"
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -161,22 +201,16 @@ export function PhrasebookDialog() {
           }}
           onKeyDown={handleKeyDown}
         />
-        <Select
+        <ListSelect
           id="phrasebook-section"
-          aria-label="Section"
+          label="Section"
+          options={[{ value: "", label: "All sections" }, ...sections.map((name) => ({ value: name, label: name }))]}
           value={section}
-          onChange={(event) => {
-            setSection(event.target.value);
+          onChange={(name) => {
+            setSection(name);
             restart();
           }}
-        >
-          <option value="">All sections</option>
-          {sections.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </Select>
+        />
         <div
           id="phrasebook-results"
           ref={list}
@@ -197,14 +231,30 @@ export function PhrasebookDialog() {
             >
               <span className="min-w-0 flex-1 wrap-break-word">
                 <Wording text={phrase.text} />
-                <span className="block text-small text-muted">{sourceLine(phrase)}</span>
+                <span className="flex flex-wrap justify-between gap-x-3 text-small">
+                  <span className="text-muted">{sourceLine(phrase)}</span>
+                  <span className="ml-auto font-bold text-accent">{actionLabel(phrase)}</span>
+                </span>
               </span>
-              <span className="shrink-0 text-small font-bold text-accent">Insert</span>
             </div>
           ))}
         </div>
         <p id="phrasebook-message" className="text-small text-muted" role="status">
           {message}
+          {section && (
+            <Button
+              id="phrasebook-all"
+              variant="link"
+              className="ml-1"
+              onClick={() => {
+                setSection("");
+                restart();
+                input.current?.focus();
+              }}
+            >
+              Search all sections
+            </Button>
+          )}
         </p>
       </div>
       <DialogActions>

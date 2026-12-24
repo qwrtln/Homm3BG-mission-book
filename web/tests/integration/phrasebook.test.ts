@@ -3,7 +3,7 @@
 
 import type { Page } from "@playwright/test";
 
-import { editorBox, editorCursor, editorText, setEditorText } from "../helpers/editor.ts";
+import { editorBox, editorCursor, editorText, flashedLines, setEditorText } from "../helpers/editor.ts";
 import { BUILT_STATUS, chooseFromMenu, expect, test } from "./fixtures.ts";
 
 async function openWorkspace(page: Page): Promise<void> {
@@ -22,11 +22,11 @@ test("search, filter and insert, from the menu and by key", async ({ app }) => {
   await openWorkspace(page);
   const dialog = page.getByRole("dialog", { name: "Phrasebook" });
   const search = dialog.locator("#phrasebook-search");
-  const results = dialog.getByRole("listbox").getByRole("option");
+  const results = dialog.getByRole("listbox", { name: "Results" }).getByRole("option");
 
   await test.step("the menu opens it, with the search box focused and a hint", async () => {
-    await setEditorText(page, "== Timed Events\n\n  - Old rule.\n  ");
-    await cursorTo(page, 3);
+    await setEditorText(page, "Intro.\n\n== Timed Events\n\n  - Old rule.\n\n== Additional Rules\n\n- ...\n");
+    await cursorTo(page, 0);
     await chooseFromMenu(page, "phrasebook-open");
     await expect(search).toBeFocused();
     await expect(results).toHaveCount(0);
@@ -40,16 +40,49 @@ test("search, filter and insert, from the menu and by key", async ({ app }) => {
 
   await test.step("words and a section narrow the results, and Enter inserts on an empty line", async () => {
     await search.fill("remove black cubes every tile");
-    await dialog.getByLabel("Section").selectOption("Timed Events");
+    const section = dialog.locator("#phrasebook-section");
+    const list = dialog.getByRole("listbox", { name: "Section" });
+    await section.press("ArrowDown");
+    await expect(list).toBeVisible();
+    // Escape closes the list and not the dialog.
+    await section.press("Escape");
+    await expect(list).toBeHidden();
+    await expect(dialog).toBeVisible();
+    await section.press("t");
+    await section.press("Enter");
+    await expect(section).toHaveText("Timed Events");
     await expect(results.first()).toContainText("Remove all Black Cubes");
+    await expect(results.first()).toContainText("Add to Timed Events");
     await search.press("Enter");
     await expect(dialog).toBeHidden();
     // The dialog writes once it has closed, so wait for the text.
     await expect
       .poll(() => editorText(page))
-      .toMatch(/^== Timed Events\n\n {2}- Old rule\.\n {2}- Remove all Black Cubes[^\n]*$/);
+      .toMatch(/^Intro\.\n\n== Timed Events\n\n {2}- Old rule\.\n {2}- Remove all Black Cubes[^\n]*\n\n== Additional/);
     await expect(editorBox(page)).toBeFocused();
-    expect((await editorCursor(page)).line).toBe(3);
+    expect((await editorCursor(page)).line).toBe(5);
+    expect(await flashedLines(page)).toEqual([6]);
+  });
+
+  await test.step("the notice says where it went, and its button takes it back", async () => {
+    const toast = page.locator("#toast");
+    await expect(toast).toContainText("Added to Timed Events.");
+    await toast.getByRole("button", { name: "Undo" }).click();
+    expect(await editorText(page)).not.toContain("Black Cubes");
+    await expect(toast).toBeHidden();
+    await expect(editorBox(page)).toBeFocused();
+  });
+
+  await test.step("it opens on the cursor's section, one click from all of them", async () => {
+    await cursorTo(page, 8);
+    await page.keyboard.press("F2");
+    const section = dialog.locator("#phrasebook-section");
+    await expect(section).toHaveText("Additional Rules");
+    await dialog.getByRole("button", { name: "Search all sections" }).click();
+    await expect(section).toHaveText("All sections");
+    await expect(search).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
   });
 
   await test.step("F2 opens it; arrows move, a used line gets a new one, and undo takes it back", async () => {
@@ -59,7 +92,8 @@ test("search, filter and insert, from the menu and by key", async ({ app }) => {
     await page.keyboard.press("F2");
     await expect(search).toBeFocused();
     await search.fill("black cubes");
-    await dialog.getByLabel("Section").selectOption("");
+    // No section to go to: the cursor's line decides, and the row says so.
+    await expect(results.first()).toContainText("Insert at line 2");
     await expect(results.nth(1)).toBeVisible();
     await search.press("ArrowDown");
     await expect(results.nth(1)).toHaveAttribute("aria-selected", "true");
@@ -85,6 +119,40 @@ test("search, filter and insert, from the menu and by key", async ({ app }) => {
   });
 
   expect(errors, "the page reported errors").toEqual([]);
+});
+
+test("a Polish scenario gets Polish wording only, and an English one English again", async ({ app }) => {
+  const { page } = app;
+  // The translated copies are generated, and absent from a fresh checkout.
+  await page.route("**/repo/**/translated/pl/**", async (route) => {
+    const english = await (await fetch(route.request().url().replace("translated/pl/", ""))).text();
+    const body = english.replace(/^( *== )/gm, "$1PL ").replace(/^( *- )/gm, "$1Polska zasada. ");
+    await route.fulfill({ contentType: "text/plain; charset=utf-8", body });
+  });
+  await openWorkspace(page);
+  const english = await editorText(page);
+  const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+  const search = dialog.locator("#phrasebook-search");
+  const results = dialog.getByRole("listbox", { name: "Results" }).getByRole("option");
+
+  await setEditorText(page, english.replace("#scenario(", '#set text(lang: "pl")\n\n#scenario('));
+  await chooseFromMenu(page, "phrasebook-open");
+  await search.fill("polska obelisk");
+  await expect(results.first()).toContainText("Polska zasada.");
+  await dialog.locator("#phrasebook-section").click();
+  const sections = await dialog.getByRole("listbox", { name: "Section" }).getByRole("option").allTextContents();
+  expect(sections.length).toBeGreaterThan(1);
+  expect(sections.slice(1).every((name) => name.startsWith("PL "))).toBe(true);
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+
+  await setEditorText(page, english);
+  await chooseFromMenu(page, "phrasebook-open");
+  await expect(search).toHaveValue("");
+  await search.fill("obelisk");
+  await expect(results.first()).toBeVisible();
+  await expect(results.filter({ hasText: "Polska zasada." })).toHaveCount(0);
 });
 
 test("a .tex draft offers no phrasebook", async ({ app }) => {

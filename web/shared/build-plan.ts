@@ -1,6 +1,7 @@
 // Pure logic around the Typst build: which scenarios the two books hold, what
 // to compile, and how to read what the compiler answers. No DOM, no engine.
 
+import { type Language, parseTranslatedPath, translatedPath } from "./languages.ts";
 import { isScenarioFile } from "./scenario-name.ts";
 import { escapeMarkup, headerArgument, markupToText, withHeaderArgument, withoutComments } from "./typst-source.ts";
 
@@ -75,13 +76,22 @@ export interface BuildPlan {
   main: string;
   /** the values of `sys.inputs` */
   inputs: Record<string, string>;
+  /** the repository path the compiler reads the scenario from */
+  source: string;
 }
 
-/** The same choice tools/build.sh makes for one scenario. */
-export function planBuild(path: string): BuildPlan {
+/**
+ * The same choice tools/build.sh makes for one scenario. A translated path
+ * names its own language; else `language` is the one the scenario is written
+ * in, and the compiler then reads it from the translated path.
+ */
+export function planBuild(path: string, language: Language = "en"): BuildPlan {
+  const named = parseTranslatedPath(path);
+  const lang = named.language === "en" ? language : named.language;
   return {
-    main: path.startsWith("draft-scenarios/") ? "draft-scenarios/drafts.typ" : "main.typ",
-    inputs: { lang: "en", scenario: path.replace(/\.typ$/, "") },
+    main: named.path.startsWith("draft-scenarios/") ? "draft-scenarios/drafts.typ" : "main.typ",
+    inputs: { lang, scenario: named.path.replace(/\.typ$/, "") },
+    source: translatedPath(named.path, lang),
   };
 }
 
@@ -105,6 +115,11 @@ export interface ErrorSpot {
 }
 
 const RANGE = /^(\d+):(\d+)-(\d+):(\d+)$/;
+
+/** The diagnostics, with those at `source` placed at `path`: the file the contributor has open. */
+export function atScenarioPath(diagnostics: readonly Diagnostic[], source: string, path: string): Diagnostic[] {
+  return diagnostics.map((d) => (d.path === `/${source}` ? { ...d, path: `/${path}` } : d));
+}
 
 /** A diagnostic as one line, "file:line: message". */
 function describe({ path, range, message }: Diagnostic): string {

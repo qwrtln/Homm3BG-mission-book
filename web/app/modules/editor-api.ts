@@ -18,8 +18,13 @@ export interface EditorApi {
   getCursor(): { line: number; ch: number };
   /** Places the cursor, or selects from the anchor to the head. */
   setSelection(anchor: { line: number; ch: number }, head?: { line: number; ch: number }): void;
-  /** Writes text over the main selection, as an undoable edit, puts the cursor after it and focuses the editor. */
-  insertAtCursor(text: string): void;
+  /**
+   * Writes text between two offsets as one step to undo, puts the cursor after
+   * it, focuses the editor and scrolls there.
+   */
+  insertBlock(from: number, to: number, text: string): void;
+  /** Takes back the last step. */
+  undo(): void;
   /**
    * Marks the failed build's line and underlines its columns with the message,
    * or clears both with null. Both follow their text through edits.
@@ -40,7 +45,6 @@ export interface EditorProbe extends EditorApi {
   problems(): { line: number; rule: string; severity: string }[];
   /** The 1-based lines carrying the jump flash. */
   flashedLines(): number[];
-  undo(): void;
 }
 
 /** A failed build's place in the source: a 1-based line, 0-based columns within it (`to` exclusive), and the first error. */

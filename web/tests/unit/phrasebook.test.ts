@@ -2,14 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { phrasebook } from "../../phrasebook-index.ts";
-import {
-  extractPhrases,
-  mergePhrases,
-  phraseInsertion,
-  phraseRuns,
-  phraseSections,
-  searchPhrases,
-} from "../../shared/phrasebook.ts";
+import { extractPhrases, mergePhrases, phraseRuns, phraseSections, searchPhrases } from "../../shared/phrasebook.ts";
 import { repoRoot } from "../helpers/repo.ts";
 
 const SOURCE = `#import "/lib/book.typ": *
@@ -75,6 +68,34 @@ test("an identical wording is one phrase with every scenario that uses it", () =
   ]);
 });
 
+test("a campaign's Timed Events are left out, its other sections stay", () => {
+  const source = "#scenario(title: [A])\n== Timed Events\n- Event.\n== Additional Rules\n- Rule.\n";
+  const found = (path: string) => mergePhrases([{ path, source }]).map((phrase) => phrase.text);
+  assert.deepEqual(found("campaigns/a.typ"), ["- Rule."]);
+  assert.deepEqual(found("clash/a.typ"), ["- Event.", "- Rule."]);
+});
+
+test("a translation takes its sections from the English source and names them as most translations do", () => {
+  const english = "#scenario(title: [A])\n== The Story\nTale.\n== Timed Events\n- Event.\n== Player setup\n- Rule.\n";
+  const polish = (setup: string, rule: string) =>
+    `#scenario(title: [Ą])\n== Opowieść\nBajka.\n== Wydarzenia Czasowe\n- Zdarzenie.\n== ${setup}\n- ${rule}\n`;
+  const phrases = mergePhrases([
+    { path: "clash/a.typ", english, source: polish("przygotowanie", "Jeden.") },
+    { path: "campaigns/b.typ", english, source: polish("Przygotowanie Graczy", "Dwa.") },
+    { path: "coops/c.typ", english, source: polish("Przygotowanie Graczy", "Dwa.") },
+    // A heading short: no telling which section is which.
+    { path: "clash/d.typ", english, source: "== Opowieść\nBajka.\n" },
+  ]);
+  assert.deepEqual(
+    phrases.map(({ text, section, scenarios }) => [text, section, scenarios.map(({ path }) => path)]),
+    [
+      ["- Zdarzenie.", "Wydarzenia Czasowe", ["clash/a.typ", "coops/c.typ"]],
+      ["- Jeden.", "Przygotowanie Graczy", ["clash/a.typ"]],
+      ["- Dwa.", "Przygotowanie Graczy", ["campaigns/b.typ", "coops/c.typ"]],
+    ],
+  );
+});
+
 test("search: every word starts a word, better matches first, a section narrows", () => {
   const phrase = (text: string, section = "Additional Rules") => ({ text, item: true, section, scenarios: [] });
   const phrases = [
@@ -111,13 +132,6 @@ test("a sized glyph draws and searches by its name", () => {
   assert.deepEqual(phraseRuns(":might-12:"), [{ glyph: "might" }]);
   const phrase = { text: "- 1 :might-12: Card", item: true, section: "AI Hero Setup", scenarios: [] };
   assert.deepEqual(searchPhrases([phrase], "might card"), [phrase]);
-});
-
-test("insertion takes a blank line, or starts a new one, at the line's indentation", () => {
-  const item = { text: "- Rule.\n  More.", item: true };
-  assert.equal(phraseInsertion(item, "    "), "- Rule.\n      More.");
-  assert.equal(phraseInsertion(item, "  - Old"), "\n  - Rule.\n    More.");
-  assert.equal(phraseInsertion({ text: "Prose.", item: false }, "  Old."), "\n\n  Prose.");
 });
 
 test("the real book gives many phrases, with no layout left in them", () => {

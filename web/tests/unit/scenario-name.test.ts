@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-
 import { parseBook } from "../../shared/build-plan.ts";
+import { LANGUAGE_CODES, withScenarioLanguage } from "../../shared/languages.ts";
 import {
   categoryOfPath,
   DRAFT_CATEGORIES,
@@ -18,6 +18,7 @@ import {
   withCategory,
   withScenarioKind,
 } from "../../shared/scenario-name.ts";
+import { SCENARIO_TEXT } from "../../shared/scenario-text/index.ts";
 import { readRepoFile, repoRoot } from "../helpers/repo.ts";
 
 test("a title of letters, digits, spaces, hyphens and apostrophes is valid", () => {
@@ -133,6 +134,17 @@ test("a hand-written kind, a campaign header and a move into campaigns keep the 
   const clash = header("Clash Scenario", "Chain Link");
   assert.equal(withScenarioKind(clash, "campaigns"), clash);
   assert.equal(withScenarioKind("no header here", "clash"), "no header here");
+});
+
+test("the kind is written in the language the source names, whichever language it was in", () => {
+  for (const language of LANGUAGE_CODES) {
+    const { kinds } = SCENARIO_TEXT[language];
+    for (const other of LANGUAGE_CODES) {
+      const source = withScenarioLanguage(header(SCENARIO_TEXT[other].kinds.coops, "Emerald Island"), language);
+      const expected = withScenarioLanguage(header(kinds.clash, "Emerald Island"), language);
+      assert.equal(withScenarioKind(source, "clash"), expected, `${other} kind, ${language} source`);
+    }
+  }
 });
 
 test("scenarioTitle reads the header's title, past comments and other arguments", () => {

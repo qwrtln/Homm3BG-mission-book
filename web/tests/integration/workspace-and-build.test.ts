@@ -788,6 +788,38 @@ test("a build error in the scenario jumps the editor to its line", async ({ app 
   expect(errors, "the page reported errors around the failed build").toEqual([]);
 });
 
+test("a Polish scenario builds with lang pl from the translated path, and an error there marks its line", async ({
+  app,
+}) => {
+  const { page, errors } = app;
+  await enterWorkspace(page);
+  await setEditorText(page, '#import "/lib/book.typ": *\n\n#set text(lang: "pl")\n\n#foo\n');
+  await page.evaluate(() => {
+    globalThis.__stubCompileResult = (options) => {
+      const { path } = options.files[options.files.length - 1];
+      const diagnostic = { path: `/${path}`, range: "4:0-4:4", severity: "error", message: "unknown variable: foo" };
+      return { pdf: null, diagnostics: [diagnostic] };
+    };
+  });
+
+  await page.locator("#build").click();
+  await expect(page.locator("#status-text")).toHaveText("Build failed.");
+
+  const compiles = await callsTo(page, "Worker.compile");
+  const request = compiles[compiles.length - 1].args[0] as StubCompileOptions & { source: string };
+  const { scenario, lang } = request.inputs;
+  const source = scenario.replace(/[^/]+$/, "translated/pl/$&.typ");
+  expect(lang).toBe("pl");
+  expect(request.source).toBe(source);
+  expect(request.files.map((file) => file.path)).toContain(source);
+  expect(request.files.map((file) => file.path)).not.toContain(`${scenario}.typ`);
+  // The error is shown as one of the open scenario.
+  await expect(page.locator("#first-error button.error-jump")).toContainText(`${scenario}.typ:5: unknown variable`);
+  expect((await editorState(page)).marked).toEqual([5]);
+
+  expect(errors, "the page reported errors around the Polish build").toEqual([]);
+});
+
 test("a build error shows as a diagnostic: hover message, F8, cleared by the next build", async ({ app }) => {
   const { page, errors } = app;
   await enterWorkspace(page);

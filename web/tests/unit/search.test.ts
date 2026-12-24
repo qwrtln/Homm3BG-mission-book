@@ -17,7 +17,7 @@ import { groupedResults as groupedResultsFor, matchScore } from "../../shared/se
  * @param title the scenario title
  */
 function entry(book: "mission" | "draft", category: string, title: string): ScenarioEntry {
-  return { path: `${category.toLowerCase()}/${title}.tex`, book, category, title, isTemplate: false };
+  return { path: `${category.toLowerCase()}/${title}.tex`, book, category, title, language: "en", isTemplate: false };
 }
 
 function resultsFor(entries: ScenarioEntry[], query: string): ReturnType<typeof groupedResultsFor> {

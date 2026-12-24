@@ -1,5 +1,6 @@
 import { untilAborted } from "../../shared/abort.ts";
 import {
+  atScenarioPath,
   builtStatus,
   diagnosticsLog,
   errorSpot,
@@ -9,6 +10,7 @@ import {
 } from "../../shared/build-plan.ts";
 import { downloadPhase } from "../../shared/download-progress.ts";
 import { errorMessage, errorTrace } from "../../shared/errors.ts";
+import { scenarioLanguage } from "../../shared/languages.ts";
 import { pageArchiveName, pageImageName } from "../../shared/page-images.ts";
 import type { TextRun } from "../../shared/page-match.ts";
 import { projectArchiveName, projectEntries } from "../../shared/project-file.ts";
@@ -230,17 +232,19 @@ async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
 
     if (build.dropped) return;
     if (store.getState().building) showProgress();
+    const plan = planBuild(chosenPath, scenarioLanguage(source));
     const files: CompileJob["files"] = [...uploads]
-      .filter(([path]) => path !== chosenPath)
+      .filter(([path]) => path !== plan.source)
       .map(([path, content]) => ({ path, content }));
-    files.push({ path: chosenPath, content: source });
+    files.push({ path: plan.source, content: source });
 
     // Only the worker can end a compile, so a stop from here on ends it.
     signal.addEventListener("abort", restartEngine, { once: true });
-    const result = await untilAborted(compile({ ...planBuild(chosenPath), files }), signal);
+    const result = await untilAborted(compile({ ...plan, files }), signal);
     signal.removeEventListener("abort", restartEngine);
 
     if (build.dropped) return;
+    const diagnostics = atScenarioPath(result.diagnostics, plan.source, chosenPath);
 
     if (result.pdf) {
       store.setState({ buildError: null });
@@ -259,15 +263,15 @@ async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
       const done = preview ? "Preview up to date." : builtStatus(store.getState().pdfPageCount, seconds);
       setStatus(done, { tone: "ok" });
     } else if (preview) {
-      showPreviewWaits(firstError(result.diagnostics) || "the compiler named no error.");
+      showPreviewWaits(firstError(diagnostics) || "the compiler named no error.");
     } else {
       // A last good PDF stays on screen, and downloadable, above the error.
       if (!store.getState().lastPdf) showPdfMessage("The build failed. See the error below.");
       showError(
         {
-          firstError: firstError(result.diagnostics),
-          errorSpot: errorSpot(result.diagnostics, chosenPath, source),
-          log: diagnosticsLog(result.diagnostics),
+          firstError: firstError(diagnostics),
+          errorSpot: errorSpot(diagnostics, chosenPath, source),
+          log: diagnosticsLog(diagnostics),
         },
         source,
       );
