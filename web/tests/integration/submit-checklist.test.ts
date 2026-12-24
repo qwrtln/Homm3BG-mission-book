@@ -188,7 +188,6 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     await signInAs(page);
     await openBlankClash(page);
     await save(page);
-    await build(page);
     await edit(page);
 
     await openDialog(page);
@@ -215,7 +214,6 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     await signInAs(page);
     await openBlankClash(page);
     await save(page);
-    await build(page);
 
     await page.locator("#upload-open").click();
     await page.locator("#upload-header").setInputFiles({
@@ -265,7 +263,6 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     await signInAs(page);
     await openBlankClash(page);
     await save(page);
-    await build(page);
     await edit(page);
     // Registered after the GitHub stub, so it runs first: hold the second
     // save's ref update, then hand the request on to the stub.
@@ -286,13 +283,30 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     await expectBlockers(page, [UNBUILT]);
   });
 
-  test("all met and all ticked by keyboard: the pull request carries the checklist", async ({ app }) => {
+  test("all met: Cancel unticks every box again, and ticked by keyboard the pull request carries the checklist", async ({
+    app,
+  }) => {
     const { page } = app;
     await signInAs(page);
     await openBlankClash(page);
     await save(page);
-    await build(page);
     const seen = recordGithubRequests(page);
+
+    // Cancel, then reopen: every box is unticked again.
+    await openDialog(page);
+    await tickAll(page);
+    await page.locator("#submit-cancel").click();
+    await expect(page.locator("#submit-dialog")).toBeHidden();
+    await openDialog(page);
+    for (const box of await boxes(page).all()) await expect(box).not.toBeChecked();
+    await expect(page.locator("#submit-confirm")).toBeDisabled();
+
+    // Escape cancels too, and hands focus back to Open PR.
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#submit-dialog")).toBeHidden();
+    await expect(page.locator("#github-open-pr")).toBeFocused();
+    expect(createdPulls(seen)).toEqual([]);
+    await expect(page.locator("#status-text")).not.toContainText("PR");
 
     await openDialog(page);
     await expectBlockers(page, []);
@@ -314,31 +328,6 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     expect(pulls).toHaveLength(1);
     expect(pulls[0].body).toBe(pullRequestBody(CHECKLIST_ITEMS));
   });
-
-  test("Cancel, then reopen: every box is unticked again", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
-    await openBlankClash(page);
-    await save(page);
-    await build(page);
-    const seen = recordGithubRequests(page);
-
-    await openDialog(page);
-    await tickAll(page);
-    await page.locator("#submit-cancel").click();
-    await expect(page.locator("#submit-dialog")).toBeHidden();
-
-    await openDialog(page);
-    for (const box of await boxes(page).all()) await expect(box).not.toBeChecked();
-    await expect(page.locator("#submit-confirm")).toBeDisabled();
-
-    // Escape cancels too, and hands focus back to Open PR.
-    await page.keyboard.press("Escape");
-    await expect(page.locator("#submit-dialog")).toBeHidden();
-    await expect(page.locator("#github-open-pr")).toBeFocused();
-    expect(createdPulls(seen)).toEqual([]);
-    await expect(page.locator("#status-text")).not.toContainText("PR");
-  });
 });
 
 test.describe("a member opening a new scenario's pull request", () => {
@@ -349,7 +338,6 @@ test.describe("a member opening a new scenario's pull request", () => {
     await signInAs(page);
     await openBlankClash(page);
     await save(page);
-    await build(page);
     const seen = recordGithubRequests(page);
 
     await openDialog(page);
@@ -363,20 +351,6 @@ test.describe("a member opening a new scenario's pull request", () => {
     const pulls = createdPulls(seen);
     expect(pulls).toHaveLength(1);
     expect(pulls[0].body).toBe(pullRequestBody(CHECKLIST_ITEMS));
-  });
-
-  test("unbuilt: the dialog lists the build condition and the checklist cannot be ticked", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
-    await openUnbuiltClash(page);
-    await save(page);
-
-    await openDialog(page);
-    await expectBlockers(page, [UNBUILT]);
-    await expect(page.locator("#submit-checklist")).toBeVisible();
-    await expect(boxes(page)).toHaveCount(CHECKLIST_ITEMS.length);
-    for (const box of await boxes(page).all()) await expect(box).toBeDisabled();
-    await expect(page.locator("#submit-confirm")).toBeDisabled();
   });
 });
 

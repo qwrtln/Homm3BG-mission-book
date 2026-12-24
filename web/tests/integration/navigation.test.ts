@@ -91,29 +91,20 @@ test.describe("signed in with nothing to resume", () => {
   });
 });
 
-test("Back is only on the editor screen, and returns to welcome", async ({ app }) => {
+test("Back is only on the editor screen, and leaves an untouched scenario without asking", async ({ app }) => {
   const { page } = app;
   await expect(page.locator("#back-to-welcome")).toBeHidden();
   await startClash(page);
   await expect(page.locator("#back-to-welcome")).toBeVisible();
-
-  await page.locator("#back-to-welcome").click();
-
-  await expect(page.locator("#welcome")).toBeVisible();
-  await expect(page.locator("#workspace")).toBeHidden();
-  await expect(page.locator("#back-to-welcome")).toBeHidden();
-  expect(new URL(page.url()).hash).toBe("");
-});
-
-test("an untouched scenario leaves without asking, and shows no unsaved note", async ({ app }) => {
-  const { page } = app;
-  await startClash(page);
   await expect(page.locator("#unsaved-note")).toBeHidden();
 
   await page.locator("#back-to-welcome").click();
 
   await expect(page.locator("#confirm-dialog")).toBeHidden();
   await expect(page.locator("#welcome")).toBeVisible();
+  await expect(page.locator("#workspace")).toBeHidden();
+  await expect(page.locator("#back-to-welcome")).toBeHidden();
+  expect(new URL(page.url()).hash).toBe("");
 });
 
 // The "● Unsaved changes" note is only shown signed in: signed out, there is
@@ -138,11 +129,15 @@ test.describe("signed in", () => {
     ]),
   });
 
-  test("editing shows the unsaved note; Back asks, Cancel stays, Leave goes", async ({ app }) => {
+  test("editing shows the unsaved note, undo clears it; Back asks, Cancel stays, Leave goes", async ({ app }) => {
     const { page } = app;
     await page.evaluate(() => localStorage.setItem("github_token", "t"));
     await page.reload();
     await startClash(page);
+    await typeInEditor(page, "% edit\n");
+    await expect(page.locator("#unsaved-note")).toBeVisible();
+    await undoInEditor(page);
+    await expect(page.locator("#unsaved-note")).toBeHidden();
     await typeInEditor(page, "% edit\n");
     await expect(page.locator("#unsaved-note")).toBeVisible();
 
@@ -155,17 +150,6 @@ test.describe("signed in", () => {
     await page.locator("#back-to-welcome").click();
     await page.locator("#confirm-ok").click();
     await expect(page.locator("#welcome")).toBeVisible();
-  });
-
-  test("undoing the edit clears the unsaved note", async ({ app }) => {
-    const { page } = app;
-    await page.evaluate(() => localStorage.setItem("github_token", "t"));
-    await page.reload();
-    await startClash(page);
-    await typeInEditor(page, "% edit\n");
-    await expect(page.locator("#unsaved-note")).toBeVisible();
-    await undoInEditor(page);
-    await expect(page.locator("#unsaved-note")).toBeHidden();
   });
 
   test("a restored autosave counts as unsaved", async ({ app }) => {

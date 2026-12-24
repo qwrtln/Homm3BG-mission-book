@@ -91,12 +91,17 @@ function PAGES(page: Page): Locator {
 
 test("a build drives the stub engine and fills the PDF pane", async ({ app }) => {
   const { page, errors } = app;
+  const build = page.locator("#build");
+  const download = page.locator("#download");
+  // Before a pick the whole action group is hidden, and both buttons are disabled.
+  await expect(page.locator("#header-actions")).toBeHidden();
+  await expect(build).toBeDisabled();
+  await expect(download).toBeDisabled();
+
   const release = await holdCompiles(page);
   await enterWorkspace(page, { wait: false });
   await stopOpeningBuild(page, release);
 
-  const build = page.locator("#build");
-  const download = page.locator("#download");
   await expect(build).toBeEnabled();
   await expect(download).toBeDisabled();
   await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
@@ -123,6 +128,7 @@ test("a build drives the stub engine and fills the PDF pane", async ({ app }) =>
   await expect(PAGES(page).first()).toBeVisible();
   await expect(page.locator("#pdf-zoom-level")).toHaveText("Fit");
   await expect(page.locator("#error-panel")).toBeHidden();
+  await expect(download).toBeEnabled();
 
   expect(errors, "the page reported errors while building").toEqual([]);
 });
@@ -143,6 +149,9 @@ test("Build turns into an enabled Stop with the progress bar up while a build ru
   // And it came back: setBuilding(false) runs in runBuild's finally.
   expect(states[states.length - 1]).toEqual({ disabled: false, label: "Build PDF", stop: false, progressShown: false });
   await expect(page.locator("#build-progress")).toBeHidden();
+  // A finished build leaves the engine running.
+  expect(await callsTo(page, "Worker.terminate")).toHaveLength(0);
+  expect(await callsTo(page, "Worker.init")).toHaveLength(1);
 
   expect(errors, "the page reported errors while building").toEqual([]);
 });
@@ -194,14 +203,14 @@ async function tokenColour(page: Page, token: string): Promise<string> {
   }, token);
 }
 
-test("Stop ends a hanging compile and kills the engine", async ({ app }) => {
+test("Stop ends a hanging compile and kills the engine, and the next build runs on a fresh one", async ({ app }) => {
   const { page, errors } = app;
   const build = page.locator("#build");
   // Widen the label past any fixed width a stylesheet might guess, as CI's
   // fonts once did: the width must be measured, not assumed.
   await page.addStyleTag({ content: "#build { letter-spacing: 0.37px; }" });
   // The hanging compile is the one opening the scenario starts.
-  await holdCompiles(page);
+  const release = await holdCompiles(page);
   await enterWorkspace(page, { wait: false });
   await expect.poll(async () => (await callsTo(page, "Worker.compile")).length).toBe(1);
 
@@ -257,30 +266,16 @@ test("Stop ends a hanging compile and kills the engine", async ({ app }) => {
   expect(await callsTo(page, "Worker.terminate")).toHaveLength(1);
   await expect.poll(async () => (await callsTo(page, "Worker.init")).length).toBe(2);
 
-  expect(errors, "the page reported errors around the stop").toEqual([]);
-});
-
-test("a build after a stop compiles on the fresh engine", async ({ app }) => {
-  const { page, errors } = app;
-  const release = await holdCompiles(page);
-  await enterWorkspace(page, { wait: false });
-  const build = page.locator("#build");
-
-  await expect.poll(async () => (await callsTo(page, "Worker.compile")).length).toBe(1);
-  await build.click();
-  await expect(page.locator("#status-text")).toHaveText("Build stopped.");
-
   await release();
   await build.click();
   await expect(page.locator("#status-text")).toHaveText(/^Built /);
   await expect(PAGES(page)).toHaveCount(3);
   await expect(page.locator("#download")).toBeEnabled();
-
-  // The second compile ran on the runner built after the stop, not the dead one.
+  // It ran on the engine started after the stop, not on a third one.
   expect(await callsTo(page, "Worker.init")).toHaveLength(2);
   expect(await callsTo(page, "Worker.terminate")).toHaveLength(1);
 
-  expect(errors, "the page reported errors across stop and rebuild").toEqual([]);
+  expect(errors, "the page reported errors around the stop").toEqual([]);
 });
 
 test("a compiler that breaks down is replaced, and the next build works", async ({ app }) => {
@@ -306,30 +301,6 @@ test("a compiler that breaks down is replaced, and the next build works", async 
 
   expect(errors, "the page reported errors around the breakdown").toEqual([]);
 });
-
-test("a finished build leaves the engine running", async ({ app }) => {
-  const { page, errors } = app;
-  await enterWorkspace(page);
-
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-
-  expect(await callsTo(page, "Worker.terminate")).toHaveLength(0);
-  expect(await callsTo(page, "Worker.init")).toHaveLength(1);
-
-  expect(errors, "the page reported errors while building").toEqual([]);
-});
-
-/**
- * Builds once and waits for the stub's pages to be drawn.
- *
- * @param page
- */
-async function buildFirstPdf(page: Page): Promise<void> {
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-  await expect(PAGES(page)).toHaveCount(3);
-}
 
 test("the last PDF stays readable and scrollable while the next one builds", async ({ app }) => {
   const { page, errors } = app;
@@ -376,7 +347,6 @@ test("the last PDF stays readable and scrollable while the next one builds", asy
 test("a rebuild keeps the page and the zoom the reader was at", async ({ app }) => {
   const { page, errors } = app;
   await enterWorkspace(page);
-  await buildFirstPdf(page);
 
   const body = page.locator("#pdf-body");
   const fitWidth = await PAGES(page)
@@ -510,48 +480,52 @@ async function compileToText(page: Page, pages: Word[][]): Promise<void> {
   );
 }
 
-test("a rebuild moves the viewer to a change out of view, and leaves it alone otherwise", async ({ app }) => {
-  const { page, errors } = app;
-  const words = (first: string, last: string): Word[][] => [
-    [{ str: `Start ${first}`, x: 40, y: 60 }],
-    [{ str: "Middle", x: 40, y: 200 }],
-    [{ str: "Middle again", x: 40, y: 200 }],
-    [{ str: `End ${last}`, x: 40, y: 300 }],
-  ];
-  const body = page.locator("#pdf-body");
-  const scrollTop = () => body.evaluate((element) => element.scrollTop);
-  const rebuild = async (pages: Word[][]) => {
-    await compileToText(page, pages);
-    await page.evaluate(() => {
-      for (const canvas of document.querySelectorAll<HTMLElement>("#pdf-body canvas")) canvas.dataset.old = "";
-    });
-    await page.locator("#build").click();
-    await expect(page.locator("#pdf-body canvas[data-old]")).toHaveCount(0);
-  };
-  await compileToText(page, words("one", "one"));
-  await enterWorkspace(page, { wait: false });
-  await expect(page.locator("#status-text")).toHaveText(/^Built 4 pages/);
-  await expect(PAGES(page)).toHaveCount(4);
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  // The reader is on the last page and the first one changes.
-  await body.evaluate((element) => element.scrollTo(0, element.scrollHeight));
-  expect(await scrollTop()).toBeGreaterThan(500);
-  await rebuild(words("two", "one"));
-  await expect(page.locator("#pdf-body .pdf-change")).toBeInViewport();
-  expect(await scrollTop()).toBeLessThan(100);
+  test("a rebuild moves the viewer to a change out of view, and leaves it alone otherwise", async ({ app }) => {
+    const { page, errors } = app;
+    const words = (first: string, last: string): Word[][] => [
+      [{ str: `Start ${first}`, x: 40, y: 60 }],
+      [{ str: "Middle", x: 40, y: 200 }],
+      [{ str: "Middle again", x: 40, y: 200 }],
+      [{ str: `End ${last}`, x: 40, y: 300 }],
+    ];
+    const body = page.locator("#pdf-body");
+    const scrollTop = () => body.evaluate((element) => element.scrollTop);
+    const rebuild = async (pages: Word[][]) => {
+      await compileToText(page, pages);
+      await page.evaluate(() => {
+        for (const canvas of document.querySelectorAll<HTMLElement>("#pdf-body canvas")) canvas.dataset.old = "";
+      });
+      await page.locator("#build").click();
+      await expect(page.locator("#pdf-body canvas[data-old]")).toHaveCount(0);
+    };
+    await compileToText(page, words("one", "one"));
+    await enterWorkspace(page, { wait: false });
+    await expect(page.locator("#status-text")).toHaveText(/^Built 4 pages/);
+    await expect(PAGES(page)).toHaveCount(4);
 
-  // A change that shows already moves nothing, and neither does a rebuild with none.
-  await body.evaluate((element) => element.scrollTo(0, 20));
-  await rebuild(words("three", "one"));
-  expect(await scrollTop()).toBe(20);
-  await rebuild(words("three", "one"));
-  expect(await scrollTop()).toBe(20);
+    // The reader is on the last page and the first one changes.
+    await body.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+    expect(await scrollTop()).toBeGreaterThan(500);
+    await rebuild(words("two", "one"));
+    await expect(page.locator("#pdf-body .pdf-change")).toBeInViewport();
+    expect(await scrollTop()).toBeLessThan(100);
 
-  // And down again to the last page.
-  await rebuild(words("three", "two"));
-  await expect(page.locator("#pdf-body .pdf-change")).toBeInViewport();
-  expect(await scrollTop()).toBeGreaterThan(500);
-  expect(errors).toEqual([]);
+    // A change that shows already moves nothing, and neither does a rebuild with none.
+    await body.evaluate((element) => element.scrollTo(0, 20));
+    await rebuild(words("three", "one"));
+    expect(await scrollTop()).toBe(20);
+    await rebuild(words("three", "one"));
+    expect(await scrollTop()).toBe(20);
+
+    // And down again to the last page.
+    await rebuild(words("three", "two"));
+    await expect(page.locator("#pdf-body .pdf-change")).toBeInViewport();
+    expect(await scrollTop()).toBeGreaterThan(500);
+    expect(errors).toEqual([]);
+  });
 });
 
 test("a rebuild briefly marks on the pages where the changed words landed", async ({ app }) => {
@@ -700,10 +674,9 @@ test("at a stacked width a double-click on a PDF page brings the editor into vie
   expect(errors, "the page reported errors around the double-click").toEqual([]);
 });
 
-test("a failed build keeps the last good PDF above the error", async ({ app }) => {
+test("a failed build keeps the last good PDF above the error, with no jump outside the scenario", async ({ app }) => {
   const { page, errors } = app;
   await enterWorkspace(page);
-  await buildFirstPdf(page);
 
   await failCompiles(page, { line: 3, inside: "macros" });
   await page.locator("#build").click();
@@ -712,35 +685,24 @@ test("a failed build keeps the last good PDF above the error", async ({ app }) =
   await expect(PAGES(page)).toHaveCount(3);
   await expect(PAGES(page).first()).toBeVisible();
   await expect(page.locator("#download")).toBeEnabled();
+  await expect(page.locator("#first-error")).toHaveText("lib/book.typ:3: unknown variable: foo");
+  await expect(page.locator("#first-error button")).toHaveCount(0);
+  expect(await markedLines(page)).toEqual([]);
 
   expect(errors, "the page reported errors around the failed build").toEqual([]);
 });
 
-test("Download saves the PDF's own bytes", async ({ app }) => {
+test("Download saves the PDF's own bytes, and as PNG a zip of the three pages", async ({ app }) => {
   const { page, errors } = app;
   await enterWorkspace(page);
-  await buildFirstPdf(page);
-
-  await page.locator("#download").click();
-  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#download-pdf").click()]);
-  expect(download.suggestedFilename()).toMatch(/\.pdf$/);
-  const saved = await download.createReadStream();
-  const chunks: Buffer[] = [];
-  for await (const chunk of saved) chunks.push(chunk);
-  const expected = await page.evaluate(() => globalThis.__stubPdfBytes);
-  expect([...Buffer.concat(chunks)]).toEqual(expected);
-
-  expect(errors, "the page reported errors around the download").toEqual([]);
-});
-
-test("Download → PNG saves a zip of the three pages", async ({ app }) => {
-  const { page, errors } = app;
-  await enterWorkspace(page);
-  await buildFirstPdf(page);
 
   // The PDF download names the zip's stem the same way: capture it from there.
   await page.locator("#download").click();
   const [pdfDownload] = await Promise.all([page.waitForEvent("download"), page.locator("#download-pdf").click()]);
+  expect(pdfDownload.suggestedFilename()).toMatch(/\.pdf$/);
+  const pdfChunks: Buffer[] = [];
+  for await (const chunk of await pdfDownload.createReadStream()) pdfChunks.push(chunk);
+  expect([...Buffer.concat(pdfChunks)]).toEqual(await page.evaluate(() => globalThis.__stubPdfBytes));
   const stem = pdfDownload.suggestedFilename().replace(/\.pdf$/, "");
 
   await page.locator("#download").click();
@@ -849,45 +811,6 @@ test("a build error shows as a diagnostic: hover message, F8, cleared by the nex
   await expect(page.locator(".cm-lint-marker-error")).toHaveCount(0);
 
   expect(errors, "the page reported errors around the failed build").toEqual([]);
-});
-
-test("a build error outside the scenario offers no jump", async ({ app }) => {
-  const { page, errors } = app;
-  await enterWorkspace(page);
-  await failCompiles(page, { line: 3, inside: "macros" });
-
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText("Build failed.");
-  await expect(page.locator("#first-error")).toHaveText("lib/book.typ:3: unknown variable: foo");
-  await expect(page.locator("#first-error button")).toHaveCount(0);
-  expect((await editorState(page)).marked).toEqual([]);
-
-  expect(errors, "the page reported errors around the failed build").toEqual([]);
-});
-
-test("Build and Download follow the pick and the build", async ({ app }) => {
-  const { page, errors } = app;
-
-  // Before a pick the whole action group is hidden, and both buttons carry
-  // index.html's own disabled attribute.
-  await expect(page.locator("#header-actions")).toBeHidden();
-  await expect(page.locator("#build")).toBeDisabled();
-  await expect(page.locator("#download")).toBeDisabled();
-
-  const release = await holdCompiles(page);
-  await enterWorkspace(page, { wait: false });
-
-  // A pick enables Build, as Stop while it builds. Download waits for bytes to download.
-  await expect(page.locator("#build")).toBeEnabled();
-  await expect(page.locator("#download")).toBeDisabled();
-
-  await release();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-
-  await expect(page.locator("#build")).toBeEnabled();
-  await expect(page.locator("#download")).toBeEnabled();
-
-  expect(errors, "the page reported errors across the build").toEqual([]);
 });
 
 /**

@@ -42,14 +42,61 @@ function firstPageWidth(page: Page): Promise<number> {
   );
 }
 
-test("the footer counts every page of the build", async ({ app }) => {
+test("the footer counts the pages, resets the zoom and spans both panes, stacked or not", async ({ app }) => {
   const { page, errors } = app;
   await openFirstScenario(page);
+  await test.step("the footer counts every page of the build", async () => {
+    await expect(page.locator(PAGES)).toHaveCount(3);
+    await expect(page.locator("#pdf-page-count")).toHaveText("3 pages");
+  });
 
-  await expect(page.locator(PAGES)).toHaveCount(3);
-  await expect(page.locator("#pdf-page-count")).toHaveText("3 pages");
+  await test.step("the zoom level reads Fit at the default zoom, and clicking it returns there", async () => {
+    await expect(page.locator(PAGES)).toHaveCount(3);
 
-  expect(errors).toEqual([]);
+    const level = page.locator("#pdf-zoom-level");
+    await expect(level).toHaveText("Fit");
+    const fitWidth = await firstPageWidth(page);
+    expect(fitWidth).toBeGreaterThan(0);
+
+    await page.locator("#pdf-zoom-in").click();
+    await expect(level).toHaveText("125%");
+    await level.click();
+    await expect(level).toHaveText("Fit");
+    await expect.poll(() => firstPageWidth(page)).toBeCloseTo(fitWidth, 0);
+  });
+
+  await test.step("the footer spans both panes, and both panes end on its top edge", async () => {
+    await expect(page.locator(PAGES)).toHaveCount(3);
+
+    const footer = await box(page, "#status-bar");
+    const source = await box(page, "#editor-pane");
+    const pdf = await box(page, "#pdf-pane");
+    expect(source.y + source.height).toBeCloseTo(footer.y, 0);
+    expect(pdf.y + pdf.height).toBeCloseTo(footer.y, 0);
+    expect(footer.x).toBeLessThanOrEqual(source.x);
+    expect(footer.x + footer.width).toBeGreaterThanOrEqual(pdf.x + pdf.width);
+
+    // The zoom sits in the footer's right end.
+    const zoomIn = await box(page, "#pdf-zoom-in");
+    expect(zoomIn.y).toBeGreaterThanOrEqual(footer.y);
+    expect(zoomIn.x + zoomIn.width).toBeGreaterThan(footer.x + footer.width / 2);
+  });
+
+  await test.step("stacked under 850px, the footer stays below both panes", async () => {
+    await page.setViewportSize({ width: 800, height: 900 });
+    await expect(page.locator(PAGES)).toHaveCount(3);
+
+    const footer = await box(page, "#status-bar");
+    const main = await box(page, "#workspace-main");
+    const pdf = await box(page, "#pdf-pane");
+    expect(pdf.y).toBeGreaterThan((await box(page, "#editor-pane")).y);
+    expect(main.y + main.height).toBeCloseTo(footer.y, 0);
+    // Layout rounds to fractions of a pixel: 900.001 is still the viewport's bottom edge.
+    expect(footer.y + footer.height).toBeLessThan(900.5);
+    await expect(page.locator("#pdf-zoom-in")).toBeInViewport();
+  });
+
+  expect(errors, "the page reported errors").toEqual([]);
 });
 
 test("a one-page PDF is counted as one page", async ({ app }) => {
@@ -70,56 +117,4 @@ test("with no PDF shown, the footer holds no page count or zoom", async ({ app }
   await expect(page.locator("#pdf-empty")).toBeVisible();
   await expect(page.locator("#status-bar")).toBeVisible();
   await expect(page.locator("#pdf-controls")).toBeHidden();
-});
-
-test("the zoom level reads Fit at the default zoom, and clicking it returns there", async ({ app }) => {
-  const { page } = app;
-  await openFirstScenario(page);
-  await expect(page.locator(PAGES)).toHaveCount(3);
-
-  const level = page.locator("#pdf-zoom-level");
-  await expect(level).toHaveText("Fit");
-  const fitWidth = await firstPageWidth(page);
-  expect(fitWidth).toBeGreaterThan(0);
-
-  await page.locator("#pdf-zoom-in").click();
-  await expect(level).toHaveText("125%");
-  await level.click();
-  await expect(level).toHaveText("Fit");
-  await expect.poll(() => firstPageWidth(page)).toBeCloseTo(fitWidth, 0);
-});
-
-test("the footer spans both panes, and both panes end on its top edge", async ({ app }) => {
-  const { page } = app;
-  await openFirstScenario(page);
-  await expect(page.locator(PAGES)).toHaveCount(3);
-
-  const footer = await box(page, "#status-bar");
-  const source = await box(page, "#editor-pane");
-  const pdf = await box(page, "#pdf-pane");
-  expect(source.y + source.height).toBeCloseTo(footer.y, 0);
-  expect(pdf.y + pdf.height).toBeCloseTo(footer.y, 0);
-  expect(footer.x).toBeLessThanOrEqual(source.x);
-  expect(footer.x + footer.width).toBeGreaterThanOrEqual(pdf.x + pdf.width);
-
-  // The zoom sits in the footer's right end.
-  const zoomIn = await box(page, "#pdf-zoom-in");
-  expect(zoomIn.y).toBeGreaterThanOrEqual(footer.y);
-  expect(zoomIn.x + zoomIn.width).toBeGreaterThan(footer.x + footer.width / 2);
-});
-
-test("stacked under 850px, the footer stays below both panes", async ({ app }) => {
-  const { page } = app;
-  await page.setViewportSize({ width: 800, height: 900 });
-  await openFirstScenario(page);
-  await expect(page.locator(PAGES)).toHaveCount(3);
-
-  const footer = await box(page, "#status-bar");
-  const main = await box(page, "#workspace-main");
-  const pdf = await box(page, "#pdf-pane");
-  expect(pdf.y).toBeGreaterThan((await box(page, "#editor-pane")).y);
-  expect(main.y + main.height).toBeCloseTo(footer.y, 0);
-  // Layout rounds to fractions of a pixel: 900.001 is still the viewport's bottom edge.
-  expect(footer.y + footer.height).toBeLessThan(900.5);
-  await expect(page.locator("#pdf-zoom-in")).toBeInViewport();
 });

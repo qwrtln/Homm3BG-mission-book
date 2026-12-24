@@ -12,7 +12,7 @@ import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Page } from "@playwright/test";
 import { appendToEditorLine, editorBox, focusEditor, markedLines } from "../helpers/editor.ts";
-import { EMPTY_PDF_TEXT, expect, test } from "./fixtures.ts";
+import { chooseFromMenu, EMPTY_PDF_TEXT, expect, test } from "./fixtures.ts";
 import { enterWorkspace, failCompiles, holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
 const THEME_KEY = "wasm-scenario-builder:theme";
@@ -38,13 +38,11 @@ const SCALE_PX = {
   icon: 16,
 };
 
-type State = (page: Page) => Promise<void>;
-
-/** Presses Build and waits for the built pages. */
-async function buildPdf(page: Page): Promise<void> {
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
-  await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(3);
+interface State {
+  /** Gets the open workspace into the state. */
+  reach: (page: Page) => Promise<void>;
+  /** What the state shows, in every theme and at every width. */
+  check?: (page: Page) => Promise<void>;
 }
 
 /** Presses Build against a failing engine and waits for the error. */
@@ -56,56 +54,72 @@ async function buildFailing(page: Page, inside: "scenario" | "macros"): Promise<
 }
 
 const STATES: Record<string, State> = {
-  empty: async (page) => {
-    await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
+  empty: {
+    reach: async (page) => {
+      await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
+    },
   },
-  loading: async (page) => {
-    // The opening build is held, which keeps the pane on its loading state.
-    await expect(page.locator(".empty-pdf.loading")).toBeVisible();
+  loading: {
+    reach: async (page) => {
+      // The opening build is held, which keeps the pane on its loading state.
+      await expect(page.locator(".empty-pdf.loading")).toBeVisible();
+    },
   },
-  default: buildPdf,
-  "error-line": async (page) => {
-    // The stub log's context is `l.3 \foo`: put that token at the end of line 3.
-    await appendToEditorLine(page, 2, " #foo");
-    await buildFailing(page, "scenario");
-    await expect(page.locator("#first-error button.error-jump")).toContainText("unknown variable: foo");
-    expect(await markedLines(page)).toEqual([3]);
-    // The cue is not the colour alone: a squiggle under the token and a marker in the lint gutter.
-    await expect(page.locator(".cm-lintRange-error")).toHaveText("#foo");
-    const marker = page.locator(".cm-lint-marker-error");
-    await expect(marker).toHaveCount(1);
-    const number = page.locator(".cm-lineNumbers .cm-gutterElement", { hasText: /^3$/ });
-    const [markerBox, numberBox] = await Promise.all([marker.boundingBox(), number.boundingBox()]);
-    expect(markerBox, "the lint marker is not drawn").not.toBeNull();
-    expect(numberBox, "line 3's number is not drawn").not.toBeNull();
-    if (markerBox && numberBox) {
-      const middle = markerBox.y + markerBox.height / 2;
-      expect(middle, "the lint marker is not on line 3's row").toBeGreaterThan(numberBox.y);
-      expect(middle, "the lint marker is not on line 3's row").toBeLessThan(numberBox.y + numberBox.height);
-    }
+  // Opening builds the scenario, so there is nothing left to do.
+  default: { reach: async () => {} },
+  "error-line": {
+    reach: async (page) => {
+      // The stub log's context is `l.3 \foo`: put that token at the end of line 3.
+      await appendToEditorLine(page, 2, " #foo");
+      await buildFailing(page, "scenario");
+      await expect(page.locator("#first-error button.error-jump")).toContainText("unknown variable: foo");
+      expect(await markedLines(page)).toEqual([3]);
+    },
+    check: async (page) => {
+      // The cue is not the colour alone: a squiggle under the token and a marker in the lint gutter.
+      await expect(page.locator(".cm-lintRange-error")).toHaveText("#foo");
+      const marker = page.locator(".cm-lint-marker-error");
+      await expect(marker).toHaveCount(1);
+      const number = page.locator(".cm-lineNumbers .cm-gutterElement", { hasText: /^3$/ });
+      await expect(async () => {
+        const [markerBox, numberBox] = await Promise.all([marker.boundingBox(), number.boundingBox()]);
+        if (!markerBox || !numberBox) throw new Error("the lint marker or line 3's number is not drawn");
+        const middle = markerBox.y + markerBox.height / 2;
+        expect(middle, "the lint marker is not on line 3's row").toBeGreaterThan(numberBox.y);
+        expect(middle, "the lint marker is not on line 3's row").toBeLessThan(numberBox.y + numberBox.height);
+      }).toPass({ timeout: 5000 });
+    },
   },
-  "error-no-line": async (page) => {
-    await buildFailing(page, "macros");
-    await expect(page.locator("#first-error button")).toHaveCount(0);
+  "error-no-line": {
+    reach: async (page) => {
+      await buildFailing(page, "macros");
+      await expect(page.locator("#first-error button")).toHaveCount(0);
+    },
   },
-  "editor-focused": async (page) => {
-    const editor = page.locator(".cm-editor");
-    // The ring is an overlay above the gutter, not an outline, which the gutter would cover.
-    const outline = () => editor.evaluate((node) => getComputedStyle(node, "::after").borderLeftStyle);
-    // The workspace opens with the editor focused; start from a blur.
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    // CodeMirror toggles cm-focused 10 ms after the focus event, so poll.
-    await expect.poll(outline, "the editor keeps its ring after blur").toBe("none");
-    await focusEditor(page);
-    await expect(editorBox(page)).toBeFocused();
-    await expect.poll(outline, "the focused editor shows no ring").toBe("solid");
+  "editor-focused": {
+    reach: async () => {},
+    check: async (page) => {
+      const editor = page.locator(".cm-editor");
+      // The ring is an overlay above the gutter, not an outline, which the gutter would cover.
+      const outline = () => editor.evaluate((node) => getComputedStyle(node, "::after").borderLeftStyle);
+      // The workspace opens with the editor focused; start from a blur.
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      // CodeMirror toggles cm-focused 10 ms after the focus event, so poll.
+      await expect.poll(outline, "the editor keeps its ring after blur").toBe("none");
+      await focusEditor(page);
+      await expect(editorBox(page)).toBeFocused();
+      await expect.poll(outline, "the focused editor shows no ring").toBe("solid");
+    },
   },
-  disabled: async (page) => {
-    await buildPdf(page);
-    const zoomOut = page.locator("#pdf-zoom-out");
-    for (let i = 0; i < 3; i += 1) await zoomOut.click();
-    await expect(page.locator("#pdf-zoom-level")).toHaveText("50%");
-    await expect(zoomOut).toBeDisabled();
+  disabled: {
+    reach: async (page) => {
+      const zoomOut = page.locator("#pdf-zoom-out");
+      for (let i = 0; i < 3; i += 1) await zoomOut.click();
+    },
+    check: async (page) => {
+      await expect(page.locator("#pdf-zoom-level")).toHaveText("50%");
+      await expect(page.locator("#pdf-zoom-out")).toBeDisabled();
+    },
   },
 };
 
@@ -160,30 +174,34 @@ async function assertContract(page: Page, width: number): Promise<void> {
   expect(content, "the editor text is not --ink").toBe(ink);
 }
 
-for (const [name, reach] of Object.entries(STATES)) {
-  for (const theme of THEMES) {
-    for (const size of WIDTHS) {
-      test(`workspace ${name}, ${theme}, ${size.width}px`, async ({ app }) => {
-        const { page, errors } = app;
-        await page.setViewportSize(size);
-        await page.evaluate(([key, value]) => localStorage.setItem(key, value), [THEME_KEY, theme]);
-        await page.reload();
-        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+for (const [name, { reach, check }] of Object.entries(STATES)) {
+  test(`workspace ${name}, in both themes, at both widths`, async ({ app }) => {
+    const { page, errors } = app;
+    await page.evaluate(([key, value]) => localStorage.setItem(key, value), [THEME_KEY, THEMES[0]]);
+    await page.reload();
 
-        // Two states have no PDF yet, so the opening build must not finish.
-        const release = name === "empty" || name === "loading" ? await holdCompiles(page) : null;
-        await enterWorkspace(page, { wait: release === null });
-        if (release && name === "empty") await stopOpeningBuild(page, release);
-        await reach(page);
-        await assertContract(page, size.width);
+    // Two states have no PDF yet, so the opening build must not finish.
+    const release = name === "empty" || name === "loading" ? await holdCompiles(page) : null;
+    await enterWorkspace(page, { wait: release === null });
+    if (release && name === "empty") await stopOpeningBuild(page, release);
+    await reach(page);
 
-        if (CAPTURE) {
-          mkdirSync(SCREENS, { recursive: true });
-          await page.screenshot({ path: resolve(SCREENS, `${name}-${theme}-${size.width}.png`) });
-        }
-        // A held compile ends with the page.
-        expect(errors, "the page reported errors").toEqual([]);
-      });
+    for (const theme of THEMES) {
+      if (theme !== THEMES[0]) await chooseFromMenu(page, "theme-toggle");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      for (const size of WIDTHS) {
+        await test.step(`${theme}, ${size.width}px`, async () => {
+          await page.setViewportSize(size);
+          await check?.(page);
+          await assertContract(page, size.width);
+          if (CAPTURE) {
+            mkdirSync(SCREENS, { recursive: true });
+            await page.screenshot({ path: resolve(SCREENS, `${name}-${theme}-${size.width}.png`) });
+          }
+        });
+      }
     }
-  }
+    // A held compile ends with the page.
+    expect(errors, "the page reported errors").toEqual([]);
+  });
 }

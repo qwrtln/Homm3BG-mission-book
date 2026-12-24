@@ -57,41 +57,41 @@ test("dragging the divider resizes the panes, and the split survives a reload", 
   expect(errors).toEqual([]);
 });
 
-test("ArrowLeft on the focused divider shrinks the source pane", async ({ app }) => {
-  const { page } = app;
+test("the divider: Home, double-click and ArrowLeft, and hidden once the panes stack", async ({ app }) => {
+  const { page, errors } = app;
   await openWorkspace(page);
-  const divider = page.locator("#pane-divider");
-  await expect(divider).toHaveAttribute("role", "separator");
-  await expect(divider).toHaveAttribute("aria-orientation", "vertical");
-  await expect(divider).toHaveAttribute("aria-valuenow", "50");
-  const before = await width(page, "#editor-pane");
+  await test.step("Home stops at the source pane's minimum width, and double-click resets to half", async () => {
+    const divider = page.locator("#pane-divider");
+    const even = await width(page, "#editor-pane");
 
-  await divider.focus();
-  await page.keyboard.press("ArrowLeft");
+    await divider.focus();
+    await page.keyboard.press("Home");
+    const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    expect(await width(page, "#editor-pane")).toBeCloseTo(20 * rem, 0);
 
-  await expect(divider).toHaveAttribute("aria-valuenow", "48");
-  expect(await width(page, "#editor-pane")).toBeLessThan(before);
-});
+    await divider.dblclick();
+    await expect(divider).toHaveAttribute("aria-valuenow", "50");
+    expect(await width(page, "#editor-pane")).toBeCloseTo(even, 0);
+  });
 
-test("Home stops at the source pane's minimum width, and double-click resets to half", async ({ app }) => {
-  const { page } = app;
-  await openWorkspace(page);
-  const divider = page.locator("#pane-divider");
-  const even = await width(page, "#editor-pane");
+  await test.step("ArrowLeft on the focused divider shrinks the source pane", async () => {
+    const divider = page.locator("#pane-divider");
+    await expect(divider).toHaveAttribute("role", "separator");
+    await expect(divider).toHaveAttribute("aria-orientation", "vertical");
+    await expect(divider).toHaveAttribute("aria-valuenow", "50");
+    const before = await width(page, "#editor-pane");
 
-  await divider.focus();
-  await page.keyboard.press("Home");
-  const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-  expect(await width(page, "#editor-pane")).toBeCloseTo(20 * rem, 0);
+    await divider.focus();
+    await page.keyboard.press("ArrowLeft");
 
-  await divider.dblclick();
-  await expect(divider).toHaveAttribute("aria-valuenow", "50");
-  expect(await width(page, "#editor-pane")).toBeCloseTo(even, 0);
-});
+    await expect(divider).toHaveAttribute("aria-valuenow", "48");
+    expect(await width(page, "#editor-pane")).toBeLessThan(before);
+  });
 
-test("below 850px the panes stack and the divider hides", async ({ app }) => {
-  const { page } = app;
-  await page.setViewportSize({ width: 800, height: 900 });
-  await openWorkspace(page);
-  await expect(page.locator("#pane-divider")).toBeHidden();
+  await test.step("below 850px the panes stack and the divider hides", async () => {
+    await page.setViewportSize({ width: 800, height: 900 });
+    await expect(page.locator("#pane-divider")).toBeHidden();
+  });
+
+  expect(errors, "the page reported errors").toEqual([]);
 });

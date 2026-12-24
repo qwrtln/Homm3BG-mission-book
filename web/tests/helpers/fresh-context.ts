@@ -50,8 +50,8 @@ export async function crashAndRelaunch(
   const storageState = await page.context().storageState({ indexedDB: true });
   await page.close({ runBeforeUnload: false });
 
-  const baseURL = testInfo.project.use.baseURL;
-  const context = await browser.newContext({ ...devices["Desktop Chrome"], baseURL, storageState });
+  const { baseURL, contextOptions } = testInfo.project.use;
+  const context = await browser.newContext({ ...contextOptions, ...devices["Desktop Chrome"], baseURL, storageState });
   const next = await context.newPage();
 
   const errors: string[] = [];

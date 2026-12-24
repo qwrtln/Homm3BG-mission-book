@@ -5,6 +5,7 @@ import { editorText } from "../helpers/editor.ts";
 import { engineCalls, expect, test } from "./fixtures.ts";
 
 const PATH = "draft-scenarios/clash/old_probe.tex";
+const MUTED_KEY = "wasm-scenario-builder:latex-notice-muted";
 const TEXT = "\\addscenariosection{1}{Clash Scenario}{Old Probe}{\\images/title.png}\n";
 
 test("an old .tex draft opens and downloads, and does not build", async ({ app }) => {
@@ -13,6 +14,7 @@ test("an old .tex draft opens and downloads, and does not build", async ({ app }
     ([path, text]) => localStorage.setItem(`wasm-scenario-builder:draft:${path}`, text),
     [PATH, TEXT],
   );
+  await page.clock.install(); // the arrow's wait is skipped, not sat through
   await page.goto("/web/app/#/drafts/clash/old_probe");
   await page.reload();
 
@@ -23,6 +25,7 @@ test("an old .tex draft opens and downloads, and does not build", async ({ app }
   await expect(notice).toContainText("save it and send it as a pull request");
   // After a moment an arrow leads to where saving is.
   await expect(page.locator("#fork-arrow")).toHaveCount(0);
+  await page.clock.fastForward(2500);
   await expect(page.locator("#fork-arrow")).toBeVisible();
   await notice.getByRole("button", { name: "OK" }).click();
   await expect(page.locator("#fork-arrow")).toHaveCount(0);
@@ -38,6 +41,8 @@ test("an old .tex draft opens and downloads, and does not build", async ({ app }
   await expect(notice).toBeVisible();
   await notice.getByRole("checkbox").check();
   await notice.getByRole("button", { name: "OK" }).click();
+  // The choice is stored as the notice closes; a reload before that would lose it.
+  await expect.poll(() => page.evaluate((key) => localStorage.getItem(key), MUTED_KEY)).toBe("1");
   await page.reload();
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#status-text")).toContainText("LaTeX draft");
