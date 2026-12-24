@@ -1,5 +1,5 @@
 // What a check of a scenario's source reports to the editor. book-lint.ts (the
-// repository's lint rules) returns these.
+// repository's lint rules) and scenario-check.ts (contradictions) return these.
 
 /** One replacement a fix makes, in offsets into the checked text. */
 export interface TextChange {

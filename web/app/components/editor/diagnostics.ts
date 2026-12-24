@@ -1,5 +1,7 @@
-// The editor's problems: what breaks the repository's lint rules, checked after a pause in typing, beside the failed build's error. CodeMirror
-// keeps one list of diagnostics, so every write of it goes through here.
+// The editor's problems: what breaks the repository's lint rules and what
+// contradicts itself in the scenario, checked after a pause in typing, beside
+// the failed build's error. CodeMirror keeps one list of diagnostics, so every
+// write of it goes through here.
 
 import { isolateHistory } from "@codemirror/commands";
 import { forEachDiagnostic, lintGutter, setDiagnostics } from "@codemirror/lint";
@@ -8,6 +10,7 @@ import { type EditorView, ViewPlugin, type ViewUpdate } from "@codemirror/view";
 import { lintBook } from "../../../shared/book-lint.ts";
 import { isLatexDraft } from "../../../shared/build-plan.ts";
 import type { Finding, TextChange } from "../../../shared/finding.ts";
+import { checkScenario } from "../../../shared/scenario-check.ts";
 import type { EditorError } from "../../modules/editor-api.ts";
 import { store } from "../../store.ts";
 import { buildDiagnostic, errorEffect, errorLineMark, type RuleDiagnostic } from "./error-line.ts";
@@ -23,7 +26,7 @@ function findingsOf(state: EditorState): Finding[] {
   if (isLatexDraft(store.getState().chosenPath)) return [];
   const text = state.doc.toString();
   const cursorLine = state.doc.lineAt(state.selection.main.head).number;
-  return lintBook(text).filter(
+  return [...lintBook(text), ...checkScenario(text)].filter(
     (found) => found.rule !== "trailing-whitespace" || state.doc.lineAt(found.from).number !== cursorLine,
   );
 }

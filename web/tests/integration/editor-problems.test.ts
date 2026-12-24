@@ -38,6 +38,14 @@ test("a finding shows, its fix repairs the text, and it lives beside a build err
     expect(await editorText(page)).toBe("A Card and a Unit.\n");
   });
 
+  await test.step("a contradiction in the scenario shows as a warning, with no fix", async () => {
+    await setEditorText(page, "== Scenario Length\n\n12 Rounds\n\n== Timed Events\n\n*14th Round:*\n- Draw.\n");
+    await expect.poll(() => problems(page)).toEqual([{ line: 7, rule: "event-after-end", severity: "warning" }]);
+    await page.locator(".cm-lintRange-warning").hover();
+    await expect(tooltip).toContainText("The Scenario ends after Round 12");
+    await expect(tooltip.locator("button")).toHaveCount(0);
+  });
+
   await test.step("trailing space is left alone on the cursor's line", async () => {
     // setText() puts the cursor on line 1.
     await setEditorText(page, "one \ntwo \n");

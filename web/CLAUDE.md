@@ -248,7 +248,8 @@ mounts and held in a ref.
   inserts a newline instead of picking.
 - Problems: `components/editor/diagnostics.ts` shows the findings of
   `shared/book-lint.ts` (the `.typ` rules of `lint-files.yaml`: change both
-  together) beside the failed build's error. CodeMirror keeps one list of diagnostics, so
+  together) and `shared/scenario-check.ts` (contradictions, warnings only)
+  beside the failed build's error. CodeMirror keeps one list of diagnostics, so
   only that file calls `setDiagnostics`.
 - Docs: https://codemirror.net/docs/
 
