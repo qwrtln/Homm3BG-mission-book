@@ -259,6 +259,19 @@ test("turning the phone to landscape and back redraws the pages to fit", async (
   const pageWidth = async () => (await firstPage.boundingBox())?.width ?? 0;
   const before = await pageWidth();
 
+  // Every painted frame: the page's width against the pane it should fill.
+  await page.evaluate(() => {
+    const seen: number[] = [];
+    Object.assign(window, { __gaps: seen });
+    const sample = () => {
+      const pane = document.querySelector("#pdf-body") as HTMLElement;
+      const shown = pane.querySelector("canvas.pdf-page") as HTMLElement;
+      seen.push(Math.abs(pane.clientWidth - shown.offsetWidth));
+      requestAnimationFrame(() => setTimeout(sample));
+    };
+    sample();
+  });
+
   await page.setViewportSize({ width: portrait.height, height: portrait.width });
   // Side by side on the short, wide screen.
   await expect(page.locator("#pane-divider")).toBeVisible();
@@ -268,4 +281,7 @@ test("turning the phone to landscape and back redraws the pages to fit", async (
   await page.setViewportSize(portrait);
   await expect.poll(pageWidth).toBe(before);
   await expectNoHorizontalScroll(page);
+  // Only the margins, never a frame at the old size.
+  const widest = await page.evaluate(() => Math.max(...(window as unknown as { __gaps: number[] }).__gaps));
+  expect(widest).toBeLessThanOrEqual(26);
 });
