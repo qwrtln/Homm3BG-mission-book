@@ -6,7 +6,7 @@ import { Link } from "../ui/Link.tsx";
 import { UploadPanel } from "./UploadPanel.tsx";
 
 /**
- * The header's Upload images button opens this dialog. No server: a chosen
+ * The header's Maps & images button opens this dialog. No server: a chosen
  * file never leaves the browser, it joins the virtual filesystem the build
  * compiles from, under an editable target name.
  */
@@ -16,18 +16,18 @@ export function UploadDialog() {
   return (
     <Dialog id="upload-dialog" labelledBy="upload-title" open={open} onClose={() => dialogClosed("upload")}>
       <div className="flex flex-col gap-3.5 text-small">
-        <DialogTitle id="upload-title">Upload images</DialogTitle>
+        <DialogTitle id="upload-title">Maps & images</DialogTitle>
         <UploadPanel
           panel="dialog"
           mapCodes
           headerHint="PNG or JPG. Named after the scenario; rename it if you like."
           mapsHint={
             <>
-              PNG exported from the{" "}
+              Make one map for the whole scenario, or one per player count and tick the counts it is for. A PNG from the{" "}
               <Link href={MAP_EDITOR_URL} external>
-                map editor
-              </Link>
-              . Add one image for the whole scenario, or one per player-count layout and tick the counts it is for.
+                standalone map editor
+              </Link>{" "}
+              works too.
             </>
           }
         />

@@ -1,5 +1,5 @@
 // Tier 2. Which header buttons keep their labels as the window narrows. Build,
-// Upload images and Sign in keep theirs down to 861px; Download goes
+// Maps & images and Sign in keep theirs down to 861px; Download goes
 // icon-only first, below 1024px. From 860px down every label collapses, and
 // each stays the button's accessible name.
 
@@ -12,7 +12,7 @@ const LONG_NAME = "The Unbearably Long Siege of the Crimson Citadel at Dawn";
 
 /** Header buttons whose label can collapse, and the name each keeps. */
 const LABELLED = {
-  "upload-open": "Upload images",
+  "upload-open": "Maps & images",
   build: "Build PDF",
   download: "Download",
   "github-signin": "Sign in to save",
@@ -102,7 +102,7 @@ test("the labels collapse and the title gives way as the window narrows", async 
     await expectOneRow(page);
   });
 
-  await test.step("the header keeps the name, category and Upload images, and the menu has no copy of it", async () => {
+  await test.step("the header keeps the name, category and Maps & images, and the menu has no copy of it", async () => {
     for (const id of ["scenario-title", "scenario-category", "upload-open"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }

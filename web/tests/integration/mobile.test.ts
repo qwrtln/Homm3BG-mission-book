@@ -16,7 +16,7 @@
 // scrollWidth against its innerWidth does.
 //
 // At this width the workspace header drops the scenario name and the category
-// select, and Upload images moves from the header into the overflow menu.
+// select, and Maps & images moves from the header into the overflow menu.
 // Signed in, Open PR moves there too, and the unsaved changes show as a dot
 // on Save rather than as a note beside the name.
 
@@ -40,7 +40,7 @@ test("the welcome screen and its dialogs fit the phone", async ({ app }) => {
     await expectNoHorizontalScroll(page);
   });
 
-  await test.step("the menu offers no Upload images before a scenario is open", async () => {
+  await test.step("the menu offers no Maps & images before a scenario is open", async () => {
     await page.locator("#header-menu-toggle").click();
     await expect(page.locator("#header-menu")).toBeVisible();
     await expect(page.locator("#upload-open-menu")).toHaveCount(0);
@@ -137,7 +137,7 @@ test("the workspace and its dialogs fit the phone, also after a trip to the welc
     await expect(page.locator("#build")).toBeInViewport();
   });
 
-  await test.step("the workspace header hides the scenario name and category, and Upload images moves into the menu", async () => {
+  await test.step("the workspace header hides the scenario name and category, and Maps & images moves into the menu", async () => {
     await expect(page.locator("#scenario-title")).toBeHidden();
     await expect(page.locator("#scenario-category")).toBeHidden();
     await expect(page.locator("#upload-open")).toBeHidden();
@@ -146,12 +146,12 @@ test("the workspace and its dialogs fit the phone, also after a trip to the welc
     await page.locator("#header-menu-toggle").click();
     const item = page.locator("#upload-open-menu");
     await expect(item).toBeVisible();
-    await expect(item).toHaveAccessibleName("Upload images");
+    await expect(item).toHaveAccessibleName("Maps & images");
     await item.click();
     await expect(page.locator("#upload-dialog")).toBeVisible();
   });
 
-  await test.step("the Upload images dialog has no horizontal page scroll", async () => {
+  await test.step("the Maps & images dialog has no horizontal page scroll", async () => {
     await page.keyboard.press("Escape");
     await chooseFromMenu(page, "upload-open-menu");
     await expect(page.locator("#upload-dialog")).toBeVisible();

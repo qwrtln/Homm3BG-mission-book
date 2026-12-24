@@ -94,9 +94,9 @@ function DownloadMenu() {
 }
 
 /**
- * Build and Download as one group, then Upload images. Shown once a
+ * Build and Download as one group, then Maps & images. Shown once a
  * scenario's workspace is up; before that the group stays in the page,
- * hidden, with Build and Download disabled. At phone width Upload images
+ * hidden, with Build and Download disabled. At phone width Maps & images
  * moves into the overflow menu.
  */
 export function HeaderActions() {
@@ -116,7 +116,7 @@ export function HeaderActions() {
         onClick={openUploadDialog}
       >
         <ImageIcon />
-        <span className={LABEL}>Upload images</span>
+        <span className={LABEL}>Maps & images</span>
       </Button>
     </div>
   );

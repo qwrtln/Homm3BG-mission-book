@@ -288,6 +288,27 @@ export async function addMapFiles(id: UploadPanelId, files: File[]): Promise<voi
   );
 }
 
+/** Stages a drawn map as a new layout. */
+export function addDrawnMap(id: UploadPanelId, png: Uint8Array, mapCode: string): void {
+  const item = { ...newMapUpload(png, "map-editor.png"), mapCode };
+  patch(id, { maps: [...panel(id).maps, item] });
+  restageMaps(id);
+  config(id).notify?.("Map added to the scenario's images.");
+}
+
+/** New image and save string for a layout; keeps its id, name and player counts. */
+export function replaceDrawnMap(id: UploadPanelId, uploadId: number, png: Uint8Array, mapCode: string): void {
+  const { maps } = panel(id);
+  const index = maps.findIndex((item) => item.id === uploadId);
+  if (index < 0) return;
+  const item = maps[index];
+  const preview = URL.createObjectURL(imageBlob(png, item.originalName));
+  releasePreview(item);
+  updateMap(id, index, { bytes: png, preview, check: checkImage("map", png), shrink: "idle", mapCode });
+  restageMaps(id);
+  config(id).notify?.(`Layout ${index + 1} updated.`);
+}
+
 export function removeMap(id: UploadPanelId, index: number): void {
   const { maps } = panel(id);
   const item = maps[index];
@@ -390,7 +411,7 @@ export async function shrinkUpload(id: UploadPanelId, uploadId: number): Promise
   }
   // It may have been removed, replaced or moved meanwhile.
   const upload = findUpload(id, uploadId);
-  if (!upload) return;
+  if (!upload || upload.bytes !== before.bytes) return;
   if (!bytes || bytes.length >= upload.bytes.length) {
     updateUpload(id, uploadId, { shrink: bytes ? "notSmaller" : "failed" });
     return;

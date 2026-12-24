@@ -1031,7 +1031,7 @@ test("map images add up across picks, skip the map-editor file, and can be remov
   expect(await stagedPaths(page)).toEqual([`assets/maps/${SLUG}_2p.png`, `assets/maps/${SLUG}_3p.png`]);
 
   // The add button says there is already a layout.
-  await expect(page.locator("#upload-maps-add")).toHaveText("+ Add another map image");
+  await expect(page.locator("#upload-maps-add")).toHaveText("Upload another PNG");
 
   // Removing a layout unstages it and keeps the other as it was.
   await rows

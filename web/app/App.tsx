@@ -5,6 +5,7 @@ import { FeedbackDialog } from "./components/FeedbackDialog.tsx";
 import { HelpDialog } from "./components/HelpDialog.tsx";
 import { Header } from "./components/header/Header.tsx";
 import { LatexNoticeDialog } from "./components/LatexNoticeDialog.tsx";
+import { MapEditorDialog } from "./components/MapEditorDialog.tsx";
 import { PhrasebookDialog } from "./components/PhrasebookDialog.tsx";
 import { SignInDialog } from "./components/SignInDialog.tsx";
 import { Toaster } from "./components/Toaster.tsx";
@@ -66,6 +67,7 @@ export function App() {
         <PhrasebookDialog />
         <FeedbackDialog />
         <UploadDialog />
+        <MapEditorDialog />
         <ConfirmDialog />
         <LatexNoticeDialog />
         <SubmitDialog />

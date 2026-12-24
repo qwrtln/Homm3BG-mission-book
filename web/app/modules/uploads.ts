@@ -45,7 +45,7 @@ function persistStagedUploads(): void {
   void saveUploads(chosenPath, assets);
 }
 
-/** The header's "Upload images" button: opens the uploads dialog. */
+/** The header's "Maps & images" button: opens the uploads dialog. */
 export function openUploadDialog(): void {
   openDialog("upload");
 }
