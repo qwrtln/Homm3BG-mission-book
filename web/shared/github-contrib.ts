@@ -223,6 +223,8 @@ async function apiOk(path: string, token: string, options: RequestInit = {}): Pr
     }
     throw new GithubApiError(`GitHub API error (${response.status} on ${path}): ${detail || response.statusText}`, {
       status: response.status,
+      // GitHub's secondary limits answer 403 too, with quota left.
+      rateLimited: response.status === 429 || response.headers.has("retry-after") || /rate limit/i.test(detail),
     });
   }
   return response;
@@ -395,8 +397,11 @@ export async function findBranchDraft(
   }: { owner: string; repo: string; base: string; branch: string; username: string },
 ): Promise<ResumableDraft | null> {
   const prefix = `scenario-editor/${username}/`;
+  // A fork's branch starts at upstream's tip, so against the fork's own old
+  // base every upstream change would look like the draft's.
+  const from = owner === UPSTREAM_OWNER ? "" : `${encodeURIComponent(UPSTREAM_OWNER)}:`;
   const compare = await apiJson(
-    `/repos/${owner}/${repo}/compare/${encodeURIComponent(base)}...${encodeURIComponent(branch)}`,
+    `/repos/${owner}/${repo}/compare/${from}${encodeURIComponent(base)}...${encodeURIComponent(branch)}`,
     token,
     parseCompare,
   );
@@ -465,14 +470,14 @@ export async function getBlobBytes(token: string, owner: string, repo: string, s
 }
 
 /**
- * Blob sha of a file on the repository's default branch, without its
+ * Blob sha of a file on upstream's default branch, without its
  * content: what a removed upload reverts to when the path predates the draft.
  *
  * @param path repository-relative path
  * @returns null if the default branch has no such file
  */
-async function getDefaultBlobSha(token: string, owner: string, repo: string, path: string): Promise<string | null> {
-  const response = await api(`/repos/${owner}/${repo}/contents/${path}`, token);
+async function getDefaultBlobSha(token: string, path: string): Promise<string | null> {
+  const response = await api(`/repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/contents/${path}`, token);
   if (response.status === 404) return null;
   if (!response.ok)
     throw new GithubApiError(`Could not read "${path}" (${response.status}).`, { status: response.status });
@@ -553,6 +558,63 @@ async function createBranch(
   });
 }
 
+/** GitHub turning a write down, as opposed to failing or limiting the rate. */
+function isRefusal(error: unknown): boolean {
+  return error instanceof GithubApiError && !error.rateLimited && [403, 404, 409, 422].includes(error.status ?? 0);
+}
+
+/** @returns false when GitHub refuses; any other failure is thrown */
+async function allowed(write: Promise<void>): Promise<boolean> {
+  try {
+    await write;
+    return true;
+  } catch (error) {
+    if (isRefusal(error)) return false;
+    throw error;
+  }
+}
+
+/** The tip of a repository's default branch, which must exist. */
+async function getTipSha(token: string, owner: string, repo: string, branch: string): Promise<string> {
+  const sha = await getBranchSha(token, owner, repo, branch);
+  if (sha === null) throw new GithubApiError(`Could not find the default branch "${branch}" to branch from.`);
+  return sha;
+}
+
+/**
+ * Creates a work branch in a fork at upstream's tip, because nothing else
+ * ever updates a fork and an old one lacks the book's current files. GitHub
+ * may refuse that ref (the token cannot bring newer workflow files), so then
+ * the fork is synced, and failing that used as it is, if recent enough.
+ *
+ * @returns the sha the branch starts at
+ */
+async function createForkBranch(
+  token: string,
+  { owner, repo, branch, base }: { owner: string; repo: string; branch: string; base: string },
+  forkDefault: string,
+): Promise<string> {
+  const upstreamSha = await getTipSha(token, UPSTREAM_OWNER, UPSTREAM_REPO, base);
+  if (await allowed(createBranch(token, owner, repo, branch, upstreamSha))) return upstreamSha;
+
+  const synced = await allowed(
+    apiSend(`/repos/${owner}/${repo}/merge-upstream`, token, {
+      method: "POST",
+      body: JSON.stringify({ branch: forkDefault }),
+    }),
+  );
+  // A fork from before the move to Typst has no draft book to add to.
+  if (!synced && (await getRepoFile(token, owner, repo, DRAFT_BOOK, forkDefault)) === null) {
+    // No status: github-auth would reword a 403 as a token problem.
+    throw new GithubApiError(
+      `Your fork is too old, and GitHub did not let the builder update it. Open https://github.com/${owner}/${repo} , press "Sync fork", then save again. Your work is still in this browser.`,
+    );
+  }
+  const forkSha = await getTipSha(token, owner, repo, forkDefault);
+  await createBranch(token, owner, repo, branch, forkSha);
+  return forkSha;
+}
+
 /** Branch-safe form of a scenario name. */
 export function slugify(name: string): string {
   return name
@@ -581,15 +643,17 @@ async function createBlob(token: string, owner: string, repo: string, content: s
 }
 
 /**
- * Pushes one commit, creating the branch from the default branch if it does
- * not exist yet. base_tree keeps a save from disturbing files already on the
- * branch, except the ones named in `removed`.
+ * Pushes one commit, creating the branch if it does not exist yet: from the
+ * default branch, or in a fork from upstream's (see createForkBranch).
+ * base_tree keeps a save from disturbing files already on the branch, except
+ * the ones named in `removed`.
  *
  * `removed` lists paths this branch committed before and no longer wants:
  * each goes back to the default branch's version, or is deleted when the
  * default branch has none.
  * `startOver` moves an existing branch back onto the default branch's tip
  * before committing, discarding what it held.
+ * `base` is upstream's default branch.
  */
 export async function commitFiles(
   token: string,
@@ -597,6 +661,7 @@ export async function commitFiles(
     owner,
     repo,
     branch,
+    base,
     message,
     files,
     removed = [],
@@ -605,6 +670,7 @@ export async function commitFiles(
     owner: string;
     repo: string;
     branch: string;
+    base: string;
     message: string;
     files: CommitFile[];
     removed?: string[];
@@ -622,12 +688,12 @@ export async function commitFiles(
   }
   if (branchSha === null) {
     const repoInfo = await ensureRepoReady(token, owner, repo);
-    const baseSha = await getBranchSha(token, owner, repo, repoInfo.default_branch);
-    if (baseSha === null) {
-      throw new GithubApiError(`Could not find the default branch "${repoInfo.default_branch}" to branch from.`);
+    if (owner === UPSTREAM_OWNER) {
+      branchSha = await getTipSha(token, owner, repo, repoInfo.default_branch);
+      await createBranch(token, owner, repo, branch, branchSha);
+    } else {
+      branchSha = await createForkBranch(token, { owner, repo, branch, base }, repoInfo.default_branch);
     }
-    await createBranch(token, owner, repo, branch, baseSha);
-    branchSha = baseSha;
   }
 
   return commitOnto(token, owner, repo, branch, branchSha, message, files, removed);
@@ -662,7 +728,7 @@ async function commitOnto(
   const written = new Set(files.map((file) => file.path));
   for (const path of removed) {
     if (written.has(path)) continue;
-    entries.push({ path, mode: "100644", type: "blob", sha: await getDefaultBlobSha(token, owner, repo, path) });
+    entries.push({ path, mode: "100644", type: "blob", sha: await getDefaultBlobSha(token, path) });
   }
 
   const tree = await apiJson(`/repos/${owner}/${repo}/git/trees`, token, shaOnlyParser("tree"), {
@@ -790,8 +856,10 @@ async function ensureDraftEntry(
   { owner, repo, branch, sourcePath }: { owner: string; repo: string; branch: string; sourcePath: string },
 ): Promise<CommitFile | null> {
   if (!sourcePath.startsWith("draft-scenarios/") || !sourcePath.endsWith(".typ")) return null;
+  // A branch without a copy gets upstream's: a fork's own may be long out of date.
   const current =
-    (await getRepoFile(token, owner, repo, DRAFT_BOOK, branch)) ?? (await getRepoFile(token, owner, repo, DRAFT_BOOK));
+    (await getRepoFile(token, owner, repo, DRAFT_BOOK, branch)) ??
+    (await getRepoFile(token, UPSTREAM_OWNER, UPSTREAM_REPO, DRAFT_BOOK));
   const content = current == null ? null : withDraftEntry(current, sourcePath);
   return content === null ? null : { path: DRAFT_BOOK, content };
 }
@@ -867,7 +935,16 @@ export async function saveScenarioToRepo(
   const reset = editing && startOver;
   // A reset branch starts from the default branch, so nothing earlier is left to remove.
   const removed = reset ? [] : removedUploads.filter((path) => !uploadedFiles.has(path));
-  const result = await commitFiles(token, { owner, repo, branch, message, files, removed, startOver: reset });
+  const result = await commitFiles(token, {
+    owner,
+    repo,
+    branch,
+    base: context.base,
+    message,
+    files,
+    removed,
+    startOver: reset,
+  });
   return { ...result, isMember };
 }
 

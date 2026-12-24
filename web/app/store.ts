@@ -208,6 +208,12 @@ export interface PendingUpload {
   path: string | null;
   /** Object URL of the bytes, for the thumbnail; revoked with the upload. */
   preview: string;
+  /** Stays the same through renames and a shrink, which replaces the bytes. */
+  id: number;
+  /** Whether the image will print well. */
+  check: import("../shared/image-check.ts").ImageCheck;
+  /** The shrink the contributor asked for: under way, or why the original stayed. */
+  shrink: "idle" | "running" | "failed" | "notSmaller";
 }
 
 /**
