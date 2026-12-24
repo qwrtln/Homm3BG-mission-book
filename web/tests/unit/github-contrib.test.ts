@@ -85,6 +85,20 @@ interface AppliedCommit {
   files: { path: string; content: string }[];
 }
 
+/** A call GitHub turns down. */
+interface Refusal {
+  status: number;
+  message?: string;
+  headers?: Record<string, string>;
+}
+
+function refuse({ status, message = "refused", headers = {} }: Refusal): Response {
+  return new Response(JSON.stringify({ message }), {
+    status,
+    headers: { "content-type": "application/json", ...headers },
+  });
+}
+
 interface GithubFakeOptions {
   /** who the token belongs to */
   userLogin?: string;
@@ -95,6 +109,14 @@ interface GithubFakeOptions {
   defaultBranch?: string;
   /** default-branch path -> text */
   files?: Record<string, string>;
+  /** a non-member's fork's default branch, when it has fallen behind `files` */
+  forkFiles?: Record<string, string>;
+  /** refuse a ref in the fork at upstream's tip */
+  refuseUpstreamRef?: Refusal;
+  /** refuse POST merge-upstream */
+  refuseMerge?: Refusal;
+  /** paths upstream changed since the fork, which a compare against the fork's own base lists too */
+  upstreamChanges?: string[];
   /** branches that already exist */
   branchNames?: string[];
   /** branch -> .typ paths its compare against the default branch lists */
@@ -128,7 +150,9 @@ function createGithubFake(options: GithubFakeOptions = {}): GithubFake {
   const defaultBranch = options.defaultBranch || "main";
   const forkOwner = userLogin;
 
-  const base = new Map(Object.entries(options.files || {}));
+  const upstream = new Map(Object.entries(options.files || {}));
+  // The repository a save writes to: the fork, or upstream itself for a member.
+  const base = new Map(Object.entries(options.forkFiles || options.files || {}));
   const branches = new Map<string, string>([[defaultBranch, "base-sha"]]);
   const branchFiles = new Map<string, Map<string, string>>([[defaultBranch, base]]);
   for (const name of options.branchNames || []) {
@@ -138,6 +162,7 @@ function createGithubFake(options: GithubFakeOptions = {}): GithubFake {
 
   const commits = new Map<string, { tree: string; entries: TreeEntry[]; message: string }>([
     ["base-sha", { tree: "base-tree", entries: [], message: "" }],
+    ["upstream-sha", { tree: "upstream-tree", entries: [], message: "" }],
   ]);
   const blobs = new Map<string, string>();
   const trees = new Map<string, TreeEntry[]>();
@@ -165,9 +190,10 @@ function createGithubFake(options: GithubFakeOptions = {}): GithubFake {
   function resolveTree(sha: string): Map<string, string> {
     const known = resolvedTrees.get(sha);
     if (known) return known;
-    if (sha === "base-tree") {
+    if (sha === "base-tree" || sha === "upstream-tree") {
       const resolved = new Map<string, string>();
-      for (const [filePath, content] of base) resolved.set(filePath, blobShaFor(content));
+      for (const [filePath, content] of sha === "base-tree" ? base : upstream)
+        resolved.set(filePath, blobShaFor(content));
       resolvedTrees.set(sha, resolved);
       treeShaByContent.set(JSON.stringify(canonicalEntries(resolved)), sha);
       return resolved;
@@ -217,8 +243,9 @@ function createGithubFake(options: GithubFakeOptions = {}): GithubFake {
     if ((match = path.match(/^\/repos\/[^/]+\/[^/]+\/contents\/(.+)$/)) && method === "GET") {
       const filePath = match[1];
       const ref = new URLSearchParams(query).get("ref");
+      const ofUpstream = path.startsWith(`/repos/${UPSTREAM_OWNER}/`) && !options.push;
       if (ref !== null && !branches.has(ref)) return notFound();
-      const source = ref !== null ? branchFiles.get(ref) : base;
+      const source = ofUpstream ? upstream : ref !== null ? branchFiles.get(ref) : base;
       const content = source?.get(filePath);
       if (content === undefined) return notFound();
       return json({ content: base64(content), sha: blobShaFor(content) });
@@ -226,6 +253,9 @@ function createGithubFake(options: GithubFakeOptions = {}): GithubFake {
 
     if ((match = path.match(/^\/repos\/[^/]+\/[^/]+\/git\/ref\/heads\/(.+)$/)) && method === "GET") {
       const branch = decodeURIComponent(match[1]);
+      if (path.startsWith(`/repos/${UPSTREAM_OWNER}/`) && !options.push && branch === defaultBranch) {
+        return json({ object: { sha: "upstream-sha" } });
+      }
       const sha = branches.get(branch);
       return sha === undefined ? notFound() : json({ object: { sha } });
     }
@@ -233,9 +263,18 @@ function createGithubFake(options: GithubFakeOptions = {}): GithubFake {
     if (path.match(/^\/repos\/[^/]+\/[^/]+\/git\/refs$/) && method === "POST") {
       if (/^0+$/.test(body.sha)) return json({ message: "probe" }, options.probeStatus ?? 422);
       const branch = String(body.ref).replace("refs/heads/", "");
+      if (body.sha === "upstream-sha" && options.refuseUpstreamRef) return refuse(options.refuseUpstreamRef);
       branches.set(branch, body.sha);
-      branchFiles.set(branch, new Map(base));
+      branchFiles.set(branch, new Map(body.sha === "upstream-sha" ? upstream : base));
       return json({ ref: body.ref }, 201);
+    }
+
+    if (path.match(/^\/repos\/[^/]+\/[^/]+\/merge-upstream$/) && method === "POST") {
+      if (options.refuseMerge) return refuse(options.refuseMerge);
+      for (const [filePath, content] of upstream) base.set(filePath, content);
+      commits.set("synced-sha", { tree: "upstream-tree", entries: [], message: "" });
+      branches.set(defaultBranch, "synced-sha");
+      return json({ merge_type: "fast-forward" });
     }
 
     if ((match = path.match(/^\/repos\/[^/]+\/[^/]+\/git\/commits\/(.+)$/)) && method === "GET") {
@@ -315,7 +354,9 @@ function createGithubFake(options: GithubFakeOptions = {}): GithubFake {
     if (path.match(/^\/repos\/[^/]+\/[^/]+\/compare\//) && method === "GET") {
       const branch = decodeURIComponent(path.split("...").pop() ?? "");
       if (options.failingCompares?.includes(branch)) return json({ message: "boom" }, 500);
-      const listed = options.branchTexFiles?.[branch] || [];
+      const listed = [...(options.branchTexFiles?.[branch] || [])];
+      // Against the fork's own stale base, everything newer upstream looks like the branch's.
+      if (!path.includes(`/compare/${UPSTREAM_OWNER}:`)) listed.push(...(options.upstreamChanges || []));
       return json({ files: listed.map((filename) => ({ filename, sha: `sha-of-${filename}`, status: "modified" })) });
     }
 
@@ -1014,6 +1055,203 @@ test("getRepoFile reads the branch's own copy, and answers null for a path that 
 
   assert.equal(await getRepoFile("t", "octocat", UPSTREAM_REPO, DRAFT_BOOK), DRAFT_BOOK_SOURCE);
   assert.equal(await getRepoFile("t", "octocat", UPSTREAM_REPO, "draft-scenarios/clash/nothing.typ"), null);
+});
+
+// --- a fork that has fallen behind ----------------------------------------
+
+const FORK = `/repos/octocat/${UPSTREAM_REPO}`;
+const UPSTREAM = `/repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`;
+const NEW_BRANCH = "scenario-editor/octocat/dragon-valley";
+const UPSTREAM_BOOK = DRAFT_BOOK_SOURCE.replace("secret_bomb_stash", "newer_one");
+const OLD_BOOK = { "README.md": "from before Typst" };
+
+function staleFake(options: GithubFakeOptions = {}): GithubFake {
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: UPSTREAM_BOOK }, forkFiles: OLD_BOOK, ...options });
+  setHttpClient(fake.client);
+  return fake;
+}
+
+function saveDragon(overrides: Partial<GithubContext> = {}): Promise<SaveTarget> {
+  return saveScenarioToRepo("t", {
+    scenarioName: "Dragon Valley",
+    sourcePath: "draft-scenarios/clash/dragon-valley.typ",
+    sourceText: "== Dragons",
+    uploadedFiles: new Map(),
+    context: context(overrides),
+  });
+}
+
+/** The shas the save asked a branch to be created at. */
+function refShas(fake: GithubFake): string[] {
+  return probeCalls(fake).map((call) => call.body.sha);
+}
+
+function mergeCalls(fake: GithubFake): RecordedCall[] {
+  return fake.calls.filter((call) => call.path.endsWith("/merge-upstream"));
+}
+
+test("a new branch in a fork starts at upstream's tip and leaves the fork's default branch alone", async () => {
+  const fake = staleFake();
+
+  await saveDragon();
+
+  assert.deepEqual(refShas(fake), ["upstream-sha"]);
+  assert.equal(probeCalls(fake)[0].path, `${FORK}/git/refs`);
+  assert.equal(mergeCalls(fake).length, 0);
+  assert.equal(fake.fileOn("main", DRAFT_BOOK), undefined);
+});
+
+test("drafts.typ gets its entry from upstream's copy, not the stale fork's", async () => {
+  const fake = staleFake({ forkFiles: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
+
+  await saveDragon();
+
+  const book = fake.fileOn(NEW_BRANCH, DRAFT_BOOK) ?? "";
+  assert.match(book, /newer_one/);
+  assert.match(book, /clash\/dragon-valley/);
+});
+
+for (const status of [403, 404, 409, 422]) {
+  test(`a ${status} on upstream's sha syncs the fork and branches from its fresh tip`, async () => {
+    const fake = staleFake({ refuseUpstreamRef: { status } });
+
+    await saveDragon();
+
+    assert.equal(mergeCalls(fake)[0].path, `${FORK}/merge-upstream`);
+    assert.deepEqual(mergeCalls(fake)[0].body, { branch: "main" });
+    assert.deepEqual(refShas(fake), ["upstream-sha", "synced-sha"]);
+    assert.equal(fake.fileOn(NEW_BRANCH, "draft-scenarios/clash/dragon-valley.typ"), "== Dragons");
+  });
+
+  test(`a ${status} on the sync too branches from the fork's own tip, if it has drafts.typ`, async () => {
+    const fake = staleFake({
+      forkFiles: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE },
+      refuseUpstreamRef: { status: 422 },
+      refuseMerge: { status },
+    });
+
+    await saveDragon();
+
+    assert.deepEqual(refShas(fake), ["upstream-sha", "base-sha"]);
+    assert.ok(fake.hasBranch(NEW_BRANCH));
+  });
+}
+
+test("when everything is refused the save says to sync the fork, creates nothing and has no status", async () => {
+  const fake = staleFake({ refuseUpstreamRef: { status: 422 }, refuseMerge: { status: 409 } });
+
+  const error = await refusal(saveDragon());
+
+  assert.equal(error.status, undefined);
+  assert.match(error.message, /too old/);
+  assert.match(error.message, new RegExp(`https://github.com/octocat/${UPSTREAM_REPO} `));
+  assert.match(error.message, /Sync fork/);
+  assert.match(error.message, /still in this browser/);
+  assert.equal(fake.hasBranch(NEW_BRANCH), false);
+  assert.equal(fake.commits.length, 0);
+});
+
+const REAL_FAILURES: [string, Refusal][] = [
+  ["a 401", { status: 401 }],
+  ["a 500", { status: 500 }],
+  ["a used-up rate limit", { status: 403, headers: { "x-ratelimit-remaining": "0" } }],
+  ["a retry-after", { status: 403, headers: { "retry-after": "60" } }],
+  ["a secondary rate limit", { status: 403, message: "You have exceeded a secondary rate limit." }],
+];
+
+for (const [name, failure] of REAL_FAILURES) {
+  test(`${name} on upstream's sha is thrown, with no fallback`, async () => {
+    const fake = staleFake({ refuseUpstreamRef: failure });
+
+    const error = await refusal(saveDragon());
+
+    assert.equal(error.status, failure.status);
+    assert.equal(mergeCalls(fake).length, 0);
+    assert.equal(fake.hasBranch(NEW_BRANCH), false);
+  });
+
+  test(`${name} on the sync is thrown, with no fallback`, async () => {
+    const fake = staleFake({
+      forkFiles: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE },
+      refuseUpstreamRef: { status: 422 },
+      refuseMerge: failure,
+    });
+
+    const error = await refusal(saveDragon());
+
+    assert.equal(error.status, failure.status);
+    assert.deepEqual(refShas(fake), ["upstream-sha"]);
+  });
+}
+
+test("an existing branch in a fork is built on as it is", async () => {
+  const fake = staleFake({ branchNames: [NEW_BRANCH] });
+
+  await saveDragon();
+
+  assert.deepEqual(refShas(fake), []);
+  assert.equal(mergeCalls(fake).length, 0);
+});
+
+test("a member's new branch is made from upstream's tip with the same requests as before", async () => {
+  const fake = createGithubFake({ push: true, files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } });
+  setHttpClient(fake.client);
+
+  await saveDragon({ isMember: true, fork: null });
+
+  assert.deepEqual(
+    fake.calls.slice(0, 6).map((call) => `${call.method} ${call.path}${call.query && `?${call.query}`}`),
+    [
+      `GET ${UPSTREAM}/contents/${DRAFT_BOOK}?ref=${encodeURIComponent(NEW_BRANCH)}`,
+      `GET ${UPSTREAM}/contents/${DRAFT_BOOK}`,
+      `GET ${UPSTREAM}/git/ref/heads/${encodeURIComponent(NEW_BRANCH)}`,
+      `GET ${UPSTREAM}`,
+      `GET ${UPSTREAM}/git/ref/heads/main`,
+      `POST ${UPSTREAM}/git/refs`,
+    ],
+  );
+});
+
+test("the resume list on a stale fork holds only the draft's files", async () => {
+  staleFake({
+    branchNames: [NEW_BRANCH],
+    branchTexFiles: { [NEW_BRANCH]: ["draft-scenarios/clash/dragon-valley.typ"] },
+    upstreamChanges: ["clash/aaa.typ", "assets/images/theirs.png"],
+  });
+
+  const { drafts } = await discoverGithubContext("t");
+
+  assert.deepEqual(
+    drafts.map((draft) => [draft.sourcePath, draft.assets]),
+    [["draft-scenarios/clash/dragon-valley.typ", []]],
+  );
+});
+
+test("a member's compare keeps the plain base", async () => {
+  const fake = createGithubFake({ push: true, branchNames: [NEW_BRANCH] });
+  setHttpClient(fake.client);
+
+  await discoverGithubContext("t");
+
+  assert.ok(fake.calls.some((call) => call.path.startsWith(`${UPSTREAM}/compare/main...`)));
+});
+
+test("a removed upload in a fork goes back to upstream's copy", async () => {
+  const fake = staleFake({
+    files: { [DRAFT_BOOK]: UPSTREAM_BOOK, "assets/images/crusader.png": "upstream's" },
+    branchNames: [NEW_BRANCH],
+  });
+
+  await saveScenarioToRepo("t", {
+    scenarioName: "Dragon Valley",
+    sourcePath: "draft-scenarios/clash/dragon-valley.typ",
+    sourceText: "== Dragons",
+    uploadedFiles: new Map(),
+    removedUploads: ["assets/images/crusader.png"],
+    context: context(),
+  });
+
+  assert.equal(fake.fileOn(NEW_BRANCH, "assets/images/crusader.png"), "upstream's");
 });
 
 // --- ensurePullRequest ---------------------------------------------------

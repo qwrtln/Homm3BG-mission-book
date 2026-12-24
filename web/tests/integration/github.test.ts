@@ -448,6 +448,89 @@ test.describe("saving a scenario", () => {
   });
 });
 
+test.describe("a non-member whose fork has fallen behind", () => {
+  const NAME = "Stale Fork Probe";
+  const BRANCH = `scenario-editor/${LOGIN}/${slugify(NAME)}`;
+  const UPSTREAM = `/repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`;
+  const FORK = `/repos/${LOGIN}/${UPSTREAM_REPO}`;
+  const repo = (owner: string) => ({
+    name: UPSTREAM_REPO,
+    owner: { login: owner },
+    default_branch: DEFAULT_BRANCH,
+    permissions: { push: false },
+  });
+  const book = '#book[\n  #add("draft-scenarios/sections/coop_campaign_rules")\n]\n';
+
+  test.use({
+    githubRoutes: routes([
+      { method: "GET", path: "/user", body: { login: LOGIN } },
+      { method: "GET", path: UPSTREAM, body: repo(UPSTREAM_OWNER) },
+      { method: "GET", path: FORK, body: repo(LOGIN) },
+      { method: "GET", path: `${FORK}/branches`, body: [] },
+      { method: "GET", path: `${UPSTREAM}/contents/draft-scenarios/drafts.typ`, body: { content: btoa(book) } },
+      // The fork predates the draft book, and the new branch does not exist.
+      { method: "GET", path: /\/contents\//, status: 404, body: { message: "Not Found" } },
+      { method: "GET", path: `${UPSTREAM}/git/ref/heads/${DEFAULT_BRANCH}`, body: { object: { sha: "upstream-sha" } } },
+      { method: "GET", path: /\/git\/ref\/heads\//, status: 404, body: { message: "Not Found" } },
+      { method: "POST", path: `${FORK}/git/refs`, status: 422, body: { message: "Reference update failed" } },
+      { method: "POST", path: `${FORK}/merge-upstream`, status: 409, body: { message: "Merge conflict" } },
+      { method: "GET", path: /\/git\/commits\//, body: { sha: "upstream-sha", tree: { sha: "base-tree-sha" } } },
+      { method: "POST", path: /\/git\/blobs$/, body: { sha: "blob-sha" } },
+      { method: "POST", path: /\/git\/trees$/, body: { sha: "new-tree-sha" } },
+      { method: "POST", path: /\/git\/commits$/, body: { sha: "new-commit-sha", tree: { sha: "new-tree-sha" } } },
+      { method: "PATCH", path: /\/git\/refs\/heads\//, body: { ref: `refs/heads/${BRANCH}` } },
+    ]),
+  });
+
+  async function openProbe(page: Page): Promise<void> {
+    await signInAs(page);
+    await expect(page.locator("#github-status")).not.toHaveAttribute("hidden");
+    await page.locator("#scratch-clash").click();
+    await page.locator("#scenario-name").fill(NAME);
+    await page.locator("#go").click();
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
+  }
+
+  test("a save starts the branch at upstream's tip and ends on Saved to", async ({ app }) => {
+    const { page } = app;
+    // Registered after the stub, so it answers first: GitHub accepts the ref.
+    await page.route(/\/git\/refs$/, (route) =>
+      route.fulfill({ status: 201, contentType: "application/json", body: "{}" }),
+    );
+    await openProbe(page);
+    const requests = recordGithubRequests(page);
+
+    await page.locator("#github-save").click();
+
+    await expect(page.locator("#status-text")).toHaveText(`Saved to ${LOGIN}/${UPSTREAM_REPO}@${BRANCH}.`);
+    const ref = requests.find((r) => r.method === "POST" && r.url.endsWith("/git/refs"));
+    expect(JSON.parse(ref?.body ?? "{}").sha).toBe("upstream-sha");
+    const tree = requests.find((r) => r.method === "POST" && r.url.endsWith("/git/trees"));
+    expect((JSON.parse(tree?.body ?? "{}") as { tree: TreeEntry[] }).tree.map((entry) => entry.path)).toContain(
+      "draft-scenarios/drafts.typ",
+    );
+  });
+
+  test("when GitHub refuses every way, says to sync the fork and keeps the text", async ({ app }) => {
+    const { page } = app;
+    await openProbe(page);
+    await editorBox(page).click();
+    await page.keyboard.type("% keep me");
+    const typed = await editorText(page);
+    const requests = recordGithubRequests(page);
+
+    await page.locator("#github-save").click();
+
+    const status = page.locator("#status-text");
+    await expect(status).toContainText(`https://github.com/${LOGIN}/${UPSTREAM_REPO}`);
+    await expect(status).toContainText('press "Sync fork", then save again');
+    await expect(status).toHaveClass(/bad/);
+    expect(await editorText(page)).toBe(typed);
+    await expect(page.locator("#github-save")).toBeEnabled();
+    expect(requests.filter((r) => r.method === "PATCH" || r.url.endsWith("/git/blobs"))).toEqual([]);
+  });
+});
+
 test.describe("saving a resumed draft", () => {
   // Deliberately not slugify("Half Written"): the title a resume derives from
   // the file name must not decide which branch the next save lands on.
