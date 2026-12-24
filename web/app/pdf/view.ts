@@ -63,6 +63,9 @@ let shown: ShownDocument | null = null;
 /** The pane width the shown pages were fitted to; 0 when drawn while hidden. */
 let drawnWidth = 0;
 
+/** The zoom the shown pages were drawn at. */
+let drawnZoom = 1;
+
 /** Each drawn page's size in PDF points, in page order. */
 let drawnSizes: PageSize[] = [];
 
@@ -82,6 +85,35 @@ function requirePane(): PaneElements {
 /** Writes the store and renders it at once: the pane measures its pages right after. */
 function commit(partial: Partial<WorkspaceState>): void {
   flushSync(() => store.setState(partial));
+}
+
+/** The width a page fills at zoom 1 in a pane this wide. 1px spare: clientWidth rounds a
+ * fractional pane width, up as well as down, and pages half a pixel too wide get a sideways scroll bar. */
+function fitWidthFor(paneWidth: number): number {
+  return Math.max(paneWidth - 2 * PAGE_MARGIN - 1, 100);
+}
+
+/**
+ * Scales the drawn pages to a new pane width, keeping the reader's place. The
+ * browser stretches the pixels it has, in the same frame as the resize, so no
+ * frame shows pages at the old size. A redraw sharpens them afterwards.
+ */
+function stretchPages(paneWidth: number): void {
+  const { body, pages } = requirePane();
+  const canvases = pages.querySelectorAll<HTMLCanvasElement>(".pdf-page");
+  if (!canvases.length) return;
+  const { anchor, across } = readerPlace();
+  // The marks are placed in px of the old size.
+  pages.querySelector(".pdf-changes")?.remove();
+  canvases.forEach((canvas, index) => {
+    const size = drawnSizes[index];
+    if (!size) return;
+    const scale = (fitWidthFor(paneWidth) / size.width) * drawnZoom;
+    canvas.style.width = `${Math.floor(size.width * scale)}px`;
+    canvas.style.height = `${Math.floor(size.height * scale)}px`;
+  });
+  body.scrollTop = anchorScrollTop(pageBoxes(pages), anchor);
+  body.scrollLeft = across * body.scrollWidth - body.clientWidth / 2;
 }
 
 /** What the PDF pane says with nothing built yet. */
@@ -108,10 +140,12 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
   };
   body.addEventListener("scroll", onScroll);
   let settle: number | undefined;
+  let seenWidth = 0;
   const observer = new ResizeObserver(() => {
     const width = body.clientWidth;
     if (width === 0) {
       hidden = true;
+      seenWidth = 0; // pages drawn while hidden need a redraw, even at the same width
       clearTimeout(settle);
       return;
     }
@@ -120,8 +154,11 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
       body.scrollTop = place.top;
       body.scrollLeft = place.left;
     }
-    if (width === drawnWidth) return; // a height change leaves the fit alone
+    if (width === seenWidth) return; // a height change leaves the fit alone
+    seenWidth = width;
     clearTimeout(settle);
+    stretchPages(width);
+    if (width === drawnWidth) return; // back to the width they were drawn for
     // Pages drawn while hidden are at the smallest size: replace them at once.
     settle = window.setTimeout(redraw, drawnWidth === 0 ? 0 : RESIZE_SETTLE_MS);
   });
@@ -433,9 +470,8 @@ async function renderPages(
   const ticket = renderTicket;
   // A hidden pane has no width yet; the resize observer redraws once it has one.
   const paneWidth = body.clientWidth;
-  // 1px spare: clientWidth rounds a fractional pane width, up as well as down,
-  // and pages half a pixel too wide get a sideways scroll bar.
-  const fitWidth = Math.max(paneWidth - 2 * PAGE_MARGIN - 1, 100);
+  const fitWidth = fitWidthFor(paneWidth);
+  const zoom = store.getState().pdfZoom;
 
   /** Whether the page was drawn and this is still the newest render. */
   const draw = async (sheet: Sheet): Promise<boolean> => {
@@ -450,7 +486,7 @@ async function renderPages(
 
   let sheets: Sheet[];
   try {
-    sheets = await layOutPages(doc, pageCount, fitWidth, store.getState().pdfZoom);
+    sheets = await layOutPages(doc, pageCount, fitWidth, zoom);
   } catch (error) {
     if (ticket !== renderTicket) return dropped;
     throw error;
@@ -508,6 +544,7 @@ async function renderPages(
   commit({ pdfPane: { kind: "pages" }, pdfPageCount: pageCount });
   host.replaceChildren(container);
   drawnWidth = paneWidth;
+  drawnZoom = zoom;
   drawnSizes = sheets.map((sheet) => sheet.size);
   body.scrollTop = anchorScrollTop(pageBoxes(container), anchor);
   body.scrollLeft = across * body.scrollWidth - body.clientWidth / 2;
