@@ -145,6 +145,8 @@ export interface PickerState {
   pickerError: string | null;
   /** Set when the scenario list failed to load; shown in the search dropdown. */
   entriesError: string | null;
+  /** Why the last project file did not open; null when there is nothing to say. */
+  projectError: string | null;
 }
 
 /** The resume block on the welcome screen: unfinished scenarios, on GitHub and in this browser. */
@@ -437,6 +439,7 @@ export function initialState(): StoreState {
     pickerBusy: false,
     pickerError: null,
     entriesError: null,
+    projectError: null,
 
     workspaceShown: false,
     welcomeLeaving: false,

@@ -103,7 +103,9 @@ test("a build drives the stub engine and fills the PDF pane", async ({ app }) =>
   await stopOpeningBuild(page, release);
 
   await expect(build).toBeEnabled();
-  await expect(download).toBeDisabled();
+  await expect(download).toBeEnabled();
+  await expect(page.locator("#download-pdf")).toBeDisabled();
+  await expect(page.locator("#download-png")).toBeDisabled();
   await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
 
   await recordBuildStates(page);
@@ -128,7 +130,8 @@ test("a build drives the stub engine and fills the PDF pane", async ({ app }) =>
   await expect(PAGES(page).first()).toBeVisible();
   await expect(page.locator("#pdf-zoom-level")).toHaveText("Fit");
   await expect(page.locator("#error-panel")).toBeHidden();
-  await expect(download).toBeEnabled();
+  await expect(page.locator("#download-pdf")).toBeEnabled();
+  await expect(page.locator("#download-png")).toBeEnabled();
 
   expect(errors, "the page reported errors while building").toEqual([]);
 });
@@ -259,7 +262,8 @@ test("Stop ends a hanging compile and kills the engine, and the next build runs 
   await expect(page.locator("#error-panel")).toBeHidden();
   // A stop is not a failure: the pane keeps what it showed before the build.
   await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
-  await expect(page.locator("#download")).toBeDisabled();
+  await expect(page.locator("#download-pdf")).toBeDisabled();
+  await expect(page.locator("#download-png")).toBeDisabled();
 
   // The worker is the only way to end a compile, so it was killed, and a
   // fresh engine started warming for the next Build.
@@ -270,7 +274,8 @@ test("Stop ends a hanging compile and kills the engine, and the next build runs 
   await build.click();
   await expect(page.locator("#status-text")).toHaveText(/^Built /);
   await expect(PAGES(page)).toHaveCount(3);
-  await expect(page.locator("#download")).toBeEnabled();
+  await expect(page.locator("#download-pdf")).toBeEnabled();
+  await expect(page.locator("#download-png")).toBeEnabled();
   // It ran on the engine started after the stop, not on a third one.
   expect(await callsTo(page, "Worker.init")).toHaveLength(2);
   expect(await callsTo(page, "Worker.terminate")).toHaveLength(1);
@@ -684,7 +689,8 @@ test("a failed build keeps the last good PDF above the error, with no jump outsi
   await expect(page.locator("#error-panel")).toBeVisible();
   await expect(PAGES(page)).toHaveCount(3);
   await expect(PAGES(page).first()).toBeVisible();
-  await expect(page.locator("#download")).toBeEnabled();
+  await expect(page.locator("#download-pdf")).toBeEnabled();
+  await expect(page.locator("#download-png")).toBeEnabled();
   await expect(page.locator("#first-error")).toHaveText("lib/book.typ:3: unknown variable: foo");
   await expect(page.locator("#first-error button")).toHaveCount(0);
   expect(await markedLines(page)).toEqual([]);

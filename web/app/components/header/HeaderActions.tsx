@@ -1,5 +1,5 @@
 import { isLatexDraft } from "../../../shared/build-plan.ts";
-import { downloadPdf, downloadPng, downloadSource, toggleBuild } from "../../modules/build.ts";
+import { downloadPdf, downloadPng, downloadProject, downloadSource, toggleBuild } from "../../modules/build.ts";
 import { registerBuildButton } from "../../modules/build-button.ts";
 import { LATEX_DRAFT_NOTICE } from "../../modules/dom.ts";
 import { openUploadDialog } from "../../modules/uploads.ts";
@@ -54,8 +54,10 @@ function BuildButton() {
 /** Download, with its menu of formats. It goes icon-only first, below 1024px. */
 function DownloadMenu() {
   const latex = useAppStore((s) => isLatexDraft(s.chosenPath));
-  // A .tex draft has no PDF to give, only its own text.
-  const disabled = useAppStore((s) => s.downloadDisabled) && !latex;
+  const closed = useAppStore((s) => s.chosenPath === null);
+  const noPdf = useAppStore((s) => s.downloadDisabled);
+  // While held, the editor still has the previous scenario's text.
+  const held = useAppStore((s) => s.categoryHold);
   const menu = useMenu();
 
   return (
@@ -65,7 +67,7 @@ function DownloadMenu() {
         variant="withIcon"
         size="compact"
         className={`rounded-l-none ${SEGMENT} max-[1023px]:px-2`}
-        disabled={disabled}
+        disabled={closed}
         aria-haspopup="menu"
         aria-controls="download-menu"
         {...menu.toggleProps}
@@ -80,11 +82,14 @@ function DownloadMenu() {
           </MenuItem>
         ) : (
           <>
-            <MenuItem id="download-pdf" onClick={downloadPdf}>
+            <MenuItem id="download-pdf" disabled={noPdf} onClick={downloadPdf}>
               PDF
             </MenuItem>
-            <MenuItem id="download-png" onClick={downloadPng}>
+            <MenuItem id="download-png" disabled={noPdf} onClick={downloadPng}>
               PNG
+            </MenuItem>
+            <MenuItem id="download-project" disabled={held} onClick={downloadProject}>
+              Project (.zip)
             </MenuItem>
           </>
         )}

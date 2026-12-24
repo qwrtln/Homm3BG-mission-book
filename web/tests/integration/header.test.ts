@@ -113,7 +113,7 @@ test("the labels collapse and the title gives way as the window narrows", async 
   });
 });
 
-test("the download menu: arrow keys move between PDF and PNG, Escape closes it and returns focus", async ({ app }) => {
+test("the download menu: arrow keys move between its rows, Escape closes it and returns focus", async ({ app }) => {
   const { page } = app;
   await openLongScenario(page);
   await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
@@ -122,8 +122,12 @@ test("the download menu: arrow keys move between PDF and PNG, Escape closes it a
   await expect(page.locator("#download-pdf")).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(page.locator("#download-png")).toBeFocused();
-  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#download-project")).toBeFocused();
+  await page.keyboard.press("ArrowDown");
   await expect(page.locator("#download-pdf")).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.locator("#download-project")).toBeFocused();
 
   await page.keyboard.press("Escape");
   await expect(page.locator("#download-menu")).toBeHidden();

@@ -16,10 +16,10 @@ export function useMenu() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  /** The items a contributor can reach now: hidden ones, by attribute or by a width-dependent class, are skipped. */
+  /** The items a contributor can reach now: disabled ones and hidden ones, by attribute or by a width-dependent class, are skipped. */
   const items = (): HTMLElement[] =>
     [...(menuRef.current?.querySelectorAll<HTMLElement>(ITEM_SELECTOR) ?? [])].filter(
-      (item) => item.getClientRects().length > 0,
+      (item) => item.getClientRects().length > 0 && !item.matches(":disabled"),
     );
 
   // Flushed before focusing: an item cannot take focus while its list is still hidden.
@@ -57,6 +57,9 @@ export function useMenu() {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         setMenuOpen(true, event.key === "ArrowDown" ? "first" : "last");
+      } else if (event.key === "Escape") {
+        // With every row disabled, focus never leaves the button.
+        setMenuOpen(false);
       }
     },
   };

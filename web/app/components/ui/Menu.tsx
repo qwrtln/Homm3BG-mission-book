@@ -26,7 +26,7 @@ export function MenuItem({ className = "", type = "button", role = "menuitem", .
       type={type}
       role={role}
       tabIndex={-1}
-      className={`group flex min-h-8 w-full cursor-pointer items-center gap-2.5 border-0 bg-transparent px-3 py-1 text-left text-ui whitespace-nowrap text-ink hover:bg-paper focus-visible:bg-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${className}`.trim()}
+      className={`group flex min-h-8 w-full cursor-pointer items-center gap-2.5 border-0 bg-transparent px-3 py-1 text-left text-ui whitespace-nowrap text-ink hover:bg-paper focus-visible:bg-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:text-muted disabled:hover:bg-transparent ${className}`.trim()}
       {...props}
     />
   );
