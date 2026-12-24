@@ -5,6 +5,7 @@ import { FeedbackDialog } from "./components/FeedbackDialog.tsx";
 import { HelpDialog } from "./components/HelpDialog.tsx";
 import { Header } from "./components/header/Header.tsx";
 import { LatexNoticeDialog } from "./components/LatexNoticeDialog.tsx";
+import { PhrasebookDialog } from "./components/PhrasebookDialog.tsx";
 import { SignInDialog } from "./components/SignInDialog.tsx";
 import { Toaster } from "./components/Toaster.tsx";
 import { TokenDialog } from "./components/TokenDialog.tsx";
@@ -62,6 +63,7 @@ export function App() {
       <div id="overlays">
         <AboutDialog />
         <HelpDialog />
+        <PhrasebookDialog />
         <FeedbackDialog />
         <UploadDialog />
         <ConfirmDialog />

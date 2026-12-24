@@ -13,6 +13,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { glyphCatalog } from "./glyph-usage.ts";
+import { phrasebook } from "./phrasebook-index.ts";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -85,6 +86,23 @@ function glyphs(): Plugin {
     },
     load(id) {
       return id === resolved ? `export default ${JSON.stringify(glyphCatalog(REPO_ROOT))};` : null;
+    },
+  };
+}
+
+/** The module the phrasebook dialog's phrases come from. */
+const PHRASEBOOK_MODULE = "virtual:phrasebook";
+
+/** Builds the book's rule wording into the app, in a chunk the dialog loads when it first opens. */
+function phrases(): Plugin {
+  const resolved = `\0${PHRASEBOOK_MODULE}`;
+  return {
+    name: "phrasebook",
+    resolveId(id) {
+      return id === PHRASEBOOK_MODULE ? resolved : null;
+    },
+    load(id) {
+      return id === resolved ? `export default ${JSON.stringify(phrasebook(REPO_ROOT))};` : null;
     },
   };
 }
@@ -210,7 +228,7 @@ export default defineConfig(({ command }) => ({
   // The dev server mounts the page where the tests and serve.sh expect it. The
   // build uses relative URLs, so the same files work under /builder/.
   base: command === "serve" ? "/web/app/" : "./",
-  plugins: [react(), tailwindcss(), outOfBundleAssets(), glyphs(), licenseNotices()],
+  plugins: [react(), tailwindcss(), outOfBundleAssets(), glyphs(), phrases(), licenseNotices()],
   // The compiler is a module worker that loads its WASM glue lazily.
   worker: { format: "es" },
   // Pre-bundling would move the WASM glue away from the file it names.

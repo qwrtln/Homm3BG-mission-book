@@ -44,6 +44,7 @@ test("keyLabel covers every row on both platforms", () => {
     "go-to-line": { mac: ["⌃G"], other: ["Ctrl+G"] },
     "select-next": { mac: ["⌘D"], other: ["Ctrl+D"] },
     "next-error": { mac: ["F8"], other: ["F8"] },
+    phrasebook: { mac: ["F2"], other: ["F2"] },
     "delete-line": { mac: ["⇧⌘K"], other: ["Ctrl+Shift+K"] },
     indent: { mac: ["Tab"], other: ["Tab"] },
     outdent: { mac: ["⇧Tab"], other: ["Shift+Tab"] },

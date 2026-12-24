@@ -12,5 +12,5 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["vite.config.ts", "glyph-usage.ts"]
+  "include": ["vite.config.ts", "glyph-usage.ts", "phrasebook-index.ts"]
 }

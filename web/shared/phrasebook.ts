@@ -1,0 +1,306 @@
+// The phrasebook: the wording the book's finished scenarios use for their
+// rules. web/phrasebook-index.ts extracts it from the sources when the app is
+// built; the dialog searches it.
+
+import { headerArgument, markupToText, withoutComments } from "./typst-source.ts";
+
+/** A scenario that words a rule this way. */
+export interface PhraseSource {
+  title: string;
+  path: string;
+}
+
+/** One list item or short paragraph of a rules section. */
+export interface Phrase {
+  /** Typst source ready to insert, with no indentation; a list item starts with "- " */
+  text: string;
+  /** whether the text is a list item */
+  item: boolean;
+  /** the `==` heading it stands under, spelled the same way across scenarios */
+  section: string;
+  scenarios: PhraseSource[];
+}
+
+/** A piece of a phrase as the dialog draws it. */
+export type Run = { glyph: string } | { text: string; bold: boolean; italic: boolean } | { break: true };
+
+/** Sections that hold flavor text rather than rules. */
+const STORY_HEADING = /\bstor(y|ies)\b/i;
+
+/** Headings that name the same section under another spelling. */
+const SECTION_NAMES: Record<string, string> = { "Victory Condition": "Victory Conditions" };
+
+/** A longer paragraph is prose to read, not a phrase to reuse. */
+const MAX_PARAGRAPH = 500;
+
+/** Commands that wrap text in layout: the text stays, the command goes. Every other command goes whole. */
+const WRAPPERS = new Set(["align", "balanced-columns", "box", "columns", "emph", "link", "pad", "strong", "text"]);
+
+/** Commands whose statement runs to the end of the line. */
+const STATEMENTS = new Set(["import", "let", "set", "show"]);
+
+/** The offset just past the bracket that closes the one at `open`; the end of the source when none does. */
+function past(source: string, open: number): number {
+  const opening = source[open];
+  const close = opening === "(" ? ")" : "]";
+  let depth = 0;
+  for (let at = open; at < source.length; at++) {
+    const char = source[at];
+    if (char === "\\") at++;
+    else if (opening === "(" && char === '"') {
+      const string = /^"(?:[^"\\\n]|\\.)*"/.exec(source.slice(at));
+      if (string) at += string[0].length - 1;
+    } else if (opening === "(" && char === "[") at = past(source, at) - 1;
+    else if (char === opening) depth++;
+    else if (char === close && --depth === 0) return at + 1;
+  }
+  return source.length;
+}
+
+/** The source without its commands: a wrapper leaves its content, anything else leaves nothing. */
+function withoutCommands(source: string): string {
+  const command = /\\.|#([a-zA-Z][\w.-]*)(:?)/g;
+  let out = "";
+  let done = 0;
+  for (let match = command.exec(source); match; match = command.exec(source)) {
+    const name = match[1];
+    if (!name) continue;
+    // The book's own `#plain("2nd")` is part of the wording: it stays as written.
+    if (name === "plain") continue;
+    out += source.slice(done, match.index);
+    let at = match.index + match[0].length;
+    if (STATEMENTS.has(name)) {
+      while (at < source.length && source[at] !== "\n") {
+        at = source[at] === "(" || source[at] === "[" ? past(source, at) : at + 1;
+      }
+    } else {
+      if (source[at] === "(") at = past(source, at);
+      const blocks: string[] = [];
+      while (source[at] === "[") {
+        const end = past(source, at);
+        blocks.push(source.slice(at + 1, end - 1));
+        at = end;
+      }
+      if (WRAPPERS.has(name)) out += blocks.map(withoutCommands).join("");
+    }
+    done = at;
+    command.lastIndex = at;
+  }
+  return out + source.slice(done);
+}
+
+/** A heading's text as a section name: "Player setup" is "Player Setup". */
+function sectionName(heading: string): string {
+  const name = markupToText(heading).replace(/(^|\s)(?!and\b)\p{Ll}/gu, (start) => start.toUpperCase());
+  return SECTION_NAMES[name] ?? name;
+}
+
+/** The lines without the indentation of the first one. */
+function dedented(lines: string[]): string {
+  const indent = lines[0].length - lines[0].trimStart().length;
+  return lines
+    .map((line) => line.slice(Math.min(indent, line.length - line.trimStart().length)).trimEnd())
+    .join("\n")
+    .trim();
+}
+
+const ITEM = /^(\s*)[-+]\s+/;
+const HEADING = /^\s*(=+)\s+(.*)$/;
+
+/** The phrases of one scenario's rules sections, in source order. A list item keeps the items nested in it. */
+export function extractPhrases(source: string): Omit<Phrase, "scenarios">[] {
+  const lines = withoutCommands(withoutComments(source))
+    .replace(/(?<!\\)<[A-Za-z][\w:.-]*>/g, "")
+    .split("\n");
+  const phrases: Omit<Phrase, "scenarios">[] = [];
+  // Null before the first heading, where the author, source and flavor text stand, and in a story.
+  let section: string | null = null;
+  let at = 0;
+  while (at < lines.length) {
+    const line = lines[at];
+    const heading = HEADING.exec(line);
+    if (heading) {
+      // A deeper heading splits a section; it does not start one.
+      if (heading[1].length <= 2) section = STORY_HEADING.test(heading[2]) ? null : sectionName(heading[2]);
+      at++;
+      continue;
+    }
+    if (!line.trim()) {
+      at++;
+      continue;
+    }
+    const item = ITEM.exec(line);
+    const block = [line];
+    at++;
+    if (item) {
+      const indent = item[1].length;
+      // Everything indented further belongs to the item, past a blank line too.
+      for (let next = at; next < lines.length; next++) {
+        if (!lines[next].trim()) continue;
+        if (lines[next].length - lines[next].trimStart().length <= indent) break;
+        block.push(...lines.slice(at, next + 1));
+        at = next + 1;
+      }
+    } else {
+      while (at < lines.length && lines[at].trim() && !ITEM.test(lines[at]) && !HEADING.test(lines[at])) {
+        block.push(lines[at++]);
+      }
+    }
+    if (section === null) continue;
+    let text = dedented(block);
+    if (item) text = text.replace(ITEM, "- ");
+    // A paragraph that is one bold or italic label, such as "*1st Round:*", words no rule.
+    else if (text.length > MAX_PARAGRAPH || /^(\*[^*\n]*\*|_[^_\n]*_)$/.test(text)) continue;
+    if (!/\p{L}/u.test(text)) continue;
+    phrases.push({ text, item: item !== null, section });
+  }
+  return phrases;
+}
+
+/** The phrases of several scenarios, an identical wording in one section listed once with every scenario using it. */
+export function mergePhrases(scenarios: { path: string; source: string }[]): Phrase[] {
+  const merged = new Map<string, Phrase>();
+  for (const { path, source } of scenarios) {
+    const title = markupToText(headerArgument(source, "title")?.content ?? "") || path;
+    for (const phrase of extractPhrases(source)) {
+      const key = `${phrase.section}\n${phrase.text.replace(/\s+/g, " ")}`;
+      let found = merged.get(key);
+      if (!found) {
+        found = { ...phrase, scenarios: [] };
+        merged.set(key, found);
+      }
+      if (!found.scenarios.some((scenario) => scenario.path === path)) found.scenarios.push({ title, path });
+    }
+  }
+  return [...merged.values()];
+}
+
+/** `#plain("2nd")` as it prints. */
+const ORDINAL = /#plain\("([^"]*)"\)/g;
+
+/** A glyph written with a size, as `:might-12:` is, without it. */
+const unsized = (name: string): string => name.replace(/-\d+$/, "");
+
+/** The words of a text for search. A glyph counts by its name, whole and by its parts. */
+function words(text: string): string[] {
+  const plain = text
+    .replace(ORDINAL, "$1")
+    .toLowerCase()
+    .replace(/:([a-z][a-z0-9_-]*):/g, (_, name: string) => {
+      const plainName = unsized(name);
+      const parts = plainName.split(/[_-]/);
+      return ` ${(parts.length > 1 ? [plainName, ...parts] : parts).join(" ")} `;
+    })
+    .replace(/[’']/g, "")
+    .replace(/(?<![\p{L}\p{N}])_|_(?![\p{L}\p{N}])/gu, "");
+  return plain.match(/[\p{L}\p{N}]+(?:_[\p{L}\p{N}]+)*/gu) ?? [];
+}
+
+/**
+ * How well a phrase matches: null when a typed word starts none of its words,
+ * else [words matched only in part, distance the matches span, length].
+ * Lower is better, compared in that order.
+ */
+function rank(phrase: Phrase, typed: string[]): number[] | null {
+  const have = words(phrase.text);
+  let partial = 0;
+  const places: number[] = [];
+  for (const word of typed) {
+    let at = have.indexOf(word, places.length ? places[places.length - 1] + 1 : 0);
+    if (at < 0) at = have.indexOf(word);
+    if (at < 0) {
+      at = have.findIndex((candidate) => candidate.startsWith(word));
+      if (at < 0) return null;
+      partial++;
+    }
+    places.push(at);
+  }
+  // Words met out of the typed order rank after words met in it.
+  let span = 0;
+  for (let i = 1; i < places.length; i++) {
+    const step = places[i] - places[i - 1];
+    span += step > 0 ? step - 1 : have.length - step;
+  }
+  return [partial, span, -phrase.scenarios.length, phrase.text.length];
+}
+
+/**
+ * The phrases in which every typed word starts a word, best first. With
+ * nothing typed, every phrase of the section in book order.
+ *
+ * @param section a section name, or "" for every section
+ */
+export function searchPhrases(phrases: Phrase[], query: string, section = ""): Phrase[] {
+  const inSection = section ? phrases.filter((phrase) => phrase.section === section) : phrases;
+  const typed = words(query.replace(/:/g, " "));
+  if (!typed.length) return inSection;
+  const ranked: { phrase: Phrase; score: number[] }[] = [];
+  for (const phrase of inSection) {
+    const score = rank(phrase, typed);
+    if (score) ranked.push({ phrase, score });
+  }
+  ranked.sort((a, b) => {
+    const at = a.score.findIndex((value, i) => value !== b.score[i]);
+    return at < 0 ? 0 : a.score[at] - b.score[at];
+  });
+  return ranked.map((entry) => entry.phrase);
+}
+
+/** The section names with a phrase, the most used first. */
+export function phraseSections(phrases: Phrase[]): string[] {
+  const counts = new Map<string, number>();
+  for (const { section } of phrases) counts.set(section, (counts.get(section) ?? 0) + 1);
+  return [...counts.keys()].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || a.localeCompare(b));
+}
+
+const TOKEN = /:([a-z][a-z0-9_-]*):|\\(\n|.)?|\n\s*([-+]\s+)?|---|--|~|\*|_|\s+|[^:\\\n~*_\s-]+|./gy;
+
+/** A phrase's markup as the dialog draws it: bold, italic, glyphs and the lines of nested items. */
+export function phraseRuns(text: string): Run[] {
+  const runs: Run[] = [];
+  let bold = false;
+  let italic = false;
+  const add = (piece: string): void => {
+    const last = runs.at(-1);
+    if (last && "text" in last && last.bold === bold && last.italic === italic) last.text += piece;
+    else runs.push({ text: piece, bold, italic });
+  };
+  for (const match of text.replace(/^- /, "").replace(ORDINAL, "$1").matchAll(TOKEN)) {
+    const [token, glyph, escaped, marker] = match;
+    if (glyph) runs.push({ glyph: unsized(glyph) });
+    else if (token === "*") bold = !bold;
+    else if (token === "_") italic = !italic;
+    else if (token.startsWith("\\")) {
+      if (escaped === undefined || escaped === "\n" || escaped === " ") runs.push({ break: true });
+      else add(escaped);
+    } else if (token.startsWith("\n")) {
+      // A nested item takes its own line; a wrapped sentence runs on.
+      if (marker) {
+        runs.push({ break: true });
+        add("• ");
+      } else add(" ");
+    } else if (token === "---") add("\u2014");
+    else if (token === "--") add("\u2013");
+    else if (token === "~") add("\u00a0");
+    else if (/^\s+$/.test(token)) add(" ");
+    else add(token);
+  }
+  return runs;
+}
+
+/**
+ * What to write at the cursor for a phrase, given the line the cursor is on.
+ * A blank line takes the phrase; after a used one it starts a new line, or a
+ * new paragraph. Every line keeps the cursor line's indentation.
+ *
+ * @param line the cursor's whole line; the cursor is taken to be at its end
+ */
+export function phraseInsertion(phrase: Pick<Phrase, "text" | "item">, line: string): string {
+  const indent = /^\s*/.exec(line)?.[0] ?? "";
+  const body = phrase.text
+    .split("\n")
+    .map((part) => (part ? indent + part : part))
+    .join("\n");
+  if (!line.trim()) return body.slice(indent.length);
+  return `${phrase.item ? "\n" : "\n\n"}${body}`;
+}
