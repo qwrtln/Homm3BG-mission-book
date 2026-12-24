@@ -16,6 +16,7 @@
 
   #scenario-group([Coops], "layout/coops.png")
   #add("draft-scenarios/coops/the_valley_of_wild_magic")
+  #add("draft-scenarios/coops/sad")
 
   #scenario-group([Clash], "layout/clash.png")
   #add("draft-scenarios/clash/secret_bomb_stash")
