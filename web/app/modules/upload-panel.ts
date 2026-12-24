@@ -8,6 +8,7 @@
 // This module is the model: the component calls its actions on a click or a
 // keystroke, and every action stages the files at once, before it returns.
 
+import { checkImage, type ImageKind, shrunkSize } from "../../shared/image-check.ts";
 import {
   fileExtension,
   HEADER_EXTENSIONS,
@@ -96,11 +97,21 @@ export async function readAsUint8Array(file: File): Promise<Uint8Array> {
   return new Uint8Array(await file.arrayBuffer());
 }
 
-/** An upload with its thumbnail made; free it with releasePreview once nothing draws it. */
-function newUpload(bytes: Uint8Array, originalName: string): PendingUpload {
-  const type = fileExtension(originalName) === ".png" ? "image/png" : "image/jpeg";
-  const preview = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type }));
-  return { bytes, originalName, path: null, preview };
+let lastUploadId = 0;
+
+function imageType(name: string): string {
+  return fileExtension(name) === ".png" ? "image/png" : "image/jpeg";
+}
+
+function imageBlob(bytes: Uint8Array, name: string): Blob {
+  return new Blob([new Uint8Array(bytes)], { type: imageType(name) });
+}
+
+/** An upload checked and with its thumbnail made; free it with releasePreview once nothing draws it. */
+function newUpload(kind: ImageKind, bytes: Uint8Array, originalName: string): PendingUpload {
+  const preview = URL.createObjectURL(imageBlob(bytes, originalName));
+  const check = checkImage(kind, bytes);
+  return { bytes, originalName, path: null, preview, id: ++lastUploadId, check, shrink: "idle" };
 }
 
 function releasePreview(upload: PendingUpload | null): void {
@@ -111,7 +122,7 @@ function releasePreview(upload: PendingUpload | null): void {
 function newMapUpload(bytes: Uint8Array, originalName: string): MapUpload {
   const counts = [...new Set(parsePlayerCounts(originalName))].sort((a, b) => a - b);
   return {
-    ...newUpload(bytes, originalName),
+    ...newUpload("map", bytes, originalName),
     counts,
     customName: null,
     renameText: null,
@@ -163,7 +174,7 @@ export async function addHeaderFile(id: UploadPanelId, file: File | undefined): 
   if (before?.path) staged(id).delete(before.path);
   releasePreview(before);
   const headerAutoName = withExtension(config(id).slug(), fileExtension(file.name));
-  patch(id, { header: newUpload(bytes, file.name), headerName: headerAutoName, headerAutoName });
+  patch(id, { header: newUpload("header", bytes, file.name), headerName: headerAutoName, headerAutoName });
   restageHeader(id);
   const { header, headerName } = panel(id);
   if (header) config(id).notify?.(`Header image uploaded as ${headerTargetName(id, header, headerName)}.`);
@@ -325,6 +336,74 @@ export function commitMapCode(id: UploadPanelId, index: number): void {
   if (code !== null) updateMap(id, index, { mapCode: code });
 }
 
+// --- shrinking an image larger than print needs -----------------------------------------
+
+/** The panel's upload of this id, or undefined once it was removed or replaced. */
+function findUpload(id: UploadPanelId, uploadId: number): PendingUpload | undefined {
+  const { header, maps } = panel(id);
+  return header?.id === uploadId ? header : maps.find((item) => item.id === uploadId);
+}
+
+function updateUpload(id: UploadPanelId, uploadId: number, change: Partial<PendingUpload>): void {
+  const { header, maps } = panel(id);
+  if (header?.id === uploadId) patch(id, { header: { ...header, ...change } });
+  else patch(id, { maps: maps.map((item) => (item.id === uploadId ? { ...item, ...change } : item)) });
+}
+
+/**
+ * The picture redrawn at no more than `maxWidth`, in the format its name says.
+ * The browser turns a JPEG by its EXIF orientation as it decodes, as it does
+ * for the preview.
+ */
+async function redraw(bytes: Uint8Array, name: string, maxWidth: number): Promise<Uint8Array> {
+  const bitmap = await createImageBitmap(imageBlob(bytes, name));
+  try {
+    const canvas = document.createElement("canvas");
+    const { width, height } = shrunkSize(bitmap, maxWidth);
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("No 2D canvas.");
+    context.imageSmoothingQuality = "high";
+    context.drawImage(bitmap, 0, 0, width, height);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, imageType(name), 0.92));
+    if (!blob) throw new Error("The canvas could not be encoded.");
+    return new Uint8Array(await blob.arrayBuffer());
+  } finally {
+    bitmap.close();
+  }
+}
+
+/**
+ * Replaces a large image's bytes with a smaller copy and stages it under the
+ * same name. The original stays when that fails or saves no bytes.
+ */
+export async function shrinkUpload(id: UploadPanelId, uploadId: number): Promise<void> {
+  const before = findUpload(id, uploadId);
+  if (!before || before.shrink === "running" || before.check.verdict !== "large") return;
+  updateUpload(id, uploadId, { shrink: "running" });
+  let bytes: Uint8Array | null = null;
+  try {
+    bytes = await redraw(before.bytes, before.originalName, before.check.maxWidth);
+  } catch (error) {
+    console.warn("The image could not be shrunk:", error);
+  }
+  // It may have been removed, replaced or moved meanwhile.
+  const upload = findUpload(id, uploadId);
+  if (!upload) return;
+  if (!bytes || bytes.length >= upload.bytes.length) {
+    updateUpload(id, uploadId, { shrink: bytes ? "notSmaller" : "failed" });
+    return;
+  }
+  const isHeader = panel(id).header?.id === uploadId;
+  const preview = URL.createObjectURL(imageBlob(bytes, upload.originalName));
+  releasePreview(upload);
+  const check = checkImage(isHeader ? "header" : "map", bytes);
+  updateUpload(id, uploadId, { bytes, preview, check, shrink: "idle" });
+  if (isHeader) restageHeader(id);
+  else restageMaps(id);
+}
+
 // --- what the owning module asks of a panel -------------------------------------------
 
 /** Drops every file and empties the controls. */
@@ -353,7 +432,7 @@ export function restoreUploadPanel(id: UploadPanelId, committed: { path: string;
   const [header, ...extraImages] = images;
   if (header) {
     const originalName = header.path.slice(IMAGES_DIR.length);
-    patch(id, { header: newUpload(header.bytes, originalName), headerName: originalName });
+    patch(id, { header: newUpload("header", header.bytes, originalName), headerName: originalName });
     restageHeader(id);
   }
   for (const extra of extraImages) files.set(extra.path, extra.bytes);

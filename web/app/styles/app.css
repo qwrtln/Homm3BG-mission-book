@@ -502,6 +502,10 @@
   .upload-card-title { font-weight: 600; }
   .upload-card-head .orig-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .upload-card .orig-name { color: var(--muted); font-size: 0.76rem; }
+  .upload-check { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  /* Nothing to say takes no room, and the status region stays for what comes. */
+  .upload-check:has(> span:only-child:empty) { margin-top: -0.4rem; }
+  .upload-check .warns { color: var(--warn); }
   .upload-preview {
     flex: 0 0 auto;
     width: 5.5rem;

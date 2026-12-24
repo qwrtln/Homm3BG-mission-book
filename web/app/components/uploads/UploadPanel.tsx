@@ -1,4 +1,4 @@
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
 import {
   addHeaderFile,
@@ -12,9 +12,10 @@ import {
   renameHeader,
   renameMap,
   setMapCode,
+  shrinkUpload,
   toggleMapCount,
 } from "../../modules/upload-panel.ts";
-import { type MapUpload, type UploadPanelId, type UploadStatus, useAppStore } from "../../store.ts";
+import { type MapUpload, type PendingUpload, type UploadPanelId, type UploadStatus, useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
 import { Checkbox } from "../ui/Checkbox.tsx";
 import { useFileDrops } from "./useFileDrops.ts";
@@ -61,12 +62,91 @@ function Status({
   );
 }
 
+function fileSize(bytes: number): string {
+  return bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1000))} KB` : `${(bytes / 1e6).toFixed(1)} MB`;
+}
+
+/** What the image check says about an upload; nothing when the image is fine. */
+function checkText(kind: "header" | "map", { check }: PendingUpload): string {
+  if (check.verdict === "ok") return "";
+  if (check.verdict === "unreadable")
+    return "This file cannot be read as an image. Export it again and add the new file.";
+  const size = `${check.size.width} × ${check.size.height} px`;
+  if (check.verdict === "large") return `${size}, ${fileSize(check.bytes)}. More than print needs.`;
+  const [thing, fix] = kind === "map" ? ["A map", "export it"] : ["A header", "use one"];
+  return `${size}. ${thing} this small prints blurry: ${fix} at least ${check.minWidth} px wide.`;
+}
+
+const SHRINK_NOTES = {
+  idle: "",
+  running: "",
+  failed: " Shrinking failed. The original is kept.",
+  notSmaller: " Not made smaller: the original has fewer bytes.",
+};
+
+/**
+ * The card's line on the image's size, with the button that shrinks a large
+ * one. The wording carries the warning, so it does not rest on color.
+ */
+function ImageCheckLine({
+  panel,
+  upload,
+  kind,
+  target,
+  fallback,
+}: {
+  panel: UploadPanelId;
+  upload: PendingUpload;
+  kind: "header" | "map";
+  /** Names the image in the button's accessible name. */
+  target: string;
+  /** Takes the focus when a shrink takes the button away. */
+  fallback: RefObject<HTMLInputElement | null>;
+}) {
+  const { check, shrink, id } = upload;
+  const button = useRef<HTMLButtonElement>(null);
+  const asked = useRef(false);
+
+  // A button disabled while it has the focus drops it on the page.
+  useEffect(() => {
+    if (!asked.current || shrink === "running") return;
+    asked.current = false;
+    const { activeElement, body } = document;
+    if (activeElement === body || activeElement === null) (button.current ?? fallback.current)?.focus();
+  }, [shrink, fallback]);
+
+  const warns = check.verdict === "small" || check.verdict === "unreadable";
+  return (
+    <div className="upload-check">
+      <span role="status" className={warns ? "warns" : undefined}>
+        {checkText(kind, upload)}
+        {SHRINK_NOTES[shrink]}
+      </span>
+      {check.verdict === "large" && (
+        <Button
+          ref={button}
+          size="compact"
+          aria-label={`Shrink to ${check.maxWidth} px, ${target}`}
+          disabled={shrink === "running"}
+          onClick={() => {
+            asked.current = true;
+            void shrinkUpload(panel, id);
+          }}
+        >
+          Shrink to {check.maxWidth} px
+        </Button>
+      )}
+    </div>
+  );
+}
+
 function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: ReactNode }) {
   const { prefix, field, status } = LOOK[panel];
   const header = useAppStore((s) => s.uploadPanels[panel].header);
   const headerName = useAppStore((s) => s.uploadPanels[panel].headerName);
   const headerStatus = useAppStore((s) => s.uploadPanels[panel].headerStatus);
   const input = useRef<HTMLInputElement>(null);
+  const rename = useRef<HTMLInputElement>(null);
   const drops = useFileDrops((files) => void addHeaderFile(panel, files[0]));
 
   return (
@@ -104,6 +184,7 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
             </button>
           </div>
           <input
+            ref={rename}
             type="text"
             id={`${prefix}-header-name`}
             className="upload-rename"
@@ -113,6 +194,16 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
             onChange={(event) => renameHeader(panel, event.target.value)}
             onBlur={() => commitHeaderName(panel)}
           />
+          {header && (
+            <ImageCheckLine
+              key={header.id}
+              panel={panel}
+              upload={header}
+              kind="header"
+              target="header image"
+              fallback={rename}
+            />
+          )}
         </div>
         <img
           className="upload-preview"
@@ -144,6 +235,7 @@ function MapRow({
 }) {
   const n = index + 1;
   const badCode = normalizeMapCode(item.mapCode) === null;
+  const rename = useRef<HTMLInputElement>(null);
 
   return (
     <div className="upload-card upload-map" data-index={index}>
@@ -162,6 +254,7 @@ function MapRow({
           </button>
         </div>
         <input
+          ref={rename}
           type="text"
           className="upload-rename"
           aria-label={`Target filename for layout ${n}`}
@@ -169,6 +262,7 @@ function MapRow({
           onChange={(event) => renameMap(panel, index, event.target.value)}
           onBlur={() => commitMapName(panel, index)}
         />
+        <ImageCheckLine panel={panel} upload={item} kind="map" target={`layout ${n}`} fallback={rename} />
         <fieldset className="upload-players">
           <legend>Players</legend>
           {Array.from({ length: MAX_PLAYERS }, (_, k) => k + 1).map((count) => (
@@ -234,7 +328,7 @@ function MapsField({ panel, mapsHint, mapCodes }: { panel: UploadPanelId; mapsHi
       />
       <div className="upload-rename-list" id={`${prefix}-maps-names`} hidden={maps.length === 0}>
         {maps.map((item, index) => (
-          <MapRow key={item.preview} panel={panel} item={item} index={index} mapCodes={mapCodes} />
+          <MapRow key={item.id} panel={panel} item={item} index={index} mapCodes={mapCodes} />
         ))}
       </div>
       <Button id={`${prefix}-maps-add`} onClick={() => input.current?.click()}>
