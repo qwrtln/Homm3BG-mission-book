@@ -75,7 +75,7 @@ or the deploy allow-list names it.
   the store; the components render from it.
 - A component keeps the ids, `data-testid`s and accessible names tier 2 uses.
 - `components/editor/` is the source editor: `Editor.tsx` (one CodeMirror 6 view
-  in a ref), `theme.ts`, `completions.ts` and `error-line.ts`. Access rules are
+  in a ref), `theme.ts`, `completions.ts`, `diagnostics.ts` and `error-line.ts`. Access rules are
   in "Editor library" in `web/CLAUDE.md`.
 - `components/wizard/` renders the start wizard from `store.wizard`; every pane
   stays in the page (the shown one aside is `hidden`), so each keeps its ids.

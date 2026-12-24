@@ -1,62 +1,85 @@
-import { lintGutter, setDiagnostics } from "@codemirror/lint";
-import { type Extension, StateEffect, StateField } from "@codemirror/state";
-import { Decoration, type DecorationSet, EditorView } from "@codemirror/view";
+import type { Diagnostic } from "@codemirror/lint";
+import { type EditorState, type Extension, RangeSet, StateEffect, StateField } from "@codemirror/state";
+import { Decoration, EditorView, GutterMarker, gutterLineClass } from "@codemirror/view";
 import type { EditorError } from "../../modules/editor-api.ts";
 
 /** The class of the line a failed build points at; theme.ts colors it. */
 export const ERROR_LINE_CLASS = "build-error-line";
 
-const setErrorLine = StateEffect.define<number | null>();
+/** A diagnostic with the name of the check it came from. */
+export interface RuleDiagnostic extends Diagnostic {
+  rule: string;
+}
 
-const errorLine = StateField.define<DecorationSet>({
-  create: () => Decoration.none,
-  update(marks, transaction) {
+/** The failed build's place in the text: its line's start and the columns it underlines. */
+interface Spot {
+  line: number;
+  from: number;
+  to: number;
+  message: string;
+}
+
+const setSpot = StateEffect.define<Spot | null>();
+
+/** Tells the gutter's dot for a failed build from a lint finding's. */
+const gutterMark = new (class extends GutterMarker {
+  elementClass = "cm-build-error-gutter";
+})();
+
+const buildError = StateField.define<Spot | null>({
+  create: () => null,
+  update(spot, transaction) {
+    let next = spot;
     // Mapped through the edits, so the mark stays on its line.
-    let next = marks.map(transaction.changes);
-    for (const effect of transaction.effects) {
-      if (!effect.is(setErrorLine)) continue;
-      next =
-        effect.value === null
-          ? Decoration.none
-          : Decoration.set([Decoration.line({ class: ERROR_LINE_CLASS }).range(effect.value)]);
+    if (next && transaction.docChanged) {
+      const { changes } = transaction;
+      const from = changes.mapPos(next.from, 1);
+      next = {
+        line: transaction.newDoc.lineAt(changes.mapPos(next.line)).from,
+        from,
+        to: Math.max(from, changes.mapPos(next.to, -1)),
+        message: next.message,
+      };
     }
+    for (const effect of transaction.effects) if (effect.is(setSpot)) next = effect.value;
     return next;
   },
-  provide: (field) => EditorView.decorations.from(field),
+  provide: (field) => [
+    EditorView.decorations.from(field, (spot) =>
+      spot ? Decoration.set([Decoration.line({ class: ERROR_LINE_CLASS }).range(spot.line)]) : Decoration.none,
+    ),
+    gutterLineClass.from(field, (spot) => (spot ? RangeSet.of([gutterMark.range(spot.line)]) : RangeSet.empty)),
+  ],
 });
 
-/** @returns the state field holding the failed build's line mark, and the lint gutter its diagnostic shows in */
+/** @returns the state field holding the failed build's spot, which marks its line */
 export function errorLineMark(): Extension {
-  return [errorLine, lintGutter()];
+  return buildError;
 }
 
 /**
- * Marks the failed build's line and sets one error diagnostic over its
- * columns, or clears both. The diagnostic, like the line mark, follows its
- * text through edits.
+ * The effect that marks the failed build's line, or clears the mark.
  *
  * @param error the spot, clamped to the text; null clears
  */
-export function markLine(view: EditorView, error: EditorError | null): void {
-  const { state } = view;
-  if (error === null) {
-    view.dispatch(setDiagnostics(state, []), { effects: setErrorLine.of(null) });
-    return;
-  }
+export function errorEffect(state: EditorState, error: EditorError | null): StateEffect<Spot | null> {
+  if (error === null) return setSpot.of(null);
   const line = state.doc.line(Math.min(Math.max(error.line, 1), state.doc.lines));
   const column = (at: number): number => line.from + Math.min(Math.max(at, 0), line.length);
   const from = column(error.from);
-  const to = Math.max(from, column(error.to));
-  view.dispatch(setDiagnostics(state, [{ from, to, severity: "error", message: error.message }]), {
-    effects: setErrorLine.of(line.from),
-  });
+  return setSpot.of({ line: line.from, from, to: Math.max(from, column(error.to)), message: error.message });
+}
+
+/** @returns the failed build's diagnostic over its columns, or null when no build error is marked */
+export function buildDiagnostic(state: EditorState): RuleDiagnostic | null {
+  const spot = state.field(buildError);
+  if (!spot) return null;
+  const { from, to, message } = spot;
+  return { from, to, message, severity: "error", rule: "build", source: "Build", markClass: "cm-build-error" };
 }
 
 /** @returns the 1-based lines carrying the mark */
 export function markedLines(view: EditorView): number[] {
-  const lines: number[] = [];
-  view.state.field(errorLine).between(0, view.state.doc.length, (from) => {
-    lines.push(view.state.doc.lineAt(from).number);
-  });
-  return lines;
+  const spot = view.state.field(buildError);
+  return spot ? [view.state.doc.lineAt(spot.line).number] : [];
 }

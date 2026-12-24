@@ -134,10 +134,12 @@ then tests `web/dist/`.
 - Add a browser library with `npm install`, import it, and let the bundler
   place it. Lazy `import()` keeps a rarely used one (pdf.js, client-zip) out of
   the first load. Do not vendor it by hand.
-- `web/vite.config.ts` has five plugins, `react` and `tailwindcss` plus three of
+- `web/vite.config.ts` has six plugins, `react` and `tailwindcss` plus four of
   its own: `out-of-bundle-assets` (dev only, serves `../repo/` from disk),
   `glyphs` (builds `virtual:glyphs`, the glyph names and use counts, from
-  `glyph-usage.ts`) and `license-notices`. It lists every npm
+  `glyph-usage.ts`), `phrasebook` (builds `virtual:phrasebook`, the rule wording
+  of the Mission Book's scenarios, from `phrasebook-index.ts`; the dialog loads it
+  lazily) and `license-notices`. The last lists every npm
   package in the bundle: the name, version and license go into the bundle
   through `virtual:bundled-packages` (typed in `types/bundled-packages.d.ts`),
   so the About dialog shows the list at once; the license texts go to
@@ -215,7 +217,8 @@ mounts and held in a ref.
 
 - The rest of the app reaches it only through `modules/editor-api.ts`:
   `getEditor()` / `requireEditor()` return an `EditorApi` (`getText`,
-  `setText`, `focus`, `revealLine`, `replaceRange`, `markError`). Never
+  `setText`, `focus`, `revealLine`, `replaceRange`, `insertAtCursor`, `markError`
+  and the cursor and line reads). Never
   import `@codemirror/*` outside `components/editor/` and `modules/shortcuts.ts`.
 - Tier 2 reads it through `window.__editor` (an `EditorProbe`: the same API plus
   cursor, selection and line reads) and `tests/helpers/editor.ts`. A test never
@@ -243,6 +246,10 @@ mounts and held in a ref.
   `@codemirror/autocomplete`. Keep `filter: false`: the order is `shared/`'s.
   `interactionDelay` stays 0, or Enter pressed within 75 ms of the list opening
   inserts a newline instead of picking.
+- Problems: `components/editor/diagnostics.ts` shows the findings of
+  `shared/book-lint.ts` (the `.typ` rules of `lint-files.yaml`: change both
+  together) beside the failed build's error. CodeMirror keeps one list of diagnostics, so
+  only that file calls `setDiagnostics`.
 - Docs: https://codemirror.net/docs/
 
 ## PDF viewer — pdf.js
