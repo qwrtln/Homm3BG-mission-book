@@ -23,11 +23,11 @@ export function glyphCatalog(root: string): GlyphCatalog {
     .filter((name) => name.endsWith(".svg"))
     .map((name) => name.slice(0, -".svg".length))
     .sort();
-  // Tracked files only. English is the only source: po4a generates the
-  // translated/ copies from it.
+  // Tracked files only, and English only: po4a generates the translated/
+  // copies from it, and templates/<language>/ holds the templates translated.
   const files = execFileSync("git", ["ls-files", "-z", "--", "*.typ"], { cwd: root, encoding: "utf8" })
     .split("\0")
-    .filter((path) => path && !path.split("/").includes("translated"));
+    .filter((path) => path && !path.split("/").includes("translated") && !/^templates\/[a-z]{2}\//.test(path));
   const counts: Map<string, number> = new Map();
   // A source git lists but the checkout lacks, mid-rename, counts for nothing.
   for (const path of files) {

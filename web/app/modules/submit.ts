@@ -3,6 +3,7 @@
 // themselves live in shared/submit-checklist.ts and the dialog is
 // components/workspace/SubmitDialog.tsx; this module asks it and waits for the answer.
 
+import { scenarioLanguage } from "../../shared/languages.ts";
 import { type Blocker, type ChecklistItem, submitBlockers } from "../../shared/submit-checklist.ts";
 import { builtFingerprint } from "../pdf/view.ts";
 import { store } from "../store.ts";
@@ -10,6 +11,7 @@ import { isDirty } from "./dirty.ts";
 
 /** What each unmet condition says in the dialog. */
 export const BLOCKER_TEXT: Record<Blocker, string> = {
+  language: "The Mission Book takes scenarios in English only. You can still save and download this one.",
   unsaved: "Save your changes",
   unbuilt: "Build the PDF from your saved text",
   building: "Wait for the build to finish",
@@ -21,11 +23,18 @@ export const BLOCKER_TEXT: Record<Blocker, string> = {
  */
 export function currentSubmitBlockers(): Blocker[] {
   return submitBlockers({
+    language: scenarioLanguage(store.getState().editorText),
     dirty: isDirty(),
     building: store.getState().building,
     clean: store.getState().clean,
     built: builtFingerprint(),
   });
+}
+
+/** Whether the open scenario, as typed or as last saved, is in a language the book does not take. */
+export function isForeign(): boolean {
+  const { editorText, clean } = store.getState();
+  return [editorText, clean?.text ?? ""].some((text) => scenarioLanguage(text) !== "en");
 }
 
 /**

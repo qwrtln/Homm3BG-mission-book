@@ -2,7 +2,8 @@
 // before a rebuild. Free of the DOM, so Node can test it.
 
 import { AUTO_BUILD_DELAY_MS } from "./auto-build.ts";
-import { EVENT_CHIPS, RULE_CHIPS, type WizardFields } from "./wizard-fields.ts";
+import { SCENARIO_TEXT } from "./scenario-text/index.ts";
+import type { WizardFields } from "./wizard-fields.ts";
 
 /**
  * Where every preview is built, whatever the name and category: a fixed path
@@ -15,7 +16,10 @@ export const PICK_DELAY_MS = 30;
 
 const TEXT_FIELDS = ["name", "author", "lore", "units", "victory", "defeat", "eventTexts", "rules"] as const;
 
-const CHIPS: readonly string[] = [...EVENT_CHIPS, ...RULE_CHIPS];
+const CHIPS: readonly string[] = Object.values(SCENARIO_TEXT).flatMap((text) => [
+  ...text.eventChips,
+  ...text.ruleChips,
+]);
 
 /** Whether a text went from `before` to `after` by typing: a chip puts its whole text in at once, on a click. */
 function typed(before: string, after: string): boolean {

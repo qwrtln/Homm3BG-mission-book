@@ -10,6 +10,9 @@ on:
       - 'lib/**'
       - 'main.typ'
       - 'draft-scenarios/drafts.typ'
+      # The builder lists what is translated from these.
+      - 'translations/**'
+      - 'po4a.cfg'
       - 'assets/fonts/**'
       - 'assets/glyphs/**'
       - '.github/workflows/test-web.yaml'

@@ -1,5 +1,6 @@
 import { flushSync } from "react-dom";
 import { isLatexDraft, withScenarioTitle } from "../../shared/build-plan.ts";
+import { parseTranslatedPath, withScenarioLanguage } from "../../shared/languages.ts";
 import { gitBlobSha } from "../../shared/local-drafts.ts";
 import { newScenarioDir, withScenarioKind } from "../../shared/scenario-name.ts";
 import { PREVIEW_PATH } from "../../shared/wizard-preview.ts";
@@ -7,7 +8,7 @@ import { clearPdf } from "../pdf/view.ts";
 import { previewShown, store } from "../store.ts";
 import { type BuildOptions, dropBuild, runBuild } from "./build.ts";
 import { syncCategoryControl } from "./category.ts";
-import { TEMPLATES } from "./config.ts";
+import { BLANK_TEMPLATES } from "./config.ts";
 import { markClean } from "./dirty.ts";
 import { readyStatus, sanitizeFilename } from "./dom.ts";
 import { cancelScheduledSave, flushDraft, saveDraft } from "./drafts.ts";
@@ -128,11 +129,12 @@ export function newScenarioPath(name: string, category: string): string {
  * @param category draft-scenarios subdir the new scenario lands in
  */
 export async function commitEntry(path: string, name: string, category: string): Promise<void> {
-  const template = Object.values(TEMPLATES).find((t) => t.path === path);
+  const template = BLANK_TEMPLATES.find((t) => t.path === path);
   const entry: ScenarioEntry | TemplateEntry | undefined = template
     ? { path: template.path, title: template.title, isTemplate: true }
     : store.getState().entries.find((e) => e.path === path);
   if (!entry) return;
+  const language = template ? template.language : (entry as ScenarioEntry).language;
 
   // A closed preview's pages must not show while the scenario loads.
   const shownPdf = store.getState();
@@ -143,8 +145,10 @@ export async function commitEntry(path: string, name: string, category: string):
 
   const pristineSource = await fetchRepoText(entry.path);
 
+  // A translated copy does not name its language; a draft made from it must.
+  const marked = withScenarioLanguage(pristineSource, language);
   // The heading names the kind of the category it is filed under, not its source's.
-  const pristine = withScenarioKind(withScenarioTitle(pristineSource, name.trim()), category);
+  const pristine = withScenarioKind(withScenarioTitle(marked, name.trim()), category);
   const local = await offerDraftOverCopy(identity, name.trim(), entry.title, pristine);
   editor.setText(local ? local.text : pristine);
   store.setState({ draftNote: local !== null });
@@ -216,6 +220,8 @@ export async function commitGeneratedEntry(
  * would replace that copy, so edits left over from a crash or an earlier
  * session are never silently lost.
  *
+ * A translated copy is generated from the .po files, so it never opens here.
+ *
  * @param path the scenario's repository path
  * @param title
  * @param source the text to put in the editor
@@ -228,6 +234,11 @@ export async function openForEdit(
   source: string,
   edit: { startOver: boolean },
 ): Promise<boolean> {
+  // An address can still name one.
+  if (parseTranslatedPath(path).language !== "en") {
+    clearRoute();
+    return false;
+  }
   const editor = requireEditor();
 
   const sourceSha = await gitBlobSha(source);

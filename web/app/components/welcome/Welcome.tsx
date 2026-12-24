@@ -10,6 +10,7 @@ import { useFileDrops } from "../uploads/useFileDrops.ts";
 import { StartChoice } from "../wizard/StartChoice.tsx";
 import { headOffset, STACKED, Wizard } from "../wizard/Wizard.tsx";
 import { EditBranchPrompt } from "./EditBranchPrompt.tsx";
+import { LanguageChoice } from "./LanguageChoice.tsx";
 import { OpenProject } from "./OpenProject.tsx";
 import { PickerMain } from "./PickerMain.tsx";
 import { ResumeDrafts } from "./ResumeDrafts.tsx";
@@ -181,6 +182,7 @@ export function Welcome() {
           >
             <StartChoice />
           </div>
+          <LanguageChoice />
           <div id="welcome-pick">
             <PickerMain />
           </div>

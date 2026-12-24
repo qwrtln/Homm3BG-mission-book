@@ -8,6 +8,7 @@ import { initCategory } from "./modules/category.ts";
 import { ensureEngine } from "./modules/engine.ts";
 import { loadEntries } from "./modules/entries.ts";
 import { listRecords, loadRecord, saveText, saveUploads, setBaseSha } from "./modules/local-store.ts";
+import { initScenarioLanguage } from "./modules/scenario-language.ts";
 import { initShortcuts } from "./modules/shortcuts.ts";
 import { setStatus } from "./modules/status.ts";
 import { applyTheme, initialTheme } from "./modules/theme.ts";
@@ -29,6 +30,7 @@ if (root === null) throw new Error('app/index.html has no element with id "root"
 flushSync(() => createRoot(root).render(<App />));
 applyTheme(initialTheme());
 initWizard();
+initScenarioLanguage();
 initUploads();
 initShortcuts();
 initAutoBuild();

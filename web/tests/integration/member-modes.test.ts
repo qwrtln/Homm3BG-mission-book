@@ -115,6 +115,8 @@ test.describe("signed in as a member", () => {
       await page.keyboard.press("Tab");
       await expect(page.locator("#start-edit")).toBeFocused();
       await page.keyboard.press("Tab");
+      await expect(page.locator("#language-choice input[value='en']")).toBeFocused();
+      await page.keyboard.press("Tab");
       await expect(page.locator("#search")).toBeFocused();
     });
 

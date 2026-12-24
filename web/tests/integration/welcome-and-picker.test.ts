@@ -341,7 +341,7 @@ test("at 1440×900 the picker is one centred column, with blank starts quieter t
   );
 });
 
-test("Tab walks the start choice, search, the blank links, the name, the category and Open editor, showing focus", async ({
+test("Tab walks the start choice, the language, search, the blank links, the name, the category and Open editor, showing focus", async ({
   app,
 }) => {
   const { page } = app;
@@ -355,6 +355,14 @@ test("Tab walks the start choice, search, the blank links, the name, the categor
   expect(
     await page.locator("#start-wizard").evaluate((node) => getComputedStyle(node).outlineStyle),
     "#start-wizard shows no focus",
+  ).not.toBe("none");
+  // A radio group again: one Tab stop.
+  await page.keyboard.press("Tab");
+  const english = page.locator("#language-choice input[value='en']");
+  await expect(english).toBeFocused();
+  expect(
+    await english.evaluate((node) => getComputedStyle(node.closest("label") as Element).outlineStyle),
+    "the language choice shows no focus",
   ).not.toBe("none");
   await page.keyboard.press("Tab");
   await expect(page.locator("#search")).toBeFocused();

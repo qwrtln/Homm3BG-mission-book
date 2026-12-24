@@ -1,4 +1,4 @@
-import { store } from "../store.ts";
+import { store, type ToastNotice } from "../store.ts";
 
 let nextToastId = 1;
 
@@ -8,7 +8,16 @@ let nextToastId = 1;
  * while one is up replaces it and restarts the timer.
  *
  * @param message plain text
+ * @returns takes the notice down, if it is still the one showing
  */
-export function showToast(message: string, tone: "ok" | "bad" = "ok"): void {
-  store.setState({ toast: { id: nextToastId++, message, tone } });
+export function showToast(
+  message: string,
+  tone: "ok" | "bad" = "ok",
+  action?: NonNullable<ToastNotice["action"]>,
+): () => void {
+  const id = nextToastId++;
+  store.setState({ toast: { id, message, tone, action } });
+  return () => {
+    if (store.getState().toast?.id === id) store.setState({ toast: null });
+  };
 }

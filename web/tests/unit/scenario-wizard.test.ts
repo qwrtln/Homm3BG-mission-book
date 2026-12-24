@@ -10,7 +10,9 @@ import { join } from "node:path";
 import test from "node:test";
 
 import { withScenarioTitle } from "../../shared/build-plan.ts";
+import { LANGUAGE_CODES } from "../../shared/languages.ts";
 import { DRAFT_CATEGORIES, withScenarioKind } from "../../shared/scenario-name.ts";
+import { SCENARIO_TEXT, templatePath } from "../../shared/scenario-text/index.ts";
 import {
   BUILDINGS,
   escapeTypst,
@@ -18,14 +20,13 @@ import {
   formatPlayerCount,
   INCOME_TRACK,
   MAX_PER_PLAYER,
-  mapCaption,
   TemplateAnchorError,
   WIZARD_CATEGORIES,
-  WIZARD_TEMPLATE_PATH,
 } from "../../shared/scenario-wizard.ts";
+import { initialWizardFields, relanguagedUnits } from "../../shared/wizard-fields.ts";
 import { readRepoFile, repoRoot } from "../helpers/repo.ts";
 
-const template = readRepoFile(WIZARD_TEMPLATE_PATH);
+const template = readRepoFile(templatePath("wizard", "en"));
 
 // --- constants ------------------------------------------------------------------
 
@@ -68,10 +69,11 @@ test("a building has a dark glyph exactly when its -yellow file exists", () => {
 
 test("a Dwelling glyph keeps the default size, a faction building glyph is drawn at 12 points, both joined by a hard space", () => {
   for (const building of BUILDINGS) {
-    if (building.output.endsWith("~Dwelling")) {
-      assert.match(building.output, /^:[a-z_]+:~Dwelling$/, building.key);
-    } else if (building.output.startsWith(":")) {
-      assert.match(building.output, /^:[a-z_]+-12:~Building$/, building.key);
+    const output = SCENARIO_TEXT.en.buildings[building.key];
+    if (output.endsWith("~Dwelling")) {
+      assert.match(output, /^:[a-z_]+:~Dwelling$/, building.key);
+    } else if (output.startsWith(":")) {
+      assert.match(output, /^:[a-z_]+-12:~Building$/, building.key);
     }
   }
 });
@@ -345,10 +347,18 @@ test("a map setup with only per-player counts is answered, and one without P kee
 });
 
 test("a map caption names the layout for every player count, or the counts it is for", () => {
-  assert.equal(mapCaption([]), "SCENARIO MAP LAYOUT");
-  assert.equal(mapCaption([3]), "3-PLAYER SCENARIO");
-  assert.equal(mapCaption([4, 2]), "2/4-PLAYER SCENARIO");
-  assert.equal(mapCaption([2, 3, 4, 3]), "2/3/4-PLAYER SCENARIO");
+  const caption = (counts: number[]) =>
+    /caption: \[([^\]]*)\]/.exec(
+      fillScenarioTemplate(template, {
+        name: "Iron Pass",
+        category: "clash",
+        maps: [{ path: "assets/maps/iron_pass.png", counts }],
+      }),
+    )?.[1];
+  assert.equal(caption([]), "SCENARIO MAP LAYOUT");
+  assert.equal(caption([3]), "3-PLAYER SCENARIO");
+  assert.equal(caption([4, 2]), "2/4-PLAYER SCENARIO");
+  assert.equal(caption([2, 3, 4, 3]), "2/3/4-PLAYER SCENARIO");
 });
 
 test("a map for every player count is captioned as the Scenario map layout", () => {
@@ -378,4 +388,53 @@ test("a missing anchor throws a TemplateAnchorError", () => {
 
 test("a campaign is refused", () => {
   assert.throws(() => fillScenarioTemplate(template, { name: "Iron Pass", category: "campaigns" }));
+});
+
+// --- languages ------------------------------------------------------------------
+
+test("player counts join in the wording of the language asked for", () => {
+  for (const language of LANGUAGE_CODES) {
+    const text = SCENARIO_TEXT[language];
+    assert.equal(formatPlayerCount([2, 3], language), text.either(["2", "3"]), language);
+    assert.equal(formatPlayerCount([2, 3], text), text.either(["2", "3"]), language);
+  }
+});
+
+test("a template that names a language is filled in that language", () => {
+  const text = SCENARIO_TEXT.pl;
+  // The English template under a Polish marker, with the Polish placeholders where they differ.
+  let polish = `#set text(lang: "pl")\n${template}`;
+  for (const [field, anchor] of Object.entries(SCENARIO_TEXT.en.anchors)) {
+    polish = polish.replace(anchor, () => text.anchors[field as keyof typeof text.anchors]);
+  }
+  const output = fillScenarioTemplate(polish, {
+    name: "Iron Pass",
+    category: "coops",
+    author: "Ann",
+    rounds: 12,
+    buildings: ["citadel"],
+    tilePool: { far: 1, near: 0 },
+    timedEvents: [{ round: 2, text: "x" }],
+  });
+  for (const expected of [
+    text.kinds.coops,
+    `${text.labels.author} Ann`,
+    text.rounds(12),
+    `${text.labels.buildings} ${text.buildings.citadel}`,
+    `${text.labels.tilePool} ${text.tilePool(1, 0)}`,
+    `${text.eventHeading(2)}\n  - x`,
+  ]) {
+    assert.ok(output.includes(expected), expected);
+  }
+});
+
+test("Starting Units still on a language's default follow a change of language; typed ones stay", () => {
+  for (const from of LANGUAGE_CODES) {
+    assert.equal(initialWizardFields(from).units, SCENARIO_TEXT[from].defaultUnits, from);
+    for (const to of LANGUAGE_CODES) {
+      assert.equal(relanguagedUnits(SCENARIO_TEXT[from].defaultUnits, from, to), SCENARIO_TEXT[to].defaultUnits);
+      assert.equal(relanguagedUnits("my Units", from, to), "my Units");
+      assert.equal(relanguagedUnits("", from, to), "");
+    }
+  }
 });

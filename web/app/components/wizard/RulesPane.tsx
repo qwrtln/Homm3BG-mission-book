@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { MAX_RULE_FIELDS, RULE_CHIPS } from "../../../shared/wizard-fields.ts";
+import { SCENARIO_TEXT } from "../../../shared/scenario-text/index.ts";
+import { MAX_RULE_FIELDS } from "../../../shared/wizard-fields.ts";
 import { addRuleField, clickRuleChip, putRuleChip, setRule } from "../../modules/wizard.ts";
 import { useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
@@ -11,6 +12,7 @@ import { Pane, type PaneProps } from "./Pane.tsx";
 export function RulesPane({ hidden }: PaneProps) {
   const rules = useAppStore((s) => s.wizard.fields.rules);
   const hint = useAppStore((s) => s.wizard.fields.ruleChipsHint);
+  const chips = useAppStore((s) => SCENARIO_TEXT[s.scenarioLanguage].ruleChips);
   const full = rules.length >= MAX_RULE_FIELDS;
   // The field the + button added, which takes focus once it is on screen.
   const focusRule = useRef<number | null>(null);
@@ -36,7 +38,7 @@ export function RulesPane({ hidden }: PaneProps) {
           id="wizard-rule-chips"
           labelledBy="wizard-rule-chips-label"
           describedBy="wizard-rule-chips-hint"
-          chips={RULE_CHIPS}
+          chips={chips}
           onClick={clickRuleChip}
         />
         <p className="wizard-status" id="wizard-rule-chips-hint">

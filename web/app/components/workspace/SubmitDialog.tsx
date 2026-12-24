@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { scenarioLanguage } from "../../../shared/languages.ts";
 import { CHECKLIST_ITEMS, type ChecklistItem } from "../../../shared/submit-checklist.ts";
 import { answerSubmit, BLOCKER_TEXT, currentSubmitBlockers } from "../../modules/submit.ts";
 import { useAppStore } from "../../store.ts";
@@ -26,6 +27,7 @@ function Emphasized({ text }: { text: string }) {
 export function SubmitDialog() {
   const request = useAppStore((s) => s.submit);
   // The conditions read these; subscribing re-renders the dialog when one changes.
+  useAppStore((s) => scenarioLanguage(s.editorText));
   useAppStore((s) => s.building);
   useAppStore((s) => s.dirty);
   useAppStore((s) => s.clean);
@@ -68,7 +70,7 @@ export function SubmitDialog() {
       {/* The checklist vouches for the saved, built scenario, so it cannot be ticked until there is one. */}
       <fieldset
         id="submit-checklist"
-        hidden={!checklist}
+        hidden={!checklist || blockers.includes("language")}
         disabled={blockers.length > 0}
         className="m-0 min-w-0 border-0 p-0 disabled:opacity-50"
       >

@@ -82,6 +82,8 @@ in `tools/po4a/Locale/Po4a/Typst.pm`.
   `check-po4a-entries.yaml` fails the pull request otherwise.
 - Changing only the markup of an English string makes its translations fuzzy.
   Change the `msgid` in the `.po` files along with it.
+- `templates/<lang>/` holds the templates in the other languages, for the builder.
+  They are written by hand, not by po4a: change them along with `templates/`.
 - A translation keeps its own places for maps, pictures and table rows, with
   `per-language(...)` in the English file. Do not make it follow English.
 

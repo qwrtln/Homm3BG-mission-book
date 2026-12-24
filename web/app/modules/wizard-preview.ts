@@ -3,11 +3,21 @@
 // sibling of modules/auto-build.ts, whatever "Build as you type" says.
 
 import { AUTO_BUILD_DELAY_MS, createPause } from "../../shared/auto-build.ts";
-import { fillScenarioTemplate, WIZARD_TEMPLATE_PATH } from "../../shared/scenario-wizard.ts";
+import type { Language } from "../../shared/languages.ts";
+import { templatePath } from "../../shared/scenario-text/index.ts";
+import { fillScenarioTemplate } from "../../shared/scenario-wizard.ts";
 import { PICK_DELAY_MS, PREVIEW_PATH, panelDelay, previewDelay } from "../../shared/wizard-preview.ts";
 import { clearPdf, showPdfLoading, showPdfMessage } from "../pdf/view.ts";
 import { previewShown, type StoreState, store } from "../store.ts";
-import { dropBuild, forgetPageText, needsBuild, type PreviewInputs, runBuild, setPreviewInputs } from "./build.ts";
+import {
+  type BuildOptions,
+  dropBuild,
+  forgetPageText,
+  needsBuild,
+  type PreviewInputs,
+  runBuild,
+  setPreviewInputs,
+} from "./build.ts";
 import { fetchRepoText } from "./files.ts";
 import { setStatus } from "./status.ts";
 import { wizardFiles } from "./upload-panel.ts";
@@ -16,43 +26,61 @@ import { previewAnswers } from "./wizard.ts";
 const STARTING = "Starting the preview…";
 const UNAVAILABLE = "The preview cannot start. Check your connection. Your next answer tries again.";
 
-// Fetched when the preview first shows, and kept. `fetching` is set while it is on its way.
-let template: string | null = null;
-let fetching: Promise<string> | null = null;
+// One per scenario language, fetched when the preview first needs it, and kept.
+// `fetching` holds those on their way.
+const templates = new Map<Language, string>();
+const fetching = new Map<Language, Promise<string>>();
 
-/** What the preview builds; null until the template is there. */
+/** What the preview builds; null until the language's template is there. */
 function previewInputs(): PreviewInputs | null {
-  if (template === null) return null;
+  const template = templates.get(store.getState().scenarioLanguage);
+  if (template === undefined) return null;
   const text = fillScenarioTemplate(template, previewAnswers());
   return { path: PREVIEW_PATH, text, uploads: wizardFiles };
 }
 
-/** Builds the first preview, fetching the template before it when there is none. */
-async function buildFirst(): Promise<void> {
-  // At once, so the pane never slides in empty.
-  showPdfLoading(STARTING);
-  setStatus(STARTING, { spinning: true });
-  if (template === null) {
-    fetching ??= fetchRepoText(WIZARD_TEMPLATE_PATH).finally(() => {
-      fetching = null; // a failed fetch is tried again
-    });
+function fetchTemplate(language: Language): Promise<string> {
+  let request = fetching.get(language);
+  if (!request) {
+    // A failed fetch is tried again.
+    request = fetchRepoText(templatePath("wizard", language)).finally(() => fetching.delete(language));
+    fetching.set(language, request);
+  }
+  return request;
+}
+
+/**
+ * Builds the preview, fetching the language's template before it when there is
+ * none. A language picked during the fetch has its own call, so this one stops.
+ */
+async function buildWithTemplate({ quiet = false }: BuildOptions = {}): Promise<void> {
+  const language = store.getState().scenarioLanguage;
+  const current = (): boolean => previewShown(store.getState()) && store.getState().scenarioLanguage === language;
+  if (!templates.has(language)) {
+    // At once, so the pane never slides in empty. Pages already there stay.
+    if (!store.getState().lastPdf) showPdfLoading(STARTING);
+    setStatus(STARTING, { spinning: true });
     try {
-      template = await fetching;
+      templates.set(language, await fetchTemplate(language));
     } catch (error) {
       console.warn("The wizard's template could not be fetched:", error);
-      if (!previewShown(store.getState())) return;
-      showPdfMessage(UNAVAILABLE);
+      if (!current()) return;
+      if (!store.getState().lastPdf) showPdfMessage(UNAVAILABLE);
       setStatus("The preview cannot start.", { tone: "bad" });
       return;
     }
+  } else if (!store.getState().lastPdf) {
+    showPdfLoading(STARTING);
+    setStatus(STARTING, { spinning: true });
   }
-  if (previewShown(store.getState())) void runBuild();
+  if (current()) void runBuild({ quiet });
 }
 
 function buildIfChanged(): void {
   if (!previewShown(store.getState())) return;
-  if (template === null) {
-    if (!fetching) void buildFirst(); // the last fetch failed
+  const language = store.getState().scenarioLanguage;
+  if (!templates.has(language)) {
+    if (!fetching.has(language)) void buildWithTemplate(); // the last fetch failed
     return;
   }
   if (needsBuild()) void runBuild({ quiet: true });
@@ -63,7 +91,7 @@ function start(): void {
   dropBuild();
   if (store.getState().parked) store.setState({ previewTookPane: true });
   clearPdf();
-  void buildFirst();
+  void buildWithTemplate();
 }
 
 /** Watches the store, and builds the preview while it shows. */
@@ -95,6 +123,9 @@ export function initWizardPreview(): void {
   store.subscribe((current, previous) => {
     // A new run's first preview marks no changes against the last run's.
     if (previous.wizard.started && !current.wizard.started) forgetPageText(PREVIEW_PATH);
+    // Nor does a change of language: every page differs.
+    const relanguaged = current.scenarioLanguage !== previous.scenarioLanguage;
+    if (relanguaged) forgetPageText(PREVIEW_PATH);
     const shown = previewShown(current);
     if (shown !== previewShown(previous)) {
       typing.cancel();
@@ -103,6 +134,16 @@ export function initWizardPreview(): void {
       // On close the pages stay, as the pane slides out; whoever takes it next clears it.
       if (shown) start();
       else dropBuild();
+      return;
+    }
+    if (shown && relanguaged) {
+      typing.cancel();
+      pick.cancel();
+      before = null;
+      // The build in flight is in the old language.
+      dropBuild();
+      // After the change is over: the wizard's Starting Units follow it first.
+      queueMicrotask(() => void buildWithTemplate({ quiet: true }));
       return;
     }
     if (!shown || before) return;

@@ -6,6 +6,7 @@ The guidelines below apply to it too.
 
 If you work locally, the easiest way to start is to copy one of the existing scenarios (be it clash or coop) and edit it.
 However, there is a set of predefined [**templates**](https://github.com/qwrtln/Homm3BG-mission-book/tree/main/templates) you can use as a fresh start.
+They also exist in Polish, Czech, French, German and Russian, in `templates/<language>/`.
 
 
 ## Common guidelines
@@ -13,6 +14,8 @@ However, there is a set of predefined [**templates**](https://github.com/qwrtln/
 - Scenarios are written in Typst, which is plain text with a few signs. [**Writing in Typst**](typst.md) lists them.
 
 - New scenarios are contributed to the Draft Book (in the `draft-scenarios/` directory).
+
+- A scenario in a language other than English names it in a line under the `#import` line, such as `#set text(lang: "pl")`. The Scenario Builder writes that line for you.
 
 - Each scenario type has its own root directory where it belongs: `coops`, `clash`, `campaigns`, or `alliances`. Apart from adding the scenario itself, you have to add it to `draft-scenarios/drafts.typ`: copy a line such as `#add("draft-scenarios/clash/obelisk")`.
 

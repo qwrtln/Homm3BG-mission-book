@@ -2,6 +2,7 @@
 // Kept free of the DOM so the dialog, the submit handler and the pull request
 // body all read one definition, and the rules can be tested on their own.
 
+import type { Language } from "./languages.ts";
 import type { Baseline } from "./unsaved.ts";
 
 export interface ChecklistItem {
@@ -13,8 +14,8 @@ export interface ChecklistItem {
   text: string;
 }
 
-/** Why a pull request cannot be opened yet. */
-export type Blocker = "unsaved" | "unbuilt" | "building";
+/** Why a pull request cannot be opened yet. The book takes English only, so "language" stays until the text changes. */
+export type Blocker = "language" | "unsaved" | "unbuilt" | "building";
 
 export const CHECKLIST_ITEMS: readonly ChecklistItem[] = Object.freeze([
   Object.freeze({
@@ -59,20 +60,25 @@ export function submitRequirements({ mode, latex = false }: { mode: "new" | "edi
 /**
  * What keeps the scenario from being submitted right now.
  *
- * @param state clean: the last saved copy; built: the fingerprint of the last successful build
- * @returns in the order unsaved, unbuilt, building; empty when nothing blocks
+ * @param state language: what the text is written in; clean: the last saved copy;
+ *   built: the fingerprint of the last successful build
+ * @returns "language" alone, as nothing else helps then; else in the order
+ *   unsaved, unbuilt, building; empty when nothing blocks
  */
 export function submitBlockers({
+  language = "en",
   dirty,
   building,
   clean,
   built,
 }: {
+  language?: Language;
   dirty: boolean;
   building: boolean;
   clean: Baseline | null;
   built: { text: string; uploads: string } | null;
 }): Blocker[] {
+  if (language !== "en") return ["language"];
   const blockers: Blocker[] = [];
   if (dirty) blockers.push("unsaved");
   const builtMatchesSaved =

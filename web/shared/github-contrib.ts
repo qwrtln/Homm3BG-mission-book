@@ -1,3 +1,4 @@
+import { toLatin } from "./latin-letters.ts";
 import { isScenarioFile, withoutExtension } from "./scenario-name.ts";
 import { pullRequestBody } from "./submit-checklist.ts";
 
@@ -617,7 +618,7 @@ async function createForkBranch(
 
 /** Branch-safe form of a scenario name. */
 export function slugify(name: string): string {
-  return name
+  return toLatin(name)
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9]+/g, "-")

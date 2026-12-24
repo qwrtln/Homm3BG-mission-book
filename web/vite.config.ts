@@ -14,6 +14,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { glyphCatalog } from "./glyph-usage.ts";
 import { phrasebook } from "./phrasebook-index.ts";
+import { translatedScenarios } from "./translations-index.ts";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -103,6 +104,23 @@ function phrases(): Plugin {
     },
     load(id) {
       return id === resolved ? `export default ${JSON.stringify(phrasebook(REPO_ROOT))};` : null;
+    },
+  };
+}
+
+/** The module the picker's list of translated scenarios comes from. */
+const TRANSLATIONS_MODULE = "virtual:translations";
+
+/** Builds into the app which scenarios are fully translated, from their .po files. */
+function translations(): Plugin {
+  const resolved = `\0${TRANSLATIONS_MODULE}`;
+  return {
+    name: "translations",
+    resolveId(id) {
+      return id === TRANSLATIONS_MODULE ? resolved : null;
+    },
+    load(id) {
+      return id === resolved ? `export default ${JSON.stringify(translatedScenarios(REPO_ROOT))};` : null;
     },
   };
 }
@@ -228,7 +246,7 @@ export default defineConfig(({ command }) => ({
   // The dev server mounts the page where the tests and serve.sh expect it. The
   // build uses relative URLs, so the same files work under /builder/.
   base: command === "serve" ? "/web/app/" : "./",
-  plugins: [react(), tailwindcss(), outOfBundleAssets(), glyphs(), phrases(), licenseNotices()],
+  plugins: [react(), tailwindcss(), outOfBundleAssets(), glyphs(), phrases(), translations(), licenseNotices()],
   // The compiler is a module worker that loads its WASM glue lazily.
   worker: { format: "es" },
   // Pre-bundling would move the WASM glue away from the file it names.

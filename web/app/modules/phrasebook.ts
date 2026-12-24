@@ -2,22 +2,42 @@
 // writing a phrase into the editor.
 
 import { isLatexDraft } from "../../shared/build-plan.ts";
-import { type Phrase, phraseInsertion } from "../../shared/phrasebook.ts";
+import { type Language, translatedPath } from "../../shared/languages.ts";
+import { belongsUnder, headingAt, type PhrasePlace, phrasePlace } from "../../shared/phrase-place.ts";
+import { mergePhrases, type Phrase, type PhraseScenario } from "../../shared/phrasebook.ts";
 import { openDialog, store } from "../store.ts";
 import { requireEditor } from "./editor-api.ts";
+import { fetchRepoText } from "./files.ts";
+import { showToast } from "./toast.ts";
 
-let loading: Promise<Phrase[]> | null = null;
+const loading = new Map<Language, Promise<Phrase[]>>();
 
-/** The book's phrases, fetched the first time they are asked for. A failed fetch is tried again next time. */
-export function loadPhrases(): Promise<Phrase[]> {
-  loading ??= import("virtual:phrasebook").then(
-    (module) => module.default,
-    (error: unknown) => {
-      loading = null;
-      throw error;
-    },
+/** The phrases of the scenarios fully translated into a language, read from their translated copies. */
+async function translatedPhrases(language: Exclude<Language, "en">): Promise<Phrase[]> {
+  const { default: translated } = await import("virtual:translations");
+  const results = await Promise.allSettled(
+    translated[language].map(async (path): Promise<PhraseScenario> => {
+      const [source, english] = await Promise.all([fetchRepoText(translatedPath(path, language)), fetchRepoText(path)]);
+      return { path, source, english };
+    }),
   );
-  return loading;
+  const scenarios = results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
+  const failed = results.find((result) => result.status === "rejected");
+  // One missing copy does not lose the rest.
+  if (failed && !scenarios.length) throw failed.reason;
+  return mergePhrases(scenarios);
+}
+
+/** The book's phrases in a language, fetched the first time they are asked for. A failed fetch is tried again next time. */
+export function loadPhrases(language: Language): Promise<Phrase[]> {
+  let phrases = loading.get(language);
+  if (!phrases) {
+    phrases =
+      language === "en" ? import("virtual:phrasebook").then((module) => module.default) : translatedPhrases(language);
+    loading.set(language, phrases);
+    phrases.catch(() => loading.delete(language));
+  }
+  return phrases;
 }
 
 /** Whether there is a scenario to insert into: a workspace is up, and it is not an old .tex draft. */
@@ -30,13 +50,38 @@ export function openPhrasebook(): void {
   if (phrasebookOffered(store.getState())) openDialog("phrasebook");
 }
 
-/** Writes a phrase at the cursor's line, after whatever the line already holds. A selection stays. */
+/** Where a phrase would go in the open scenario now. */
+export function placeOf(phrase: Phrase): PhrasePlace {
+  const editor = requireEditor();
+  return phrasePlace(editor.getText(), editor.getCursor().line, phrase);
+}
+
+/** The phrasebook's name for the section the cursor is in, or "" when it has none. */
+export function cursorSection(phrases: readonly Phrase[]): string {
+  const editor = requireEditor();
+  const heading = headingAt(editor.getText(), editor.getCursor().line);
+  return (heading !== null && phrases.find((phrase) => belongsUnder(phrase, heading))?.section) || "";
+}
+
+/** Writes a phrase into its section, shows where it went and offers to take it back. */
 export function insertPhrase(phrase: Phrase): void {
   const editor = requireEditor();
-  const { line } = editor.getCursor();
-  const text = editor.getLine(line);
-  editor.setSelection({ line, ch: text.length });
-  // A paragraph written right under another line would run on into it.
-  const joins = !phrase.item && !text.trim() && line > 0 && editor.getLine(line - 1).trim() !== "";
-  editor.insertAtCursor((joins ? "\n" : "") + phraseInsertion(phrase, text));
+  const { section, from, to, insert, line } = placeOf(phrase);
+  editor.insertBlock(from, to, insert);
+  editor.flashLine(line);
+  const written = editor.getText();
+  const added = section === null ? `Inserted at line ${line}.` : `Added to ${section}.`;
+  const hide = showToast(added, "ok", {
+    label: "Undo",
+    run() {
+      editor.undo();
+      editor.focus();
+    },
+  });
+  // Undo takes back the last step, so it goes once another edit is the last one.
+  const stop = store.subscribe(({ editorText, toast }) => {
+    if (editorText === written && toast?.message === added) return;
+    stop();
+    hide();
+  });
 }

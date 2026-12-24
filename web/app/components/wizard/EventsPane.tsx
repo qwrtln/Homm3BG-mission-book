@@ -1,4 +1,5 @@
-import { CHIPS_HINT, EVENT_CHIPS, FIRST_EVENT_ROUND } from "../../../shared/wizard-fields.ts";
+import { SCENARIO_TEXT } from "../../../shared/scenario-text/index.ts";
+import { CHIPS_HINT, FIRST_EVENT_ROUND } from "../../../shared/wizard-fields.ts";
 import {
   appendEventText,
   clickEventChip,
@@ -15,6 +16,7 @@ import { Pane, type PaneProps } from "./Pane.tsx";
 /** Pane 10: pick the Rounds that have events, then one field per picked Round. */
 export function EventsPane({ hidden }: PaneProps) {
   const fields = useAppStore((s) => s.wizard.fields);
+  const chips = useAppStore((s) => SCENARIO_TEXT[s.scenarioLanguage].eventChips);
   const last = lastEventRound(fields);
   const rounds: number[] = [];
   for (let round = FIRST_EVENT_ROUND; round <= last; round++) rounds.push(round);
@@ -49,7 +51,7 @@ export function EventsPane({ hidden }: PaneProps) {
           id="wizard-chips"
           labelledBy="wizard-chips-label"
           describedBy="wizard-chips-hint"
-          chips={EVENT_CHIPS}
+          chips={chips}
           onClick={clickEventChip}
         />
         <p className="wizard-status" id="wizard-chips-hint">

@@ -12,7 +12,9 @@
 // so a later pane is one more entry in the list.
 
 import { errorMessage } from "../../shared/errors.ts";
+import type { Language } from "../../shared/languages.ts";
 import { validateScenarioName } from "../../shared/scenario-name.ts";
+import { SCENARIO_TEXT, type ScenarioText, templatePath } from "../../shared/scenario-text/index.ts";
 import {
   BUILDINGS,
   fillScenarioTemplate,
@@ -20,14 +22,13 @@ import {
   type MapSetup,
   type ResourceValues,
   type TimedEvent,
-  WIZARD_TEMPLATE_PATH,
   type WizardAnswers,
 } from "../../shared/scenario-wizard.ts";
 import {
   CHIPS_HINT,
   CHIPS_NEED_ROUND,
-  EVENT_CHIPS,
   FIRST_EVENT_ROUND,
+  initialWizardFields,
   MAX_MAP_TILES,
   MAX_POOL_TILES,
   MAX_RESOURCE,
@@ -35,9 +36,9 @@ import {
   numberIn,
   numberOk,
   RESOURCES,
-  RULE_CHIPS,
   RULE_CHIPS_FULL,
   RULE_CHIPS_HINT,
+  relanguagedUnits,
   retiled,
   TILE_KEYS,
   type TileKey,
@@ -60,6 +61,16 @@ import {
   wizardFiles,
 } from "./upload-panel.ts";
 import { commitGeneratedEntry, newScenarioPath } from "./workspace.ts";
+
+/** The wording of the language the scenario is written in. */
+function words(): ScenarioText {
+  return SCENARIO_TEXT[store.getState().scenarioLanguage];
+}
+
+/** A wizard nobody has touched, with the scenario language's own Starting Units. */
+function freshWizard(): WizardState {
+  return { ...initialWizard(), fields: initialWizardFields(store.getState().scenarioLanguage) };
+}
 
 /** What a pane reads its answers from: its own fields, and the images the upload panel holds. */
 interface PaneContext {
@@ -394,7 +405,7 @@ export function previewAnswers(): WizardAnswers {
     delete answers.author;
     delete answers.headerImage;
     Object.assign(answers, filled(typed), {
-      name: typed.name || "Untitled Scenario",
+      name: typed.name || words().untitled,
       category: typed.category ?? "clash",
     });
   }
@@ -579,7 +590,7 @@ export function clickEventChip(index: number): void {
     updateFields({ eventChipsHint: CHIPS_NEED_ROUND });
     return;
   }
-  appendEventText(target, EVENT_CHIPS[index]);
+  appendEventText(target, words().eventChips[index]);
   updateFields({ eventChipsHint: CHIPS_HINT });
 }
 
@@ -617,14 +628,14 @@ export function clickRuleChip(index: number): void {
     return;
   }
   updateFields({ ruleChipsHint: RULE_CHIPS_HINT });
-  putRuleChip(target, RULE_CHIPS[index]);
+  putRuleChip(target, words().ruleChips[index]);
 }
 
 /** Empties every pane, for the next time the wizard opens. */
 function resetPanes(): void {
   lastGood.clear();
   resetUploadPanel("wizard");
-  store.setState({ wizard: { ...initialWizard(), open: store.getState().wizard.open } });
+  store.setState({ wizard: { ...freshWizard(), open: store.getState().wizard.open } });
 }
 
 /**
@@ -663,7 +674,7 @@ function closeWizard(): void {
   window.removeEventListener("beforeunload", guardUnload);
   lastGood.clear();
   resetUploadPanel("wizard");
-  store.setState({ wizard: initialWizard() });
+  store.setState({ wizard: freshWizard() });
 }
 
 /** Shows one pane. */
@@ -678,7 +689,7 @@ async function create(): Promise<void> {
   if (!name || !category) return;
   setWizard({ creating: true, error: null });
   try {
-    const template = await fetchRepoText(WIZARD_TEMPLATE_PATH);
+    const template = await fetchRepoText(templatePath("wizard", store.getState().scenarioLanguage));
     const source = fillScenarioTemplate(template, { ...answers, name, category });
     const files = [...wizardFiles.entries()].map(([path, bytes]) => ({ path, bytes }));
     await commitGeneratedEntry(name, category, source, files);
@@ -708,6 +719,23 @@ export function advanceWizard(): void {
 export function backWizard(): void {
   const { wizard } = store.getState();
   if (wizard.current > 0 && !wizard.creating) showPane(wizard.current - 1, wizard.answers);
+}
+
+/**
+ * Follows a change of the scenario language: Starting Units still on the old
+ * language's default take the new one's, in the field and in the answers
+ * already recorded.
+ */
+export function relanguageWizard(from: Language, to: Language): void {
+  const relanguaged = (answers: Partial<WizardAnswers>): Partial<WizardAnswers> =>
+    answers.startingUnits === undefined
+      ? answers
+      : { ...answers, startingUnits: relanguagedUnits(answers.startingUnits, from, to) };
+  for (const [pane, answers] of lastGood) lastGood.set(pane, relanguaged(answers));
+  setWizard((wizard) => ({
+    fields: { ...wizard.fields, units: relanguagedUnits(wizard.fields.units, from, to) },
+    answers: relanguaged(wizard.answers),
+  }));
 }
 
 /** Tells the wizard's upload panel how to name the images: after the scenario. */

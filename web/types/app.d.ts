@@ -13,6 +13,8 @@ interface ScenarioEntry {
   category: string;
   /** The scenario's own heading, or its path when it declares none. */
   title: string;
+  /** The language its text is in. */
+  language: import("../shared/languages.ts").Language;
   isTemplate: boolean;
 }
 

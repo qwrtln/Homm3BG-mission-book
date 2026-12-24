@@ -42,6 +42,37 @@ and the styling is Tailwind; see `web/app/CLAUDE.md`. All source is TypeScript.
 - `web/app/main.tsx` calls `ensureEngine()` on page load. No test loads the
   compiler: the stub stands in for the worker.
 
+## Scenario languages
+
+A scenario can be in any language of `shared/languages.ts`. The interface stays
+English.
+
+- The source names its language: `#set text(lang: "pl")` under the import, none
+  for English. Read it with `scenarioLanguage()`. Nothing else stores it.
+- The path of a new scenario has no language in it. The book reads a Polish
+  scenario from `<dir>/translated/pl/`, so `planBuild()` gives that path as
+  `source`, and the build maps the editor's text there.
+- `store.scenarioLanguage` is the welcome screen's choice. It picks the list,
+  the blank templates and the wizard's wording, and not the open scenario's
+  language.
+- The picker offers complete translations only. `translations-index.ts` finds
+  them in the `.po` files and builds them in as `virtual:translations`.
+- The translated copies are generated and gitignored. The deploy and
+  `web/serve.sh` run `tools/translate.sh`; CI does not, so a tier 2 test
+  answers their requests itself.
+- `shared/scenario-text/<lang>.ts` holds what the wizard writes, and
+  `templates/<lang>/wizard.typ` what it fills. A tier 1 test keeps them in step.
+- Only an English scenario can become a pull request: `submitBlockers()` answers
+  "language" for any other, and the dialog behind Open PR stops there. Saving and
+  downloading stay open to every language.
+- The phrasebook shows the wording of the open scenario's language only. English
+  is built in; another language is read from the complete translations when the
+  dialog first opens (`modules/phrasebook.ts`). The English source beside each
+  copy tells its sections apart, so no list of translated headings is needed.
+  `shared/phrase-place.ts` picks the place of an inserted phrase: its own section,
+  at the cursor when the cursor is there.
+- The contradiction warnings and the capital-letter check know English only.
+
 ## Tests
 
 Two tiers. Read `web/tests/README.md` before writing a test — it holds the
@@ -134,12 +165,13 @@ then tests `web/dist/`.
 - Add a browser library with `npm install`, import it, and let the bundler
   place it. Lazy `import()` keeps a rarely used one (pdf.js, client-zip) out of
   the first load. Do not vendor it by hand.
-- `web/vite.config.ts` has six plugins, `react` and `tailwindcss` plus four of
+- `web/vite.config.ts` has seven plugins, `react` and `tailwindcss` plus five of
   its own: `out-of-bundle-assets` (dev only, serves `../repo/` from disk),
   `glyphs` (builds `virtual:glyphs`, the glyph names and use counts, from
   `glyph-usage.ts`), `phrasebook` (builds `virtual:phrasebook`, the rule wording
   of the Mission Book's scenarios, from `phrasebook-index.ts`; the dialog loads it
-  lazily) and `license-notices`. The last lists every npm
+  lazily), `translations` (builds `virtual:translations`, see "Scenario languages")
+  and `license-notices`. The last lists every npm
   package in the bundle: the name, version and license go into the bundle
   through `virtual:bundled-packages` (typed in `types/bundled-packages.d.ts`),
   so the About dialog shows the list at once; the license texts go to
@@ -217,7 +249,7 @@ mounts and held in a ref.
 
 - The rest of the app reaches it only through `modules/editor-api.ts`:
   `getEditor()` / `requireEditor()` return an `EditorApi` (`getText`,
-  `setText`, `focus`, `revealLine`, `replaceRange`, `insertAtCursor`, `markError`
+  `setText`, `focus`, `revealLine`, `replaceRange`, `insertBlock`, `undo`, `markError`
   and the cursor and line reads). Never
   import `@codemirror/*` outside `components/editor/` and `modules/shortcuts.ts`.
 - Tier 2 reads it through `window.__editor` (an `EditorProbe`: the same API plus

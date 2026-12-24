@@ -31,6 +31,12 @@ test("a saved scenario built from its saved copy has no blockers", () => {
   assert.deepEqual(submitBlockers({ dirty: false, building: false, clean: saved, built: { ...saved } }), []);
 });
 
+test("a language other than English blocks, and is the only thing named", () => {
+  const state = { dirty: true, building: true, clean: saved, built: null };
+  assert.deepEqual(submitBlockers({ ...state, language: "pl" }), ["language"]);
+  assert.deepEqual(submitBlockers({ dirty: false, building: false, clean: saved, built: saved, language: "en" }), []);
+});
+
 test("unsaved changes block", () => {
   assert.deepEqual(submitBlockers({ dirty: true, building: false, clean: saved, built: { ...saved } }), ["unsaved"]);
 });

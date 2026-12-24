@@ -1,7 +1,9 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { parseTranslatedPath } from "../../../shared/languages.ts";
 import { DRAFT_CATEGORIES } from "../../../shared/scenario-name.ts";
 import { groupedResults as groupedResultsFor, type ResultGroup } from "../../../shared/search.ts";
 import { CATEGORY_LABELS, CATEGORY_ORDER } from "../../modules/config.ts";
+import { translationError } from "../../modules/entries.ts";
 import { pickBlank, selectPending } from "../../modules/picker.ts";
 import { type AppState, useAppStore } from "../../store.ts";
 import { TextInput } from "../ui/TextInput.tsx";
@@ -34,6 +36,8 @@ export function SearchCombobox() {
   const pickerMode = useAppStore((s) => s.pickerMode);
   const entries = useAppStore((s) => s.entries);
   const entriesError = useAppStore((s) => s.entriesError);
+  const language = useAppStore((s) => s.scenarioLanguage);
+  const loading = useAppStore((s) => s.loadingLanguages.includes(s.scenarioLanguage));
   const [query, setQuery] = useState(pendingTitle);
   const [listOpen, setListOpen] = useState(false);
   const [activeItem, setActiveItem] = useState(-1);
@@ -78,9 +82,17 @@ export function SearchCombobox() {
     row?.scrollIntoView({ block: "nearest" });
   }, [activeItem]);
 
-  const groups = entriesError ? [] : groupedResults(entries, query);
-  const flatItems = flatten(groups);
   const blanksAllowed = pickerMode === "new";
+  // A new scenario copies one in its own language; an edit changes a source, never a translated copy.
+  const listed = entries.filter((entry) =>
+    blanksAllowed ? entry.language === language : parseTranslatedPath(entry.path).language === "en",
+  );
+  const groups = entriesError ? [] : groupedResults(listed, query);
+  const flatItems = flatten(groups);
+  const failure = blanksAllowed ? translationError(language) : null;
+  let emptyText = "No scenario matches.";
+  if (blanksAllowed && loading) emptyText = "Loading scenarios…";
+  else if (failure) emptyText = `Could not read the scenario list: ${failure}`;
 
   function pick(path: string, title: string): void {
     selectPending(path, title);
@@ -129,7 +141,7 @@ export function SearchCombobox() {
           <div className="combobox-empty text-small">Could not read the scenario list: {entriesError}</div>
         ) : groups.length === 0 ? (
           <>
-            <div className="combobox-empty text-small">No scenario matches.</div>
+            <div className="combobox-empty text-small">{emptyText}</div>
             {blanksAllowed && (
               <div className="combobox-blanks">
                 {DRAFT_CATEGORIES.map((category) => (

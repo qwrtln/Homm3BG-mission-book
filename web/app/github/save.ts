@@ -18,7 +18,7 @@ import { requireEditor } from "../modules/editor-api.ts";
 import { githubSaveState } from "../modules/github-save-state.ts";
 import { clearUploads, setBaseSha } from "../modules/local-store.ts";
 import { setStatus } from "../modules/status.ts";
-import { askToSubmit, currentSubmitBlockers } from "../modules/submit.ts";
+import { askToSubmit, currentSubmitBlockers, isForeign } from "../modules/submit.ts";
 import { store } from "../store.ts";
 import { getGithubContext, githubFailure, setGithubContext } from "./context.ts";
 
@@ -148,8 +148,9 @@ export async function openPullRequest(): Promise<void> {
   const mode = githubSaveState.edit ? "edit" : "new";
   const { checklist, gates } = submitRequirements({ mode, latex: isLatexDraft(store.getState().chosenPath) });
   let body = pullRequestBody([]);
-  // A new scenario always gets the dialog, for the checklist.
-  if (gates && (checklist || currentSubmitBlockers().length > 0)) {
+  // A new scenario always gets the dialog, for the checklist. One that is not in English
+  // gets it whatever the mode, and the dialog lets it no further.
+  if (isForeign() || (gates && (checklist || currentSubmitBlockers().length > 0))) {
     const items = await askToSubmit({ checklist });
     if (items === null) return;
     body = pullRequestBody(items);

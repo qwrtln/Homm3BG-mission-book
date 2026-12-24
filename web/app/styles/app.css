@@ -305,6 +305,13 @@
 
   /* The start choice: equal cards, copy, the wizard and, for members, edit. */
   .start-choice { margin-bottom: 1.75rem; }
+  .language-choice { margin-bottom: 1.75rem; }
+  .language-choice .hint { margin: 0.5rem 0 0; }
+  /* Six languages do not fit a phone in one row: they wrap into two. */
+  .language-choice [role="radiogroup"] { flex-wrap: wrap; row-gap: 0.25rem; }
+  @media (max-width: 480px) {
+    .language-choice [role="radiogroup"] label { flex: 1 0 33%; text-align: center; }
+  }
 
   /* While the wizard shows, the copy-or-blank steps make way for it. The resume list stays. */
   .wizard[hidden], .wizard-pane[hidden] { display: none; }

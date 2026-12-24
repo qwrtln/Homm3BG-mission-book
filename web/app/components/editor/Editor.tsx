@@ -1,5 +1,5 @@
 import { closeBrackets } from "@codemirror/autocomplete";
-import { history, historyKeymap, standardKeymap, undo } from "@codemirror/commands";
+import { history, historyKeymap, isolateHistory, standardKeymap, undo } from "@codemirror/commands";
 import { bracketMatching, indentUnit, StreamLanguage } from "@codemirror/language";
 import { stex } from "@codemirror/legacy-modes/mode/stex";
 import { highlightSelectionMatches, search } from "@codemirror/search";
@@ -129,12 +129,14 @@ function probeOf(view: EditorView): EditorProbe {
       });
     },
     replaceRange: (from, to, insert) => view.dispatch({ changes: { from, to, insert }, userEvent: "input.replace" }),
-    insertAtCursor(text) {
-      const { from, to } = view.state.selection.main;
+    insertBlock(from, to, text) {
+      // The cursor goes to the end of the text itself, before any line break that closes it.
+      const anchor = from + text.trimEnd().length;
       view.dispatch({
         changes: { from, to, insert: text },
-        selection: { anchor: from + text.length },
-        scrollIntoView: true,
+        selection: { anchor },
+        effects: EditorView.scrollIntoView(anchor, { y: "center" }),
+        annotations: isolateHistory.of("full"),
         userEvent: "input",
       });
       view.focus();
