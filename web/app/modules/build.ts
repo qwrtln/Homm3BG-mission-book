@@ -11,6 +11,7 @@ import { downloadPhase } from "../../shared/download-progress.ts";
 import { errorMessage, errorTrace } from "../../shared/errors.ts";
 import { pageArchiveName, pageImageName } from "../../shared/page-images.ts";
 import type { TextRun } from "../../shared/page-match.ts";
+import { projectArchiveName, projectEntries } from "../../shared/project-file.ts";
 import { uploadsSignature } from "../../shared/unsaved.ts";
 import { warmPdfJs } from "../pdf/pdfjs.ts";
 import {
@@ -28,9 +29,8 @@ import { requireEditor } from "./editor-api.ts";
 import { type CompileJob, compile, engineReady, ensureEngine, restartEngine } from "./engine.ts";
 import { setBuilding, setBuildPhase, setStatus } from "./status.ts";
 
-// client-zip is imported lazily, when the first PNG export with more than one
-// page runs, so a session that exports no PNG, or exports only one page,
-// never fetches its chunk.
+// client-zip is imported lazily, by the first project download or PNG export of
+// more than one page, so a session with neither never fetches its chunk.
 type ClientZipModule = typeof import("client-zip");
 
 let clientZipReady: Promise<ClientZipModule> | null = null;
@@ -336,12 +336,9 @@ async function exportPng(blob: Blob, stem: string): Promise<void> {
       name = pageImageName(stem, 1);
       saveBlob(new Blob([pages[0] as Uint8Array<ArrayBuffer>], { type: "image/png" }), name);
     } else {
-      const { downloadZip } = await loadClientZip();
       const files = pages.map((bytes, index) => ({ name: pageImageName(stem, index + 1), input: bytes }));
-      const zipBlob = await downloadZip(files).blob();
       name = pageArchiveName(stem);
-      const typed = zipBlob.type === "application/zip" ? zipBlob : new Blob([zipBlob], { type: "application/zip" });
-      saveBlob(typed, name);
+      await saveZip(files, name);
     }
     setStatus(`Saved ${name}.`, { tone: "ok" });
   } catch (error) {
@@ -351,6 +348,14 @@ async function exportPng(blob: Blob, stem: string): Promise<void> {
     exporting = false;
     store.setState({ downloadDisabled: !store.getState().lastPdf });
   }
+}
+
+/** Saves entries as one zip file. */
+async function saveZip(files: { name: string; input: Uint8Array }[], name: string): Promise<void> {
+  const { downloadZip } = await loadClientZip();
+  const zipBlob = await downloadZip(files).blob();
+  const typed = zipBlob.type === "application/zip" ? zipBlob : new Blob([zipBlob], { type: "application/zip" });
+  saveBlob(typed, name);
 }
 
 /** The Build button's action: Stop while a build runs, Build PDF otherwise. */
@@ -365,6 +370,26 @@ export function downloadSource(): void {
   if (!chosenPath) return;
   const text = requireEditor().getText();
   saveBlob(new Blob([text], { type: "text/plain" }), chosenPath.split("/").pop() as string);
+}
+
+/** Download > Project (.zip): saves the editor's text and the uploads. Needs no PDF. */
+export async function downloadProject(): Promise<void> {
+  const { chosenPath, categoryHold, uploadedFiles } = store.getState();
+  // While held, the editor still has the previous scenario's text.
+  if (!chosenPath || categoryHold) return;
+  const name = projectArchiveName(basenameNoExt(chosenPath));
+  try {
+    // Read before the first await: a later edit or switch must not reach this file.
+    const entries = projectEntries(chosenPath, requireEditor().getText(), uploadedFiles);
+    await saveZip(
+      entries.map(({ path, bytes }) => ({ name: path, input: bytes })),
+      name,
+    );
+    setStatus(`Saved ${name}.`, { tone: "ok" });
+  } catch (error) {
+    console.error("The project download failed:", error);
+    setStatus(`The project download failed: ${errorMessage(error)}`, { tone: "bad" });
+  }
 }
 
 /** Download > PDF: saves the shown PDF. */

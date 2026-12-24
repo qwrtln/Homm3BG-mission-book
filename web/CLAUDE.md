@@ -290,8 +290,18 @@ frame and `components/MapEditorDialog.tsx` draws it. The other end is
   send `Access-Control-Allow-Origin: *`, and a message is trusted by its
   `event.source`, not its `event.origin`.
 
-## Zip writer — client-zip
+## Zip files — client-zip and `shared/zip-read.ts`
 
-`client-zip` (npm). Only the PNG export loads it, by lazy `import("client-zip")`
-in `app/modules/build.ts`, so a session that never exports PNGs never fetches
-the chunk.
+`client-zip` (npm) writes zips. Only the PNG export and the project download
+load it, by lazy `import("client-zip")` in `app/modules/build.ts`, so a session
+with neither never fetches the chunk. It cannot read: `shared/zip-read.ts` does,
+on the browser's own `DecompressionStream`.
+
+Download > Project (.zip) and "Open a project file" on the welcome screen carry
+a scenario between browsers with no sign-in. `shared/project-file.ts` holds the
+format: the source and its uploads at their repository paths.
+
+- An opened zip is untrusted, and its files can end up in a pull request. Every
+  check on it stays in those two modules.
+- The project row needs no PDF. Never disable `#download` while a build fails:
+  that is when a contributor wants the source out.

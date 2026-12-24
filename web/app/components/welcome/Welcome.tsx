@@ -1,13 +1,16 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { openCreate } from "../../modules/picker.ts";
+import { openDroppedProject } from "../../modules/project-file.ts";
 import { useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
 import { Disclosure } from "../ui/Disclosure.tsx";
 import { Link } from "../ui/Link.tsx";
+import { useFileDrops } from "../uploads/useFileDrops.ts";
 import { StartChoice } from "../wizard/StartChoice.tsx";
 import { headOffset, STACKED, Wizard } from "../wizard/Wizard.tsx";
 import { EditBranchPrompt } from "./EditBranchPrompt.tsx";
+import { OpenProject } from "./OpenProject.tsx";
 import { PickerMain } from "./PickerMain.tsx";
 import { ResumeDrafts } from "./ResumeDrafts.tsx";
 
@@ -100,10 +103,26 @@ export function Welcome() {
       scroller.removeEventListener("touchstart", release);
     };
   }, [wizardOpen]);
-  const className = ["welcome", leaving && "leaving", wizardOpen && "wizard-open"].filter(Boolean).join(" ");
+  const drops = useFileDrops(openDroppedProject);
+  const className = [
+    "welcome",
+    leaving && "leaving",
+    wizardOpen && "wizard-open",
+    // Inward, as the screen's own edges would cut an outline drawn around it.
+    !wizardOpen && drops.over && "drop-target -outline-offset-8",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <section ref={screen} className={className} id="welcome" hidden={workspaceShown}>
+    <section
+      ref={screen}
+      className={className}
+      id="welcome"
+      hidden={workspaceShown}
+      // The wizard's panes take image drops of their own.
+      {...(wizardOpen ? {} : drops.handlers)}
+    >
       <div className="welcome-inner">
         <Disclosure
           className="welcome-intro"
@@ -170,6 +189,7 @@ export function Welcome() {
           </div>
         </div>
         <EditBranchPrompt />
+        <OpenProject />
         <p className="sr-only" id="opening-status" aria-live="polite">
           {opening}
         </p>

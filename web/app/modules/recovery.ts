@@ -99,6 +99,49 @@ export async function offerDraftOverCopy(
 }
 
 /**
+ * Asks before a project file replaces the local draft at its path. A draft
+ * with no staged files loses none, so only its text counts then.
+ *
+ * @param path the project's repository path, the local copy's key
+ * @param name the project's scenario name, shown in the dialog message
+ * @param source the project's text
+ * @param uploads the project's files
+ * @returns false when the contributor keeps the draft
+ */
+export async function confirmReplaceDraft(
+  path: string,
+  name: string,
+  source: string,
+  uploads: StagedAsset[],
+): Promise<boolean> {
+  const record = await loadRecord(path);
+  const text = record.text ?? loadDraft(path);
+  const staged = record.uploads ?? [];
+  const sameText = text === null || text === source;
+  if (sameText && (staged.length === 0 || sameFiles(staged, uploads))) return true;
+  return confirmAction({
+    title: "Replace your draft?",
+    message: `This browser already holds a draft named "${name}" in this game mode. Replace it with the one from the project file?`,
+    warning: "Replacing loses the draft's edits.",
+    okLabel: "Replace",
+    cancelLabel: "Cancel",
+    danger: true,
+  });
+}
+
+/** By bytes, not by assetsSignature: a redrawn map can keep its length. */
+function sameFiles(a: StagedAsset[], b: StagedAsset[]): boolean {
+  const bytes = new Map(b.map((file) => [file.path, file.bytes]));
+  return (
+    a.length === b.length &&
+    a.every((file) => {
+      const other = bytes.get(file.path);
+      return other?.length === file.bytes.length && file.bytes.every((byte, i) => byte === other[i]);
+    })
+  );
+}
+
+/**
  * The local copy under `path`, when it differs from what is about to open.
  *
  * The local text prefers the IndexedDB copy, falling back to the

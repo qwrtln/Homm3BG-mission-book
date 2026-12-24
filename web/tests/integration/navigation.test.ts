@@ -333,7 +333,7 @@ test("the open resume row returns to the scenario just left, with its built PDF"
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#scenario-title")).toHaveText("Nav Probe");
   await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(3);
-  await expect(page.locator("#download")).toBeEnabled();
+  await expect(page.locator("#download-pdf")).toBeEnabled();
   await expect(page.locator("#build")).toBeEnabled();
   expect(new URL(page.url()).hash).toBe("#/drafts/clash/nav_probe");
   const value = await editorText(page);
@@ -423,7 +423,7 @@ test.describe("resuming the branch just left", () => {
 
     await expect(page.locator("#workspace")).toBeVisible();
     await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(3);
-    await expect(page.locator("#download")).toBeEnabled();
+    await expect(page.locator("#download-pdf")).toBeEnabled();
     expect(fetched, "the branch was fetched again instead of returning to the open copy").toEqual([]);
   });
 });
