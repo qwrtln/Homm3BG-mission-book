@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AboutDialog } from "./components/AboutDialog.tsx";
 import { ConfirmDialog } from "./components/ConfirmDialog.tsx";
 import { FeedbackDialog } from "./components/FeedbackDialog.tsx";
@@ -13,12 +13,23 @@ import { RouteLoading } from "./components/welcome/RouteLoading.tsx";
 import { Welcome } from "./components/welcome/Welcome.tsx";
 import { SubmitDialog } from "./components/workspace/SubmitDialog.tsx";
 import { Workspace } from "./components/workspace/Workspace.tsx";
-import { useAppStore } from "./store.ts";
+import { previewShown, useAppStore } from "./store.ts";
 
-/** The workspace's slot: hidden behind the welcome screen, and it replays its entrance animation each time it shows. */
+/**
+ * The workspace's slot: hidden behind the welcome screen unless the wizard's
+ * preview shows its PDF pane there. It replays its entrance animation each time
+ * it shows as the workspace.
+ */
 function WorkspaceSlot() {
   const shown = useAppStore((s) => s.workspaceShown);
+  const preview = useAppStore(previewShown);
   const entrance = useAppStore((s) => s.workspaceEntrance);
+  const hidden = !shown && !preview;
+  // A closing preview must keep its layout while it slides out, and only a
+  // preview slides: leaving the workspace for the welcome screen does not.
+  const [previewWasLast, setPreviewWasLast] = useState(false);
+  if (!hidden && previewWasLast !== preview) setPreviewWasLast(preview);
+  const className = preview ? "previewing" : hidden && previewWasLast ? "preview-out" : undefined;
   const slot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -30,7 +41,7 @@ function WorkspaceSlot() {
   }, [entrance]);
 
   return (
-    <div id="workspace" ref={slot} hidden={!shown}>
+    <div id="workspace" ref={slot} className={className} hidden={hidden}>
       <Workspace />
     </div>
   );

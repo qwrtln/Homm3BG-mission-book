@@ -69,7 +69,11 @@ test("the wizard's new scenario builds once, with no press", async ({ app }) => 
 
   await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
   await expect(page.locator("#pdf-body canvas.pdf-page")).toHaveCount(3);
-  expect(await requests(page, "Worker.compile")).toHaveLength(1);
+  // The wizard's preview builds too, under a path of its own.
+  const own = (await requests(page, "Worker.compile")).filter(
+    ({ inputs }) => inputs.scenario === "draft-scenarios/clash/wizard_probe",
+  );
+  expect(own).toHaveLength(1);
   expect(errors).toEqual([]);
 });
 

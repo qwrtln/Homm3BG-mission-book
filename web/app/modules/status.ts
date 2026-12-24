@@ -1,4 +1,4 @@
-import { type StatusState, type StoreState, store } from "../store.ts";
+import { previewShown, type StatusState, type StoreState, store } from "../store.ts";
 import { buildButtonWidth } from "./build-button.ts";
 import { buildKeyLabel } from "./dom.ts";
 
@@ -57,7 +57,7 @@ export function staleMessage(): string {
  * status spins); a status written after the edit wins until the next one.
  */
 export function showsStale(state: StoreState): boolean {
-  if (!state.lastPdf || state.pdfSource === null) return false;
+  if (!state.lastPdf || state.pdfSource === null || previewShown(state)) return false;
   if (state.status.spinning || state.statusEditCount >= state.editCount) return false;
   return state.editorText !== state.pdfSource;
 }

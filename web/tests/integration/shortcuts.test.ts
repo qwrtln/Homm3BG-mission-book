@@ -6,7 +6,7 @@
 
 import type { Page } from "@playwright/test";
 import { editorBox } from "../helpers/editor.ts";
-import { BUILT_STATUS, chooseFromMenu, EMPTY_PDF_TEXT, engineCalls, expect, OPEN_ROW, test } from "./fixtures.ts";
+import { BUILT_STATUS, chooseFromMenu, engineCalls, expect, OPEN_ROW, test } from "./fixtures.ts";
 import { forgetEngineCalls, holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
 const SCENARIO_NAME = "shortcut probe";
@@ -65,45 +65,39 @@ async function compileCalls(page: Page): Promise<unknown[]> {
 }
 
 test.describe("Ctrl/Cmd+Enter and Ctrl/Cmd+S build from the workspace", () => {
-  test("Ctrl+Enter with focus in the editor starts exactly one compile", async ({ app }) => {
+  test("Ctrl+Enter from anywhere, and Ctrl+S, each start exactly one compile", async ({ app }) => {
     const { page } = app;
+    const build = page.locator("#build");
+    await expect(build).toHaveAttribute("title", "Build PDF (Ctrl+Enter)");
     await openWorkspace(page);
-    await editorBox(page).click();
+    await expect(build).toHaveAttribute("title", "Build PDF (Ctrl+Enter)");
 
-    await page.keyboard.press("Control+Enter");
-    await expect(page.locator("#status-text")).toHaveText(/^Built /);
-    expect(await compileCalls(page)).toHaveLength(1);
-  });
+    const buildsOnce = async (key: string) => {
+      await forgetEngineCalls(page);
+      await page.keyboard.press(key);
+      await expect.poll(async () => (await compileCalls(page)).length).toBe(1);
+      await expect(build).toHaveText("Build PDF");
+      await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
+      expect(await compileCalls(page)).toHaveLength(1);
+    };
 
-  test("Ctrl+Enter with focus on the PDF pane starts exactly one compile", async ({ app }) => {
-    const { page } = app;
-    await openWorkspace(page);
-    await page.locator("#pdf-body").click();
-
-    await page.keyboard.press("Control+Enter");
-    await expect(page.locator("#status-text")).toHaveText(/^Built /);
-    expect(await compileCalls(page)).toHaveLength(1);
-  });
-
-  test("Ctrl+Enter with focus on the page body starts exactly one compile", async ({ app }) => {
-    const { page } = app;
-    await openWorkspace(page);
-    await page.evaluate(() => document.body.focus());
-
-    await page.keyboard.press("Control+Enter");
-    await expect(page.locator("#status-text")).toHaveText(/^Built /);
-    expect(await compileCalls(page)).toHaveLength(1);
-  });
-
-  test("Ctrl+S starts one compile and is default-prevented", async ({ app }) => {
-    const { page } = app;
-    await openWorkspace(page);
-    await watchDefaultPrevented(page);
-
-    await page.keyboard.press("Control+S");
-    await expect(page.locator("#status-text")).toHaveText(/^Built /);
-    expect(await compileCalls(page)).toHaveLength(1);
-    expect(await lastDefaultPrevented(page)).toBe(true);
+    await test.step("focus in the editor", async () => {
+      await editorBox(page).click();
+      await buildsOnce("Control+Enter");
+    });
+    await test.step("focus on the PDF pane", async () => {
+      await page.locator("#pdf-body").click();
+      await buildsOnce("Control+Enter");
+    });
+    await test.step("focus on the page body", async () => {
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await buildsOnce("Control+Enter");
+    });
+    await test.step("Ctrl+S, which is default-prevented", async () => {
+      await watchDefaultPrevented(page);
+      await buildsOnce("Control+S");
+      expect(await lastDefaultPrevented(page)).toBe(true);
+    });
   });
 
   test("a build key during a held build starts no second compile and does not stop it", async ({ app }) => {
@@ -114,6 +108,7 @@ test.describe("Ctrl/Cmd+Enter and Ctrl/Cmd+S build from the workspace", () => {
     await page.keyboard.press("Control+Enter");
     await expect.poll(async () => (await compileCalls(page)).length).toBe(1);
     await expect(page.locator("#build")).toHaveText("Stop");
+    await expect(page.locator("#build")).toHaveAttribute("title", "Stop the build");
 
     await page.keyboard.press("Control+Enter");
     await page.keyboard.press("Control+S");
@@ -168,56 +163,15 @@ test.describe("Ctrl/Cmd+Enter and Ctrl/Cmd+S build from the workspace", () => {
   });
 });
 
-test.describe("the build key is named where a contributor looks for it", () => {
-  test("the Build button's idle title names the key", async ({ app }) => {
-    const { page } = app;
-    await expect(page.locator("#build")).toHaveAttribute("title", "Build PDF (Ctrl+Enter)");
-
-    await openWorkspace(page);
-    await expect(page.locator("#build")).toHaveAttribute("title", "Build PDF (Ctrl+Enter)");
+test("on macOS the empty PDF text names the Cmd key", async ({ app }) => {
+  const { page } = app;
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "userAgentData", { get: () => undefined });
+    Object.defineProperty(Navigator.prototype, "platform", { get: () => "MacIntel" });
   });
-
-  test("the Stop title replaces the build key while a build runs", async ({ app }) => {
-    const { page } = app;
-    await openWorkspace(page);
-    await holdCompiles(page);
-
-    await page.locator("#build").click();
-    await expect.poll(async () => (await compileCalls(page)).length).toBe(1);
-    await expect(page.locator("#build")).toHaveAttribute("title", "Stop the build");
-  });
-
-  test("the empty PDF text names the build key", async ({ app }) => {
-    const { page } = app;
-    const release = await holdCompiles(page);
-    await startBlank(page);
-    await stopOpeningBuild(page, release);
-    await expect(page.locator("#pdf-empty")).toHaveText(EMPTY_PDF_TEXT);
-  });
-
-  test("on macOS the empty PDF text names the Cmd key", async ({ app }) => {
-    const { page } = app;
-    await page.addInitScript(() => {
-      Object.defineProperty(Navigator.prototype, "userAgentData", { get: () => undefined });
-      Object.defineProperty(Navigator.prototype, "platform", { get: () => "MacIntel" });
-    });
-    await page.reload();
-    const release = await holdCompiles(page);
-    await startBlank(page);
-    await stopOpeningBuild(page, release);
-    await expect(page.locator("#pdf-empty")).toHaveText("No PDF yet. Press Build PDF or ⌘↩.");
-  });
-
-  test("the stale PDF status names the build key", async ({ app }) => {
-    const { page } = app;
-    await openWorkspace(page);
-    await page.locator("#build").click();
-    await expect(page.locator("#status-text")).toHaveText(/^Built /);
-
-    await editorBox(page).click();
-    await page.keyboard.type("x");
-    await expect(page.locator("#status-text")).toHaveText(
-      "Source changed since last build. Press Ctrl+Enter to rebuild.",
-    );
-  });
+  await page.reload();
+  const release = await holdCompiles(page);
+  await startBlank(page);
+  await stopOpeningBuild(page, release);
+  await expect(page.locator("#pdf-empty")).toHaveText("No PDF yet. Press Build PDF or ⌘↩.");
 });

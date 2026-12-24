@@ -31,7 +31,7 @@ import { setStatus } from "../modules/status.ts";
 import { resetUploads, restoreUploads } from "../modules/uploads.ts";
 import { buildOpened, isParked, openForEdit, returnToParked, showWorkspace } from "../modules/workspace.ts";
 import { clearPdf } from "../pdf/view.ts";
-import { setResume, store } from "../store.ts";
+import { previewShown, setResume, store } from "../store.ts";
 import {
   dropRevokedToken,
   getGithubContext,
@@ -151,8 +151,9 @@ export async function deleteResumeEntry(entry: WelcomeEntry): Promise<void> {
     // The scenario may be open behind the welcome screen: drop it too, or its
     // next autosave would write the deleted text back.
     if (isParkedPath(entry.path)) {
-      dropBuild();
-      store.setState({ parked: false, chosenPath: null });
+      // While the wizard's preview shows, the running build is the preview's.
+      if (!previewShown(store.getState())) dropBuild();
+      store.setState({ parked: false, chosenPath: null, previewTookPane: false });
     }
     deleteDraft(entry.path);
     await deleteRecord(entry.path);

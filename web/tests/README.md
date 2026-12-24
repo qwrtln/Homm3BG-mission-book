@@ -70,6 +70,22 @@ never gated behind tier 2.
   `typst-worker-stub.js` is the compiler stand-in the page loads, so it stays
   plain JavaScript.
 
+### Keep it fast
+
+Loading the app and opening the workspace takes most of a short test's time, and
+the suite is bound by the CPU, so a page load saved is time saved.
+
+- Assertions on one state of the app share one test, each in a `test.step()`
+  with a name, so a failure still says what broke. Start a new test when it needs
+  other stored data, other GitHub routes or a state that is hard to undo.
+- `enterWorkspace()` ends with a built PDF. Do not build again to get one.
+- Check a fact once. Before a new test, look for one that already ends there.
+- Never sit through a delay of the app: `page.clock` skips it.
+- Tests run with reduced motion, which skips the fade into the workspace. A test
+  about motion sets `test.use({ contextOptions: { reducedMotion: "no-preference" } })`.
+- No trace is recorded locally: pass `--trace on` to get one. On CI a failed
+  test runs once more with a trace, and passing then still fails the run.
+
 ### The compiler is stubbed, never loaded
 
 No test compiles a real PDF or loads the compiler's WASM. `installEngineStub`

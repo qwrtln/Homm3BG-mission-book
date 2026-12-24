@@ -213,32 +213,37 @@ test("Open editor needs both a pick and a valid name, and says which is missing"
   expect(errors, "the page reported errors while picking and naming").toEqual([]);
 });
 
-test("Open editor leaves the welcome screen and loads the picked scenario's source", async ({ app }) => {
-  const { page, errors } = app;
+// With motion: every other test skips the welcome screen's fade.
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  const results = await openScenarioList(page);
-  const first = results.first();
-  const firstPath = await first.getAttribute("data-path");
-  expect(firstPath).toMatch(/\.typ$/);
-  await first.click();
+  test("Open editor leaves the welcome screen and loads the picked scenario's source", async ({ app }) => {
+    const { page, errors } = app;
 
-  await page.locator("#scenario-name").fill("welcome picker test");
-  await page.locator("#go").click();
+    const results = await openScenarioList(page);
+    const first = results.first();
+    const firstPath = await first.getAttribute("data-path");
+    expect(firstPath).toMatch(/\.typ$/);
+    await first.click();
 
-  await expect(page.locator("#workspace")).toBeVisible();
-  await expect(page.locator("#welcome")).toBeHidden();
-  await expect(page.locator("#header-actions")).toBeVisible();
-  // The source is the picked entry's own file, fetched here the same way the
-  // app fetches it rather than pinned to any one scenario.
-  // Only its title slot changes: the typed name replaces the entry's own.
-  const expected = withScenarioTitle(await repoFile(page, firstPath as string), "welcome picker test");
-  await expect
-    .poll(() => editorText(page), { message: "the picked scenario's source never reached the editor" })
-    .toBe(expected);
-  // Nothing was autosaved for this identity, so the draft note stays hidden.
-  await expect(page.locator("#draft-note")).toBeHidden();
+    await page.locator("#scenario-name").fill("welcome picker test");
+    await page.locator("#go").click();
 
-  expect(errors, "the page reported errors while opening a scenario").toEqual([]);
+    await expect(page.locator("#workspace")).toBeVisible();
+    await expect(page.locator("#welcome")).toBeHidden();
+    await expect(page.locator("#header-actions")).toBeVisible();
+    // The source is the picked entry's own file, fetched here the same way the
+    // app fetches it rather than pinned to any one scenario.
+    // Only its title slot changes: the typed name replaces the entry's own.
+    const expected = withScenarioTitle(await repoFile(page, firstPath as string), "welcome picker test");
+    await expect
+      .poll(() => editorText(page), { message: "the picked scenario's source never reached the editor" })
+      .toBe(expected);
+    // Nothing was autosaved for this identity, so the draft note stays hidden.
+    await expect(page.locator("#draft-note")).toBeHidden();
+
+    expect(errors, "the page reported errors while opening a scenario").toEqual([]);
+  });
 });
 
 test("the blank-scenario links pick a template, and Open editor loads that template's source", async ({ app }) => {

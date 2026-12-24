@@ -222,54 +222,53 @@ test.describe("deleting a work in progress", () => {
     ]),
   });
 
-  test("each row has a bin button", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
-    await expect(page.locator("#resume-list .resume-delete")).toHaveCount(1);
-    await expect(page.locator("#resume-list .resume-delete")).toHaveAccessibleName(/Delete/);
-  });
-
-  test("cancelling the confirmation deletes nothing", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
-    const requests = recordGithubRequests(page);
-
-    await page.locator("#resume-list .resume-delete").click();
-    const dialog = page.locator("#confirm-dialog");
-    await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText("Half Written");
-    await expect(dialog).toContainText("This cannot be undone.");
-    await page.locator("#confirm-cancel").click();
-
-    await expect(dialog).toBeHidden();
-    expect(requests.filter((r) => r.method === "DELETE")).toHaveLength(0);
-    await expect(page.locator("#resume-list .combobox-item")).toHaveCount(1);
-  });
-
-  test("Escape also cancels", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
-    const requests = recordGithubRequests(page);
-
-    await page.locator("#resume-list .resume-delete").click();
-    await expect(page.locator("#confirm-dialog")).toBeVisible();
-    await page.keyboard.press("Escape");
-
-    await expect(page.locator("#confirm-dialog")).toBeHidden();
-    expect(requests.filter((r) => r.method === "DELETE")).toHaveLength(0);
-  });
-
-  test("confirming deletes the branch and removes the row", async ({ app }) => {
+  test("the bin button asks first: Cancel and Escape keep the branch, OK deletes it and removes the row", async ({
+    app,
+  }) => {
     const { page, errors } = app;
     await signInAs(page);
-    const requests = recordGithubRequests(page);
+    await test.step("each row has a bin button", async () => {
+      await expect(page.locator("#resume-list .resume-delete")).toHaveCount(1);
+      await expect(page.locator("#resume-list .resume-delete")).toHaveAccessibleName(/Delete/);
+    });
 
-    await page.locator("#resume-list .resume-delete").click();
-    await page.locator("#confirm-ok").click();
+    await test.step("cancelling the confirmation deletes nothing", async () => {
+      const requests = recordGithubRequests(page);
 
-    await expect(page.locator("#resume-drafts")).toBeHidden();
-    expect(requests.filter((r) => r.method === "DELETE").map((r) => r.url)).toEqual([REF]);
-    expect(errors, "the page reported errors while deleting").toEqual([]);
+      await page.locator("#resume-list .resume-delete").click();
+      const dialog = page.locator("#confirm-dialog");
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toContainText("Half Written");
+      await expect(dialog).toContainText("This cannot be undone.");
+      await page.locator("#confirm-cancel").click();
+
+      await expect(dialog).toBeHidden();
+      expect(requests.filter((r) => r.method === "DELETE")).toHaveLength(0);
+      await expect(page.locator("#resume-list .combobox-item")).toHaveCount(1);
+    });
+
+    await test.step("Escape also cancels", async () => {
+      const requests = recordGithubRequests(page);
+
+      await page.locator("#resume-list .resume-delete").click();
+      await expect(page.locator("#confirm-dialog")).toBeVisible();
+      await page.keyboard.press("Escape");
+
+      await expect(page.locator("#confirm-dialog")).toBeHidden();
+      expect(requests.filter((r) => r.method === "DELETE")).toHaveLength(0);
+    });
+
+    await test.step("confirming deletes the branch and removes the row", async () => {
+      const requests = recordGithubRequests(page);
+
+      await page.locator("#resume-list .resume-delete").click();
+      await page.locator("#confirm-ok").click();
+
+      await expect(page.locator("#resume-drafts")).toBeHidden();
+      expect(requests.filter((r) => r.method === "DELETE").map((r) => r.url)).toEqual([REF]);
+    });
+
+    expect(errors, "the page reported errors").toEqual([]);
   });
 });
 
@@ -642,34 +641,27 @@ test.describe("discarding local changes", () => {
     await expect(page.locator("#confirm-dialog")).toBeVisible();
   }
 
-  test("the menu item appears only once there are edits", async ({ app }) => {
+  test("the discard question: its checkbox starts unticked each time, and Cancel keeps the edits", async ({ app }) => {
     const { page } = app;
     await openAndEdit(page);
-    await page.locator("#header-menu-toggle").click();
-    await expect(page.locator("#discard-local")).toBeVisible();
-  });
+    await test.step("Cancel keeps the edits", async () => {
+      const edited = await editorText(page);
+      await openDiscard(page);
+      await page.locator("#confirm-cancel").click();
+      expect(await editorText(page)).toBe(edited);
+      await expect(page.locator("#unsaved-note")).toBeVisible();
+    });
 
-  test("Discard waits for the checkbox, which starts unticked each time", async ({ app }) => {
-    const { page } = app;
-    await openAndEdit(page);
-    await openDiscard(page);
-    await expect(page.locator("#confirm-ok")).toBeDisabled();
-    await page.locator("#confirm-acknowledge").check();
-    await expect(page.locator("#confirm-ok")).toBeEnabled();
-    await page.locator("#confirm-cancel").click();
-    await openDiscard(page);
-    await expect(page.locator("#confirm-acknowledge")).not.toBeChecked();
-    await expect(page.locator("#confirm-ok")).toBeDisabled();
-  });
-
-  test("Cancel keeps the edits", async ({ app }) => {
-    const { page } = app;
-    await openAndEdit(page);
-    const edited = await editorText(page);
-    await openDiscard(page);
-    await page.locator("#confirm-cancel").click();
-    expect(await editorText(page)).toBe(edited);
-    await expect(page.locator("#unsaved-note")).toBeVisible();
+    await test.step("Discard waits for the checkbox, which starts unticked each time", async () => {
+      await openDiscard(page);
+      await expect(page.locator("#confirm-ok")).toBeDisabled();
+      await page.locator("#confirm-acknowledge").check();
+      await expect(page.locator("#confirm-ok")).toBeEnabled();
+      await page.locator("#confirm-cancel").click();
+      await openDiscard(page);
+      await expect(page.locator("#confirm-acknowledge")).not.toBeChecked();
+      await expect(page.locator("#confirm-ok")).toBeDisabled();
+    });
   });
 
   test("confirming restores the branch text, its images and its stored baseline", async ({ app }) => {

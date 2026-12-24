@@ -32,27 +32,30 @@ async function editOnce(page: Page): Promise<void> {
   await page.keyboard.type("x");
 }
 
-test("an edit after a build flags the PDF stale, and the next build clears it", async ({ app }) => {
-  const { page } = app;
+test("an edit after a build flags the PDF stale until the next build, which downloads under the new name", async ({
+  app,
+}) => {
+  const { page, errors } = app;
   await openFirstScenario(page);
-  const status = page.locator("#status-text");
+  await test.step("an edit after a build flags the PDF stale, and the next build clears it", async () => {
+    const status = page.locator("#status-text");
 
-  await editOnce(page);
-  await expect(status).toHaveText(STALE);
-  // The PDF stays readable: flagged in words, never dimmed or covered.
-  await expect(page.locator("#pdf-body canvas.pdf-page").first()).toBeVisible();
+    await editOnce(page);
+    await expect(status).toHaveText(STALE);
+    // The PDF stays readable: flagged in words, never dimmed or covered.
+    await expect(page.locator("#pdf-body canvas.pdf-page").first()).toBeVisible();
 
-  await page.locator("#build").click();
-  await expect(status).toHaveText(/^Built /);
-});
+    await page.locator("#build").click();
+    await expect(status).toHaveText(/^Built /);
+  });
 
-test("a renamed pick's build downloads under the new name", async ({ app }) => {
-  const { page } = app;
-  await openFirstScenario(page);
+  await test.step("a renamed pick's build downloads under the new name", async () => {
+    await page.locator("#download").click();
+    const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#download-pdf").click()]);
+    expect(download.suggestedFilename()).toBe("tier_two_probe.pdf");
+  });
 
-  await page.locator("#download").click();
-  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#download-pdf").click()]);
-  expect(download.suggestedFilename()).toBe("tier_two_probe.pdf");
+  expect(errors, "the page reported errors").toEqual([]);
 });
 
 test("Download → PNG saves one PNG, not a zip, for a one-page PDF", async ({ app }) => {
@@ -83,9 +86,9 @@ test("an edit with no PDF shown says nothing about staleness", async ({ app }) =
   await expect(page.locator("#status-text")).toHaveText("Build stopped.");
 });
 
-for (const theme of ["light", "dark"]) {
-  test(`disabled primary buttons are grey, not green, in the ${theme} theme`, async ({ app }) => {
-    const { page } = app;
+test("disabled primary buttons are grey, not green, in both themes", async ({ app }) => {
+  const { page } = app;
+  for (const theme of ["light", "dark"]) {
     await page.evaluate((value) => document.documentElement.setAttribute("data-theme", value), theme);
 
     // Both carry index.html's own disabled attribute before a pick.
@@ -111,13 +114,13 @@ for (const theme of ["light", "dark"]) {
           opacity: style.opacity,
         };
       });
-      expect(look.background, `#${id} background`).toBe(look.tokens.paper);
-      expect(look.color, `#${id} text`).toBe(look.tokens.muted);
-      expect(look.border, `#${id} border`).toBe(look.tokens.line);
-      expect(look.opacity, `#${id} opacity`).toBe("1");
+      expect(look.background, `#${id} background in ${theme}`).toBe(look.tokens.paper);
+      expect(look.color, `#${id} text in ${theme}`).toBe(look.tokens.muted);
+      expect(look.border, `#${id} border in ${theme}`).toBe(look.tokens.line);
+      expect(look.opacity, `#${id} opacity in ${theme}`).toBe("1");
     }
-  });
-}
+  }
+});
 
 test("signed out, the sign-in button says it is how to save only once a scenario is open", async ({ app }) => {
   const { page } = app;

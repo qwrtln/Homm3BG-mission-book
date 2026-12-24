@@ -91,108 +91,98 @@ test.describe("signed in, but not a member", () => {
 test.describe("signed in as a member", () => {
   test.use({ githubRoutes: routes(identityRoutes({ push: true })) });
 
-  test("gets three start cards, and still has the picker as it always was", async ({ app }) => {
-    const { page } = app;
+  test("the start cards switch between copying, editing in place and the wizard", async ({ app }) => {
+    const { page, errors } = app;
     await signInAs(page);
+    await test.step("gets three start cards, and still has the picker as it always was", async () => {
+      await expect(page.locator("#start-edit")).toBeVisible();
+      await expect(page.locator("#start-choice button:visible")).toHaveCount(3);
+      await expect(page.locator("#start-edit")).toContainText("Edit an existing scenario");
+      await expect(page.locator("#start-edit")).toContainText("Members only");
+      await expect(page.locator("#start-copy")).toContainText("Copy an existing scenario");
+      await expect(page.locator("#start-copy")).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#welcome-picker")).toBeVisible();
+      await expect(page.locator("#scratch-row")).not.toHaveAttribute("inert", "");
+      // The name step waits for a pick, as it does for everyone.
+      await expect(page.locator("#name-slide")).toHaveAttribute("inert", "");
+      await expect(page.locator("#go")).toBeDisabled();
+    });
 
-    await expect(page.locator("#start-edit")).toBeVisible();
-    await expect(page.locator("#start-choice button:visible")).toHaveCount(3);
-    await expect(page.locator("#start-edit")).toContainText("Edit an existing scenario");
-    await expect(page.locator("#start-edit")).toContainText("Members only");
-    await expect(page.locator("#start-copy")).toContainText("Copy an existing scenario");
-    await expect(page.locator("#start-copy")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#welcome-picker")).toBeVisible();
-    await expect(page.locator("#scratch-row")).not.toHaveAttribute("inert", "");
-    // The name step waits for a pick, as it does for everyone.
-    await expect(page.locator("#name-slide")).toHaveAttribute("inert", "");
-    await expect(page.locator("#go")).toBeDisabled();
-  });
+    await test.step("the start cards come before the search box in Tab order", async () => {
+      await page.locator("#start-copy").focus();
+      await page.keyboard.press("Tab");
+      await expect(page.locator("#start-wizard")).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(page.locator("#start-edit")).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(page.locator("#search")).toBeFocused();
+    });
 
-  test("Edit existing greys out the name pane and the blank-template row, and Open editor needs only a pick", async ({
-    app,
-  }) => {
-    const { page } = app;
-    await signInAs(page);
+    await test.step("Copy an existing scenario gives the name pane and the templates back", async () => {
+      await page.keyboard.press("Escape"); // closes the list the focused search box opened
+      await page.locator("#start-edit").click();
 
-    await page.locator("#start-edit").click();
+      await page.locator("#start-copy").click();
 
-    for (const id of ["#name-slide", "#scratch-row"]) {
-      await expect(page.locator(id)).toBeVisible();
-      await expect(page.locator(id)).toHaveAttribute("inert", "");
-      await expect(page.locator(id)).toHaveClass(/dimmed/);
-    }
-    await expect(page.locator("#go")).toBeDisabled();
-    await expect(page.locator("#start-edit")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#start-copy")).toHaveAttribute("aria-pressed", "false");
-    // The step-1 copy says the pick is edited in place, not copied.
-    await expect(page.locator("#pick-heading")).toHaveText("Pick the scenario to edit");
+      await expect(page.locator("#pick-heading")).toHaveText("Start from an existing scenario");
+      await expect(page.locator("#scratch-row")).not.toHaveAttribute("inert", "");
+      await expect(page.locator("#start-choice")).toBeVisible();
+      await expect(page.locator("#go")).toBeDisabled();
+      await page.locator("#scratch-clash").click();
+      await expect(page.locator("#name-slide")).not.toHaveAttribute("inert", "");
+    });
 
-    // A search that finds nothing offers no blank template: an edit opens an
-    // existing scenario only.
-    await page.locator("#search").fill("qqzzxxjj");
-    await expect(page.locator("#search-results .combobox-empty")).toBeVisible();
-    await expect(page.locator("#search-results [data-blank]")).toHaveCount(0);
-    await page.locator("#search").fill("");
+    await test.step("a blank template picked before switching to Edit existing is dropped", async () => {
+      await page.locator("#scratch-clash").click();
+      await page.locator("#scenario-name").fill("Some Name");
+      await expect(page.locator("#go")).toBeEnabled();
 
-    const results = await openScenarioList(page);
-    await results.first().dispatchEvent("mousedown");
-    await expect(page.locator("#go")).toBeEnabled();
-    // A pick does not bring the name step back: an edit keeps the scenario's own name.
-    await expect(page.locator("#name-slide")).toHaveAttribute("inert", "");
-  });
+      await page.locator("#start-edit").click();
 
-  test("the start cards come before the search box in Tab order", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
+      await expect(page.locator("#go")).toBeDisabled();
+      await expect(page.locator("#scratch-clash")).toHaveAttribute("aria-pressed", "false");
+    });
 
-    await page.locator("#start-copy").focus();
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#start-wizard")).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#start-edit")).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#search")).toBeFocused();
-  });
+    await test.step("Edit existing greys out the name pane and the blank-template row, and Open editor needs only a pick", async () => {
+      await page.locator("#start-edit").click();
 
-  test("Copy an existing scenario gives the name pane and the templates back", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
-    await page.locator("#start-edit").click();
+      for (const id of ["#name-slide", "#scratch-row"]) {
+        await expect(page.locator(id)).toBeVisible();
+        await expect(page.locator(id)).toHaveAttribute("inert", "");
+        await expect(page.locator(id)).toHaveClass(/dimmed/);
+      }
+      await expect(page.locator("#go")).toBeDisabled();
+      await expect(page.locator("#start-edit")).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#start-copy")).toHaveAttribute("aria-pressed", "false");
+      // The step-1 copy says the pick is edited in place, not copied.
+      await expect(page.locator("#pick-heading")).toHaveText("Pick the scenario to edit");
 
-    await page.locator("#start-copy").click();
+      // A search that finds nothing offers no blank template: an edit opens an
+      // existing scenario only.
+      await page.locator("#search").fill("qqzzxxjj");
+      await expect(page.locator("#search-results .combobox-empty")).toBeVisible();
+      await expect(page.locator("#search-results [data-blank]")).toHaveCount(0);
+      await page.locator("#search").fill("");
 
-    await expect(page.locator("#pick-heading")).toHaveText("Start from an existing scenario");
-    await expect(page.locator("#scratch-row")).not.toHaveAttribute("inert", "");
-    await expect(page.locator("#start-choice")).toBeVisible();
-    await expect(page.locator("#go")).toBeDisabled();
-    await page.locator("#scratch-clash").click();
-    await expect(page.locator("#name-slide")).not.toHaveAttribute("inert", "");
-  });
+      const results = await openScenarioList(page);
+      await results.first().dispatchEvent("mousedown");
+      await expect(page.locator("#go")).toBeEnabled();
+      // A pick does not bring the name step back: an edit keeps the scenario's own name.
+      await expect(page.locator("#name-slide")).toHaveAttribute("inert", "");
+    });
 
-  test("choosing the wizard from edit mode returns to new mode", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
-    await page.locator("#start-edit").click();
-    await expect(page.locator("#start-edit")).toHaveAttribute("aria-pressed", "true");
+    await test.step("choosing the wizard from edit mode returns to new mode", async () => {
+      await page.locator("#start-edit").click();
+      await expect(page.locator("#start-edit")).toHaveAttribute("aria-pressed", "true");
 
-    await page.locator("#start-wizard").click();
+      await page.locator("#start-wizard").click();
 
-    await expect(page.locator("#start-wizard")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#start-edit")).toHaveAttribute("aria-pressed", "false");
-    expect(await page.evaluate(() => window.__state?.pickerMode)).toBe("new");
-  });
+      await expect(page.locator("#start-wizard")).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#start-edit")).toHaveAttribute("aria-pressed", "false");
+      expect(await page.evaluate(() => window.__state?.pickerMode)).toBe("new");
+    });
 
-  test("a blank template picked before switching to Edit existing is dropped", async ({ app }) => {
-    const { page } = app;
-    await signInAs(page);
-    await page.locator("#scratch-clash").click();
-    await page.locator("#scenario-name").fill("Some Name");
-    await expect(page.locator("#go")).toBeEnabled();
-
-    await page.locator("#start-edit").click();
-
-    await expect(page.locator("#go")).toBeDisabled();
-    await expect(page.locator("#scratch-clash")).toHaveAttribute("aria-pressed", "false");
+    expect(errors, "the page reported errors").toEqual([]);
   });
 });
 

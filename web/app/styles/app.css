@@ -125,7 +125,8 @@
 
   /* Top-level layout: the row below the header that holds either the welcome
      screen or the workspace. */
-  .content { flex: 1 1 auto; display: flex; min-height: 0; }
+  /* --divider: the width of the bar between the workspace's panes. */
+  .content { --divider: 5px; flex: 1 1 auto; display: flex; min-height: 0; }
 
   /* --- Welcome screen -------------------------------------------------- */
 
@@ -526,7 +527,6 @@
      a rotation: the pane then never shrinks, so they never redraw. */
   #workspace { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   main {
-    --divider: 5px;
     flex: 1 1 auto;
     display: flex;
     min-height: 0;
@@ -740,6 +740,62 @@
     background: var(--error-bg);
     padding: 0.85rem 1rem;
     border-radius: var(--radius-md);
+  }
+
+  /* --- Wizard preview -----------------------------------------------------
+     The welcome screen and, beside it, the workspace slot with only its PDF
+     pane. .previewing is the preview; .preview-out is the hidden slot just
+     after it, which keeps the layout while it slides out. The slot's PDF pane
+     sits where the editor's default split puts it, so it does not move when the
+     scenario is made. It has its full width from the first frame: pdf/view.ts
+     refits the pages on every width change, so only margins move here. */
+  #workspace:is(.previewing, .preview-out) { flex: 0 0 calc((100% + var(--divider)) / 2); }
+  .content:has(> #workspace:is(.previewing, .preview-out)) { overflow: clip; }
+  .content:has(> #workspace:is(.previewing, .preview-out)) > .welcome { min-width: 0; min-height: 0; }
+  /* The column takes its final width at once, so its text wraps anew only once. */
+  .content:has(> #workspace.previewing) .welcome-inner { max-width: min(36rem, calc(50vw - 3.5rem)); }
+  :is(.previewing, .preview-out) :is(#editor-pane, #pane-divider) { display: none; }
+  /* Stands where the hidden divider stood, and draws its rule. */
+  :is(.previewing, .preview-out) main::before {
+    content: "";
+    flex: 0 0 var(--divider);
+    background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat var(--panel);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #workspace:is(.previewing, .preview-out) {
+      transition: margin 0.25s ease-out, flex-basis 0.25s ease-out, display 0.25s allow-discrete;
+    }
+    #workspace.preview-out { margin-right: calc((100% + var(--divider)) / -2); }
+    @starting-style {
+      #workspace.previewing { margin-right: calc((100% + var(--divider)) / -2); }
+    }
+  }
+  /* The app's tagline folds away in the preview. The header is then as tall as
+     an open scenario's, so the PDF does not move when the scenario is made. */
+  body:has(#workspace.previewing) #header-titles p { height: 0; overflow: hidden; visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    body:has(#workspace:is(.previewing, .preview-out)) #header-titles p {
+      interpolate-size: allow-keywords;
+      transition: height 0.25s ease-out, visibility 0.25s;
+    }
+  }
+  /* Where the panes stack (the same query as theirs above), so does the
+     preview: the wizard over the PDF. The slot grows from the bottom edge, at
+     its full width all along. */
+  @media (max-width: 644px), (max-width: 850px) and (min-height: 501px) {
+    .content:has(> #workspace:is(.previewing, .preview-out)) { flex-direction: column; }
+    .content:has(> #workspace:is(.previewing, .preview-out)) > .welcome { flex: 1 1 0; }
+    .content:has(> #workspace.previewing) .welcome-inner { max-width: 36rem; }
+    /* Room below a short step, so that the wizard's head still scrolls to the top. */
+    .content:has(> #workspace.previewing) .wizard { min-height: 50dvh; }
+    #workspace:is(.previewing, .preview-out) { flex: 0 0 45%; border-top: 1px solid var(--line); }
+    #workspace.preview-out { margin-right: 0; flex-basis: 0%; }
+    :is(.previewing, .preview-out) main { overflow: hidden; }
+    :is(.previewing, .preview-out) main::before { display: none; }
+    :is(.previewing, .preview-out) #pdf-pane { min-height: 0; }
+    @starting-style {
+      #workspace.previewing { margin-right: 0; flex-basis: 0%; }
+    }
   }
 
   /* --- Glyph pictures in the editor's suggestion list (components/editor/completions.ts) --- */

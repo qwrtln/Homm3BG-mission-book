@@ -47,19 +47,6 @@ async function openAbout(page: Page): Promise<Locator> {
   return dialog;
 }
 
-test("About opens a dialog that links the app's source code", async ({ app }) => {
-  const { page, errors } = app;
-  const dialog = await openAbout(page);
-  await expect(dialog.getByRole("link", { name: "source code on GitHub" })).toHaveAttribute(
-    "href",
-    "https://github.com/qwrtln/Homm3BG-mission-book/tree/main/web",
-  );
-  await dialog.getByRole("button", { name: "Close" }).click();
-  await expect(dialog).toBeHidden();
-  await expect(page.locator("#header-menu-toggle")).toBeFocused();
-  expect(errors).toEqual([]);
-});
-
 test("each license row loads its text when opened", async ({ app }) => {
   const { page, errors } = app;
   const dialog = await openAbout(page);
@@ -74,28 +61,6 @@ test("each license row loads its text when opened", async ({ app }) => {
     await expect(row.locator(".license-text")).toContainText(line);
   }
   expect(errors).toEqual([]);
-});
-
-test("a click on the backdrop closes the dialog, a click inside it does not", async ({ app }) => {
-  const { page, errors } = app;
-  const dialog = await openAbout(page);
-  const box = await dialog.boundingBox();
-  if (!box) throw new Error("the About dialog has no box");
-
-  // The dialog's own padding: the click targets the <dialog> element, as a backdrop click does.
-  await page.mouse.click(box.x + 4, box.y + box.height / 2);
-  await expect(dialog).toBeVisible();
-
-  await page.mouse.click(4, 4);
-  await expect(dialog).toBeHidden();
-  await expect(page.locator("#header-menu-toggle")).toBeFocused();
-  expect(errors).toEqual([]);
-});
-
-test("the bundled libraries come after the app itself", async ({ app }) => {
-  const { page } = app;
-  const dialog = await openAbout(page);
-  await expect(dialog.locator(".license-group h4")).toHaveText(["This app", "Bundled libraries"]);
 });
 
 test("the bundled libraries are listed before any license text loads", async ({ app }) => {
@@ -128,15 +93,52 @@ test("the bundled libraries are listed before any license text loads", async ({ 
   expect(errors).toEqual([]);
 });
 
-test("About comes before the separator, so it shows while signed out", async ({ app }) => {
-  const { page } = app;
-  await page.locator("#header-menu-toggle").click();
-  await expect(page.locator("#github-signout")).toBeHidden();
-  await expect(page.getByRole("menuitem", { name: "About" })).toBeVisible();
+test("About is in the signed-out menu, links the source code, and closes on the backdrop", async ({ app }) => {
+  const { page, errors } = app;
 
-  // Keyboard: Dark mode first, then Build as you type, Help, About next.
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
-  await expect(page.getByRole("menuitem", { name: "About" })).toBeFocused();
+  await test.step("About comes before the separator, so it shows while signed out", async () => {
+    await page.locator("#header-menu-toggle").click();
+    await expect(page.locator("#github-signout")).toBeHidden();
+    await expect(page.getByRole("menuitem", { name: "About" })).toBeVisible();
+
+    // Keyboard: Dark mode first, then Build as you type, Help, About next.
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("menuitem", { name: "About" })).toBeFocused();
+  });
+
+  await test.step("About opens a dialog that links the app's source code", async () => {
+    await page.keyboard.press("Escape");
+    const dialog = await openAbout(page);
+    await expect(dialog.getByRole("link", { name: "source code on GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/qwrtln/Homm3BG-mission-book/tree/main/web",
+    );
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("#header-menu-toggle")).toBeFocused();
+  });
+
+  await test.step("the bundled libraries come after the app itself", async () => {
+    const dialog = await openAbout(page);
+    await expect(dialog.locator(".license-group h4")).toHaveText(["This app", "Bundled libraries"]);
+  });
+
+  await test.step("a click on the backdrop closes the dialog, a click inside it does not", async () => {
+    await page.keyboard.press("Escape");
+    const dialog = await openAbout(page);
+    const box = await dialog.boundingBox();
+    if (!box) throw new Error("the About dialog has no box");
+
+    // The dialog's own padding: the click targets the <dialog> element, as a backdrop click does.
+    await page.mouse.click(box.x + 4, box.y + box.height / 2);
+    await expect(dialog).toBeVisible();
+
+    await page.mouse.click(4, 4);
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("#header-menu-toggle")).toBeFocused();
+  });
+
+  expect(errors, "the page reported errors").toEqual([]);
 });

@@ -122,7 +122,7 @@ async function runSetup(page: Page, answer: Partial<Record<LaterPane, () => Prom
     else if (pane === "units") await page.locator("#wizard-units").fill("");
     await page.locator("#wizard-next").click();
   }
-  await expect(page.locator("#workspace")).toBeVisible();
+  await expect(page.locator("#editor-pane")).toBeVisible();
 }
 
 /**
@@ -136,17 +136,6 @@ async function moveTo(page: Page, pane: string, button: "next" | "back" = "next"
   const target = page.locator(`#wizard-pane-${pane}`);
   for (let i = 0; i < 12 && !(await target.isVisible()); i++) await page.locator(`#wizard-${button}`).click();
   await expect(target).toBeVisible();
-}
-
-/**
- * Leaves the editor for the welcome screen, past the unsaved-work question.
- *
- * @param page
- */
-async function backToWelcome(page: Page): Promise<void> {
-  await page.locator("#back-to-welcome").click();
-  await page.locator("#confirm-ok").click();
-  await expect(page.locator("#welcome-picker")).toBeVisible();
 }
 
 test("the start choice switches between copy or blank and the wizard", async ({ app }) => {
@@ -238,60 +227,58 @@ test("pane 1 needs a valid name and a game mode, and refuses a name with a local
   expect(errors, "the page reported errors on pane 1").toEqual([]);
 });
 
-test("a skipped pane shows a grey Skip button, an answered one a green Next button", async ({ app }) => {
+test("the lore pane can be skipped, the length pane cannot", async ({ app }) => {
   const { page, errors } = app;
   await openWizard(page);
   await answerBasics(page);
-  const next = page.locator("#wizard-next");
+  await test.step("a skipped pane shows a grey Skip button, an answered one a green Next button", async () => {
+    const next = page.locator("#wizard-next");
 
-  await expect(page.locator("#wizard-lore")).toHaveAttribute("placeholder", /Power struggle at the border/);
-  await expect(next).toHaveText("Skip");
-  await expect(next).not.toHaveClass(/\bprimary\b/);
-  await expect(next).toBeEnabled();
+    await expect(page.locator("#wizard-lore")).toHaveAttribute("placeholder", /Power struggle at the border/);
+    await expect(next).toHaveText("Skip");
+    await expect(next).not.toHaveClass(/\bprimary\b/);
+    await expect(next).toBeEnabled();
 
-  await page.locator("#wizard-lore").fill("A dark tale.");
-  await expect(next).toHaveText("Next");
-  await expect(next).toHaveClass(/\bprimary\b/);
+    await page.locator("#wizard-lore").fill("A dark tale.");
+    await expect(next).toHaveText("Next");
+    await expect(next).toHaveClass(/\bprimary\b/);
 
-  await page.locator("#wizard-lore").fill("   ");
-  await expect(next).toHaveText("Skip");
+    await page.locator("#wizard-lore").fill("   ");
+    await expect(next).toHaveText("Skip");
 
-  // Back keeps the answers.
-  await page.locator("#wizard-back").click();
-  await expect(page.locator("#wizard-name")).toHaveValue(NAME);
-  await expect(page.locator("#wizard-category input[value='clash']")).toBeChecked();
+    // Back keeps the answers.
+    await page.locator("#wizard-back").click();
+    await expect(page.locator("#wizard-name")).toHaveValue(NAME);
+    await expect(page.locator("#wizard-category input[value='clash']")).toBeChecked();
+  });
 
-  expect(errors, "the page reported errors while skipping").toEqual([]);
-});
+  await test.step("the length pane cannot be skipped", async () => {
+    await page.locator("#wizard-next").click(); // Back to the lore
+    await page.locator("#wizard-next").click(); // Skip the lore
+    await expect(page.locator("#wizard-pane-length")).toBeVisible();
 
-test("the length pane cannot be skipped", async ({ app }) => {
-  const { page, errors } = app;
-  await openWizard(page);
-  await answerBasics(page);
-  await page.locator("#wizard-next").click(); // Skip the lore
-  await expect(page.locator("#wizard-pane-length")).toBeVisible();
+    const next = page.locator("#wizard-next");
+    await expect(page.locator("#wizard-rounds button")).toHaveCount(13);
+    await expect(page.locator("#wizard-players button")).toHaveCount(8);
+    await expect(next).toBeDisabled();
+    await expect(next).toHaveText("Next");
 
-  const next = page.locator("#wizard-next");
-  await expect(page.locator("#wizard-rounds button")).toHaveCount(13);
-  await expect(page.locator("#wizard-players button")).toHaveCount(8);
-  await expect(next).toBeDisabled();
-  await expect(next).toHaveText("Next");
+    // Player counts alone are not a length.
+    await page.locator("#wizard-players button[data-value='2']").click();
+    await expect(next).toBeDisabled();
 
-  // Player counts alone are not a length.
-  await page.locator("#wizard-players button[data-value='2']").click();
-  await expect(next).toBeDisabled();
+    // From the keyboard: the Round buttons take focus and Enter presses one.
+    await page.locator("#wizard-rounds button[data-value='10']").focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#wizard-rounds button[data-value='10']")).toHaveAttribute("aria-pressed", "true");
+    await expect(next).toBeEnabled();
 
-  // From the keyboard: the Round buttons take focus and Enter presses one.
-  await page.locator("#wizard-rounds button[data-value='10']").focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#wizard-rounds button[data-value='10']")).toHaveAttribute("aria-pressed", "true");
-  await expect(next).toBeEnabled();
+    // Single choice: another Round replaces it.
+    await page.locator("#wizard-rounds button[data-value='12']").click();
+    await expect(page.locator("#wizard-rounds [aria-pressed='true']")).toHaveCount(1);
+  });
 
-  // Single choice: another Round replaces it.
-  await page.locator("#wizard-rounds button[data-value='12']").click();
-  await expect(page.locator("#wizard-rounds [aria-pressed='true']")).toHaveCount(1);
-
-  expect(errors, "the page reported errors on the length pane").toEqual([]);
+  expect(errors, "the page reported errors").toEqual([]);
 });
 
 test("creating after panes 1-3 opens the editor at #/drafts/<category>/<file> with the title, kind, author, lore, length and player count filled in", async ({
@@ -388,7 +375,7 @@ test("a reload after creating reopens the generated text from the local draft", 
   const generated = await editorText(page);
 
   await page.reload();
-  await expect(page.locator("#workspace")).toBeVisible();
+  await expect(page.locator("#editor-pane")).toBeVisible();
   await expect.poll(() => editorText(page), { message: "the reload lost the generated text" }).toBe(generated);
 
   expect(errors, "the page reported errors while reopening the generated text").toEqual([]);
@@ -442,6 +429,9 @@ test("income and resources write both lines with glyphs, and income offers no em
   await expect(page.getByLabel("Gold income")).toHaveValue("10");
   await expect(page.getByLabel("Building Materials income")).toHaveValue("0");
   await expect(page.getByLabel("Valuables income")).toHaveValue("0");
+  await expect(page.getByLabel("Starting Gold", { exact: true })).toHaveValue("10");
+  await expect(page.getByLabel("Starting Building Materials", { exact: true })).toHaveValue("0");
+  await expect(page.getByLabel("Starting Valuables", { exact: true })).toHaveValue("0");
   await expect(next).toHaveText("Next");
   await expect(next).toHaveClass(/\bprimary\b/);
 
@@ -482,43 +472,20 @@ test("income and resources write both lines with glyphs, and income offers no em
   expect(errors, "the page reported errors on the resources pane").toEqual([]);
 });
 
-test("the starting resources fields are prefilled 10/0/0 and answered by default", async ({ app }) => {
-  const { page, errors } = app;
-  const next = page.locator("#wizard-next");
-  await reachSetup(page);
-  await expect(page.getByLabel("Starting Gold", { exact: true })).toHaveValue("10");
-  await expect(page.getByLabel("Starting Building Materials", { exact: true })).toHaveValue("0");
-  await expect(page.getByLabel("Starting Valuables", { exact: true })).toHaveValue("0");
-  await expect(next).toHaveText("Next");
-  await expect(next).toHaveClass(/\bprimary\b/);
-
-  await runSetup(page, { resources: async () => {} });
-  const text = await editorText(page);
-  expect(text).toContain(String.raw`*Starting Resources:* 10~:gold:`);
-
-  expect(errors, "the page reported errors on the prefilled resources pane").toEqual([]);
-});
-
-test("the starting units hint names the three Unit glyphs", async ({ app }) => {
-  const { page, errors } = app;
-  await reachSetup(page);
-  await page.locator("#wizard-next").click();
-  const hint = page.locator("#wizard-pane-units .hint");
-  await expect(hint).toContainText(String.raw`:bronze:`);
-  await expect(hint).toContainText(String.raw`:silver:`);
-  await expect(hint).toContainText(String.raw`:golden:`);
-  await expect(hint.locator("img.wizard-glyph")).toHaveCount(3);
-  await expect(hint.locator("img.wizard-glyph").last()).toHaveAttribute("src", /assets\/glyphs\/golden\.svg$/);
-
-  expect(errors, "the page reported errors on the starting units pane").toEqual([]);
-});
-
-test("the prefilled starting units pass :bronze: through", async ({ app }) => {
+test("the starting units hint names the three Unit glyphs, and the prefilled text passes :bronze: through", async ({
+  app,
+}) => {
   const { page, errors } = app;
   await reachSetup(page);
   await runSetup(page, {
     // Left as prefilled, the pane is answered.
     units: async () => {
+      const hint = page.locator("#wizard-pane-units .hint");
+      await expect(hint).toContainText(":bronze:");
+      await expect(hint).toContainText(":silver:");
+      await expect(hint).toContainText(":golden:");
+      await expect(hint.locator("img.wizard-glyph")).toHaveCount(3);
+      await expect(hint.locator("img.wizard-glyph").last()).toHaveAttribute("src", /assets\/glyphs\/golden\.svg$/);
       await expect(page.locator("#wizard-units")).toHaveValue(
         [
           String.raw`A "Pack" of the cheapest :bronze: Units`,
@@ -540,7 +507,7 @@ test("the prefilled starting units pass :bronze: through", async ({ app }) => {
   expect(errors, "the page reported errors on the starting units pane").toEqual([]);
 });
 
-test("no buildings ticked writes None; ticked buildings follow the fixed order with Dwelling glyphs", async ({
+test("the buildings pane needs no tick; ticked buildings follow the fixed order with Dwelling glyphs", async ({
   app,
 }) => {
   const { page, errors } = app;
@@ -576,14 +543,7 @@ test("no buildings ticked writes None; ticked buildings follow the fixed order w
       await expect(page.locator("#wizard-next")).toHaveText("Next");
       await expect(page.locator("#wizard-next")).toHaveClass(/\bprimary\b/);
       await expect(page.locator("#wizard-next")).toBeEnabled();
-    },
-  });
-  expect(await editorText(page)).toContain(String.raw`*Town Buildings:* None`);
 
-  await backToWelcome(page);
-  await reachSetup(page, { name: "Wizard Probe Two" });
-  await runSetup(page, {
-    buildings: async () => {
       // Ticked out of order, from the keyboard for one of them.
       await page.getByLabel("Citadel").check();
       await page.getByLabel("Golden Dwelling").focus();
@@ -596,7 +556,7 @@ test("no buildings ticked writes None; ticked buildings follow the fixed order w
   expect(errors, "the page reported errors on the buildings pane").toEqual([]);
 });
 
-test("tile pool No removes the line; Yes with 2 Far writes the random Far sentence", async ({ app }) => {
+test("tile pool Yes with 2 Far writes the random Far sentence", async ({ app }) => {
   const { page, errors } = app;
   const next = page.locator("#wizard-next");
   await reachSetup(page);
@@ -604,20 +564,6 @@ test("tile pool No removes the line; Yes with 2 Far writes the random Far senten
     pool: async () => {
       await expect(next).toHaveText("Skip");
       await expect(page.locator("#wizard-pool-counts")).toBeHidden();
-      await page.locator("#wizard-pool").getByLabel("No").check();
-      await expect(next).toHaveText("Next");
-      await expect(page.locator("#wizard-pool-counts")).toBeHidden();
-    },
-  });
-  const without = await editorText(page);
-  expect(without).not.toContain("Map Tile Pool");
-  expect(without).not.toContain("Additional Bonus");
-  expect(without).toContain("*Town Buildings:* None\n\n  == Map Setup");
-
-  await backToWelcome(page);
-  await reachSetup(page, { name: "Wizard Probe Two" });
-  await runSetup(page, {
-    pool: async () => {
       await page.locator("#wizard-pool").getByLabel("Yes").check();
       await expect(page.locator("#wizard-pool-counts")).toBeVisible();
       // Yes with no Map Tiles is no answer.
@@ -637,11 +583,16 @@ test("tile pool No removes the line; Yes with 2 Far writes the random Far senten
   expect(errors, "the page reported errors on the tile pool pane").toEqual([]);
 });
 
-test("map setup writes one item per non-zero tile type", async ({ app }) => {
+test("tile pool No removes the line; map setup writes one item per non-zero tile type", async ({ app }) => {
   const { page, errors } = app;
   const next = page.locator("#wizard-next");
   await reachSetup(page);
   await runSetup(page, {
+    pool: async () => {
+      await page.locator("#wizard-pool").getByLabel("No").check();
+      await expect(next).toHaveText("Next");
+      await expect(page.locator("#wizard-pool-counts")).toBeHidden();
+    },
     map: async () => {
       await expect(next).toHaveText("Skip");
       await page.getByLabel("Starting (I)", { exact: true }).fill("2");
@@ -652,7 +603,11 @@ test("map setup writes one item per non-zero tile type", async ({ app }) => {
       await expect(page.getByLabel("Center (VI–VII)", { exact: true })).toHaveValue("1");
     },
   });
-  expect(await editorText(page)).toContain(
+  const text = await editorText(page);
+  expect(text).not.toContain("Map Tile Pool");
+  expect(text).not.toContain("Additional Bonus");
+  expect(text).toContain("*Town Buildings:* None\n\n  == Map Setup");
+  expect(text).toContain(
     [
       "Take the following Map Tiles and arrange them as shown in the Scenario map layout:",
       "  - 2 × Starting (I) Map Tiles",
@@ -899,7 +854,7 @@ test("lowering the length drops Timed Events rounds above it, together with thei
 
   await moveTo(page, "maps");
   await page.locator("#wizard-next").click();
-  await expect(page.locator("#workspace")).toBeVisible();
+  await expect(page.locator("#editor-pane")).toBeVisible();
   const text = await editorText(page);
   expect(text).toContain("*3rd Round:*\n  - Kept\n");
   expect(text).not.toContain("Dropped");
@@ -907,81 +862,78 @@ test("lowering the length drops Timed Events rounds above it, together with thei
   expect(errors, "the page reported errors while changing the length").toEqual([]);
 });
 
-test("an inspiration chip clicked lands in the last-focused Round, and needs a Round picked first", async ({ app }) => {
+test("inspiration chips land in Timed Events by click or drag, once a Round is picked", async ({ app }) => {
   const { page, errors } = app;
-  await reachSetup(page); // 12 Rounds
+  await reachSetup(page);
   await moveTo(page, "events");
-  const chip = page.locator("#wizard-chips .wizard-chip").first();
-  const hint = page.locator("#wizard-chips-hint");
-  const round = (n: number) =>
-    page.locator("#wizard-event-rounds").getByRole("button", { name: `Round ${n}`, exact: true });
+  await test.step("an inspiration chip clicked lands in the last-focused Round, and needs a Round picked first", async () => {
+    const chip = page.locator("#wizard-chips .wizard-chip").first();
+    const hint = page.locator("#wizard-chips-hint");
+    const round = (n: number) =>
+      page.locator("#wizard-event-rounds").getByRole("button", { name: `Round ${n}`, exact: true });
 
-  await expect(page.locator("#wizard-chips .wizard-chip")).toHaveCount(3);
-  await chip.click();
-  await expect(hint).toHaveText("Pick a Round first.");
+    await expect(page.locator("#wizard-chips .wizard-chip")).toHaveCount(3);
+    await chip.click();
+    await expect(hint).toHaveText("Pick a Round first.");
 
-  await round(3).click();
-  await round(5).click();
-  await page.getByLabel("Round 5 events, one per line").fill("Existing line");
-  await page.getByLabel("Round 5 events, one per line").focus();
-  await chip.click();
-  await expect(page.getByLabel("Round 5 events, one per line")).toHaveValue(
-    "Existing line\nRemove all Black Cubes from the map.",
-  );
-  await expect(page.getByLabel("Round 3 events, one per line")).toHaveValue("");
-
-  // Focusing a different Round's field changes the click's target.
-  await page.getByLabel("Round 3 events, one per line").focus();
-  const chip2 = page.locator("#wizard-chips .wizard-chip").nth(1);
-  await chip2.click();
-  await expect(page.getByLabel("Round 3 events, one per line")).toHaveValue("All Heroes gain +1~:movement:.");
-  await expect(page.getByLabel("Round 5 events, one per line")).toHaveValue(
-    "Existing line\nRemove all Black Cubes from the map.",
-  );
-
-  expect(errors, "the page reported errors clicking a chip").toEqual([]);
-});
-
-test("dragging a chip onto two Rounds' fields lands it in both, without consuming it", async ({ app }) => {
-  const { page, errors } = app;
-  await reachSetup(page); // 12 Rounds
-  await moveTo(page, "events");
-  const round = (n: number) =>
-    page.locator("#wizard-event-rounds").getByRole("button", { name: `Round ${n}`, exact: true });
-  await round(2).click();
-  await round(4).click();
-
-  /**
-   * Simulates a native HTML5 drag-and-drop of a chip onto a textarea:
-   * Playwright's mouse-based drag does not fire the DragEvents the chips
-   * rely on, so the events are dispatched directly with a real DataTransfer.
-   *
-   * @param p
-   * @param chipIndex
-   * @param targetSelector
-   */
-  async function dragChip(p: Page, chipIndex: number, targetSelector: string): Promise<void> {
-    await p.evaluate(
-      ({ chipIndex, targetSelector }) => {
-        const chip = document.querySelectorAll(".wizard-chip")[chipIndex]!;
-        const target = document.querySelector(targetSelector)!;
-        const dt = new DataTransfer();
-        chip.dispatchEvent(new DragEvent("dragstart", { dataTransfer: dt, bubbles: true }));
-        target.dispatchEvent(new DragEvent("dragover", { dataTransfer: dt, bubbles: true, cancelable: true }));
-        target.dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }));
-      },
-      { chipIndex, targetSelector },
+    await round(3).click();
+    await round(5).click();
+    await page.getByLabel("Round 5 events, one per line").fill("Existing line");
+    await page.getByLabel("Round 5 events, one per line").focus();
+    await chip.click();
+    await expect(page.getByLabel("Round 5 events, one per line")).toHaveValue(
+      "Existing line\nRemove all Black Cubes from the map.",
     );
-  }
+    await expect(page.getByLabel("Round 3 events, one per line")).toHaveValue("");
 
-  await dragChip(page, 2, "#wizard-event-2");
-  await dragChip(page, 2, "#wizard-event-4");
-  await expect(page.locator("#wizard-event-2")).toHaveValue("Each player may Search (2) :artifact:.");
-  await expect(page.locator("#wizard-event-4")).toHaveValue("Each player may Search (2) :artifact:.");
-  // The chip itself is still there, ready to be dragged again.
-  await expect(page.locator("#wizard-chips .wizard-chip").nth(2)).toBeVisible();
+    // Focusing a different Round's field changes the click's target.
+    await page.getByLabel("Round 3 events, one per line").focus();
+    const chip2 = page.locator("#wizard-chips .wizard-chip").nth(1);
+    await chip2.click();
+    await expect(page.getByLabel("Round 3 events, one per line")).toHaveValue("All Heroes gain +1~:movement:.");
+    await expect(page.getByLabel("Round 5 events, one per line")).toHaveValue(
+      "Existing line\nRemove all Black Cubes from the map.",
+    );
+  });
 
-  expect(errors, "the page reported errors dragging a chip").toEqual([]);
+  await test.step("dragging a chip onto two Rounds' fields lands it in both, without consuming it", async () => {
+    const round = (n: number) =>
+      page.locator("#wizard-event-rounds").getByRole("button", { name: `Round ${n}`, exact: true });
+    await round(2).click();
+    await round(4).click();
+
+    /**
+     * Simulates a native HTML5 drag-and-drop of a chip onto a textarea:
+     * Playwright's mouse-based drag does not fire the DragEvents the chips
+     * rely on, so the events are dispatched directly with a real DataTransfer.
+     *
+     * @param p
+     * @param chipIndex
+     * @param targetSelector
+     */
+    async function dragChip(p: Page, chipIndex: number, targetSelector: string): Promise<void> {
+      await p.evaluate(
+        ({ chipIndex, targetSelector }) => {
+          const chip = document.querySelectorAll(".wizard-chip")[chipIndex]!;
+          const target = document.querySelector(targetSelector)!;
+          const dt = new DataTransfer();
+          chip.dispatchEvent(new DragEvent("dragstart", { dataTransfer: dt, bubbles: true }));
+          target.dispatchEvent(new DragEvent("dragover", { dataTransfer: dt, bubbles: true, cancelable: true }));
+          target.dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }));
+        },
+        { chipIndex, targetSelector },
+      );
+    }
+
+    await dragChip(page, 2, "#wizard-event-2");
+    await dragChip(page, 2, "#wizard-event-4");
+    await expect(page.locator("#wizard-event-2")).toHaveValue("Each player may Search (2) :artifact:.");
+    await expect(page.locator("#wizard-event-4")).toHaveValue("Each player may Search (2) :artifact:.");
+    // The chip itself is still there, ready to be dragged again.
+    await expect(page.locator("#wizard-chips .wizard-chip").nth(2)).toBeVisible();
+  });
+
+  expect(errors, "the page reported errors").toEqual([]);
 });
 
 test("additional rules start at three fields, grow to eight, then show the limit note", async ({ app }) => {
@@ -1069,13 +1021,6 @@ test("rule chips fill the next empty rule field on click, or the field they are 
   expect(await editorText(page)).toContain("  - *Obelisk:* Roll 1~:resource: or :treasure:.");
 
   expect(errors, "the page reported errors using the rule chips").toEqual([]);
-});
-
-test("the map editor link reads as a themed link, not the browser default", async ({ app }) => {
-  const { page } = app;
-  await openWizard(page);
-  const color = await page.locator("#wizard-pane-maps .hint a").evaluate((a) => getComputedStyle(a).color);
-  expect(color, "the link keeps the browser's default blue").not.toBe("rgb(0, 0, 238)");
 });
 
 test("uploaded maps appear in the wizard, the popover, and as captioned #map blocks", async ({ app }) => {
@@ -1320,7 +1265,7 @@ test("a file dropped on the upload popover's own header and map fields stages it
   await page.locator("#scratch-clash").click();
   await page.locator("#scenario-name").fill("Drop Probe");
   await page.locator("#go").click();
-  await expect(page.locator("#workspace")).toBeVisible();
+  await expect(page.locator("#editor-pane")).toBeVisible();
   await page.locator("#upload-open").click();
   await expect(page.locator("#upload-dialog")).toBeVisible();
 
@@ -1361,9 +1306,11 @@ test("the map editor link opens in a new tab from the wizard's hint and the popo
   await expect(wizardLink).toHaveAttribute("href", MAP_EDITOR);
   await expect(wizardLink).toHaveAttribute("target", "_blank");
   await expect(wizardLink).toHaveAttribute("rel", "noopener");
+  const color = await wizardLink.evaluate((a) => getComputedStyle(a).color);
+  expect(color, "the link keeps the browser's default blue").not.toBe("rgb(0, 0, 238)");
 
   await page.locator("#wizard-next").click();
-  await expect(page.locator("#workspace")).toBeVisible();
+  await expect(page.locator("#editor-pane")).toBeVisible();
   await page.locator("#upload-open").click();
   const popoverLink = page.locator("#upload-maps-status a");
   await expect(popoverLink).toHaveAttribute("href", MAP_EDITOR);

@@ -21,7 +21,7 @@ import {
 } from "../../shared/pdf-viewport.ts";
 import { buildKeyLabel, LATEX_DRAFT_NOTICE } from "../modules/dom.ts";
 import { getEditor, requireEditor } from "../modules/editor-api.ts";
-import { type BuildErrorState, type PdfPaneContent, store, type WorkspaceState } from "../store.ts";
+import { type BuildErrorState, type PdfPaneContent, previewShown, store, type WorkspaceState } from "../store.ts";
 import { pageText } from "./page-text.ts";
 import { layOutPages, markChanges, PAGE_MARGIN, type PageSize, pageBoxes, type Sheet } from "./pages.ts";
 import { dropPaneWorker, openDocument, type PdfDocument, type PdfLoadingTask } from "./pdfjs.ts";
@@ -186,6 +186,8 @@ async function jumpFromPage(event: MouseEvent): Promise<void> {
   // The document's own source and path, not the store's: a newer build sets
   // those before its document replaces this one.
   const { source, path } = current;
+  // A preview has no source to go to, even beside a scenario of the same path.
+  if (previewShown(store.getState())) return;
   if (path === null || path !== store.getState().chosenPath || !getEditor()) return;
   const index = [...requirePane().pages.querySelectorAll(".pdf-page")].indexOf(target);
   const size = drawnSizes[index];

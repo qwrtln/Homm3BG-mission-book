@@ -217,8 +217,8 @@ test.describe("a stored upload set offered against a branch's own assets", () =>
     const { page } = app;
     await seedLocalRecord(page, BRANCH_PATH, { text: BRANCH_TEXT, uploads: [{ path: ASSET_PATH, length: 11 }] });
     await page.evaluate(() => localStorage.setItem("github_token", "t"));
+    // The query string makes this a fresh load. A reload on top would cut it short.
     await page.goto("/web/app/?iss=https%3A%2F%2Fgithub.com%2Flogin%2Foauth#/drafts/clash/half_written");
-    await page.reload();
 
     await expect(page.locator("#confirm-dialog")).toBeVisible();
     await expect(page.locator("#confirm-title")).toHaveText("This scenario changed on GitHub and in this browser");
@@ -232,8 +232,8 @@ test.describe("a stored upload set offered against a branch's own assets", () =>
     const { page } = app;
     await seedLocalRecord(page, BRANCH_PATH, { text: BRANCH_TEXT, uploads: [] });
     await page.evaluate(() => localStorage.setItem("github_token", "t"));
+    // The query string makes this a fresh load. A reload on top would cut it short.
     await page.goto("/web/app/?iss=https%3A%2F%2Fgithub.com%2Flogin%2Foauth#/drafts/clash/half_written");
-    await page.reload();
 
     await expect(page.locator("#confirm-dialog")).toBeVisible();
     await expect(page.locator("#confirm-title")).toHaveText("This scenario changed on GitHub and in this browser");

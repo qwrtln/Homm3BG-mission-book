@@ -22,7 +22,7 @@ import {
   showPdfLoading,
   showPdfMessage,
 } from "../pdf/view.ts";
-import { store } from "../store.ts";
+import { previewShown, store } from "../store.ts";
 import { basenameNoExt, LATEX_DRAFT_NOTICE } from "./dom.ts";
 import { requireEditor } from "./editor-api.ts";
 import { type CompileJob, compile, engineReady, ensureEngine, restartEngine } from "./engine.ts";
@@ -85,11 +85,39 @@ let next: BuildOptions | null = null;
 // What the last build that started was made from, whatever came of it.
 let lastInputs: BuildInputs | null = null;
 
-/** What a build started now would be made from; null with no scenario open. */
-function currentInputs(): BuildInputs | null {
-  const { chosenPath, uploadedFiles } = store.getState();
+/** What the wizard's preview builds. */
+export interface PreviewInputs {
+  path: string;
+  text: string;
+  uploads: Map<string, Uint8Array>;
+}
+
+// Set by modules/wizard-preview.ts, which imports this module.
+let readPreview: () => PreviewInputs | null = () => null;
+
+/** Says where a build gets its inputs while the wizard's preview shows. */
+export function setPreviewInputs(read: () => PreviewInputs | null): void {
+  readPreview = read;
+}
+
+/** The path, text and uploads of a build started now: the preview's while it shows, else the editor's. */
+function buildSource(): PreviewInputs | null {
+  const state = store.getState();
+  if (previewShown(state)) return readPreview();
+  const { chosenPath, uploadedFiles } = state;
   if (!chosenPath) return null;
-  return { path: chosenPath, text: requireEditor().getText(), uploads: uploadsSignature(uploadedFiles) };
+  return { path: chosenPath, text: requireEditor().getText(), uploads: uploadedFiles };
+}
+
+/** What a build started now would be made from; null with nothing to build. */
+function currentInputs(): BuildInputs | null {
+  const source = buildSource();
+  return source && { path: source.path, text: source.text, uploads: uploadsSignature(source.uploads) };
+}
+
+/** Drops the page text kept for a path, so its next build marks no changes. */
+export function forgetPageText(path: string): void {
+  textByScenario.delete(path);
 }
 
 /** Whether the scenario differs from what the last build, good, failed or stopped, was made from. */
@@ -131,9 +159,10 @@ export function dropBuild(): void {
  * during a build that shows does nothing.
  */
 export async function runBuild({ quiet = false }: BuildOptions = {}): Promise<void> {
-  const { building, chosenPath } = store.getState();
-  if (!chosenPath) return;
-  if (isLatexDraft(chosenPath)) {
+  const { building } = store.getState();
+  const path = buildSource()?.path;
+  if (!path) return;
+  if (isLatexDraft(path)) {
     if (!quiet) setStatus(LATEX_DRAFT_NOTICE);
     return;
   }
@@ -164,17 +193,26 @@ store.subscribe((current, previous) => {
   if (current.building && current.download !== previous.download) showProgress();
 });
 
-/** One build, from the editor's text to the pages on screen. */
+/** A preview that does not compile keeps its last good pages, and says why it waits. */
+function showPreviewWaits(reason: string): void {
+  if (!store.getState().lastPdf) showPdfMessage("The preview appears once your answers build.");
+  setStatus(`The preview waits: ${reason}`, { tone: "bad" });
+}
+
+/** One build, from the editor's text or the wizard's answers to the pages on screen. */
 async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
-  const inputs = currentInputs();
-  if (!inputs) return;
-  const { path: chosenPath, text: source } = inputs;
+  const from = buildSource();
+  if (!from) return;
+  const { path: chosenPath, text: source } = from;
+  // The preview has no editor: nothing here may reach for one.
+  const preview = previewShown(store.getState());
+  const inputs: BuildInputs = { path: chosenPath, text: source, uploads: uploadsSignature(from.uploads) };
   // The time the status bar gives is the one the reader waits: from here to the new pages.
   const started = performance.now();
   warmPdfJs().catch(() => {}); // the PDF pane reports a failure when it opens the PDF
   // One snapshot of text and uploads: an upload changed mid-build must not
   // reach this compile, or the PDF would not match the proof it records.
-  const uploads = new Map(store.getState().uploadedFiles);
+  const uploads = new Map(from.uploads);
   const controller = new AbortController();
   const { signal } = controller;
   lastInputs = inputs;
@@ -183,7 +221,7 @@ async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
   const quietTimer = quiet ? setTimeout(() => build.dropped || showProgress(), QUIET_MS) : undefined;
   if (!quiet) {
     store.setState({ buildError: null });
-    clearErrorLine();
+    if (!preview) clearErrorLine();
     showProgress();
   }
   try {
@@ -206,16 +244,22 @@ async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
 
     if (result.pdf) {
       store.setState({ buildError: null });
-      clearErrorLine();
+      if (!preview) clearErrorLine();
       const pdf = new Blob([result.pdf as Uint8Array<ArrayBuffer>], { type: "application/pdf" });
       await showPdf(pdf, source, {
+        // The editor's builds take the path open when the pages arrive; the preview has its own.
+        path: preview ? chosenPath : undefined,
         uploads: inputs.uploads,
         before: textByScenario.get(chosenPath),
         onText: (text) => textByScenario.set(chosenPath, text),
       });
       if (build.dropped) return;
       const seconds = Number(((performance.now() - started) / 1000).toFixed(1));
-      setStatus(builtStatus(store.getState().pdfPageCount, seconds), { tone: "ok" });
+      // The preview's text stays the same from pick to pick.
+      const done = preview ? "Preview up to date." : builtStatus(store.getState().pdfPageCount, seconds);
+      setStatus(done, { tone: "ok" });
+    } else if (preview) {
+      showPreviewWaits(firstError(result.diagnostics) || "the compiler named no error.");
     } else {
       // A last good PDF stays on screen, and downloadable, above the error.
       if (!store.getState().lastPdf) showPdfMessage("The build failed. See the error below.");
@@ -235,6 +279,10 @@ async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
       // A stop is not a failure: the pane goes back to what it showed before.
       if (!store.getState().lastPdf) clearPdf();
       setStatus("Build stopped.");
+      return;
+    }
+    if (preview) {
+      showPreviewWaits(errorMessage(error));
       return;
     }
     if (!store.getState().lastPdf) showPdfMessage("The build failed. See the error below.");

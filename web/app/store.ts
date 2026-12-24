@@ -262,6 +262,8 @@ export interface WizardState {
 
 export interface WizardUiState {
   wizard: WizardState;
+  /** Whether the preview emptied the PDF pane of the scenario left behind the welcome screen, so returning to it must build. */
+  previewTookPane: boolean;
   uploadPanels: Record<UploadPanelId, UploadPanelState>;
 }
 
@@ -415,6 +417,7 @@ export function initialState(): StoreState {
     opening: null,
 
     wizard: initialWizard(),
+    previewTookPane: false,
     uploadPanels: { dialog: initialUploadPanel(), wizard: initialUploadPanel() },
 
     status: { text: "Ready.", spinning: false, tone: "" },
@@ -430,6 +433,11 @@ export function initialState(): StoreState {
     statusEditCount: 0,
     submit: null,
   };
+}
+
+/** Whether the PDF pane stands beside the wizard and shows its answers. */
+export function previewShown(state: StoreState): boolean {
+  return state.wizard.open && !state.workspaceShown;
 }
 
 /** The vanilla store: `getState`, `setState` and `subscribe` for the modules not yet migrated to React. */

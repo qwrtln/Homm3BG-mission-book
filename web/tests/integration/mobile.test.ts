@@ -27,10 +27,36 @@ import { BUILT_STATUS, chooseFromMenu, expect, type GithubRoute, OPEN_ROW, test 
 
 test.use({ ...devices["Pixel 7"] });
 
-test("lays out at the emulated device width, not the desktop default", async ({ app }) => {
-  const { page } = app;
-  const width = await page.evaluate(() => window.innerWidth);
-  expect(width).toBe(412);
+test("the welcome screen and its dialogs fit the phone", async ({ app }) => {
+  const { page, errors } = app;
+
+  await test.step("lays out at the emulated device width, not the desktop default", async () => {
+    const width = await page.evaluate(() => window.innerWidth);
+    expect(width).toBe(412);
+  });
+
+  await test.step("the welcome screen has no horizontal page scroll", async () => {
+    await expect(page.locator("#welcome")).toBeVisible();
+    await expectNoHorizontalScroll(page);
+  });
+
+  await test.step("the menu offers no Upload images before a scenario is open", async () => {
+    await page.locator("#header-menu-toggle").click();
+    await expect(page.locator("#header-menu")).toBeVisible();
+    await expect(page.locator("#upload-open-menu")).toHaveCount(0);
+  });
+
+  await test.step("the sign-in and token dialogs have no horizontal page scroll", async () => {
+    await page.keyboard.press("Escape");
+    await page.locator("#github-signin").click();
+    await expect(page.locator("#signin-dialog")).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    await page.locator("#signin-token").click();
+    await expect(page.locator("#token-dialog")).toBeVisible();
+    await expectNoHorizontalScroll(page);
+  });
+
+  expect(errors, "the page reported errors").toEqual([]);
 });
 
 /**
@@ -64,12 +90,6 @@ async function openLongScenario(
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
 }
-
-test("the welcome screen has no horizontal page scroll", async ({ app }) => {
-  const { page } = app;
-  await expect(page.locator("#welcome")).toBeVisible();
-  await expectNoHorizontalScroll(page);
-});
 
 test("the resume list has no horizontal page scroll, and a local draft shows the phone", async ({ app }) => {
   const { page } = app;
@@ -108,81 +128,60 @@ test("the wizard has no horizontal page scroll on pane 1 or the map-tiles pane",
   await expectNoHorizontalScroll(page);
 });
 
-test("the workspace has no horizontal page scroll, and Build PDF stays reachable", async ({ app }) => {
-  const { page } = app;
+test("the workspace and its dialogs fit the phone, also after a trip to the welcome screen", async ({ app }) => {
+  const { page, errors } = app;
   await openLongScenario(page);
-  await expectNoHorizontalScroll(page);
-  await expect(page.locator("#build")).toBeVisible();
-  await expect(page.locator("#build")).toBeInViewport();
-});
+  await test.step("the workspace has no horizontal page scroll, and Build PDF stays reachable", async () => {
+    await expectNoHorizontalScroll(page);
+    await expect(page.locator("#build")).toBeVisible();
+    await expect(page.locator("#build")).toBeInViewport();
+  });
 
-test("the About dialog has no horizontal page scroll", async ({ app }) => {
-  const { page } = app;
-  await openLongScenario(page);
-  await chooseFromMenu(page, "about-open");
-  await expect(page.locator("#about-dialog")).toBeVisible();
-  await expectNoHorizontalScroll(page);
-});
+  await test.step("the workspace header hides the scenario name and category, and Upload images moves into the menu", async () => {
+    await expect(page.locator("#scenario-title")).toBeHidden();
+    await expect(page.locator("#scenario-category")).toBeHidden();
+    await expect(page.locator("#upload-open")).toBeHidden();
+    await expect(page.locator("#back-to-welcome")).toBeVisible();
 
-test("the Upload images dialog has no horizontal page scroll", async ({ app }) => {
-  const { page } = app;
-  await openLongScenario(page);
-  await chooseFromMenu(page, "upload-open-menu");
-  await expect(page.locator("#upload-dialog")).toBeVisible();
-  await expectNoHorizontalScroll(page);
-});
+    await page.locator("#header-menu-toggle").click();
+    const item = page.locator("#upload-open-menu");
+    await expect(item).toBeVisible();
+    await expect(item).toHaveAccessibleName("Upload images");
+    await item.click();
+    await expect(page.locator("#upload-dialog")).toBeVisible();
+  });
 
-test("the workspace header hides the scenario name and category, and Upload images moves into the menu", async ({
-  app,
-}) => {
-  const { page } = app;
-  await openLongScenario(page);
+  await test.step("the Upload images dialog has no horizontal page scroll", async () => {
+    await page.keyboard.press("Escape");
+    await chooseFromMenu(page, "upload-open-menu");
+    await expect(page.locator("#upload-dialog")).toBeVisible();
+    await expectNoHorizontalScroll(page);
+  });
 
-  await expect(page.locator("#scenario-title")).toBeHidden();
-  await expect(page.locator("#scenario-category")).toBeHidden();
-  await expect(page.locator("#upload-open")).toBeHidden();
-  await expect(page.locator("#back-to-welcome")).toBeVisible();
+  await test.step("the About dialog has no horizontal page scroll", async () => {
+    await page.keyboard.press("Escape");
+    await chooseFromMenu(page, "about-open");
+    await expect(page.locator("#about-dialog")).toBeVisible();
+    await expectNoHorizontalScroll(page);
+  });
 
-  await page.locator("#header-menu-toggle").click();
-  const item = page.locator("#upload-open-menu");
-  await expect(item).toBeVisible();
-  await expect(item).toHaveAccessibleName("Upload images");
-  await item.click();
-  await expect(page.locator("#upload-dialog")).toBeVisible();
-});
+  await test.step("going workspace -> welcome -> workspace leaves no horizontal page scroll", async () => {
+    await page.keyboard.press("Escape");
+    await expectNoHorizontalScroll(page);
+    await page.locator("#build").click();
+    await expect(page.locator("#status-text")).toHaveText(/^Built /);
 
-test("the menu offers no Upload images before a scenario is open", async ({ app }) => {
-  const { page } = app;
-  await page.locator("#header-menu-toggle").click();
-  await expect(page.locator("#header-menu")).toBeVisible();
-  await expect(page.locator("#upload-open-menu")).toHaveCount(0);
-});
+    await page.locator("#back-to-welcome").click();
+    await expect(page.locator("#welcome")).toBeVisible();
+    await expect(page.locator(OPEN_ROW)).toBeVisible();
 
-test("the sign-in and token dialogs have no horizontal page scroll", async ({ app }) => {
-  const { page } = app;
-  await page.locator("#github-signin").click();
-  await expect(page.locator("#signin-dialog")).toBeVisible();
-  await expectNoHorizontalScroll(page);
-  await page.locator("#signin-token").click();
-  await expect(page.locator("#token-dialog")).toBeVisible();
-  await expectNoHorizontalScroll(page);
-});
+    await page.locator(OPEN_ROW).click();
+    await expect(page.locator("#workspace")).toBeVisible();
 
-test("going workspace -> welcome -> workspace leaves no horizontal page scroll", async ({ app }) => {
-  const { page } = app;
-  await openLongScenario(page);
-  await expectNoHorizontalScroll(page);
-  await page.locator("#build").click();
-  await expect(page.locator("#status-text")).toHaveText(/^Built /);
+    await expectNoHorizontalScroll(page);
+  });
 
-  await page.locator("#back-to-welcome").click();
-  await expect(page.locator("#welcome")).toBeVisible();
-  await expect(page.locator(OPEN_ROW)).toBeVisible();
-
-  await page.locator(OPEN_ROW).click();
-  await expect(page.locator("#workspace")).toBeVisible();
-
-  await expectNoHorizontalScroll(page);
+  expect(errors, "the page reported errors").toEqual([]);
 });
 
 /** A contributor with a fork, and a save to it that succeeds. */

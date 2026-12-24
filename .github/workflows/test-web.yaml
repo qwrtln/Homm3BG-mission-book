@@ -14,6 +14,11 @@ on:
       - 'assets/glyphs/**'
       - '.github/workflows/test-web.yaml'
 
+# A new push makes the run of the previous one pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   unit:
     runs-on: ubuntu-latest

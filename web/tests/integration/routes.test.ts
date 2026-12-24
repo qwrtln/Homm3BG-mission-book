@@ -265,8 +265,8 @@ test.describe("signed in with a branch on GitHub", () => {
   test("an address opened in a fresh page, with an OAuth query string, reopens the branch", async ({ app }) => {
     const { page } = app;
     await page.evaluate(() => localStorage.setItem("github_token", "t"));
+    // The query string makes this a fresh load. A reload on top would cut it short.
     await page.goto("/web/app/?iss=https%3A%2F%2Fgithub.com%2Flogin%2Foauth#/drafts/clash/half_written");
-    await page.reload();
 
     await expect(page.locator("#workspace")).toBeVisible();
     await expect(page.locator("#github-signin")).toBeHidden();
@@ -322,8 +322,8 @@ test.describe("a differing local draft is offered before a remote branch replace
       [BRANCH_PATH, LOCAL_TEXT],
     );
     await page.evaluate(() => localStorage.setItem("github_token", "t"));
+    // The query string makes this a fresh load. A reload on top would cut it short.
     await page.goto("/web/app/?iss=https%3A%2F%2Fgithub.com%2Flogin%2Foauth#/drafts/clash/half_written");
-    await page.reload();
   }
 
   test("the dialog shows; this browser's version keeps the local text, with the Local draft and Unsaved notes", async ({
@@ -361,8 +361,8 @@ test.describe("a differing local draft is offered before a remote branch replace
       [BRANCH_PATH, BRANCH_TEXT],
     );
     await page.evaluate(() => localStorage.setItem("github_token", "t"));
+    // The query string makes this a fresh load. A reload on top would cut it short.
     await page.goto("/web/app/?iss=https%3A%2F%2Fgithub.com%2Flogin%2Foauth#/drafts/clash/half_written");
-    await page.reload();
 
     await expect(page.locator("#workspace")).toBeVisible();
     await expect(page.locator("#confirm-dialog")).toBeHidden();

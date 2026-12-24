@@ -27,6 +27,15 @@ const PANE_COMPONENTS: Record<string, ComponentType<PaneProps>> = {
   maps: MapsPane,
 };
 
+/** Where the preview stacks over the wizard: the query of the stacked panes in styles/app.css. */
+export const STACKED = "(max-width: 644px), (max-width: 850px) and (min-height: 501px)";
+
+/** How far the welcome screen is from having the wizard's head at its top, with a little air. */
+export function headOffset(scroller: HTMLElement): number {
+  const head = scroller.querySelector(".wizard-head");
+  return head ? head.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8 : 0;
+}
+
 /**
  * The start wizard: one pane of questions at a time, with Back and Next (or
  * Skip, or Create) under it. It shows in place of the copy-or-blank picker.
@@ -42,7 +51,9 @@ export function Wizard() {
   // A shown pane takes focus: its first field, or else its first button (a
   // stepper's − button comes before its field, so fields are looked for first).
   // Opening the wizard does not scroll: the author stays where they clicked the
-  // start card. A later pane scrolls its field into view.
+  // start card. A later pane scrolls its field into view. Where the preview
+  // stacks, the wizard has little height: a later pane scrolls to the wizard's
+  // head instead, and Welcome.tsx does so at the opening.
   const wasOpen = useRef(false);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `current` is no input of the effect, but a new pane means new fields to focus
   useEffect(() => {
@@ -51,7 +62,12 @@ export function Wizard() {
     if (!open) return;
     const root = panes.current?.querySelector<HTMLElement>(".wizard-pane:not([hidden])");
     const first = root?.querySelector<HTMLElement>("input, select, textarea") ?? root?.querySelector("button");
-    first?.focus({ preventScroll: opening });
+    const stacked = matchMedia(STACKED).matches;
+    first?.focus({ preventScroll: opening || stacked });
+    const scroller = panes.current?.closest<HTMLElement>(".welcome");
+    if (opening || !stacked || !scroller) return;
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    scroller.scrollBy({ top: headOffset(scroller), behavior });
   }, [open, current]);
 
   return (

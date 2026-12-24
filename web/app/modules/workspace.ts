@@ -2,9 +2,10 @@ import { flushSync } from "react-dom";
 import { isLatexDraft, withScenarioTitle } from "../../shared/build-plan.ts";
 import { gitBlobSha } from "../../shared/local-drafts.ts";
 import { newScenarioDir, withScenarioKind } from "../../shared/scenario-name.ts";
+import { PREVIEW_PATH } from "../../shared/wizard-preview.ts";
 import { clearPdf } from "../pdf/view.ts";
-import { store } from "../store.ts";
-import { dropBuild, runBuild } from "./build.ts";
+import { previewShown, store } from "../store.ts";
+import { type BuildOptions, dropBuild, runBuild } from "./build.ts";
 import { syncCategoryControl } from "./category.ts";
 import { TEMPLATES } from "./config.ts";
 import { markClean } from "./dirty.ts";
@@ -36,9 +37,10 @@ export function isParked(): boolean {
  * the editor is ready. An old .tex draft does not build, and its status stays.
  * Call it last, after any other status.
  */
-export function buildOpened(): void {
+export function buildOpened(options?: BuildOptions): void {
+  store.setState({ previewTookPane: false });
   const { chosenPath } = store.getState();
-  if (chosenPath && !isLatexDraft(chosenPath)) void runBuild();
+  if (chosenPath && !isLatexDraft(chosenPath)) void runBuild(options);
 }
 
 /**
@@ -51,11 +53,13 @@ export function showWorkspace(): Promise<void> {
   return new Promise((resolve) => {
     // Synchronous renders: the welcome screen is hidden and the workspace is in the page when resolve() runs.
     const enter = (): void => {
+      // The preview's pane is on screen already, and must not replay its entrance.
+      const onScreen = previewShown(store.getState());
       flushSync(() =>
         store.setState((state) => ({
           workspaceShown: true,
           welcomeLeaving: false,
-          workspaceEntrance: state.workspaceEntrance + 1,
+          workspaceEntrance: state.workspaceEntrance + (onScreen ? 0 : 1),
         })),
       );
       setSaveControlsVisible(true);
@@ -130,6 +134,10 @@ export async function commitEntry(path: string, name: string, category: string):
     : store.getState().entries.find((e) => e.path === path);
   if (!entry) return;
 
+  // A closed preview's pages must not show while the scenario loads.
+  const shownPdf = store.getState();
+  if (!shownPdf.lastPdf || shownPdf.pdfPath === PREVIEW_PATH) clearPdf();
+
   const { editor, identity } = await openNewScenario(name, category);
   setStatus("Loading…");
 
@@ -186,13 +194,17 @@ export async function commitGeneratedEntry(
   // the clean state must see the staged files.
   resetUploads();
   restoreUploads(uploads);
-  clearPdf();
+  // The preview's pages stay until the scenario's own build replaces them.
+  const { lastPdf, pdfPath } = store.getState();
+  const previewed = lastPdf !== null && pdfPath === PREVIEW_PATH;
+  if (previewed) store.setState({ pdfPath: identity, buildError: null });
+  else clearPdf();
   saveDraft(identity, source);
   await saveText(identity, source);
   await saveUploads(identity, uploads);
   markClean(null); // no clean copy anywhere: the text was never saved anywhere else
   setStatus(readyStatus());
-  buildOpened();
+  buildOpened({ quiet: previewed });
 }
 
 /**
@@ -290,9 +302,14 @@ export function showWelcome(): void {
 export async function returnToParked(): Promise<void> {
   if (!isParked()) return;
   const editor = requireEditor();
+  const { previewTookPane } = store.getState();
+  // Before the workspace shows: the preview's pages must not flash in it.
+  if (previewTookPane) clearPdf();
   await showWorkspace();
   store.setState({ actionsVisible: true });
   syncCategoryControl();
   reflectRoute();
   editor.focus();
+  // The wizard's preview took the pane: the scenario needs its PDF back.
+  if (previewTookPane) buildOpened();
 }
