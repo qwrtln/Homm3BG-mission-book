@@ -351,6 +351,10 @@ test("the wizard writes in the scenario language, and follows a change of it", a
     const english = await page.request.get(`/web/repo/${templatePath("wizard", "en")}`);
     return route.fulfill({ body: withScenarioLanguage(await english.text(), "pl") });
   });
+  // The language change loads the list of translated copies, which a fresh checkout lacks.
+  await page.route("**/repo/**/translated/pl/**", (route) =>
+    route.fulfill({ contentType: "text/plain; charset=utf-8", body: "#scenario(\n  title: [PL],\n)\n" }),
+  );
   const units = page.locator("#wizard-units");
   const choose = (language: string) => page.locator(`#language-choice input[value='${language}']`).check();
 
