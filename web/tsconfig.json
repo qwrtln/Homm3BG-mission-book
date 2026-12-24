@@ -27,6 +27,7 @@
     "oauth-relay",
     "tests",
     "glyph-usage.ts",
+    "phrasebook-index.ts",
     "vite.config.ts"
   ]
 }

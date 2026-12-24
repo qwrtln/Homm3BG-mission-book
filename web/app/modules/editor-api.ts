@@ -13,6 +13,13 @@ export interface EditorApi {
   revealLine(line: number): void;
   /** Replaces the text between two offsets, as an edit the contributor can undo. */
   replaceRange(from: number, to: number, insert: string): void;
+  /** The text of a line. Lines and columns are 0-based in this and the next two. */
+  getLine(line: number): string;
+  getCursor(): { line: number; ch: number };
+  /** Places the cursor, or selects from the anchor to the head. */
+  setSelection(anchor: { line: number; ch: number }, head?: { line: number; ch: number }): void;
+  /** Writes text over the main selection, as an undoable edit, puts the cursor after it and focuses the editor. */
+  insertAtCursor(text: string): void;
   /**
    * Marks the failed build's line and underlines its columns with the message,
    * or clears both with null. Both follow their text through edits.
@@ -26,13 +33,11 @@ export interface EditorApi {
 export interface EditorProbe extends EditorApi {
   hasFocus(): boolean;
   lineCount(): number;
-  getLine(line: number): string;
-  getCursor(): { line: number; ch: number };
-  /** Places the cursor, or selects from the anchor to the head. */
-  setSelection(anchor: { line: number; ch: number }, head?: { line: number; ch: number }): void;
   getSelection(): string;
   /** The 1-based lines carrying the failed build's mark. */
   markedLines(): number[];
+  /** Every diagnostic shown: the findings, and the failed build's as rule "build". Lines are 1-based. */
+  problems(): { line: number; rule: string; severity: string }[];
   /** The 1-based lines carrying the jump flash. */
   flashedLines(): number[];
   undo(): void;

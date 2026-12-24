@@ -3,6 +3,7 @@ import { discardLocalChanges } from "../../github/discard.ts";
 import { openPullRequest } from "../../github/save.ts";
 import { handleSignOut, handleSignOutAndRevoke } from "../../github/session.ts";
 import { toggleAutoBuild } from "../../modules/auto-build.ts";
+import { openPhrasebook, phrasebookOffered } from "../../modules/phrasebook.ts";
 import { toggleTheme } from "../../modules/theme.ts";
 import { openUploadDialog } from "../../modules/uploads.ts";
 import { openDialog, useAppStore } from "../../store.ts";
@@ -10,6 +11,7 @@ import { Button } from "../ui/Button.tsx";
 import { MenuItem, MenuList, MenuSeparator } from "../ui/Menu.tsx";
 import { useMenu } from "../ui/useMenu.ts";
 import {
+  BookIcon,
   CheckIcon,
   CommentIcon,
   GitPullRequestIcon,
@@ -33,6 +35,7 @@ export function OverflowMenu() {
   const canOpenPr = useAppStore((s) => s.signedIn && s.scenarioHeaderVisible && s.openPrVisible);
   const openingPr = useAppStore((s) => s.openingPr);
   const canDiscard = useAppStore((s) => s.scenarioHeaderVisible && s.signedIn && s.lastSaveTarget !== null && s.dirty);
+  const canSearchPhrases = useAppStore(phrasebookOffered);
   const menu = useMenu();
 
   return (
@@ -65,6 +68,12 @@ export function OverflowMenu() {
           >
             <GitPullRequestIcon />
             Open PR
+          </MenuItem>
+        )}
+        {canSearchPhrases && (
+          <MenuItem id="phrasebook-open" onClick={openPhrasebook}>
+            <BookIcon />
+            Phrasebook
           </MenuItem>
         )}
         <MenuItem id="theme-toggle" role="menuitemcheckbox" aria-checked={dark} onClick={toggleTheme}>

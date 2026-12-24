@@ -50,7 +50,7 @@ export interface SaveState {
 }
 
 /** The dialogs the header opens. */
-export type DialogName = "about" | "help" | "feedback" | "upload" | "signin" | "token";
+export type DialogName = "about" | "help" | "feedback" | "upload" | "signin" | "token" | "phrasebook";
 
 /** What a confirmation asks, as confirmAction() takes it. */
 export interface ConfirmOptions {
@@ -401,7 +401,15 @@ export function initialState(): StoreState {
     prUrl: null,
     openingPr: false,
 
-    dialogs: { about: false, help: false, feedback: false, upload: false, signin: false, token: false },
+    dialogs: {
+      about: false,
+      help: false,
+      feedback: false,
+      upload: false,
+      signin: false,
+      token: false,
+      phrasebook: false,
+    },
     confirm: null,
     toast: null,
 

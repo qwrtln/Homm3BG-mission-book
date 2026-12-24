@@ -76,10 +76,17 @@ export const SHORTCUTS: readonly ShortcutRow[] = Object.freeze([
   }),
   Object.freeze({
     id: "next-error",
-    description: "Go to the build error",
+    description: "Go to the next problem",
     scope: "editor",
     keys: Object.freeze({ mac: ["F8"], other: ["F8"] }),
     command: "nextDiagnostic",
+  }),
+  Object.freeze({
+    id: "phrasebook",
+    description: "Search the phrasebook",
+    scope: "editor",
+    keys: Object.freeze({ mac: ["F2"], other: ["F2"] }),
+    command: "phrasebook",
   }),
   Object.freeze({
     id: "delete-line",

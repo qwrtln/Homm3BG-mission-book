@@ -22,7 +22,8 @@ import { saveText } from "../../modules/local-store.ts";
 import { editorKeys } from "../../modules/shortcuts.ts";
 import { store, useAppStore } from "../../store.ts";
 import { completions } from "./completions.ts";
-import { errorLineMark, markedLines, markLine } from "./error-line.ts";
+import { diagnostics, markError, problems, refreshProblems } from "./diagnostics.ts";
+import { markedLines } from "./error-line.ts";
 import { flashedLines, flashLine, flashLineMark } from "./flash-line.ts";
 import { editorTheme } from "./theme.ts";
 import { typst } from "./typst-mode.ts";
@@ -91,7 +92,7 @@ function extensions(dark: boolean) {
     completions(),
     editorKeys(isMac()),
     keymap.of([...standardKeymap, ...historyKeymap]),
-    errorLineMark(),
+    diagnostics(),
     flashLineMark(),
     themeSlot.of(editorTheme(dark)),
     EditorView.contentAttributes.of({ spellcheck: "false", "aria-label": "Scenario source" }),
@@ -128,7 +129,17 @@ function probeOf(view: EditorView): EditorProbe {
       });
     },
     replaceRange: (from, to, insert) => view.dispatch({ changes: { from, to, insert }, userEvent: "input.replace" }),
-    markError: (error) => markLine(view, error),
+    insertAtCursor(text) {
+      const { from, to } = view.state.selection.main;
+      view.dispatch({
+        changes: { from, to, insert: text },
+        selection: { anchor: from + text.length },
+        scrollIntoView: true,
+        userEvent: "input",
+      });
+      view.focus();
+    },
+    markError: (error) => markError(view, error),
     flashLine: (line) => flashLine(view, line),
 
     hasFocus: () => view.hasFocus,
@@ -143,6 +154,7 @@ function probeOf(view: EditorView): EditorProbe {
     },
     getSelection: () => view.state.sliceDoc(view.state.selection.main.from, view.state.selection.main.to),
     markedLines: () => markedLines(view),
+    problems: () => problems(view),
     flashedLines: () => flashedLines(view),
     undo: () => void undo(view),
   };
@@ -175,7 +187,10 @@ export function Editor() {
   }, []);
 
   useEffect(() => {
-    view.current?.dispatch({ effects: languageSlot.reconfigure(languageOf(path)) });
+    if (!view.current) return;
+    view.current.dispatch({ effects: languageSlot.reconfigure(languageOf(path)) });
+    // Which checks run depends on the path: none on a LaTeX draft.
+    refreshProblems(view.current);
   }, [path]);
 
   useEffect(() => {

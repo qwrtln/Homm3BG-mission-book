@@ -6,7 +6,7 @@ import { FLASH_LINE_CLASS } from "./flash-line.ts";
 
 /**
  * The editor's chrome: page colors, gutter, cursor, selection, the line and
- * bracket cues, the build error's diagnostic, the find bar, the go-to-line box
+ * bracket cues, the diagnostics, the find bar, the go-to-line box
  * and the completion list. Every color is a custom property from tokens.css,
  * which follows the theme attribute by itself.
  */
@@ -49,23 +49,39 @@ function chrome(dark: boolean): Extension {
       ".cm-selectionMatch": { backgroundColor: "var(--selection-match)" },
       ".build-error-line": { backgroundColor: "var(--error-bg)" },
       // The tint is not the only cue: a wavy underline under the failing token and a dot
-      // in the lint gutter. Lint draws both as SVG data URIs with literal colours, which
-      // cannot read a token, so CSS draws them instead.
-      ".cm-lintRange-error": {
+      // in the lint gutter. A lint finding is told from the build's error by a dotted
+      // underline and a ring, and has no tint. Lint draws its marks as SVG data URIs with
+      // literal colours, which cannot read a token, so CSS draws them instead.
+      ".cm-lintRange-error, .cm-lintRange-warning": {
         backgroundImage: "none",
-        textDecoration: "underline wavy var(--bad)",
+        textDecorationLine: "underline",
+        textDecorationStyle: "dotted",
+        textDecorationThickness: "2px",
         textDecorationSkipInk: "none",
         textUnderlineOffset: "3px",
       },
+      ".cm-lintRange-error": { textDecorationColor: "var(--bad)" },
+      ".cm-lintRange-warning": { textDecorationColor: "var(--warn)" },
+      ".cm-lintRange.cm-build-error": {
+        textDecorationStyle: "wavy",
+        textDecorationThickness: "auto",
+        textDecorationColor: "var(--bad)",
+      },
+      ".cm-lintRange-active": { backgroundColor: "var(--selection-match)" },
+      ".cm-lintPoint-error:after": { borderBottomColor: "var(--bad)" },
+      ".cm-lintPoint-warning:after": { borderBottomColor: "var(--warn)" },
       ".cm-gutter-lint": { width: "1.2em" },
-      ".cm-lint-marker-error": {
+      ".cm-lint-marker-error, .cm-lint-marker-warning": {
         content: "normal",
+        boxSizing: "border-box",
         width: "0.7em",
         height: "0.7em",
         margin: "0.15em",
         borderRadius: "50%",
-        backgroundColor: "var(--bad)",
+        border: "2px solid var(--bad)",
       },
+      ".cm-lint-marker-warning": { borderColor: "var(--warn)" },
+      ".cm-build-error-gutter .cm-lint-marker": { backgroundColor: "var(--bad)", borderColor: "var(--bad)" },
       // The fade is the editor-flash-fade keyframes in styles/app.css, which read --line-flash.
       [`.${FLASH_LINE_CLASS}`]: {
         backgroundColor: "var(--line-flash)",
@@ -110,6 +126,22 @@ function chrome(dark: boolean): Extension {
       ".cm-tooltip-lint": { maxWidth: "min(36rem, calc(100vw - 1rem))" },
       ".cm-diagnostic": { fontFamily: "var(--font-mono)", fontSize: "var(--text-editor)" },
       ".cm-diagnostic-error": { borderLeft: "4px solid var(--bad)" },
+      ".cm-diagnostic-warning": { borderLeft: "4px solid var(--warn)" },
+      ".cm-diagnosticSource": { color: "var(--muted)", opacity: "1" },
+      ".cm-diagnosticAction": {
+        font: "inherit",
+        marginLeft: "0",
+        marginRight: "0.5rem",
+        marginTop: "0.25rem",
+        padding: "0.1rem 0.6rem",
+        backgroundColor: "var(--paper)",
+        color: "var(--ink)",
+        border: "1px solid var(--line)",
+        borderRadius: "var(--radius-sm)",
+        cursor: "pointer",
+      },
+      ".cm-diagnosticAction:hover": { borderColor: "var(--accent)" },
+      ".cm-diagnosticText": { display: "block" },
       ".cm-tooltip.cm-tooltip-autocomplete": { minWidth: "14rem", maxWidth: "min(32rem, calc(100vw - 1rem))" },
       ".cm-tooltip-autocomplete > ul": {
         fontFamily: "var(--font-mono)",

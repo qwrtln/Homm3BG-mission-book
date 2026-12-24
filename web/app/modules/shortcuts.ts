@@ -7,6 +7,7 @@ import { matchesKey, SHORTCUTS, shortcutKeys, toEditorKey } from "../../shared/k
 import { store } from "../store.ts";
 import { runBuild } from "./build.ts";
 import { initBuildTitle, isMac } from "./dom.ts";
+import { openPhrasebook } from "./phrasebook.ts";
 
 /** KeyboardEvent.key values of the modifier keys themselves. */
 const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "Meta"]);
@@ -61,6 +62,11 @@ function editorCommand(id: string): Command {
       return selectNextOccurrence;
     case "next-error":
       return nextDiagnostic;
+    case "phrasebook":
+      return () => {
+        openPhrasebook();
+        return true;
+      };
     case "delete-line":
       return deleteLine;
     case "indent":
@@ -75,7 +81,7 @@ function editorCommand(id: string): Command {
 
 /**
  * The editor-scope keys, as CodeMirror extensions: comment, find, replace,
- * go to line, select next occurrence, go to the build error, delete line,
+ * go to line, select next occurrence, go to the next problem, open the phrasebook, delete line,
  * indent/outdent, and the Escape-then-Tab escape out of the keyboard trap.
  *
  * Escape itself is not a SHORTCUTS entry (leave-editor's keys are the two-key
