@@ -364,6 +364,43 @@ function recorded(pane: WizardPane, answers: Partial<WizardAnswers>, context: Pa
   return next;
 }
 
+// Each pane's answers when the preview last found it valid, by pane id.
+const lastGood = new Map<string, Partial<WizardAnswers>>();
+
+/**
+ * The answers as Next would write them now, for every pane seen. A pane that
+ * is not valid, as while a number is half typed, keeps its last good answers.
+ * The name and category are always set. Nothing is written to the store.
+ */
+export function previewAnswers(): WizardAnswers {
+  const { wizard } = store.getState();
+  const context = currentContext();
+  let answers = { ...wizard.answers };
+  for (const pane of PANES.slice(0, wizard.furthest + 1)) {
+    const keys = Object.keys(pane.read(context)) as (keyof WizardAnswers)[];
+    if (pane.valid(context)) {
+      answers = recorded(pane, answers, context);
+      lastGood.set(pane.id, Object.fromEntries(keys.filter((k) => k in answers).map((k) => [k, answers[k]])));
+      continue;
+    }
+    const good = lastGood.get(pane.id);
+    if (!good) continue;
+    for (const key of keys) delete answers[key];
+    Object.assign(answers, good);
+  }
+  // Pane 1 shows as typed, valid or not.
+  if (!basicsPane.valid(context)) {
+    const typed = basicsPane.read(context);
+    delete answers.author;
+    delete answers.headerImage;
+    Object.assign(answers, filled(typed), {
+      name: typed.name || "Untitled Scenario",
+      category: typed.category ?? "clash",
+    });
+  }
+  return answers as WizardAnswers;
+}
+
 /** @returns whether leaving the wizard now would lose anything */
 function holdsAnswers(): boolean {
   const { wizard } = store.getState();
@@ -585,6 +622,7 @@ export function clickRuleChip(index: number): void {
 
 /** Empties every pane, for the next time the wizard opens. */
 function resetPanes(): void {
+  lastGood.clear();
   resetUploadPanel("wizard");
   store.setState({ wizard: { ...initialWizard(), open: store.getState().wizard.open } });
 }
@@ -623,6 +661,7 @@ export function showPicker(): void {
 /** Ends the run after the scenario is made, dropping every answer. */
 function closeWizard(): void {
   window.removeEventListener("beforeunload", guardUnload);
+  lastGood.clear();
   resetUploadPanel("wizard");
   store.setState({ wizard: initialWizard() });
 }
@@ -656,6 +695,7 @@ export function advanceWizard(): void {
   const context = currentContext();
   if (wizard.creating || !pane.valid(context)) return;
   const answers = recorded(pane, wizard.answers, context);
+  lastGood.delete(pane.id); // the store's answers are the newer ones now
   if (wizard.current === PANES.length - 1) {
     setWizard({ answers });
     void create();

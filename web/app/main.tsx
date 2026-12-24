@@ -13,6 +13,7 @@ import { setStatus } from "./modules/status.ts";
 import { applyTheme, initialTheme } from "./modules/theme.ts";
 import { initUploads } from "./modules/uploads.ts";
 import { initWizard } from "./modules/wizard.ts";
+import { initWizardPreview } from "./modules/wizard-preview.ts";
 import { store } from "./store.ts";
 import "./styles/app.css";
 
@@ -31,6 +32,7 @@ initWizard();
 initUploads();
 initShortcuts();
 initAutoBuild();
+initWizardPreview();
 const githubReady = initGithub();
 
 const entriesReady = loadEntries()

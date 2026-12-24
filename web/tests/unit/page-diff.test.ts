@@ -37,3 +37,13 @@ test("a changed glyph without a place names its page and has no box, and the wor
   assert.deepEqual([...changed.marks.keys()], [1]);
   assert.deepEqual([...changed.unplaced], [2]);
 });
+
+test("a letter-spaced word is marked whole, though it shares letters with the old one", () => {
+  // pdf.js reads the wide tracking of the line over the title as spaces.
+  const kicker = (type: string) => [run(type, 40, 60), run(" ", 200, 60), run("S C E N A R I O", 210, 60)];
+  const { marks } = changedRects([kicker("A L L I A N C E")], [kicker("C L A S H")]);
+  assert.deepEqual(
+    marks.get(1)?.map(({ left, width }) => ({ left, width })),
+    [{ left: 40, width: "C L A S H".length * 6 }],
+  );
+});

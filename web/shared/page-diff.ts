@@ -21,12 +21,15 @@ interface Word {
   unplaced: boolean;
 }
 
+/** A word, or a letter-spaced one: pdf.js reads wide tracking as spaces, "C L A S H". */
+const WORD = /(?<!\S)\S(?: \S){2,}(?!\S)|\S+/g;
+
 /** Every word of the pages; a word's width is its share of its run's. */
 function wordsOf(pages: readonly TextRun[][]): Word[] {
   return pages.flatMap((runs, index) =>
     runs.flatMap((run) => {
       const perChar = run.str.length ? run.width / run.str.length : 0;
-      return [...run.str.matchAll(/\S+/g)].map((match) => ({
+      return [...run.str.matchAll(WORD)].map((match) => ({
         text: match[0],
         page: index + 1,
         baseline: run.y,

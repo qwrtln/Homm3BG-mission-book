@@ -83,6 +83,16 @@ or the deploy allow-list names it.
   or valid. `components/uploads/` renders one `UploadPanel` in the Upload images
   dialog and in the wizard's panes, from `store.uploadPanels`; its actions stage
   files at once, in `modules/upload-panel.ts`.
+- While the wizard is open, a PDF preview of its answers stands beside it. It
+  reuses the workspace's PDF pane and the build pipeline; there is no second
+  pane. `previewShown()` in `store.ts` says whether it is on screen, and
+  `workspaceShown` stays false meanwhile. `modules/wizard-preview.ts` takes the
+  pane, and rebuilds at once after a pick and after a pause in typing
+  (`shared/wizard-preview.ts`). `modules/build.ts` then builds
+  `previewAnswers()` under one fixed path, with no editor: a failed build keeps
+  the last pages and says so in the status bar only. Closing leaves the pages,
+  as the pane slides out, so whoever takes the pane next clears it. It empties
+  a parked scenario's pane, so `returnToParked()` builds again.
 - `components/workspace/` renders the workspace, which `App.tsx` puts in
   `#workspace` (shown or hidden from `store.workspaceShown`): `Workspace.tsx`,
   `Panes.tsx` (the divider, `SPLIT_KEY`), `PdfView.tsx`, `ErrorPanel.tsx`, `StatusBar.tsx` and

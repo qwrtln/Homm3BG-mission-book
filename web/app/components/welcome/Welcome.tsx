@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { openCreate } from "../../modules/picker.ts";
 import { useAppStore } from "../../store.ts";
@@ -6,10 +6,45 @@ import { Button } from "../ui/Button.tsx";
 import { Disclosure } from "../ui/Disclosure.tsx";
 import { Link } from "../ui/Link.tsx";
 import { StartChoice } from "../wizard/StartChoice.tsx";
-import { Wizard } from "../wizard/Wizard.tsx";
+import { headOffset, STACKED, Wizard } from "../wizard/Wizard.tsx";
 import { EditBranchPrompt } from "./EditBranchPrompt.tsx";
 import { PickerMain } from "./PickerMain.tsx";
 import { ResumeDrafts } from "./ResumeDrafts.tsx";
+
+/**
+ * Scrolls the wizard's head to the top of the screen, in step with the 250 ms
+ * the preview takes to grow, or at once for reduced motion. The way there gets
+ * longer as the screen shrinks, so each frame measures it anew.
+ *
+ * @returns stops the movement
+ */
+function raiseWizard(scroller: HTMLElement): (() => void) | undefined {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    scroller.scrollTop += headOffset(scroller);
+    return;
+  }
+  const from = scroller.scrollTop;
+  let start: number | null = null;
+  let frame = 0;
+  const step = (now: number) => {
+    start ??= now;
+    const t = Math.min((now - start) / 250, 1);
+    const to = scroller.scrollTop + headOffset(scroller);
+    scroller.scrollTop = from + (to - from) * (1 - (1 - t) ** 2);
+    // A few frames more, for a pane that ends its movement late.
+    if (now - start < 350) frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+  // A reader who scrolls takes over.
+  const stop = () => cancelAnimationFrame(frame);
+  scroller.addEventListener("wheel", stop, { passive: true });
+  scroller.addEventListener("touchstart", stop, { passive: true });
+  return () => {
+    stop();
+    scroller.removeEventListener("wheel", stop);
+    scroller.removeEventListener("touchstart", stop);
+  };
+}
 
 /**
  * The welcome screen: what the builder is, the resume list, the picker or the
@@ -27,10 +62,48 @@ export function Welcome() {
   const [introChoice, setIntroChoice] = useState<boolean | null>(null);
   const introOpen = introChoice ?? !resumeVisible;
   const createHidden = resumeVisible && !createOpen;
+  // The start card stays where it was clicked while the wizard's PDF preview
+  // comes or goes: the text above it wraps anew, and the header's height changes.
+  // Where the preview stacks, it would cover the wizard: there the opening
+  // scrolls the wizard's head to the top, along with the pane's movement.
+  const screen = useRef<HTMLElement>(null);
+  const clicked = useRef<{ card: Element; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const held = clicked.current;
+    const scroller = screen.current;
+    if (!scroller) return;
+    scroller.style.paddingTop = "";
+    if (wizardOpen && matchMedia(STACKED).matches) return raiseWizard(scroller);
+    if (!held) return;
+    const padding = parseFloat(getComputedStyle(scroller).paddingTop);
+    let added = 0;
+    const hold = () => {
+      const off = held.card.getBoundingClientRect().top - held.top;
+      const before = scroller.scrollTop;
+      scroller.scrollTop += off;
+      // Nothing left to scroll back: make up the rest above the text.
+      added = Math.max(0, added - (off - (scroller.scrollTop - before)));
+      scroller.style.paddingTop = added ? `${padding + added}px` : "";
+    };
+    hold();
+    const observer = new ResizeObserver(hold);
+    observer.observe(scroller);
+    // Past the 250 ms of the movement, the reader's scrolling is their own.
+    const release = () => observer.disconnect();
+    const done = window.setTimeout(release, 400);
+    scroller.addEventListener("wheel", release, { passive: true });
+    scroller.addEventListener("touchstart", release, { passive: true });
+    return () => {
+      release();
+      clearTimeout(done);
+      scroller.removeEventListener("wheel", release);
+      scroller.removeEventListener("touchstart", release);
+    };
+  }, [wizardOpen]);
   const className = ["welcome", leaving && "leaving", wizardOpen && "wizard-open"].filter(Boolean).join(" ");
 
   return (
-    <section className={className} id="welcome" hidden={workspaceShown}>
+    <section ref={screen} className={className} id="welcome" hidden={workspaceShown}>
       <div className="welcome-inner">
         <Disclosure
           className="welcome-intro"
@@ -75,7 +148,18 @@ export function Welcome() {
           <h2 id="new-heading" tabIndex={-1} className="text-title">
             New project
           </h2>
-          <div id="welcome-start">
+          <div
+            id="welcome-start"
+            onClickCapture={(event) => {
+              const card = (event.target as Element).closest("button");
+              if (!card) return;
+              clicked.current = { card, top: card.getBoundingClientRect().top };
+              // The click's own render has run by then.
+              setTimeout(() => {
+                clicked.current = null;
+              });
+            }}
+          >
             <StartChoice />
           </div>
           <div id="welcome-pick">
