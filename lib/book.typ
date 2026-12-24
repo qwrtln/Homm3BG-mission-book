@@ -214,6 +214,9 @@
 // The name of a place on a map: small blue letters on a dark patch.
 #let tag(x, y, body) = label(x, y, color: if mono { white } else { sky-blue }, size: 9.96pt, background: rgb(0, 0, 0, if mono { 50% } else { 30% }), body)
 
+// The name of a Field on a dark Tile: small golden letters, like the numerals on the Tiles.
+#let field-name(x, y, body) = label(x, y, color: if mono { black } else { rgb("#f0d68c") }, size: 8pt, leading: 0.3em, body)
+
 // Drawings on a map. Places are percentages of its width and height, like in #label.
 
 // An arrow along some points. A point is (x, y); a curved piece is ((x, y), (x, y), (x, y)):

@@ -78,7 +78,7 @@ A number after the name changes the size: `:might-12:`.
 - The file is in `assets/maps/`.
 - `at` is the place of the middle of the map, from the left and from the top of the page. Without it the map stands below the text.
 - What stands in `[...]` is drawn on the map. Its places are percentages of the width and the height of the map.
-    - `#label` writes a word, `#tag` small blue letters on a dark patch.
+    - `#label` writes a word, `#tag` small blue letters on a dark patch, `#field-name` small golden letters on a dark Tile.
     - `#pointer` draws an arrow through the points you give.
 - Always write words on a map this way, not into the image: only then can they be translated.
 
