@@ -89,7 +89,7 @@ export interface HeaderState {
   signedIn: boolean;
   /** Whether the header names the open scenario (with Save) instead of the app. */
   scenarioHeaderVisible: boolean;
-  /** Whether Build, Download and Upload images show: a scenario is open and its workspace is up. */
+  /** Whether Build, Download and Maps & images show: a scenario is open and its workspace is up. */
   actionsVisible: boolean;
   /** Whether a scenario waits behind the welcome screen, so its resume row reads "Currently editing". */
   parked: boolean;
@@ -246,6 +246,20 @@ export interface UploadPanelState {
   mapsStatus: UploadStatus;
 }
 
+/** The "Draw a map" dialog: the map editor in an iframe. `modules/map-editor.ts` writes it. */
+export interface MapEditorState {
+  panel: UploadPanelId;
+  /** The layout being edited (PendingUpload.id), or null for a new one. */
+  uploadId: number | null;
+  /** The save string to open; "" for an empty map. */
+  map: string;
+  phase: "loading" | "ready" | "exporting";
+  /** Why it is stuck or what went wrong; null when all is well. */
+  problem: "timeout" | "load" | "export" | null;
+  dirty: boolean;
+  empty: boolean;
+}
+
 /**
  * The start wizard: where it is, and what it holds. `components/wizard/*`
  * render from it; `modules/wizard.ts` writes it.
@@ -271,6 +285,8 @@ export interface WizardUiState {
   /** Whether the preview emptied the PDF pane of the scenario left behind the welcome screen, so returning to it must build. */
   previewTookPane: boolean;
   uploadPanels: Record<UploadPanelId, UploadPanelState>;
+  /** null means the map editor's dialog is closed. */
+  mapEditor: MapEditorState | null;
 }
 
 /** What the status bar says: its text, whether the spinner turns beside it, and the tone it is coloured in. */
@@ -433,6 +449,7 @@ export function initialState(): StoreState {
     wizard: initialWizard(),
     previewTookPane: false,
     uploadPanels: { dialog: initialUploadPanel(), wizard: initialUploadPanel() },
+    mapEditor: null,
 
     status: { text: "Ready.", spinning: false, tone: "" },
     buildPhase: "",

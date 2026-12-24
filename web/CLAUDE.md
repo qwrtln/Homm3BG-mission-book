@@ -271,6 +271,25 @@ never shows a PDF never fetches it. The worker comes from
 - Fonts, CMaps and WASM decoders are not shipped. Typst embeds its fonts, so
   the book's PDFs do not need them.
 
+## Map editor — an embedded site
+
+"Draw a map" shows the community map editor (an Angular app in its own
+repository, github.com/zedero/homm3boardgame) in an iframe.
+`shared/map-editor.ts` checks its messages, `modules/map-editor.ts` drives the
+frame and `components/MapEditorDialog.tsx` draws it. The other end is
+`libs/map-editor/domain/embed/` in that repository, active only with
+`?embed=<origin>` in an iframe: change the protocol on both sides together.
+
+- `mapEditorBase()` picks the address: `VITE_MAP_EDITOR_URL`, else the hosted
+  fork. To work on both sides, run the editor with
+  `npx nx serve --no-cloud --port 4200 '--headers.Access-Control-Allow-Origin=*'`
+  and the builder with `VITE_MAP_EDITOR_URL=http://localhost:4200/ web/serve.sh`.
+- Never add `allow-same-origin` to the iframe's `sandbox`. The hosted editor
+  shares this app's origin and loads a third-party script, and `localStorage`
+  holds the GitHub token. The frame's origin is therefore opaque: its host must
+  send `Access-Control-Allow-Origin: *`, and a message is trusted by its
+  `event.source`, not its `event.origin`.
+
 ## Zip writer — client-zip
 
 `client-zip` (npm). Only the PNG export loads it, by lazy `import("client-zip")`

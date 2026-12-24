@@ -1,5 +1,6 @@
 import { type ReactNode, type RefObject, useEffect, useRef } from "react";
-import { MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
+import { MAX_MAP_FILES, MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
+import { openMapEditor } from "../../modules/map-editor.ts";
 import {
   addHeaderFile,
   addMapFiles,
@@ -296,6 +297,16 @@ function MapRow({
             />
           </label>
         )}
+        {normalizeMapCode(item.mapCode) && (
+          <Button
+            size="compact"
+            className="self-start"
+            aria-label={`Edit layout ${n} in the map editor`}
+            onClick={() => openMapEditor(panel, item.id)}
+          >
+            Edit map
+          </Button>
+        )}
       </div>
       <img className="upload-preview" src={item.preview} alt={`Layout ${n} preview`} />
     </div>
@@ -311,7 +322,7 @@ function MapsField({ panel, mapsHint, mapCodes }: { panel: UploadPanelId; mapsHi
 
   return (
     <div className={`${field}${drops.over ? " drop-target" : ""}`} id={`${prefix}-maps-field`} {...drops.handlers}>
-      {panel === "dialog" && <label htmlFor={`${prefix}-maps`}>Map images</label>}
+      {panel === "dialog" && <label htmlFor={`${prefix}-maps`}>Maps</label>}
       <input
         ref={input}
         type="file"
@@ -331,9 +342,19 @@ function MapsField({ panel, mapsHint, mapCodes }: { panel: UploadPanelId; mapsHi
           <MapRow key={item.id} panel={panel} item={item} index={index} mapCodes={mapCodes} />
         ))}
       </div>
-      <Button id={`${prefix}-maps-add`} onClick={() => input.current?.click()}>
-        {maps.length ? "+ Add another map image" : "+ Add map image"}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          id={`${prefix}-maps-draw`}
+          variant={maps.length ? undefined : "primary"}
+          disabled={maps.length >= MAX_MAP_FILES}
+          onClick={() => openMapEditor(panel)}
+        >
+          {maps.length ? "Draw another map" : "Draw a map"}
+        </Button>
+        <Button id={`${prefix}-maps-add`} onClick={() => input.current?.click()}>
+          {maps.length ? "Upload another PNG" : "Upload a PNG"}
+        </Button>
+      </div>
       <Status id={`${prefix}-maps-status`} className={status} status={mapsStatus} hint={mapsHint} />
     </div>
   );
@@ -342,15 +363,16 @@ function MapsField({ panel, mapsHint, mapCodes }: { panel: UploadPanelId; mapsHi
 /**
  * One header image and up to six map layouts, each a card with its preview,
  * the name it is staged under and, for a map, the player counts it is for.
- * Files come from the Add button's file picker or are dropped on the field.
+ * A map is drawn in the map editor, the first choice, or uploaded. Files come
+ * from the file picker or are dropped on the field.
  * The header's dialog draws both fields; the wizard draws one in each of two
  * panes. Every action is in modules/upload-panel.ts.
  */
 export function UploadPanel({ panel, show = "both", headerHint, mapsHint, mapCodes = false }: UploadPanelProps) {
   return (
     <>
-      {show !== "maps" && <HeaderField panel={panel} headerHint={headerHint} />}
       {show !== "header" && <MapsField panel={panel} mapsHint={mapsHint} mapCodes={mapCodes} />}
+      {show !== "maps" && <HeaderField panel={panel} headerHint={headerHint} />}
     </>
   );
 }

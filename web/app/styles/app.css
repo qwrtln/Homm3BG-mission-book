@@ -455,11 +455,11 @@
      (.upload-card, .upload-rename-list — the upload dialog section), plus a
      highlight while a file is dragged over the drop zone. */
   .wizard-upload { position: relative; }
-  .wizard-upload button[id$="-add"] { margin-top: 0.3rem; }
+  .wizard-upload button:is([id$="-add"], [id$="-draw"]) { margin-top: 0.3rem; }
 
   /* --- Upload fields ------------------------------------------------------
      The upload panel's fields: components/uploads/UploadPanel.tsx draws them in
-     the Upload images dialog and in the wizard's panes. */
+     the Maps & images dialog and in the wizard's panes. */
 
   .upload-field { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
   /* A drop zone (the popover's own fields, and the wizard's header and maps

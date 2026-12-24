@@ -26,7 +26,7 @@ import {
 } from "./icons.tsx";
 import { PHONE_ONLY } from "./narrow.ts";
 
-/** The header's "More actions" menu: at phone width Upload images while a workspace is up and Open PR once saved, the theme toggle, Build as you type, Help, About, Send feedback, and Sign out once signed in (plus revoke, under a pasted token). */
+/** The header's "More actions" menu: at phone width Maps & images while a workspace is up and Open PR once saved, the theme toggle, Build as you type, Help, About, Send feedback, and Sign out once signed in (plus revoke, under a pasted token). */
 export function OverflowMenu() {
   const dark = useAppStore((s) => s.theme === "dark");
   const autoBuild = useAppStore((s) => s.autoBuild);
@@ -56,7 +56,7 @@ export function OverflowMenu() {
         {actionsVisible && (
           <MenuItem id="upload-open-menu" className={PHONE_ONLY} onClick={openUploadDialog}>
             <ImageIcon />
-            Upload images
+            Maps & images
           </MenuItem>
         )}
         {canOpenPr && (

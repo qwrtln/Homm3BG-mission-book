@@ -80,7 +80,7 @@ or the deploy allow-list names it.
 - `components/wizard/` renders the start wizard from `store.wizard`; every pane
   stays in the page (the shown one aside is `hidden`), so each keeps its ids.
   `modules/wizard.ts` holds its actions and the rules for a pane being answered
-  or valid. `components/uploads/` renders one `UploadPanel` in the Upload images
+  or valid. `components/uploads/` renders one `UploadPanel` in the Maps & images
   dialog and in the wizard's panes, from `store.uploadPanels`; its actions stage
   files at once, in `modules/upload-panel.ts`.
 - While the wizard is open, a PDF preview of its answers stands beside it. It
