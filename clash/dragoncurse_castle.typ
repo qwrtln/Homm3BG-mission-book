@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [Dragoncurse Castle],
-  image: "images/town_portal.png",
+  image: "images/spells/town_portal.png",
 ) <dragoncurse-castle>
 
 #columns(2)[
@@ -83,7 +83,7 @@
 
   #v(63pt)
 
-  #align(center, picture("images/earthquake.png", width: 100%, opacity: 20%))
+  #align(center, picture("images/spells/earthquake.png", width: 100%, opacity: 20%))
 ]
 
 #map("dragoncurse-castle.png", width: 14.7cm, at: (10cm, per-language(21.48cm, pl: 20.99cm, cs: 22.03cm, ru: 20.98cm)))

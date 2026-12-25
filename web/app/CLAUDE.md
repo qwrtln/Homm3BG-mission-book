@@ -83,6 +83,16 @@ or the deploy allow-list names it.
   or valid. `components/uploads/` renders one `UploadPanel` in the Maps & images
   dialog and in the wizard's panes, from `store.uploadPanels`; its actions stage
   files at once, in `modules/upload-panel.ts`.
+- `HeaderPictureDialog` serves the wizard and the Maps & images dialog
+  (`store.headerPictureTarget`). In the dialog a pick is an edit of the source's
+  `image:` argument (`modules/header-picture.ts`), and the picked card is read back
+  from the source. An upload added there takes a picked picture's place in it.
+- The wizard's header image is an upload or one of the book's own pictures, never
+  both: `wizard.fields.headerPick` holds the picked one's repository path, and no
+  file is staged for it. `HeaderPictureDialog` offers what
+  `shared/header-pictures.ts` lists: `assets/images/skills/` and `spells/`, and in a
+  second tab `heroes/`. It loads a picture only
+  when its tab is open and the list scrolls near it. To offer another picture, add the file and its name.
 - While the wizard is open, a PDF preview of its answers stands beside it. It
   reuses the workspace's PDF pane and the build pipeline; there is no second
   pane. `previewShown()` in `store.ts` says whether it is on screen, and
@@ -153,6 +163,7 @@ page. Reuse the primitive:
 | Disclosure | `<Disclosure>` in `components/ui/Disclosure.tsx`: a native `<details>` with a chevron, controlled by `open` |
 | Hyperlink | `<Link>` in `components/ui/Link.tsx`: accent color, visible focus ring, `external` for a new tab |
 | Drop-down | `<ListSelect>` in `components/ui/ListSelect.tsx`: the open list is in the app's look too. `<Select>` in `components/ui/Select.tsx` is the native one, whose list the browser draws |
+| Tabs | `<Tabs>` in `components/ui/Tabs.tsx`: the ARIA tab row; the caller draws the `role="tabpanel"` |
 | Menu | `<MenuList>`, `<MenuItem>` and `useMenu()` in `components/ui/Menu.tsx` and `useMenu.ts`: the ARIA menu behavior |
 | Dialog | `<Dialog>` in `components/ui/Dialog.tsx`, a native `<dialog>` |
 | Confirmation | `confirmAction()` / `confirmDelete()` in `modules/dom.ts`, shown by `ConfirmDialog` |

@@ -463,7 +463,7 @@
      (.upload-card, .upload-rename-list — the upload dialog section), plus a
      highlight while a file is dragged over the drop zone. */
   .wizard-upload { position: relative; }
-  .wizard-upload button:is([id$="-add"], [id$="-draw"]) { margin-top: 0.3rem; }
+  .wizard-upload button:is([id$="-add"], [id$="-draw"], [id$="-pick"]) { margin-top: 0.3rem; }
 
   /* --- Upload fields ------------------------------------------------------
      The upload panel's fields: components/uploads/UploadPanel.tsx draws them in

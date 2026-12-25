@@ -52,6 +52,8 @@ export interface WizardFields {
   /** The checked game mode; null until one is. */
   category: string | null;
   author: string;
+  /** The repository path of a header picture picked from the book's own; null when none is, or one is uploaded. */
+  headerPick: string | null;
   lore: string;
   rounds: number | null;
   /** The player counts ticked, in the order they were ticked. */
@@ -94,6 +96,7 @@ export function initialWizardFields(language: Language = "en"): WizardFields {
     name: "",
     category: null,
     author: "",
+    headerPick: null,
     lore: "",
     rounds: null,
     playerCounts: [],

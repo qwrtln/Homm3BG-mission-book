@@ -1,5 +1,9 @@
 import { type ReactNode, type RefObject, useEffect, useRef } from "react";
+import { headerPictureIn, headerPictureLabel } from "../../../shared/header-pictures.ts";
+import { headerArgument } from "../../../shared/typst-source.ts";
 import { MAX_MAP_FILES, MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
+import { REPO } from "../../modules/config.ts";
+import { openHeaderPictures } from "../../modules/header-picture.ts";
 import { openMapEditor } from "../../modules/map-editor.ts";
 import {
   addHeaderFile,
@@ -16,6 +20,7 @@ import {
   shrinkUpload,
   toggleMapCount,
 } from "../../modules/upload-panel.ts";
+import { updateFields } from "../../modules/wizard.ts";
 import { type MapUpload, type PendingUpload, type UploadPanelId, type UploadStatus, useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
 import { Checkbox } from "../ui/Checkbox.tsx";
@@ -141,10 +146,40 @@ function ImageCheckLine({
   );
 }
 
+/** The card for a header picture picked from the book's own. A scenario always names one, so only the wizard's can be removed. */
+function PickedPicture({ panel, path }: { panel: UploadPanelId; path: string }) {
+  return (
+    <div className="upload-card" id={`${LOOK[panel].prefix}-header-picked`}>
+      <div className="upload-card-body">
+        <div className="upload-card-head">
+          <span className="upload-card-title">Header</span>
+          <span className="orig-name">{headerPictureLabel(path)}</span>
+          {panel === "wizard" && (
+            <button
+              type="button"
+              id="wizard-header-picked-remove"
+              className="upload-remove"
+              aria-label="Remove header image"
+              title="Remove the header image"
+              onClick={() => updateFields({ headerPick: null })}
+            >
+              ×
+            </button>
+          )}
+        </div>
+      </div>
+      <img className="upload-preview" src={`${REPO}/${path}`} alt={headerPictureLabel(path)} />
+    </div>
+  );
+}
+
 function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: ReactNode }) {
   const { prefix, field, status } = LOOK[panel];
   const header = useAppStore((s) => s.uploadPanels[panel].header);
   const headerName = useAppStore((s) => s.uploadPanels[panel].headerName);
+  const picked = useAppStore((s) => (panel === "wizard" ? s.wizard.fields.headerPick : headerPictureIn(s.editorText)));
+  // The picker writes into the header's image argument, which an old .tex draft lacks.
+  const pickable = useAppStore((s) => panel === "wizard" || headerArgument(s.editorText, "image") !== null);
   const headerStatus = useAppStore((s) => s.uploadPanels[panel].headerStatus);
   const input = useRef<HTMLInputElement>(null);
   const rename = useRef<HTMLInputElement>(null);
@@ -214,9 +249,17 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
           src={header?.preview}
         />
       </div>
-      <Button id={`${prefix}-header-add`} onClick={() => input.current?.click()}>
-        {header ? "Replace header image" : "+ Add header image"}
-      </Button>
+      {picked && <PickedPicture panel={panel} path={picked} />}
+      <div className="flex flex-wrap gap-2">
+        {pickable && (
+          <Button id={`${prefix}-header-pick`} onClick={() => openHeaderPictures(panel)}>
+            Choose from library
+          </Button>
+        )}
+        <Button id={`${prefix}-header-add`} onClick={() => input.current?.click()}>
+          Upload an image
+        </Button>
+      </div>
       <Status id={`${prefix}-header-status`} className={status} status={headerStatus} hint={headerHint} />
     </div>
   );

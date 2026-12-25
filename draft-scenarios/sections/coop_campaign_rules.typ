@@ -1,6 +1,6 @@
 #import "/lib/book.typ": *
 
-#chapter(title: [Coop Campaign Rules], image: "images/luck.png") <coop-campaign-rules>
+#chapter(title: [Coop Campaign Rules], image: "images/skills/luck.png") <coop-campaign-rules>
 
 #columns(2)[
   In addition to the Cooperative Mode rules (see page 11, "Cooperative Mode" in the Core Mission Book), these rules apply to the Rampart's Elixir of Life Campaign.

@@ -3,7 +3,7 @@
 #scenario(
   type: [Inferno Campaign − Dungeons and Devils],
   title: [2\. Steadwick's Fall],
-  image: "images/firewall.png",
+  image: "images/spells/fire_wall.png",
 ) <inferno-steadwicks-fall>
 
 #show: closer.with(pl: 90%, fr: 90%)

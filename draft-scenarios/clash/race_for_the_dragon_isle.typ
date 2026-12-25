@@ -2,7 +2,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [Race for the Dragon Isle],
-  image: "art/haste.png",
+  image: "images/spells/haste.png",
   shift: 0.25em,
 ) <race-for-the-dragon-isle>
 

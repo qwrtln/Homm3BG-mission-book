@@ -3,6 +3,7 @@ import { AboutDialog } from "./components/AboutDialog.tsx";
 import { ConfirmDialog } from "./components/ConfirmDialog.tsx";
 import { DownloadCalloutDialog } from "./components/DownloadCalloutDialog.tsx";
 import { FeedbackDialog } from "./components/FeedbackDialog.tsx";
+import { HeaderPictureDialog } from "./components/HeaderPictureDialog.tsx";
 import { HelpDialog } from "./components/HelpDialog.tsx";
 import { Header } from "./components/header/Header.tsx";
 import { LatexNoticeDialog } from "./components/LatexNoticeDialog.tsx";
@@ -68,6 +69,7 @@ export function App() {
         <AboutDialog />
         <HelpDialog />
         <PhrasebookDialog />
+        <HeaderPictureDialog />
         <FeedbackDialog />
         <DownloadCalloutDialog />
         <UploadDialog />

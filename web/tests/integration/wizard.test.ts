@@ -8,7 +8,7 @@ import type { Page } from "@playwright/test";
 
 import { templatePath } from "../../shared/scenario-text/index.ts";
 import { fillScenarioTemplate } from "../../shared/scenario-wizard.ts";
-import { editorText } from "../helpers/editor.ts";
+import { editorText, setEditorText } from "../helpers/editor.ts";
 import { expect, test } from "./fixtures.ts";
 
 const NAME = "Wizard Probe";
@@ -356,7 +356,7 @@ test("the header image appears in the upload popover and the generated title ima
   // The popover names the staged file by its target name: the one the heading references.
   await expect(page.locator("#upload-header-name")).toHaveValue(`${SLUG}.png`);
   await expect(page.locator("#upload-header-preview")).toHaveAttribute("src", /^blob:/);
-  await expect(page.locator("#upload-header-add")).toHaveText("Replace header image");
+  await expect(page.locator("#upload-header-add")).toHaveText("Upload an image");
 
   expect(errors, "the page reported errors while staging the header image").toEqual([]);
 });
@@ -1264,6 +1264,140 @@ test("a file dropped on the wizard's header field and maps field stages it, the 
   await expect(rows.first().locator(".upload-player:checked")).toHaveCount(1);
 
   expect(errors, "the page reported errors dropping files on the wizard").toEqual([]);
+});
+
+test("a header picture is picked from the book's own, and loads only once the picker shows it", async ({ app }) => {
+  const { page, errors } = app;
+  const loaded: string[] = [];
+  const heroes = new Set<string>();
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.includes("/assets/images/")) loaded.push(path.split("/").pop() ?? "");
+    if (path.includes("/assets/images/heroes/")) heroes.add(path.split("/").pop() ?? "");
+  });
+  await openWizard(page);
+  await page.locator("#wizard-name").fill(NAME);
+  await page.locator("#wizard-category").getByLabel("Clash").check();
+  const dialog = page.locator("#header-picture-dialog");
+  const picked = page.locator("#wizard-header-picked");
+
+  await test.step("no picture loads before the picker opens, and only those near the view after", async () => {
+    expect(loaded).toEqual([]);
+    await page.locator("#wizard-header-pick").click();
+    await expect(dialog.getByRole("button", { name: "Air Magic" })).toBeVisible();
+    await expect.poll(() => loaded).toContain("air_magic.png");
+    await page.waitForLoadState("networkidle");
+    expect(loaded, "a picture far below the view was loaded").not.toContain("weakness.png");
+    await dialog.getByRole("button", { name: "Weakness" }).scrollIntoViewIfNeeded();
+    await expect.poll(() => loaded).toContain("weakness.png");
+  });
+
+  await test.step("the search narrows the list, and Enter in it keeps the dialog open", async () => {
+    await page.locator("#header-picture-search").fill("town");
+    await page.keyboard.press("Enter");
+    await expect(dialog.locator("[aria-pressed]")).toHaveCount(1);
+    await dialog.getByRole("button", { name: "Town Portal" }).click();
+    await expect(dialog).toBeHidden();
+    await expect(picked).toContainText("Town Portal");
+    await expect(picked.locator("img")).toHaveJSProperty("naturalWidth", 274);
+  });
+
+  await test.step("an upload takes the picture's place, and a picture the upload's", async () => {
+    await page.locator("#wizard-header").setInputFiles(fakeFile("cover.png"));
+    await expect(page.locator("#wizard-header-card")).toBeVisible();
+    await expect(picked).toHaveCount(0);
+    await page.locator("#wizard-header-pick").click();
+    await dialog.getByRole("button", { name: "Bless" }).click();
+    await expect(picked).toContainText("Bless");
+    await expect(page.locator("#wizard-header-card")).toBeHidden();
+  });
+
+  await test.step("the picture can be removed", async () => {
+    await page.locator("#wizard-header-picked-remove").click();
+    await expect(picked).toHaveCount(0);
+    await page.locator("#wizard-header-pick").click();
+    await dialog.getByRole("button", { name: "Bless" }).click();
+  });
+
+  await test.step("the heroes load once their tab opens, and a search finds them from the other tab", async () => {
+    expect([...heroes]).toEqual([]);
+    await page.locator("#wizard-header-pick").click();
+    await page.locator("#header-picture-search").fill("crag");
+    await dialog.getByRole("button", { name: "Show Heroes" }).click();
+    await expect(dialog.getByRole("tab", { name: "Heroes" })).toHaveAttribute("aria-selected", "true");
+    await dialog.getByRole("button", { name: "Crag Hack" }).click();
+    await expect(picked).toContainText("Crag Hack");
+    expect([...heroes]).toEqual(["crag_hack.png"]);
+    await page.locator("#wizard-header-pick").click();
+    await dialog.getByRole("tab", { name: "Skills & spells" }).press("ArrowRight");
+    await expect(dialog.getByRole("tab", { name: "Heroes" })).toBeFocused();
+    await expect(dialog.getByRole("button", { name: "Crag Hack" })).toHaveAttribute("aria-pressed", "true");
+    await dialog.getByRole("button", { name: "Catherine" }).click();
+  });
+
+  await test.step("the scenario names the picture, and nothing is staged for it", async () => {
+    await page.locator("#wizard-next").click();
+    await page.locator("#wizard-next").click(); // Skip the lore
+    await page.locator("#wizard-rounds button[data-value='12']").click();
+    await page.locator("#wizard-next").click();
+    await moveTo(page, "maps");
+    await page.locator("#wizard-next").click();
+    await expect(page.locator("#editor-pane")).toBeVisible();
+    await expect.poll(() => editorText(page)).toContain('image: "images/heroes/catherine.png"');
+    expect(await page.evaluate(() => window.__state!.uploadedFiles.size)).toBe(0);
+  });
+
+  expect(errors, "the page reported errors while picking a header picture").toEqual([]);
+});
+
+test("the Maps & images dialog offers the picker too, and writes the choice into the scenario", async ({ app }) => {
+  const { page, errors } = app;
+  await page.locator("#scratch-clash").click();
+  await page.locator("#scenario-name").fill("Pick Probe");
+  await page.locator("#go").click();
+  await expect(page.locator("#editor-pane")).toBeVisible();
+  await page.locator("#upload-open").click();
+  const uploads = page.locator("#upload-dialog");
+  const pictures = page.locator("#header-picture-dialog");
+  const picked = page.locator("#upload-header-picked");
+
+  await test.step("a picked picture goes into the header, and no file is staged", async () => {
+    await page.locator("#upload-header-pick").click();
+    await pictures.getByRole("button", { name: "Bless" }).click();
+    await expect(pictures).toBeHidden();
+    await expect(uploads).toBeVisible();
+    await expect(picked).toContainText("Bless");
+    expect(await editorText(page)).toContain('image: "images/spells/bless.png"');
+    expect(await page.evaluate(() => window.__state?.uploadedFiles.size)).toBe(0);
+  });
+
+  await test.step("an upload takes its place, and the scenario follows its name", async () => {
+    await page.locator("#upload-header").setInputFiles(fakeFile("cover.png"));
+    await expect(picked).toHaveCount(0);
+    expect(await editorText(page)).toContain('image: "images/pick_probe.png"');
+    await page.locator("#upload-header-name").fill("night.png");
+    await expect.poll(() => editorText(page)).toContain('image: "images/night.png"');
+  });
+
+  await test.step("a picture takes the upload's place", async () => {
+    await page.locator("#upload-header-pick").click();
+    await pictures.getByRole("button", { name: "Earthquake" }).click();
+    await expect(picked).toContainText("Earthquake");
+    await expect(page.locator("#upload-header-card")).toBeHidden();
+    expect(await editorText(page)).toContain('image: "images/spells/earthquake.png"');
+    expect(await page.evaluate(() => window.__state?.uploadedFiles.size)).toBe(0);
+  });
+
+  await test.step("an image the contributor wrote stays when a file is added", async () => {
+    const own = (await editorText(page)).replace("images/spells/earthquake.png", "images/dragon.png");
+    await setEditorText(page, own);
+    await expect(picked).toHaveCount(0);
+    await page.locator("#upload-header").setInputFiles(fakeFile("cover.png"));
+    await expect(page.locator("#upload-header-card")).toBeVisible();
+    expect(await editorText(page)).toBe(own);
+  });
+
+  expect(errors, "the page reported errors while picking in the dialog").toEqual([]);
 });
 
 test("a file dropped on the upload popover's own header and map fields stages it", async ({ app }) => {

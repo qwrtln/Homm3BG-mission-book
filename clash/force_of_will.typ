@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [Force of Will],
-  image: "images/berserk.png",
+  image: "images/spells/berserk.png",
 ) <force-of-will>
 
 #columns(2)[

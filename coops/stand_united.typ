@@ -2,7 +2,7 @@
 #scenario(
   type: [Cooperative Scenario],
   title: [Stand United],
-  image: "images/interference.png",
+  image: "images/skills/interference.png",
 ) <stand-united>
 
 #show: closer.with(cs: 90%)

@@ -3,7 +3,7 @@
 #scenario(
   type: [Rampart coop Campaign − Elixir of Life],
   title: [1\. Graduation Exercise],
-  image: "images/gelu.png",
+  image: "images/heroes/gelu.png",
   campaign: [Elixir of Life],
 ) <rampart-graduation-exercise>
 

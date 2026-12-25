@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash/Alliance Scenario],
   title: [Shattered Alliance],
-  image: "images/clone.png",
+  image: "images/spells/clone.png",
 ) <shattered-alliance>
 
 #columns(2)[

@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash/Alliance Scenario],
   title: [Mystical Foreland],
-  image: "images/pathfinding.png",
+  image: "images/skills/pathfinding.png",
 ) <mystical-foreland>
 
 #show: closer.with(pl: 80%, fr: 95%)

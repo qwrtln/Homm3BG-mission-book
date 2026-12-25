@@ -3,7 +3,7 @@
 #scenario(
   type: [Castle Campaign − The Queen's Gambit],
   title: [3\. Two Knights Defense],
-  image: "images/catherine.png",
+  image: "images/heroes/catherine.png",
   lines: per-language(1, pl: 2, fr: 2),
 ) <castle-two-knights-defense>
 

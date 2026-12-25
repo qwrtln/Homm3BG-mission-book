@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [Dragnarøk],
-  image: "images/blind.png",
+  image: "images/spells/blind.png",
 ) <dragnarok>
 
 #columns(2, fill-page: false)[

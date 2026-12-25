@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [Controlled Chaos],
-  image: "images/dimension_door.png",
+  image: "images/spells/dimension_door.png",
 ) <controlled-chaos>
 
 #columns(2)[

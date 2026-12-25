@@ -359,7 +359,7 @@ export const PANES: readonly WizardPane[] = [
 ];
 
 function contextOf(wizard: WizardState, panel: UploadPanelState): PaneContext {
-  return { fields: wizard.fields, headerPath: panel.header?.path ?? null, maps: stagedMaps(panel) };
+  return { fields: wizard.fields, headerPath: panel.header?.path ?? wizard.fields.headerPick, maps: stagedMaps(panel) };
 }
 
 function currentContext(): PaneContext {
@@ -518,6 +518,11 @@ export function updateFields(change: Partial<WizardFields> | ((fields: WizardFie
     error: null,
     fields: { ...wizard.fields, ...(typeof change === "function" ? change(wizard.fields) : change) },
   }));
+}
+
+/** Takes one of the book's own pictures as the header image. */
+export function pickWizardPicture(path: string): void {
+  updateFields({ headerPick: path });
 }
 
 /** The scenario's name was typed in. The images are named after it until the contributor renames them. */
@@ -796,7 +801,10 @@ export function relanguageWizard(from: Language, to: Language): void {
 export function initWizard(): void {
   configureUploadPanel("wizard", {
     slug: () => sanitizeFilename(store.getState().wizard.fields.name),
-    // The wizard renders from the panel's state, so there is nothing to refresh by hand.
-    onChange: () => {},
+    // An uploaded header image takes the place of a picked picture.
+    onChange: () => {
+      const { uploadPanels, wizard } = store.getState();
+      if (uploadPanels.wizard.header && wizard.fields.headerPick) updateFields({ headerPick: null });
+    },
   });
 }

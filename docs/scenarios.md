@@ -54,7 +54,7 @@ Other game types (Clash, Alliance, Cooperative) don't need it.
 #scenario(
   type: [Castle Campaign − The Queen's Gambit],
   title: [1\. Greek Gift],
-  image: "images/catherine.png",
+  image: "images/heroes/catherine.png",
   campaign: [The Queen's Gambit],
 ) <castle-greek-gift>
 ```

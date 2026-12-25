@@ -3,7 +3,7 @@
 #scenario(
   type: [Cooperative Scenario],
   title: [The Valley of Wild Magic],
-  image: "images/magic_mirror.png",
+  image: "images/spells/magic_mirror.png",
 ) <the-valley-of-wild-magic>
 
 #columns(2, fill-page: false)[

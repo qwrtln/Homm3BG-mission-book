@@ -922,7 +922,7 @@ test("the uploads dialog opens from the header, closes, and names the header aft
   const headerCard = page.locator("#upload-header-card");
   const headerRename = page.locator("#upload-header-name");
   await expect(headerCard).toBeHidden();
-  await expect(page.locator("#upload-header-add")).toHaveText("+ Add header image");
+  await expect(page.locator("#upload-header-add")).toHaveText("Upload an image");
   await page.locator("#upload-header").setInputFiles(fakeFile("probe-header.png"));
   await expect(headerCard).toBeVisible();
   await expect(headerCard).toContainText("probe-header.png");
@@ -930,7 +930,7 @@ test("the uploads dialog opens from the header, closes, and names the header aft
   await expect(page.locator("#upload-header-preview")).toHaveAttribute("src", /^blob:/);
   await expect(page.locator("#toast")).toBeVisible();
   await expect(page.locator("#toast")).toHaveText(`Header image uploaded as ${SLUG}.png.`);
-  await expect(page.locator("#upload-header-add")).toHaveText("Replace header image");
+  await expect(page.locator("#upload-header-add")).toHaveText("Upload an image");
   expect(await stagedPaths(page)).toEqual([`assets/images/${SLUG}.png`]);
 
   // Retyping the target name re-stages it; a name with spaces or TeX-hostile
@@ -961,7 +961,7 @@ test("the uploads dialog opens from the header, closes, and names the header aft
   // The card's remove button unstages the header and puts the add button back.
   await page.getByRole("button", { name: "Remove header image" }).click();
   await expect(headerCard).toBeHidden();
-  await expect(page.locator("#upload-header-add")).toHaveText("+ Add header image");
+  await expect(page.locator("#upload-header-add")).toHaveText("Upload an image");
   expect(await stagedPaths(page)).toEqual([]);
 
   expect(errors, "the page reported errors while uploading").toEqual([]);
