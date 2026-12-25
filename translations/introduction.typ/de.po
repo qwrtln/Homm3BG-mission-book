@@ -59,7 +59,7 @@ msgstr "Wobei:"
 #: sections/introduction.typ:19
 #, no-wrap
 msgid "*P* -- number of players"
-msgstr "*F* -- Fraktionsanzahl"
+msgstr "*S* -- Spieleranzahl"
 
 #. type: text
 #: sections/introduction.typ:21
