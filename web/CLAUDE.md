@@ -316,12 +316,13 @@ frame and `components/MapEditorDialog.tsx` draws it. The other end is
 `?embed=<origin>` in an iframe: change the protocol on both sides together.
 
 - `mapEditorBase()` picks the address: `VITE_MAP_EDITOR_URL`, else the hosted
-  fork. To work on both sides, run the editor with
+  site. To work on both sides, run the editor with
   `npx nx serve --no-cloud --port 4200 '--headers.Access-Control-Allow-Origin=*'`
   and the builder with `VITE_MAP_EDITOR_URL=http://localhost:4200/ web/serve.sh`.
-- Never add `allow-same-origin` to the iframe's `sandbox`. The hosted editor
-  shares this app's origin and loads a third-party script, and `localStorage`
-  holds the GitHub token. The frame's origin is therefore opaque: its host must
+- Never add `allow-same-origin` to the iframe's `sandbox`. The editor is
+  another party's site and loads a third-party script, and this app's
+  `localStorage` holds the GitHub token: a copy hosted on this origin could read
+  it. The frame's origin is therefore opaque: its host must
   send `Access-Control-Allow-Origin: *`, and a message is trusted by its
   `event.source`, not its `event.origin`.
 
