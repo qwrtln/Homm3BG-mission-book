@@ -57,8 +57,8 @@ msgstr "Długość Scenariusza"
 #. type: text
 #: coops/titans_stronghold.typ:22
 #, no-wrap
-msgid "This Scenario is played over 16 Rounds (15 on Impossible difficulty)."
-msgstr "Ten Scenariusz rozgrywany jest w 16 Rundach (15 na Niemożliwym poziomie trudności)."
+msgid "16 Rounds (15 on Impossible difficulty)"
+msgstr "16 Rund (15 na Niemożliwym poziomie trudności)"
 
 #. type: text
 #: coops/titans_stronghold.typ:24
@@ -69,8 +69,8 @@ msgstr "Przygotowanie Graczy"
 #. type: text
 #: coops/titans_stronghold.typ:26
 #, no-wrap
-msgid "*Player Count:* 1 -- 6"
-msgstr "*Liczba Graczy:* 1 -- 6"
+msgid "*Player Count:* 1--6"
+msgstr "*Liczba Graczy:* 1--6"
 
 #. type: text
 #: coops/titans_stronghold.typ:28

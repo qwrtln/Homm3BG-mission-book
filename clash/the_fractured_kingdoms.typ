@@ -16,11 +16,11 @@
 
   == Scenario Length
 
-  This Scenario is played over 16 Rounds.
+  16 Rounds
 
   == Player Setup
 
-  *Player Count:* 5 free-for-all
+  *Player Count:* 5 (free-for-all)
 
   *Starting Resources:* 10~:gold:, 6~:building_materials:, 1~:valuables:
 

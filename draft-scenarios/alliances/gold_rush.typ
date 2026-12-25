@@ -15,11 +15,11 @@
 
   == Scenario Length
 
-  This Scenario is played over 13 Rounds.
+  13 Rounds
 
   == Player Setup
 
-  *Player Count:* 1, 2 or 4 (Alliance variant)
+  *Player Count:* 1, 2 or 4 (2vs2)
 
   *Starting Resources:* 15~:gold:, 3~:building_materials:, 1~:valuables:
 

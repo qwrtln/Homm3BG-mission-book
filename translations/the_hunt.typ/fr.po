@@ -56,8 +56,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: clash/the_hunt.typ:19
 #, no-wrap
-msgid "This Scenario is played over 14 Rounds."
-msgstr "Ce Scénario se joue en 14 Manches."
+msgid "14 Rounds"
+msgstr "14 manches"
 
 #. type: text
 #: clash/the_hunt.typ:21

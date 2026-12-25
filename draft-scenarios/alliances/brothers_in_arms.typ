@@ -19,7 +19,7 @@
 
   == Player Setup
 
-  *Player Count:* 4 (2vs2 Alliance)
+  *Player Count:* 4 (2vs2)
 
   *Starting Resources:* 20~:gold:, 3~:building_materials:, 1~:valuables:
 

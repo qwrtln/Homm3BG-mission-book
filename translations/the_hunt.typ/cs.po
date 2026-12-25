@@ -57,8 +57,8 @@ msgstr "Délka Scénáře"
 #. type: text
 #: clash/the_hunt.typ:19
 #, no-wrap
-msgid "This Scenario is played over 14 Rounds."
-msgstr "Tento Scénář se hraje na 14 Kol."
+msgid "14 Rounds"
+msgstr "14 Kol"
 
 #. type: text
 #: clash/the_hunt.typ:21

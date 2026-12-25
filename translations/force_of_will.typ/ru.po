@@ -57,7 +57,7 @@ msgstr "Длительность сценария"
 #: clash/force_of_will.typ:21
 #, no-wrap
 msgid "10 Rounds"
-msgstr ""
+msgstr "10 раундов"
 
 #. type: text
 #: clash/force_of_will.typ:23
@@ -69,7 +69,7 @@ msgstr ""
 #: clash/force_of_will.typ:25
 #, no-wrap
 msgid "*Player Count:* 2 or 3"
-msgstr ""
+msgstr "*Число игроков:* 2 или 3"
 
 #. type: text
 #: clash/force_of_will.typ:27

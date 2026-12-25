@@ -62,8 +62,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: coops/close_to_enemies.typ:21
 #, no-wrap
-msgid "This Scenario is played over 7 Rounds."
-msgstr "Ce scénario se joue en 7 Manches."
+msgid "7 Rounds"
+msgstr "7 manches"
 
 #. type: text
 #: coops/close_to_enemies.typ:23
@@ -75,7 +75,7 @@ msgstr "Préparation des Joueurs"
 #: coops/close_to_enemies.typ:25
 #, no-wrap
 msgid "*Player Count:* 1--6"
-msgstr "*Nombre de Joueurs :* 1 -- 6"
+msgstr "*Nombre de Joueurs :* 1--6"
 
 #. type: text
 #: coops/close_to_enemies.typ:27

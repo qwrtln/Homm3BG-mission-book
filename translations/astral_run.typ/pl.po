@@ -50,8 +50,8 @@ msgstr "Długość Scenariusza"
 #. type: text
 #: clash/astral_run.typ:16
 #, no-wrap
-msgid "Up to 11 or 15 Rounds"
-msgstr "Do 11 albo 15 Rund"
+msgid "11 or 15 Rounds"
+msgstr "11 lub 15 Rund"
 
 #. type: text
 #: clash/astral_run.typ:18

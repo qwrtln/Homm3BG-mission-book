@@ -58,8 +58,8 @@ msgstr "Długość Scenariusza"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:25
 #, no-wrap
-msgid "This Scenario plays out over 14 Rounds."
-msgstr "Ten Scenariusz rozgrywany jest w 14 Rundach."
+msgid "14 Rounds"
+msgstr "14 Rund"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:27

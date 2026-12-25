@@ -56,8 +56,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:21
 #, no-wrap
-msgid "This Scenario plays out over 16 Rounds."
-msgstr "Ce Scénario se joue en 16 manches."
+msgid "16 Rounds"
+msgstr "16 manches"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:23

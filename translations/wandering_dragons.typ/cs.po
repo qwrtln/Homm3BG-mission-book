@@ -64,9 +64,8 @@ msgstr "Příprava Hráče"
 
 #. type: text
 #: coops/wandering_dragons.typ:24
-#, fuzzy, no-wrap
-#| msgid "*Player Count:* 2 or 3"
-msgid "*Player Count:* 2--3"
+#, no-wrap
+msgid "*Player Count:* 2 or 3"
 msgstr "*Počet Hráčů:* 2 nebo 3"
 
 #. type: text

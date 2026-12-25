@@ -57,8 +57,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: coops/titans_stronghold.typ:22
 #, no-wrap
-msgid "This Scenario is played over 16 Rounds (15 on Impossible difficulty)."
-msgstr "Ce Scénario se joue en 16 manches maximum (15 en difficulté impossible)."
+msgid "16 Rounds (15 on Impossible difficulty)"
+msgstr "16 manches (15 en difficulté impossible)"
 
 #. type: text
 #: coops/titans_stronghold.typ:24
@@ -69,8 +69,8 @@ msgstr "Préparation des Joueurs"
 #. type: text
 #: coops/titans_stronghold.typ:26
 #, no-wrap
-msgid "*Player Count:* 1 -- 6"
-msgstr "*Nombre de Joueurs :* 1 -- 6"
+msgid "*Player Count:* 1--6"
+msgstr "*Nombre de Joueurs :* 1--6"
 
 #. type: text
 #: coops/titans_stronghold.typ:28

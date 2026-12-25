@@ -54,7 +54,7 @@ msgstr "Szenariolänge"
 #: coops/the_ambushed_accord.typ:19
 #, no-wrap
 msgid "14 Rounds"
-msgstr ""
+msgstr "14 Runden"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:21
@@ -64,10 +64,9 @@ msgstr "Spielervorbereitung"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:23
-#, fuzzy, no-wrap
-#| msgid "*Player Count:* 1--6"
+#, no-wrap
 msgid "*Player Count:* 2--6"
-msgstr "*Spieleranzahl:* 1--6"
+msgstr "*Spieleranzahl:* 2--6"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:25

@@ -57,8 +57,8 @@ msgstr "Szenariolänge"
 #. type: text
 #: clash/bloody_grail.typ:20
 #, no-wrap
-msgid "This Scenario is played over 13 Rounds."
-msgstr "Dieses Szenario dauert 13 Runden."
+msgid "13 Rounds"
+msgstr "13 Runden"
 
 #. type: text
 #: clash/bloody_grail.typ:22
@@ -70,7 +70,7 @@ msgstr "Spielvorbereitung"
 #: clash/bloody_grail.typ:24
 #, no-wrap
 msgid "*Player Count:* 2 or 4"
-msgstr "*Fraktionsanzahl:* 2 oder 4"
+msgstr "*Spieleranzahl:* 2 oder 4"
 
 #. type: text
 #: clash/bloody_grail.typ:26

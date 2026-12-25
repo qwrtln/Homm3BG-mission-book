@@ -62,8 +62,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: campaigns/castle_greek_gift.typ:21
 #, no-wrap
-msgid "This Scenario plays out over 8 Rounds."
-msgstr "Ce scénario se joue en 8 Manches."
+msgid "8 Rounds"
+msgstr "8 manches"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:23

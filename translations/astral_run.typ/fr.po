@@ -49,8 +49,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: clash/astral_run.typ:16
 #, no-wrap
-msgid "Up to 11 or 15 Rounds"
-msgstr "Jusqu'à 11 ou 15 manches"
+msgid "11 or 15 Rounds"
+msgstr "11 ou 15 manches"
 
 #. type: text
 #: clash/astral_run.typ:18

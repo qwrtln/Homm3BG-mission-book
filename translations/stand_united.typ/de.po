@@ -57,8 +57,8 @@ msgstr "Szenariolänge"
 #. type: text
 #: coops/stand_united.typ:18
 #, no-wrap
-msgid "This Scenario is played over 9 Rounds."
-msgstr ""
+msgid "9 Rounds"
+msgstr "9 Runden"
 
 #. type: text
 #: coops/stand_united.typ:20
@@ -70,7 +70,7 @@ msgstr "Spielervorbereitung"
 #: coops/stand_united.typ:22
 #, no-wrap
 msgid "*Player Count:* 2--4"
-msgstr ""
+msgstr "*Spieleranzahl:* 2--4"
 
 #. type: text
 #: coops/stand_united.typ:24

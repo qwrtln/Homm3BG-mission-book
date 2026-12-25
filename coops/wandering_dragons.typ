@@ -23,7 +23,7 @@
 
   == Player Setup
 
-  *Player Count:* 2--3
+  *Player Count:* 2 or 3
 
   *Starting Resources:* 6~:gold:, 2~:building_materials:
 

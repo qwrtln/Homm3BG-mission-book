@@ -57,8 +57,8 @@ msgstr "Délka Scénáře"
 #. type: text
 #: coops/stand_united.typ:18
 #, no-wrap
-msgid "This Scenario is played over 9 Rounds."
-msgstr "Tento Scénář se hraje na 9 Kol."
+msgid "9 Rounds"
+msgstr "9 Kol"
 
 #. type: text
 #: coops/stand_united.typ:20

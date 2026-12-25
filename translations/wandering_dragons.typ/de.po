@@ -64,8 +64,8 @@ msgstr "Spielvorbereitung"
 #. type: text
 #: coops/wandering_dragons.typ:24
 #, no-wrap
-msgid "*Player Count:* 2--3"
-msgstr "*Fraktionsanzahl:* 2 oder 3"
+msgid "*Player Count:* 2 or 3"
+msgstr "*Spieleranzahl:* 2 oder 3"
 
 #. type: text
 #: coops/wandering_dragons.typ:26

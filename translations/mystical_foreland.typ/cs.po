@@ -53,7 +53,7 @@ msgstr "Délka Scénáře"
 #: clash/mystical_foreland.typ:19
 #, no-wrap
 msgid "16 Rounds"
-msgstr ""
+msgstr "16 Kol"
 
 #. type: text
 #: clash/mystical_foreland.typ:21
@@ -64,10 +64,9 @@ msgstr "Příprava Hráče"
 
 #. type: text
 #: clash/mystical_foreland.typ:23
-#, fuzzy, no-wrap
-#| msgid "*Player Count:* 2 or 4"
+#, no-wrap
 msgid "*Player Count:* 4"
-msgstr "*Počet Hráčů:* 2 nebo 4"
+msgstr "*Počet Hráčů:* 4"
 
 #. type: text
 #: clash/mystical_foreland.typ:25

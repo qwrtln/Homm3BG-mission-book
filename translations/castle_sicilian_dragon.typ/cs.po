@@ -57,8 +57,8 @@ msgstr "Délka Scénáře"
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:19
 #, no-wrap
-msgid "This Scenario plays out over 11 Rounds."
-msgstr "Tento Scénář se hraje na 11 Kol."
+msgid "11 Rounds"
+msgstr "11 Kol"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:21

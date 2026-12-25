@@ -67,8 +67,8 @@ msgstr "Préparation des Joueurs"
 #. type: text
 #: clash/arcane_artillery.typ:23
 #, no-wrap
-msgid "*Player Count:* 2--6 Player FFA or 2vs2, 2vs2vs2, 3vs3 Alliance"
-msgstr "*Nombre de Joueurs :* 2--6 en chacun pour soi, ou Alliance 2c2, 2c2c2, 3c3"
+msgid "*Player Count:* 2--6 (free-for-all or 2vs2, 2vs2vs2, 3vs3)"
+msgstr "*Nombre de Joueurs :* 2--6 (chacun pour soi ou 2c2, 2c2c2, 3c3)"
 
 #. type: text
 #: clash/arcane_artillery.typ:25

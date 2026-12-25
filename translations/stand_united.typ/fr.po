@@ -56,8 +56,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: coops/stand_united.typ:18
 #, no-wrap
-msgid "This Scenario is played over 9 Rounds."
-msgstr "Ce Scénario se joue en 9 Manches."
+msgid "9 Rounds"
+msgstr "9 manches"
 
 #. type: text
 #: coops/stand_united.typ:20
@@ -69,7 +69,7 @@ msgstr "Préparation des Joueurs"
 #: coops/stand_united.typ:22
 #, no-wrap
 msgid "*Player Count:* 2--4"
-msgstr "*Nombre de Joueurs :* 2 -- 4"
+msgstr "*Nombre de Joueurs :* 2--4"
 
 #. type: text
 #: coops/stand_united.typ:24

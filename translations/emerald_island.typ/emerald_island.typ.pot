@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 21:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -55,7 +55,7 @@ msgstr ""
 #. type: text
 #: coops/emerald_island.typ:20
 #, no-wrap
-msgid "This Scenario is played over 8 Rounds."
+msgid "8 Rounds"
 msgstr ""
 
 #. type: text
@@ -67,7 +67,7 @@ msgstr ""
 #. type: text
 #: coops/emerald_island.typ:24
 #, no-wrap
-msgid "*Player Count:* 1 -- 4"
+msgid "*Player Count:* 1--4"
 msgstr ""
 
 #. type: text
@@ -269,25 +269,25 @@ msgid "Capture a Mine or Settlement that is already Flagged."
 msgstr ""
 
 #. type: text
-#: coops/emerald_island.typ:84
+#: coops/emerald_island.typ:81
 #, no-wrap
 msgid "1-PLAYER SCENARIO"
 msgstr ""
 
 #. type: text
-#: coops/emerald_island.typ:85
+#: coops/emerald_island.typ:82
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr ""
 
 #. type: text
-#: coops/emerald_island.typ:86
+#: coops/emerald_island.typ:83
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
 msgstr ""
 
 #. type: text
-#: coops/emerald_island.typ:87
+#: coops/emerald_island.typ:84
 #, no-wrap
 msgid "4-PLAYER SCENARIO"
 msgstr ""
