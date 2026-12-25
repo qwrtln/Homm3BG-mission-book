@@ -227,6 +227,16 @@ test("Tab indents, picks a completion, and leaves the editor after Esc", async (
     expect(await editorText(page)).toBe("a\nb\nc");
   });
 
+  await test.step("an outdent opens no completion list, which would take the next Esc", async () => {
+    await setEditorValue(page, "  Gain :go");
+    await setCursor(page, 0, 10);
+    await page.keyboard.press("Shift+Tab");
+    expect(await editorLine(page, 0)).toBe("Gain :go");
+    // Past the wait for a list that a deletion opens.
+    await page.waitForTimeout(300);
+    await expect(completionList(page)).toHaveCount(0);
+  });
+
   await test.step("Esc then Tab leaves the editor and does not change the source", async () => {
     const original = "unchanged";
     await setEditorValue(page, original);

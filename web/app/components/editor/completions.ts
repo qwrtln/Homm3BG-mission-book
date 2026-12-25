@@ -132,7 +132,11 @@ const editHooks = ViewPlugin.fromClass(
 
     update(update: ViewUpdate): void {
       const view = this.view;
-      if (update.transactions.some((tr) => tr.isUserEvent("delete") || tr.isUserEvent("input.paste"))) {
+      // An outdent is a "delete.dedent": it removes no text the author typed.
+      const opens = update.transactions.some(
+        (tr) => (tr.isUserEvent("delete") && !tr.isUserEvent("delete.dedent")) || tr.isUserEvent("input.paste"),
+      );
+      if (opens) {
         clearTimeout(this.timer);
         this.timer = setTimeout(() => {
           if (view.hasFocus && completionStatus(view.state) === null) startCompletion(view);
