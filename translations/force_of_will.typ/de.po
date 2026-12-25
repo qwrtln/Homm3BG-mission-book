@@ -70,7 +70,7 @@ msgstr "Spielvorbereitung"
 #: clash/force_of_will.typ:25
 #, no-wrap
 msgid "*Player Count:* 2 or 3"
-msgstr "*Spieleranzahl:* 2 oder 3"
+msgstr "*Fraktionsanzahl:* 2 oder 3"
 
 #. type: text
 #: clash/force_of_will.typ:27

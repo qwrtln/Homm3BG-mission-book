@@ -70,7 +70,7 @@ msgstr "Spielvorbereitung"
 #: clash/the_hunt.typ:23
 #, no-wrap
 msgid "*Player Count:* 2 or 3"
-msgstr "*Spieleranzahl:* 2 oder 3"
+msgstr "*Fraktionsanzahl:* 2 oder 3"
 
 #. type: text
 #: clash/the_hunt.typ:25
@@ -131,28 +131,28 @@ msgstr ""
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
 msgid "*For a 2-player Scenario:*"
-msgstr "S × Startgebiete (I)"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: clash/the_hunt.typ:42
 #, fuzzy, no-wrap
 #| msgid "2P × Far (II--III) Map Tile"
 msgid "2 × Starting (I) Map Tile"
-msgstr "2S × Ferne Gebiete (II--III)"
+msgstr "2F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: clash/the_hunt.typ:43
 #, fuzzy, no-wrap
 #| msgid "2P × Near (IV--V) Map Tile"
 msgid "2 × Far (II--III) Map Tile"
-msgstr "2S × Nahe Gebiete (IV--V)"
+msgstr "2F × Nahe Gebiete (IV--V)"
 
 #. type: text
 #: clash/the_hunt.typ:44
 #, fuzzy, no-wrap
 #| msgid "(P + 1) × Center (VI--VII) Map Tile"
 msgid "2 × Near (IV--V) Map Tile"
-msgstr "(S + 1) × Zentrale Gebiete (VI--VII)"
+msgstr "(F + 1) × Zentrale Gebiete (VI--VII)"
 
 #. type: text
 #: clash/the_hunt.typ:45 clash/the_hunt.typ:53

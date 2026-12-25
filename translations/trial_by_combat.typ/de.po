@@ -64,7 +64,7 @@ msgstr "Spielvorbereitung"
 #: clash/trial_by_combat.typ:20
 #, no-wrap
 msgid "*Player Count:* 2--4"
-msgstr "*Spieleranzahl:* 2--4"
+msgstr "*Fraktionsanzahl:* 2--4"
 
 #. type: text
 #: clash/trial_by_combat.typ:22

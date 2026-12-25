@@ -72,7 +72,7 @@ msgstr "Spielvorbereitung"
 #: clash/arcane_artillery.typ:23
 #, no-wrap
 msgid "*Player Count:* 2--6 (free-for-all or 2vs2, 2vs2vs2, 3vs3)"
-msgstr "*Spieleranzahl:* 2--6 (jeder gegen jeden oder 2vs2, 2vs2vs2, 3vs3)"
+msgstr "*Fraktionsanzahl:* 2--6 (jeder gegen jeden oder 2vs2, 2vs2vs2, 3vs3)"
 
 #. type: text
 #: clash/arcane_artillery.typ:25
@@ -143,49 +143,49 @@ msgstr ""
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
 msgid "*For a 2-player Scenario:*"
-msgstr "S × Startgebiete (I)"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: clash/arcane_artillery.typ:43
 #, fuzzy, no-wrap
 #| msgid "2P × Far (II--III) Map Tile"
 msgid "2 × Starting (I) Map Tile"
-msgstr "2S × Ferne Gebiete (II--III)"
+msgstr "2F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: clash/arcane_artillery.typ:44
 #, fuzzy, no-wrap
 #| msgid "2P × Near (IV--V) Map Tile"
 msgid "4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
-msgstr "2S × Nahe Gebiete (IV--V)"
+msgstr "2F × Nahe Gebiete (IV--V)"
 
 #. type: text
 #: clash/arcane_artillery.typ:45 clash/arcane_artillery.typ:50
 #, fuzzy, no-wrap
 #| msgid "(P + 1) × Center (VI--VII) Map Tile"
 msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
-msgstr "(S + 1) × Zentrale Gebiete (VI--VII)"
+msgstr "(F + 1) × Zentrale Gebiete (VI--VII)"
 
 #. type: text
 #: clash/arcane_artillery.typ:47
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
 msgid "*For a 3-6 player Scenario:*"
-msgstr "S × Startgebiete (I)"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: clash/arcane_artillery.typ:48
 #, fuzzy, no-wrap
 #| msgid "2P × Far (II--III) Map Tile"
 msgid "P × Starting (I) Map Tile"
-msgstr "2S × Ferne Gebiete (II--III)"
+msgstr "2F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: clash/arcane_artillery.typ:49
 #, fuzzy, no-wrap
 #| msgid "2P × Near (IV--V) Map Tile"
 msgid "6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
-msgstr "2S × Nahe Gebiete (IV--V)"
+msgstr "2F × Nahe Gebiete (IV--V)"
 
 #. type: text
 #: clash/arcane_artillery.typ:52

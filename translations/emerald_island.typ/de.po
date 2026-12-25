@@ -70,7 +70,7 @@ msgstr "Spielervorbereitung"
 #: coops/emerald_island.typ:24
 #, no-wrap
 msgid "*Player Count:* 1--4"
-msgstr "*Spieleranzahl:* 1--4"
+msgstr "*Fraktionsanzahl:* 1--4"
 
 #. type: text
 #: coops/emerald_island.typ:26
@@ -124,19 +124,19 @@ msgstr "Vorbereitung der Karte"
 #: coops/emerald_island.typ:40
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_S_ steht für die Spieleranzahl):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_F_ steht für die Fraktionsanzahl):"
 
 #. type: text
 #: coops/emerald_island.typ:41
 #, no-wrap
 msgid "P × Starting (I) Map Tile"
-msgstr "S × Startgebiete (I)"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: coops/emerald_island.typ:42
 #, no-wrap
 msgid "4P × Far (II--III) Map Tile"
-msgstr "4S × Ferne Gebiete (II--III)"
+msgstr "4F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: coops/emerald_island.typ:44

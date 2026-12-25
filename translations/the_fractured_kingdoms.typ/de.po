@@ -64,7 +64,7 @@ msgstr "Spielvorbereitung"
 #: clash/the_fractured_kingdoms.typ:20
 #, no-wrap
 msgid "*Player Count:* 5 (free-for-all)"
-msgstr "*Spieleranzahl:* 5 (jeder gegen jeden)"
+msgstr "*Fraktionsanzahl:* 5 (jeder gegen jeden)"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:22

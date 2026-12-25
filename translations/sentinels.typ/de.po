@@ -68,7 +68,7 @@ msgstr "Spielervorbereitung"
 #: coops/sentinels.typ:24 clash/chain_link.typ:20 clash/dragoncurse_castle.typ:25
 #, no-wrap
 msgid "*Player Count:* 2"
-msgstr "*Spieleranzahl:* 2"
+msgstr "*Fraktionsanzahl:* 2"
 
 #. type: text
 #: coops/sentinels.typ:26 clash/astral_run.typ:22

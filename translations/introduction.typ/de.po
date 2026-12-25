@@ -47,7 +47,7 @@ msgstr "Ihr könnt eure#strong[minimale] Spielzeit mit der folgenden Formel absc
 #: sections/introduction.typ:15
 #, no-wrap
 msgid "Play Time = *_P_×_R_×5* [min]"
-msgstr "Spieldauer = *_S_×_R_×5* [min]"
+msgstr "Spieldauer = *_F_×_R_×5* [min]"
 
 #. type: text
 #: sections/introduction.typ:17
@@ -59,7 +59,7 @@ msgstr "Wobei:"
 #: sections/introduction.typ:19
 #, no-wrap
 msgid "*P* -- number of players"
-msgstr "*S* -- Spieleranzahl"
+msgstr "*F* -- Fraktionsanzahl"
 
 #. type: text
 #: sections/introduction.typ:21

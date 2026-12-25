@@ -70,7 +70,7 @@ msgstr "Spielvorbereitung"
 #: clash/bloody_grail.typ:24
 #, no-wrap
 msgid "*Player Count:* 2 or 4"
-msgstr "*Spieleranzahl:* 2 oder 4"
+msgstr "*Fraktionsanzahl:* 2 oder 4"
 
 #. type: text
 #: clash/bloody_grail.typ:26

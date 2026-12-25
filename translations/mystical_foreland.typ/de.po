@@ -66,7 +66,7 @@ msgstr "Spielvorbereitung"
 #: clash/mystical_foreland.typ:23
 #, no-wrap
 msgid "*Player Count:* 4"
-msgstr "*Spieleranzahl:* 4"
+msgstr "*Fraktionsanzahl:* 4"
 
 #. type: text
 #: clash/mystical_foreland.typ:25
@@ -123,28 +123,28 @@ msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der A
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
 msgid "4 × Starting (I) Map Tiles"
-msgstr "S × Startgebiete (I)"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: clash/mystical_foreland.typ:39
 #, fuzzy, no-wrap
 #| msgid "2P × Far (II--III) Map Tile"
 msgid "8 × Far (II--III) Map Tiles"
-msgstr "2S × Ferne Gebiete (II--III)"
+msgstr "2F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: clash/mystical_foreland.typ:40
 #, fuzzy, no-wrap
 #| msgid "2P × Near (IV--V) Map Tile"
 msgid "14 × Near (IV--V) Map Tiles (6 Land, 6 Sea, 2 Subterranean). These Tiles should not contain any Obelisks."
-msgstr "2S × Nahe Gebiete (IV--V)"
+msgstr "2F × Nahe Gebiete (IV--V)"
 
 #. type: text
 #: clash/mystical_foreland.typ:41
 #, fuzzy, no-wrap
 #| msgid "(P + 1) × Center (VI--VII) Map Tile"
 msgid "3 × Center (VI--VII) Map Tiles (1 Grail, 1 Sea, 1 Subterranean)"
-msgstr "(S + 1) × Zentrale Gebiete (VI--VII)"
+msgstr "(F + 1) × Zentrale Gebiete (VI--VII)"
 
 #. type: text
 #: clash/mystical_foreland.typ:43
