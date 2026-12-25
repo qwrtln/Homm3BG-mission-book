@@ -2,7 +2,7 @@
 // section, at the cursor when the cursor is there. Pure text in, offsets out,
 // so tier 1 tests it without an editor.
 
-import { ITEM, type Phrase, pastBracket, sectionHeading, sectionKey } from "./phrasebook.ts";
+import { ITEM, type Phrase, pastBracket, sectionHeading, sectionKey, unitsLabel } from "./phrasebook.ts";
 import { withoutComments } from "./typst-source.ts";
 
 /** An edit that puts a phrase in, and what the dialog says about it. */
@@ -121,6 +121,41 @@ export function belongsUnder(phrase: Pick<Phrase, "section" | "spellings">, head
   return [phrase.section, ...(phrase.spellings ?? [])].some((name) => sectionKey(name) === key);
 }
 
+/** The Starting Units label of a scenario and the list under it. */
+interface UnitsList {
+  label: string;
+  /** the label's line, and its indentation */
+  line: number;
+  indent: string;
+  items: Block[];
+}
+
+function unitsList(code: string[], sections: Section[]): UnitsList | null {
+  const line = code.findIndex((text) => unitsLabel(text) !== null);
+  for (const { blocks } of sections) {
+    const at = blocks.findIndex(({ start, end }) => line >= start && line <= end);
+    if (at < 0) continue;
+    const items: Block[] = [];
+    for (const block of blocks.slice(at + 1)) {
+      if (!block.item) break;
+      items.push(block);
+    }
+    return { label: unitsLabel(code[line]) ?? "", line, indent: indentOf(code[line]), items };
+  }
+  return null;
+}
+
+/** Whether a line is the Starting Units label or in the list under it. */
+export function inUnitsList(source: string, line: number): boolean {
+  const code = codeLines(source);
+  const list = unitsList(code, sectionsOf(code));
+  return list !== null && line >= list.line && line <= (list.items.at(-1)?.end ?? list.line);
+}
+
+/** A Unit line still to be written: the template's "..." or a glyph alone. */
+const isUnitPlaceholder = (line: string): boolean =>
+  line.includes("...") || !/\p{L}/u.test(line.replace(/:[a-z][a-z0-9_-]*:/g, ""));
+
 /** The last line of the run of blocks a block starts or is in: a paragraph must not part a label from its list. */
 function listEnd(section: Section, block: Block): number {
   let { end } = block;
@@ -159,12 +194,16 @@ function nestedItem(code: string[], block: Block, line: number): { after: number
  * of the template, or after the section's last rule. A scenario without the
  * section takes the phrase at the cursor.
  *
+ * A Starting Units line goes into the list under that label: in place of an
+ * unwritten line, the cursor's first, else after the item the cursor is on or
+ * after the last one.
+ *
  * @param cursor the cursor's 0-based line
  */
 export function phrasePlace(
   source: string,
   cursor: number,
-  phrase: Pick<Phrase, "text" | "item" | "section" | "spellings">,
+  phrase: Pick<Phrase, "text" | "item" | "section" | "spellings" | "units">,
 ): PhrasePlace {
   const lines = source.split("\n");
   const code = codeLines(source);
@@ -172,7 +211,8 @@ export function phrasePlace(
   const at = sections.find(({ start, end }) => cursor >= start && cursor <= end);
   const own = sections.filter(({ heading }) => belongsUnder(phrase, heading));
   const target = at && own.includes(at) ? at : own[0];
-  const heading = target?.heading ?? null;
+  const list = phrase.units ? unitsList(code, sections) : null;
+  const heading = list?.label ?? target?.heading ?? null;
 
   const starts: number[] = [];
   let offset = 0;
@@ -242,6 +282,18 @@ export function phrasePlace(
     return phrase.item ? { ...under, insert: `\n${under.insert}`, line: under.line + 1 } : under;
   };
 
+  if (list) {
+    const on = list.items.find(({ start, end }) => cursor >= start && cursor <= end);
+    if (on) {
+      if (isUnitPlaceholder(code[cursor])) return over(cursor, indentOf(lines[cursor]));
+      const { after, indent } = nestedItem(code, on, cursor);
+      return below(after, indent);
+    }
+    const unwritten = list.items.find(({ start }) => isUnitPlaceholder(code[start]));
+    if (unwritten) return over(unwritten.start, unwritten.indent);
+    const last = list.items.at(-1);
+    return last ? below(last.end, last.indent) : below(list.line, list.indent);
+  }
   if (target) return (target === at && atCursor(target)) || atEnd(target);
   if (at) return atCursor(at) ?? atEnd(at);
   // Outside every section, above the text or below it, a rule would break the page.

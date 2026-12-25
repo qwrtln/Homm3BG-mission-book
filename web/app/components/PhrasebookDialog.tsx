@@ -29,6 +29,7 @@ function sourceLine({ section, scenarios }: Phrase): string {
 
 /** The name of the wizard field a pick goes to, "" when the dialog writes into the editor. */
 function wizardField({ phrasebookTarget, wizard }: StoreState): string {
+  if (phrasebookTarget === "units") return "Starting units";
   if (phrasebookTarget === "events") return `Round ${eventTarget(wizard.fields)}`;
   if (phrasebookTarget === "rules") return `Rule ${(ruleTarget(wizard.fields.rules) ?? 0) + 1}`;
   if (phrasebookTarget === "victory") return "Victory conditions";
@@ -87,6 +88,7 @@ export function PhrasebookDialog() {
         if (!current) return;
         setLoaded({ language, phrases });
         if (target === "editor") setSection(cursorSection(phrases));
+        else if (target === "units") setSection(phrases.find((phrase) => phrase.units)?.section ?? "");
         else {
           const heading = SCENARIO_TEXT[language].headings[target];
           setSection(phrases.find((phrase) => belongsUnder(phrase, heading))?.section ?? "");

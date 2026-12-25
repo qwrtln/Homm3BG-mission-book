@@ -47,6 +47,9 @@ export function UnitsPane({ hidden }: PaneProps) {
           value={units}
           onChange={(event) => updateFields({ units: event.target.value })}
         />
+        <Button id="wizard-units-phrasebook" variant="link" onClick={() => openWizardPhrasebook("units")}>
+          Choose from the phrasebook…
+        </Button>
       </div>
     </Pane>
   );

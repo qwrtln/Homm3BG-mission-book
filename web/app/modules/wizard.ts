@@ -660,6 +660,14 @@ export function openWizardPhrasebook(field: WizardPhraseField): void {
   openDialog("phrasebook");
 }
 
+/** Adds a Unit on a line of its own, under the ones already there. */
+function addUnit(text: string): void {
+  updateFields(({ units }) => {
+    const before = units.trimEnd();
+    return { units: before ? `${before}\n${text}` : text };
+  });
+}
+
 /** Adds a condition as a paragraph of its own, as the book sets them. */
 function addCondition(field: "victory" | "defeat", text: string): void {
   updateFields((fields) => {
@@ -673,7 +681,10 @@ export function insertWizardPhrase(field: WizardPhraseField, phrase: Phrase): vo
   const text = phraseLine(phrase.text);
   let id: string;
   // The field must be on screen before it can take the focus.
-  if (field === "victory" || field === "defeat") {
+  if (field === "units") {
+    flushSync(() => addUnit(text));
+    id = "wizard-units";
+  } else if (field === "victory" || field === "defeat") {
     flushSync(() => addCondition(field, text));
     id = `wizard-${field}`;
   } else if (field === "events") {
