@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-09-30 12:02+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,17 +16,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
 
-#. type: text
-#: coops/sentinels.typ:4 coops/titans_stronghold.typ:4 coops/emerald_island.typ:4 coops/wandering_dragons.typ:4 coops/close_to_enemies.typ:4 coops/stand_united.typ:4 coops/the_ambushed_accord.typ:4
+#. type: command
+#: coops/sentinels.typ:3
 #, no-wrap
-msgid "Cooperative Scenario"
-msgstr "Kooperatives Szenario"
-
-#. type: text
-#: coops/sentinels.typ:5
-#, no-wrap
-msgid "Sentinels"
-msgstr "Wächter"
+msgid ""
+"#scenario(\n"
+"  type: [Cooperative Scenario],\n"
+"  title: [Sentinels],\n"
+"  image: \"images/sentinel.png\",\n"
+") <sentinels>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kooperatives Szenario],\n"
+"  title: [Wächter],\n"
+"  image: \"images/sentinel.png\",\n"
+") <sentinels>"
 
 #. type: text
 #: coops/sentinels.typ:10
@@ -47,61 +51,61 @@ msgid "_There is a world beyond ours, filled with beasts and monsters, barely co
 msgstr "_Es gibt eine Welt jenseits unserer, voller Bestien und Monster, die nur durch eine Formation aus vier heiligen Obelisken in Schach gehalten wird. Doch die Macht dieser Steine schwindet, und ein Überfall steht unmittelbar bevor. Wenn es so weit ist, stehen nur du und dein Verbündeter zwischen den Horden und der völligen Verwüstung dieser Länder._"
 
 #. type: text
-#: coops/sentinels.typ:18 coops/titans_stronghold.typ:20 coops/emerald_island.typ:18 coops/wandering_dragons.typ:18 coops/close_to_enemies.typ:18 coops/stand_united.typ:16 coops/the_ambushed_accord.typ:17 clash/bloody_grail.typ:16 clash/trial_by_combat.typ:14 clash/astral_run.typ:14 clash/chain_link.typ:14 clash/force_of_will.typ:19 clash/the_fractured_kingdoms.typ:14 clash/arcane_artillery.typ:17 clash/mystical_foreland.typ:16 clash/dragoncurse_castle.typ:19 clash/the_hunt.typ:17 campaigns/inferno_devilish_plan.typ:22 campaigns/inferno_steadwicks_fall.typ:19 campaigns/inferno_deal_with_the_devil.typ:23
+#: coops/sentinels.typ:18
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Szenariolänge"
 
 #. type: text
-#: coops/sentinels.typ:20 clash/chain_link.typ:16 clash/arcane_artillery.typ:19
+#: coops/sentinels.typ:20
 #, no-wrap
 msgid "12 Rounds"
 msgstr "12 Runden"
 
 #. type: text
-#: coops/sentinels.typ:22 coops/titans_stronghold.typ:24 coops/emerald_island.typ:22 coops/wandering_dragons.typ:22 coops/close_to_enemies.typ:22 coops/stand_united.typ:20 coops/the_ambushed_accord.typ:21 clash/bloody_grail.typ:20 clash/trial_by_combat.typ:18 clash/astral_run.typ:18 clash/chain_link.typ:18 clash/force_of_will.typ:23 clash/the_fractured_kingdoms.typ:18 clash/arcane_artillery.typ:21 clash/mystical_foreland.typ:20 clash/dragoncurse_castle.typ:23 clash/the_hunt.typ:21 campaigns/inferno_devilish_plan.typ:26 campaigns/inferno_steadwicks_fall.typ:23 campaigns/inferno_deal_with_the_devil.typ:27 sections/random_scenario.typ:88
+#: coops/sentinels.typ:22
 #, no-wrap
 msgid "Player Setup"
 msgstr "Spielervorbereitung"
 
 #. type: text
-#: coops/sentinels.typ:24 clash/chain_link.typ:20 clash/dragoncurse_castle.typ:25
+#: coops/sentinels.typ:24
 #, no-wrap
 msgid "*Player Count:* 2"
 msgstr "*Fraktionsanzahl:* 2"
 
 #. type: text
-#: coops/sentinels.typ:26 clash/astral_run.typ:22
+#: coops/sentinels.typ:26
 #, no-wrap
 msgid "*Starting Resources:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 msgstr "*Startressourcen:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: coops/sentinels.typ:28 coops/titans_stronghold.typ:30 coops/wandering_dragons.typ:28 clash/trial_by_combat.typ:24 clash/the_hunt.typ:27
+#: coops/sentinels.typ:28
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 msgstr "*Starteinkommen:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: coops/sentinels.typ:30 coops/titans_stronghold.typ:32 coops/emerald_island.typ:30 coops/wandering_dragons.typ:30 coops/close_to_enemies.typ:30 coops/stand_united.typ:28 coops/the_ambushed_accord.typ:29 clash/bloody_grail.typ:28 clash/trial_by_combat.typ:26 clash/astral_run.typ:26 clash/chain_link.typ:26 clash/force_of_will.typ:31 clash/the_fractured_kingdoms.typ:26 clash/arcane_artillery.typ:29 clash/mystical_foreland.typ:28 clash/dragoncurse_castle.typ:31 clash/the_hunt.typ:29 campaigns/castle_greek_gift.typ:33 campaigns/inferno_devilish_plan.typ:36 campaigns/inferno_steadwicks_fall.typ:33 campaigns/inferno_deal_with_the_devil.typ:37
+#: coops/sentinels.typ:30
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Starteinheiten:*"
 
 #. type: text
-#: coops/sentinels.typ:31 clash/bloody_grail.typ:29 clash/chain_link.typ:27 clash/the_hunt.typ:30
+#: coops/sentinels.typ:31
 #, no-wrap
 msgid "A \"Pack\" of the cheapest :bronze: Units"
 msgstr "Ein Rudel der günstigsten :bronze:-Einheiten"
 
 #. type: text
-#: coops/sentinels.typ:32 clash/bloody_grail.typ:30 clash/chain_link.typ:28 clash/the_hunt.typ:31
+#: coops/sentinels.typ:32
 #, no-wrap
 msgid "A \"Few\" of the most expensive :bronze: Units"
 msgstr "Wenige der teuersten :bronze:-Einheiten"
 
 #. type: text
-#: coops/sentinels.typ:34 coops/wandering_dragons.typ:33 campaigns/castle_greek_gift.typ:37
+#: coops/sentinels.typ:34
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling, Citadel"
 msgstr "*Startgebäude:* :bronze:-Behausung, Zitadelle"
@@ -118,26 +122,32 @@ msgstr "*Gebietsvorrat:* Jeder Spieler erhält zufällig 1 Nahes Gebiet (IV--V) 
 msgid "*Additional Bonus:* Search (2) the Artifact Deck"
 msgstr "*Zusätzlicher Bonus:* Durchsuche (2) den Artefaktstapel"
 
+#. type: command
+#: coops/sentinels.typ:40
+#, no-wrap
+msgid "#next-column() // before: == Map Setup"
+msgstr "#next-column()"
+
 #. type: text
-#: coops/sentinels.typ:42 coops/titans_stronghold.typ:44 coops/emerald_island.typ:38 coops/wandering_dragons.typ:37 coops/close_to_enemies.typ:35 coops/stand_united.typ:34 coops/the_ambushed_accord.typ:40 clash/bloody_grail.typ:36 clash/trial_by_combat.typ:32 clash/astral_run.typ:32 clash/chain_link.typ:32 clash/force_of_will.typ:38 clash/the_fractured_kingdoms.typ:31 clash/arcane_artillery.typ:37 clash/mystical_foreland.typ:34 clash/dragoncurse_castle.typ:42 clash/the_hunt.typ:37 campaigns/inferno_devilish_plan.typ:75 campaigns/inferno_steadwicks_fall.typ:74 campaigns/inferno_deal_with_the_devil.typ:52 sections/random_scenario.typ:66
+#: coops/sentinels.typ:42
 #, no-wrap
 msgid "Map Setup"
 msgstr "Vorbereitung der Karte"
 
 #. type: text
-#: coops/sentinels.typ:44 clash/bloody_grail.typ:38 clash/chain_link.typ:34 clash/force_of_will.typ:40 clash/the_fractured_kingdoms.typ:33 clash/arcane_artillery.typ:39 clash/mystical_foreland.typ:36 clash/dragoncurse_castle.typ:44 campaigns/castle_greek_gift.typ:51 campaigns/castle_sicilian_dragon.typ:53 campaigns/castle_two_knights_defense.typ:50 campaigns/inferno_devilish_plan.typ:77
+#: coops/sentinels.typ:44
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
 msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Karte gezeigt:"
 
 #. type: text
-#: coops/sentinels.typ:45 clash/bloody_grail.typ:41 clash/force_of_will.typ:43 clash/arcane_artillery.typ:43 clash/dragoncurse_castle.typ:45 clash/the_hunt.typ:42
+#: coops/sentinels.typ:45
 #, no-wrap
 msgid "2 × Starting (I) Map Tiles"
 msgstr "2 × Startgebiete (I)"
 
 #. type: text
-#: coops/sentinels.typ:46 clash/force_of_will.typ:45
+#: coops/sentinels.typ:46
 #, no-wrap
 msgid "4 × Far (II--III) Map Tiles"
 msgstr "4 × Ferne Gebiete (II--III)"
@@ -149,7 +159,7 @@ msgid "4 × Near (IV--V) Map Tiles with the Obelisk Field"
 msgstr "4 × Nahe Gebiete (IV--V) mit Obelisk"
 
 #. type: text
-#: coops/sentinels.typ:49 coops/titans_stronghold.typ:56 coops/emerald_island.typ:44 coops/wandering_dragons.typ:45 coops/close_to_enemies.typ:52 coops/stand_united.typ:50 coops/the_ambushed_accord.typ:46 clash/bloody_grail.typ:54 clash/astral_run.typ:41 clash/chain_link.typ:42 clash/force_of_will.typ:56 clash/the_fractured_kingdoms.typ:39 clash/arcane_artillery.typ:52 clash/mystical_foreland.typ:44 clash/dragoncurse_castle.typ:50 clash/the_hunt.typ:55 campaigns/castle_greek_gift.typ:68 campaigns/castle_sicilian_dragon.typ:76 campaigns/castle_two_knights_defense.typ:72 campaigns/inferno_devilish_plan.typ:100 campaigns/inferno_steadwicks_fall.typ:109 campaigns/inferno_deal_with_the_devil.typ:77
+#: coops/sentinels.typ:49
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Sieg"
@@ -161,7 +171,7 @@ msgid "Defeat all invading armies."
 msgstr "Besiegt alle einfallenden Armeen."
 
 #. type: text
-#: coops/sentinels.typ:53 coops/titans_stronghold.typ:60 coops/emerald_island.typ:48 coops/close_to_enemies.typ:56 coops/stand_united.typ:54 clash/bloody_grail.typ:58 clash/chain_link.typ:46 clash/force_of_will.typ:60 clash/arcane_artillery.typ:56 clash/mystical_foreland.typ:49 clash/dragoncurse_castle.typ:55 clash/the_hunt.typ:59 campaigns/castle_greek_gift.typ:72 campaigns/castle_sicilian_dragon.typ:81 campaigns/castle_two_knights_defense.typ:76 campaigns/inferno_devilish_plan.typ:104 campaigns/inferno_steadwicks_fall.typ:113 campaigns/inferno_deal_with_the_devil.typ:81
+#: coops/sentinels.typ:53
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Niederlage"
@@ -179,19 +189,19 @@ msgid "One of your Towns is captured, or a Main Hero is defeated in a battle (re
 msgstr "Eine eurer Städte wird eingenommen oder ein Hauptheld wird im Kampf besiegt (Rückzug zählt nicht)."
 
 #. type: text
-#: coops/sentinels.typ:59 coops/titans_stronghold.typ:66 coops/emerald_island.typ:52 coops/wandering_dragons.typ:49 coops/close_to_enemies.typ:61 coops/stand_united.typ:58 coops/the_ambushed_accord.typ:50 clash/bloody_grail.typ:66 clash/trial_by_combat.typ:45 clash/astral_run.typ:55 clash/chain_link.typ:50 clash/force_of_will.typ:64 clash/the_fractured_kingdoms.typ:43 clash/arcane_artillery.typ:62 clash/mystical_foreland.typ:53 clash/dragoncurse_castle.typ:60 clash/the_hunt.typ:63 campaigns/castle_greek_gift.typ:81 campaigns/castle_sicilian_dragon.typ:86 campaigns/castle_two_knights_defense.typ:85 campaigns/inferno_devilish_plan.typ:114 campaigns/inferno_steadwicks_fall.typ:120 campaigns/inferno_deal_with_the_devil.typ:88 sections/random_scenario.typ:129
+#: coops/sentinels.typ:59
 #, no-wrap
 msgid "Timed Events"
 msgstr "Besondere Ereignisse"
 
 #. type: text
-#: coops/sentinels.typ:61 coops/close_to_enemies.typ:77 coops/stand_united.typ:63 clash/astral_run.typ:60 clash/arcane_artillery.typ:69 clash/mystical_foreland.typ:58
+#: coops/sentinels.typ:61
 #, no-wrap
 msgid "*6th Round:*"
 msgstr "*6. Runde:*"
 
 #. type: text
-#: coops/sentinels.typ:62 coops/titans_stronghold.typ:69
+#: coops/sentinels.typ:62
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr "Entfernt alle Statusmarker von allen Wasserrädern, Windmühlen und Mystischen Gärten auf der Abenteuerkarte."
@@ -209,25 +219,25 @@ msgid "*7th and 8th Rounds:*"
 msgstr "*Runden 7 und 8:*"
 
 #. type: text
-#: coops/sentinels.typ:68 clash/mystical_foreland.typ:64 campaigns/inferno_devilish_plan.typ:122
+#: coops/sentinels.typ:68
 #, no-wrap
 msgid "*9th Round:*"
 msgstr "*9. Runde:*"
 
 #. type: text
-#: coops/sentinels.typ:69 clash/mystical_foreland.typ:69 clash/mystical_foreland.typ:77
+#: coops/sentinels.typ:69
 #, no-wrap
 msgid "Repeat the Timed Events of Round 6."
 msgstr "Wiederholt die Ereignisse von Runde 6."
 
 #. type: text
-#: coops/sentinels.typ:71 clash/astral_run.typ:66 clash/mystical_foreland.typ:68 campaigns/inferno_devilish_plan.typ:126 campaigns/inferno_steadwicks_fall.typ:131 campaigns/inferno_deal_with_the_devil.typ:106 sections/random_scenario.typ:137
+#: coops/sentinels.typ:71
 #, no-wrap
 msgid "*10th Round:*"
 msgstr "*10. Runde:*"
 
 #. type: text
-#: coops/sentinels.typ:74 coops/titans_stronghold.typ:73 coops/emerald_island.typ:57 coops/wandering_dragons.typ:58 coops/close_to_enemies.typ:84 coops/stand_united.typ:69 coops/the_ambushed_accord.typ:73 clash/bloody_grail.typ:73 clash/trial_by_combat.typ:62 clash/astral_run.typ:72 clash/chain_link.typ:55 clash/force_of_will.typ:72 clash/the_fractured_kingdoms.typ:51 clash/arcane_artillery.typ:72 clash/mystical_foreland.typ:79 clash/dragoncurse_castle.typ:70 clash/the_hunt.typ:68 campaigns/inferno_devilish_plan.typ:135 campaigns/inferno_steadwicks_fall.typ:150 campaigns/inferno_deal_with_the_devil.typ:120 sections/random_scenario.typ:145
+#: coops/sentinels.typ:74
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Zusätzliche Regeln"
@@ -251,19 +261,19 @@ msgid "The Hero who defeats an enemy army gains 2~:experience:. The victorious p
 msgstr "Der Held, der eine feindliche Armee besiegt, erhält 2~:experience:. Der Spieler wirft 2~:treasure: und handelt 1 davon ab."
 
 #. type: text
-#: coops/sentinels.typ:80 coops/titans_stronghold.typ:91 coops/emerald_island.typ:74
+#: coops/sentinels.typ:80
 #, no-wrap
 msgid "Additionally, no player can:"
 msgstr "Außerdem können Spieler nicht:"
 
 #. type: text
-#: coops/sentinels.typ:81 coops/titans_stronghold.typ:92 coops/emerald_island.typ:75
+#: coops/sentinels.typ:81
 #, no-wrap
 msgid "Attack other Heroes."
 msgstr "Andere Helden angreifen."
 
 #. type: text
-#: coops/sentinels.typ:82 coops/emerald_island.typ:76
+#: coops/sentinels.typ:82
 #, no-wrap
 msgid "Capture a Mine or Settlement that is already Flagged."
 msgstr "Minen oder Siedlungen einnehmen, die bereits eingenommen wurden."
@@ -412,56 +422,78 @@ msgstr "Platziert die Verstärkungen in der hinteren Reihe des Gegners von links
 msgid "When a player retreats, the enemy army draws up to a minimum of 4 Units and takes these as starting Units to the next fight."
 msgstr "Wenn sich ein Spieler zurückzieht, wird die feindliche Armee auf ein Minimum von 4 Einheiten aufgefüllt. Diese sind die Starteinheiten im nächsten Kampf."
 
-#. type: text
-#: coops/sentinels.typ:123
+#. type: command
+#: coops/sentinels.typ:118
 #, no-wrap
-msgid "Strength of Enemy Armies"
-msgstr "Schwierigkeitsgrad der feindlichen Armeen"
+msgid "#map(\"sentinels.png\", width: 8.4cm, at: (15.5cm, 7.51cm))"
+msgstr "#map(\"sentinels.png\", width: 8.4cm, at: (15.5cm, 8.1cm))"
 
-#. type: text
-#: coops/sentinels.typ:126
+#. type: command
+#: coops/sentinels.typ:120 coops/sentinels.typ:148
 #, no-wrap
-msgid "Rounds 6 + 7"
-msgstr "Runden 6 + 7"
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
 
-#. type: text
-#: coops/sentinels.typ:126
+#. type: command
+#: coops/sentinels.typ:122
 #, no-wrap
-msgid "Rounds 8 + 9"
-msgstr "Runden 8 + 9"
+msgid "#v(4pt)"
+msgstr "#v(4pt)"
 
-#. type: text
-#: coops/sentinels.typ:126
+#. type: command
+#: coops/sentinels.typ:124
 #, no-wrap
-msgid "Round 10"
-msgstr "Runde 10"
+msgid ""
+"#game-table(\n"
+"  title: [Strength of Enemy Armies],\n"
+"  height: 10.19cm,\n"
+"  columns: (15%, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Rounds 6 + 7], [Rounds 8 + 9], [Round 10]),\n"
+"  heights: 1.4cm,\n"
+"  [Easy],\n"
+"    [:bronze::silver::silver::silver::golden:],\n"
+"    [:silver::silver::silver::golden::golden:],\n"
+"    [:silver::silver::golden::azure:#mark \\ (2:bronze:, 4:silver:, 3:golden:, 1:azure:)],\n"
+"  [Normal],\n"
+"    [:silver::silver::silver::golden::golden:],\n"
+"    [:silver::silver::silver::golden::azure:],\n"
+"    [:golden::golden::golden::azure:#mark \\ (2:silver:, 7:golden:, 1:azure:)],\n"
+"  [Hard],\n"
+"    [:silver::silver::golden::golden::golden:],\n"
+"    [:silver::silver::golden::golden::azure:],\n"
+"    [:golden::golden::azure::azure:#mark \\ (2:silver:, 6:golden:, 2:azure:)],\n"
+"  [Impossible],\n"
+"    [:silver::golden::golden::golden::golden:],\n"
+"    [:golden::golden::golden::golden::azure:],\n"
+"    [:golden::azure::azure::azure:#mark \\ (7:golden:, 3:azure:)],\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  title: [Schwierigkeitsgrad der feindlichen Armeen],\n"
+"  height: 10.19cm,\n"
+"  columns: (15%, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Runden 6 + 7], [Runden 8 + 9], [Runde 10]),\n"
+"  heights: 1.4cm,\n"
+"  [Leicht],\n"
+"    [:bronze::silver::silver::silver::golden:],\n"
+"    [:silver::silver::silver::golden::golden:],\n"
+"    [:silver::silver::golden::azure:#mark \\ (2:bronze:, 4:silver:, 3:golden:, 1:azure:)],\n"
+"  [Normal],\n"
+"    [:silver::silver::silver::golden::golden:],\n"
+"    [:silver::silver::silver::golden::azure:],\n"
+"    [:golden::golden::golden::azure:#mark \\ (2:silver:, 7:golden:, 1:azure:)],\n"
+"  [Experte],\n"
+"    [:silver::silver::golden::golden::golden:],\n"
+"    [:silver::silver::golden::golden::azure:],\n"
+"    [:golden::golden::azure::azure:#mark \\ (2:silver:, 6:golden:, 2:azure:)],\n"
+"  [Unmöglich],\n"
+"    [:silver::golden::golden::golden::golden:],\n"
+"    [:golden::golden::golden::golden::azure:],\n"
+"    [:golden::azure::azure::azure:#mark \\ (7:golden:, 3:azure:)],\n"
+")"
 
-#. type: text
-#: coops/sentinels.typ:128 coops/titans_stronghold.typ:106 coops/close_to_enemies.typ:120 coops/the_ambushed_accord.typ:100
+#. type: command
+#: coops/sentinels.typ:150
 #, no-wrap
-msgid "Easy"
-msgstr "Leicht"
-
-#. type: text
-#: coops/sentinels.typ:132 coops/titans_stronghold.typ:106 coops/close_to_enemies.typ:120 coops/the_ambushed_accord.typ:101
-#, no-wrap
-msgid "Normal"
-msgstr "Normal"
-
-#. type: text
-#: coops/sentinels.typ:136 coops/titans_stronghold.typ:106 coops/close_to_enemies.typ:120 coops/the_ambushed_accord.typ:102
-#, no-wrap
-msgid "Hard"
-msgstr "Experte"
-
-#. type: text
-#: coops/sentinels.typ:140 coops/titans_stronghold.typ:106 coops/close_to_enemies.typ:120 coops/the_ambushed_accord.typ:103
-#, no-wrap
-msgid "Impossible"
-msgstr "Unmöglich"
-
-#. type: text
-#: coops/sentinels.typ:148
-#, no-wrap
-msgid "Always 1 Unit of Azure Dragons (starting Units of Boss Army). The rest is random."
-msgstr "Immer 1 Einheit Azurdrachen (Starteinheiten der Boss-Armee). Der Rest wird zufällig bestimmt."
+msgid "#marked-note[Always 1 Unit of Azure Dragons (starting Units of Boss Army). The rest is random.]"
+msgstr "#marked-note[Immer 1 Einheit Azurdrachen (Starteinheiten der Boss-Armee). Der Rest wird zufällig bestimmt.]"

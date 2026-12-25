@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-07-02 00:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,17 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.6\n"
 
-#. type: text
-#: clash/trial_by_combat.typ:4
+#. type: command
+#: clash/trial_by_combat.typ:3
 #, no-wrap
-msgid "King of the Hill Scenario"
-msgstr "Scénario Roi de la Colline"
-
-#. type: text
-#: clash/trial_by_combat.typ:5
-#, no-wrap
-msgid "Trial by Combat"
-msgstr "Épreuve de Force"
+msgid ""
+"#scenario(\n"
+"  type: [King of the Hill Scenario],\n"
+"  title: [Trial by Combat],\n"
+"  image: \"images/crusader.png\",\n"
+") <trial-by-combat>"
+msgstr ""
+"#scenario(\n"
+"  type: [Scénario Roi de la Colline],\n"
+"  title: [Épreuve de Force],\n"
+"  image: \"images/crusader.png\",\n"
+") <trial-by-combat>"
 
 #. type: text
 #: clash/trial_by_combat.typ:10
@@ -263,65 +267,66 @@ msgstr "*Obélisque:* Vous pouvez placer votre Héros Principal vaincu sur un Ob
 msgid "_Optional:_ At the beginning of each Round, roll two Attack Dice separately and apply the effect from the table below."
 msgstr "_Optionnelle:_ Au début de chaque Manche, lancez deux dés d'Attaque séparés et appliquez les effets de la table ci-dessous."
 
-#. type: text
-#: clash/trial_by_combat.typ:75
+#. type: command
+#: clash/trial_by_combat.typ:72 clash/trial_by_combat.typ:100
+#: clash/trial_by_combat.typ:104
 #, no-wrap
-msgid "Battlefield Conditions"
-msgstr "Conditions du Terrain"
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
 
-#. type: text
-#: clash/trial_by_combat.typ:82
+#. type: command
+#: clash/trial_by_combat.typ:74
 #, no-wrap
-msgid "Dense Fog – All :unit_ranged-yellow: Units gain disadvantage."
-msgstr "Brouillard Dense – Chaque Unité :unit_ranged-yellow: gagne un désavantage."
+msgid ""
+"#game-table(\n"
+"  title: [Battlefield Conditions],\n"
+"  title-gap: 19.6pt,\n"
+"  narrow: true,\n"
+"  tier-size: 10pt,\n"
+"  height: 16.31cm,\n"
+"  columns: (15%, 1fr),\n"
+"  heights: (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),\n"
+"  [\\-1/\\-1], [Dense Fog – All :unit_ranged-yellow: Units gain disadvantage.],\n"
+"  [\\-1/0], [Raining Ash – All :unit_flying-yellow: Units gain \\-2~:initiative-yellow:.],\n"
+"  [\\-1/+1], [Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:.],\n"
+"  [0/\\-1], [Sinking Mud – All :unit_ground-yellow: Units move one space less.],\n"
+"  [0/0], [Clear Skies – No effect.],\n"
+"  [0/+1], [Rocky Terrain – All :unit_ground-yellow: Units gain :defense-yellow: Token.],\n"
+"  [+1/\\-1], [Fey Trickery – Players Activate their Units in ascending order of Unit Initiative.],\n"
+"  [+1/0], [Tail Wind – :unit_flying-yellow: Units gain +1 Movement.],\n"
+"  [+1/+1], [Perfect Conditions – All :unit_ranged-yellow: Units gain advantage.],\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  title: [Conditions du Terrain],\n"
+"  title-gap: 19.6pt,\n"
+"  narrow: true,\n"
+"  tier-size: 10pt,\n"
+"  height: 16.82cm,\n"
+"  columns: (15%, 1fr),\n"
+"  heights: (1.4cm, 1.4cm, 1.8cm, 1.8cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),\n"
+"  [\\-1/\\-1], [Brouillard Dense – Chaque Unité :unit_ranged-yellow: gagne un désavantage.],\n"
+"  [\\-1/0], [Pluie de Cendres – Chaque Unité :unit_flying-yellow: gagne \\-2~:initiative-yellow:.],\n"
+"  [\\-1/+1], [Terre Brulante – Chaque Unité :silver: et :golden: commence le Combat avec 1~:damage-yellow:.],\n"
+"  [0/\\-1], [Coulée de Boue – Chaque Unité :unit_ground-yellow: se déplace d'une case en moins.],\n"
+"  [0/0], [Ciel Dégagé – Aucun Effet.],\n"
+"  [0/+1], [Terrain Rocheux – Chaque Unité :unit_ground-yellow: gagne un Jeton :defense-yellow:.],\n"
+"  [+1/\\-1], [Illusion Féérique – Les Joueurs Activent leurs Unités dans l'ordre croissant d'Initiative.],\n"
+"  [+1/0], [Vent Arrière – Chaque Unité :unit_flying-yellow: gagne +1 Mouvement.],\n"
+"  [+1/+1], [Conditions Parfaites – Chaque Unité :unit_ranged-yellow: gagne un avantage.],\n"
+")"
 
-#. type: text
-#: clash/trial_by_combat.typ:83
+#. type: command
+#: clash/trial_by_combat.typ:93
 #, no-wrap
-msgid "Raining Ash – All :unit_flying-yellow: Units gain \\-2~:initiative-yellow:."
-msgstr "Pluie de Cendres – Chaque Unité :unit_flying-yellow: gagne \\-2~:initiative-yellow:."
+msgid "#v(-3.2pt)"
+msgstr "#v(-3.2pt)"
 
-#. type: text
-#: clash/trial_by_combat.typ:84
+#. type: command
+#: clash/trial_by_combat.typ:95
 #, no-wrap
-msgid "Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:."
-msgstr "Terre Brulante – Chaque Unité :silver: et :golden: commence le Combat avec 1~:damage-yellow:."
-
-#. type: text
-#: clash/trial_by_combat.typ:85
-#, no-wrap
-msgid "Sinking Mud – All :unit_ground-yellow: Units move one space less."
-msgstr "Coulée de Boue – Chaque Unité :unit_ground-yellow: se déplace d'une case en moins."
-
-#. type: text
-#: clash/trial_by_combat.typ:86
-#, no-wrap
-msgid "Clear Skies – No effect."
-msgstr "Ciel Dégagé – Aucun Effet."
-
-#. type: text
-#: clash/trial_by_combat.typ:87
-#, no-wrap
-msgid "Rocky Terrain – All :unit_ground-yellow: Units gain :defense-yellow: Token."
-msgstr "Terrain Rocheux – Chaque Unité :unit_ground-yellow: gagne un Jeton :defense-yellow:."
-
-#. type: text
-#: clash/trial_by_combat.typ:88
-#, no-wrap
-msgid "Fey Trickery – Players Activate their Units in ascending order of Unit Initiative."
-msgstr "Illusion Féérique – Les Joueurs Activent leurs Unités dans l'ordre croissant d'Initiative."
-
-#. type: text
-#: clash/trial_by_combat.typ:89
-#, no-wrap
-msgid "Tail Wind – :unit_flying-yellow: Units gain +1 Movement."
-msgstr "Vent Arrière – Chaque Unité :unit_flying-yellow: gagne +1 Mouvement."
-
-#. type: text
-#: clash/trial_by_combat.typ:90
-#, no-wrap
-msgid "Perfect Conditions – All :unit_ranged-yellow: Units gain advantage."
-msgstr "Conditions Parfaites – Chaque Unité :unit_ranged-yellow: gagne un avantage."
+msgid "#next-column() // before: - After winning a Neutral Combat, you ma..."
+msgstr "#next-column()"
 
 #. type: text
 #: clash/trial_by_combat.typ:97
@@ -335,14 +340,14 @@ msgstr "Après avoir gagné un Combat Neutre, vous pouvez sacrifier 2 Unités :b
 msgid "When a Main Hero is defeated, at the start of that player's next turn, they may Empower any Statistic Card from their M&M Deck, and Search (2) the :silver: Neutral Deck."
 msgstr "Quand un Héros Principal est battu, au prochain tour de ce Joueur, il peut Renforcer une Carte Caractéristique de son Deck, et Fouiller (2) le Deck Neutre :silver:."
 
-#. type: text
+#. type: command
 #: clash/trial_by_combat.typ:102
 #, no-wrap
-msgid "2/4-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 2/4 JOUEURS"
+msgid "#map(\"trial_by_combat-2.4p.png\", width: 100%, caption: [2/4-PLAYER SCENARIO])"
+msgstr "#map(\"trial_by_combat-2.4p.png\", width: 100%, caption: [SCÉNARIO POUR 2/4 JOUEURS])"
 
-#. type: text
+#. type: command
 #: clash/trial_by_combat.typ:106
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 3 JOUEURS"
+msgid "#map(\"trial_by_combat-3p.png\", width: 100%, caption: [3-PLAYER SCENARIO])"
+msgstr "#map(\"trial_by_combat-3p.png\", width: 100%, caption: [SCÉNARIO POUR 3 JOUEURS])"

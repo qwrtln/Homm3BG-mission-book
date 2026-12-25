@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-01-22 14:01+0000\n"
 "Last-Translator: Damian Sobkowiak <sopek1996@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,21 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.10-dev\n"
 
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:4
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:3
 #, no-wrap
-msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Kampania Zamku − Gambit Królowej"
-
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:5
-#, no-wrap
-msgid "2\\. Sicilian Dragon"
-msgstr "2\\. Smoczyca Sycylijska"
+msgid ""
+"#scenario(\n"
+"  type: [Castle Campaign − The Queen's Gambit],\n"
+"  title: [2\\. Sicilian Dragon],\n"
+"  image: \"images/heroes/catherine.png\",\n"
+") <castle-sicilian-dragon>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kampania Zamku − Gambit Królowej],\n"
+"  title: [2\\. Smoczyca Sycylijska],\n"
+"  image: \"images/heroes/catherine.png\",\n"
+") <castle-sicilian-dragon>"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:10
@@ -342,6 +346,12 @@ msgstr "Dodatkowe Zasady"
 msgid "During this Castle campaign Scenario, the following rules apply:"
 msgstr "W trakcie tego Scenariusza kampanii Zamku obowiązują następujące zasady:"
 
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:103
+#, no-wrap
+msgid "#next-column() // before: - The enemy army does not move."
+msgstr "#next-column()"
+
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:105
 #, no-wrap
@@ -383,6 +393,18 @@ msgstr "Możesz sprzedać Graala w Punkcie Handlowym za 30~:gold: _albo_ *dwa ra
 #, no-wrap
 msgid "When fighting the enemy at their Town, they have a Citadel. Don't forget to add the walls and arrow tower to make the battle a siege."
 msgstr "Wróg podczas oblężenia dysponuje Cytadelą. Nie zapomnij dodać murów i Wieży Łuczniczej."
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:117
+#, no-wrap
+msgid "#map(\"castle_sicilian_dragon.png\", width: 16.8cm, at: (10.5cm, 20.46cm))"
+msgstr "#map(\"castle_sicilian_dragon.png\", width: 16.8cm, at: (10.5cm, 21.03cm))"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:119
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2)["
+msgstr "#pagebreak()"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:122
@@ -510,17 +532,19 @@ msgstr "Rion przegalopował obok nich, skupiony na zbadaniu ocalałego Obelisku.
 msgid "Catherine smiled, reaching to clasp the arm of the angel in thanks for his work. She looked back at the ragtag group of forces she'd gathered and hoped it would be enough for a siege."
 msgstr "Katarzyna uśmiechnęła się, kładąc dłoń na ramieniu anioła w podziękowaniu za jego pracę. Spojrzała na pospiesznie zebraną armię, mając nadzieję, że sprosta oblężeniu."
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:191
 #, no-wrap
-msgid "Add a \"Few\" Archangels to your army."
-msgstr "Dodaj „Garstkę” Archaniołów do swojej armii."
+msgid "#text(dark-red)[Add a \"Few\" Archangels to your army.]"
+msgstr "#text(dark-red)[Dodaj „Garstkę” Archaniołów do swojej armii.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:192
 #, no-wrap
-msgid "You may now teleport to the enemy town on Tile S1. If you choose not to, you may in the future by spending one :movement-red: at this Obelisk."
-msgstr "Możesz teraz teleportować się do miasta wroga na Kafelku S1. Jeśli nie zdecydujesz się na to teraz, możesz to zrobić później, wydając jeden :movement-red: przy tym Obelisku."
+msgid ""
+"#text(dark-red)[You may now teleport to the enemy town on Tile S1.\n"
+"  If you choose not to, you may in the future by spending one :movement-red: at this Obelisk.]"
+msgstr "#text(dark-red)[Możesz teraz teleportować się do miasta wroga na Kafelku S1. Jeśli nie zdecydujesz się na to teraz, możesz to zrobić później, wydając jeden :movement-red: przy tym Obelisku.]"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:195
@@ -576,20 +600,35 @@ msgstr "#dialogue -- Zawsze jest nadzieja, przyjacielu. Użyjemy tego zamku jako
 msgid "\"This is foolish,\" Rion sighed. \"We don't need to fight this hard; Vhidhax is not your father, Catherine…\""
 msgstr "#dialogue -- To głupota -- westchnął Rion -- Nie musimy walczyć tak zaciekle. Vhidhax nie jest twoim ojcem, Katarzyno…"
 
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:224
-#, no-wrap
-msgid "Remove Archangels from your army, if possible."
-msgstr "Usuń Archanioły ze swojej armii, jeśli to możliwe."
-
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:225
 #, no-wrap
-msgid "Keep the rest of your army and resources for the next Scenario."
-msgstr "Zachowaj resztę swojej armii i zasobów do następnego Scenariusza."
+msgid "#text(dark-red)[Remove Archangels from your army, if possible.]"
+msgstr ""
+"#next-column(spread: true)\n"
+"\n"
+"#text(dark-red)[Usuń Archanioły ze swojej armii, jeśli to możliwe.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:226
 #, no-wrap
-msgid "Reset your Hero per the normal campaign rules."
-msgstr "Zresetuj swojego Bohatera zgodnie z normalnymi zasadami kampanii."
+msgid "#text(dark-red)[Keep the rest of your army and resources for the next Scenario.]"
+msgstr "#text(dark-red)[Zachowaj resztę swojej armii i zasobów do następnego Scenariusza.]"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:227
+#, no-wrap
+msgid "#text(dark-red)[Reset your Hero per the normal campaign rules.]"
+msgstr "#text(dark-red)[Zresetuj swojego Bohatera zgodnie z normalnymi zasadami kampanii.]"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:229
+#, no-wrap
+msgid "#v(2em)"
+msgstr "#v(2em)"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:231
+#, no-wrap
+msgid "#align(center, framed(picture(\"art/necropolis_town.jpg\", width: 75%)))"
+msgstr "#align(center, framed(picture(\"art/necropolis_town.jpg\", width: 75%)))"

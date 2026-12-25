@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 23:19+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-08-02 19:31+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,490 +17,496 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#. type: text
-#: coops/close_to_enemies.typ:3
+#. type: command
+#: coops/close_to_enemies.typ:2
 #, no-wrap
-msgid "Cooperative Scenario"
+msgid ""
+"#scenario(\n"
+"  type: [Cooperative Scenario],\n"
+"  title: [Close to Enemies],\n"
+"  image: \"images/skills/ballistics.png\",\n"
+") <close-to-enemies>"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:4
-#, no-wrap
-msgid "Close to Enemies"
-msgstr ""
-
-#. type: text
-#: coops/close_to_enemies.typ:11
+#: coops/close_to_enemies.typ:9
 #, no-wrap
 msgid "*Author:* Kelghor"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:13
+#: coops/close_to_enemies.typ:11
 #, no-wrap
 msgid "_\"Sir! The raiders are at our gates!\"_"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:15
+#: coops/close_to_enemies.typ:13
 #, no-wrap
 msgid "_\"Sound the warhorn! We'll drive them back as always!\" you command, and go to defend the city. Just as you have done many times before. Such is the harsh life of the border clans, where wars and skirmishes with neighboring rivals never truly end. Fortunately, your alliance remains strong, and you know your back is covered._"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:17
+#: coops/close_to_enemies.typ:15
 #, no-wrap
 msgid "_The time has come to end these long-standing wars and crush your enemies like a bug once and for all!_"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:19
+#: coops/close_to_enemies.typ:17
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Длительность сценария"
 
 #. type: text
-#: coops/close_to_enemies.typ:21
+#: coops/close_to_enemies.typ:19
 #, no-wrap
 msgid "7 Rounds"
 msgstr "7 раундов"
 
 #. type: text
-#: coops/close_to_enemies.typ:23
+#: coops/close_to_enemies.typ:21
 #, no-wrap
 msgid "Player Setup"
 msgstr "Подготовка игроков"
 
 #. type: text
-#: coops/close_to_enemies.typ:25
+#: coops/close_to_enemies.typ:23
 #, no-wrap
 msgid "*Player Count:* 1--6"
 msgstr "*Число игроков:* 1--6"
 
 #. type: text
-#: coops/close_to_enemies.typ:27
+#: coops/close_to_enemies.typ:25
 #, no-wrap
 msgid "*Starting Resources:* 14~:gold:, 5~:building_materials:, 2~:valuables:"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:29
+#: coops/close_to_enemies.typ:27
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:31
+#: coops/close_to_enemies.typ:29
 #, fuzzy, no-wrap
 #| msgid "*9th Round:*"
 msgid "*Starting Units:*"
 msgstr "*Раунд 9:*"
 
 #. type: text
-#: coops/close_to_enemies.typ:32
+#: coops/close_to_enemies.typ:30
 #, fuzzy, no-wrap
 #| msgid "Repeat the Timed Events of Round 6."
 msgid "A \"Few\" chosen :bronze: Units"
 msgstr "Повторите события раунда 6."
 
 #. type: text
-#: coops/close_to_enemies.typ:34
+#: coops/close_to_enemies.typ:32
 #, fuzzy, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Городские постройки:* :bronze: Жилища, Цитадель"
 
 #. type: text
-#: coops/close_to_enemies.typ:36
+#: coops/close_to_enemies.typ:34
 #, no-wrap
 msgid "Map Setup"
 msgstr "Подготовка карты"
 
 #. type: text
-#: coops/close_to_enemies.typ:38
+#: coops/close_to_enemies.typ:36
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:39
+#: coops/close_to_enemies.typ:37
 #, no-wrap
 msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:40
+#: coops/close_to_enemies.typ:38
 #, no-wrap
 msgid "4P × Far (II--III) Map Tiles of the same terrain as player's Town, one of which must contain a Settlement"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:42
+#: coops/close_to_enemies.typ:40
 #, no-wrap
 msgid "Place Far (II--III) Map Tiles with Settlements matching your Faction's terrain in positions marked by colored Cubes in the Scenario map layout. Each pair of same-colored Cubes indicates a Starting (I) Map Tile and its corresponding Far (II--III) Map Tile with a Settlement."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:45
+#: coops/close_to_enemies.typ:43
 #, no-wrap
 msgid "*Map Tile Pool (choose one):*"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:46
+#: coops/close_to_enemies.typ:44
 #, no-wrap
 msgid "*Personal Pool:* Each player takes remaining 1~×~Far (II--III) Map Tile without a Settlement that matches their Town's terrain"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:47
+#: coops/close_to_enemies.typ:45
 #, no-wrap
 msgid "*Shared Pool:*"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:48
+#: coops/close_to_enemies.typ:46
 #, no-wrap
 msgid "Remove all Far (II--III) Map Tiles without Settlements from the Map"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:49
+#: coops/close_to_enemies.typ:47
 #, no-wrap
 msgid "Take collected Map Tiles from the Map and remaining prepared Tiles and shuffle them together"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:50
+#: coops/close_to_enemies.typ:48
 #, no-wrap
 msgid "Return the shuffled Map Tiles to the Map in random order"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:51
+#: coops/close_to_enemies.typ:49
 #, no-wrap
 msgid "Remaining Map Tiles form the Shared Pool"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:53
+#: coops/close_to_enemies.typ:51
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Условия победы"
 
 #. type: text
-#: coops/close_to_enemies.typ:55
+#: coops/close_to_enemies.typ:53
 #, no-wrap
 msgid "Conquer all Settlements."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:57
+#: coops/close_to_enemies.typ:55
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Условия поражения"
 
 #. type: text
-#: coops/close_to_enemies.typ:59
+#: coops/close_to_enemies.typ:57
 #, no-wrap
 msgid "Any player loses their Town."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:60
+#: coops/close_to_enemies.typ:58
 #, no-wrap
 msgid "At least one Settlement remains unclaimed by the end of the 7th Round. Time has run out!"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:62
+#: coops/close_to_enemies.typ:60
 #, no-wrap
 msgid "Timed Events"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:64
+#: coops/close_to_enemies.typ:62
 #, no-wrap
 msgid "*1st Round:*"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:65
+#: coops/close_to_enemies.typ:63
 #, no-wrap
 msgid "At the start of the Round, all players reveal their _Nemesis Map Tiles_ (Far (II--III) Map Tiles containing Settlements that match their Town's home terrain). These Tiles may be revealed without any cost."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:67
+#: coops/close_to_enemies.typ:65
 #, no-wrap
 msgid "*2nd Round:*"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:68
+#: coops/close_to_enemies.typ:66
 #, no-wrap
 msgid "The first wave of Enemy Clan armies attacks all Towns (see section below)."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:69
+#: coops/close_to_enemies.typ:67
 #, no-wrap
 msgid "After defending their Town, each player may hire a Secondary Hero for 5~:gold: during this Round. This still requires spending a Population Token."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:71
+#: coops/close_to_enemies.typ:69
 #, no-wrap
 msgid "*3rd Round:*"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:72
+#: coops/close_to_enemies.typ:70
 #, no-wrap
 msgid "At the start of the Round, each player discovers one Far (II--III) Map Tile. This Tile may be revealed at no cost, whether drawn from the pool or taken from the Map."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:74
+#: coops/close_to_enemies.typ:72
 #, no-wrap
 msgid "*4th Round:*"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:75
+#: coops/close_to_enemies.typ:73
 #, no-wrap
 msgid "The second wave of Enemy Clan armies attacks all Towns (see section below)."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:76 coops/close_to_enemies.typ:80
+#: coops/close_to_enemies.typ:74 coops/close_to_enemies.typ:78
 #, no-wrap
 msgid "After defending their Town, each player may either Search (3) the _Artifact Deck_ or gain 5~:gold:."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:78
+#: coops/close_to_enemies.typ:76
 #, no-wrap
 msgid "*6th Round:*"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:79
+#: coops/close_to_enemies.typ:77
 #, no-wrap
 msgid "The third wave of Enemy Clan armies attacks all Towns (see section below)."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:82
+#: coops/close_to_enemies.typ:80
 #, no-wrap
 msgid "*7th Round:*"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:83
+#: coops/close_to_enemies.typ:81
 #, no-wrap
 msgid "During this Round, players may discard and draw twice at the start of their turn, instead of the usual once."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:85
+#: coops/close_to_enemies.typ:83
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Дополнительные правила"
 
 #. type: text
-#: coops/close_to_enemies.typ:87
+#: coops/close_to_enemies.typ:85
 #, no-wrap
 msgid "Players can spend their Build Token at any time to perform Trading Post actions."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:88
+#: coops/close_to_enemies.typ:86
 #, no-wrap
 msgid "You can use your Units to defend your Town (without paying 8~:gold:) even if your Hero is not present."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:89
+#: coops/close_to_enemies.typ:87
 #, no-wrap
 msgid "Each Settlement is defended by Settlement Defenders from local clans (see below)."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:91
+#: coops/close_to_enemies.typ:89
 #, no-wrap
 msgid "Enemy clan waves"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:93
+#: coops/close_to_enemies.typ:91
 #, no-wrap
 msgid "Unconquered enemy Settlements will send clan armies to attack your Town!"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:94
+#: coops/close_to_enemies.typ:92
 #, no-wrap
 msgid "A battle occurs at the start of each player's turn, after they discard and draw Cards."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:95
+#: coops/close_to_enemies.typ:93
 #, no-wrap
 msgid "Before combat, you may perform Town Actions and play Might and Magic Cards. However, you cannot move your Hero."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:96
+#: coops/close_to_enemies.typ:94
 #, no-wrap
 msgid "Each player must defend their own Town."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:97
+#: coops/close_to_enemies.typ:95
 #, no-wrap
 msgid "If you have a Citadel, the _Arrow Tower_ attack is reduced. The attacks for first/second/third wave become 2/3/4~:attack:."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:98
+#: coops/close_to_enemies.typ:96
 #, no-wrap
 msgid "This combat does not cost :movement:."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:99
+#: coops/close_to_enemies.typ:97
 #, no-wrap
 msgid "Refer to the _Enemy Clan Armies_ table for siege army strength."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:100
+#: coops/close_to_enemies.typ:98
 #, no-wrap
 msgid "If your main Hero is in an allied Town (not Settlement) when a Clan attacks another allied Town without a main Hero present, you may help defend using your Might and Magic Cards. The allied Hero will use their Units, and you can help them by playing Cards from your hand during combat."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:101
+#: coops/close_to_enemies.typ:99
 #, no-wrap
 msgid "Gain one :experience: when successfully defending your Town, regardless of whether your main Hero participated."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:103
+#: coops/close_to_enemies.typ:101
 #, no-wrap
 msgid "Settlements Defenders"
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:105
+#: coops/close_to_enemies.typ:103
 #, no-wrap
 msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:109
+#: coops/close_to_enemies.typ:105
 #, no-wrap
 msgid "After drawing an enemy army, a Player may discard one enemy Unit Card and draw a new Unit of the same Tier."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:110
+#: coops/close_to_enemies.typ:106
 #, no-wrap
 msgid "The combat does not cost :movement:."
 msgstr ""
 
 #. type: text
-#: coops/close_to_enemies.typ:111
+#: coops/close_to_enemies.typ:107
 #, no-wrap
 msgid "After winning a combat, gain 2~:experience:."
 msgstr ""
 
-#. type: text
+#. type: command
+#: coops/close_to_enemies.typ:111
+#, no-wrap
+msgid "#pagebreak() // before: #map(\"close_to_enemies_p1.png\", width: 9..."
+msgstr "#pagebreak()"
+
+# Some text in this command is still in English.
+#. type: command
+#: coops/close_to_enemies.typ:113
+#, no-wrap
+msgid "#map(\"close_to_enemies_p1.png\", width: 9cm, at: (10.5cm, 4.61cm), caption: [1-PLAYER SCENARIO | EXAMPLE])"
+msgstr "#map(\"close_to_enemies_p1.png\", width: 9cm, at: (10.5cm, 5.0cm), caption: [1-PLAYER SCENARIO | EXAMPLE])"
+
+# Some text in this command is still in English.
+#. type: command
+#: coops/close_to_enemies.typ:115
+#, no-wrap
+msgid "#map(\"close_to_enemies_p2.png\", width: 13.5cm, at: (10.5cm, 10.78cm), caption: [2-PLAYER SCENARIO | EXAMPLE])"
+msgstr "#map(\"close_to_enemies_p2.png\", width: 13.5cm, at: (10.5cm, 11.87cm), caption: [2-PLAYER SCENARIO | EXAMPLE])"
+
+#. type: command
 #: coops/close_to_enemies.typ:117
 #, no-wrap
-msgid "1-PLAYER SCENARIO | EXAMPLE"
-msgstr ""
+msgid "#v(14.56cm)"
+msgstr "#v(14.56cm)"
 
-#. type: text
+#. type: command
 #: coops/close_to_enemies.typ:119
 #, no-wrap
-msgid "2-PLAYER SCENARIO | EXAMPLE"
+msgid ""
+"#game-table(\n"
+"  title: [Enemy Clan Armies],\n"
+"  height: 9.17cm,\n"
+"  columns: (20%, 1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Easy], [Normal], [Hard], [Impossible]),\n"
+"  heights: 1.2cm,\n"
+"  [First wave], [:bronze:], [:bronze::bronze:], [:bronze::bronze::bronze:], [:bronze::bronze::silver:],\n"
+"  [Second wave],\n"
+"    [:bronze::bronze:],\n"
+"    [:bronze::bronze::silver:],\n"
+"    [:bronze::silver::silver:],\n"
+"    [:silver::silver::silver:],\n"
+"  [Third wave],\n"
+"    [:bronze::silver::silver:],\n"
+"    [:bronze::bronze::silver::silver:],\n"
+"    [:bronze::bronze::silver::silver::silver:],\n"
+"    [:bronze::bronze::silver::silver::golden:],\n"
+"  [Settlement Defenders],\n"
+"    [:bronze::silver::silver::golden::golden:],\n"
+"    [:silver::golden::golden::golden::golden:],\n"
+"    [:golden::golden::golden::golden::golden:],\n"
+"    [:golden::golden::golden::golden::golden:],\n"
+")"
 msgstr ""
 
-#. type: text
-#: coops/close_to_enemies.typ:124
-#, fuzzy, no-wrap
-msgid "Enemy Clan Armies"
-msgstr "Сила вражеской армии"
-
-#. type: text
-#: coops/close_to_enemies.typ:127
-#, fuzzy, no-wrap
-msgid "Easy"
-msgstr "Лёгкий"
-
-#. type: text
-#: coops/close_to_enemies.typ:127
-#, fuzzy, no-wrap
-msgid "Normal"
-msgstr "Нормальный"
-
-#. type: text
-#: coops/close_to_enemies.typ:127
-#, fuzzy, no-wrap
-msgid "Hard"
-msgstr "Тяжёлый"
-
-#. type: text
-#: coops/close_to_enemies.typ:127
-#, fuzzy, no-wrap
-msgid "Impossible"
-msgstr "Невозможный"
-
-#. type: text
-#: coops/close_to_enemies.typ:129
+#. type: command
+#: coops/close_to_enemies.typ:143
 #, no-wrap
-msgid "First wave"
-msgstr ""
+msgid "#pagebreak() // before: #map(\"close_to_enemies_p3.png\", width: 1..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: coops/close_to_enemies.typ:130
+#. type: command
+#: coops/close_to_enemies.typ:145
 #, no-wrap
-msgid "Second wave"
+msgid "#map(\"close_to_enemies_p3.png\", width: 15.75cm, at: (10.5cm, 8.28cm), caption: [3-PLAYER SCENARIO | EXAMPLE])"
 msgstr ""
 
-#. type: text
-#: coops/close_to_enemies.typ:135
+#. type: command
+#: coops/close_to_enemies.typ:147
 #, no-wrap
-msgid "Third wave"
+msgid "#map(\"close_to_enemies_p4.png\", width: 17.85cm, at: (10.5cm, 20.59cm), caption: [4-PLAYER SCENARIO | EXAMPLE])"
 msgstr ""
 
-#. type: text
-#: coops/close_to_enemies.typ:140
-#, no-wrap
-msgid "Settlement Defenders"
-msgstr ""
-
-#. type: text
+#. type: command
 #: coops/close_to_enemies.typ:149
 #, no-wrap
-msgid "3-PLAYER SCENARIO | EXAMPLE"
-msgstr ""
+msgid "#pagebreak() // before: #backdrop(\"art/ballista.png\", x: 10.5cm,..."
+msgstr "#pagebreak()"
 
-#. type: text
+#. type: command
 #: coops/close_to_enemies.typ:151
 #, no-wrap
-msgid "4-PLAYER SCENARIO | EXAMPLE"
+msgid "#backdrop(\"art/ballista.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)"
+msgstr "#backdrop(\"art/ballista.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)"
+
+#. type: command
+#: coops/close_to_enemies.typ:153
+#, no-wrap
+msgid "#map(\"close_to_enemies_p5.png\", width: 15.75cm, at: (10.5cm, 8.22cm), caption: [5-PLAYER SCENARIO | EXAMPLE])"
 msgstr ""
 
-#. type: text
-#: coops/close_to_enemies.typ:157
+#. type: command
+#: coops/close_to_enemies.typ:155
 #, no-wrap
-msgid "5-PLAYER SCENARIO | EXAMPLE"
-msgstr ""
-
-#. type: text
-#: coops/close_to_enemies.typ:159
-#, no-wrap
-msgid "6-PLAYER SCENARIO | EXAMPLE"
+msgid "#map(\"close_to_enemies_p6.png\", width: 15.75cm, at: (10.5cm, 19.08cm), caption: [6-PLAYER SCENARIO | EXAMPLE])"
 msgstr ""

@@ -6,8 +6,6 @@
   image: "images/heroes/catherine.png",
 ) <castle-sicilian-dragon>
 
-#show: closer.with(cs: 90%)
-
 #columns(2, fill-page: false)[
   *Author:* Tyson Heckert
 
@@ -116,7 +114,7 @@
     Don't forget to add the walls and arrow tower to make the battle a siege.
 ]
 
-#map("castle_sicilian_dragon.png", width: 16.8cm, at: (10.5cm, per-language(20.46cm, pl: 21.03cm, cs: 21.17cm, ru: 20.02cm)))
+#map("castle_sicilian_dragon.png", width: 16.8cm, at: (10.5cm, 20.46cm))
 
 #pagebreak()
 
@@ -224,13 +222,11 @@
   "This is foolish," Rion sighed.
   "We don't need to fight this hard; Vhidhax is not your father, Catherine…"
 
-  #per-language(none, pl: next-column(spread: true))
-
   - #text(dark-red)[Remove Archangels from your army, if possible.]
   - #text(dark-red)[Keep the rest of your army and resources for the next Scenario.]
   - #text(dark-red)[Reset your Hero per the normal campaign rules.]
 
-  #v(per-language(2em, de: 0.5em))
+  #v(2em)
 
   #align(center, framed(picture("art/necropolis_town.jpg", width: 75%)))
 ]

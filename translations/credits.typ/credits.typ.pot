@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:09+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,50 +16,74 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. type: text
+#. type: command
 #: sections/credits.typ:3
 #, no-wrap
-msgid "Credits"
+msgid "#chapter(title: [Credits], image: \"images/experience.png\") <credits>"
+msgstr ""
+
+#. type: command
+#: sections/credits.typ:5
+#, no-wrap
+msgid "#v(12pt)"
 msgstr ""
 
 #. type: text
-#: sections/credits.typ:6
+#: sections/credits.typ:8
 #, no-wrap
 msgid "This project shamelessly borrows best practices from the #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], including GitHub engineering, and translation framework. You should check it out if you haven't seen it yet."
 msgstr ""
 
 #. type: text
-#: sections/credits.typ:9
+#: sections/credits.typ:11
 #, no-wrap
 msgid "*Scenario templating, tooling and automation*: Andrzej Wiącek, Tomáš Zeman"
 msgstr ""
 
 #. type: text
-#: sections/credits.typ:11
+#: sections/credits.typ:13
 #, no-wrap
 msgid "*Contributing scenarios:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
 msgstr ""
 
-#. type: text
-#: sections/credits.typ:13
+#. type: command
+#: sections/credits.typ:15
 #, no-wrap
-msgid "Translators placeholder"
+msgid "#translators[Translators placeholder]"
 msgstr ""
 
 #. type: text
-#: sections/credits.typ:15
+#: sections/credits.typ:17
 #, no-wrap
 msgid "*Special thanks*: Patrick Kersten for #link(\"https://zedero.github.io/homm3boardgame/\")[Scenario Map Editor]. Everyone from Archon Studio, for producing the game and answering our incessant queries about rules and other topics. Jon Van Caneghem and everyone involved with the development of the original video game. Everyone who has supported the project with suggestions, corrections, image resources, and words of encouragement either on Discord or BoardGameGeek."
 msgstr ""
 
 #. type: text
-#: sections/credits.typ:20
+#: sections/credits.typ:22
 #, no-wrap
 msgid "*Cover art*: Iana Vengerova"
 msgstr ""
 
 #. type: text
-#: sections/credits.typ:22
+#: sections/credits.typ:24
 #, no-wrap
 msgid "*Artwork borrowed from the official release was made by*: Tomasz Badalski, Yoann Boissonnet, Shen Fei, Viviane Tybusch Souza, Iana Vengerova, Bartosz Winkler"
+msgstr ""
+
+#. type: command
+#: sections/credits.typ:26
+#, no-wrap
+msgid "#next-column(spread: true) // before: #v(1fr)"
+msgstr ""
+
+#. type: command
+#: sections/credits.typ:28 sections/credits.typ:32
+#, no-wrap
+msgid "#v(1fr)"
+msgstr ""
+
+#. type: command
+#: sections/credits.typ:30
+#, no-wrap
+msgid "#move(dx: 4pt, dy: 20pt, picture(\"art/genie.png\", width: 130%, opacity: 20%))"
 msgstr ""

@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,332 +16,355 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. type: text
-#: coops/wandering_dragons.typ:4
+#. type: command
+#: coops/wandering_dragons.typ:3
 #, no-wrap
-msgid "Cooperative Scenario"
+msgid ""
+"#scenario(\n"
+"  type: [Cooperative Scenario],\n"
+"  title: [Wandering Dragons],\n"
+"  image: \"images/quiet_eye_of_the_dragon.png\",\n"
+") <wandering-dragons>"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:5
-#, no-wrap
-msgid "Wandering Dragons"
-msgstr ""
-
-#. type: text
-#: coops/wandering_dragons.typ:12
+#: coops/wandering_dragons.typ:10
 #, no-wrap
 msgid "*Authors:* Niilo Salonen, Juhani Salonen"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:14
+#: coops/wandering_dragons.typ:12
 #, no-wrap
 msgid "_The dragons of this region have grown increasingly erratic and dangerous. You and your allies have decided that the time has come to end their threat once and for all. Beware, however -- some dragons have strayed from the Dragon Utopia and now roam the land. They will strike without hesitation if they feel threatened. Your mission is to slay all dragons in the area, both those guarding the Utopia and those wandering free._"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:20
+#: coops/wandering_dragons.typ:18
 #, no-wrap
 msgid "Scenario Length"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:22
+#: coops/wandering_dragons.typ:20
 #, no-wrap
 msgid "10 Rounds"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:24
+#: coops/wandering_dragons.typ:22
 #, no-wrap
 msgid "Player Setup"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:26
+#: coops/wandering_dragons.typ:24
 #, no-wrap
 msgid "*Player Count:* 2 or 3"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:28
+#: coops/wandering_dragons.typ:26
 #, no-wrap
 msgid "*Starting Resources:* 6~:gold:, 2~:building_materials:"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:30
+#: coops/wandering_dragons.typ:28
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:32
+#: coops/wandering_dragons.typ:30
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:33
+#: coops/wandering_dragons.typ:31
 #, no-wrap
 msgid "2 × A \"Few\" of the cheapest :bronze: Units"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:35
+#: coops/wandering_dragons.typ:33
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling, Citadel"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:37
+#: coops/wandering_dragons.typ:35
 #, no-wrap
 msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:39
+#: coops/wandering_dragons.typ:37
 #, no-wrap
 msgid "Map Setup"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:41
+#: coops/wandering_dragons.typ:39
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:42
+#: coops/wandering_dragons.typ:40
 #, no-wrap
 msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:43
+#: coops/wandering_dragons.typ:41
 #, no-wrap
 msgid "P × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:44
+#: coops/wandering_dragons.typ:42
 #, no-wrap
 msgid "2P × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:45
+#: coops/wandering_dragons.typ:43
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile with Dragon Utopia"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:47
+#: coops/wandering_dragons.typ:45
 #, no-wrap
 msgid "Victory Conditions"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:49
+#: coops/wandering_dragons.typ:47
 #, no-wrap
 msgid "Defeat the wandering dragons and flag the Dragon Utopia."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:51
+#: coops/wandering_dragons.typ:49
 #, no-wrap
 msgid "Timed Events"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:53
+#: coops/wandering_dragons.typ:51
 #, no-wrap
 msgid "*4th Round:*"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:54
+#: coops/wandering_dragons.typ:52
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:55
+#: coops/wandering_dragons.typ:53
 #, no-wrap
 msgid "The wandering dragons gain +1 to the movement dice roll this Round (see Additional Rules below)."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:57
+#: coops/wandering_dragons.typ:55
 #, no-wrap
 msgid "*8th Round:*"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:58
+#: coops/wandering_dragons.typ:56
 #, no-wrap
 msgid "Repeat events of the 4th Round."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:60
+#: coops/wandering_dragons.typ:58
 #, no-wrap
 msgid "Additional Rules"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:62
+#: coops/wandering_dragons.typ:60
 #, no-wrap
 msgid "Randomly draw the following Neutral dragon Unit Cards into two *Dragon Decks*: Dragon Utopia (DU) and wandering dragons (WD):"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:64
+#: coops/wandering_dragons.typ:62
 #, no-wrap
 msgid "*Easy:*"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:65
+#: coops/wandering_dragons.typ:63
 #, no-wrap
 msgid "DU: 2 × :azure:"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:66
+#: coops/wandering_dragons.typ:64
 #, no-wrap
 msgid "WD: 2 × :golden: (+1~:golden: if 3 players)"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:68
+#: coops/wandering_dragons.typ:66
 #, no-wrap
 msgid "*Normal:*"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:69
+#: coops/wandering_dragons.typ:67
 #, no-wrap
 msgid "DU: 2 × :azure:, 1 × :golden:"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:70
+#: coops/wandering_dragons.typ:68
 #, no-wrap
 msgid "WD: 1 × :azure:, 1 × :golden: (+1~:golden: if 3 players)"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:72
+#: coops/wandering_dragons.typ:70
 #, no-wrap
 msgid "*Hard:*"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:73
+#: coops/wandering_dragons.typ:71
 #, no-wrap
 msgid "DU: 3 × :azure:"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:74
+#: coops/wandering_dragons.typ:72
 #, no-wrap
 msgid "WD: 1 × :azure:, 2 × :golden: (+1~:golden: if 3 players)"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:76
+#: coops/wandering_dragons.typ:74
 #, no-wrap
 msgid "*Impossible:*"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:77
+#: coops/wandering_dragons.typ:75
 #, no-wrap
 msgid "DU: 3 × :azure:, 1 × :golden:"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:78
+#: coops/wandering_dragons.typ:76
 #, no-wrap
 msgid "WD: 2 × :azure:, 1 × :golden: (+1~:golden: if 3 players)"
 msgstr ""
 
+#. type: command
+#: coops/wandering_dragons.typ:78
+#, no-wrap
+msgid "#next-column(spread: true) // before: - The WD start at the center of the undi..."
+msgstr ""
+
 #. type: text
-#: coops/wandering_dragons.typ:82
+#: coops/wandering_dragons.typ:80
 #, no-wrap
 msgid "The WD start at the center of the undiscovered Center Map Tile and are marked with a :morale_negative: token."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:83
+#: coops/wandering_dragons.typ:81
 #, no-wrap
 msgid "The WD *do not discover* Map Tiles they move through."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:84
+#: coops/wandering_dragons.typ:82
 #, no-wrap
 msgid "The WD move at the end of every Round. Roll 2 Attack Dice and add 1 to the result. On a result of:"
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:85
+#: coops/wandering_dragons.typ:83
 #, no-wrap
 msgid "*1 or more*, the WD move that amount of Fields toward the player asset (Hero, Town, or Settlement) that is closest to them."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:86
+#: coops/wandering_dragons.typ:84
 #, no-wrap
 msgid "*0*, the WD stay in place."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:87
+#: coops/wandering_dragons.typ:85
 #, no-wrap
 msgid "*--1*, the WD move one Field toward the DU."
 msgstr ""
 
+#. type: command
+#: coops/wandering_dragons.typ:87
+#, no-wrap
+msgid "#next-column(spread: true) // before: - If two or more player assets are equid..."
+msgstr ""
+
 #. type: text
-#: coops/wandering_dragons.typ:91
+#: coops/wandering_dragons.typ:89
 #, no-wrap
 msgid "If two or more player assets are equidistant, the WD prioritize 1)~Heroes, 2)~Towns and 3)~Settlements. If this does not resolve which direction the WD should move, roll a die to determine the target."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:93
+#: coops/wandering_dragons.typ:91
 #, no-wrap
 msgid "The WD attack if they reach a Field with a Hero, a Town, or a Settlement with a Hero. In this case, the battle is fought until the end without a chance for retreat. If the WD reach a Settlement without a Hero in it, remove the Faction Cube from it."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:96
+#: coops/wandering_dragons.typ:94
 #, no-wrap
 msgid "The WD may move through Blocked Fields but cannot end their movement on one."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:97
+#: coops/wandering_dragons.typ:95
 #, no-wrap
 msgid "The player who defeats the WD gains :morale_positive:."
 msgstr ""
 
 #. type: text
-#: coops/wandering_dragons.typ:98
+#: coops/wandering_dragons.typ:96
 #, no-wrap
 msgid "*Obelisk:* Roll :treasure: and :resource: and resolve both."
 msgstr ""
 
-#. type: text
-#: coops/wandering_dragons.typ:104
+#. type: command
+#: coops/wandering_dragons.typ:99
 #, no-wrap
-msgid "2-PLAYER SCENARIO"
+msgid "#backdrop(\"art/fireball.png\", x: 10.73cm, y: 20.16cm, width: 17.85cm, opacity: 7%)"
 msgstr ""
 
-#. type: text
-#: coops/wandering_dragons.typ:108
+#. type: command
+#: coops/wandering_dragons.typ:101
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
+msgid ""
+"#map(\"wandering_dragons_2p.png\", width: 12.03cm, at: (13cm, 15.49cm))[\n"
+"  #caption-at(70.79%, 103.68%)[2-PLAYER SCENARIO]\n"
+"]"
+msgstr ""
+
+#. type: command
+#: coops/wandering_dragons.typ:105
+#, no-wrap
+msgid ""
+"#map(\"wandering_dragons_3p.png\", width: 10.62cm, at: (7.2cm, 21.99cm))[\n"
+"  #caption-at(95.2%, 58.51%)[3-PLAYER SCENARIO]\n"
+"]"
 msgstr ""

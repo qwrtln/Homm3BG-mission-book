@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-09-30 11:56+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-11-14 16:37+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,17 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.8\n"
 
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:4
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:3
 #, no-wrap
-msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Campagne Château − Gambit de la Reine"
-
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:5
-#, no-wrap
-msgid "2\\. Sicilian Dragon"
-msgstr "2\\. Sicilienne Dragon"
+msgid ""
+"#scenario(\n"
+"  type: [Castle Campaign − The Queen's Gambit],\n"
+"  title: [2\\. Sicilian Dragon],\n"
+"  image: \"images/heroes/catherine.png\",\n"
+") <castle-sicilian-dragon>"
+msgstr ""
+"#scenario(\n"
+"  type: [Campagne Château − Gambit de la Reine],\n"
+"  title: [2\\. Sicilienne Dragon],\n"
+"  image: \"images/heroes/catherine.png\",\n"
+") <castle-sicilian-dragon>"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:10
@@ -341,6 +345,12 @@ msgstr "Règles Additionnelles"
 msgid "During this Castle campaign Scenario, the following rules apply:"
 msgstr "Pendant ce Scénario Campagne Château, les règles suivantes s'appliquent:"
 
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:103
+#, no-wrap
+msgid "#next-column() // before: - The enemy army does not move."
+msgstr "#next-column()"
+
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:105
 #, no-wrap
@@ -382,6 +392,18 @@ msgstr "Le Graal peut être vendu au Comptoir pour 30~:gold: _ou_ *Fouiller (3)*
 #, no-wrap
 msgid "When fighting the enemy at their Town, they have a Citadel. Don't forget to add the walls and arrow tower to make the battle a siege."
 msgstr "L'ennemi dans sa Ville possède une Citadelle . N'oubliez pas d'ajouter les Murs et la Tourelle pour le siège."
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:117
+#, no-wrap
+msgid "#map(\"castle_sicilian_dragon.png\", width: 16.8cm, at: (10.5cm, 20.46cm))"
+msgstr "#map(\"castle_sicilian_dragon.png\", width: 16.8cm, at: (10.5cm, 20.46cm))"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:119
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2)["
+msgstr "#pagebreak()"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:122
@@ -509,17 +531,19 @@ msgstr "Rion passa devant eux au trot alors qu'ils parlaient, concentré sur l'e
 msgid "Catherine smiled, reaching to clasp the arm of the angel in thanks for his work. She looked back at the ragtag group of forces she'd gathered and hoped it would be enough for a siege."
 msgstr "Catherine sourit, en serrant le bras de l'ange pour le remercier de son travail. Elle jeta un dernier regard à la troupe disparate qu'elle avait rassemblée, l'espérant suffisante pour un siège."
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:191
 #, no-wrap
-msgid "Add a \"Few\" Archangels to your army."
-msgstr "Ajoutez «Quelques» Archanges à votre armée."
+msgid "#text(dark-red)[Add a \"Few\" Archangels to your army.]"
+msgstr "#text(dark-red)[Ajoutez «Quelques» Archanges à votre armée.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:192
 #, no-wrap
-msgid "You may now teleport to the enemy town on Tile S1. If you choose not to, you may in the future by spending one :movement-red: at this Obelisk."
-msgstr "Vous pouvez vous téléporter à la Ville ennemie sur la tuile S1. Sinon, vous pouvez plus tard en payant un :movement-red: sur cet Obélisque."
+msgid ""
+"#text(dark-red)[You may now teleport to the enemy town on Tile S1.\n"
+"  If you choose not to, you may in the future by spending one :movement-red: at this Obelisk.]"
+msgstr "#text(dark-red)[Vous pouvez vous téléporter à la Ville ennemie sur la tuile S1. Sinon, vous pouvez plus tard en payant un :movement-red: sur cet Obélisque.]"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:195
@@ -575,20 +599,32 @@ msgstr "«Il y a toujours de l'espoir, mon ami. Nous utiliserons ce château pou
 msgid "\"This is foolish,\" Rion sighed. \"We don't need to fight this hard; Vhidhax is not your father, Catherine…\""
 msgstr "«C'est insensé», soupira Rion. «Nous n'avons pas à nous battre autant; Vhidhax n'est pas ton père, Catherine…»"
 
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:224
-#, no-wrap
-msgid "Remove Archangels from your army, if possible."
-msgstr "Retirez les Archanges de votre armée."
-
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:225
 #, no-wrap
-msgid "Keep the rest of your army and resources for the next Scenario."
-msgstr "Gardez le reste de vos forces et de vos ressources pour le prochain Scénario."
+msgid "#text(dark-red)[Remove Archangels from your army, if possible.]"
+msgstr "#text(dark-red)[Retirez les Archanges de votre armée.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:226
 #, no-wrap
-msgid "Reset your Hero per the normal campaign rules."
-msgstr "Réinitialisez votre Héros en suivant les règles de campagne."
+msgid "#text(dark-red)[Keep the rest of your army and resources for the next Scenario.]"
+msgstr "#text(dark-red)[Gardez le reste de vos forces et de vos ressources pour le prochain Scénario.]"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:227
+#, no-wrap
+msgid "#text(dark-red)[Reset your Hero per the normal campaign rules.]"
+msgstr "#text(dark-red)[Réinitialisez votre Héros en suivant les règles de campagne.]"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:229
+#, no-wrap
+msgid "#v(2em)"
+msgstr "#v(2em)"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:231
+#, no-wrap
+msgid "#align(center, framed(picture(\"art/necropolis_town.jpg\", width: 75%)))"
+msgstr "#align(center, framed(picture(\"art/necropolis_town.jpg\", width: 75%)))"

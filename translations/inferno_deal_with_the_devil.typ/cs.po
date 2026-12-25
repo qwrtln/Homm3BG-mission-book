@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-03-29 17:21+0000\n"
 "Last-Translator: Vojtěch Růžička <kelghor@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.11-dev\n"
 
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:4
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:3
 #, no-wrap
-msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampaň Peklo − Kobky a Ďáblové"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:5
-#, no-wrap
-msgid "3\\. Deal With the Devil"
-msgstr "3\\. Dohoda s Ďáblem"
+msgid ""
+"#scenario(\n"
+"  type: [Inferno Campaign − Dungeons and Devils],\n"
+"  title: [3\\. Deal With the Devil],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+") <inferno-deal-with-the-devil>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kampaň Peklo − Kobky a Ďáblové],\n"
+"  title: [3\\. Dohoda s Ďáblem],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+") <inferno-deal-with-the-devil>"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:10
@@ -128,7 +132,6 @@ msgstr "*Bonus:* Získej libovolný \"Válečný Stroj\"."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:46
-#: campaigns/inferno_deal_with_the_devil.typ:201
 #, no-wrap
 msgid "AI Hero Setup"
 msgstr "Příprava AI Hrdiny"
@@ -463,6 +466,12 @@ msgstr "Hrad a Bašta již mají všechny Doly pod kontrolou ve svém území (n
 msgid "Your Walls, Gates, and Arrow Tower in Kleesive are rebuilt after each battle."
 msgstr "Vaše Hradby, Brány a Střílna v Kleesivu jsou po každém Souboji zcela obnoveny."
 
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:141
+#, no-wrap
+msgid "#next-column(spread: true) // before: - Enemy :unit_flying: Units will fly ove..."
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:143
 #, no-wrap
@@ -481,17 +490,63 @@ msgstr "Nepřátelské :unit_ranged: Jednotky vždy zaútočí na Střílnu, jak
 msgid "Enemy Units will always attack your Units if possible. Only when that is not possible, then the Gate, and then Walls will be attacked."
 msgstr "Nepřátelské Jednotky vždy zaútočí na vaše Jednotky, pokud je to možné. Pokud to není možné, zaútočí na Bránu, a poté na Hradby."
 
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:147
+#, no-wrap
+msgid "#next-column(spread: true) // before: - During Combat with AI, treat Artifacts..."
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:149
 #, no-wrap
 msgid "During Combat with AI, treat Artifacts in Skill Decks just like Abilities. The \"Sword of Hellfire\" will be used in attacks and retaliation attacks. It is not used when attacking Walls or Gates, and remains in effect on the Unit. \"Shield of the Damned\" takes effect when any Charging Army Unit takes attack or retaliation damage. If the AI Skill Card advises to \"do it again\", the Artifacts are not played again immediately, but instead are played as soon as the next Unit is able to use them."
 msgstr "Během souboje s AI považujte Artefakty v jejich Balíčku Dovedností za Schopnosti. Kartu \"Meč Pekelného Ohně\" použijte pro Útok i Odvetný Útok. \"Meč Pekelného Ohně\" nepoužívejte při útoku na Hradby a Brány, Jednotka si efekt zachová. Karta \"Štít Zatracených\" nabývá účinnosti kdykoli Jednotka Útočící Armády dostane zrnění a to jak při běžném tak Odvetném Útoku. Pokud Karta Dovedností AI nabízí možnost \"udělej znovu\", není tato Schopnost aktivována okamžitě, ale až při akci následující Jednotky, která ji může aktivovat."
 
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:162
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:156
 #, no-wrap
-msgid "Kleesive"
-msgstr "Kleesiv"
+msgid "#backdrop(\"art/inferno.png\", x: 10.5cm, y: 18.31cm, width: 17.85cm, opacity: 17%)"
+msgstr "#backdrop(\"art/inferno.png\", x: 10.5cm, y: 18.31cm, width: 17.85cm, opacity: 17%)"
+
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:158
+#, no-wrap
+msgid ""
+"#map(\"inferno_deal_with_the_devil.png\", width: 18cm, at: (10.5cm, 18.49cm))[\n"
+"  #label(8.33%, 5.64%)[S4]\n"
+"  #label(38.89%, 5.29%)[\\#F4]\n"
+"  #label(70%, 23.35%)[F17]\n"
+"  #label(83.34%, 31.51%)[Kleesive]\n"
+"  #label(83.34%, 37.42%)[S6]\n"
+"  #label(88.34%, 85.48%)[N12]\n"
+"  #label(68.89%, 94.32%)[F16]\n"
+"  #label(51.67%, 76.57%)[F18]\n"
+"  #label(33.33%, 94.34%)[F12]\n"
+"  #label(11.11%, 101.74%)[S3]\n"
+"  #label(0.56%, 59.57%)[F3]\n"
+"  #label(23.89%, 37.39%)[F6]\n"
+"]"
+msgstr ""
+"#map(\"inferno_deal_with_the_devil.png\", width: 18cm, at: (10.5cm, 15.96cm))[\n"
+"  #label(8.33%, 5.64%)[S4]\n"
+"  #label(38.89%, 5.29%)[\\#F4]\n"
+"  #label(70%, 23.35%)[F17]\n"
+"  #label(83.34%, 31.51%)[Kleesiv]\n"
+"  #label(83.34%, 37.42%)[S6]\n"
+"  #label(88.34%, 85.48%)[N12]\n"
+"  #label(68.89%, 94.32%)[F16]\n"
+"  #label(51.67%, 76.57%)[F18]\n"
+"  #label(33.33%, 94.34%)[F12]\n"
+"  #label(11.11%, 101.74%)[S3]\n"
+"  #label(0.56%, 59.57%)[F3]\n"
+"  #label(23.89%, 37.39%)[F6]\n"
+"]"
+
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:173
+#, no-wrap
+msgid "#pagebreak() // before: #balanced-columns["
+msgstr "#pagebreak()"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:178
@@ -535,110 +590,62 @@ msgstr "*Hlášení Průzkumníků*"
 msgid "Our scouts have reported that the enemy has acquired 2 very powerful major artifacts with the help of local seers. They are fools to think these will help them overcome our Kreegan fortress."
 msgstr "Naši průzkumnící hlásí, že nepřítel s pomocí místních věštců získal 2 velmi mocné artefakty. Jsou to blázni, pokud si myslí, že jim to pomůže překonat naši Kreeganskou pevnost."
 
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:200
 #, no-wrap
-msgid "Enemy"
-msgstr "Nepřítel"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
-#, no-wrap
-msgid "Units"
-msgstr "Jednotky"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
-#, no-wrap
-msgid "AI Deck"
-msgstr "AI Balíček"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
-#, no-wrap
-msgid "Artifacts/Abilities"
-msgstr "Artefakty/Schopnosti"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:209
-#, no-wrap
-msgid "Rampart Charging Army \\#1"
-msgstr "Útočící Armáda Bašty \\#1"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:210
-#, no-wrap
-msgid "\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves \\ \"Few\" Centaurs"
-msgstr "Hrstka Jednorožců \\ Tlupa Pegasů \\ Tlupa Elfů \\ Tlupa Trpaslíků \\ Hrstka Kentaurů"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:211
-#, no-wrap
-msgid "3~×~Might :might-yellow-12: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._"
-msgstr "3~×~Karta~Moci~:might-yellow-12: \\ 2~×~Karta Dovednosti~:skill-yellow: \\ \\ _Armády používají společný Balíček. Zamíchejte po každém Souboji._"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:212
-#, no-wrap
-msgid "1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after \\ every Combat._"
-msgstr "1~×~Štít~Zatracených _(Horní efekt)_ \\ 1~×~Meč~Pekelného~Ohně _(Horní efekt)_ \\ \\ _Armády používají společný Balíček. Zamíchejte po každém Souboji._"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:213
-#, no-wrap
-msgid "Castle Charging Army \\#1"
-msgstr "Útočící Armáda Hradu \\#1"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:214
-#, no-wrap
-msgid "\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" of Elves \\ \"Pack\" of Marksmen"
-msgstr "Hrstka Šampionů \\ Tlupa Fanatiků \\ Tlupa Grifinů \\ Tlupa Elfů \\ Tlupa Lučišníků"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:216
-#, no-wrap
-msgid "Rampart Charging Army \\#2"
-msgstr "Útočící Armáda Bašty \\#2"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:217
-#, no-wrap
-msgid "\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves"
-msgstr "Tlupa Jednorožců \\ Tlupa Stromvojáků \\ Hrstka Pegasů \\ Tlupa Elfů \\ Tlupa Trpaslíků"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:219
-#, no-wrap
-msgid "Castle Charging Army \\#2"
-msgstr "Útočící Armáda Hradu \\#2"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:220
-#, no-wrap
-msgid "\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" Griffins \\ \"Pack\" of Halberdiers"
-msgstr "Tlupa Šampionů \\ Tlupa Fanatiků \\ Hrstka Křižáků \\ Hrstka Grifinů \\ Tlupa Halapartníků"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:222
-#, no-wrap
-msgid "Final Charging Army"
-msgstr "Konečná Útočící Armáda"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:223
-#, no-wrap
-msgid "\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine"
-msgstr "Hrstka Archandělů \\ Tlupa Jednorožců \\ Tlupa Šampionů \\ Tlupa Fanatiků \\ Tlupa Grifinů \\ Válečná Balista"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:224
-#, no-wrap
-msgid "3~×~Might :might-yellow-12: Card \\ 3~×~Skill :skill-yellow: Card"
-msgstr "3~×~Karta~Moci :might-yellow-12: \\ 3~×~Karta Dovednosti~:skill-yellow:"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:225
-#, no-wrap
-msgid "1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ 1~×~Ballistics _(Basic \\ effect)_ \\ 1~×~First~Aid _(Expert \\ effect)_"
-msgstr "1~×~Štít~Zatracených _(Horní efekt)_ \\ 1~×~Meč~Pekelného~Ohně _(Horní efekt)_ \\ 1~×~Balistika _(Základní efekt)_ \\ 1~×~První~Pomoc _(Expertní efekt)_"
+msgid ""
+"#place(bottom, dy: 20pt, game-table(\n"
+"    title: [AI Hero Setup],\n"
+"    title-gap: 7.6pt,\n"
+"    height: 19.11cm,\n"
+"    columns: (12%, 25%, 1fr, 28%),\n"
+"    header: ([Enemy], [Units], [AI Deck], [Artifacts/Abilities]),\n"
+"    heights: (2.8cm, 2.8cm, 2.8cm, 2.8cm, 4.4cm),\n"
+"    align-dark: left,\n"
+"    align-cells: left,\n"
+"    [Rampart Charging Army \\#1],\n"
+"      [\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves \\ \"Few\" Centaurs],\n"
+"      [3~×~Might :might-yellow-12: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._],\n"
+"      [1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after \\ every Combat._],\n"
+"    [Castle Charging Army \\#1],\n"
+"      [\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" of Elves \\ \"Pack\" of Marksmen],\n"
+"      above, above,\n"
+"    [Rampart Charging Army \\#2],\n"
+"      [\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves],\n"
+"      above, above,\n"
+"    [Castle Charging Army \\#2],\n"
+"      [\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" Griffins \\ \"Pack\" of Halberdiers],\n"
+"      above, above,\n"
+"    [Final Charging Army],\n"
+"      [\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine],\n"
+"      [3~×~Might :might-yellow-12: Card \\ 3~×~Skill :skill-yellow: Card],\n"
+"      [1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ 1~×~Ballistics _(Basic \\ effect)_ \\ 1~×~First~Aid _(Expert \\ effect)_],\n"
+"  )) <steadwicks-fall-ai>"
+msgstr ""
+"#place(bottom, dy: 20pt, game-table(\n"
+"    title: [Příprava AI Hrdiny],\n"
+"    title-gap: 7.6pt,\n"
+"    height: 19.11cm,\n"
+"    columns: (12%, 25%, 1fr, 28%),\n"
+"    header: ([Nepřítel], [Jednotky], [AI Balíček], [Artefakty/Schopnosti]),\n"
+"    heights: (2.8cm, 2.8cm, 2.8cm, 2.8cm, 4.4cm),\n"
+"    align-dark: left,\n"
+"    align-cells: left,\n"
+"    [Útočící Armáda Bašty \\#1],\n"
+"      [Hrstka Jednorožců \\ Tlupa Pegasů \\ Tlupa Elfů \\ Tlupa Trpaslíků \\ Hrstka Kentaurů],\n"
+"      [3~×~Karta~Moci~:might-yellow-12: \\ 2~×~Karta Dovednosti~:skill-yellow: \\ \\ _Armády používají společný Balíček. Zamíchejte po každém Souboji._],\n"
+"      [1~×~Štít~Zatracených _(Horní efekt)_ \\ 1~×~Meč~Pekelného~Ohně _(Horní efekt)_ \\ \\ _Armády používají společný Balíček. Zamíchejte po každém Souboji._],\n"
+"    [Útočící Armáda Hradu \\#1],\n"
+"      [Hrstka Šampionů \\ Tlupa Fanatiků \\ Tlupa Grifinů \\ Tlupa Elfů \\ Tlupa Lučišníků],\n"
+"      above, above,\n"
+"    [Útočící Armáda Bašty \\#2],\n"
+"      [Tlupa Jednorožců \\ Tlupa Stromvojáků \\ Hrstka Pegasů \\ Tlupa Elfů \\ Tlupa Trpaslíků],\n"
+"      above, above,\n"
+"    [Útočící Armáda Hradu \\#2],\n"
+"      [Tlupa Šampionů \\ Tlupa Fanatiků \\ Hrstka Křižáků \\ Hrstka Grifinů \\ Tlupa Halapartníků],\n"
+"      above, above,\n"
+"    [Konečná Útočící Armáda],\n"
+"      [Hrstka Archandělů \\ Tlupa Jednorožců \\ Tlupa Šampionů \\ Tlupa Fanatiků \\ Tlupa Grifinů \\ Válečná Balista],\n"
+"      [3~×~Karta~Moci :might-yellow-12: \\ 3~×~Karta Dovednosti~:skill-yellow:],\n"
+"      [1~×~Štít~Zatracených _(Horní efekt)_ \\ 1~×~Meč~Pekelného~Ohně _(Horní efekt)_ \\ 1~×~Balistika _(Základní efekt)_ \\ 1~×~První~Pomoc _(Expertní efekt)_],\n"
+"  )) <steadwicks-fall-ai>"

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-06-22 00:57+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,16 +17,15 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#. type: text
-#: clash/dragoncurse_castle.typ:4
+#. type: command
+#: clash/dragoncurse_castle.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr ""
-
-#. type: text
-#: clash/dragoncurse_castle.typ:5
-#, no-wrap
-msgid "Dragoncurse Castle"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Dragoncurse Castle],\n"
+"  image: \"images/spells/town_portal.png\",\n"
+") <dragoncurse-castle>"
 msgstr ""
 
 #. type: text
@@ -100,6 +99,24 @@ msgstr "Повторите события раунда 6."
 #, fuzzy, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Городские постройки:* :bronze: Жилища, Цитадель"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:36
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:38
+#, no-wrap
+msgid "#align(center, picture(\"art/vision.png\", width: 100%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/vision.png\", width: 100%, opacity: 20%))"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:40
+#, no-wrap
+msgid "#next-column() // before: == Map Setup"
+msgstr "#next-column()"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:42
@@ -185,6 +202,12 @@ msgstr ""
 msgid "All Heroes gain +1~:movement:"
 msgstr ""
 
+#. type: command
+#: clash/dragoncurse_castle.typ:67
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2, fill-page: false)["
+msgstr "#pagebreak()"
+
 #. type: text
 #: clash/dragoncurse_castle.typ:70
 #, no-wrap
@@ -238,3 +261,27 @@ msgstr ""
 #, no-wrap
 msgid "The first player to Visit the Dragon Utopia (after defeating the defending :azure: Unit(s)) draws Cards from the Neutral Units :azure: Deck until a Dragon not associated with any Faction is drawn. The player may immediately Recruit that Dragon for free."
 msgstr ""
+
+#. type: command
+#: clash/dragoncurse_castle.typ:82
+#, no-wrap
+msgid "#next-column(spread: true) // before: #v(63pt)"
+msgstr "#next-column(spread: true)"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:84
+#, no-wrap
+msgid "#v(63pt)"
+msgstr "#v(63pt)"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:86
+#, no-wrap
+msgid "#align(center, picture(\"images/spells/earthquake.png\", width: 100%, opacity: 20%))"
+msgstr "#align(center, picture(\"images/spells/earthquake.png\", width: 100%, opacity: 20%))"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:89
+#, no-wrap
+msgid "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 21.48cm))"
+msgstr "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 20.98cm))"

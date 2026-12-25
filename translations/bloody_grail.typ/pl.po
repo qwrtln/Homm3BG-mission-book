@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2024-10-29 23:06+0000\n"
 "Last-Translator: krazanas <krazi321@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,21 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.8.2-dev\n"
 
-#. type: text
-#: clash/bloody_grail.typ:4
+#. type: command
+#: clash/bloody_grail.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Tryb Starcia"
-
-#. type: text
-#: clash/bloody_grail.typ:5
-#, no-wrap
-msgid "Bloody Grail"
-msgstr "Krwawy Graal"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Bloody Grail],\n"
+"  image: \"images/bloody-grail.png\",\n"
+") <bloody-grail>"
+msgstr ""
+"#scenario(\n"
+"  type: [Tryb Starcia],\n"
+"  title: [Krwawy Graal],\n"
+"  image: \"images/bloody-grail.png\",\n"
+") <bloody-grail>"
 
 #. type: text
 #: clash/bloody_grail.typ:12
@@ -215,6 +219,12 @@ msgstr "Jeśli Graal nie zostanie zdobyty przynajmniej raz do końca 13. Rundy, 
 #, no-wrap
 msgid "If the Grail Token has been obtained, the players gain additional time (until the end of the 16th Round) to bring the Grail to their Faction's Town. Otherwise, all players lose the Scenario."
 msgstr "Jeśli token Graala został zdobyty, gracze zyskują dodatkowy czas (do końca 16. Rundy), aby przynieść Graal do Miasta swojej Frakcji. W przeciwnym razie wszyscy gracze przegrywają Scenariusz."
+
+#. type: command
+#: clash/bloody_grail.typ:66
+#, no-wrap
+msgid "#next-column(spread: true) // before: == Timed Events"
+msgstr "#next-column(spread: true)"
 
 #. type: text
 #: clash/bloody_grail.typ:68
@@ -450,14 +460,56 @@ msgstr "Bohater z Żetonem Graala, który posiada tytuł „#text(cobalt)[Rycerz
 msgid "Once cleansed, the Grail Token behaves like a Permanent Card that does not count towards your hand limit and cannot be discarded; it grants the following effect when played: \"∞ Once during each Combat Round, if the Hero is a #text(cobalt)[Grail Knight], discard a Card to remove up to 2~:damage: from your Units.\""
 msgstr "Po oczyszczeniu Żeton Graala zachowuje się jak Karta Długotrwała, która nie liczy się do limitu Kart na ręce i nie może być odrzucona; zapewnia następujący efekt po zagraniu: “∞ Raz na każdą Rundę walki, jeśli Bohater jest #text(cobalt)[Rycerzem Graala], odrzuć Kartę, aby usunąć do 2~:damage: z twoich Jednostek.”"
 
-#. type: text
-#: clash/bloody_grail.typ:126
+#. type: command
+#: clash/bloody_grail.typ:112 clash/bloody_grail.typ:116
 #, no-wrap
-msgid "2-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 2-OSOBOWY"
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
 
-#. type: text
-#: clash/bloody_grail.typ:130
+#. type: command
+#: clash/bloody_grail.typ:114
 #, no-wrap
-msgid "4-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 4-OSOBOWY"
+msgid "#align(center, picture(\"art/bless.png\", width: 50%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/bless.png\", width: 50%, opacity: 20%))"
+
+#. type: command
+#: clash/bloody_grail.typ:118
+#, no-wrap
+msgid "#v(10pt)"
+msgstr "#v(10pt)"
+
+#. type: command
+#: clash/bloody_grail.typ:121
+#, no-wrap
+msgid "#pagebreak() // before: #backdrop(\"art/quiet_eye_of_the_dragon.p..."
+msgstr "#pagebreak()"
+
+#. type: command
+#: clash/bloody_grail.typ:123
+#, no-wrap
+msgid "#backdrop(\"art/quiet_eye_of_the_dragon.png\", x: 12cm, y: 13.4cm, width: 25.2cm, opacity: 7%)"
+msgstr "#backdrop(\"art/quiet_eye_of_the_dragon.png\", x: 12cm, y: 13.4cm, width: 25.2cm, opacity: 7%)"
+
+#. type: command
+#: clash/bloody_grail.typ:125
+#, no-wrap
+msgid ""
+"#map(\"bloody-grail-2p.png\", width: 9.01cm, at: (6cm, 7.85cm))[\n"
+"  #caption-at(50%, 112.06%)[2-PLAYER SCENARIO]\n"
+"]"
+msgstr ""
+"#map(\"bloody-grail-2p.png\", width: 9.01cm, at: (6cm, 7.85cm))[\n"
+"  #caption-at(50%, 112.06%)[SCENARIUSZ 2-OSOBOWY]\n"
+"]"
+
+#. type: command
+#: clash/bloody_grail.typ:129
+#, no-wrap
+msgid ""
+"#map(\"bloody-grail-4p.png\", width: 11.64cm, at: (13.6cm, 16.85cm))[\n"
+"  #caption-at(50%, 109.29%)[4-PLAYER SCENARIO]\n"
+"]"
+msgstr ""
+"#map(\"bloody-grail-4p.png\", width: 11.64cm, at: (13.6cm, 16.85cm))[\n"
+"  #caption-at(50%, 109.29%)[SCENARIUSZ 4-OSOBOWY]\n"
+"]"

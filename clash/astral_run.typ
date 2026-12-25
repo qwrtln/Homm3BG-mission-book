@@ -90,7 +90,7 @@
   - *Dragon Utopia:* Take any Card from your Discard Pile. You may recruit one dragon you defeated for half its recruitment cost or gain 10~:gold:.
   - *11-Round game:* Remove _P_~×~Near #box[(IV--V)] Map Tiles and replace the Center #box[(VI--VII)] Tile with a Near #box[(IV--V)] Map Tile without an Obelisk.
 
-  #map("astral_run_short.png", width: 9.53cm, at: (15.35cm, per-language(16.49cm, pl: 17.51cm, fr: 18.02cm)))[
+  #map("astral_run_short.png", width: 9.53cm, at: (15.35cm, 16.49cm))[
     #caption-at(48.6%, 106.6%, size: 11.96pt)[SHORT GAME MAP LAYOUT]
   ]
 ]

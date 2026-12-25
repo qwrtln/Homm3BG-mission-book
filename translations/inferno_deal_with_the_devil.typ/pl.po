@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2024-10-30 08:58+0000\n"
 "Last-Translator: qwrtln <qwrtln@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -19,17 +19,21 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.8.2-dev\n"
 
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:4
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:3
 #, no-wrap
-msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampania Inferna − Podziemia i Diabły"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:5
-#, no-wrap
-msgid "3\\. Deal With the Devil"
-msgstr "3\\. Rozprawa z Diabłem"
+msgid ""
+"#scenario(\n"
+"  type: [Inferno Campaign − Dungeons and Devils],\n"
+"  title: [3\\. Deal With the Devil],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+") <inferno-deal-with-the-devil>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kampania Inferna − Podziemia i Diabły],\n"
+"  title: [3\\. Rozprawa z Diabłem],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+") <inferno-deal-with-the-devil>"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:10
@@ -129,7 +133,6 @@ msgstr "*Bonus:* Zyskaj wybraną Machinę Wojenną."
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:46
-#: campaigns/inferno_deal_with_the_devil.typ:201
 #, no-wrap
 msgid "AI Hero Setup"
 msgstr "Przygotowanie AI"
@@ -464,6 +467,12 @@ msgstr "Zamek i Bastion mają już zdobyte wszystkie kopalnie na swoim terytoriu
 msgid "Your Walls, Gates, and Arrow Tower in Kleesive are rebuilt after each battle."
 msgstr "Twoje mury, bramy i wieża łuczicza w Kleesive są odbudowane po każdej bitwie."
 
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:141
+#, no-wrap
+msgid "#next-column(spread: true) // before: - Enemy :unit_flying: Units will fly ove..."
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:143
 #, no-wrap
@@ -482,17 +491,63 @@ msgstr "Jednostki :unit_ranged: wroga zawsze zaatakują Wieżę Łucziczą, gdy 
 msgid "Enemy Units will always attack your Units if possible. Only when that is not possible, then the Gate, and then Walls will be attacked."
 msgstr "Jednostki wroga zawsze zaatakują Twoje Jednostki, jeśli to możliwe. Tylko wtedy, gdy jest to niemożliwe, będą atakowane bramy, a następnie mury."
 
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:147
+#, no-wrap
+msgid "#next-column(spread: true) // before: - During Combat with AI, treat Artifacts..."
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:149
 #, no-wrap
 msgid "During Combat with AI, treat Artifacts in Skill Decks just like Abilities. The \"Sword of Hellfire\" will be used in attacks and retaliation attacks. It is not used when attacking Walls or Gates, and remains in effect on the Unit. \"Shield of the Damned\" takes effect when any Charging Army Unit takes attack or retaliation damage. If the AI Skill Card advises to \"do it again\", the Artifacts are not played again immediately, but instead are played as soon as the next Unit is able to use them."
 msgstr "Podczas Walki z AI traktuj Artefakty w Talii Umiejętności tak samo jak Karty Zdolności. „Miecz Ognia Piekielnego” będzie używany w atakach i kontratakach. Nie jest używany podczas atakowania Murów lub Bram i pozostaje aktywny na Jednostce. Efekt „Tarczy Potępionych” wchodzi w życie, gdy jakakolwiek Jednostka Szarżującej Armii otrzyma obrażenia od ataku lub kontrataku. Jeśli Karta Umiejętności AI zaleca „powtórzenie”, Karty Artefaktów nie są natychmiastowo używane ponownie, lecz są używane, gdy następna Jednostka będzie mogła z nich skorzystać."
 
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:162
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:156
 #, no-wrap
-msgid "Kleesive"
-msgstr "Kleesive"
+msgid "#backdrop(\"art/inferno.png\", x: 10.5cm, y: 18.31cm, width: 17.85cm, opacity: 17%)"
+msgstr "#backdrop(\"art/inferno.png\", x: 10.5cm, y: 18.31cm, width: 17.85cm, opacity: 17%)"
+
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:158
+#, no-wrap
+msgid ""
+"#map(\"inferno_deal_with_the_devil.png\", width: 18cm, at: (10.5cm, 18.49cm))[\n"
+"  #label(8.33%, 5.64%)[S4]\n"
+"  #label(38.89%, 5.29%)[\\#F4]\n"
+"  #label(70%, 23.35%)[F17]\n"
+"  #label(83.34%, 31.51%)[Kleesive]\n"
+"  #label(83.34%, 37.42%)[S6]\n"
+"  #label(88.34%, 85.48%)[N12]\n"
+"  #label(68.89%, 94.32%)[F16]\n"
+"  #label(51.67%, 76.57%)[F18]\n"
+"  #label(33.33%, 94.34%)[F12]\n"
+"  #label(11.11%, 101.74%)[S3]\n"
+"  #label(0.56%, 59.57%)[F3]\n"
+"  #label(23.89%, 37.39%)[F6]\n"
+"]"
+msgstr ""
+"#map(\"inferno_deal_with_the_devil.png\", width: 18cm, at: (10.5cm, 18.62cm))[\n"
+"  #label(8.33%, 5.64%)[S4]\n"
+"  #label(38.89%, 5.29%)[\\#F4]\n"
+"  #label(70%, 23.35%)[F17]\n"
+"  #label(83.34%, 31.51%)[Kleesive]\n"
+"  #label(83.34%, 37.42%)[S6]\n"
+"  #label(88.34%, 85.48%)[N12]\n"
+"  #label(68.89%, 94.32%)[F16]\n"
+"  #label(51.67%, 76.57%)[F18]\n"
+"  #label(33.33%, 94.34%)[F12]\n"
+"  #label(11.11%, 101.74%)[S3]\n"
+"  #label(0.56%, 59.57%)[F3]\n"
+"  #label(23.89%, 37.39%)[F6]\n"
+"]"
+
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:173
+#, no-wrap
+msgid "#pagebreak() // before: #balanced-columns["
+msgstr "#pagebreak()"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:178
@@ -536,110 +591,62 @@ msgstr "*Raport Zwiadowców*"
 msgid "Our scouts have reported that the enemy has acquired 2 very powerful major artifacts with the help of local seers. They are fools to think these will help them overcome our Kreegan fortress."
 msgstr "Nasi zwiadowcy zgłosili, że wróg zdobył 2 bardzo potężne artefakty z pomocą lokalnych pustelników. Są głupcami, jeśli myślą, że pomogą im one pokonać naszą kreegańską fortecę."
 
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
+#. type: command
+#: campaigns/inferno_deal_with_the_devil.typ:200
 #, no-wrap
-msgid "Enemy"
-msgstr "Wróg"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
-#, no-wrap
-msgid "Units"
-msgstr "Jednostki"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
-#, no-wrap
-msgid "AI Deck"
-msgstr "Talia AI"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
-#, no-wrap
-msgid "Artifacts/Abilities"
-msgstr "Artefakty/Zdolności"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:209
-#, no-wrap
-msgid "Rampart Charging Army \\#1"
-msgstr "Szarżująca Armia Bastionu \\#1"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:210
-#, no-wrap
-msgid "\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves \\ \"Few\" Centaurs"
-msgstr "„Garstka” Jednorożców \\ „Grupa” Pegazów \\ „Grupa” Elfów \\ „Grupa” Krasnoludów \\ „Garstka” Centaurów"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:211
-#, no-wrap
-msgid "3~×~Might :might-yellow-12: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._"
-msgstr "3~×~Karta Mocy :might-yellow-12: \\ 2~×~Karta Umiejętności~:skill-yellow: \\ \\ _Armie używają tej samej Talii. Tasuj po każdej Walce._"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:212
-#, no-wrap
-msgid "1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after \\ every Combat._"
-msgstr "1~×~Tarcza Potępionych _(Górny efekt)_ \\ 1~×~Miecz Ognia Piekielnego _(Górny efekt)_ \\ \\ _Armie używają tej samej Talii. Tasuj po każdej Walce._"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:213
-#, no-wrap
-msgid "Castle Charging Army \\#1"
-msgstr "Szarżująca Armia Zamku \\ \\#1"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:214
-#, no-wrap
-msgid "\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" of Elves \\ \"Pack\" of Marksmen"
-msgstr "„Garstka” Czempionów \\ „Grupa” Kapłanów \\ „Grupa” Gryfów \\ „Grupa” Elfów \\ „Grupa” Kuszników"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:216
-#, no-wrap
-msgid "Rampart Charging Army \\#2"
-msgstr "Szarżująca Armia Bastionu \\#2"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:217
-#, no-wrap
-msgid "\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves"
-msgstr "„Grupa” Jednorożców \\ „Grupa” Entów \\ „Garstka” Pegazów \\ „Grupa” Elfów \\ „Grupa” Krasnoludów"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:219
-#, no-wrap
-msgid "Castle Charging Army \\#2"
-msgstr "Szarżująca Armia Zamku \\ \\#2"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:220
-#, no-wrap
-msgid "\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" Griffins \\ \"Pack\" of Halberdiers"
-msgstr "„Grupa” Czempionów \\ „Grupa” Kapłanów \\ „Garstka” Krzyżowców \\ „Garstka” Gryfów \\ „Grupa”~Halabardników"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:222
-#, no-wrap
-msgid "Final Charging Army"
-msgstr "Ostatnia Szarżująca Armia"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:223
-#, no-wrap
-msgid "\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine"
-msgstr "„Garstka” Archaniołów \\ „Grupa” Jednorożców \\ „Grupa” Czempionów \\ „Grupa” Kapłanów \\ „Grupa” Gryfów \\ Machina Wojenna Balista"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:224
-#, no-wrap
-msgid "3~×~Might :might-yellow-12: Card \\ 3~×~Skill :skill-yellow: Card"
-msgstr "3~×~Karta Mocy :might-yellow-12: \\ 3~×~Karta Umiejętności~:skill-yellow:"
-
-#. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:225
-#, no-wrap
-msgid "1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ 1~×~Ballistics _(Basic \\ effect)_ \\ 1~×~First~Aid _(Expert \\ effect)_"
-msgstr "1~×~Tarcza Potępionych _(Górny efekt)_ \\ 1~×~Miecz Ognia Piekielnego _(Górny efekt)_ \\ 1~×~Balistyka _(Efekt Podstawowy)_ \\ 1~×~Pierwsza Pomoc _(Efekt Mistrzowski)_"
+msgid ""
+"#place(bottom, dy: 20pt, game-table(\n"
+"    title: [AI Hero Setup],\n"
+"    title-gap: 7.6pt,\n"
+"    height: 19.11cm,\n"
+"    columns: (12%, 25%, 1fr, 28%),\n"
+"    header: ([Enemy], [Units], [AI Deck], [Artifacts/Abilities]),\n"
+"    heights: (2.8cm, 2.8cm, 2.8cm, 2.8cm, 4.4cm),\n"
+"    align-dark: left,\n"
+"    align-cells: left,\n"
+"    [Rampart Charging Army \\#1],\n"
+"      [\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves \\ \"Few\" Centaurs],\n"
+"      [3~×~Might :might-yellow-12: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._],\n"
+"      [1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after \\ every Combat._],\n"
+"    [Castle Charging Army \\#1],\n"
+"      [\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" of Elves \\ \"Pack\" of Marksmen],\n"
+"      above, above,\n"
+"    [Rampart Charging Army \\#2],\n"
+"      [\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves],\n"
+"      above, above,\n"
+"    [Castle Charging Army \\#2],\n"
+"      [\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" Griffins \\ \"Pack\" of Halberdiers],\n"
+"      above, above,\n"
+"    [Final Charging Army],\n"
+"      [\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine],\n"
+"      [3~×~Might :might-yellow-12: Card \\ 3~×~Skill :skill-yellow: Card],\n"
+"      [1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ 1~×~Ballistics _(Basic \\ effect)_ \\ 1~×~First~Aid _(Expert \\ effect)_],\n"
+"  )) <steadwicks-fall-ai>"
+msgstr ""
+"#place(bottom, dy: 20pt, game-table(\n"
+"    title: [Przygotowanie AI],\n"
+"    title-gap: 7.6pt,\n"
+"    height: 19.11cm,\n"
+"    columns: (12%, 25%, 1fr, 28%),\n"
+"    header: ([Wróg], [Jednostki], [Talia AI], [Artefakty/Zdolności]),\n"
+"    heights: (2.8cm, 2.8cm, 2.8cm, 2.8cm, 4.4cm),\n"
+"    align-dark: left,\n"
+"    align-cells: left,\n"
+"    [Szarżująca Armia Bastionu \\#1],\n"
+"      [„Garstka” Jednorożców \\ „Grupa” Pegazów \\ „Grupa” Elfów \\ „Grupa” Krasnoludów \\ „Garstka” Centaurów],\n"
+"      [3~×~Karta Mocy :might-yellow-12: \\ 2~×~Karta Umiejętności~:skill-yellow: \\ \\ _Armie używają tej samej Talii. Tasuj po każdej Walce._],\n"
+"      [1~×~Tarcza Potępionych _(Górny efekt)_ \\ 1~×~Miecz Ognia Piekielnego _(Górny efekt)_ \\ \\ _Armie używają tej samej Talii. Tasuj po każdej Walce._],\n"
+"    [Szarżująca Armia Zamku \\ \\#1],\n"
+"      [„Garstka” Czempionów \\ „Grupa” Kapłanów \\ „Grupa” Gryfów \\ „Grupa” Elfów \\ „Grupa” Kuszników],\n"
+"      above, above,\n"
+"    [Szarżująca Armia Bastionu \\#2],\n"
+"      [„Grupa” Jednorożców \\ „Grupa” Entów \\ „Garstka” Pegazów \\ „Grupa” Elfów \\ „Grupa” Krasnoludów],\n"
+"      above, above,\n"
+"    [Szarżująca Armia Zamku \\ \\#2],\n"
+"      [„Grupa” Czempionów \\ „Grupa” Kapłanów \\ „Garstka” Krzyżowców \\ „Garstka” Gryfów \\ „Grupa”~Halabardników],\n"
+"      above, above,\n"
+"    [Ostatnia Szarżująca Armia],\n"
+"      [„Garstka” Archaniołów \\ „Grupa” Jednorożców \\ „Grupa” Czempionów \\ „Grupa” Kapłanów \\ „Grupa” Gryfów \\ Machina Wojenna Balista],\n"
+"      [3~×~Karta Mocy :might-yellow-12: \\ 3~×~Karta Umiejętności~:skill-yellow:],\n"
+"      [1~×~Tarcza Potępionych _(Górny efekt)_ \\ 1~×~Miecz Ognia Piekielnego _(Górny efekt)_ \\ 1~×~Balistyka _(Efekt Podstawowy)_ \\ 1~×~Pierwsza Pomoc _(Efekt Mistrzowski)_],\n"
+"  )) <steadwicks-fall-ai>"

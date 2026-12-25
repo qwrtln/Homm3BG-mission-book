@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2024-10-30 08:58+0000\n"
 "Last-Translator: qwrtln <qwrtln@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -19,17 +19,23 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.8.2-dev\n"
 
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:4
+#. type: command
+#: campaigns/inferno_steadwicks_fall.typ:3
 #, no-wrap
-msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampania Inferna − Podziemia i Diabły"
-
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:5
-#, no-wrap
-msgid "2\\. Steadwick's Fall"
-msgstr "2\\. Upadek Steadwick"
+msgid ""
+"#scenario(\n"
+"  type: [Inferno Campaign − Dungeons and Devils],\n"
+"  title: [2\\. Steadwick's Fall],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+") <inferno-steadwicks-fall>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kampania Inferna − Podziemia i Diabły],\n"
+"  title: [2\\. Upadek Steadwick],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+") <inferno-steadwicks-fall>\n"
+"\n"
+"#show: closer.with(90%)"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:10
@@ -559,7 +565,7 @@ msgstr "Przeczytaj fragment „Drugie Ostrzeżenie”."
 #: campaigns/inferno_steadwicks_fall.typ:144
 #, no-wrap
 msgid "*16th Round:*"
-msgstr "*16. Runda:*"
+msgstr "#next-column(spread: true) *16. Runda:*"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:145
@@ -723,32 +729,52 @@ msgstr "*Zakończenie*"
 msgid "This morning, a massive army lead by Queen Catherine Ironfist arrived at the Erathian capitol of Steadwick. We have no choice but to retreat our forces. You have failed us... miserably."
 msgstr "Dziś rano ogromna armia pod dowództwem Katarzyny Ironfist dotarła do erackiej stolicy Steadwick. Nie mamy innego wyjścia, jak tylko wycofać nasze siły. Zawiodłeś nas... okropnie."
 
-#. type: text
+#. type: command
 #: campaigns/inferno_steadwicks_fall.typ:210
 #, no-wrap
-msgid "If Steadwick has not been captured, the Scenario is lost!"
-msgstr "Jeśli nie zająłeś Steadwick, przegrywasz Scenariusz!"
+msgid "#text(dark-red)[If Steadwick has not been captured, the Scenario is lost!]"
+msgstr "#text(dark-red)[Jeśli nie zająłeś Steadwick, przegrywasz Scenariusz!]"
 
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:224
+#. type: command
+#: campaigns/inferno_steadwicks_fall.typ:213
 #, no-wrap
-msgid "Steadwick"
-msgstr "Steadwick"
+msgid "#pagebreak() // before: #backdrop(\"art/fire_shield.png\", x: 10.5..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:226
+#. type: command
+#: campaigns/inferno_steadwicks_fall.typ:215
 #, no-wrap
-msgid "Rampart \\ Map Tiles"
-msgstr "Kafelki \\ Bastionu"
+msgid "#backdrop(\"art/fire_shield.png\", x: 10.5cm, y: 14.1cm, width: 17.85cm, opacity: 7%)"
+msgstr "#backdrop(\"art/fire_shield.png\", x: 10.5cm, y: 14.1cm, width: 17.85cm, opacity: 7%)"
 
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:227
+#. type: command
+#: campaigns/inferno_steadwicks_fall.typ:217
 #, no-wrap
-msgid "Necropolis \\ Map Tiles"
-msgstr "Kafelki \\ Nekropolii"
-
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:228
-#, no-wrap
-msgid "Castle \\ Map Tiles"
-msgstr "Kafelki \\ Zamku"
+msgid ""
+"#map(\"inferno_steadwicks_fall.png\", width: 18cm, at: (10.5cm, 14.85cm))[\n"
+"  #label(16.67%, 46.72%)[N3]\n"
+"  #label(24.45%, 92.81%)[\\#F1]\n"
+"  #label(83.34%, 5.56%)[F10]\n"
+"  #label(96.11%, 46.74%)[S6]\n"
+"  #label(48.89%, 94.4%)[F3]\n"
+"  #label(88.34%, 94.42%)[F2]\n"
+"  #label(11.11%, 1.01%)[Steadwick]\n"
+"  #label(11.11%, 5.58%)[S3]\n"
+"  #label(41.67%, 9.02%)[Rampart \\ Map Tiles]\n"
+"  #label(68.89%, 90.02%)[Necropolis \\ Map Tiles]\n"
+"  #label(11.11%, 54.25%)[Castle \\ Map Tiles]\n"
+"]"
+msgstr ""
+"#map(\"inferno_steadwicks_fall.png\", width: 18cm, at: (10.5cm, 14.85cm))[\n"
+"  #label(16.67%, 46.72%)[N3]\n"
+"  #label(24.45%, 92.81%)[\\#F1]\n"
+"  #label(83.34%, 5.56%)[F10]\n"
+"  #label(96.11%, 46.74%)[S6]\n"
+"  #label(48.89%, 94.4%)[F3]\n"
+"  #label(88.34%, 94.42%)[F2]\n"
+"  #label(11.11%, 1.01%)[Steadwick]\n"
+"  #label(11.11%, 5.58%)[S3]\n"
+"  #label(41.67%, 9.02%)[Kafelki \\ Bastionu]\n"
+"  #label(68.89%, 90.02%)[Kafelki \\ Nekropolii]\n"
+"  #label(11.11%, 54.25%)[Kafelki \\ Zamku]\n"
+"]"

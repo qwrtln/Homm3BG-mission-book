@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2024-11-01 11:30+0000\n"
 "Last-Translator: qwrtln <qwrtln@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.8.2-dev\n"
 
-#. type: text
-#: coops/titans_stronghold.typ:4
+#. type: command
+#: coops/titans_stronghold.typ:3
 #, no-wrap
-msgid "Cooperative Scenario"
-msgstr "Mode coopératif"
-
-#. type: text
-#: coops/titans_stronghold.typ:5
-#, no-wrap
-msgid "Titans' Stronghold"
-msgstr "La Forteresse des Titans"
+msgid ""
+"#scenario(\n"
+"  type: [Cooperative Scenario],\n"
+"  title: [Titans' Stronghold],\n"
+"  image: \"images/spells/earthquake.png\",\n"
+") <titans-stronghold>"
+msgstr ""
+"#scenario(\n"
+"  type: [Mode coopératif],\n"
+"  title: [La Forteresse des Titans],\n"
+"  image: \"images/spells/earthquake.png\",\n"
+") <titans-stronghold>\n"
+"\n"
+"#show: closer.with(85%)"
 
 #. type: text
 #: coops/titans_stronghold.typ:10
@@ -120,6 +126,12 @@ msgstr "*Réserve de tuile :* Aucune"
 msgid "*Additional Bonus:* None"
 msgstr "*Bonus Additionnel :* Aucun"
 
+#. type: command
+#: coops/titans_stronghold.typ:42
+#, no-wrap
+msgid "#next-column() // before: == Map Setup"
+msgstr "#next-column()"
+
 #. type: text
 #: coops/titans_stronghold.typ:44
 #, no-wrap
@@ -186,302 +198,307 @@ msgstr "Conditions de Défaite"
 msgid "There are undefeated Units left in the Titans' Stronghold at the end of Round 16 (15 on Impossible difficulty)."
 msgstr "Il reste des unités invaincues dans la Forteresse des Titans à la fin de la manche 16 (15 en difficulté impossible)."
 
-#. type: text
+#. type: command
+#: coops/titans_stronghold.typ:64
+#, no-wrap
+msgid "#backdrop(\"art/shackles_of_war.png\", x: 11cm, y: 25.56cm, width: 6.38cm, opacity: 20%, mirrored: false)"
+msgstr "#backdrop(\"art/shackles_of_war.png\", x: 10.7cm, y: 25.39cm, width: 7.23cm, opacity: 20%, mirrored: true)"
+
+#. type: command
 #: coops/titans_stronghold.typ:66
+#, no-wrap
+msgid "#v(18pt)"
+msgstr "#v(18pt)"
+
+#. type: text
+#: coops/titans_stronghold.typ:68
 #, no-wrap
 msgid "Timed Events"
 msgstr "Événements programmés"
 
 #. type: text
-#: coops/titans_stronghold.typ:68
+#: coops/titans_stronghold.typ:70
 #, no-wrap
 msgid "*4th, 8th and 12th Rounds:*"
 msgstr "*Manches 4, 8 et 12 :*"
 
 #. type: text
-#: coops/titans_stronghold.typ:69
+#: coops/titans_stronghold.typ:71
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr "Retirez tous les Cubes Noirs des Moulins à Eau, Moulins à Vent et Jardins Mystiques sur le plateau."
 
-#. type: text
+#. type: command
 #: coops/titans_stronghold.typ:73
+#, no-wrap
+msgid "#next-column() // before: == Additional Rules"
+msgstr "#next-column()"
+
+#. type: text
+#: coops/titans_stronghold.typ:75
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Règles Additionnelles"
 
 #. type: text
-#: coops/titans_stronghold.typ:75
+#: coops/titans_stronghold.typ:77
 #, no-wrap
 msgid "Remember: the center of VI--VII Tile next to all I Tiles is the Titans' Stronghold."
 msgstr "Rappel : Le centre de la Tuile VI--VII adjacente aux Tuiles I est la Forteresse des Titans."
 
 #. type: text
-#: coops/titans_stronghold.typ:76
+#: coops/titans_stronghold.typ:78
 #, no-wrap
 msgid "No one can enter the Titans' Stronghold until all other VII Fields are flagged by any player."
 msgstr "Personne ne peut entrer dans la Forteresse des Titans tant que toutes les autres cases VII ne sont pas revendiquées par au moins un joueur."
 
 #. type: text
-#: coops/titans_stronghold.typ:77
+#: coops/titans_stronghold.typ:79
 #, no-wrap
 msgid "After defeating a Level VII Neutral army, instead of resolving the Field, the player chooses an option three times from the following list (an option may be chosen multiple times):"
 msgstr "Après avoir vaincu une armée Neutre de difficulté VII, à la place de résoudre la case, le joueur choisit 3 options dans la liste suivante (une même option peut être choisie plusieurs fois) :"
 
 #. type: text
-#: coops/titans_stronghold.typ:78
+#: coops/titans_stronghold.typ:80
 #, no-wrap
 msgid "Another player (your choice) gains 5~:gold:"
 msgstr "Un autre joueur (de votre choix) gagne 5~:gold:"
 
 #. type: text
-#: coops/titans_stronghold.typ:79
+#: coops/titans_stronghold.typ:81
 #, no-wrap
 msgid "Another player (your choice) gains 2~:building_materials:"
 msgstr "Un autre joueur (de votre choix) gagne 2~:building_materials:"
 
 #. type: text
-#: coops/titans_stronghold.typ:80
+#: coops/titans_stronghold.typ:82
 #, no-wrap
 msgid "Another player (your choice) gains 1~:valuables:"
 msgstr "Un autre joueur (de votre choix) gagne 1~:valuables:"
 
 #. type: text
-#: coops/titans_stronghold.typ:82
+#: coops/titans_stronghold.typ:84
 #, no-wrap
 msgid "Then, flag the VII Field with a Faction Cube. (There is no bonus in solo play!)"
 msgstr "Ensuite, revendiquez la case VII avec un cube de votre faction. (Il n'y a pas de bonus pour une partie solo)"
 
 #. type: text
-#: coops/titans_stronghold.typ:84
+#: coops/titans_stronghold.typ:86
 #, no-wrap
 msgid "Ignore all yellow borders on Starting Tiles I."
 msgstr "Ignorez toutes les bordures jaunes sur les Tuiles de Départ (I)."
 
 #. type: text
-#: coops/titans_stronghold.typ:85
+#: coops/titans_stronghold.typ:87
 #, no-wrap
 msgid "You can use your build Token to give your resources to another player."
 msgstr "Vous pouvez utiliser votre Jeton de Construction pour donner des ressources à un autre joueur."
 
 #. type: text
-#: coops/titans_stronghold.typ:86
+#: coops/titans_stronghold.typ:88
 #, no-wrap
 msgid "Two players can use their build Tokens to exchange Artifacts and/or Spells."
 msgstr "Deux joueurs peuvent utiliser leur Jeton de Construction pour échanger des Artefacts et/ou des Sorts."
 
 #. type: text
-#: coops/titans_stronghold.typ:87
+#: coops/titans_stronghold.typ:89
 #, no-wrap
 msgid "Whenever a player Visits an Obelisk, that player rolls one treasure Die and one resource Die, and resolves one of them."
 msgstr "À chaque fois qu'un joueur explore un obélisque, il lance un dé de ressource et 1 dé de trésor, et choisit 1 résultat."
 
 #. type: text
-#: coops/titans_stronghold.typ:88
+#: coops/titans_stronghold.typ:90
 #, no-wrap
 msgid "When all VII Fields (excluding the Titans' Stronghold) are flagged, randomly draw and shuffle the specified number (see the next page) of Neutral Unit Cards from each of their corresponding Decks to create a separate Deck of Neutral Units for the Titans' Stronghold (the Deck of the Titans' Stronghold is sometimes split in two because certain Scenarios are otherwise impossible to implement with the Cards from certain expansions)."
 msgstr "Quand toutes les cases VII (à l'exception de la Forteresse des Titans) sont revendiquées, piochez au hasard le nombre spécifié (voir page suivante) d'unités neutres de chaque pile correspondante afin de former un deck d'unités distinctes utilisé pour les combats dans la Forteresse des Titans (Le deck de la Forteresse des Titans est parfois coupé en deux paquets, le deuxième est à composer après avoir fini le premier sinon certaines configurations seraient impossibles à implémenter en fonction des extensions possédées)."
 
 #. type: text
-#: coops/titans_stronghold.typ:89
+#: coops/titans_stronghold.typ:91
 #, no-wrap
 msgid "Any time a Hero enters the Titans' Stronghold, they draw 5 Cards from the Titans' Stronghold Deck instead of from the Neutral Unit Card Decks. The Units are placed on the Combat Board (see page 29, \"Neutral Unit Setup\" in the Core Rulebook). Players attempt to defeat the Units they find in the Titans' Stronghold. Any Neutral Units defeated during Combat in the Titans' Stronghold are returned to their respective Neutral Unit Decks instead of the Titans' Stronghold Deck. Any Neutral Units surviving Combat in the Titans' Stronghold are shuffled back into the Titans' Stronghold Deck. If there are not enough Unit Cards in this Deck, draw as many Unit Cards as are available and place them on the Combat Board."
 msgstr "Chaque fois qu'un Héros entre dans la Forteresse des Titans, il pioche 5 cartes du deck de l'armée de la Forteresse des Titans à la place des piles habituelles. Ces Unités sont placées sur le plateau de combat (voir page 29 du livre de règles, «Préparation des unités neutres»). Le joueur tente de vaincre les créatures ainsi piochées. Toutes les unités neutres vaincues sont remises dans leurs piles respectives, plutôt que dans le deck spécial. Toutes les unités neutres qui survivent à un combat dans la Forteresse des Titans sont remélangées dans le deck de l'armée de la Forteresse des Titans. S'il y reste moins de 5 unités dans le deck de l'armée de la Forteresse des Titans, placez uniquement les unités restantes sur le plateau de combat."
 
 #. type: text
-#: coops/titans_stronghold.typ:90
+#: coops/titans_stronghold.typ:92
 #, no-wrap
 msgid "Combat in the Titans' Stronghold now costs 1~:movement: to extend per Combat Round, just like Combat against non-Azure tier Units."
 msgstr "Prolonger un combat dans la Forteresse des Titans coûte 1~:movement: par Tour de Combat, comme pour un combat contre des unités non azures."
 
 #. type: text
-#: coops/titans_stronghold.typ:91
+#: coops/titans_stronghold.typ:93
 #, no-wrap
 msgid "Additionally, no player can:"
 msgstr "Par ailleurs, les joueurs ne peuvent pas :"
 
 #. type: text
-#: coops/titans_stronghold.typ:92
+#: coops/titans_stronghold.typ:94
 #, no-wrap
 msgid "Attack other Heroes."
 msgstr "Attaquer les autres Héros."
 
 #. type: text
-#: coops/titans_stronghold.typ:93
+#: coops/titans_stronghold.typ:95
 #, no-wrap
 msgid "Capture a Mine or Settlement that is already controlled."
 msgstr "Capturer une Mine ou une Enclave déjà revendiquée."
 
-#. type: text
-#: coops/titans_stronghold.typ:103
+#. type: command
+#: coops/titans_stronghold.typ:97 coops/titans_stronghold.typ:101
+#: coops/titans_stronghold.typ:145
 #, no-wrap
-msgid "Strength of Titans' Stronghold Armies"
-msgstr "Force des armées dans la Forteresse des Titans"
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
 
-#. type: text
+#. type: command
+#: coops/titans_stronghold.typ:99
+#, no-wrap
+msgid "#align(center, picture(\"art/dimension_door.png\", width: 100%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/dimension_door.png\", width: 60%, opacity: 20%))"
+
+#. type: command
+#: coops/titans_stronghold.typ:104
+#, no-wrap
+msgid "#pagebreak() // before: #game-table("
+msgstr "#pagebreak()"
+
+#. type: command
 #: coops/titans_stronghold.typ:106
 #, no-wrap
-msgid "Easy"
-msgstr "Facile"
+msgid ""
+"#game-table(\n"
+"  title: [Strength of Titans' Stronghold Armies],\n"
+"  height: 14.27cm,\n"
+"  width: 98%,\n"
+"  columns: (12%, 1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Easy], [Normal], [Hard], [Impossible]),\n"
+"  heights: (1.2cm, 1.2cm, 1.8cm, 1.8cm, 1.8cm, 1.8cm),\n"
+"  [1 player],\n"
+"    [3:bronze: 2:silver: 1:golden: 1:azure:],\n"
+"    [2:bronze: 2:silver: 2:golden: 1:azure:],\n"
+"    [2:bronze: 2:silver: 2:golden: 2:azure:],\n"
+"    [1:bronze: 2:silver: 2:golden: 3:azure:],\n"
+"  [2 players],\n"
+"    [5:bronze: 5:silver: 3:golden: 1:azure:],\n"
+"    [4:bronze: 5:silver: 3:golden: 2:azure:],\n"
+"    [2:bronze: 5:silver: 5:golden: 3:azure:],\n"
+"    [1:bronze: 5:silver: 7:golden: 4:azure:],\n"
+"  [3 players],\n"
+"    [8:bronze: 7:silver: 4:golden: 2:azure:],\n"
+"    [6:bronze: 7:silver: 5:golden: 3:azure:],\n"
+"    [2:bronze: 3:silver: 4:golden: 3:azure: \\ Then \\ 2:bronze: 4:silver: 3:golden: 2:azure:],\n"
+"    [1:bronze: 3:silver: 5:golden: 3:azure: \\ Then \\ 1:bronze: 4:silver: 5:golden: 3:azure:],\n"
+"  [4 players],\n"
+"    [10:bronze: 10:silver: \\ 6:golden: 2:azure:],\n"
+"    [8:bronze: 10:silver: 6:golden: 4:azure:],\n"
+"    [2:bronze: 5:silver: 5:golden: 3:azure: \\ Then \\ 2:bronze: 5:silver: 5:golden: 3:azure:],\n"
+"    [1:bronze: 5:silver: 7:golden: 4:azure: \\ Then \\ 1:bronze: 5:silver: 7:golden: 4:azure:],\n"
+"  [5 players],\n"
+"    [6:bronze: 6:silver: 4:golden: 1:azure: \\ Then \\ 7:bronze: 6:silver: 3:golden: 2:azure:],\n"
+"    [5:bronze: 6:silver: 4:golden: 2:azure: \\ Then \\ 5:bronze: 6:silver: 4:golden: 3:azure:],\n"
+"    [3:bronze: 6:silver: 6:golden: 4:azure: \\ Then \\ 3:bronze: 6:silver: 6:golden: 4:azure:],\n"
+"    [1:bronze: 6:silver: 8:golden: 6:azure: \\ Then \\ 2:bronze: 6:silver: 8:golden: 5:azure:],\n"
+"  [6 players],\n"
+"    [8:bronze: 8:silver: 4:golden: 1:azure: \\ Then \\ 7:bronze: 7:silver: 5:golden: 2:azure:],\n"
+"    [6:bronze: 8:silver: 4:golden: 3:azure: \\ Then \\ 6:bronze: 7:silver: 5:golden: 3:azure:],\n"
+"    [3:bronze: 8:silver: 7:golden: 5:azure: \\ Then \\ 3:bronze: 7:silver: 8:golden: 4:azure:],\n"
+"    [3:bronze: 7:silver: 11:golden: 6:azure: \\ Then \\ 3:bronze: 8:silver: 10:golden: 6:azure:],\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  title: [Force des armées dans la Forteresse des Titans],\n"
+"  height: 14.27cm,\n"
+"  width: 98%,\n"
+"  columns: (12%, 1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Facile], [Normal], [Difficile], [Impossible]),\n"
+"  heights: (1.2cm, 1.2cm, 1.8cm, 1.8cm, 1.8cm, 1.8cm),\n"
+"  [1 joueur],\n"
+"    [3:bronze: 2:silver: 1:golden: 1:azure:],\n"
+"    [2:bronze: 2:silver: 2:golden: 1:azure:],\n"
+"    [2:bronze: 2:silver: 2:golden: 2:azure:],\n"
+"    [1:bronze: 2:silver: 2:golden: 3:azure:],\n"
+"  [2 joueurs],\n"
+"    [5:bronze: 5:silver: 3:golden: 1:azure:],\n"
+"    [4:bronze: 5:silver: 3:golden: 2:azure:],\n"
+"    [2:bronze: 5:silver: 5:golden: 3:azure:],\n"
+"    [1:bronze: 5:silver: 7:golden: 4:azure:],\n"
+"  [3 joueurs],\n"
+"    [8:bronze: 7:silver: 4:golden: 2:azure:],\n"
+"    [6:bronze: 7:silver: 5:golden: 3:azure:],\n"
+"    [2:bronze: 3:silver: 4:golden: 3:azure: \\ Puis \\ 2:bronze: 4:silver: 3:golden: 2:azure:],\n"
+"    [1:bronze: 3:silver: 5:golden: 3:azure: \\ Puis \\ 1:bronze: 4:silver: 5:golden: 3:azure:],\n"
+"  [4 joueurs],\n"
+"    [10:bronze: 10:silver: \\ 6:golden: 2:azure:],\n"
+"    [8:bronze: 10:silver: 6:golden: 4:azure:],\n"
+"    [2:bronze: 5:silver: 5:golden: 3:azure: \\ Puis \\ 2:bronze: 5:silver: 5:golden: 3:azure:],\n"
+"    [1:bronze: 5:silver: 7:golden: 4:azure: \\ Puis \\ 1:bronze: 5:silver: 7:golden: 4:azure:],\n"
+"  [5 joueurs],\n"
+"    [6:bronze: 6:silver: 4:golden: 1:azure: \\ Puis \\ 7:bronze: 6:silver: 3:golden: 2:azure:],\n"
+"    [5:bronze: 6:silver: 4:golden: 2:azure: \\ Puis \\ 5:bronze: 6:silver: 4:golden: 3:azure:],\n"
+"    [3:bronze: 6:silver: 6:golden: 4:azure: \\ Puis \\ 3:bronze: 6:silver: 6:golden: 4:azure:],\n"
+"    [1:bronze: 6:silver: 8:golden: 6:azure: \\ Puis \\ 2:bronze: 6:silver: 8:golden: 5:azure:],\n"
+"  [6 joueurs],\n"
+"    [8:bronze: 8:silver: 4:golden: 1:azure: \\ Puis \\ 7:bronze: 7:silver: 5:golden: 2:azure:],\n"
+"    [6:bronze: 8:silver: 4:golden: 3:azure: \\ Puis \\ 6:bronze: 7:silver: 5:golden: 3:azure:],\n"
+"    [3:bronze: 8:silver: 7:golden: 5:azure: \\ Puis \\ 3:bronze: 7:silver: 8:golden: 4:azure:],\n"
+"    [3:bronze: 7:silver: 11:golden: 6:azure: \\ Puis \\ 3:bronze: 8:silver: 10:golden: 6:azure:],\n"
+")"
 
-#. type: text
-#: coops/titans_stronghold.typ:106
+#. type: command
+#: coops/titans_stronghold.typ:147
 #, no-wrap
-msgid "Normal"
-msgstr "Normal"
+msgid "#align(center, picture(\"art/land_mine.png\", width: 55%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/land_mine.png\", width: 55%, opacity: 20%))"
 
-#. type: text
-#: coops/titans_stronghold.typ:106
+#. type: command
+#: coops/titans_stronghold.typ:149
 #, no-wrap
-msgid "Hard"
-msgstr "Difficile"
+msgid "#pagebreak() // before: #backdrop(\"art/hellstorm_helmet.png\", x:..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: coops/titans_stronghold.typ:106
-#, no-wrap
-msgid "Impossible"
-msgstr "Impossible"
-
-#. type: text
-#: coops/titans_stronghold.typ:108
-#, no-wrap
-msgid "1 player"
-msgstr "1 joueur"
-
-#. type: text
-#: coops/titans_stronghold.typ:113
-#, no-wrap
-msgid "2 players"
-msgstr "2 joueurs"
-
-#. type: text
-#: coops/titans_stronghold.typ:118
-#, no-wrap
-msgid "3 players"
-msgstr "3 joueurs"
-
-#. type: text
-#: coops/titans_stronghold.typ:121
-#, no-wrap
-msgid "2:bronze: 3:silver: 4:golden: 3:azure: \\ Then \\ 2:bronze: 4:silver: 3:golden: 2:azure:"
-msgstr "2:bronze: 3:silver: 4:golden: 3:azure: \\ Puis \\ 2:bronze: 4:silver: 3:golden: 2:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:122
-#, no-wrap
-msgid "1:bronze: 3:silver: 5:golden: 3:azure: \\ Then \\ 1:bronze: 4:silver: 5:golden: 3:azure:"
-msgstr "1:bronze: 3:silver: 5:golden: 3:azure: \\ Puis \\ 1:bronze: 4:silver: 5:golden: 3:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:123
-#, no-wrap
-msgid "4 players"
-msgstr "4 joueurs"
-
-#. type: text
-#: coops/titans_stronghold.typ:126
-#, no-wrap
-msgid "2:bronze: 5:silver: 5:golden: 3:azure: \\ Then \\ 2:bronze: 5:silver: 5:golden: 3:azure:"
-msgstr "2:bronze: 5:silver: 5:golden: 3:azure: \\ Puis \\ 2:bronze: 5:silver: 5:golden: 3:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:127
-#, no-wrap
-msgid "1:bronze: 5:silver: 7:golden: 4:azure: \\ Then \\ 1:bronze: 5:silver: 7:golden: 4:azure:"
-msgstr "1:bronze: 5:silver: 7:golden: 4:azure: \\ Puis \\ 1:bronze: 5:silver: 7:golden: 4:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:128
-#, no-wrap
-msgid "5 players"
-msgstr "5 joueurs"
-
-#. type: text
-#: coops/titans_stronghold.typ:129
-#, no-wrap
-msgid "6:bronze: 6:silver: 4:golden: 1:azure: \\ Then \\ 7:bronze: 6:silver: 3:golden: 2:azure:"
-msgstr "6:bronze: 6:silver: 4:golden: 1:azure: \\ Puis \\ 7:bronze: 6:silver: 3:golden: 2:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:130
-#, no-wrap
-msgid "5:bronze: 6:silver: 4:golden: 2:azure: \\ Then \\ 5:bronze: 6:silver: 4:golden: 3:azure:"
-msgstr "5:bronze: 6:silver: 4:golden: 2:azure: \\ Puis \\ 5:bronze: 6:silver: 4:golden: 3:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:131
-#, no-wrap
-msgid "3:bronze: 6:silver: 6:golden: 4:azure: \\ Then \\ 3:bronze: 6:silver: 6:golden: 4:azure:"
-msgstr "3:bronze: 6:silver: 6:golden: 4:azure: \\ Puis \\ 3:bronze: 6:silver: 6:golden: 4:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:132
-#, no-wrap
-msgid "1:bronze: 6:silver: 8:golden: 6:azure: \\ Then \\ 2:bronze: 6:silver: 8:golden: 5:azure:"
-msgstr "1:bronze: 6:silver: 8:golden: 6:azure: \\ Puis \\ 2:bronze: 6:silver: 8:golden: 5:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:133
-#, no-wrap
-msgid "6 players"
-msgstr "6 joueurs"
-
-#. type: text
-#: coops/titans_stronghold.typ:134
-#, no-wrap
-msgid "8:bronze: 8:silver: 4:golden: 1:azure: \\ Then \\ 7:bronze: 7:silver: 5:golden: 2:azure:"
-msgstr "8:bronze: 8:silver: 4:golden: 1:azure: \\ Puis \\ 7:bronze: 7:silver: 5:golden: 2:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:135
-#, no-wrap
-msgid "6:bronze: 8:silver: 4:golden: 3:azure: \\ Then \\ 6:bronze: 7:silver: 5:golden: 3:azure:"
-msgstr "6:bronze: 8:silver: 4:golden: 3:azure: \\ Puis \\ 6:bronze: 7:silver: 5:golden: 3:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:136
-#, no-wrap
-msgid "3:bronze: 8:silver: 7:golden: 5:azure: \\ Then \\ 3:bronze: 7:silver: 8:golden: 4:azure:"
-msgstr "3:bronze: 8:silver: 7:golden: 5:azure: \\ Puis \\ 3:bronze: 7:silver: 8:golden: 4:azure:"
-
-#. type: text
-#: coops/titans_stronghold.typ:137
-#, no-wrap
-msgid "3:bronze: 7:silver: 11:golden: 6:azure: \\ Then \\ 3:bronze: 8:silver: 10:golden: 6:azure:"
-msgstr "3:bronze: 7:silver: 11:golden: 6:azure: \\ Puis \\ 3:bronze: 8:silver: 10:golden: 6:azure:"
-
-#. type: text
+#. type: command
 #: coops/titans_stronghold.typ:151
 #, no-wrap
-msgid "1-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 1 JOUEUR"
+msgid "#backdrop(\"art/hellstorm_helmet.png\", x: 10.5cm, y: 14.85cm, width: 21cm, opacity: 7%)"
+msgstr "#backdrop(\"art/hellstorm_helmet.png\", x: 10.5cm, y: 14.85cm, width: 21cm, opacity: 7%)"
 
-#. type: text
-#: coops/titans_stronghold.typ:152
-#, no-wrap
-msgid "2-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 2 JOUEURS"
-
-#. type: text
+#. type: command
 #: coops/titans_stronghold.typ:153
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 3 JOUEURS"
+msgid "#v(-3em)"
+msgstr "#v(-3em)"
 
-#. type: text
-#: coops/titans_stronghold.typ:154
-#, no-wrap
-msgid "4-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 4 JOUEURS"
-
-#. type: text
+#. type: command
 #: coops/titans_stronghold.typ:155
 #, no-wrap
-msgid "5-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 5 JOUEURS"
+msgid "#map(\"titans-1.png\", width: 3.78cm, at: (5.7cm, 5.17cm), caption: [1-PLAYER SCENARIO])"
+msgstr "#map(\"titans-1.png\", width: 3.78cm, at: (5.7cm, 5.17cm), caption: [SCÉNARIO POUR 1 JOUEUR])"
 
-#. type: text
+#. type: command
 #: coops/titans_stronghold.typ:156
 #, no-wrap
-msgid "6-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 6 JOUEURS"
+msgid "#map(\"titans-2.png\", width: 6.3cm, at: (14.7cm, 5.17cm), caption: [2-PLAYER SCENARIO])"
+msgstr "#map(\"titans-2.png\", width: 6.3cm, at: (14.7cm, 5.17cm), caption: [SCÉNARIO POUR 2 JOUEURS])"
+
+#. type: command
+#: coops/titans_stronghold.typ:157
+#, no-wrap
+msgid "#map(\"titans-3.png\", width: 7.98cm, at: (5.7cm, 12.52cm), caption: [3-PLAYER SCENARIO])"
+msgstr "#map(\"titans-3.png\", width: 7.98cm, at: (5.7cm, 12.52cm), caption: [SCÉNARIO POUR 3 JOUEURS])"
+
+#. type: command
+#: coops/titans_stronghold.typ:158
+#, no-wrap
+msgid "#map(\"titans-4.png\", width: 7.98cm, at: (14.7cm, 12.52cm), caption: [4-PLAYER SCENARIO])"
+msgstr "#map(\"titans-4.png\", width: 7.98cm, at: (14.7cm, 12.52cm), caption: [SCÉNARIO POUR 4 JOUEURS])"
+
+#. type: command
+#: coops/titans_stronghold.typ:159
+#, no-wrap
+msgid "#map(\"titans-5.png\", width: 9.24cm, at: (6.12cm, 21.14cm), caption: [5-PLAYER SCENARIO], caption-x: 45.5%)"
+msgstr "#map(\"titans-5.png\", width: 9.24cm, at: (6.12cm, 21.14cm), caption: [SCÉNARIO POUR 5 JOUEURS], caption-x: 45.5%)"
+
+#. type: command
+#: coops/titans_stronghold.typ:160
+#, no-wrap
+msgid "#map(\"titans-6.png\", width: 9.24cm, at: (14.66cm, 21.35cm), caption: [6-PLAYER SCENARIO], caption-x: 45.0%)"
+msgstr "#map(\"titans-6.png\", width: 9.24cm, at: (14.66cm, 21.35cm), caption: [SCÉNARIO POUR 6 JOUEURS], caption-x: 45.0%)"

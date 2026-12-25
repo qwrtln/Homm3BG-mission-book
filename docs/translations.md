@@ -53,6 +53,7 @@ Only before a glyph, a link, bold or italic text does it need your help: write `
 If your language writes dialogue with dashes, put `#dialogue` before the first dash. It indents the line: `#dialogue -- Znajdźcie go! -- ryknęła.`
 
 Write quotation marks as `"..."`. The book turns them into those of your language.
+A string that is a whole command, such as `#map(...)`, holds sizes and places too. Translate what is in `[ ]`, and copy the rest.
 If your text needs more room than the English one, see [**Writing in Typst**](typst.md#when-a-translation-needs-another-layout).
 
 ## Seeing the result

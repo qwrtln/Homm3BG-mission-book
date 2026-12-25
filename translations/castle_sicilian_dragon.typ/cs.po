@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-05-04 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,23 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.12-dev\n"
 
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:4
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:3
 #, no-wrap
-msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Kampaň Hradu − Dámský Gambit"
-
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:5
-#, no-wrap
-msgid "2\\. Sicilian Dragon"
-msgstr "2\\. Drak ze Sicílie"
+msgid ""
+"#scenario(\n"
+"  type: [Castle Campaign − The Queen's Gambit],\n"
+"  title: [2\\. Sicilian Dragon],\n"
+"  image: \"images/heroes/catherine.png\",\n"
+") <castle-sicilian-dragon>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kampaň Hradu − Dámský Gambit],\n"
+"  title: [2\\. Drak ze Sicílie],\n"
+"  image: \"images/heroes/catherine.png\",\n"
+") <castle-sicilian-dragon>\n"
+"\n"
+"#show: closer.with(90%)"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:10
@@ -342,6 +348,12 @@ msgstr "Dodatečná Pravidla"
 msgid "During this Castle campaign Scenario, the following rules apply:"
 msgstr "Během tohoto Scénáře Kampaně \"Hradu\" platí následující pravidla:"
 
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:103
+#, no-wrap
+msgid "#next-column() // before: - The enemy army does not move."
+msgstr "#next-column()"
+
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:105
 #, no-wrap
@@ -383,6 +395,18 @@ msgstr "Grál může být prodán na obchodním místě za 30~:gold: _nebo_ *Pro
 #, no-wrap
 msgid "When fighting the enemy at their Town, they have a Citadel. Don't forget to add the walls and arrow tower to make the battle a siege."
 msgstr "Při boji s nepřítelem v jeho městě mají citadelu. Nezapomeňte přidat hradby a šípovou věž, aby se bitva stala obléháním."
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:117
+#, no-wrap
+msgid "#map(\"castle_sicilian_dragon.png\", width: 16.8cm, at: (10.5cm, 20.46cm))"
+msgstr "#map(\"castle_sicilian_dragon.png\", width: 16.8cm, at: (10.5cm, 21.17cm))"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:119
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2)["
+msgstr "#pagebreak()"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:122
@@ -510,17 +534,19 @@ msgstr "Rion klusal kolem nich, zatímco mluvili, a chtěl si prohlédnout nepor
 msgid "Catherine smiled, reaching to clasp the arm of the angel in thanks for his work. She looked back at the ragtag group of forces she'd gathered and hoped it would be enough for a siege."
 msgstr "Catherine se usmála a sáhla andělovi na ruku, aby mu poděkovala za jeho práci. Ohlédla se na nesourodou skupinu sil, kterou shromáždila, a doufala, že bude na obléhání stačit."
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:191
 #, no-wrap
-msgid "Add a \"Few\" Archangels to your army."
-msgstr "Přidejte Hrstku Archandělů do své Armády."
+msgid "#text(dark-red)[Add a \"Few\" Archangels to your army.]"
+msgstr "#text(dark-red)[Přidejte Hrstku Archandělů do své Armády.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:192
 #, no-wrap
-msgid "You may now teleport to the enemy town on Tile S1. If you choose not to, you may in the future by spending one :movement-red: at this Obelisk."
-msgstr "Nyní se můžete teleportovat do nepřátelského Města na Dílku Mapy S1. Neučiníte-li tak hned, můžete utratit jeden :movement-red: na tomto Obelisku a cestu uskutečnit."
+msgid ""
+"#text(dark-red)[You may now teleport to the enemy town on Tile S1.\n"
+"  If you choose not to, you may in the future by spending one :movement-red: at this Obelisk.]"
+msgstr "#text(dark-red)[Nyní se můžete teleportovat do nepřátelského Města na Dílku Mapy S1. Neučiníte-li tak hned, můžete utratit jeden :movement-red: na tomto Obelisku a cestu uskutečnit.]"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:195
@@ -576,20 +602,32 @@ msgstr "\"Naděje umírá poslední, příteli. Použijeme tento hrad jako zákl
 msgid "\"This is foolish,\" Rion sighed. \"We don't need to fight this hard; Vhidhax is not your father, Catherine…\""
 msgstr "\"To je bláznovství,\" povzdechl si Rion.Nemusíme tak tvrdě bojovat, Vhidhax není tvůj otec, Catherine..."
 
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:224
-#, no-wrap
-msgid "Remove Archangels from your army, if possible."
-msgstr "Pokud je to možné, odeberte Archanděly ze své Armády."
-
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:225
 #, no-wrap
-msgid "Keep the rest of your army and resources for the next Scenario."
-msgstr "Ponechejte si zbytek Armády a Surovin do příštího Scénáře."
+msgid "#text(dark-red)[Remove Archangels from your army, if possible.]"
+msgstr "#text(dark-red)[Pokud je to možné, odeberte Archanděly ze své Armády.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_sicilian_dragon.typ:226
 #, no-wrap
-msgid "Reset your Hero per the normal campaign rules."
-msgstr "Připravte svého Hrdinu dle pravidel Scénáře."
+msgid "#text(dark-red)[Keep the rest of your army and resources for the next Scenario.]"
+msgstr "#text(dark-red)[Ponechejte si zbytek Armády a Surovin do příštího Scénáře.]"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:227
+#, no-wrap
+msgid "#text(dark-red)[Reset your Hero per the normal campaign rules.]"
+msgstr "#text(dark-red)[Připravte svého Hrdinu dle pravidel Scénáře.]"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:229
+#, no-wrap
+msgid "#v(2em)"
+msgstr "#v(2em)"
+
+#. type: command
+#: campaigns/castle_sicilian_dragon.typ:231
+#, no-wrap
+msgid "#align(center, framed(picture(\"art/necropolis_town.jpg\", width: 75%)))"
+msgstr "#align(center, framed(picture(\"art/necropolis_town.jpg\", width: 75%)))"

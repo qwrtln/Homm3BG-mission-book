@@ -76,9 +76,9 @@
     - Capture a Mine or Settlement that is already Flagged.
 ]
 
-#backdrop("art/ammo_cart.png", x: 11.16cm, y: per-language(18.49cm, fr: 19.21cm, cs: 19.21cm, de: 20.23cm, ru: 17.72cm), width: 25.2cm, opacity: 7%)
+#backdrop("art/ammo_cart.png", x: 11.16cm, y: 18.49cm, width: 25.2cm, opacity: 7%)
 
-#map("emerald-1.png", width: 4.2cm, at: (5.7cm, per-language(12.24cm, pl: 13.06cm, fr: 12.7cm, cs: 12.7cm, de: 13.4cm, ru: 11.72cm)), caption: [1-PLAYER SCENARIO])
-#map("emerald-2.png", width: 5.25cm, at: (14.24cm, per-language(12.24cm, pl: 13.06cm, fr: 12.7cm, cs: 12.7cm, de: 13.4cm, ru: 11.72cm)), caption: [2-PLAYER SCENARIO])
-#map("emerald-3.png", width: 7.35cm, at: (6.22cm, per-language(20.87cm, pl: 21.28cm, fr: 21.11cm, cs: 21.11cm, de: 21.45cm, ru: 20.62cm)), caption: [3-PLAYER SCENARIO], caption-x: 42.9%)
-#map("emerald-4.png", width: 9.66cm, at: (14.87cm, per-language(21.08cm, pl: 21.49cm, fr: 21.32cm, cs: 21.32cm, de: 21.66cm, ru: 20.83cm)), caption: [4-PLAYER SCENARIO], caption-x: 43.1%)
+#map("emerald-1.png", width: 4.2cm, at: (5.7cm, 12.24cm), caption: [1-PLAYER SCENARIO])
+#map("emerald-2.png", width: 5.25cm, at: (14.24cm, 12.24cm), caption: [2-PLAYER SCENARIO])
+#map("emerald-3.png", width: 7.35cm, at: (6.22cm, 20.87cm), caption: [3-PLAYER SCENARIO], caption-x: 42.9%)
+#map("emerald-4.png", width: 9.66cm, at: (14.87cm, 21.08cm), caption: [4-PLAYER SCENARIO], caption-x: 43.1%)

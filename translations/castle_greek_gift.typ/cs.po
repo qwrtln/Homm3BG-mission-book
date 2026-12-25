@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-05-04 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,23 +18,23 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.12-dev\n"
 
-#. type: text
-#: campaigns/castle_greek_gift.typ:4
+#. type: command
+#: campaigns/castle_greek_gift.typ:3
 #, no-wrap
-msgid "Castle Campaign − The Queen's Gambit"
-msgstr "Kampaň Hradu − Dámský Gambit"
-
-#. type: text
-#: campaigns/castle_greek_gift.typ:5
-#, no-wrap
-msgid "1\\. Greek Gift"
-msgstr "1\\. Danajský Dar"
-
-#. type: text
-#: campaigns/castle_greek_gift.typ:7
-#, no-wrap
-msgid "The Queen's Gambit"
-msgstr "Dámský Gambit"
+msgid ""
+"#scenario(\n"
+"  type: [Castle Campaign − The Queen's Gambit],\n"
+"  title: [1\\. Greek Gift],\n"
+"  image: \"images/heroes/catherine.png\",\n"
+"  campaign: [The Queen's Gambit],\n"
+") <castle-greek-gift>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kampaň Hradu − Dámský Gambit],\n"
+"  title: [1\\. Danajský Dar],\n"
+"  image: \"images/heroes/catherine.png\",\n"
+"  campaign: [Dámský Gambit],\n"
+") <castle-greek-gift>"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:11
@@ -246,6 +246,12 @@ msgstr "Prohrajete jeden Souboj"
 msgid "You run out of time at the end of the 8th Round"
 msgstr "Dojde vám čas na konci 8. Kola"
 
+#. type: command
+#: campaigns/castle_greek_gift.typ:78
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2, fill-page: false)["
+msgstr "#pagebreak()"
+
 #. type: text
 #: campaigns/castle_greek_gift.typ:81
 #, no-wrap
@@ -335,6 +341,36 @@ msgstr "Budova Slávy Erathie není dostupná"
 #, no-wrap
 msgid "The Settlement on F3 does not have neutral enemies"
 msgstr "Osada na Poli F3 nemá neutrální Nepřátele"
+
+#. type: command
+#: campaigns/castle_greek_gift.typ:103
+#, no-wrap
+msgid "#next-column(spread: true) // before: #picture(\"art/griffin.png\", width: 100%,..."
+msgstr "#next-column(spread: true)"
+
+#. type: command
+#: campaigns/castle_greek_gift.typ:105
+#, no-wrap
+msgid "#picture(\"art/griffin.png\", width: 100%, opacity: 20%)"
+msgstr "#picture(\"art/griffin.png\", width: 100%, opacity: 20%)"
+
+#. type: command
+#: campaigns/castle_greek_gift.typ:108
+#, no-wrap
+msgid ""
+"#map(\"castle_greek_gift.png\", width: 18cm, at: (10.1cm, 21.59cm))[\n"
+"  #label(57.78%, 9.68%)[F3]\n"
+"]"
+msgstr ""
+"#map(\"castle_greek_gift.png\", width: 18cm, at: (10.1cm, 21.11cm))[\n"
+"  #label(57.78%, 9.68%)[F3]\n"
+"]"
+
+#. type: command
+#: campaigns/castle_greek_gift.typ:112
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2)["
+msgstr "#pagebreak()"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:115
@@ -432,11 +468,11 @@ msgstr "Catherine jej odměnila úsměvem. Bylo příjemné vidět že má stál
 msgid "\"Of course, my queen!\" the angel barked. \"Combined, no evil can thwart our advance!\" As the final words left his lips and began to echo, he drew his weapon. The longsword ignited as it left its sheath, and its blazing glory had most of those kneeling averting their eyes. Immediately after, he took to the air and began circling the area again. Catherine smiled wide as she watched more angels appear, then looked back to her forces and extended an open palmed arm forward in a command to march."
 msgstr "\"Samozřejmě, má Královno!\" vyhrkl anděl.\"Společně nám žádné zlo nezabrání v postupu!\" Když poslední slova opustila jeho rty a roznesla se do dáli, vytáhl zbraň. Dlouhý meč vzplál, jakmile opustil pochvu, a jeho planoucí sláva donutila většinu klečících odvrátit zrak. Hned poté se vznesl do vzduchu a začal znovu kroužit kolem. Kateřina se zeširoka usmála, když viděla, jak se objevují další andělé, pak se ohlédla na své síly a natáhla ruku s otevřenou dlaní dopředu na povel k pochodu."
 
-#. type: text
+#. type: command
 #: campaigns/castle_greek_gift.typ:178
 #, no-wrap
-msgid "Add a \"Few\" Archangels to your army."
-msgstr "Přidejte Hrstku Archandělů do své Armády."
+msgid "#text(dark-red)[Add a \"Few\" Archangels to your army.]"
+msgstr "#text(dark-red)[Přidejte Hrstku Archandělů do své Armády.]"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:180
@@ -474,23 +510,23 @@ msgstr "Oči Catherine se upřely k něčemu, o čem se domnívala, že je to ne
 msgid "It was a trap. The necromancer and his strongest forces were not there, and Catherine would have to fight her way out from under a crush of undead, wasting precious time and lives."
 msgstr "Byla to past. Nekromant a jeho nejsilnější síly tam nebyly a Catherine se musela probojovat zpod tlačenice nemrtvých díky čemuž ztratila drahocenný čas a životy svých vojáků."
 
-#. type: text
+#. type: command
 #: campaigns/castle_greek_gift.typ:203
 #, no-wrap
-msgid "Replace the Ghost Dragons and Dread Knights with :bronze: neutral Zombies and Skeletons."
-msgstr "Zaměnte Přízračného Draka a Hrozivé Rytíře :bronze: neutralní Zombie and Kostlivci."
+msgid "#text(dark-red)[Replace the Ghost Dragons and Dread Knights with :bronze: neutral Zombies and Skeletons.]"
+msgstr "#text(dark-red)[Zaměnte Přízračného Draka a Hrozivé Rytíře :bronze: neutralní Zombie and Kostlivci.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_greek_gift.typ:204
 #, no-wrap
-msgid "Play \"Cloak of the Undead King IV\" and \"Cloak of the Undead King VI\" onto the packs of Zombies and Skeletons, respectively."
-msgstr "Zahrajte \"Plášť Krále Nemrtvých IV\" a \"Plášť Krále Nemrtvých VI\" na Tlupy Zombí i Kostlivců."
+msgid "#text(dark-red)[Play \"Cloak of the Undead King IV\" and \"Cloak of the Undead King VI\" onto the packs of Zombies and Skeletons, respectively.]"
+msgstr "#text(dark-red)[Zahrajte \"Plášť Krále Nemrtvých IV\" a \"Plášť Krále Nemrtvých VI\" na Tlupy Zombí i Kostlivců.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_greek_gift.typ:205
 #, no-wrap
-msgid "Remove the AI Might and Magic Deck from the game, the undead fight on their own."
-msgstr "Odeberte Balíček Moci AI a Balíček Kouzel, nemrtví bojují bez pomoci."
+msgid "#text(dark-red)[Remove the AI Might and Magic Deck from the game, the undead fight on their own.]"
+msgstr "#text(dark-red)[Odeberte Balíček Moci AI a Balíček Kouzel, nemrtví bojují bez pomoci.]"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:207
@@ -546,20 +582,32 @@ msgstr "\"Je to... moudré?\" zeptal se tiše Rion."
 msgid "Catherine responded with fire in her eyes. \"What good is rebuilding a ruin when the fiend will just continue to play his tricks?\" she said. \"No. If we want to save Steadwick, we have to end him before he can further strengthen himself.\""
 msgstr "Catherine odpověděla s ohněm v očích. \"K čemu je dobré obnovovat zříceninu, když ten ďábel bude dál vyvádět své kousky?\" řekla. \"Ne.Jestli chceme Steadwick zachránit, musíme s ním skoncovat dřív, než se bude moci ještě víc posílit.\"“"
 
-#. type: text
+#. type: command
 #: campaigns/castle_greek_gift.typ:235
 #, no-wrap
-msgid "Remove Archangels from your army."
-msgstr "Odeberte Archanděly ze své Armády."
+msgid "#text(dark-red)[Remove Archangels from your army.]"
+msgstr "#text(dark-red)[Odeberte Archanděly ze své Armády.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_greek_gift.typ:236
 #, no-wrap
-msgid "Keep the rest of your forces and resources for the next Scenario."
-msgstr "Zbytek Jednotek a Surovin si nechte do dalšího Scénáře."
+msgid "#text(dark-red)[Keep the rest of your forces and resources for the next Scenario.]"
+msgstr "#text(dark-red)[Zbytek Jednotek a Surovin si nechte do dalšího Scénáře.]"
 
-#. type: text
+#. type: command
 #: campaigns/castle_greek_gift.typ:237
 #, no-wrap
-msgid "Reset your Hero per the normal campaign rules."
-msgstr "Obnovte svého Hrdinu dle standartních pravidel Kampaně."
+msgid "#text(dark-red)[Reset your Hero per the normal campaign rules.]"
+msgstr "#text(dark-red)[Obnovte svého Hrdinu dle standartních pravidel Kampaně.]"
+
+#. type: command
+#: campaigns/castle_greek_gift.typ:239
+#, no-wrap
+msgid "#next-column(spread: true) // before: #align(center, framed(picture(\"art/ghost..."
+msgstr "#next-column(spread: true)"
+
+#. type: command
+#: campaigns/castle_greek_gift.typ:241
+#, no-wrap
+msgid "#align(center, framed(picture(\"art/ghost_dragon.jpg\", width: 80%)))"
+msgstr "#align(center, framed(picture(\"art/ghost_dragon.jpg\", width: 80%)))"

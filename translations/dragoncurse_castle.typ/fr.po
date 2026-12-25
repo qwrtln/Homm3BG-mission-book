@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-09-30 11:56+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-06-24 15:27+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,17 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.6\n"
 
-#. type: text
-#: clash/dragoncurse_castle.typ:4
+#. type: command
+#: clash/dragoncurse_castle.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Scénario Affrontement"
-
-#. type: text
-#: clash/dragoncurse_castle.typ:5
-#, no-wrap
-msgid "Dragoncurse Castle"
-msgstr "Château Dragoncurse"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Dragoncurse Castle],\n"
+"  image: \"images/spells/town_portal.png\",\n"
+") <dragoncurse-castle>"
+msgstr ""
+"#scenario(\n"
+"  type: [Scénario Affrontement],\n"
+"  title: [Château Dragoncurse],\n"
+"  image: \"images/spells/town_portal.png\",\n"
+") <dragoncurse-castle>"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:10
@@ -100,6 +104,24 @@ msgstr "2 × Unités «Quelques» :bronze: les moins chères"
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Bâtiments de Départ:* Demeure :bronze:"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:36
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:38
+#, no-wrap
+msgid "#align(center, picture(\"art/vision.png\", width: 100%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/vision.png\", width: 100%, opacity: 20%))"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:40
+#, no-wrap
+msgid "#next-column() // before: == Map Setup"
+msgstr "#next-column()"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:42
@@ -185,6 +207,12 @@ msgstr "Retirez tous les Cubes Noirs des Moulins à Eau et Moulins à Vent sur l
 msgid "All Heroes gain +1~:movement:"
 msgstr "Tous les Héros gagnent +1~:movement:"
 
+#. type: command
+#: clash/dragoncurse_castle.typ:67
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2, fill-page: false)["
+msgstr "#pagebreak()"
+
 #. type: text
 #: clash/dragoncurse_castle.typ:70
 #, no-wrap
@@ -238,3 +266,27 @@ msgstr "Transporter temporairement son armée, pour 8~:gold:, quand la Ville Al�
 #, no-wrap
 msgid "The first player to Visit the Dragon Utopia (after defeating the defending :azure: Unit(s)) draws Cards from the Neutral Units :azure: Deck until a Dragon not associated with any Faction is drawn. The player may immediately Recruit that Dragon for free."
 msgstr "Le premier Joueur à Visiter les Terres Désolées (après avoir battu les Unités :azure:), piochez du Deck d'Unités Neutres :azure: jusqu'à piocher un Dragon non associé à une Faction. Le Joueur peut immédiatement le Recruter gratuitement."
+
+#. type: command
+#: clash/dragoncurse_castle.typ:82
+#, no-wrap
+msgid "#next-column(spread: true) // before: #v(63pt)"
+msgstr "#next-column(spread: true)"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:84
+#, no-wrap
+msgid "#v(63pt)"
+msgstr "#v(63pt)"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:86
+#, no-wrap
+msgid "#align(center, picture(\"images/spells/earthquake.png\", width: 100%, opacity: 20%))"
+msgstr "#align(center, picture(\"images/spells/earthquake.png\", width: 100%, opacity: 20%))"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:89
+#, no-wrap
+msgid "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 21.48cm))"
+msgstr "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 21.48cm))"

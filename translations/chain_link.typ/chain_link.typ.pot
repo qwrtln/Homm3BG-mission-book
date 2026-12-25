@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,16 +16,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. type: text
-#: clash/chain_link.typ:4
+#. type: command
+#: clash/chain_link.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr ""
-
-#. type: text
-#: clash/chain_link.typ:5
-#, no-wrap
-msgid "Chain Link"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Chain Link],\n"
+"  image: \"images/shackles_of_war.png\",\n"
+") <chain-link>"
 msgstr ""
 
 #. type: text
@@ -238,14 +237,14 @@ msgstr ""
 msgid "After winning a combat on the Grail Field, you may recruit one of the Units you just defeated for free."
 msgstr ""
 
-#. type: text
-#: clash/chain_link.typ:67 clash/chain_link.typ:70
+#. type: command
+#: clash/chain_link.typ:66
 #, no-wrap
-msgid "Obelisk"
-msgstr ""
-
-#. type: text
-#: clash/chain_link.typ:68 clash/chain_link.typ:69
-#, no-wrap
-msgid "Settlement"
+msgid ""
+"#map(\"chain_link.png\", width: 9.35cm, at: (15cm, 24.57cm))[\n"
+"  #tag(34.5%, 38%)[Obelisk]\n"
+"  #tag(73%, 20%)[Settlement]\n"
+"  #tag(27%, 80%)[Settlement]\n"
+"  #tag(65%, 62%)[Obelisk]\n"
+"]"
 msgstr ""

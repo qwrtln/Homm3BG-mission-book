@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2024-10-29 23:06+0000\n"
 "Last-Translator: krazanas <krazi321@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,23 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.8.2-dev\n"
 
-#. type: text
-#: clash/the_hunt.typ:4
+#. type: command
+#: clash/the_hunt.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Tryb Starcia"
-
-#. type: text
-#: clash/the_hunt.typ:5
-#, no-wrap
-msgid "The Hunt"
-msgstr "Polowanie"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [The Hunt],\n"
+"  image: \"images/spells/slayer.png\",\n"
+") <the-hunt>"
+msgstr ""
+"#scenario(\n"
+"  type: [Tryb Starcia],\n"
+"  title: [Polowanie],\n"
+"  image: \"images/spells/slayer.png\",\n"
+") <the-hunt>\n"
+"\n"
+"#show: closer.with(90%)"
 
 #. type: text
 #: clash/the_hunt.typ:10
@@ -156,6 +162,12 @@ msgstr "2 × Bliskie (IV--V) Kafelki Mapy"
 msgid "1 × Center (VI--VII) Map Tile"
 msgstr "1 × Centralny (VI--VII) Kafelek Mapy"
 
+#. type: command
+#: clash/the_hunt.typ:47
+#, no-wrap
+msgid "#next-column(spread: true) // before: *For a 3-player Scenario:*"
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: clash/the_hunt.typ:49
 #, no-wrap
@@ -246,6 +258,12 @@ msgstr "Wybierz jednego ze Smoków z listy bossów: Błękitny Smok, Kryształow
 msgid "Place a Black Cube or a Miniature representing the Dragon in the center of the Center Map Tile."
 msgstr "Umieść Czarną Kostkę lub figurkę reprezentującą Smoka na środku Centralnego Kafelka Mapy."
 
+#. type: command
+#: clash/the_hunt.typ:75
+#, no-wrap
+msgid "#next-column(spread: true) // before: During this Scenario:"
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: clash/the_hunt.typ:77
 #, no-wrap
@@ -294,23 +312,50 @@ msgstr "Gracze mogą odwiedzić każdy Obelisk tylko raz. Następnie muszą umie
 msgid "In the boss encounter, there is no battle Round limit."
 msgstr "W walce ze Smokiem nie ma limitu Rund Walki."
 
-#. type: text
+#. type: command
+#: clash/the_hunt.typ:88
+#, no-wrap
+msgid "#next-column(spread: true) // before: #map(\"the-hunt-2.png\", width: 100%, capt..."
+msgstr "#next-column(spread: true)"
+
+#. type: command
 #: clash/the_hunt.typ:90
 #, no-wrap
-msgid "2-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 2-OSOBOWY"
+msgid "#map(\"the-hunt-2.png\", width: 100%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)"
+msgstr "#map(\"the-hunt-2.png\", width: 100%, caption: [SCENARIUSZ 2-OSOBOWY], caption-size: 9.96pt)"
 
-#. type: text
-#: clash/the_hunt.typ:93
+#. type: command
+#: clash/the_hunt.typ:92
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 3-OSOBOWY"
+msgid ""
+"#map(\"the-hunt-3.png\", width: 12.23cm, at: (11cm, 20.34cm))[\n"
+"  #caption-at(50%, 104.08%)[3-PLAYER SCENARIO]\n"
+"]"
+msgstr ""
+"#map(\"the-hunt-3.png\", width: 12.23cm, at: (11cm, 20.34cm))[\n"
+"  #caption-at(50%, 104.08%)[SCENARIUSZ 3-OSOBOWY]\n"
+"]"
+
+#. type: command
+#: clash/the_hunt.typ:97
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/azure_dragon.jpg\", width: 5..."
+msgstr "#pagebreak()"
 
 #. type: text
 #: clash/the_hunt.typ:100
 #, no-wrap
 msgid "*BOSS: AZURE DRAGON*"
 msgstr "*BOSS: BŁĘKITNY SMOK*"
+
+#. type: command
+#: clash/the_hunt.typ:102 clash/the_hunt.typ:109 clash/the_hunt.typ:116
+#: clash/the_hunt.typ:147 clash/the_hunt.typ:152 clash/the_hunt.typ:159
+#: clash/the_hunt.typ:194 clash/the_hunt.typ:200 clash/the_hunt.typ:207
+#: clash/the_hunt.typ:240 clash/the_hunt.typ:249 clash/the_hunt.typ:256
+#, no-wrap
+msgid "#v(6pt)"
+msgstr "#v(6pt)"
 
 #. type: text
 #: clash/the_hunt.typ:104
@@ -379,40 +424,39 @@ msgstr "Błękitny Smok jest odporny na wszystkie rzucone przeciwko niemu Zaklę
 msgid "Buffs and enhancements cast on player's Units remain effective."
 msgstr "Wzmocnienia i ulepszenia rzucone na Jednostki gracza pozostają skuteczne."
 
-#. type: text
-#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229
-#: clash/the_hunt.typ:279
+#. type: command
+#: clash/the_hunt.typ:131
 #, no-wrap
-msgid ":bronze-20: Easy"
-msgstr ":bronze-20: Łatwy"
+msgid "#v(18pt)"
+msgstr "#v(18pt)"
 
-#. type: text
-#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229
-#: clash/the_hunt.typ:279
+#. type: command
+#: clash/the_hunt.typ:133
 #, no-wrap
-msgid ":silver-20: Normal"
-msgstr ":silver-20: Normalny"
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.59cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 1.8cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 22], [:hp: 30], [:hp: 40 \\ +2~:attack-yellow: \\ +2~:defense-yellow:],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.08cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Łatwy], [:silver-20: Normalny], [:golden-20: Trudny], [:azure-20: Niemożliwy]),\n"
+"  heights: 1.8cm,\n"
+"  dark-column: false,\n"
+"  [Bez dodatkowych \\ zmian], [:hp: 22], [:hp: 30], [:hp: 40 \\ +2~:attack-yellow: \\ +2~:defense-yellow:],\n"
+"))"
 
-#. type: text
-#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229
-#: clash/the_hunt.typ:279
+#. type: command
+#: clash/the_hunt.typ:142
 #, no-wrap
-msgid ":golden-20: Hard"
-msgstr ":golden-20: Trudny"
-
-#. type: text
-#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229
-#: clash/the_hunt.typ:279
-#, no-wrap
-msgid ":azure-20: Impossible"
-msgstr ":azure-20: Niemożliwy"
-
-#. type: text
-#: clash/the_hunt.typ:139 clash/the_hunt.typ:183 clash/the_hunt.typ:232
-#: clash/the_hunt.typ:282
-#, no-wrap
-msgid "No additional \\ changes"
-msgstr "Bez dodatkowych \\ zmian"
+msgid "#pagebreak() // before: #beside(\"art/crystal_dragon.jpg\", width:..."
+msgstr "#pagebreak()"
 
 #. type: text
 #: clash/the_hunt.typ:145
@@ -486,17 +530,45 @@ msgstr "Zdolności Golemów: Złote i Diamentowe Golemy nie posiadają żadnych 
 msgid "The Crystal Dragon _retaliates twice_ per battle Round."
 msgstr "Kryształowy Smok _kontratakuje dwukrotnie_."
 
-#. type: text
-#: clash/the_hunt.typ:185
+#. type: command
+#: clash/the_hunt.typ:175
 #, no-wrap
-msgid ":hp: 26 \\ +1 Retaliation"
-msgstr ":hp: 26 \\ +1 Kontratak"
+msgid "#v(20.5pt)"
+msgstr "#v(20.5pt)"
 
-#. type: text
-#: clash/the_hunt.typ:186
+#. type: command
+#: clash/the_hunt.typ:177
 #, no-wrap
-msgid ":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ consuming Golems"
-msgstr ":hp: 32 \\ +1 Kontratak \\ Usuń dodatkowe 2~:damage-yellow: przy pochłanianiu Golemów"
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.61cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 2.8cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes],\n"
+"    [:hp: 22],\n"
+"    [:hp: 26 \\ +1 Retaliation],\n"
+"    [:hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ consuming Golems],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.61cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Łatwy], [:silver-20: Normalny], [:golden-20: Trudny], [:azure-20: Niemożliwy]),\n"
+"  heights: 2.8cm,\n"
+"  dark-column: false,\n"
+"  [Bez dodatkowych \\ zmian],\n"
+"    [:hp: 22],\n"
+"    [:hp: 26 \\ +1 Kontratak],\n"
+"    [:hp: 32 \\ +1 Kontratak \\ Usuń dodatkowe 2~:damage-yellow: przy pochłanianiu Golemów],\n"
+"))"
+
+#. type: command
+#: clash/the_hunt.typ:189
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/rust_dragon.jpg\", width: 5...."
+msgstr "#pagebreak()"
 
 #. type: text
 #: clash/the_hunt.typ:192
@@ -558,11 +630,45 @@ msgstr "Pola z kwasem siarkowym stanowią Przeszkody na Polu bitwy i utrudniają
 msgid "The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to indicate this effect. Corrosion stacks up to \\-4~:defense:."
 msgstr "Pasywna zdolność Rdzawego Smoka, _Korozja_, obniża pancerz Jednostki przeciwnika o 2 przy każdym ataku. Umieść dodatkową Kostkę Frakcji na karcie Jednostki, aby wskazać ten efekt. Korozja może się kumulować do \\-4~:defense:."
 
-#. type: text
-#: clash/the_hunt.typ:232
+#. type: command
+#: clash/the_hunt.typ:221
 #, no-wrap
-msgid ":hp: 40 \\ +1 to Corrosion armor decrease"
-msgstr ":hp: 40 \\ +1 do #box[Korozji] pancerza"
+msgid "#v(5em)"
+msgstr "#v(5em)"
+
+#. type: command
+#: clash/the_hunt.typ:224
+#, no-wrap
+msgid "#v(8.4pt)"
+msgstr "#v(8.4pt)"
+
+#. type: command
+#: clash/the_hunt.typ:226
+#, no-wrap
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.1cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 2.5cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 20], [:hp: 32], [:hp: 40 \\ +1 to Corrosion armor decrease],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.1cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Łatwy], [:silver-20: Normalny], [:golden-20: Trudny], [:azure-20: Niemożliwy]),\n"
+"  heights: 2.5cm,\n"
+"  dark-column: false,\n"
+"  [Bez dodatkowych \\ zmian], [:hp: 20], [:hp: 32], [:hp: 40 \\ +1 do #box[Korozji] pancerza],\n"
+"))"
+
+#. type: command
+#: clash/the_hunt.typ:235
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/faerie_dragon.jpg\", width: ..."
+msgstr "#pagebreak()"
 
 #. type: text
 #: clash/the_hunt.typ:238
@@ -642,8 +748,30 @@ msgstr "_Oszust:_ W pierwszej Rundzie walki pierwszy trafiony Czarodziejski Smok
 msgid "Dendroids' Ability: Each Dendroid holds a key to the Faerie Dragon's power. After the second Dendroid dies, start removing one Spell from the Faerie Dragon's spellbook, beginning with the third Spell. Decrease the dragon's Spell Empowerment :empower: by one (starting from its maximum) upon vanquishing the #plain(\"2nd\"), #plain(\"3rd\"), and #plain(\"4th\") Dendroids. When there are no Dendroids left, the dragon loses the ability to cast Spells."
 msgstr "Zdolność Drzewców: Każdy Drzewiec trzyma klucz do mocy Czarodziejskiego Smoka. Po śmierci drugiego Drzewca usuń jedno Zaklęcie z księgi Zaklęć Czarodziejskiego Smoka, zaczynając od trzeciego Zaklęcia. Zmniejszaj moc :empower: Zaklęć smoka o jeden (zaczynając od maksymalnej) po pokonaniu 2., 3. i 4. Drzewca. Gdy zabraknie Drzewców, smok traci zdolność rzucania Zaklęć."
 
-#. type: text
-#: clash/the_hunt.typ:282
+#. type: command
+#: clash/the_hunt.typ:274
 #, no-wrap
-msgid ":hp: 32 \\ +1 Mirage"
-msgstr ":hp: 32 \\ +1 Miraż"
+msgid "#v(15.5pt)"
+msgstr "#v(15.5pt)"
+
+#. type: command
+#: clash/the_hunt.typ:276
+#, no-wrap
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.08cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 1.6cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 18], [:hp: 26], [:hp: 32 \\ +1 Mirage],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 3.57cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Łatwy], [:silver-20: Normalny], [:golden-20: Trudny], [:azure-20: Niemożliwy]),\n"
+"  heights: 1.6cm,\n"
+"  dark-column: false,\n"
+"  [Bez dodatkowych \\ zmian], [:hp: 18], [:hp: 26], [:hp: 32 \\ +1 Miraż],\n"
+"))"

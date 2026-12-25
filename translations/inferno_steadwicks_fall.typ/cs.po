@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-03-29 17:21+0000\n"
 "Last-Translator: Vojtěch Růžička <kelghor@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.11-dev\n"
 
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:4
+#. type: command
+#: campaigns/inferno_steadwicks_fall.typ:3
 #, no-wrap
-msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampaň Peklo − Kobky a Ďáblové"
-
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:5
-#, no-wrap
-msgid "2\\. Steadwick's Fall"
-msgstr "2\\. Pád Steadwicku"
+msgid ""
+"#scenario(\n"
+"  type: [Inferno Campaign − Dungeons and Devils],\n"
+"  title: [2\\. Steadwick's Fall],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+") <inferno-steadwicks-fall>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kampaň Peklo − Kobky a Ďáblové],\n"
+"  title: [2\\. Pád Steadwicku],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+") <inferno-steadwicks-fall>"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:10
@@ -722,32 +726,52 @@ msgstr "*Konec*"
 msgid "This morning, a massive army lead by Queen Catherine Ironfist arrived at the Erathian capitol of Steadwick. We have no choice but to retreat our forces. You have failed us... miserably."
 msgstr "Dnes ráno dorazila do erathijského hlavního města Steadwick obrovská armáda vedená královnou Catherine Ironfistovou. Nemáme jinou možnost než stáhnout naše síly. Zklamali jste nás... žalostně."
 
-#. type: text
+#. type: command
 #: campaigns/inferno_steadwicks_fall.typ:210
 #, no-wrap
-msgid "If Steadwick has not been captured, the Scenario is lost!"
-msgstr "Pokud nebyl Steadwick dobyt, prohráli jste Scénář!"
+msgid "#text(dark-red)[If Steadwick has not been captured, the Scenario is lost!]"
+msgstr "#text(dark-red)[Pokud nebyl Steadwick dobyt, prohráli jste Scénář!]"
 
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:224
+#. type: command
+#: campaigns/inferno_steadwicks_fall.typ:213
 #, no-wrap
-msgid "Steadwick"
-msgstr "Steadwick"
+msgid "#pagebreak() // before: #backdrop(\"art/fire_shield.png\", x: 10.5..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:226
+#. type: command
+#: campaigns/inferno_steadwicks_fall.typ:215
 #, no-wrap
-msgid "Rampart \\ Map Tiles"
-msgstr "Dílky Mapy \\ Bašty"
+msgid "#backdrop(\"art/fire_shield.png\", x: 10.5cm, y: 14.1cm, width: 17.85cm, opacity: 7%)"
+msgstr "#backdrop(\"art/fire_shield.png\", x: 10.5cm, y: 14.1cm, width: 17.85cm, opacity: 7%)"
 
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:227
+#. type: command
+#: campaigns/inferno_steadwicks_fall.typ:217
 #, no-wrap
-msgid "Necropolis \\ Map Tiles"
-msgstr "Dílky Mapy \\ Nekropole"
-
-#. type: text
-#: campaigns/inferno_steadwicks_fall.typ:228
-#, no-wrap
-msgid "Castle \\ Map Tiles"
-msgstr "Dílky Mapy \\ Hradu"
+msgid ""
+"#map(\"inferno_steadwicks_fall.png\", width: 18cm, at: (10.5cm, 14.85cm))[\n"
+"  #label(16.67%, 46.72%)[N3]\n"
+"  #label(24.45%, 92.81%)[\\#F1]\n"
+"  #label(83.34%, 5.56%)[F10]\n"
+"  #label(96.11%, 46.74%)[S6]\n"
+"  #label(48.89%, 94.4%)[F3]\n"
+"  #label(88.34%, 94.42%)[F2]\n"
+"  #label(11.11%, 1.01%)[Steadwick]\n"
+"  #label(11.11%, 5.58%)[S3]\n"
+"  #label(41.67%, 9.02%)[Rampart \\ Map Tiles]\n"
+"  #label(68.89%, 90.02%)[Necropolis \\ Map Tiles]\n"
+"  #label(11.11%, 54.25%)[Castle \\ Map Tiles]\n"
+"]"
+msgstr ""
+"#map(\"inferno_steadwicks_fall.png\", width: 18cm, at: (10.5cm, 14.85cm))[\n"
+"  #label(16.67%, 46.72%)[N3]\n"
+"  #label(24.45%, 92.81%)[\\#F1]\n"
+"  #label(83.34%, 5.56%)[F10]\n"
+"  #label(96.11%, 46.74%)[S6]\n"
+"  #label(48.89%, 94.4%)[F3]\n"
+"  #label(88.34%, 94.42%)[F2]\n"
+"  #label(11.11%, 1.01%)[Steadwick]\n"
+"  #label(11.11%, 5.58%)[S3]\n"
+"  #label(41.67%, 9.02%)[Dílky Mapy \\ Bašty]\n"
+"  #label(68.89%, 90.02%)[Dílky Mapy \\ Nekropole]\n"
+"  #label(11.11%, 59.6%)[Dílky Mapy \\ Hradu]\n"
+"]"

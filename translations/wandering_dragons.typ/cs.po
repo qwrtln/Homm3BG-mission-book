@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2026-03-23 23:03+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,19 +16,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#. type: text
-#: coops/wandering_dragons.typ:4
-#, fuzzy, no-wrap
-#| msgid "Cooperative Scenario"
-msgid "Cooperative Scenario"
-msgstr "Kooperativní Scénář"
-
-#. type: text
-#: coops/wandering_dragons.typ:5
-#, fuzzy, no-wrap
-#| msgid "Stand United"
-msgid "Wandering Dragons"
-msgstr "Sjednoťme se"
+#. type: command
+#: coops/wandering_dragons.typ:3
+#, no-wrap
+msgid ""
+"#scenario(\n"
+"  type: [Cooperative Scenario],\n"
+"  title: [Wandering Dragons],\n"
+"  image: \"images/quiet_eye_of_the_dragon.png\",\n"
+") <wandering-dragons>"
+msgstr ""
 
 #. type: text
 #: coops/wandering_dragons.typ:10
@@ -278,6 +275,12 @@ msgstr ""
 msgid "WD: 2 × :azure:, 1 × :golden: (+1~:golden: if 3 players)"
 msgstr ""
 
+#. type: command
+#: coops/wandering_dragons.typ:78
+#, no-wrap
+msgid "#next-column(spread: true) // before: - The WD start at the center of the undi..."
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: coops/wandering_dragons.typ:80
 #, no-wrap
@@ -314,6 +317,12 @@ msgstr ""
 msgid "*--1*, the WD move one Field toward the DU."
 msgstr ""
 
+#. type: command
+#: coops/wandering_dragons.typ:87
+#, no-wrap
+msgid "#next-column(spread: true) // before: - If two or more player assets are equid..."
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: coops/wandering_dragons.typ:89
 #, no-wrap
@@ -344,16 +353,26 @@ msgstr ""
 msgid "*Obelisk:* Roll :treasure: and :resource: and resolve both."
 msgstr ""
 
-#. type: text
-#: coops/wandering_dragons.typ:102
-#, fuzzy, no-wrap
-#| msgid "2-PLAYER SCENARIO"
-msgid "2-PLAYER SCENARIO"
-msgstr "SCÉNÁŘ PRO 2 HRÁČE"
+#. type: command
+#: coops/wandering_dragons.typ:99
+#, no-wrap
+msgid "#backdrop(\"art/fireball.png\", x: 10.73cm, y: 20.16cm, width: 17.85cm, opacity: 7%)"
+msgstr "#backdrop(\"art/fireball.png\", x: 10.73cm, y: 20.16cm, width: 17.85cm, opacity: 7%)"
 
-#. type: text
-#: coops/wandering_dragons.typ:106
-#, fuzzy, no-wrap
-#| msgid "4-PLAYER SCENARIO"
-msgid "3-PLAYER SCENARIO"
-msgstr "SCÉNÁŘ PRO 4 HRÁČE"
+#. type: command
+#: coops/wandering_dragons.typ:101
+#, no-wrap
+msgid ""
+"#map(\"wandering_dragons_2p.png\", width: 12.03cm, at: (13cm, 15.49cm))[\n"
+"  #caption-at(70.79%, 103.68%)[2-PLAYER SCENARIO]\n"
+"]"
+msgstr ""
+
+#. type: command
+#: coops/wandering_dragons.typ:105
+#, no-wrap
+msgid ""
+"#map(\"wandering_dragons_3p.png\", width: 10.62cm, at: (7.2cm, 21.99cm))[\n"
+"  #caption-at(95.2%, 58.51%)[3-PLAYER SCENARIO]\n"
+"]"
+msgstr ""

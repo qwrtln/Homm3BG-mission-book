@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-10-15 14:06+0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,12 +18,11 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.8\n"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:3
-#, fuzzy, no-wrap
-#| msgid "What to Play"
-msgid "Introduction"
-msgstr "Во что сыграть?"
+#, no-wrap
+msgid "#chapter(title: [Introduction], image: \"images/spells/forgetfulness.png\") <introduction>"
+msgstr ""
 
 #. type: text
 #: sections/introduction.typ:6
@@ -43,11 +42,11 @@ msgstr "Время игры"
 msgid "You can estimate your *minimal* play time using the following formula:"
 msgstr "Ты можешь рассчитать *минимальное* игровое время по следующей формуле:"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:15
 #, no-wrap
-msgid "Play Time = *_P_×_R_×5* [min]"
-msgstr "Время игры = И×Р×5 [мин]"
+msgid "#align(center)[Play Time = *_P_×_R_×5* [min]]"
+msgstr "#align(center)[Время игры = И×Р×5 [мин]]"
 
 #. type: text
 #: sections/introduction.typ:17
@@ -55,17 +54,17 @@ msgstr "Время игры = И×Р×5 [мин]"
 msgid "Where:"
 msgstr "Где:"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:19
 #, no-wrap
-msgid "*P* -- number of players"
-msgstr "*И* -- количество игроков"
+msgid "#pad(left: 1em)[*P* -- number of players]"
+msgstr "#pad(left: 1em)[*И* -- количество игроков]"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:21
 #, no-wrap
-msgid "*R* -- number of Rounds"
-msgstr "*Р* -- количество раундов"
+msgid "#pad(left: 1em)[*R* -- number of Rounds]"
+msgstr "#pad(left: 1em)[*Р* -- количество раундов]"
 
 #. type: text
 #: sections/introduction.typ:23
@@ -92,6 +91,12 @@ msgstr "Кооператив"
 #, no-wrap
 msgid "In our experience, this is the best mode to enjoy with friends on the tabletop. It makes for a relaxed game, where you strategize together how to achieve the victory conditions. Every cooperative Scenario in this book brings its own unique mechanics to the game."
 msgstr ""
+
+#. type: command
+#: sections/introduction.typ:36
+#, no-wrap
+msgid "#next-column(spread: true) // before: If you're new to the game and want to tr..."
+msgstr "#next-column(spread: true)"
 
 #. type: text
 #: sections/introduction.typ:38
@@ -154,6 +159,12 @@ msgstr "Рекомендации"
 msgid "Check out the #link(\"https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/drafts/drafts.pdf\")[Draft Scenarios] booklet. It collects new Scenarios that wait for playtests before they graduate into this book. Play them and share your feedback to help them get here."
 msgstr ""
 
+#. type: command
+#: sections/introduction.typ:78
+#, no-wrap
+msgid "#next-column(spread: true) // before: == General Recommendations"
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: sections/introduction.typ:80
 #, no-wrap
@@ -198,3 +209,15 @@ msgstr ""
 #, no-wrap
 msgid "More often than not, it's not worth holding onto a Card for too long. It's better to cycle through your Deck quickly rather than keep that special Card for multiple Rounds for the best occasion."
 msgstr ""
+
+#. type: command
+#: sections/introduction.typ:91 sections/introduction.typ:95
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
+#: sections/introduction.typ:93
+#, no-wrap
+msgid "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
+msgstr "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"

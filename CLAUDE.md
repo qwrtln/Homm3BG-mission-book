@@ -84,8 +84,13 @@ in `tools/po4a/Locale/Po4a/Typst.pm`.
   Change the `msgid` in the `.po` files along with it.
 - `templates/<lang>/` holds the templates in the other languages, for the builder.
   They are written by hand, not by po4a: change them along with `templates/`.
-- A translation keeps its own places for maps, pictures and table rows, with
-  `per-language(...)` in the English file. Do not make it follow English.
+- The English `.typ` files hold only what the English page needs, and nothing
+  for other languages. Each command that stands alone is one string in the
+  `.po` files, and a translation keeps its own places, sizes and breaks there
+  (`docs/typst.md`, "When a translation needs another layout"). Do not make it
+  follow English.
+- Changing an English command makes it fuzzy in five languages, and they show
+  the English one until fixed. Update `msgid` and `msgstr` along with it.
 
 ### Translating
 

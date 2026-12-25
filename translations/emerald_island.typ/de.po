@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-07-16 18:04+0200\n"
 "Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Poedit 3.6\n"
 
-#. type: text
-#: coops/emerald_island.typ:4
+#. type: command
+#: coops/emerald_island.typ:3
 #, no-wrap
-msgid "Cooperative Scenario"
-msgstr "Kooperatives Szenario"
-
-#. type: text
-#: coops/emerald_island.typ:5
-#, no-wrap
-msgid "Emerald Island"
-msgstr "Smaragdinsel"
+msgid ""
+"#scenario(\n"
+"  type: [Cooperative Scenario],\n"
+"  title: [Emerald Island],\n"
+"  image: \"images/skills/logistics.png\",\n"
+") <emerald-island>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kooperatives Szenario],\n"
+"  title: [Smaragdinsel],\n"
+"  image: \"images/skills/logistics.png\",\n"
+") <emerald-island>"
 
 #. type: text
 #: coops/emerald_island.typ:10
@@ -228,6 +232,12 @@ msgstr "Neben einem Helden eines anderen Spielers steht."
 msgid "If you have no Units in your Unit Deck (after a battle or if you do not keep at least one Unit), return all your Units to your Faction's Unit pool (even if another player has one or more of your Units). This includes Units you've previously given to another player."
 msgstr "Wenn ihr keine Einheiten in eurem Einheitendeck habt (nach einem Kampf oder wenn ihr keine Einheit behaltet), legt alle Einheiten in den Einheitenstapel eurer Fraktion zurück (auch, wenn ein anderer Spieler eine oder mehrere eurer Einheiten hat). Das beinhaltet Einheiten, die ihr anderen Spielern gegeben habt."
 
+#. type: command
+#: coops/emerald_island.typ:66
+#, no-wrap
+msgid "#next-column() // before: - When in another player's Town, you may..."
+msgstr "#next-column()"
+
 #. type: text
 #: coops/emerald_island.typ:68
 #, no-wrap
@@ -239,6 +249,12 @@ msgstr "Wenn ihr euch in der Stadt eines anderen Spielers befindet, könnt ihr f
 #, no-wrap
 msgid "For the last Mine/Settlement battle, add a :golden: Neutral Unit. You have unlimited Turns for this battle. You can't use Expert Diplomacy to skip this battle!"
 msgstr "Dem Kampf um die letzte Mine/Siedlung wird eine neutrale :golden:-Einheit hinzugefügt. Der Kampf kann beliebig viele Runden dauern. Ihr könnt nicht die Experten-Diplomatie benutzen, um diesen Kampf zu überspringen!"
+
+#. type: command
+#: coops/emerald_island.typ:70
+#, no-wrap
+msgid "#next-column() // before: - The first time you reach Level IV, gai..."
+msgstr "#next-column()"
 
 #. type: text
 #: coops/emerald_island.typ:72
@@ -270,26 +286,32 @@ msgstr "Andere Helden angreifen."
 msgid "Capture a Mine or Settlement that is already Flagged."
 msgstr "Minen oder Siedlungen einnehmen, die bereits eingenommen wurden."
 
-#. type: text
+#. type: command
+#: coops/emerald_island.typ:79
+#, no-wrap
+msgid "#backdrop(\"art/ammo_cart.png\", x: 11.16cm, y: 18.49cm, width: 25.2cm, opacity: 7%)"
+msgstr "#backdrop(\"art/ammo_cart.png\", x: 11.16cm, y: 20.23cm, width: 25.2cm, opacity: 7%)"
+
+#. type: command
+#: coops/emerald_island.typ:81
+#, no-wrap
+msgid "#map(\"emerald-1.png\", width: 4.2cm, at: (5.7cm, 12.24cm), caption: [1-PLAYER SCENARIO])"
+msgstr "#map(\"emerald-1.png\", width: 4.2cm, at: (5.7cm, 13.4cm), caption: [1-SPIELER-SZENARIO])"
+
+#. type: command
+#: coops/emerald_island.typ:82
+#, no-wrap
+msgid "#map(\"emerald-2.png\", width: 5.25cm, at: (14.24cm, 12.24cm), caption: [2-PLAYER SCENARIO])"
+msgstr "#map(\"emerald-2.png\", width: 5.25cm, at: (14.24cm, 13.4cm), caption: [2-SPIELER-SZENARIO])"
+
+#. type: command
+#: coops/emerald_island.typ:83
+#, no-wrap
+msgid "#map(\"emerald-3.png\", width: 7.35cm, at: (6.22cm, 20.87cm), caption: [3-PLAYER SCENARIO], caption-x: 42.9%)"
+msgstr "#map(\"emerald-3.png\", width: 7.35cm, at: (6.22cm, 21.45cm), caption: [3-SPIELER-SZENARIO], caption-x: 42.9%)"
+
+#. type: command
 #: coops/emerald_island.typ:84
 #, no-wrap
-msgid "1-PLAYER SCENARIO"
-msgstr "1-SPIELER-SZENARIO"
-
-#. type: text
-#: coops/emerald_island.typ:85
-#, no-wrap
-msgid "2-PLAYER SCENARIO"
-msgstr "2-SPIELER-SZENARIO"
-
-#. type: text
-#: coops/emerald_island.typ:86
-#, no-wrap
-msgid "3-PLAYER SCENARIO"
-msgstr "3-SPIELER-SZENARIO"
-
-#. type: text
-#: coops/emerald_island.typ:87
-#, no-wrap
-msgid "4-PLAYER SCENARIO"
-msgstr "4-SPIELER-SZENARIO"
+msgid "#map(\"emerald-4.png\", width: 9.66cm, at: (14.87cm, 21.08cm), caption: [4-PLAYER SCENARIO], caption-x: 43.1%)"
+msgstr "#map(\"emerald-4.png\", width: 9.66cm, at: (14.87cm, 21.66cm), caption: [4-SPIELER-SZENARIO], caption-x: 43.1%)"

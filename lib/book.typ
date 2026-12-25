@@ -625,20 +625,16 @@
 }
 
 // ---------------------------------------------------------------- The page
-// A value that differs between languages. Languages that are not named get the first one:
-//   #v(per-language(0pt, pl: -0.5em))
-#let per-language(usual, ..others) = others.named().at(language, default: usual)
-
 // The indent of a line that somebody says, in languages that write dialogue with dashes:
 //   #dialogue -- Find it! -- she roared.
 #let dialogue = h(10pt)
 
-// Sets the text of a Scenario closer together in some languages, so that a longer translation
-// takes as many pages as the English text. Goes near the top of the file; 80% means that all
-// spaces between paragraphs, list items and headings have 80% of their usual height:
-//   #show: closer.with(pl: 80%, fr: 90%)
-#let closer(..shares, body) = {
-  let share = float(sys.inputs.at("closer", default: per-language(100%, ..shares) / 100%))
+// Sets the text of a Scenario closer together, so that a longer translation takes as many pages
+// as the English text. 80% means that all spaces between paragraphs, list items and headings have
+// 80% of their usual height. A translation adds it below #scenario(...), in its .po file:
+//   #show: closer.with(80%)
+#let closer(usual, body) = {
+  let share = float(sys.inputs.at("closer", default: usual / 100%))
   if share == 1 { return body }
   set par(spacing: gap * share)
   set block(spacing: gap * share)
@@ -751,7 +747,7 @@
     body
   } else { body }
   // Polish and Czech: a word of one letter never ends a line, so the space behind it does not break.
-  let short-words = per-language(none, pl: "aiouwz", cs: "aikosuvz")
+  let short-words = (pl: "aiouwz", cs: "aikosuvz").at(language, default: none)
   show: body => if short-words != none {
     show regex("(?i)\\b[" + short-words + "] "): it => it.text.slice(0, -1) + sym.space.nobreak
     body

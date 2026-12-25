@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:09+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-06-23 13:01+0000\n"
 "Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,8 +18,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.13-dev\n"
 
-#. type: text
+#. type: command
 #: sections/notes.typ:3
 #, no-wrap
-msgid "Notes"
-msgstr "Notizen"
+msgid "#chapter(title: [Notes], image: \"images/skills/intelligence.png\") <notes>"
+msgstr "#chapter(title: [Notizen], image: \"images/skills/intelligence.png\") <notes>"
+
+#. type: command
+#: sections/notes.typ:5
+#, no-wrap
+msgid "#notes-shade"
+msgstr "#notes-shade"

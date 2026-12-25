@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2024-10-29 23:06+0000\n"
 "Last-Translator: krazanas <krazi321@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,11 +18,20 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.8.2-dev\n"
 
-#. type: text
+#. type: command
 #: sections/competitive_play.typ:3
 #, no-wrap
-msgid "Competitive Play"
-msgstr "Gra Rywalizacyjna"
+msgid "#chapter(title: [Competitive Play], image: \"images/spells/haste.png\") <competitive-play>"
+msgstr ""
+"#chapter(title: [Gra Rywalizacyjna], image: \"images/spells/haste.png\") <competitive-play>\n"
+"\n"
+"#show: closer.with(90%)"
+
+#. type: command
+#: sections/competitive_play.typ:5
+#, no-wrap
+msgid "#v(11.5pt)"
+msgstr "#v(11.5pt)"
 
 #. type: text
 #: sections/competitive_play.typ:8
@@ -150,26 +159,30 @@ msgstr "Podczas Walki z~Jednostkami Neutralnymi w~Trybie Starcia, jeśli gracz r
 msgid "Placing Neutral Units far apart only makes the other player waste :movement:, which slows the game down. The exception to this rule is when there are three Neutral :unit_ground: or :unit_flying: Units to position, as all of them must go to the front line. See examples that follow."
 msgstr "Rozmieszczanie Jednostek Neutralnych daleko od siebie tylko sprawia, że drugi gracz marnuje :movement:, co spowalnia grę. Wyjątek od tej zasady stanowi sytuacja, gdy należy rozmieścić trzy Jednostki Neutralne :unit_ground: lub :unit_flying:, ponieważ wszystkie muszą trafić do pierwszej linii. Zobacz następujące przykłady."
 
-#. type: text
-#: sections/competitive_play.typ:61
+#. type: command
+#: sections/competitive_play.typ:55
 #, no-wrap
-msgid "Neutral Units are positioned correctly."
-msgstr "Jednostki Neutralne są rozmieszczone prawidłowo."
+msgid "#pagebreak() // before: #block(height: 695pt, breakable: false, ..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: sections/competitive_play.typ:62
+#. type: command
+#: sections/competitive_play.typ:58
 #, no-wrap
-msgid "Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too."
-msgstr "Niedozwolone: Jednostki Nekropolii stoją w~lewej połowie, więc Chłopi również muszą tam zacząć."
-
-#. type: text
-#: sections/competitive_play.typ:63
-#, no-wrap
-msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
-msgstr "*Wyjątek:* trzy Jednostki inne niż :unit_ranged: muszą być rozmieszczone w~pierwszej linii."
-
-#. type: text
-#: sections/competitive_play.typ:64
-#, no-wrap
-msgid "The Boars must occupy one of the green Fields."
-msgstr "Dziki muszą zająć jedno z~zielonych Pól."
+msgid ""
+"#block(height: 695pt, breakable: false, grid(\n"
+"  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 11pt,\n"
+"  inset: (left: 47.6pt),\n"
+"  picture-with-text(\"examples/battle_good.png\")[Neutral Units are positioned correctly.],\n"
+"  picture-with-text(\"examples/battle_bad.png\")[Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too.],\n"
+"  picture-with-text(\"examples/battle_exception.png\")[*Exception:* Three non-:unit_ranged: Units must be positioned on the front line.],\n"
+"  picture-with-text(\"examples/battle_ranged_bad.png\")[The Boars must occupy one of the green Fields.],\n"
+"))"
+msgstr ""
+"#block(height: 695pt, breakable: false, grid(\n"
+"  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 11pt,\n"
+"  inset: (left: 47.6pt),\n"
+"  picture-with-text(\"examples/battle_good.png\")[Jednostki Neutralne są rozmieszczone prawidłowo.],\n"
+"  picture-with-text(\"examples/battle_bad.png\")[Niedozwolone: Jednostki Nekropolii stoją w~lewej połowie, więc Chłopi również muszą tam zacząć.],\n"
+"  picture-with-text(\"examples/battle_exception.png\")[*Wyjątek:* trzy Jednostki inne niż :unit_ranged: muszą być rozmieszczone w~pierwszej linii.],\n"
+"  picture-with-text(\"examples/battle_ranged_bad.png\")[Dziki muszą zająć jedno z~zielonych Pól.],\n"
+"))"

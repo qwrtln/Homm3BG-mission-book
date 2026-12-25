@@ -6,8 +6,6 @@
   image: "images/skills/pathfinding.png",
 ) <mystical-foreland>
 
-#show: closer.with(pl: 80%, fr: 95%)
-
 // This page has one line more than others.
 #pad(bottom: -14.5pt, columns(2)[
   *Author:* BoberL
@@ -43,8 +41,6 @@
   - 3 × Center (VI--VII) Map Tiles (1 Grail, 1 Sea, 1 Subterranean)
 
   Green-tinted Tiles in the Scenario map layout contain *Creature Banks*.
-
-  #per-language(none, pl: next-column(spread: true))
 
   == Victory Conditions
 

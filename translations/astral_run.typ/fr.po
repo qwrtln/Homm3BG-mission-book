@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-09-30 11:56+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2026-03-23 23:03+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,17 +16,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. type: text
-#: clash/astral_run.typ:4
+#. type: command
+#: clash/astral_run.typ:3
 #, no-wrap
-msgid "Clash/Alliance Scenario"
-msgstr "Scénario Affrontement/Alliance"
-
-#. type: text
-#: clash/astral_run.typ:5
-#, no-wrap
-msgid "Astral Run"
-msgstr "Course Astrale"
+msgid ""
+"#scenario(\n"
+"  type: [Clash/Alliance Scenario],\n"
+"  title: [Astral Run],\n"
+"  image: \"images/astral.png\",\n"
+") <astral-run>"
+msgstr ""
+"#scenario(\n"
+"  type: [Scénario Affrontement/Alliance],\n"
+"  title: [Course Astrale],\n"
+"  image: \"images/astral.png\",\n"
+") <astral-run>"
 
 #. type: text
 #: clash/astral_run.typ:10
@@ -304,11 +308,23 @@ msgstr "*Porte Astrale :* On ne peut pas y entrer depuis une autre tuile. Lorsqu
 msgid "Gain 1~:experience: after a Combat against an enemy Main Hero, unless one of the players surrenders or retreats."
 msgstr "Gagnez 1~:experience: après un Combat contre un Héros principal ennemi, sauf si l'un des Joueurs se rend ou bat en retraite."
 
-#. type: text
-#: clash/astral_run.typ:83
+#. type: command
+#: clash/astral_run.typ:81
 #, no-wrap
-msgid "SCENARIO MAP LAYOUT"
-msgstr "SCHÉMA DU SCÉNARIO"
+msgid ""
+"#map(\"astral_run.png\", width: 9.84cm, at: (6.44cm, 21.06cm))[\n"
+"  #caption-at(43%, 105.5%, size: 11.96pt)[SCENARIO MAP LAYOUT]\n"
+"]"
+msgstr ""
+"#map(\"astral_run.png\", width: 9.84cm, at: (6.44cm, 21.06cm))[\n"
+"  #caption-at(43%, 105.5%, size: 11.96pt)[SCHÉMA DU SCÉNARIO]\n"
+"]"
+
+#. type: command
+#: clash/astral_run.typ:85
+#, no-wrap
+msgid "#next-column() // before: - *Grail Token:* When gained, Search~(4)..."
+msgstr "#next-column()"
 
 #. type: text
 #: clash/astral_run.typ:87
@@ -340,8 +356,14 @@ msgstr "*Terres Désolées :* Prenez n'importe quelle carte de votre Défausse. 
 msgid "*11-Round game:* Remove _P_~×~Near #box[(IV--V)] Map Tiles and replace the Center #box[(VI--VII)] Tile with a Near #box[(IV--V)] Map Tile without an Obelisk."
 msgstr "*Partie en 11 manches :* Retirez _J_~×~tuiles Proches #box[(IV--V)] et remplacez la tuile Centrale #box[(VI--VII)] par une tuile Proche #box[(IV--V)] sans Obélisque."
 
-#. type: text
+#. type: command
 #: clash/astral_run.typ:93
 #, no-wrap
-msgid "SHORT GAME MAP LAYOUT"
-msgstr "SCHÉMA DE LA PARTIE COURTE"
+msgid ""
+"#map(\"astral_run_short.png\", width: 9.53cm, at: (15.35cm, 16.49cm))[\n"
+"  #caption-at(48.6%, 106.6%, size: 11.96pt)[SHORT GAME MAP LAYOUT]\n"
+"]"
+msgstr ""
+"#map(\"astral_run_short.png\", width: 9.53cm, at: (15.35cm, 18.02cm))[\n"
+"  #caption-at(48.6%, 106.6%, size: 11.96pt)[SCHÉMA DE LA PARTIE COURTE]\n"
+"]"

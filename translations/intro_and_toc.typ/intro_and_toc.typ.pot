@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -62,4 +62,16 @@ msgstr ""
 #: sections/intro_and_toc.typ:17
 #, no-wrap
 msgid "Scan to open *GitHub* repository. \\ #link(repository-url)[#repository-url]"
+msgstr ""
+
+#. type: command
+#: sections/intro_and_toc.typ:20
+#, no-wrap
+msgid "#pagebreak() // before: #contents(image: \"art/elf.jpg\", fill: tr..."
+msgstr ""
+
+#. type: command
+#: sections/intro_and_toc.typ:22
+#, no-wrap
+msgid "#contents(image: \"art/elf.jpg\", fill: true)"
 msgstr ""

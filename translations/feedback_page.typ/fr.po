@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2025-10-06 09:47+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-11-14 16:51+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,11 +17,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.8\n"
 
-#. type: text
+#. type: command
 #: sections/feedback_page.typ:3
 #, no-wrap
-msgid "Got any feedback?"
-msgstr "Avez-vous des retours"
+msgid "#chapter(title: [Got any feedback?], image: \"images/orb_of_the_firmament.png\") <feedback>"
+msgstr "#chapter(title: [Avez-vous des retours], image: \"images/orb_of_the_firmament.png\") <feedback>"
+
+#. type: command
+#: sections/feedback_page.typ:5
+#, no-wrap
+msgid "#v(14.446pt)"
+msgstr "#v(14.446pt)"
 
 #. type: text
 #: sections/feedback_page.typ:7
@@ -29,14 +35,32 @@ msgstr "Avez-vous des retours"
 msgid "We hope you enjoyed this scenario. It was created by hobbyists in their free time, for hobbyists just like yourself. Did you enjoy playing it? Was there anything that could be improved? The authors would really appreciate your feedback. Please reach out using one of the channels below. Cheers!"
 msgstr "Nous espérons que ce Scénario vous a plu. Il a été créé par des amateurs pour des amateurs, sur leur temps libre. Avez-vous apprécié y jouer? Avez-vous des suggestions d'amélioration? Vos retours sont importants pour les auteurs. N'hésitez pas à nous contacter via l'un des liens ci-dessous. À bientôt!"
 
+#. type: command
+#: sections/feedback_page.typ:15
+#, no-wrap
+msgid "#v(2.5pt)"
+msgstr "#v(2.5pt)"
+
 #. type: text
-#: sections/feedback_page.typ:19
+#: sections/feedback_page.typ:20
 #, no-wrap
 msgid "Scan to open a *feedback form*. \\ #link(form-url)[https:/\\/docs.google.com/forms/..\\.]"
 msgstr "Scannez pour ouvrir le *formulaire*. \\ #link(form-url)[https:/\\/docs.google.com/forms/..\\.]"
 
 #. type: text
-#: sections/feedback_page.typ:22 sections/intro_and_toc.typ:15
+#: sections/feedback_page.typ:23
 #, no-wrap
 msgid "Scan to join the Heroes III Board Game community *Discord* server. \\ #link(discord-url)[#discord-url]"
 msgstr "Scannez pour rejoindre le serveur *Discord* Heroes III Board Game community. \\ #link(discord-url)[#discord-url]"
+
+#. type: command
+#: sections/feedback_page.typ:27
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
+#: sections/feedback_page.typ:29
+#, no-wrap
+msgid "#align(center, picture(\"art/mirth.png\", width: 30%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/mirth.png\", width: 30%, opacity: 20%))"

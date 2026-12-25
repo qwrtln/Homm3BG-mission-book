@@ -112,15 +112,27 @@ A number after the name changes the size: `:might-12:`.
 
 A translation is often longer than the English text.
 It must still take as many pages, and look like the page before the change.
-Two commands help. Both go into the English file, because translations are made from it:
+The English file knows nothing about that. It holds only what the English page needs.
+Every command that stands alone is a string in the `.po` file, just as it is in the English file.
+Change its values in your translation:
 
-- `#show: closer.with(pl: 80%, fr: 90%)`, below `#scenario(...)`, puts paragraphs, list items and headings closer together in these languages.
-- `per-language(20cm, de: 18.5cm)` can stand in place of any value. German gets 18.5 cm, all others 20 cm.
+```
+msgid "#map(\"chain_link.png\", at: (15cm, 24.57cm), caption: [MAP LAYOUT])"
+msgstr "#map(\"chain_link.png\", at: (15cm, 24.3cm), caption: [UKŁAD MAPY])"
+```
 
-A map or a picture that stands at another place in one language does so on purpose.
-Don't make all languages follow English.
+- If nothing has to change, copy the English command.
+- To leave a command out, write `#none`.
+- To add a break, put it at the start of the text it comes before: `#colbreak() Warunki Zwycięstwa`. You can use `#colbreak()`, `#next-column(spread: true)`, `#pagebreak()` and `#v(12pt)`. It works for headings and list items too.
+- To put paragraphs, list items and headings closer together, add `#show: closer.with(80%)` below the `#scenario(...)` command, with an empty line between them.
+- A break has a note behind it, such as `#colbreak() // before: == Map Setup`. It only says where the break is. You can leave it out.
+- If a command can't be used, `tools/translate.sh` says why, and the book takes the English one.
 
-Leave an empty line before and after a line such as `#per-language(none, de: colbreak())`. Otherwise it ends up in the text to translate.
+A command around paragraphs, such as `#columns(2)[...]`, is not a string. Its paragraphs are.
+
+When somebody changes a command in the English file, it becomes fuzzy in all translations.
+Until each of them is updated, they show the English command, with its English text and places.
+So look at the `.po` files whenever you change one.
 
 ## Bringing over a LaTeX scenario
 

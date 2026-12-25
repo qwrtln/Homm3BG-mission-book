@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 23:15+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,16 +16,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. type: text
-#: clash/mystical_foreland.typ:4
+#. type: command
+#: clash/mystical_foreland.typ:3
 #, no-wrap
-msgid "Clash/Alliance Scenario"
-msgstr ""
-
-#. type: text
-#: clash/mystical_foreland.typ:5
-#, no-wrap
-msgid "Mystical Foreland"
+msgid ""
+"#scenario(\n"
+"  type: [Clash/Alliance Scenario],\n"
+"  title: [Mystical Foreland],\n"
+"  image: \"images/skills/pathfinding.png\",\n"
+") <mystical-foreland>"
 msgstr ""
 
 #. type: text
@@ -262,6 +261,12 @@ msgstr ""
 msgid "*14th Round:*"
 msgstr ""
 
+#. type: command
+#: clash/mystical_foreland.typ:81
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2, fill-page: false)["
+msgstr ""
+
 #. type: text
 #: clash/mystical_foreland.typ:84
 #, no-wrap
@@ -490,6 +495,12 @@ msgstr ""
 msgid "*Temple of the Sea*: 15~:gold:. Search~(3) the :artifact: Deck *twice*. You may remove 2 Statistic Cards from your Deck or Discard Pile and take their Empowered counterparts into your hand in their stead."
 msgstr ""
 
+#. type: command
+#: clash/mystical_foreland.typ:143
+#, no-wrap
+msgid "#next-column() // before: - *Random Town:* You may :recruit: and :..."
+msgstr ""
+
 #. type: text
 #: clash/mystical_foreland.typ:145
 #, no-wrap
@@ -538,68 +549,58 @@ msgstr ""
 msgid "For every :golden: Unit you defeat in a Neutral Combat, gain 5~:gold: and either 2~:building_materials: or 1~:valuables:."
 msgstr ""
 
-#. type: text
-#: clash/mystical_foreland.typ:169
+#. type: command
+#: clash/mystical_foreland.typ:157
 #, no-wrap
-msgid "Artifact Rolls"
+msgid "#v(1fr)"
 msgstr ""
 
-#. type: text
-#: clash/mystical_foreland.typ:173
+#. type: command
+#: clash/mystical_foreland.typ:168
 #, no-wrap
-msgid "Type"
+msgid ""
+"#game-table(\n"
+"  title: [Artifact Rolls],\n"
+"  title-gap: 11.1pt,\n"
+"  height: 9.68cm,\n"
+"  columns: (18%, 1fr, 1fr, 1fr),\n"
+"  header: ([Type], [Starting (I) \\ Far (II--III)], [Near (IV--V)], [Center (VI--VII)]),\n"
+"  header-height: 1.25cm,\n"
+"  heights: 1.8cm,\n"
+"  [Relic], rolls(\"+1 +1\"), rolls(\"+1 +1\", \"0 +1\"), rolls(\"+1 +1\", \"0 +1\", \"0 0\"),\n"
+"  [Major], rolls(\"0 +1\", \"0 0\"), rolls(\"0 0\", \"–1 +1\"), rolls(\"0 –1\", \"–1 +1\"),\n"
+"  [Minor], rolls(\"–1 –1\", \"–1 0\", \"–1 +1\"), rolls(\"–1 –1\", \"–1 0\"), rolls(\"–1 –1\"),\n"
+")"
 msgstr ""
 
-#. type: text
-#: clash/mystical_foreland.typ:173
+#. type: command
+#: clash/mystical_foreland.typ:181
 #, no-wrap
-msgid "Starting (I) \\ Far (II--III)"
+msgid "#v(4.4pt)"
 msgstr ""
 
-#. type: text
-#: clash/mystical_foreland.typ:173
+#. type: command
+#: clash/mystical_foreland.typ:183
 #, no-wrap
-msgid "Near (IV--V)"
+msgid "#pagebreak() // before: #backdrop(\"art/implosion.png\", x: 10.5cm..."
 msgstr ""
 
-#. type: text
-#: clash/mystical_foreland.typ:173
+#. type: command
+#: clash/mystical_foreland.typ:185
 #, no-wrap
-msgid "Center (VI--VII)"
+msgid "#backdrop(\"art/implosion.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 10%)"
 msgstr ""
 
-#. type: text
-#: clash/mystical_foreland.typ:176
+#. type: command
+#: clash/mystical_foreland.typ:187
 #, no-wrap
-msgid "Relic"
-msgstr ""
-
-#. type: text
-#: clash/mystical_foreland.typ:177
-#, no-wrap
-msgid "Major"
-msgstr ""
-
-#. type: text
-#: clash/mystical_foreland.typ:178
-#, no-wrap
-msgid "Minor"
-msgstr ""
-
-#. type: text
-#: clash/mystical_foreland.typ:191
-#, no-wrap
-msgid "Grail"
-msgstr ""
-
-#. type: text
-#: clash/mystical_foreland.typ:192
-#, no-wrap
-msgid "Subterranean \\ Tiles"
-msgstr ""
-
-#. type: text
-#: clash/mystical_foreland.typ:193
-#, no-wrap
-msgid "SCENARIO MAP LAYOUT"
+msgid ""
+"#map(\"mystical_foreland.png\", width: 15.29cm, at: (10.5cm, 14.85cm))[\n"
+"  #pointer((91.9%, 17.3%), ((89.5%, 23.1%), (88.7%, 27.7%), (83.1%, 30.1%)))\n"
+"  #pointer((91.9%, 17.3%), (91.9%, 34.6%))\n"
+"  #pointer((91.9%, 17.3%), ((98.5%, 27.6%), (108.4%, 36.2%), (101.7%, 46.5%)), ((99.0%, 50.6%), (94.5%, 51.2%), (90.0%, 51.2%)))\n"
+"  #tag(92.13%, 38.32%)[Grail]\n"
+"  #label(91.87%, 12.72%, leading: 0.32em)[Subterranean \\ Tiles]\n"
+"  #caption-at(50%, 106.59%, size: 11.96pt)[SCENARIO MAP LAYOUT]\n"
+"]"
 msgstr ""

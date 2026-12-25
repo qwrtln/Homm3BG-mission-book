@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-06-24 12:17+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,17 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.6\n"
 
-#. type: text
-#: clash/the_hunt.typ:4
+#. type: command
+#: clash/the_hunt.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Scénario Affrontement"
-
-#. type: text
-#: clash/the_hunt.typ:5
-#, no-wrap
-msgid "The Hunt"
-msgstr "La Chasse"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [The Hunt],\n"
+"  image: \"images/spells/slayer.png\",\n"
+") <the-hunt>"
+msgstr ""
+"#scenario(\n"
+"  type: [Scénario Affrontement],\n"
+"  title: [La Chasse],\n"
+"  image: \"images/spells/slayer.png\",\n"
+") <the-hunt>"
 
 #. type: text
 #: clash/the_hunt.typ:10
@@ -155,6 +159,12 @@ msgstr "2 × Tuiles Proches (IV--V)"
 msgid "1 × Center (VI--VII) Map Tile"
 msgstr "1 × Tuile Centrale (VI--VII)"
 
+#. type: command
+#: clash/the_hunt.typ:47
+#, no-wrap
+msgid "#next-column(spread: true) // before: *For a 3-player Scenario:*"
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: clash/the_hunt.typ:49
 #, no-wrap
@@ -245,6 +255,12 @@ msgstr "Sélectionnez un des Dragons de la liste de Boss: Dragon Azure, Dragon d
 msgid "Place a Black Cube or a Miniature representing the Dragon in the center of the Center Map Tile."
 msgstr "Placez un Cube Noir ou une Figurine représentant le Dragon au centre de la Tuile Centrale (VI--VII)."
 
+#. type: command
+#: clash/the_hunt.typ:75
+#, no-wrap
+msgid "#next-column(spread: true) // before: During this Scenario:"
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: clash/the_hunt.typ:77
 #, no-wrap
@@ -293,23 +309,50 @@ msgstr "Chaque Joueur ne peut Visiter chaque Obélisque qu'une fois. Après, il 
 msgid "In the boss encounter, there is no battle Round limit."
 msgstr "Le Combat de Boss n'a pas de limite de Tour de Combat."
 
-#. type: text
+#. type: command
+#: clash/the_hunt.typ:88
+#, no-wrap
+msgid "#next-column(spread: true) // before: #map(\"the-hunt-2.png\", width: 100%, capt..."
+msgstr "#next-column(spread: true)"
+
+#. type: command
 #: clash/the_hunt.typ:90
 #, no-wrap
-msgid "2-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 2 JOUEURS"
+msgid "#map(\"the-hunt-2.png\", width: 100%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)"
+msgstr "#map(\"the-hunt-2.png\", width: 100%, caption: [SCÉNARIO POUR 2 JOUEURS], caption-size: 9.96pt)"
 
-#. type: text
-#: clash/the_hunt.typ:93
+#. type: command
+#: clash/the_hunt.typ:92
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 3 JOUEURS"
+msgid ""
+"#map(\"the-hunt-3.png\", width: 12.23cm, at: (11cm, 20.34cm))[\n"
+"  #caption-at(50%, 104.08%)[3-PLAYER SCENARIO]\n"
+"]"
+msgstr ""
+"#map(\"the-hunt-3.png\", width: 12.23cm, at: (11cm, 20.34cm))[\n"
+"  #caption-at(50%, 104.08%)[SCÉNARIO POUR 3 JOUEURS]\n"
+"]"
+
+#. type: command
+#: clash/the_hunt.typ:97
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/azure_dragon.jpg\", width: 5..."
+msgstr "#pagebreak()"
 
 #. type: text
 #: clash/the_hunt.typ:100
 #, no-wrap
 msgid "*BOSS: AZURE DRAGON*"
 msgstr "*BOSS: DRAGON AZURE*"
+
+#. type: command
+#: clash/the_hunt.typ:102 clash/the_hunt.typ:109 clash/the_hunt.typ:116
+#: clash/the_hunt.typ:147 clash/the_hunt.typ:152 clash/the_hunt.typ:159
+#: clash/the_hunt.typ:194 clash/the_hunt.typ:200 clash/the_hunt.typ:207
+#: clash/the_hunt.typ:240 clash/the_hunt.typ:249 clash/the_hunt.typ:256
+#, no-wrap
+msgid "#v(6pt)"
+msgstr "#v(6pt)"
 
 #. type: text
 #: clash/the_hunt.typ:104
@@ -336,7 +379,8 @@ msgid "Prepare a pile of discarded Artifacts and shuffle it."
 msgstr "Préparez une pile d'Artefacts défaussés et mélangez-la."
 
 #. type: text
-#: clash/the_hunt.typ:118 clash/the_hunt.typ:161 clash/the_hunt.typ:209 clash/the_hunt.typ:258
+#: clash/the_hunt.typ:118 clash/the_hunt.typ:161 clash/the_hunt.typ:209
+#: clash/the_hunt.typ:258
 #, no-wrap
 msgid "*Rules:*"
 msgstr "*Règles:*"
@@ -377,35 +421,39 @@ msgstr "Le Dragon est immunisé à tous les Sorts le ciblant."
 msgid "Buffs and enhancements cast on player's Units remain effective."
 msgstr "Les Sorts lancés sur les Unités du Joueur restent efficaces."
 
-#. type: text
-#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229 clash/the_hunt.typ:279
+#. type: command
+#: clash/the_hunt.typ:131
 #, no-wrap
-msgid ":bronze-20: Easy"
-msgstr ":bronze-20: Facile"
+msgid "#v(18pt)"
+msgstr "#v(18pt)"
 
-#. type: text
-#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229 clash/the_hunt.typ:279
+#. type: command
+#: clash/the_hunt.typ:133
 #, no-wrap
-msgid ":silver-20: Normal"
-msgstr ":silver-20: Normal"
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.59cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 1.8cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 22], [:hp: 30], [:hp: 40 \\ +2~:attack-yellow: \\ +2~:defense-yellow:],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.59cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Facile], [:silver-20: Normal], [:golden-20: Difficile], [:azure-20: Impossible]),\n"
+"  heights: 1.8cm,\n"
+"  dark-column: false,\n"
+"  [Pas de changement \\ additionnel], [:hp: 22], [:hp: 30], [:hp: 40 \\ +2~:attack-yellow: \\ +2~:defense-yellow:],\n"
+"))"
 
-#. type: text
-#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229 clash/the_hunt.typ:279
+#. type: command
+#: clash/the_hunt.typ:142
 #, no-wrap
-msgid ":golden-20: Hard"
-msgstr ":golden-20: Difficile"
-
-#. type: text
-#: clash/the_hunt.typ:136 clash/the_hunt.typ:180 clash/the_hunt.typ:229 clash/the_hunt.typ:279
-#, no-wrap
-msgid ":azure-20: Impossible"
-msgstr ":azure-20: Impossible"
-
-#. type: text
-#: clash/the_hunt.typ:139 clash/the_hunt.typ:183 clash/the_hunt.typ:232 clash/the_hunt.typ:282
-#, no-wrap
-msgid "No additional \\ changes"
-msgstr "Pas de changement \\ additionnel"
+msgid "#pagebreak() // before: #beside(\"art/crystal_dragon.jpg\", width:..."
+msgstr "#pagebreak()"
 
 #. type: text
 #: clash/the_hunt.typ:145
@@ -479,17 +527,45 @@ msgstr "Capacités de Golem: Les Golems d'Or et de Diamant n'ont pas d'autres ca
 msgid "The Crystal Dragon _retaliates twice_ per battle Round."
 msgstr "Le Dragon _riposte deux fois_ par Tour de Combat."
 
-#. type: text
-#: clash/the_hunt.typ:185
+#. type: command
+#: clash/the_hunt.typ:175
 #, no-wrap
-msgid ":hp: 26 \\ +1 Retaliation"
-msgstr ":hp: 26 \\ +1 Riposte"
+msgid "#v(20.5pt)"
+msgstr "#v(20.5pt)"
 
-#. type: text
-#: clash/the_hunt.typ:186
+#. type: command
+#: clash/the_hunt.typ:177
 #, no-wrap
-msgid ":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ consuming Golems"
-msgstr ":hp: 32 \\ +1 Riposte \\ Retirez 2~:damage-yellow: supplémentaire par absorption"
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.61cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 2.8cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes],\n"
+"    [:hp: 22],\n"
+"    [:hp: 26 \\ +1 Retaliation],\n"
+"    [:hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ consuming Golems],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.61cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Facile], [:silver-20: Normal], [:golden-20: Difficile], [:azure-20: Impossible]),\n"
+"  heights: 2.8cm,\n"
+"  dark-column: false,\n"
+"  [Pas de changement \\ additionnel],\n"
+"    [:hp: 22],\n"
+"    [:hp: 26 \\ +1 Riposte],\n"
+"    [:hp: 32 \\ +1 Riposte \\ Retirez 2~:damage-yellow: supplémentaire par absorption],\n"
+"))"
+
+#. type: command
+#: clash/the_hunt.typ:189
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/rust_dragon.jpg\", width: 5...."
+msgstr "#pagebreak()"
 
 #. type: text
 #: clash/the_hunt.typ:192
@@ -551,11 +627,45 @@ msgstr "Les mares bloquent la case et entravent les mouvements pour le Tour. Ils
 msgid "The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to indicate this effect. Corrosion stacks up to \\-4~:defense:."
 msgstr "La capacité passive du Dragon, _Corrosion_, diminue la défense d'une Unité de 2 pour chaque attaque. Placez un Cube de Faction non utilisé sur la Carte de l'Unité pour marquer cet effet. La Corrosion s'empile jusqu'à \\-4~:defense:."
 
-#. type: text
-#: clash/the_hunt.typ:232
+#. type: command
+#: clash/the_hunt.typ:221
 #, no-wrap
-msgid ":hp: 40 \\ +1 to Corrosion armor decrease"
-msgstr ":hp: 40 \\ +1 à la diminution de défense de Corrosion"
+msgid "#v(5em)"
+msgstr "#v(5em)"
+
+#. type: command
+#: clash/the_hunt.typ:224
+#, no-wrap
+msgid "#v(8.4pt)"
+msgstr "#v(8.4pt)"
+
+#. type: command
+#: clash/the_hunt.typ:226
+#, no-wrap
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.1cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 2.5cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 20], [:hp: 32], [:hp: 40 \\ +1 to Corrosion armor decrease],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.1cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Facile], [:silver-20: Normal], [:golden-20: Difficile], [:azure-20: Impossible]),\n"
+"  heights: 2.5cm,\n"
+"  dark-column: false,\n"
+"  [Pas de changement \\ additionnel], [:hp: 20], [:hp: 32], [:hp: 40 \\ +1 à la diminution de défense de Corrosion],\n"
+"))"
+
+#. type: command
+#: clash/the_hunt.typ:235
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/faerie_dragon.jpg\", width: ..."
+msgstr "#pagebreak()"
 
 #. type: text
 #: clash/the_hunt.typ:238
@@ -635,8 +745,30 @@ msgstr "_Farceur:_ Au premier Tour de Combat, le premier Dragon Féérique cibl�
 msgid "Dendroids' Ability: Each Dendroid holds a key to the Faerie Dragon's power. After the second Dendroid dies, start removing one Spell from the Faerie Dragon's spellbook, beginning with the third Spell. Decrease the dragon's Spell Empowerment :empower: by one (starting from its maximum) upon vanquishing the #plain(\"2nd\"), #plain(\"3rd\"), and #plain(\"4th\") Dendroids. When there are no Dendroids left, the dragon loses the ability to cast Spells."
 msgstr "Capacité des Dendroïdes: Chaque Dendroïde possède une partie du pouvoir du Dragon Féérique. À la mort du 2ème Dendroïde, retirez un Sort du Grimoire du Dragon, en commençant par le 3ème. Diminuer de 1~:empower: (en commençant par le maximum) en vainquant le 2ème, 3ème et 4ème Dendroïde. Sans Dendroïde, le Dragon perd sa capacité à lancer des Sorts."
 
-#. type: text
-#: clash/the_hunt.typ:282
+#. type: command
+#: clash/the_hunt.typ:274
 #, no-wrap
-msgid ":hp: 32 \\ +1 Mirage"
-msgstr ":hp: 32 \\ +1 Mirage"
+msgid "#v(15.5pt)"
+msgstr "#v(15.5pt)"
+
+#. type: command
+#: clash/the_hunt.typ:276
+#, no-wrap
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.08cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 1.6cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 18], [:hp: 26], [:hp: 32 \\ +1 Mirage],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.08cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Facile], [:silver-20: Normal], [:golden-20: Difficile], [:azure-20: Impossible]),\n"
+"  heights: 1.6cm,\n"
+"  dark-column: false,\n"
+"  [Pas de changement \\ additionnel], [:hp: 18], [:hp: 26], [:hp: 32 \\ +1 Mirage],\n"
+"))"

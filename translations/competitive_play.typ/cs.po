@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-05-04 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,12 +18,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.12-dev\n"
 
-#. type: text
+#. type: command
 #: sections/competitive_play.typ:3
-#, fuzzy, no-wrap
-#| msgid "Recommendations"
-msgid "Competitive Play"
-msgstr "Doporučení"
+#, no-wrap
+msgid "#chapter(title: [Competitive Play], image: \"images/spells/haste.png\") <competitive-play>"
+msgstr ""
+
+#. type: command
+#: sections/competitive_play.typ:5
+#, no-wrap
+msgid "#v(11.5pt)"
+msgstr "#v(11.5pt)"
 
 #. type: text
 #: sections/competitive_play.typ:8
@@ -157,26 +162,22 @@ msgstr "Pokud se během Souboje s Neutrálními Jednotkami ve Scénářích Stř
 msgid "Placing Neutral Units far apart only makes the other player waste :movement:, which slows the game down. The exception to this rule is when there are three Neutral :unit_ground: or :unit_flying: Units to position, as all of them must go to the front line. See examples that follow."
 msgstr "Umístění Neutrálních Jednotek daleko od sebe jen přinutí druhého hráče plýtvat BP, což zpomaluje hru. Výjimkou z tohoto pravidla je, když je třeba umístit tři Neutrální :unit_ground: nebo :unit_flying: Jednotky, protože všechny musí jít do přední linie. Viz následující příklady."
 
-#. type: text
-#: sections/competitive_play.typ:61
-#, fuzzy, no-wrap
-msgid "Neutral Units are positioned correctly."
-msgstr "Neutrální Jednotky jsou správně umístěny."
+#. type: command
+#: sections/competitive_play.typ:55
+#, no-wrap
+msgid "#pagebreak() // before: #block(height: 695pt, breakable: false, ..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: sections/competitive_play.typ:62
-#, fuzzy, no-wrap
-msgid "Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too."
-msgstr "Toto rozestavení není povoleno, protože hráč Nekropole umístil své Jednotky na levou polovinu Desky Bojiště. Sedláci musí také začít Souboj na levé straně."
-
-#. type: text
-#: sections/competitive_play.typ:63
-#, fuzzy, no-wrap
-msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
-msgstr "*Výjimka:* Tři ne-:unit_ranged: Jednotky musí být umístěny v přední linii."
-
-#. type: text
-#: sections/competitive_play.typ:64
-#, fuzzy, no-wrap
-msgid "The Boars must occupy one of the green Fields."
-msgstr "Kanci musí obsadit jedno ze zelených Polí."
+#. type: command
+#: sections/competitive_play.typ:58
+#, no-wrap
+msgid ""
+"#block(height: 695pt, breakable: false, grid(\n"
+"  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 11pt,\n"
+"  inset: (left: 47.6pt),\n"
+"  picture-with-text(\"examples/battle_good.png\")[Neutral Units are positioned correctly.],\n"
+"  picture-with-text(\"examples/battle_bad.png\")[Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too.],\n"
+"  picture-with-text(\"examples/battle_exception.png\")[*Exception:* Three non-:unit_ranged: Units must be positioned on the front line.],\n"
+"  picture-with-text(\"examples/battle_ranged_bad.png\")[The Boars must occupy one of the green Fields.],\n"
+"))"
+msgstr ""

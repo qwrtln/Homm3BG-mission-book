@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2026-04-11 13:53+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,17 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#. type: text
-#: clash/chain_link.typ:4
+#. type: command
+#: clash/chain_link.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Tryb Starcia"
-
-#. type: text
-#: clash/chain_link.typ:5
-#, no-wrap
-msgid "Chain Link"
-msgstr "Ogniwo"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Chain Link],\n"
+"  image: \"images/shackles_of_war.png\",\n"
+") <chain-link>"
+msgstr ""
+"#scenario(\n"
+"  type: [Tryb Starcia],\n"
+"  title: [Ogniwo],\n"
+"  image: \"images/shackles_of_war.png\",\n"
+") <chain-link>"
 
 #. type: text
 #: clash/chain_link.typ:10
@@ -239,14 +243,20 @@ msgstr "Zyskaj 1~:movement:"
 msgid "After winning a combat on the Grail Field, you may recruit one of the Units you just defeated for free."
 msgstr "Po wygraniu walki na polu Graala możesz bezpłatnie zrekrutować jedną z Jednostek, które właśnie pokonałeś."
 
-#. type: text
-#: clash/chain_link.typ:67 clash/chain_link.typ:70
+#. type: command
+#: clash/chain_link.typ:66
 #, no-wrap
-msgid "Obelisk"
-msgstr "Obelisk"
-
-#. type: text
-#: clash/chain_link.typ:68 clash/chain_link.typ:69
-#, no-wrap
-msgid "Settlement"
-msgstr "Osada"
+msgid ""
+"#map(\"chain_link.png\", width: 9.35cm, at: (15cm, 24.57cm))[\n"
+"  #tag(34.5%, 38%)[Obelisk]\n"
+"  #tag(73%, 20%)[Settlement]\n"
+"  #tag(27%, 80%)[Settlement]\n"
+"  #tag(65%, 62%)[Obelisk]\n"
+"]"
+msgstr ""
+"#map(\"chain_link.png\", width: 9.35cm, at: (15cm, 24.3cm))[\n"
+"  #tag(34.5%, 38%)[Obelisk]\n"
+"  #tag(73%, 20%)[Osada]\n"
+"  #tag(27%, 80%)[Osada]\n"
+"  #tag(65%, 62%)[Obelisk]\n"
+"]"

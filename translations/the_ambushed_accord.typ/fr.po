@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2026-03-23 23:03+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,17 +16,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. type: text
-#: coops/the_ambushed_accord.typ:4
+#. type: command
+#: coops/the_ambushed_accord.typ:3
 #, no-wrap
-msgid "Cooperative Scenario"
-msgstr "Scénario Coopératif"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:5
-#, no-wrap
-msgid "The Ambushed Accord"
-msgstr "L'Accord Piégé"
+msgid ""
+"#scenario(\n"
+"  type: [Cooperative Scenario],\n"
+"  title: [The Ambushed Accord],\n"
+"  image: \"images/skills/earth_magic.png\",\n"
+") <the-ambushed-accord>"
+msgstr ""
+"#scenario(\n"
+"  type: [Scénario Coopératif],\n"
+"  title: [L'Accord Piégé],\n"
+"  image: \"images/skills/earth_magic.png\",\n"
+") <the-ambushed-accord>\n"
+"\n"
+"#show: closer.with(95%)"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:10
@@ -226,6 +232,12 @@ msgstr "*Fin de la manche 13 :*"
 msgid "*One player* must fight a Timed Event Fight of 3~×~:azure:."
 msgstr "*Un Joueur* livre un Combat d'Événement Programmé de 3~×~:azure:."
 
+#. type: command
+#: coops/the_ambushed_accord.typ:71
+#, no-wrap
+msgid "#next-column() // before: == Additional Rules"
+msgstr "#next-column()"
+
 #. type: text
 #: coops/the_ambushed_accord.typ:73
 #, no-wrap
@@ -286,6 +298,12 @@ msgstr "Payez collectivement _P_~×~5~:gold:, _P_~×~3~:building_materials: et _
 msgid "At the end of every Astrologers Round, players must decide which player gets a free :morale_positive:."
 msgstr "À la fin de chaque manche des Astrologues, les Joueurs doivent décider quel Joueur gagne un :morale_positive: gratuit."
 
+#. type: command
+#: coops/the_ambushed_accord.typ:87
+#, no-wrap
+msgid "#next-column() // before: - Players may exchange Artifacts and Spe..."
+msgstr "#next-column()"
+
 #. type: text
 #: coops/the_ambushed_accord.typ:89
 #, no-wrap
@@ -298,110 +316,70 @@ msgstr "Les Joueurs peuvent échanger des Artefacts et des Sorts de leur main, a
 msgid "Once a player defeats the Level VII Neutral Army, their Heroes are removed from the Map. They are no longer eligible to fight Timed Event Fights."
 msgstr "Dès qu'un Joueur vainc l'Armée Neutre de Niveau VII, ses Héros sont retirés du plateau. Ils ne sont plus éligibles aux Combats d'Événement Programmé."
 
-#. type: text
-#: coops/the_ambushed_accord.typ:96
+#. type: command
+#: coops/the_ambushed_accord.typ:93
 #, no-wrap
-msgid "Difficulty Settings"
-msgstr "Paramètres de Difficulté"
+msgid "#v(-5.7pt)"
+msgstr "#v(-5.7pt)"
 
-#. type: text
-#: coops/the_ambushed_accord.typ:101
+#. type: command
+#: coops/the_ambushed_accord.typ:95
 #, no-wrap
-msgid "Difficulty"
-msgstr "Difficulté"
+msgid ""
+"#game-table(\n"
+"  title: [Difficulty Settings],\n"
+"  narrow: true,\n"
+"  height: 11.21cm,\n"
+"  width: 93%,\n"
+"  columns: (28%, 1fr),\n"
+"  header: ([Difficulty], [Changes to #box[Timed] Event Fights]),\n"
+"  header-height: 1.6cm,\n"
+"  heights: (1.6cm, 1.6cm, 2.2cm, 1.8cm),\n"
+"  [Easy], [Remove a Unit from every Timed Event Fight.],\n"
+"  [Normal], [No Change],\n"
+"  [Hard], [Add an Initiative Stack Token#mark to a #box[random] Unit of the fights on Rounds 4, 7 and 9.],\n"
+"  [Impossible], [Add two random Stack Tokens#mark to two Units in all fights.],\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  title: [Paramètres de Difficulté],\n"
+"  narrow: true,\n"
+"  height: 11.21cm,\n"
+"  width: 93%,\n"
+"  columns: (28%, 1fr),\n"
+"  header: ([Difficulté], [Combats d'Événement #box[Programmé]]),\n"
+"  header-height: 1.6cm,\n"
+"  heights: (1.6cm, 1.6cm, 2.2cm, 1.8cm),\n"
+"  [Facile], [Retirez une Unité de chacun.],\n"
+"  [Normal], [Aucun changement],\n"
+"  [Difficile], [Un jeton Unités nombreuses d'Initiative#mark sur une Unité aléatoire (manches 4, 7, 9).],\n"
+"  [Impossible], [2 jetons Unités nombreuses#mark sur 2 Unités aléatoires par combat.],\n"
+")"
 
-#. type: text
-#: coops/the_ambushed_accord.typ:101
-#, no-wrap
-msgid "Changes to #box[Timed] Event Fights"
-msgstr "Combats d'Événement #box[Programmé]"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:104
-#, no-wrap
-msgid "Easy"
-msgstr "Facile"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:104
-#, no-wrap
-msgid "Remove a Unit from every Timed Event Fight."
-msgstr "Retirez une Unité de chacun."
-
-#. type: text
-#: coops/the_ambushed_accord.typ:105
-#, no-wrap
-msgid "Normal"
-msgstr "Normal"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:105
-#, no-wrap
-msgid "No Change"
-msgstr "Aucun changement"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:106
-#, no-wrap
-msgid "Hard"
-msgstr "Difficile"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:106
-#, no-wrap
-msgid "Add an Initiative Stack Token#mark to a #box[random] Unit of the fights on Rounds 4, 7 and 9."
-msgstr "Un jeton Unités nombreuses d'Initiative#mark sur une Unité aléatoire (manches 4, 7, 9)."
-
-#. type: text
-#: coops/the_ambushed_accord.typ:107
-#, no-wrap
-msgid "Impossible"
-msgstr "Impossible"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:107
-#, no-wrap
-msgid "Add two random Stack Tokens#mark to two Units in all fights."
-msgstr "2 jetons Unités nombreuses#mark sur 2 Unités aléatoires par combat."
-
-#. type: text
+#. type: command
 #: coops/the_ambushed_accord.typ:110
 #, no-wrap
-msgid "See Naval-Battles Mission Book for details."
-msgstr "Voir le livre Batailles Navales."
+msgid "#marked-note[See Naval-Battles Mission Book for details.]"
+msgstr "#marked-note[Voir le livre Batailles Navales.]"
 
-#. type: text
-#: coops/the_ambushed_accord.typ:114
+#. type: command
+#: coops/the_ambushed_accord.typ:113
 #, no-wrap
-msgid "P1"
-msgstr "P1"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:115
-#, no-wrap
-msgid "P2"
-msgstr "P2"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:116
-#, no-wrap
-msgid "P3"
-msgstr "P3"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:117
-#, no-wrap
-msgid "P4"
-msgstr "P4"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:118
-#, no-wrap
-msgid "P5"
-msgstr "P5"
-
-#. type: text
-#: coops/the_ambushed_accord.typ:119
-#, no-wrap
-msgid "P6"
-msgstr "P6"
+msgid ""
+"#map(\"the_ambushed_accord_px.png\", width: 6.41cm, at: (10.5cm, 23.8cm))[\n"
+"  #label(74.95%, 65.5%, color: sky-blue, size: 9.96pt)[P1]\n"
+"  #label(81.18%, 34.48%, color: sky-blue, size: 9.96pt)[P2]\n"
+"  #label(56.23%, 12.74%, color: sky-blue, size: 9.96pt)[P3]\n"
+"  #label(25.05%, 23.62%, color: sky-blue, size: 9.96pt)[P4]\n"
+"  #label(18.81%, 54.61%, color: sky-blue, size: 9.96pt)[P5]\n"
+"  #label(43.76%, 76.33%, color: sky-blue, size: 9.96pt)[P6]\n"
+"]"
+msgstr ""
+"#map(\"the_ambushed_accord_px.png\", width: 6.41cm, at: (10.5cm, 23.8cm))[\n"
+"  #label(74.95%, 65.5%, color: sky-blue, size: 9.96pt)[P1]\n"
+"  #label(81.18%, 34.48%, color: sky-blue, size: 9.96pt)[P2]\n"
+"  #label(56.23%, 12.74%, color: sky-blue, size: 9.96pt)[P3]\n"
+"  #label(25.05%, 23.62%, color: sky-blue, size: 9.96pt)[P4]\n"
+"  #label(18.81%, 54.61%, color: sky-blue, size: 9.96pt)[P5]\n"
+"  #label(43.76%, 76.33%, color: sky-blue, size: 9.96pt)[P6]\n"
+"]"

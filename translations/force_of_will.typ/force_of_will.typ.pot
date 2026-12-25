@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,16 +16,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. type: text
-#: clash/force_of_will.typ:4
+#. type: command
+#: clash/force_of_will.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr ""
-
-#. type: text
-#: clash/force_of_will.typ:5
-#, no-wrap
-msgid "Force of Will"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Force of Will],\n"
+"  image: \"images/spells/berserk.png\",\n"
+") <force-of-will>"
 msgstr ""
 
 #. type: text
@@ -148,6 +147,12 @@ msgstr ""
 msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
 msgstr ""
 
+#. type: command
+#: clash/force_of_will.typ:48
+#, no-wrap
+msgid "#next-column(spread: true) // before: *For a 3-player Scenario:*"
+msgstr ""
+
 #. type: text
 #: clash/force_of_will.typ:50
 #, no-wrap
@@ -250,6 +255,12 @@ msgstr ""
 msgid "A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia Field."
 msgstr ""
 
+#. type: command
+#: clash/force_of_will.typ:78
+#, no-wrap
+msgid "#next-column(spread: true) // before: - When a Hero moves to the Dragon Utopia..."
+msgstr ""
+
 #. type: text
 #: clash/force_of_will.typ:80
 #, no-wrap
@@ -298,14 +309,20 @@ msgstr ""
 msgid "The enemy player controlling the Neutral Units places each Neutral Unit in each of the 4 corners of the Combat Board."
 msgstr ""
 
-#. type: text
-#: clash/force_of_will.typ:90
+#. type: command
+#: clash/force_of_will.typ:89
 #, no-wrap
-msgid "2-PLAYER SCENARIO"
+msgid ""
+"#map(\"force-of-will-2p.png\", width: 8.5cm, at: (15.5cm, 9.71cm))[\n"
+"  #caption-at(50%, 107.34%)[2-PLAYER SCENARIO]\n"
+"]"
 msgstr ""
 
-#. type: text
-#: clash/force_of_will.typ:94
+#. type: command
+#: clash/force_of_will.typ:93
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
+msgid ""
+"#map(\"force-of-will-3p.png\", width: 11.47cm, at: (8.5cm, 20.71cm))[\n"
+"  #caption-at(50%, 104.23%)[3-PLAYER SCENARIO]\n"
+"]"
 msgstr ""
