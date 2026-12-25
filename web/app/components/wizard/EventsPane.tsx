@@ -5,6 +5,7 @@ import {
   clickEventChip,
   focusEventRound,
   lastEventRound,
+  openWizardPhrasebook,
   setEventText,
   toggleEventRound,
 } from "../../modules/wizard.ts";
@@ -53,6 +54,7 @@ export function EventsPane({ hidden }: PaneProps) {
           describedBy="wizard-chips-hint"
           chips={chips}
           onClick={clickEventChip}
+          more={{ id: "wizard-chips-phrasebook", onClick: () => openWizardPhrasebook("events") }}
         />
         <p className="wizard-status" id="wizard-chips-hint">
           {fields.eventChipsHint || CHIPS_HINT}

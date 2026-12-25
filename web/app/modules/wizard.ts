@@ -11,8 +11,10 @@
 // Each pane is data (see WizardPane); navigation reads only that interface,
 // so a later pane is one more entry in the list.
 
+import { flushSync } from "react-dom";
 import { errorMessage } from "../../shared/errors.ts";
 import type { Language } from "../../shared/languages.ts";
+import { type Phrase, phraseLine } from "../../shared/phrasebook.ts";
 import { validateScenarioName } from "../../shared/scenario-name.ts";
 import { SCENARIO_TEXT, type ScenarioText, templatePath } from "../../shared/scenario-text/index.ts";
 import {
@@ -27,6 +29,7 @@ import {
 import {
   CHIPS_HINT,
   CHIPS_NEED_ROUND,
+  eventTarget,
   FIRST_EVENT_ROUND,
   initialWizardFields,
   MAX_MAP_TILES,
@@ -40,6 +43,7 @@ import {
   RULE_CHIPS_HINT,
   relanguagedUnits,
   retiled,
+  ruleTarget,
   TILE_KEYS,
   type TileKey,
   type TileMode,
@@ -47,7 +51,7 @@ import {
   usesTiles,
   type WizardFields,
 } from "../../shared/wizard-fields.ts";
-import { initialWizard, store, type UploadPanelState, type WizardState } from "../store.ts";
+import { initialWizard, openDialog, store, type UploadPanelState, type WizardState } from "../store.ts";
 import { CATEGORY_LABELS } from "./config.ts";
 import { sanitizeFilename } from "./dom.ts";
 import { loadDraft } from "./drafts.ts";
@@ -580,18 +584,17 @@ export function appendEventText(round: number, text: string): void {
   });
 }
 
+/** Where a Timed Events suggestion goes. With no Round picked, the hint says so. */
+function needEventTarget(): number | undefined {
+  const target = eventTarget(store.getState().wizard.fields);
+  updateFields({ eventChipsHint: target === undefined ? CHIPS_NEED_ROUND : CHIPS_HINT });
+  return target;
+}
+
 /** A Timed Events chip was clicked: it goes to the last-focused Round, or the first picked one. */
 export function clickEventChip(index: number): void {
-  const { fields } = store.getState().wizard;
-  const order = [...fields.selectedRounds].sort((a, b) => a - b);
-  const focused = fields.focusedEventRound;
-  const target = focused !== null && fields.selectedRounds.includes(focused) ? focused : order[0];
-  if (target === undefined) {
-    updateFields({ eventChipsHint: CHIPS_NEED_ROUND });
-    return;
-  }
-  appendEventText(target, words().eventChips[index]);
-  updateFields({ eventChipsHint: CHIPS_HINT });
+  const target = needEventTarget();
+  if (target !== undefined) appendEventText(target, words().eventChips[index]);
 }
 
 export function setRule(index: number, text: string): void {
@@ -615,20 +618,52 @@ export function putRuleChip(index: number, text: string): void {
   }));
 }
 
+/** Where a rule suggestion goes. With every field full, the hint says so. */
+function needRuleTarget(): number | undefined {
+  const target = ruleTarget(store.getState().wizard.fields.rules);
+  updateFields({ ruleChipsHint: target === undefined ? RULE_CHIPS_FULL : RULE_CHIPS_HINT });
+  return target;
+}
+
+/** Puts a suggestion into the rule field `target` names, adding the field when it is a new one. */
+function fillRule(target: number, text: string): void {
+  if (target === store.getState().wizard.fields.rules.length) addRuleField();
+  putRuleChip(target, text);
+}
+
 /**
  * A rule chip's click: it fills the first empty rule field, or a new one
  * while there is room.
  */
 export function clickRuleChip(index: number): void {
-  const { rules } = store.getState().wizard.fields;
-  let target = rules.findIndex((rule) => rule.trim() === "");
-  if (target === -1 && addRuleField()) target = rules.length;
-  if (target === -1) {
-    updateFields({ ruleChipsHint: RULE_CHIPS_FULL });
-    return;
+  const target = needRuleTarget();
+  if (target !== undefined) fillRule(target, words().ruleChips[index]);
+}
+
+/** Opens the phrasebook for a pane's fields, when there is a field to write into. */
+export function openWizardPhrasebook(pane: "events" | "rules"): void {
+  if ((pane === "events" ? needEventTarget() : needRuleTarget()) === undefined) return;
+  store.setState({ phrasebookTarget: pane });
+  openDialog("phrasebook");
+}
+
+/** Writes a phrase from the phrasebook into the pane's target field, and focuses it. */
+export function insertWizardPhrase(pane: "events" | "rules", phrase: Phrase): void {
+  const text = phraseLine(phrase.text);
+  let id: string;
+  // The field must be on screen before it can take the focus.
+  if (pane === "events") {
+    const round = needEventTarget();
+    if (round === undefined) return;
+    flushSync(() => appendEventText(round, text));
+    id = `wizard-event-${round}`;
+  } else {
+    const index = needRuleTarget();
+    if (index === undefined) return;
+    flushSync(() => fillRule(index, text));
+    id = `wizard-rule-${index + 1}`;
   }
-  updateFields({ ruleChipsHint: RULE_CHIPS_HINT });
-  putRuleChip(target, words().ruleChips[index]);
+  document.getElementById(id)?.focus();
 }
 
 /** Empties every pane, for the next time the wizard opens. */

@@ -1,3 +1,4 @@
+import { Button } from "../ui/Button.tsx";
 import { Group } from "./Group.tsx";
 
 export interface ChipsProps {
@@ -8,10 +9,12 @@ export interface ChipsProps {
   describedBy: string;
   chips: readonly string[];
   onClick: (index: number) => void;
+  /** The button after the chips, which opens the phrasebook for the same fields. */
+  more: { id: string; onClick: () => void };
 }
 
 /** Inspiration chips: draggable onto a field (the target takes `text/plain`), or clickable to put into one. */
-export function Chips({ id, labelledBy, describedBy, chips, onClick }: ChipsProps) {
+export function Chips({ id, labelledBy, describedBy, chips, onClick, more }: ChipsProps) {
   return (
     <Group className="wizard-chips" id={id} aria-labelledby={labelledBy} aria-describedby={describedBy}>
       {chips.map((text, i) => (
@@ -30,6 +33,9 @@ export function Chips({ id, labelledBy, describedBy, chips, onClick }: ChipsProp
           {text}
         </button>
       ))}
+      <Button id={more.id} variant="link" onClick={more.onClick}>
+        More in the phrasebook…
+      </Button>
     </Group>
   );
 }

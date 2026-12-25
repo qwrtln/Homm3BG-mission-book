@@ -47,7 +47,9 @@ export function phrasebookOffered(state: { workspaceShown: boolean; chosenPath: 
 
 /** Opens the dialog, where there is a scenario to insert into. */
 export function openPhrasebook(): void {
-  if (phrasebookOffered(store.getState())) openDialog("phrasebook");
+  if (!phrasebookOffered(store.getState())) return;
+  store.setState({ phrasebookTarget: "editor" });
+  openDialog("phrasebook");
 }
 
 /** Where a phrase would go in the open scenario now. */

@@ -121,14 +121,23 @@ test("search, filter and insert, from the menu and by key", async ({ app }) => {
   expect(errors, "the page reported errors").toEqual([]);
 });
 
-test("a Polish scenario gets Polish wording only, and an English one English again", async ({ app }) => {
-  const { page } = app;
-  // The translated copies are generated, and absent from a fresh checkout.
+/**
+ * Stands in for the translated copies, which are generated and absent from a
+ * fresh checkout. A heading `headings` does not name gets a "PL " prefix.
+ */
+async function stubPolish(page: Page, headings: Record<string, string> = {}): Promise<void> {
   await page.route("**/repo/**/translated/pl/**", async (route) => {
     const english = await (await fetch(route.request().url().replace("translated/pl/", ""))).text();
-    const body = english.replace(/^( *== )/gm, "$1PL ").replace(/^( *- )/gm, "$1Polska zasada. ");
+    const body = english
+      .replace(/^( *== )(.*)$/gm, (_, sign, heading) => sign + (headings[heading] ?? `PL ${heading}`))
+      .replace(/^( *- )/gm, "$1Polska zasada. ");
     await route.fulfill({ contentType: "text/plain; charset=utf-8", body });
   });
+}
+
+test("a Polish scenario gets Polish wording only, and an English one English again", async ({ app }) => {
+  const { page } = app;
+  await stubPolish(page);
   await openWorkspace(page);
   const english = await editorText(page);
   const dialog = page.getByRole("dialog", { name: "Phrasebook" });
@@ -172,4 +181,30 @@ test("a .tex draft offers no phrasebook", async ({ app }) => {
   await page.locator("#header-menu-toggle").click();
   await expect(page.locator("#header-menu")).toBeVisible();
   await expect(page.locator("#phrasebook-open")).toHaveCount(0);
+});
+
+test("a Polish wizard opens the Polish section, and leaves a parked scenario alone", async ({ app }) => {
+  const { page, errors } = app;
+  // The book's own heading: the wizard's section is found by its name.
+  await stubPolish(page, { "Additional Rules": "Dodatkowe Zasady" });
+  await openWorkspace(page);
+  const parked = await editorText(page);
+  await page.locator("#back-to-welcome").click();
+  await page.locator("#language-choice input[value='pl']").check();
+  await page.locator("#start-wizard").click();
+  await page.locator("#wizard-name").fill("Phrasebook Wizard");
+  await page.locator("#wizard-category").getByLabel("Clash").check();
+  await page.locator("#wizard-next").click();
+  await page.locator("#wizard-next").click();
+  await page.locator("#wizard-rounds button[data-value='12']").click();
+  const rules = page.locator("#wizard-pane-rules");
+  for (let i = 0; i < 12 && !(await rules.isVisible()); i++) await page.locator("#wizard-next").click();
+
+  await page.locator("#wizard-rule-chips-phrasebook").click();
+  const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+  await expect(dialog.locator("#phrasebook-section")).toHaveText("Dodatkowe Zasady");
+  await dialog.getByRole("listbox", { name: "Results" }).getByRole("option").first().click();
+  await expect(page.getByLabel("Rule 1", { exact: true })).toHaveValue(/Polska zasada\./);
+  expect(await editorText(page)).toBe(parked);
+  expect(errors, "the page reported errors").toEqual([]);
 });

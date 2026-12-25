@@ -62,7 +62,12 @@ export const ru: ScenarioText = {
     buildings: "*Городские постройки:*",
     tilePool: "*Набор фрагментов карты:*",
   },
-  headings: { victory: "Условия победы", defeat: "Условия поражения", rules: "Дополнительные правила" },
+  headings: {
+    victory: "Условия победы",
+    defeat: "Условия поражения",
+    events: "События по раундам",
+    rules: "Дополнительные правила",
+  },
   none: "Нет",
   untitled: "Сценарий без названия",
   buildings: {

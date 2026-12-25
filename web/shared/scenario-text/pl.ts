@@ -59,7 +59,12 @@ export const pl: ScenarioText = {
     buildings: "*Budynki Początkowe:*",
     tilePool: "*Pula Kafelków Mapy:*",
   },
-  headings: { victory: "Warunki Zwycięstwa", defeat: "Warunki Przegranej", rules: "Dodatkowe Zasady" },
+  headings: {
+    victory: "Warunki Zwycięstwa",
+    defeat: "Warunki Przegranej",
+    events: "Wydarzenia Czasowe",
+    rules: "Dodatkowe Zasady",
+  },
   none: "Brak",
   untitled: "Scenariusz bez tytułu",
   buildings: {

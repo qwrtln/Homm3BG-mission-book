@@ -53,6 +53,9 @@ export interface SaveState {
 /** The dialogs the header opens. */
 export type DialogName = "about" | "help" | "feedback" | "upload" | "signin" | "token" | "phrasebook";
 
+/** What the phrasebook writes into: the open editor, or a field of one of the start wizard's panes. */
+export type PhrasebookTarget = "editor" | "events" | "rules";
+
 /** What a confirmation asks, as confirmAction() takes it. */
 export interface ConfirmOptions {
   title: string;
@@ -122,6 +125,8 @@ export interface HeaderState {
 export interface UiState extends HeaderState {
   /** Which of the menu's dialogs are open. Independent, so Help can open over About. */
   dialogs: Record<DialogName, boolean>;
+  /** Set by whatever opens the phrasebook. */
+  phrasebookTarget: PhrasebookTarget;
   confirm: ConfirmRequest | null;
   toast: ToastNotice | null;
   /** What was downloaded before the dialog that asks for feedback; null means it is closed. */
@@ -437,6 +442,7 @@ export function initialState(): StoreState {
       token: false,
       phrasebook: false,
     },
+    phrasebookTarget: "editor",
     confirm: null,
     toast: null,
     downloadCallout: null,

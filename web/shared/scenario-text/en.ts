@@ -55,7 +55,12 @@ export const en: ScenarioText = {
     buildings: "*Town Buildings:*",
     tilePool: "*Map Tile Pool:*",
   },
-  headings: { victory: "Victory Conditions", defeat: "Defeat Conditions", rules: "Additional Rules" },
+  headings: {
+    victory: "Victory Conditions",
+    defeat: "Defeat Conditions",
+    events: "Timed Events",
+    rules: "Additional Rules",
+  },
   none: "None",
   untitled: "Untitled Scenario",
   buildings: {

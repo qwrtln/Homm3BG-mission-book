@@ -74,7 +74,18 @@ for (const language of LANGUAGE_CODES) {
         text.anchors[(key === "author" ? "author" : key === "playerCount" ? "playerCounts" : key) as "author"];
       assert.ok(anchor.startsWith(label), `${key}: ${label}`);
     }
+    // Timed Events are anchored on their first Round label, under the heading.
+    const wizard = readRepoFile(templatePath("wizard", language));
+    const above = wizard.slice(0, wizard.indexOf(text.anchors.timedEvents));
+    assert.equal(
+      above
+        .match(/^\s*== .*$/gm)
+        ?.at(-1)
+        ?.trim(),
+      `== ${text.headings.events}`,
+    );
     for (const [key, heading] of Object.entries(text.headings)) {
+      if (key === "events") continue;
       assert.ok(text.anchors[key as "victory"].startsWith(`== ${heading}\n`), `${key}: ${heading}`);
     }
   });

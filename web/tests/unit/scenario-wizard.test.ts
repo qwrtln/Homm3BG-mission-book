@@ -23,7 +23,7 @@ import {
   TemplateAnchorError,
   WIZARD_CATEGORIES,
 } from "../../shared/scenario-wizard.ts";
-import { initialWizardFields, relanguagedUnits } from "../../shared/wizard-fields.ts";
+import { eventTarget, initialWizardFields, relanguagedUnits, ruleTarget } from "../../shared/wizard-fields.ts";
 import { readRepoFile, repoRoot } from "../helpers/repo.ts";
 
 const template = readRepoFile(templatePath("wizard", "en"));
@@ -437,4 +437,19 @@ test("Starting Units still on a language's default follow a change of language; 
       assert.equal(relanguagedUnits("", from, to), "");
     }
   }
+});
+
+test("keep-markup mode keeps the book's #plain ordinals, and no other command", () => {
+  assert.equal(escapeTypst('the #plain("2nd") Obelisk', "keep-markup"), 'the #plain("2nd") Obelisk');
+  assert.equal(escapeTypst('#plain("a") #panic()', "keep-markup"), '#plain("a") \\#panic()');
+  assert.equal(escapeTypst('#plain("]#x")', "keep-markup"), '\\#plain("\\]\\#x")');
+});
+
+test("a suggestion goes to the focused or first picked Round, and the first empty or a new rule field", () => {
+  assert.equal(eventTarget({ selectedRounds: [], focusedEventRound: 3 }), undefined);
+  assert.equal(eventTarget({ selectedRounds: [5, 3], focusedEventRound: null }), 3);
+  assert.equal(eventTarget({ selectedRounds: [3, 5], focusedEventRound: 5 }), 5);
+  assert.equal(ruleTarget(["a", " ", ""]), 1);
+  assert.equal(ruleTarget(["a", "b", "c"]), 3);
+  assert.equal(ruleTarget(Array<string>(8).fill("a")), undefined);
 });

@@ -51,7 +51,7 @@ export const de: ScenarioText = {
     buildings: "*Startgebäude:*",
     tilePool: "*Gebietsvorrat:*",
   },
-  headings: { victory: "Sieg", defeat: "Niederlage", rules: "Zusätzliche Regeln" },
+  headings: { victory: "Sieg", defeat: "Niederlage", events: "Besondere Ereignisse", rules: "Zusätzliche Regeln" },
   none: "Keine",
   untitled: "Unbenanntes Szenario",
   buildings: {
