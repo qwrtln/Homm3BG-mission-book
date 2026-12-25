@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 21:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,7 +61,7 @@ msgstr ""
 #. type: text
 #: campaigns/castle_greek_gift.typ:21
 #, no-wrap
-msgid "This Scenario plays out over 8 Rounds."
+msgid "8 Rounds"
 msgstr ""
 
 #. type: text

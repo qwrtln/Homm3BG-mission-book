@@ -52,8 +52,8 @@ msgstr "Délka Scénáře"
 #. type: text
 #: clash/astral_run.typ:16
 #, no-wrap
-msgid "Up to 11 or 15 Rounds"
-msgstr ""
+msgid "11 or 15 Rounds"
+msgstr "11 nebo 15 Kol"
 
 #. type: text
 #: clash/astral_run.typ:18
@@ -64,10 +64,9 @@ msgstr "Příprava Hráče"
 
 #. type: text
 #: clash/astral_run.typ:20
-#, fuzzy, no-wrap
-#| msgid "*Player Count:* 2 or 4"
+#, no-wrap
 msgid "*Player Count:* 2--6"
-msgstr "*Počet Hráčů:* 2 nebo 4"
+msgstr "*Počet Hráčů:* 2--6"
 
 #. type: text
 #: clash/astral_run.typ:22

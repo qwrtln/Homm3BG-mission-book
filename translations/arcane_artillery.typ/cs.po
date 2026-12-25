@@ -59,7 +59,7 @@ msgstr "Délka Scénáře"
 #: clash/arcane_artillery.typ:19
 #, no-wrap
 msgid "12 Rounds"
-msgstr ""
+msgstr "12 Kol"
 
 #. type: text
 #: clash/arcane_artillery.typ:21
@@ -70,10 +70,9 @@ msgstr "Příprava Hráče"
 
 #. type: text
 #: clash/arcane_artillery.typ:23
-#, fuzzy, no-wrap
-#| msgid "*Player Count:* 2 or 3"
-msgid "*Player Count:* 2--6 Player FFA or 2vs2, 2vs2vs2, 3vs3 Alliance"
-msgstr "*Počet Hráčů:* 2 nebo 3"
+#, no-wrap
+msgid "*Player Count:* 2--6 (free-for-all or 2vs2, 2vs2vs2, 3vs3)"
+msgstr "*Počet Hráčů:* 2--6 (každý proti každému nebo 2vs2, 2vs2vs2, 3vs3)"
 
 #. type: text
 #: clash/arcane_artillery.typ:25

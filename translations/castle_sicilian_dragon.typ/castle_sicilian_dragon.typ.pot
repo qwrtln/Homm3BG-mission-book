@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 21:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,565 +29,565 @@ msgid "2\\. Sicilian Dragon"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:10
+#: campaigns/castle_sicilian_dragon.typ:12
 #, no-wrap
 msgid "*Author:* Tyson Heckert"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:12
+#: campaigns/castle_sicilian_dragon.typ:14
 #, no-wrap
 msgid "*Source:* #link(\"https://travelledtales.com\")[travelledtales.com]"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:14
+#: campaigns/castle_sicilian_dragon.typ:16
 #, no-wrap
 msgid "_Convinced that the only way to save Steadwick is to attack Vhidhax, Catherine powers her small force ahead. Following the Archangels to a distant, inhospitable land, she must now navigate her way through._"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:17
+#: campaigns/castle_sicilian_dragon.typ:19
 #, no-wrap
 msgid "Scenario length"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:19
-#, no-wrap
-msgid "This Scenario plays out over 11 Rounds."
-msgstr ""
-
-#. type: text
 #: campaigns/castle_sicilian_dragon.typ:21
 #, no-wrap
-msgid "Player setup"
+msgid "11 Rounds"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:23
 #, no-wrap
-msgid "*Faction:* Castle"
+msgid "Player setup"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:25
 #, no-wrap
-msgid "*Faction Hero:* The same Hero as Scenario 1"
+msgid "*Faction:* Castle"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:27
 #, no-wrap
-msgid "*Starting Resources:* The resources you ended with in Scenario 1"
+msgid "*Faction Hero:* The same Hero as Scenario 1"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:29
 #, no-wrap
-msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
+msgid "*Starting Resources:* The resources you ended with in Scenario 1"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:31
 #, no-wrap
-msgid "*Starting Units:* The army you ended with in Scenario 1"
+msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:33
 #, no-wrap
-msgid "*Town Buildings:* None"
+msgid "*Starting Units:* The army you ended with in Scenario 1"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:35
 #, no-wrap
-msgid "*Bonus:* Begin the Scenario at Hero Level 2, but do not take new Ability Cards."
+msgid "*Town Buildings:* None"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:37
 #, no-wrap
-msgid "AI Hero setup"
+msgid "*Bonus:* Begin the Scenario at Hero Level 2, but do not take new Ability Cards."
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:39
 #, no-wrap
-msgid "*Faction:* Necropolis"
+msgid "AI Hero setup"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:41
 #, no-wrap
-msgid "*Enemy Army:* A \"Pack\" of Skeletons, a \"Pack\" of Zombies, a \"Pack\" of Liches, a \"Few\" Dread Knights, a \"Few\" Ghost Dragons"
+msgid "*Faction:* Necropolis"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:43
 #, no-wrap
-msgid "*Enemy Deck:* 3 × Might Cards, 3 × Magic Cards, 1 × Skill Card"
+msgid "*Enemy Army:* A \"Pack\" of Skeletons, a \"Pack\" of Zombies, a \"Pack\" of Liches, a \"Few\" Dread Knights, a \"Few\" Ghost Dragons"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:45
 #, no-wrap
-msgid "*Enemy Spells:* 2 × Lightning Bolt, 1 × Curse"
+msgid "*Enemy Deck:* 3 × Might Cards, 3 × Magic Cards, 1 × Skill Card"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:47
 #, no-wrap
-msgid "*Enemy Skills:* Cloak of the Undead King IV and VI, the enemy will play whichever it can"
+msgid "*Enemy Spells:* 2 × Lightning Bolt, 1 × Curse"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:49
 #, no-wrap
-msgid "*Neutral Enemy Deck:* 4 × Might Cards"
+msgid "*Enemy Skills:* Cloak of the Undead King IV and VI, the enemy will play whichever it can"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:51
 #, no-wrap
-msgid "Map setup"
+msgid "*Neutral Enemy Deck:* 4 × Might Cards"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:53
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgid "Map setup"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:55
 #, no-wrap
-msgid "*1 × Starting (I) Map Tile*"
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:56
+#: campaigns/castle_sicilian_dragon.typ:57
 #, no-wrap
-msgid "1 × Necropolis (S1)"
+msgid "*1 × Starting (I) Map Tile*"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:58
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
+msgid "1 × Necropolis (S1)"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:59
+#: campaigns/castle_sicilian_dragon.typ:60
 #, no-wrap
-msgid "3 × random Tiles from Necropolis or Dungeon (F1, F2, F4, F5, F7, F8)"
+msgid "*3 × Far (II--III) Map Tile*"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:61
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
-msgstr ""
-
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:62
-#, no-wrap
-msgid "2 × Necropolis (N1, N4)"
+msgid "3 × random Tiles from Necropolis or Dungeon (F1, F2, F4, F5, F7, F8)"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:63
 #, no-wrap
-msgid "2 × Dungeon (N2, N5)"
+msgid "*4 × Near (IV--V) Map Tile*"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_sicilian_dragon.typ:64
+#, no-wrap
+msgid "2 × Necropolis (N1, N4)"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:65
 #, no-wrap
-msgid "*1 × Center (VI--VII) Map Tile*"
+msgid "2 × Dungeon (N2, N5)"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:66
+#: campaigns/castle_sicilian_dragon.typ:67
 #, no-wrap
-msgid "1 × Grail Tile (C2)"
+msgid "*1 × Center (VI--VII) Map Tile*"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:68
 #, no-wrap
-msgid "*NOTE:* Place Tile S1 aside, face up."
+msgid "1 × Grail Tile (C2)"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:70
 #, no-wrap
-msgid "Heroes placement"
+msgid "*NOTE:* Place Tile S1 aside, face up."
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:72
 #, no-wrap
-msgid "Place your Castle Hero on the empty Field of the rightmost Far Tile."
+msgid "Heroes placement"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:74
 #, no-wrap
-msgid "Place a Necropolis Hero on the center Field of the S1 Necropolis Tile."
+msgid "Place your Castle Hero on the empty Field of the rightmost Far Tile."
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:76
 #, no-wrap
-msgid "Victory Conditions"
+msgid "Place a Necropolis Hero on the center Field of the S1 Necropolis Tile."
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:78
 #, no-wrap
-msgid "Find the Archangels"
+msgid "Victory Conditions"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:79
+#: campaigns/castle_sicilian_dragon.typ:80
 #, no-wrap
-msgid "Defeat the enemy army"
+msgid "Find the Archangels"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:81
 #, no-wrap
-msgid "Defeat Conditions"
+msgid "Defeat the enemy army"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:83
 #, no-wrap
-msgid "You lose one combat encounter"
+msgid "Defeat Conditions"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:84
+#: campaigns/castle_sicilian_dragon.typ:85
 #, no-wrap
-msgid "You run out of time at the end of the 11th Round"
+msgid "You lose one combat encounter"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:86
 #, no-wrap
-msgid "Timed Events"
+msgid "You run out of time at the end of the 11th Round"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:88
 #, no-wrap
-msgid "*1st Round:*"
+msgid "Timed Events"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:89
+#: campaigns/castle_sicilian_dragon.typ:90
 #, no-wrap
-msgid "Read \"Into the Badlands\" section"
+msgid "*1st Round:*"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:91
 #, no-wrap
-msgid "*Visiting the first Obelisk:*"
+msgid "Read \"Into the Badlands\" section"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:92
+#: campaigns/castle_sicilian_dragon.typ:93
 #, no-wrap
-msgid "Read \"The First Relic\" section"
+msgid "*Visiting the first Obelisk:*"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:94
 #, no-wrap
-msgid "*Visiting the second Obelisk:*"
+msgid "Read \"The First Relic\" section"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:95
+#: campaigns/castle_sicilian_dragon.typ:96
 #, no-wrap
-msgid "Read \"Showdown\" section"
+msgid "*Visiting the second Obelisk:*"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:97
 #, no-wrap
-msgid "*When you complete the Scenario:*"
+msgid "Read \"Showdown\" section"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:98
+#: campaigns/castle_sicilian_dragon.typ:99
 #, no-wrap
-msgid "Read \"The Escape\" section"
+msgid "*When you complete the Scenario:*"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:100
 #, no-wrap
-msgid "Additional rules"
+msgid "Read \"The Escape\" section"
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:102
 #, no-wrap
+msgid "Additional rules"
+msgstr ""
+
+#. type: text
+#: campaigns/castle_sicilian_dragon.typ:104
+#, no-wrap
 msgid "During this Castle campaign Scenario, the following rules apply:"
-msgstr ""
-
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:105
-#, no-wrap
-msgid "The enemy army does not move."
-msgstr ""
-
-#. type: text
-#: campaigns/castle_sicilian_dragon.typ:106
-#, no-wrap
-msgid "Your Hero's maximum Level is 6."
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:107
 #, no-wrap
-msgid "All buildings are unavailable, building is not possible."
+msgid "The enemy army does not move."
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:108
 #, no-wrap
-msgid "All neutral enemies fight using the Neutral Enemy Deck."
+msgid "Your Hero's maximum Level is 6."
 msgstr ""
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:109
 #, no-wrap
+msgid "All buildings are unavailable, building is not possible."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_sicilian_dragon.typ:110
+#, no-wrap
+msgid "All neutral enemies fight using the Neutral Enemy Deck."
+msgstr ""
+
+#. type: text
+#: campaigns/castle_sicilian_dragon.typ:111
+#, no-wrap
 msgid "Each time you visit a Trading Post, draw the top Cards from the :bronze: bronze, :silver: silver, and :golden: golden neutral enemy Decks. You may recruit any, or all of them by paying their cost. Shuffle any un-hired ones back into their Decks."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:112
+#: campaigns/castle_sicilian_dragon.typ:114
 #, no-wrap
 msgid "The Grail may be sold at a trading post for 30~:gold: _or_ *Search (3)* the Artifact Deck, twice."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:113
+#: campaigns/castle_sicilian_dragon.typ:115
 #, no-wrap
 msgid "When fighting the enemy at their Town, they have a Citadel. Don't forget to add the walls and arrow tower to make the battle a siege."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:122
+#: campaigns/castle_sicilian_dragon.typ:124
 #, no-wrap
 msgid "The story"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:124
+#: campaigns/castle_sicilian_dragon.typ:126
 #, no-wrap
 msgid "*Into the Badlands*"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:126
+#: campaigns/castle_sicilian_dragon.typ:128
 #, no-wrap
 msgid "Catherine crossed arms and leaned on her saddle horn as she peered out over the wasteland they'd been led to. The Archangels had gone ahead of the small force she'd scraped together, and she wondered if it had been a mistake to let them go. With the enemy stronghold still nowhere in sight, locating it would take time, and the inhospitable landscape would not be kind."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:130
+#: campaigns/castle_sicilian_dragon.typ:132
 #, no-wrap
 msgid "Rion pulled up next to her as he finished gulping the last contents of a water pouch. He wiped the dribble and sweat from his face before saying anything. \"Not the best place to do any fighting. Besides the poor conditions, I've heard the locals are known for their particular… ferocity.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:135
+#: campaigns/castle_sicilian_dragon.typ:137
 #, no-wrap
 msgid "\"Well then, we'll just have to bring them to heel,\" Catherine replied coldly. The truth was she was more worried about that possibility than she let on, but she had to maintain her composure to protect the image of her strength."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:138
+#: campaigns/castle_sicilian_dragon.typ:140
 #, no-wrap
 msgid "\"You think they'll fight for us?\" Rion asked with a raised eyebrow."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:140
+#: campaigns/castle_sicilian_dragon.typ:142
 #, no-wrap
 msgid "Catherine tightly gripped a heavy sack of coin by her side and heaved it into her lap so the contents jingled like tiny bells to emphasize her point. \"I think generous arrangements can be made. For the rest, the sword will do.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:144
+#: campaigns/castle_sicilian_dragon.typ:146
 #, no-wrap
 msgid "*The First Relic*"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:146
+#: campaigns/castle_sicilian_dragon.typ:148
 #, no-wrap
 msgid "Ahead, a clearing of dry, cracked ground gave way to a large Obelisk protruding from the ground like a massive marker. Catherine had seen enough magical artifacts in her time that she could tell the structure was a place of power. Throwing an arm forward, she signaled Rion to proceed with an inspection."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:150
+#: campaigns/castle_sicilian_dragon.typ:152
 #, no-wrap
 msgid "The mage approached slowly, removing a glove to touch the cold stone of the smoothly cut sides with his skin. Intricate runes were carved in it, detailing all manner of scripture in long-lost tongues. As awe-inspiring as it was, equally apparent was the time-worn damage."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:154
+#: campaigns/castle_sicilian_dragon.typ:156
 #, no-wrap
 msgid "After a moment, he turned to Catherine. \"It's a transport beacon,\" he said. \"Like a monolith, but with a shorter range. At least… it was. It's damaged, and where the magic in the runes should be strong, even glowing, they're dark, and any power is long decayed.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:160
+#: campaigns/castle_sicilian_dragon.typ:162
 #, no-wrap
 msgid "Catherine dismounted and slowly inspected the area before saying anything. \"Some of the damage is recent. I can still feel residual heat; the Archangels were here.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:164
+#: campaigns/castle_sicilian_dragon.typ:166
 #, no-wrap
 msgid "\"How can you be sure? Surely, some would have found us by now and notified us of their progress.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:166
+#: campaigns/castle_sicilian_dragon.typ:168
 #, no-wrap
 msgid "\"They've never let me down,\" Catherine grunted. \"Come, let's see if other such beacons exist.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:169
+#: campaigns/castle_sicilian_dragon.typ:171
 #, no-wrap
 msgid "*Showdown*"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:171
+#: campaigns/castle_sicilian_dragon.typ:173
 #, no-wrap
 msgid "Sounds of battle perked the ears of Catherine's forces, and she urged her steed forward to catch sight of the combatants."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:173
+#: campaigns/castle_sicilian_dragon.typ:175
 #, no-wrap
 msgid "Rounding crags and jagged rocks jutting at all angles, another Obelisk revealed itself with the final moments of a battle taking place around it. Several Archangels were on the ground, locked in combat with the remains of a larger undead force."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:176
+#: campaigns/castle_sicilian_dragon.typ:178
 #, no-wrap
 msgid "Approaching at speed, Catherine raised a fist in the air to salute the holy warriors, and several rasped their bronze chestplates in return."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:178
+#: campaigns/castle_sicilian_dragon.typ:180
 #, no-wrap
 msgid "\"Queen Catherine, you've saved us the trouble of finding you,\" the lead angel said in his deep voice. He gestured to the Obelisk with an open palm as the sounds of battle finally died. \"The foes meant to keep us from these structures by destroying them. We barely managed to intercept them in time to preserve this one.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:183
+#: campaigns/castle_sicilian_dragon.typ:185
 #, no-wrap
 msgid "Rion trotted past them as they spoke, intent on inspecting the intact Obelisk. As before, he began to place his hand on the cold stone, but recoiled before making contact. \"It's active!\" he said excitedly. \"This may be the break we need. With luck, this will take us directly to the enemy stronghold.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:189
+#: campaigns/castle_sicilian_dragon.typ:191
 #, no-wrap
 msgid "Catherine smiled, reaching to clasp the arm of the angel in thanks for his work. She looked back at the ragtag group of forces she'd gathered and hoped it would be enough for a siege."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:191
+#: campaigns/castle_sicilian_dragon.typ:193
 #, no-wrap
 msgid "Add a \"Few\" Archangels to your army."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:192
+#: campaigns/castle_sicilian_dragon.typ:194
 #, no-wrap
 msgid "You may now teleport to the enemy town on Tile S1. If you choose not to, you may in the future by spending one :movement-red: at this Obelisk."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:195
+#: campaigns/castle_sicilian_dragon.typ:197
 #, no-wrap
 msgid "*The Escape*"
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:197
+#: campaigns/castle_sicilian_dragon.typ:199
 #, no-wrap
 msgid "With the thick, macabre, almost demonic-looking walls breached and the bulk of the necromancer's forces slain, the castle belonged to Catherine. It was an eye for an eye, and she relished driving the final blow into the last enemy ranks still in the courtyard herself."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:200
+#: campaigns/castle_sicilian_dragon.typ:202
 #, no-wrap
 msgid "Unfortunately, after a frantic search of the grounds, Vhidhax himself was nowhere in sight. Catherine raced up the walls just in time to peer over the side and catch sight of the necromancer fleeing with a sizable retinue that had quietly slipped away during the battle. He was traveling north, further into the badlands and away from her home. Catherine's campaign wasn't finished yet."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:205
+#: campaigns/castle_sicilian_dragon.typ:207
 #, no-wrap
 msgid "Catherine turned to observe the battlefield from above. The butcher's bill had been large. Both fresh and long-decaying bodies lay strewn about, several Archangels among them. Rion caught up with her a minute later, and the two exchanged looks of exhaustion."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:210
+#: campaigns/castle_sicilian_dragon.typ:212
 #, no-wrap
 msgid "\"It's done,\" Rion said through panting breaths."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:212
+#: campaigns/castle_sicilian_dragon.typ:214
 #, no-wrap
 msgid "\"No. The necromancer lives, and he flees north.\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:215
+#: campaigns/castle_sicilian_dragon.typ:217
 #, no-wrap
 msgid "\"But… our forces. The Archangels are too few to continue; what hope do we have?\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:218
+#: campaigns/castle_sicilian_dragon.typ:220
 #, no-wrap
 msgid "\"There is always hope, my friend. We'll use this castle as a base to resupply, and then we need to give chase before the fiend regains his strength. Steadwick will never be safe otherwise!\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:222
+#: campaigns/castle_sicilian_dragon.typ:224
 #, no-wrap
 msgid "\"This is foolish,\" Rion sighed. \"We don't need to fight this hard; Vhidhax is not your father, Catherine…\""
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:224
+#: campaigns/castle_sicilian_dragon.typ:229
 #, no-wrap
 msgid "Remove Archangels from your army, if possible."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:225
+#: campaigns/castle_sicilian_dragon.typ:230
 #, no-wrap
 msgid "Keep the rest of your army and resources for the next Scenario."
 msgstr ""
 
 #. type: text
-#: campaigns/castle_sicilian_dragon.typ:226
+#: campaigns/castle_sicilian_dragon.typ:231
 #, no-wrap
 msgid "Reset your Hero per the normal campaign rules."
 msgstr ""

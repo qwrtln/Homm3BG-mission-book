@@ -50,8 +50,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: clash/the_fractured_kingdoms.typ:16
 #, no-wrap
-msgid "This Scenario is played over 16 Rounds."
-msgstr "Ce Scénario se joue en 16 Manches."
+msgid "16 Rounds"
+msgstr "16 manches"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:18
@@ -62,8 +62,8 @@ msgstr "Préparation des Joueurs"
 #. type: text
 #: clash/the_fractured_kingdoms.typ:20
 #, no-wrap
-msgid "*Player Count:* 5 free-for-all"
-msgstr "*Nombre de Joueurs :* 5 en chacun pour soi"
+msgid "*Player Count:* 5 (free-for-all)"
+msgstr "*Nombre de Joueurs :* 5 (chacun pour soi)"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:22

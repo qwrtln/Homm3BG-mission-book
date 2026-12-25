@@ -30,6 +30,8 @@ git mv draft-scenarios/<cat>/<slug>.typ <cat>/<slug>.typ
 
 Map images live in the shared `assets/` (`draft-scenarios/assets` is a symlink), so the `.typ` file is the only thing to move.
 
+Check the Player Count and Scenario Length lines against `docs/scenarios.md`, "Player Count and Scenario Length". Fix them now: after step 5, a change also touches every `.po` file.
+
 ## 3. Update both book files
 
 - `draft-scenarios/drafts.typ`: remove the line `#add("draft-scenarios/<cat>/<slug>")`. If its group is now empty, remove the group's `#scenario-group(...)` line too.
@@ -51,7 +53,7 @@ po4a also rewrites `.pot`/`.po` files of other scenarios. That churn is normal; 
 ## 6. Update README.md
 
 - Delete the scenario's `<tr>` row from the `#### Draft Scenarios` table.
-- Add a row to the `#### Mission Book Scenarios` table at the chosen placement. Copy a neighbor row, swap slug and title in every link, and keep the removed row's emoji prefix and player count. The table covers en/pl/cs/fr/de only; ru stays out.
+- Add a row to the `#### Mission Book Scenarios` table at the chosen placement. Copy a neighbor row, swap slug and title in every link, and keep the removed row's emoji prefix and player count. The table covers en/pl/fr/cs/de only, sorted by translation progress, most complete first; ru stays out.
 
 ## 7. Verify
 

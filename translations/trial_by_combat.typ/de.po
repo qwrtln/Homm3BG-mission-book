@@ -51,8 +51,8 @@ msgstr "Szenariolänge"
 #. type: text
 #: clash/trial_by_combat.typ:16
 #, no-wrap
-msgid "This Scenario plays out over 8-10 Rounds."
-msgstr "Dieses Szenario dauert 8-10 Runden."
+msgid "8--10 Rounds"
+msgstr "8--10 Runden"
 
 #. type: text
 #: clash/trial_by_combat.typ:18
@@ -63,8 +63,8 @@ msgstr "Spielvorbereitung"
 #. type: text
 #: clash/trial_by_combat.typ:20
 #, no-wrap
-msgid "*Player Count:* 2 -- 4"
-msgstr "*Fraktionsanzahl:* 2 -- 4"
+msgid "*Player Count:* 2--4"
+msgstr "*Fraktionsanzahl:* 2--4"
 
 #. type: text
 #: clash/trial_by_combat.typ:22

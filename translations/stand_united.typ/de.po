@@ -57,8 +57,8 @@ msgstr "Szenariolänge"
 #. type: text
 #: coops/stand_united.typ:18
 #, no-wrap
-msgid "This Scenario is played over 9 Rounds."
-msgstr ""
+msgid "9 Rounds"
+msgstr "9 Runden"
 
 #. type: text
 #: coops/stand_united.typ:20
@@ -70,7 +70,7 @@ msgstr "Spielervorbereitung"
 #: coops/stand_united.typ:22
 #, no-wrap
 msgid "*Player Count:* 2--4"
-msgstr ""
+msgstr "*Fraktionsanzahl:* 2--4"
 
 #. type: text
 #: coops/stand_united.typ:24
@@ -120,7 +120,7 @@ msgstr "Vorbereitung der Karte"
 #: coops/stand_united.typ:36
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_S_ steht für die Spieleranzahl):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_F_ steht für die Fraktionsanzahl):"
 
 #. type: text
 #: coops/stand_united.typ:37

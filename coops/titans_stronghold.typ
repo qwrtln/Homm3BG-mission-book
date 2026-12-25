@@ -21,11 +21,11 @@
 
   == Scenario Length
 
-  This Scenario is played over 16 Rounds (15 on Impossible difficulty).
+  16 Rounds (15 on Impossible difficulty)
 
   == Player Setup
 
-  *Player Count:* 1 -- 6
+  *Player Count:* 1--6
 
   *Starting Resources:* 30~:gold:, 8~:building_materials:, 2~:valuables:
 

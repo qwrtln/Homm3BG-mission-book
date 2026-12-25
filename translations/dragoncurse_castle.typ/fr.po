@@ -56,8 +56,8 @@ msgstr "Durée du Scénario"
 #. type: text
 #: clash/dragoncurse_castle.typ:21
 #, no-wrap
-msgid "This Scenario is played over a maximum of 11 Rounds."
-msgstr "Ce Scénario se joue en 11 manches maximum."
+msgid "Up to 11 Rounds"
+msgstr "Jusqu'à 11 manches"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:23

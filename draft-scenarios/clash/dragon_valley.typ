@@ -13,11 +13,11 @@
 
   == Scenario Length
 
-  This Scenario plays out over 13 Rounds.
+  13 Rounds
 
   == Player Setup
 
-  *Player Count:* 2 -- 4
+  *Player Count:* 2--4
 
   *Starting Resources:* 14~:gold:, 2~:building_materials:, 0~:valuables:
 

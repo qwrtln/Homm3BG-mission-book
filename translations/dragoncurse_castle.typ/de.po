@@ -57,8 +57,8 @@ msgstr "Szenariolänge"
 #. type: text
 #: clash/dragoncurse_castle.typ:21
 #, no-wrap
-msgid "This Scenario is played over a maximum of 11 Rounds."
-msgstr ""
+msgid "Up to 11 Rounds"
+msgstr "Bis zu 11 Runden"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:23
@@ -70,7 +70,7 @@ msgstr "Spielervorbereitung"
 #: clash/dragoncurse_castle.typ:25
 #, no-wrap
 msgid "*Player Count:* 2"
-msgstr "*Spieleranzahl:* 2"
+msgstr "*Fraktionsanzahl:* 2"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:27

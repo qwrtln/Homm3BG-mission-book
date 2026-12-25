@@ -17,11 +17,11 @@
 
   == Scenario Length
 
-  This Scenario is played over 8 Rounds, with up to 4 additional tie-breaking Rounds if needed.
+  8--12 Rounds
 
   == Player Setup
 
-  *Player Count:* 2--4, 6 Player FFA or 2vs2, 2vs2vs2, 3vs3 Alliance
+  *Player Count:* 2--4 or 6 (free-for-all or 2vs2, 2vs2vs2, 3vs3)
 
   *Starting Resources:* 40~:gold:
 

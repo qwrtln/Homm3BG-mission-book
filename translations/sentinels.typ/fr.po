@@ -56,7 +56,7 @@ msgstr "Durée du Scénario"
 #: coops/sentinels.typ:20 clash/chain_link.typ:16 clash/arcane_artillery.typ:19
 #, no-wrap
 msgid "12 Rounds"
-msgstr "12 Manches"
+msgstr "12 manches"
 
 #. type: text
 #: coops/sentinels.typ:22 coops/titans_stronghold.typ:24 coops/emerald_island.typ:22 coops/wandering_dragons.typ:22 coops/close_to_enemies.typ:22 coops/stand_united.typ:20 coops/the_ambushed_accord.typ:21 clash/bloody_grail.typ:20 clash/trial_by_combat.typ:18 clash/astral_run.typ:18 clash/chain_link.typ:18 clash/force_of_will.typ:23 clash/the_fractured_kingdoms.typ:18 clash/arcane_artillery.typ:21 clash/mystical_foreland.typ:20 clash/dragoncurse_castle.typ:23 clash/the_hunt.typ:21 campaigns/inferno_devilish_plan.typ:26 campaigns/inferno_steadwicks_fall.typ:23 campaigns/inferno_deal_with_the_devil.typ:27 sections/random_scenario.typ:88

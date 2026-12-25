@@ -51,8 +51,8 @@ msgstr "Délka Scénáře"
 #. type: text
 #: clash/the_fractured_kingdoms.typ:16
 #, no-wrap
-msgid "This Scenario is played over 16 Rounds."
-msgstr "Tento Scénář se hraje na 16 Kol."
+msgid "16 Rounds"
+msgstr "16 Kol"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:18
@@ -63,8 +63,8 @@ msgstr "Příprava Hráče"
 #. type: text
 #: clash/the_fractured_kingdoms.typ:20
 #, no-wrap
-msgid "*Player Count:* 5 free-for-all"
-msgstr "*Počet Hráčů:* 5 kdokoli vítán"
+msgid "*Player Count:* 5 (free-for-all)"
+msgstr "*Počet Hráčů:* 5 (každý proti každému)"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:22

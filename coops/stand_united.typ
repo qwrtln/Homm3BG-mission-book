@@ -16,7 +16,7 @@
 
   == Scenario Length
 
-  This Scenario is played over 9 Rounds.
+  9 Rounds
 
   == Player Setup
 

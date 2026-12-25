@@ -57,8 +57,8 @@ msgstr "Szenariolänge"
 #. type: text
 #: coops/titans_stronghold.typ:22
 #, no-wrap
-msgid "This Scenario is played over 16 Rounds (15 on Impossible difficulty)."
-msgstr "16 Runden (15 auf dem Schwierigkeitsgrad Unmöglich)."
+msgid "16 Rounds (15 on Impossible difficulty)"
+msgstr "16 Runden (15 auf dem Schwierigkeitsgrad Unmöglich)"
 
 #. type: text
 #: coops/titans_stronghold.typ:24
@@ -69,8 +69,8 @@ msgstr "Spielervorbereitung"
 #. type: text
 #: coops/titans_stronghold.typ:26
 #, no-wrap
-msgid "*Player Count:* 1 -- 6"
-msgstr "*Spieleranzahl:* 1 -- 6"
+msgid "*Player Count:* 1--6"
+msgstr "*Fraktionsanzahl:* 1--6"
 
 #. type: text
 #: coops/titans_stronghold.typ:28
@@ -130,31 +130,31 @@ msgstr "Vorbereitung der Karte"
 #: coops/titans_stronghold.typ:46
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_S_ steht für die Spieleranzahl):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_F_ steht für die Fraktionsanzahl):"
 
 #. type: text
 #: coops/titans_stronghold.typ:47
 #, no-wrap
 msgid "P × Starting (I) Map Tile"
-msgstr "S × Startgebiete (I)"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: coops/titans_stronghold.typ:48
 #, no-wrap
 msgid "2P × Far (II--III) Map Tile"
-msgstr "2S × Ferne Gebiete (II--III)"
+msgstr "2F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: coops/titans_stronghold.typ:49
 #, no-wrap
 msgid "2P × Near (IV--V) Map Tile"
-msgstr "2S × Nahe Gebiete (IV--V)"
+msgstr "2F × Nahe Gebiete (IV--V)"
 
 #. type: text
 #: coops/titans_stronghold.typ:50
 #, no-wrap
 msgid "(P + 1) × Center (VI--VII) Map Tile"
-msgstr "(S + 1) × Zentrale Gebiete (VI--VII)"
+msgstr "(F + 1) × Zentrale Gebiete (VI--VII)"
 
 #. type: text
 #: coops/titans_stronghold.typ:52

@@ -13,11 +13,11 @@
 
   == Scenario Length
 
-  This Scenario plays out over 14 Rounds.
+  14 Rounds
 
   == Player Setup
 
-  *Player Count:* 6P FFA, 2v2v2 Alliance.
+  *Player Count:* 6 (free-for-all or 2vs2vs2)
 
   *Starting Resources:* 13~:gold:, 1~:building_materials:, 1~:valuables:
 

@@ -20,7 +20,7 @@
 
   == Player Setup
 
-  *Player Count:* 2--6 Player FFA or 2vs2, 2vs2vs2, 3vs3 Alliance
+  *Player Count:* 2--6 (free-for-all or 2vs2, 2vs2vs2, 3vs3)
 
   *Starting Resources:* 10~:gold:, 6~:building_materials:, 1~:valuables:
 

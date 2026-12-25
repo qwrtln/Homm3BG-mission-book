@@ -63,8 +63,8 @@ msgstr "Délka Scénáře"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:24
 #, no-wrap
-msgid "This Scenario plays out over 13 Rounds."
-msgstr "Tento Scénář se hraje na 13 Kol."
+msgid "13 Rounds"
+msgstr "13 Kol"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:26

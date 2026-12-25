@@ -96,7 +96,7 @@ A caveat about the mode or the player count, such as Alliance-only or FFA-only, 
 ## 5. Typography, tables, and map images
 
 - Use a hard space (`~`) between a number and the glyph or unit that follows it, such as `+1~:movement:`. A plain space lets Typst break the line between the two.
-- Write a Player Count range with a spaced en-dash, such as `2 -- 4`, not with a hyphen, such as `2-4`.
+- Player Count and Scenario Length follow the one form in `docs/scenarios.md`, "Player Count and Scenario Length". Flag anything else, such as `2 -- 4`, `2-4`, `6P FFA` or "This Scenario is played over 12 Rounds."
 - No calculation in a scenario file: only text and the commands of `docs/typst.md`. Layout that needs more belongs in `lib/book.typ`.
 - Order a table by the axis that has an order. A Round number has one. A variant label, such as Solo, 1v1, or 2v2, has none. Put the ordered axis in the rows.
 - Use the canonical glyph for a concept. Look in the asset library first. If the glyph you need is missing, ask the user. Do not improvise a substitute.

@@ -57,7 +57,7 @@ msgstr "Durée du Scénario"
 #: clash/force_of_will.typ:21
 #, no-wrap
 msgid "10 Rounds"
-msgstr "10 Manches"
+msgstr "10 manches"
 
 #. type: text
 #: clash/force_of_will.typ:23

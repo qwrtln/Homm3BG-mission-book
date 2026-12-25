@@ -14,11 +14,11 @@
 
   == Scenario Length
 
-  This Scenario plays out over 8-10 Rounds.
+  8--10 Rounds
 
   == Player Setup
 
-  *Player Count:* 2-6 FFA or Alliance
+  *Player Count:* 2--6 (free-for-all or Alliance)
 
   Choose starting *Resources, Income, Units* and *Town Buildings* from any Scenario.
 

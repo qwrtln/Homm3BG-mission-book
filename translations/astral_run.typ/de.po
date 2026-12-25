@@ -52,8 +52,8 @@ msgstr "Szenariolänge"
 #. type: text
 #: clash/astral_run.typ:16
 #, no-wrap
-msgid "Up to 11 or 15 Rounds"
-msgstr ""
+msgid "11 or 15 Rounds"
+msgstr "11 oder 15 Runden"
 
 #. type: text
 #: clash/astral_run.typ:18
@@ -64,10 +64,9 @@ msgstr "Spielvorbereitung"
 
 #. type: text
 #: clash/astral_run.typ:20
-#, fuzzy, no-wrap
-#| msgid "*Player Count:* 2 -- 4"
+#, no-wrap
 msgid "*Player Count:* 2--6"
-msgstr "*Fraktionsanzahl:* 2 -- 4"
+msgstr "*Fraktionsanzahl:* 2--6"
 
 #. type: text
 #: clash/astral_run.typ:22
@@ -115,35 +114,35 @@ msgstr "Vorbereitung der Karte"
 #: clash/astral_run.typ:34
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_S_ steht für die Spieleranzahl):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_F_ steht für die Fraktionsanzahl):"
 
 #. type: text
 #: clash/astral_run.typ:35
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
 msgid "_P_ × Starting (I) Map Tiles"
-msgstr "S × Startgebiete (I)"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: clash/astral_run.typ:36
 #, fuzzy, no-wrap
 #| msgid "2P × Far (II--III) Map Tile"
 msgid "2#emph[P] × Far (II--III) Map Tiles"
-msgstr "2S × Ferne Gebiete (II--III)"
+msgstr "2F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: clash/astral_run.typ:37
 #, fuzzy, no-wrap
 #| msgid "2P × Near (IV--V) Map Tile"
 msgid "_P_ × Near (IV--V) Map Tiles"
-msgstr "2S × Nahe Gebiete (IV--V)"
+msgstr "2F × Nahe Gebiete (IV--V)"
 
 #. type: text
 #: clash/astral_run.typ:38
 #, fuzzy, no-wrap
 #| msgid "(P + 1) × Center (VI--VII) Map Tile"
 msgid "6 × Near (IV--V) Map Tiles with an Obelisk"
-msgstr "(S + 1) × Zentrale Gebiete (VI--VII)"
+msgstr "(F + 1) × Zentrale Gebiete (VI--VII)"
 
 #. type: text
 #: clash/astral_run.typ:39

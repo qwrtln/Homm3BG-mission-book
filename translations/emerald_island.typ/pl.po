@@ -57,8 +57,8 @@ msgstr "Długość Scenariusza"
 #. type: text
 #: coops/emerald_island.typ:20
 #, no-wrap
-msgid "This Scenario is played over 8 Rounds."
-msgstr "Ten Scenariusz jest rozgrywany w 8 Rundach."
+msgid "8 Rounds"
+msgstr "8 Rund"
 
 #. type: text
 #: coops/emerald_island.typ:22
@@ -69,8 +69,8 @@ msgstr "Przygotowanie Graczy"
 #. type: text
 #: coops/emerald_island.typ:24
 #, no-wrap
-msgid "*Player Count:* 1 -- 4"
-msgstr "*Liczba Graczy:* 1 -- 4"
+msgid "*Player Count:* 1--4"
+msgstr "*Liczba Graczy:* 1--4"
 
 #. type: text
 #: coops/emerald_island.typ:26

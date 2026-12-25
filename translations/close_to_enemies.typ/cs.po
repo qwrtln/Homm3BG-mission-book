@@ -63,8 +63,8 @@ msgstr "Délka Scénáře"
 #. type: text
 #: coops/close_to_enemies.typ:21
 #, no-wrap
-msgid "This Scenario is played over 7 Rounds."
-msgstr "Tento Scénář se hraje na 7 Kol."
+msgid "7 Rounds"
+msgstr "7 Kol"
 
 #. type: text
 #: coops/close_to_enemies.typ:23

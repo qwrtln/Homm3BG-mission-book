@@ -54,7 +54,7 @@ msgstr "Szenariolänge"
 #: coops/the_ambushed_accord.typ:19
 #, no-wrap
 msgid "14 Rounds"
-msgstr ""
+msgstr "14 Runden"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:21
@@ -64,10 +64,9 @@ msgstr "Spielervorbereitung"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:23
-#, fuzzy, no-wrap
-#| msgid "*Player Count:* 1--6"
+#, no-wrap
 msgid "*Player Count:* 2--6"
-msgstr "*Spieleranzahl:* 1--6"
+msgstr "*Fraktionsanzahl:* 2--6"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:25
@@ -138,14 +137,14 @@ msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der A
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
 msgid "_P_ × Starting (I) Map Tiles"
-msgstr "S × Startgebiete (I)"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:44
 #, fuzzy, no-wrap
 #| msgid "4P × Far (II--III) Map Tile"
 msgid "1 × Center (VI–VII) Map Tile"
-msgstr "4S × Ferne Gebiete (II--III)"
+msgstr "4F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:46

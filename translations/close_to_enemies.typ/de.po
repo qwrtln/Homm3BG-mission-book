@@ -63,7 +63,7 @@ msgstr "Szenariolänge"
 #. type: text
 #: coops/close_to_enemies.typ:21
 #, no-wrap
-msgid "This Scenario is played over 7 Rounds."
+msgid "7 Rounds"
 msgstr "7 Runden"
 
 #. type: text
@@ -76,7 +76,7 @@ msgstr "Spielervorbereitung"
 #: coops/close_to_enemies.typ:25
 #, no-wrap
 msgid "*Player Count:* 1--6"
-msgstr "*Spieleranzahl:* 1--6"
+msgstr "*Fraktionsanzahl:* 1--6"
 
 #. type: text
 #: coops/close_to_enemies.typ:27
@@ -118,19 +118,19 @@ msgstr "Vorbereitung der Karte"
 #: coops/close_to_enemies.typ:38
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_S_ steht für die Spieleranzahl):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_F_ steht für die Fraktionsanzahl):"
 
 #. type: text
 #: coops/close_to_enemies.typ:39
 #, no-wrap
 msgid "P × Starting (I) Map Tile"
-msgstr "S × Startgebiete (1)"
+msgstr "F × Startgebiete (1)"
 
 #. type: text
 #: coops/close_to_enemies.typ:40
 #, no-wrap
 msgid "4P × Far (II--III) Map Tile of the same terrain as player's Town, one of which must contain a Settlement"
-msgstr "4S × Ferne Gebiete (II--III) mit dem gleichen Terrain wie eure Städte, je eines davon muss eine Siedlung enthalten"
+msgstr "4F × Ferne Gebiete (II--III) mit dem gleichen Terrain wie eure Städte, je eines davon muss eine Siedlung enthalten"
 
 #. type: text
 #: coops/close_to_enemies.typ:42

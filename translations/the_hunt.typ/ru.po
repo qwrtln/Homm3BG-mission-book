@@ -56,8 +56,8 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:19
 #, no-wrap
-msgid "This Scenario is played over 14 Rounds."
-msgstr ""
+msgid "14 Rounds"
+msgstr "14 раундов"
 
 #. type: text
 #: clash/the_hunt.typ:21
@@ -69,7 +69,7 @@ msgstr ""
 #: clash/the_hunt.typ:23
 #, no-wrap
 msgid "*Player Count:* 2 or 3"
-msgstr ""
+msgstr "*Число игроков:* 2 или 3"
 
 #. type: text
 #: clash/the_hunt.typ:25
