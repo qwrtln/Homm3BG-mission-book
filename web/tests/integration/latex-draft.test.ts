@@ -27,6 +27,9 @@ test("an old .tex draft opens and downloads, and does not build", async ({ app }
   await expect(page.locator("#fork-arrow")).toHaveCount(0);
   await page.clock.fastForward(2500);
   await expect(page.locator("#fork-arrow")).toBeVisible();
+  // Signed out there is one button to point at: one stroke, one head.
+  await expect(page.locator("#fork-arrow .arrow-stroke")).toHaveCount(1);
+  await expect(page.locator("#fork-arrow .arrow-head")).toHaveCount(1);
   await notice.getByRole("button", { name: "OK" }).click();
   await expect(page.locator("#fork-arrow")).toHaveCount(0);
   await expect(notice).toBeHidden();

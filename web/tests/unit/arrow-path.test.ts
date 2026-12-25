@@ -21,8 +21,15 @@ test("the trunk stops short of the targets, and a branch runs from its tip to ea
   assert.deepEqual(fork.branches.map(headingAtEnd), [-90, -90]);
 });
 
+test("a lone target gets one curve all the way, with no fork", () => {
+  const fork = forkedArrow({ x: 400, y: 500 }, [{ x: 700, y: 60 }]);
+  assert.ok(fork);
+  assert.equal(curvePath(fork.trunk), "M 400 500 Q 700 500 700 60");
+  assert.deepEqual(fork.branches, []);
+});
+
 test("no arrow without a target, or without room for it", () => {
   assert.equal(forkedArrow({ x: 400, y: 500 }, []), null);
   assert.equal(forkedArrow({ x: 400, y: 500 }, [{ x: 300, y: 60 }]), null);
-  assert.equal(forkedArrow({ x: 400, y: 160 }, [{ x: 700, y: 60 }]), null);
+  assert.equal(forkedArrow({ x: 400, y: 90 }, [{ x: 700, y: 60 }]), null);
 });

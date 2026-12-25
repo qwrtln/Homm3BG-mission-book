@@ -187,6 +187,7 @@
     .arrow-stroke { stroke-dasharray: 1 2; animation: arrow-draw 0.4s ease-out both; }
     .arrow-head { animation: arrow-show 0.1s 0.35s both; }
     .arrow-trunk { animation-duration: 0.8s; }
+    .arrow-trunk + .arrow-head { animation-delay: 0.75s; }
     .arrow-first > * { animation-delay: 1.3s; }
     .arrow-first > .arrow-head { animation-delay: 1.65s; }
     .arrow-second > * { animation-delay: 1.7s; }

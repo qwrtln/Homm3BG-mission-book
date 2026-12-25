@@ -1,4 +1,5 @@
 // The strokes of a forked arrow: one curve towards a group of targets, then one from its tip to each.
+// A lone target gets a single curve.
 
 export interface Point {
   x: number;
@@ -14,30 +15,32 @@ export interface Curve {
 
 export interface Fork {
   trunk: Curve;
+  /** empty when the trunk itself reaches a lone target */
   branches: Curve[];
 }
 
 /** How far below the lowest target the trunk stops. */
 const DROP = 80;
-/** How far left of a lone target the trunk stops, so that its branch still has a bend. */
-const ASIDE = 60;
+/** The least width and height an arrow needs to read as a curve. */
+const ROOM = 40;
 
 /**
  * The curves from `start` to targets above and to the right of it. The trunk
  * leaves sideways and arrives going up. Each branch turns off it at a right
- * angle, sideways, and meets its target going straight up.
+ * angle, sideways, and meets its target going straight up. A lone target has no
+ * branch: the trunk runs all the way to it.
  *
  * @returns null when there is no target, or no room for that shape
  */
 export function forkedArrow(start: Point, targets: readonly Point[]): Fork | null {
   if (targets.length === 0) return null;
   const middle = targets.reduce((sum, target) => sum + target.x, 0) / targets.length;
-  const x = targets.length === 1 ? middle - ASIDE : middle;
-  const tip = { x, y: Math.max(...targets.map((target) => target.y)) + DROP };
-  if (tip.x - start.x < DROP / 2 || start.y - tip.y < DROP / 2) return null;
+  const lone = targets.length === 1;
+  const tip = { x: middle, y: Math.max(...targets.map((target) => target.y)) + (lone ? 0 : DROP) };
+  if (tip.x - start.x < ROOM || start.y - tip.y < ROOM) return null;
   return {
     trunk: { from: start, control: { x: tip.x, y: start.y }, to: tip },
-    branches: targets.map((to) => ({ from: tip, control: { x: to.x, y: tip.y }, to })),
+    branches: lone ? [] : targets.map((to) => ({ from: tip, control: { x: to.x, y: tip.y }, to })),
   };
 }
 

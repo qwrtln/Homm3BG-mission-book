@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useState } from "react";
-import { curvePath, type Fork, forkedArrow, headingAtEnd, type Point } from "../../shared/arrow-path.ts";
+import { type Curve, curvePath, type Fork, forkedArrow, headingAtEnd, type Point } from "../../shared/arrow-path.ts";
 
 /** How long the reader has with the text before the arrow appears. */
 const DELAY_MS = 2500;
@@ -23,6 +23,17 @@ function measure(text: HTMLElement | null, elements: readonly HTMLElement[]): Fo
     .filter((box) => box.width > 0)
     .map((box) => ({ x: box.left + box.width / 2, y: box.bottom + GAP }));
   return forkedArrow(besideText(text), targets);
+}
+
+/** The arrowhead at the end of a curve. */
+function Head({ curve }: { curve: Curve }) {
+  return (
+    <path
+      className="arrow-head"
+      d="M -14 -11 L 2 0 L -14 11"
+      transform={`translate(${curve.to.x} ${curve.to.y}) rotate(${headingAtEnd(curve)})`}
+    />
+  );
 }
 
 /**
@@ -61,14 +72,11 @@ export function ForkArrow({
   return (
     <svg id="fork-arrow" aria-hidden="true" className="fork-arrow">
       <path className="arrow-stroke arrow-trunk" d={curvePath(fork.trunk)} pathLength={1} />
+      {fork.branches.length === 0 && <Head curve={fork.trunk} />}
       {fork.branches.map((branch, index) => (
         <g key={`${branch.to.x} ${branch.to.y}`} className={index === 0 ? "arrow-first" : "arrow-second"}>
           <path className="arrow-stroke" d={curvePath(branch)} pathLength={1} />
-          <path
-            className="arrow-head"
-            d="M -14 -11 L 2 0 L -14 11"
-            transform={`translate(${branch.to.x} ${branch.to.y}) rotate(${headingAtEnd(branch)})`}
-          />
+          <Head curve={branch} />
         </g>
       ))}
     </svg>
