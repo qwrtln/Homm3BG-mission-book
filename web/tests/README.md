@@ -110,7 +110,8 @@ reaching the real API.
 The app downloads no published PDF. `forbidRawDownloads` records any request
 to `raw.githubusercontent.com` as a page error. `turnAutoBuildOff` stores
 `off` under `wasm-scenario-builder:auto-build` unless a value is there, so no
-build starts after an edit unless the test turns it on.
+build starts after an edit unless the test turns it on. `muteDownloadCallout`
+keeps the feedback dialog that follows a download away in the same manner.
 
 ### Opening builds
 

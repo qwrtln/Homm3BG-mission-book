@@ -27,6 +27,7 @@ import {
 } from "../pdf/view.ts";
 import { previewShown, store } from "../store.ts";
 import { basenameNoExt, LATEX_DRAFT_NOTICE } from "./dom.ts";
+import { offerDownloadCallout } from "./download-callout.ts";
 import { requireEditor } from "./editor-api.ts";
 import { type CompileJob, compile, engineReady, ensureEngine, restartEngine } from "./engine.ts";
 import { setBuilding, setBuildPhase, setStatus } from "./status.ts";
@@ -390,6 +391,7 @@ export async function downloadProject(): Promise<void> {
       name,
     );
     setStatus(`Saved ${name}.`, { tone: "ok" });
+    offerDownloadCallout("project");
   } catch (error) {
     console.error("The project download failed:", error);
     setStatus(`The project download failed: ${errorMessage(error)}`, { tone: "bad" });
@@ -404,6 +406,7 @@ export function downloadPdf(): void {
   const path = pdfPath ?? chosenPath;
   if (!lastPdf || !path) return;
   saveBlob(lastPdf, `${basenameNoExt(path)}.pdf`);
+  offerDownloadCallout("pdf");
 }
 
 /** Download > PNG: saves the shown PDF's pages as PNG. */
