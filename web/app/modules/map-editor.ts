@@ -9,7 +9,7 @@ import { parseMapEditorMessage } from "../../shared/map-editor.ts";
 import { MAX_MAP_FILES, normalizeMapCode } from "../../shared/upload-names.ts";
 import { type MapEditorState, store, type UploadPanelId } from "../store.ts";
 import { confirmAction } from "./dom.ts";
-import { addDrawnMap, replaceDrawnMap } from "./upload-panel.ts";
+import { addDrawnMap, MAP_EDITOR_URL, replaceDrawnMap } from "./upload-panel.ts";
 
 const LOAD_TIMEOUT_MS = 20_000;
 
@@ -18,7 +18,7 @@ let attached: HTMLIFrameElement | null = null;
 /** @returns the map editor's address: the configured one, else the hosted one */
 export function mapEditorBase(): string {
   const env = import.meta.env as ImportMetaEnv | undefined;
-  return env?.VITE_MAP_EDITOR_URL || "https://qwrtln.github.io/homm3boardgame/";
+  return env?.VITE_MAP_EDITOR_URL || MAP_EDITOR_URL;
 }
 
 /**

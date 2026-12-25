@@ -6,7 +6,7 @@ import type { FrameLocator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
 import { enterWorkspace } from "./workspace.ts";
 
-const EDITOR = "https://qwrtln.github.io/homm3boardgame/**";
+const EDITOR = "https://zedero.github.io/homm3boardgame/**";
 
 /**
  * Says "ready", shows what it was told to load, "draws" on a button and answers
