@@ -129,6 +129,32 @@ test("search: every word starts a word, better matches first, a section narrows"
   assert.deepEqual(phraseSections(phrases), ["Additional Rules", "Timed Events"]);
 });
 
+test("search: the scenario's own category comes first, campaign wording last, typed or not", () => {
+  const phrase = (text: string, ...paths: string[]) => ({
+    text,
+    item: true,
+    section: "Additional Rules",
+    scenarios: paths.map((path) => ({ title: path, path })),
+  });
+  const phrases = [
+    phrase("- Flag the Obelisk.", "clash/a.typ"),
+    phrase("- Flag one Obelisk.", "campaigns/b.typ"),
+    phrase("- Once, the Obelisk was a flag.", "coops/c.typ"),
+    phrase("- Flag every Obelisk.", "clash/a.typ", "coops/c.typ"),
+  ];
+  const order = (query: string, category: string | null) =>
+    searchPhrases(phrases, query, "", category).map((found) => phrases.indexOf(found));
+  assert.deepEqual(order("", "coops"), [2, 3, 0, 1]);
+  assert.deepEqual(order("", "clash"), [0, 3, 2, 1]);
+  assert.deepEqual(order("", "campaigns"), [1, 0, 2, 3]);
+  // The book has no Alliance scenarios.
+  assert.deepEqual(order("", "alliances"), [0, 2, 3, 1]);
+  assert.deepEqual(order("", null), [0, 2, 3, 1]);
+  assert.equal(order("flag obelisk", "clash").at(-1), 1);
+  // Among a category's own, the better match still wins.
+  assert.deepEqual(order("flag obelisk", "coops").slice(0, 2), [3, 2]);
+});
+
 test("markup draws as bold, italic, glyphs and nested lines", () => {
   assert.deepEqual(phraseRuns("- *Bold:* 2~:gold: -- _it_\\*\n  on\n  - sub"), [
     { text: "Bold:", bold: true, italic: false },

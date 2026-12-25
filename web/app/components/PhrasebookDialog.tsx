@@ -2,6 +2,7 @@ import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
 import { type Language, scenarioLanguage } from "../../shared/languages.ts";
 import { belongsUnder } from "../../shared/phrase-place.ts";
 import { type Phrase, phraseSections, searchPhrases } from "../../shared/phrasebook.ts";
+import { categoryOfPath } from "../../shared/scenario-name.ts";
 import { SCENARIO_TEXT } from "../../shared/scenario-text/index.ts";
 import { eventTarget, ruleTarget } from "../../shared/wizard-fields.ts";
 import { cursorSection, insertPhrase, loadPhrases, placeOf } from "../modules/phrasebook.ts";
@@ -60,6 +61,10 @@ export function PhrasebookDialog() {
   });
   const target = useAppStore((s) => s.phrasebookTarget);
   const field = useAppStore(wizardField);
+  // The wording of the scenario's own game mode comes first in the results.
+  const category = useAppStore((s) =>
+    s.phrasebookTarget === "editor" ? categoryOfPath(s.chosenPath ?? "") : s.wizard.fields.category,
+  );
   const [loaded, setLoaded] = useState<{ language: Language; phrases: Phrase[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
@@ -109,8 +114,8 @@ export function PhrasebookDialog() {
   const phrases = loaded !== null && loaded.language === language ? loaded.phrases : null;
   const sections = useMemo(() => phraseSections(phrases ?? []), [phrases]);
   const results = useMemo(
-    () => (query.trim() || section ? searchPhrases(phrases ?? [], query, section) : []),
-    [phrases, query, section],
+    () => (query.trim() || section ? searchPhrases(phrases ?? [], query, section, category) : []),
+    [phrases, query, section, category],
   );
   const shown = results.slice(0, MAX_ROWS);
   const hidden = results.length - shown.length;

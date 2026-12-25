@@ -203,7 +203,9 @@ test("a Polish wizard opens the Polish section, and leaves a parked scenario alo
   await page.locator("#wizard-rule-chips-phrasebook").click();
   const dialog = page.getByRole("dialog", { name: "Phrasebook" });
   await expect(dialog.locator("#phrasebook-section")).toHaveText("Dodatkowe Zasady");
-  await dialog.getByRole("listbox", { name: "Results" }).getByRole("option").first().click();
+  // Only the list items carry the stub's Polish.
+  const results = dialog.getByRole("listbox", { name: "Results" }).getByRole("option");
+  await results.filter({ hasText: "Polska zasada." }).first().click();
   await expect(page.getByLabel("Rule 1", { exact: true })).toHaveValue(/Polska zasada\./);
   expect(await editorText(page)).toBe(parked);
   expect(errors, "the page reported errors").toEqual([]);

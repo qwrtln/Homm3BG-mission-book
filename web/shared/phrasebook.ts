@@ -2,6 +2,7 @@
 // rules. web/phrasebook-index.ts extracts it from the sources when the app is
 // built; the dialog searches it.
 
+import { categoryOfPath } from "./scenario-name.ts";
 import { headerArgument, markupToText, withoutComments } from "./typst-source.ts";
 
 /** A scenario that words a rule this way. */
@@ -313,12 +314,31 @@ function rank(phrase: Phrase, typed: string[]): number[] | null {
 
 /**
  * The phrases in which every typed word starts a word, best first. With
- * nothing typed, every phrase of the section in book order.
+ * nothing typed, every phrase of the section in book order. In both cases the
+ * phrases that scenarios of `category` use come first. Those that only
+ * campaigns use come last, unless `category` is "campaigns".
  *
  * @param section a section name, or "" for every section
+ * @param category a scenario folder such as "coops", or null for no preference
  */
-export function searchPhrases(phrases: Phrase[], query: string, section = ""): Phrase[] {
-  const inSection = section ? phrases.filter((phrase) => phrase.section === section) : phrases;
+export function searchPhrases(
+  phrases: Phrase[],
+  query: string,
+  section = "",
+  category: string | null = null,
+): Phrase[] {
+  const place = ({ scenarios }: Phrase): number => {
+    const folders = scenarios.map(({ path }) => categoryOfPath(path));
+    if (category !== null && folders.includes(category)) return 0;
+    return folders.every((folder) => folder === "campaigns") ? 2 : 1;
+  };
+  // The sort is stable: the order of the matches holds within each group.
+  return matchingPhrases(phrases, query, section).sort((a, b) => place(a) - place(b));
+}
+
+/** The phrases that match, before their scenarios' category counts. */
+function matchingPhrases(phrases: Phrase[], query: string, section: string): Phrase[] {
+  const inSection = phrases.filter((phrase) => !section || phrase.section === section);
   const typed = words(query.replace(/:/g, " "));
   if (!typed.length) return inSection;
   const ranked: { phrase: Phrase; score: number[] }[] = [];

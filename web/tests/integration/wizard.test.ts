@@ -1336,6 +1336,32 @@ test("the map editor link opens in a new tab from the wizard's hint and the popo
   expect(errors, "the page reported errors checking the map editor link").toEqual([]);
 });
 
+test("the phrasebook lists the chosen game mode's own wording first", async ({ app }) => {
+  const { page, errors } = app;
+  await reachSetup(page);
+  const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+  const first = dialog.getByRole("listbox", { name: "Results" }).getByRole("option").first();
+  await moveTo(page, "conditions");
+  const wording: string[] = [];
+  for (const [mode, category] of [
+    ["Clash", "clash"],
+    ["Coop", "coops"],
+  ]) {
+    while (!(await page.locator("#wizard-category").isVisible())) await page.locator("#wizard-back").click();
+    await page.locator("#wizard-category").getByLabel(mode).check();
+    await moveTo(page, "conditions");
+    expect(await page.evaluate(() => window.__state?.wizard.fields.category)).toBe(category);
+    await page.locator("#wizard-victory-phrasebook").click();
+    await expect(first).toBeVisible();
+    wording.push((await first.textContent()) ?? "");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  }
+  expect(wording[0]).toContain("Arcane Artillery");
+  expect(wording[1]).toContain("Close to Enemies");
+  expect(errors, "the page reported errors listing by game mode").toEqual([]);
+});
+
 test("the phrasebook writes victory and defeat conditions as paragraphs, with their glyphs and markup", async ({
   app,
 }) => {
