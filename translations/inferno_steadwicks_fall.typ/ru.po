@@ -299,7 +299,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:78
 #, no-wrap
-msgid "*2 × Starting (I) Map Tile*"
+msgid "*2 × Starting (I) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -317,7 +317,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:82
 #, no-wrap
-msgid "*6 × Far (II--III) Map Tile*"
+msgid "*6 × Far (II--III) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -359,7 +359,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:90
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
+msgid "*4 × Near (IV--V) Map Tiles*"
 msgstr ""
 
 #. type: text

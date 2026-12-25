@@ -127,14 +127,14 @@ msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: coops/the_ambushed_accord.typ:43
 #, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
-msgstr "_P_ × tuiles de Départ (I)"
+msgid "P × Starting (I) Map Tiles"
+msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:44
 #, no-wrap
-msgid "1 × Center (VI–VII) Map Tile"
-msgstr "1 × tuile Centrale (VI–VII)"
+msgid "1 × Center (VI--VII) Map Tile"
+msgstr "1 × Tuile Centrale (VI--VII)"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:46

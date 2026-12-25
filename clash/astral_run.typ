@@ -32,9 +32,9 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - _P_ × Starting (I) Map Tiles
-  - 2#emph[P] × Far (II--III) Map Tiles
-  - _P_ × Near (IV--V) Map Tiles
+  - P × Starting (I) Map Tiles
+  - 2P × Far (II--III) Map Tiles
+  - P × Near (IV--V) Map Tiles
   - 6 × Near (IV--V) Map Tiles with an Obelisk
   - 1 × Center (VI--VII) Map Tile
 
@@ -55,7 +55,7 @@
   == Timed Events
 
   *4th Round:*
-  - Remove all Black Cubes from the Map, except those on Learning Stones.
+  - Remove all Black Cubes from the map except those on Learning Stones.
 
   *6th Round:*
   - Player(s) whose Main Hero has the least :experience:, Search (2) :artifact:.

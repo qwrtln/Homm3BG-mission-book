@@ -42,9 +42,9 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
-  - 2 × Starting (I) Map Tile
-  - 2 × Far (II--III) Map Tile
-  - 5 × Near (IV--V) Map Tile
+  - 2 × Starting (I) Map Tiles
+  - 2 × Far (II--III) Map Tiles
+  - 5 × Near (IV--V) Map Tiles
   - 2 × Center (VI--VII) Map Tiles, blindly choosing one with the Random Town Field and the other with a Dragon Utopia Field.
 
   == Victory Conditions
@@ -59,8 +59,8 @@
 
   == Timed Events
 
-  *4th and 8th Round:*
-  - Remove all Black Cubes from Water Wheels and Windmills on the map.
+  *4th and 8th Rounds:*
+  - Remove all Black Cubes from every Water Wheel and Windmill on the map.
   - All Heroes gain +1~:movement:
 ]
 

@@ -41,17 +41,17 @@
   Take the following Map Tiles and arrange them as shown in the Scenario map layout.
 
   *For a 2-player Scenario:*
-  - 2 × Starting (I) Map Tile
-  - 2 × Far (II--III) Map Tile
-  - 2 × Near (IV--V) Map Tile
+  - 2 × Starting (I) Map Tiles
+  - 2 × Far (II--III) Map Tiles
+  - 2 × Near (IV--V) Map Tiles
   - 1 × Center (VI--VII) Map Tile
 
   #next-column(spread: true)
 
   *For a 3-player Scenario:*
-  - 3 × Starting (I) Map Tile
-  - 3 × Far (II--III) Map Tile
-  - 3 × Near (IV--V) Map Tile
+  - 3 × Starting (I) Map Tiles
+  - 3 × Far (II--III) Map Tiles
+  - 3 × Near (IV--V) Map Tiles
   - 1 × Center (VI--VII) Map Tile
 
   == Victory Conditions
@@ -65,7 +65,7 @@
   == Timed Events
 
   *4th, 8th and 12th Rounds:*
-  - Remove all Black Cubes from all the Water Wheels, Windmills and Mystical Gardens on the map.
+  - Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map.
 
   == Additional Rules
 

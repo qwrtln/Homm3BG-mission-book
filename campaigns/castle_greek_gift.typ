@@ -53,10 +53,10 @@
   *1 × Starting (I) Map Tile*
   - 1 × Castle (S3)
 
-  *3 × Far (II--III) Map Tile*
+  *3 × Far (II--III) Map Tiles*
   - 3 × Castle (F3, F6, F9)
 
-  *2 × Near (IV--V) Map Tile*
+  *2 × Near (IV--V) Map Tiles*
   - 2 × Castle (N3, N6)
 
   == Heroes placement

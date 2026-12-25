@@ -125,19 +125,19 @@ msgstr ""
 #. type: text
 #: coops/stand_united.typ:37
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: coops/stand_united.typ:38
 #, no-wrap
-msgid "P × Far (II--III) Map Tile"
+msgid "P × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: coops/stand_united.typ:39
 #, no-wrap
-msgid "P × Near (IV--V) Map Tile, all of which must contain an Obelisk"
+msgid "P × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
 msgstr ""
 
 #. type: text

@@ -129,19 +129,19 @@ msgstr ""
 #. type: text
 #: clash/force_of_will.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/force_of_will.typ:44
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
+msgid "2 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/force_of_will.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile"
+msgid "4 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -159,19 +159,19 @@ msgstr ""
 #. type: text
 #: clash/force_of_will.typ:51
 #, no-wrap
-msgid "3 × Starting (I) Map Tile"
+msgid "3 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/force_of_will.typ:52
 #, no-wrap
-msgid "3 × Near (IV--V) Map Tile"
+msgid "3 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/force_of_will.typ:53
 #, no-wrap
-msgid "6 × Far (II--III) Map Tile"
+msgid "6 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text

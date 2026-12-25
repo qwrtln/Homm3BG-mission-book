@@ -111,26 +111,26 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: clash/the_fractured_kingdoms.typ:34
 #, no-wrap
-msgid "5 × Starting (I) Map Tile; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
-msgstr "5 × Startovní (I) Dílek Mapy; *Natočte je* tak, že jejich *blokovaná Pole* odpovídají těm na mapě Scénáře"
+msgid "5 × Starting (I) Map Tiles; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
+msgstr "5 × Startovních (I) Dílků Mapy; *Natočte je* tak, že jejich *blokovaná Pole* odpovídají těm na mapě Scénáře"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:35
 #, no-wrap
-msgid "10 × Near (IV--V) Map Tile"
-msgstr "10 × Blízký (IV--V) Dílek Mapy"
+msgid "10 × Near (IV--V) Map Tiles"
+msgstr "10 × Blízkých (IV--V) Dílků Mapy"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:36
 #, no-wrap
-msgid "10 × Far (II--III) Map Tile"
-msgstr "10 × Vzdálený (II--III) Dílek Mapy"
+msgid "10 × Far (II--III) Map Tiles"
+msgstr "10 × Vzdálených (II--III) Dílků Mapy"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:37
 #, no-wrap
-msgid "5 × Center (VI--VII) Map Tile"
-msgstr "5 × Středový (VI--VII) Dílek Mapy"
+msgid "5 × Center (VI--VII) Map Tiles"
+msgstr "5 × Středových (VI--VII) Dílků Mapy"
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:39
@@ -171,8 +171,8 @@ msgstr "*6., 9. a 12. Kolo:*"
 #. type: text
 #: clash/the_fractured_kingdoms.typ:49
 #, no-wrap
-msgid "Remove all Black Cubes from every Water Wheel and Windmill."
-msgstr "Odeberte Černé Kostičky ze všech Větrných a Vodních Mlýnů."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
+msgstr "Odstraňte všechny Černé Kostičky ze všech Vodních Kol a Větrných Mlýnů na mapě."
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:51

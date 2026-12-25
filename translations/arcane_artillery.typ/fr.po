@@ -109,8 +109,8 @@ msgstr "*Bâtiments de Départ:* Demeure :bronze:"
 #. type: text
 #: clash/arcane_artillery.typ:35
 #, no-wrap
-msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must contain a Settlement"
-msgstr "*Réserve de tuiles:* Chaque Joueur prend au hasard 1 tuile Lointaine (II--III), elle doit contenir une Enclave"
+msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, which must contain a Settlement"
+msgstr "*Réserve de tuiles:* Chaque Joueur prend au hasard 1 tuile Lointaine (II--III), qui doit contenir une Enclave"
 
 #. type: text
 #: clash/arcane_artillery.typ:37
@@ -121,8 +121,8 @@ msgstr "Préparation du Plateau"
 #. type: text
 #: clash/arcane_artillery.typ:39
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
-msgstr "Prenez les Tuiles suivantes et placez-les comme indiqué dans les images de la Préparation du Plateau:"
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schéma du scénario (_J_ représente le nombre de joueurs):"
 
 #. type: text
 #: clash/arcane_artillery.typ:40
@@ -139,20 +139,20 @@ msgstr "*Scénario pour 2 Joueurs:*"
 #. type: text
 #: clash/arcane_artillery.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × tuiles de Départ (I)"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Tuiles de Départ (I)"
 
 #. type: text
 #: clash/arcane_artillery.typ:44
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
-msgstr "4 × tuiles Proches (IV--V) avec un Obélisque (à défaut, Huttes de Sorcière comme Obélisques)"
+msgid "4 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgstr "4 × Tuiles Proches (IV--V) avec un Obélisque (à défaut, Huttes de Sorcière comme Obélisques)"
 
 #. type: text
 #: clash/arcane_artillery.typ:45 clash/arcane_artillery.typ:50
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
-msgstr "1 × tuile Centrale (VI--VII) avec les Terres Désolées"
+msgstr "1 × Tuile Centrale (VI--VII) avec les Terres Désolées"
 
 #. type: text
 #: clash/arcane_artillery.typ:47
@@ -163,14 +163,14 @@ msgstr "*Scénario pour 3 à 6 Joueurs:*"
 #. type: text
 #: clash/arcane_artillery.typ:48
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "J × tuiles de Départ (I)"
+msgid "P × Starting (I) Map Tiles"
+msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
 #: clash/arcane_artillery.typ:49
 #, no-wrap
-msgid "6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
-msgstr "6 × tuiles Proches (IV--V) avec un Obélisque (à défaut, Huttes de Sorcière comme Obélisques)"
+msgid "6 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgstr "6 × Tuiles Proches (IV--V) avec un Obélisque (à défaut, Huttes de Sorcière comme Obélisques)"
 
 #. type: text
 #: clash/arcane_artillery.typ:52
@@ -235,8 +235,8 @@ msgstr "*Manche 6 :*"
 #. type: text
 #: clash/arcane_artillery.typ:70
 #, no-wrap
-msgid "Remove all Black Cubes from every Tile."
-msgstr "Retirez tous les cubes noirs de chaque tuile."
+msgid "Remove all Black Cubes from the map."
+msgstr "Retirez tous les Cubes Noirs du plateau."
 
 #. type: text
 #: clash/arcane_artillery.typ:72

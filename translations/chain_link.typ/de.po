@@ -185,7 +185,7 @@ msgstr ""
 #. type: text
 #: clash/chain_link.typ:52
 #, no-wrap
-msgid "*2nd, 6th, and 10th Round:*"
+msgid "*2nd, 6th and 10th Rounds:*"
 msgstr ""
 
 #. type: text

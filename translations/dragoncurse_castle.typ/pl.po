@@ -117,26 +117,26 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: clash/dragoncurse_castle.typ:45
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Początkowy (I) Kafelek Mapy"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Początkowe (I) Kafelki Mapy"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:46
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
-msgstr "2 × Daleki (II--III) Kafelek Mapy"
+msgid "2 × Far (II--III) Map Tiles"
+msgstr "2 × Dalekie (II--III) Kafelki Mapy"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:47
 #, no-wrap
-msgid "5 × Near (IV--V) Map Tile"
-msgstr "5 × Bliski (IV--V) Kafelek Mapy"
+msgid "5 × Near (IV--V) Map Tiles"
+msgstr "5 × Bliskich (IV--V) Kafelków Mapy"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:48
 #, no-wrap
 msgid "2 × Center (VI--VII) Map Tiles, blindly choosing one with the Random Town Field and the other with a Dragon Utopia Field."
-msgstr "2 × Centralny (VI--VII) Kafelek Mapy, wybierając losowo jeden z Losowym Miastem, a drugi ze Smoczą Utopią."
+msgstr "2 × Centralne (VI--VII) Kafelki Mapy, wybierając losowo jeden z Losowym Miastem, a drugi ze Smoczą Utopią."
 
 #. type: text
 #: clash/dragoncurse_castle.typ:50
@@ -171,14 +171,14 @@ msgstr "Wydarzenia Czasowe"
 #. type: text
 #: clash/dragoncurse_castle.typ:62
 #, no-wrap
-msgid "*4th and 8th Round:*"
-msgstr "*4. i 8. Runda:*"
+msgid "*4th and 8th Rounds:*"
+msgstr "*Rundy 4. i 8.:*"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:63
 #, no-wrap
-msgid "Remove all Black Cubes from Water Wheels and Windmills on the map."
-msgstr "Usuń wszystkie Czarne Kostki z Młynów Wodnych i Wiatraków na mapie."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
+msgstr "Usuń wszystkie Czarne Kostki z każdego Młyna Wodnego i Wiatraka na mapie."
 
 #. type: text
 #: clash/dragoncurse_castle.typ:64

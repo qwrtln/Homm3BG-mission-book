@@ -130,20 +130,20 @@ msgstr "*Dla Scenariusza dwuosobowego:*"
 #. type: text
 #: clash/force_of_will.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Początkowy (I) Kafelek Mapy"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Początkowe (I) Kafelki Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:44
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
-msgstr "2 × Bliski (IV--V) Kafelek Mapy"
+msgid "2 × Near (IV--V) Map Tiles"
+msgstr "2 × Bliskie (IV--V) Kafelki Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile"
-msgstr "4 × Daleki (II--III) Kafelek Mapy"
+msgid "4 × Far (II--III) Map Tiles"
+msgstr "4 × Dalekie (II--III) Kafelki Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:46 clash/force_of_will.typ:54
@@ -160,26 +160,26 @@ msgstr "*Dla Scenariusza trzyosobowego:*"
 #. type: text
 #: clash/force_of_will.typ:51
 #, no-wrap
-msgid "3 × Starting (I) Map Tile"
-msgstr "3 × Początkowy (I) Kafelek Mapy"
+msgid "3 × Starting (I) Map Tiles"
+msgstr "3 × Początkowe (I) Kafelki Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:52
 #, no-wrap
-msgid "3 × Near (IV--V) Map Tile"
-msgstr "3 × Bliski (IV--V) Kafelek Mapy"
+msgid "3 × Near (IV--V) Map Tiles"
+msgstr "3 × Bliskie (IV--V) Kafelki Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:53
 #, no-wrap
-msgid "6 × Far (II--III) Map Tile"
-msgstr "6 × Daleki (II--III) Kafelek Mapy"
+msgid "6 × Far (II--III) Map Tiles"
+msgstr "6 × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:56
 #, no-wrap
 msgid "Victory Conditions"
-msgstr "Warunki zwycięstwa"
+msgstr "Warunki Zwycięstwa"
 
 #. type: text
 #: clash/force_of_will.typ:58
@@ -215,7 +215,7 @@ msgstr "*Rundy 4. i 8.:*"
 #: clash/force_of_will.typ:67
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
-msgstr "Usuń Czarne Kostki z każdego Młyna Wodnego i Wiatraka na mapie."
+msgstr "Usuń wszystkie Czarne Kostki z każdego Młyna Wodnego i Wiatraka na mapie."
 
 #. type: text
 #: clash/force_of_will.typ:69

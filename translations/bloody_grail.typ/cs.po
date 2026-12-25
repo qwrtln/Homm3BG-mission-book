@@ -135,20 +135,20 @@ msgstr "*Scénář pro 2 hráče:*"
 #. type: text
 #: clash/bloody_grail.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Startovní (I) Dílek Mapy"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Startovní (I) Dílky Mapy"
 
 #. type: text
 #: clash/bloody_grail.typ:44
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile, all of which must contain an Obelisk"
-msgstr "4 × Blízký (IV--V) Dílek Mapy, všechny musí obsahovat Obelisk"
+msgid "4 × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
+msgstr "4 × Blízké (IV--V) Dílky Mapy, všechny musí obsahovat Obelisk"
 
 #. type: text
 #: clash/bloody_grail.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile, 2 of which must contain a Settlement"
-msgstr "4 × Vzdálený (II--III) Dílek Mapy, z nichž 2 musí obsahovat Osadu"
+msgid "4 × Far (II--III) Map Tiles, 2 of which must contain a Settlement"
+msgstr "4 × Vzdálené (II--III) Dílky Mapy, z nichž 2 musí obsahovat Osadu"
 
 #. type: text
 #: clash/bloody_grail.typ:46 clash/bloody_grail.typ:52
@@ -165,20 +165,20 @@ msgstr "*Scénář pro 4 hráče:*"
 #. type: text
 #: clash/bloody_grail.typ:49
 #, no-wrap
-msgid "4 × Starting (I) Map Tile"
-msgstr "4 × Startovní (I) Dílek Mapy"
+msgid "4 × Starting (I) Map Tiles"
+msgstr "4 × Startovní (I) Dílky Mapy"
 
 #. type: text
 #: clash/bloody_grail.typ:50
 #, no-wrap
-msgid "6 × Near (IV--V) Map Tile, 4 of which must contain an Obelisk"
-msgstr "6 × Blízký (IV--V) Dílek Mapy, z nichž 4 musí obsahovat Obelisk"
+msgid "6 × Near (IV--V) Map Tiles, 4 of which must contain an Obelisk"
+msgstr "6 × Blízkých (IV--V) Dílků Mapy, z nichž 4 musí obsahovat Obelisk"
 
 #. type: text
 #: clash/bloody_grail.typ:51
 #, no-wrap
-msgid "8 × Far (II--III) Map Tile, 4 of which must contain a Settlement"
-msgstr "8 × Vzdálený (II--III) Dílek Mapy, z nichž 4 musí obsahovat Osadu"
+msgid "8 × Far (II--III) Map Tiles, 4 of which must contain a Settlement"
+msgstr "8 × Vzdálených (II--III) Dílků Mapy, z nichž 4 musí obsahovat Osadu"
 
 #. type: text
 #: clash/bloody_grail.typ:54

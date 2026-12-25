@@ -134,19 +134,19 @@ msgstr "*Scénario pour 2 Joueurs:*"
 #. type: text
 #: clash/the_hunt.typ:42
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr "2 × Tuiles de Départ (I)"
 
 #. type: text
 #: clash/the_hunt.typ:43
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
+msgid "2 × Far (II--III) Map Tiles"
 msgstr "2 × Tuiles Lointaines (II--III)"
 
 #. type: text
 #: clash/the_hunt.typ:44
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
+msgid "2 × Near (IV--V) Map Tiles"
 msgstr "2 × Tuiles Proches (IV--V)"
 
 #. type: text
@@ -164,19 +164,19 @@ msgstr "*Scénario pour 3 Joueurs:*"
 #. type: text
 #: clash/the_hunt.typ:50
 #, no-wrap
-msgid "3 × Starting (I) Map Tile"
+msgid "3 × Starting (I) Map Tiles"
 msgstr "3 × Tuiles de Départ (I)"
 
 #. type: text
 #: clash/the_hunt.typ:51
 #, no-wrap
-msgid "3 × Far (II--III) Map Tile"
+msgid "3 × Far (II--III) Map Tiles"
 msgstr "3 × Tuiles Lointaines (II--III)"
 
 #. type: text
 #: clash/the_hunt.typ:52
 #, no-wrap
-msgid "3 × Near (IV--V) Map Tile"
+msgid "3 × Near (IV--V) Map Tiles"
 msgstr "3 × Tuiles Proches (IV--V)"
 
 #. type: text
@@ -218,7 +218,7 @@ msgstr "*Manches 4, 8 et 12 :*"
 #. type: text
 #: clash/the_hunt.typ:66
 #, no-wrap
-msgid "Remove all Black Cubes from all the Water Wheels, Windmills and Mystical Gardens on the map."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr "Retirez tous les Cubes Noirs des Moulins à Eau, Moulins à Vent et Jardins Mystiques sur le plateau."
 
 #. type: text

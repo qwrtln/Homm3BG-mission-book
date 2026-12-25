@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -115,19 +115,19 @@ msgstr ""
 #. type: text
 #: clash/dragoncurse_castle.typ:45
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/dragoncurse_castle.typ:46
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
+msgid "2 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/dragoncurse_castle.typ:47
 #, no-wrap
-msgid "5 × Near (IV--V) Map Tile"
+msgid "5 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -169,13 +169,13 @@ msgstr ""
 #. type: text
 #: clash/dragoncurse_castle.typ:62
 #, no-wrap
-msgid "*4th and 8th Round:*"
+msgid "*4th and 8th Rounds:*"
 msgstr ""
 
 #. type: text
 #: clash/dragoncurse_castle.typ:63
 #, no-wrap
-msgid "Remove all Black Cubes from Water Wheels and Windmills on the map."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr ""
 
 #. type: text

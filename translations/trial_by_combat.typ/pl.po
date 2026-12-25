@@ -115,38 +115,38 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: clash/trial_by_combat.typ:35
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "G × Początkowy (I) Kafelek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
 #: clash/trial_by_combat.typ:36
 #, no-wrap
 msgid "2P × Far (II--III) Map Tiles"
-msgstr "2G × Daleki (II--III) Kafelek Mapy"
+msgstr "2G × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
 #: clash/trial_by_combat.typ:37
 #, no-wrap
 msgid "P × Near (IV--V) Map Tiles with Obelisk adjacent to Center Map Tile"
-msgstr "G × Bliski (IV--V) Kafelek Mapy z Obeliskiem przy Centralnym Kafelku"
+msgstr "G × Bliskich (IV--V) Kafelków Mapy z Obeliskiem przy Centralnym Kafelku"
 
 #. type: text
 #: clash/trial_by_combat.typ:38
 #, no-wrap
 msgid "P × Near (IV--V) Map Tiles without Obelisk"
-msgstr "G × Bliski (IV--V) Kafelek Mapy bez Obelisku"
+msgstr "G × Bliskich (IV--V) Kafelków Mapy bez Obelisku"
 
 #. type: text
 #: clash/trial_by_combat.typ:39
 #, no-wrap
-msgid "1 × Center Map Tile. The center Field is \"The Hill\""
+msgid "1 × Center (VI--VII) Map Tile. The center Field is \"The Hill\""
 msgstr "1 × Centralny (VI--VII) Kafelek Mapy; centralne pole to „Wzgórze”"
 
 #. type: text
 #: clash/trial_by_combat.typ:41
 #, no-wrap
-msgid "Victory Condition"
-msgstr "Warunek Zwycięstwa"
+msgid "Victory Conditions"
+msgstr "Warunki Zwycięstwa"
 
 #. type: text
 #: clash/trial_by_combat.typ:43
@@ -193,8 +193,8 @@ msgstr "*4. Runda:*"
 #. type: text
 #: clash/trial_by_combat.typ:54
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, Camp Fire and Pandora's Box."
-msgstr "Usuń wszystkie Czarne Kostki z każdego Wiatraka, Młyna Wodnego, Mistycznego Ogrodu, Ogniska i Puszki Pandory."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, Mystical Garden, Camp Fire, and Pandora's Box on the map."
+msgstr "Usuń wszystkie Czarne Kostki z każdego Młyna Wodnego, Wiatraka, Mistycznego Ogrodu, Ogniska i Puszki Pandory na mapie."
 
 #. type: text
 #: clash/trial_by_combat.typ:56

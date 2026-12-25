@@ -114,27 +114,27 @@ msgstr "Vorbereitung der Karte"
 #: clash/astral_run.typ:34
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_F_ steht für die Fraktionsanzahl):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt (_F_ steht für die Fraktionsanzahl):"
 
 #. type: text
 #: clash/astral_run.typ:35
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
-msgid "_P_ × Starting (I) Map Tiles"
+msgid "P × Starting (I) Map Tiles"
 msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: clash/astral_run.typ:36
 #, fuzzy, no-wrap
 #| msgid "2P × Far (II--III) Map Tile"
-msgid "2#emph[P] × Far (II--III) Map Tiles"
+msgid "2P × Far (II--III) Map Tiles"
 msgstr "2F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: clash/astral_run.typ:37
 #, fuzzy, no-wrap
 #| msgid "2P × Near (IV--V) Map Tile"
-msgid "_P_ × Near (IV--V) Map Tiles"
+msgid "P × Near (IV--V) Map Tiles"
 msgstr "2F × Nahe Gebiete (IV--V)"
 
 #. type: text
@@ -226,7 +226,7 @@ msgstr ""
 #. type: text
 #: clash/astral_run.typ:58
 #, no-wrap
-msgid "Remove all Black Cubes from the Map, except those on Learning Stones."
+msgid "Remove all Black Cubes from the map except those on Learning Stones."
 msgstr ""
 
 #. type: text

@@ -121,21 +121,21 @@ msgstr ""
 #: clash/astral_run.typ:35
 #, fuzzy, no-wrap
 #| msgid "2 × Starting (I) Map Tile"
-msgid "_P_ × Starting (I) Map Tiles"
+msgid "P × Starting (I) Map Tiles"
 msgstr "2 × Стартовый (I) фрагмент карты"
 
 #. type: text
 #: clash/astral_run.typ:36
 #, fuzzy, no-wrap
 #| msgid "4 × Far (II--III) Map Tile"
-msgid "2#emph[P] × Far (II--III) Map Tiles"
+msgid "2P × Far (II--III) Map Tiles"
 msgstr "4 × Дальний (II--III) фрагмент карты"
 
 #. type: text
 #: clash/astral_run.typ:37
 #, fuzzy, no-wrap
 #| msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
-msgid "_P_ × Near (IV--V) Map Tiles"
+msgid "P × Near (IV--V) Map Tiles"
 msgstr "4 × Ближний (IV--V) фрагмент карты с полем Обелиска"
 
 #. type: text
@@ -226,7 +226,7 @@ msgstr ""
 #. type: text
 #: clash/astral_run.typ:58
 #, no-wrap
-msgid "Remove all Black Cubes from the Map, except those on Learning Stones."
+msgid "Remove all Black Cubes from the map except those on Learning Stones."
 msgstr ""
 
 #. type: text

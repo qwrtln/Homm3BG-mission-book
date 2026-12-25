@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -115,25 +115,25 @@ msgstr ""
 #. type: text
 #: coops/wandering_dragons.typ:42
 #, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
+msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: coops/wandering_dragons.typ:43
 #, no-wrap
-msgid "_P_ × Far (II–III) Map Tiles"
+msgid "P × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: coops/wandering_dragons.typ:44
 #, no-wrap
-msgid "2#emph[P] × Near (IV–V) Map Tiles"
+msgid "2P × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
 #: coops/wandering_dragons.typ:45
 #, no-wrap
-msgid "1 × Center (VI–VII) Map Tile with Dragon Utopia"
+msgid "1 × Center (VI--VII) Map Tile with Dragon Utopia"
 msgstr ""
 
 #. type: text
@@ -163,7 +163,7 @@ msgstr ""
 #. type: text
 #: coops/wandering_dragons.typ:54
 #, no-wrap
-msgid "Remove all Black Cubes from all Water Wheels and Windmills on the map."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr ""
 
 #. type: text

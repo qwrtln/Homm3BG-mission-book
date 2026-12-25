@@ -92,7 +92,7 @@
   - With fewer than 6 players, the unused Starting Towns are defended exactly as a Random Town.
   - Flagging an unused Starting Town increases two separate incomes by 1 space.
   - When a Hero moves to a Starting Town, that Hero gains +1~:movement:.
-  - _”Closest starting player” is the player whose starting Tile is closest to your starting Tile._
+  - _"Closest starting player" is the player whose starting Tile is closest to your starting Tile._
 
   #v(1fr)
   #v(17pt)

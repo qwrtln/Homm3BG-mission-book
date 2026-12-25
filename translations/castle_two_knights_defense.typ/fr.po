@@ -170,7 +170,7 @@ msgstr "1 × Nécropole (S1)"
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:55
 #, no-wrap
-msgid "*2 × Far (II--III) Map Tile*"
+msgid "*2 × Far (II--III) Map Tiles*"
 msgstr "*2 × Tuiles Lointaines (II--III)*"
 
 #. type: text
@@ -182,7 +182,7 @@ msgstr "2 × Tuiles au hasard Nécropole ou Donjon (F1, F2, F4, F5, F7, F8)"
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:58
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
+msgid "*4 × Near (IV--V) Map Tiles*"
 msgstr "*4 × Tuiles Proches (IV--V)*"
 
 #. type: text

@@ -117,25 +117,25 @@ msgstr "Ułóż poniższe Kafelki Mapy zgodnie z układem pokazanym na mapie Sce
 #: clash/chain_link.typ:35
 #, no-wrap
 msgid "2 × Starting (I) Map Tiles"
-msgstr "2 × Początkowy (I) Kafelek Mapy"
+msgstr "2 × Początkowe (I) Kafelki Mapy"
 
 #. type: text
 #: clash/chain_link.typ:36
 #, no-wrap
 msgid "4 × Far (II--III) Map Tiles, 2 of which must contain a Settlement"
-msgstr "4 × Daleki (II--III) Kafelek Mapy, 2~z nich muszą mieć Osadę"
+msgstr "4 × Dalekie (II--III) Kafelki Mapy, 2~z nich muszą mieć Osadę"
 
 #. type: text
 #: clash/chain_link.typ:37
 #, no-wrap
 msgid "4 × Near (IV--V) Map Tiles: 2 with an Obelisk, 2 with a Settlement"
-msgstr "4 × Bliski (IV--V) Kafelek Mapy: 2~z Obeliskiem, 2~z Osadą"
+msgstr "4 × Bliskie (IV--V) Kafelki Mapy: 2~z Obeliskiem, 2~z Osadą"
 
 #. type: text
 #: clash/chain_link.typ:38
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile with a Grail"
-msgstr "1 × Centralny (VI--VII) Kafelek z~Graalem"
+msgstr "1 × Centralny (VI--VII) Kafelek Mapy z~Graalem"
 
 #. type: text
 #: clash/chain_link.typ:40
@@ -176,7 +176,7 @@ msgstr "Wydarzenia Czasowe"
 #. type: text
 #: clash/chain_link.typ:52
 #, no-wrap
-msgid "*2nd, 6th, and 10th Round:*"
+msgid "*2nd, 6th and 10th Rounds:*"
 msgstr "*Rundy 2., 6. i 10.:*"
 
 #. type: text

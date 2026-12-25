@@ -177,8 +177,8 @@ msgstr "1 × Hrad (S3)"
 #. type: text
 #: campaigns/castle_greek_gift.typ:56
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
-msgstr "*3 × Vzdálený (II--II) Dílek Mapy*"
+msgid "*3 × Far (II--III) Map Tiles*"
+msgstr "*3 × Vzdálené (II--III) Dílky Mapy*"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:57
@@ -189,8 +189,8 @@ msgstr "3 × Hrad (F3, F6, F9)"
 #. type: text
 #: campaigns/castle_greek_gift.typ:59
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
-msgstr "*2 × Blízký (IV--V) Dílek Mapy*"
+msgid "*2 × Near (IV--V) Map Tiles*"
+msgstr "*2 × Blízké (IV--V) Dílky Mapy*"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:60

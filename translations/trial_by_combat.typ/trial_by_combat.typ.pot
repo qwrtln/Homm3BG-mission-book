@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -115,7 +115,7 @@ msgstr ""
 #. type: text
 #: clash/trial_by_combat.typ:35
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -139,13 +139,13 @@ msgstr ""
 #. type: text
 #: clash/trial_by_combat.typ:39
 #, no-wrap
-msgid "1 × Center Map Tile. The center Field is \"The Hill\""
+msgid "1 × Center (VI--VII) Map Tile. The center Field is \"The Hill\""
 msgstr ""
 
 #. type: text
 #: clash/trial_by_combat.typ:41
 #, no-wrap
-msgid "Victory Condition"
+msgid "Victory Conditions"
 msgstr ""
 
 #. type: text
@@ -193,7 +193,7 @@ msgstr ""
 #. type: text
 #: clash/trial_by_combat.typ:54
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, Camp Fire and Pandora's Box."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, Mystical Garden, Camp Fire, and Pandora's Box on the map."
 msgstr ""
 
 #. type: text

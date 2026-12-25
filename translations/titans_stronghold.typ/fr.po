@@ -135,25 +135,25 @@ msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: coops/titans_stronghold.typ:47
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
 #: coops/titans_stronghold.typ:48
 #, no-wrap
-msgid "2P × Far (II--III) Map Tile"
+msgid "2P × Far (II--III) Map Tiles"
 msgstr "2J × Tuiles Lointaines (II--III)"
 
 #. type: text
 #: coops/titans_stronghold.typ:49
 #, no-wrap
-msgid "2P × Near (IV--V) Map Tile"
+msgid "2P × Near (IV--V) Map Tiles"
 msgstr "2J × Tuiles Proches (IV--V)"
 
 #. type: text
 #: coops/titans_stronghold.typ:50
 #, no-wrap
-msgid "(P + 1) × Center (VI--VII) Map Tile"
+msgid "(P + 1) × Center (VI--VII) Map Tiles"
 msgstr "(J + 1) × Tuiles Centrales (VI--VII)"
 
 #. type: text
@@ -196,12 +196,12 @@ msgstr "Événements programmés"
 #: coops/titans_stronghold.typ:68
 #, no-wrap
 msgid "*4th, 8th and 12th Rounds:*"
-msgstr "*4e, 8e et 12e tours :*"
+msgstr "*Manches 4, 8 et 12 :*"
 
 #. type: text
 #: coops/titans_stronghold.typ:69
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr "Retirez tous les Cubes Noirs des Moulins à Eau, Moulins à Vent et Jardins Mystiques sur le plateau."
 
 #. type: text

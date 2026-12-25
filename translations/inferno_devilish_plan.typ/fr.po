@@ -266,7 +266,7 @@ msgstr "Prenez les Tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:79
 #, no-wrap
-msgid "*2 × Starting (I) Map Tile*"
+msgid "*2 × Starting (I) Map Tiles*"
 msgstr "*2 × Tuiles de Départ (I)*"
 
 #. type: text
@@ -284,7 +284,7 @@ msgstr "1 × Rempart (S4)"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:83
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
+msgid "*3 × Far (II--III) Map Tiles*"
 msgstr "*3 × Tuiles Lointaines (II--III)*"
 
 #. type: text
@@ -302,7 +302,7 @@ msgstr "1 × Rempart (parmi: F10--F12)"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:87
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
+msgid "*2 × Near (IV--V) Map Tiles*"
 msgstr "*2 × Tuiles Proches (IV--V)*"
 
 #. type: text
@@ -374,7 +374,7 @@ msgstr "Vous perdez un Combat."
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:108
 #, no-wrap
-msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of the Round 13."
+msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of Round 13."
 msgstr "Le Héros Ennemi et/ou l'Armée des Dragons d'Or ne sont pas vaincus à la fin de la Manche 13."
 
 #. type: text

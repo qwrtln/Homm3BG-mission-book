@@ -128,13 +128,13 @@ msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: coops/emerald_island.typ:41
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
 #: coops/emerald_island.typ:42
 #, no-wrap
-msgid "4P × Far (II--III) Map Tile"
+msgid "4P × Far (II--III) Map Tiles"
 msgstr "4J × Tuiles Lointaines (II--III)"
 
 #. type: text

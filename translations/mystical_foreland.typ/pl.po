@@ -117,25 +117,25 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #: clash/mystical_foreland.typ:38
 #, no-wrap
 msgid "4 × Starting (I) Map Tiles"
-msgstr "4 × Początkowy (I) Kafelek Mapy"
+msgstr "4 × Początkowe (I) Kafelki Mapy"
 
 #. type: text
 #: clash/mystical_foreland.typ:39
 #, no-wrap
 msgid "8 × Far (II--III) Map Tiles"
-msgstr "8 × Daleki (II--III) Kafelek Mapy"
+msgstr "8 × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
 #: clash/mystical_foreland.typ:40
 #, no-wrap
 msgid "14 × Near (IV--V) Map Tiles (6 Land, 6 Sea, 2 Subterranean). These Tiles should not contain any Obelisks."
-msgstr "14 × Bliski (IV--V) Kafelek Mapy (6~Lądu, 6~Morza, 2~Podziemi). Kafelki te nie powinny zawierać Obelisków."
+msgstr "14 × Bliskich (IV--V) Kafelków Mapy (6~Lądu, 6~Morza, 2~Podziemi). Kafelki te nie powinny zawierać Obelisków."
 
 #. type: text
 #: clash/mystical_foreland.typ:41
 #, no-wrap
 msgid "3 × Center (VI--VII) Map Tiles (1 Grail, 1 Sea, 1 Subterranean)"
-msgstr "3 × Centralny (VI--VII) Kafelek Mapy (1~Graala, 1~Morza, 1~Podziemi)"
+msgstr "3 × Centralne (VI--VII) Kafelki Mapy (1~Graala, 1~Morza, 1~Podziemi)"
 
 #. type: text
 #: clash/mystical_foreland.typ:43

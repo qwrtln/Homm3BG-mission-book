@@ -177,7 +177,7 @@ msgstr "1 × Nekropolia (S1)"
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:58
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
+msgid "*3 × Far (II--III) Map Tiles*"
 msgstr "*3 × Dalekie (II--III) Kafelki Mapy*"
 
 #. type: text
@@ -189,8 +189,8 @@ msgstr "3 × losowe Kafelki Nekropolii lub Lochów (F1, F2, F4, F5, F7, F8)"
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:61
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
-msgstr "*4 × Bliski (IV--V) Kafelek Mapy*"
+msgid "*4 × Near (IV--V) Map Tiles*"
+msgstr "*4 × Bliskie (IV--V) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:62

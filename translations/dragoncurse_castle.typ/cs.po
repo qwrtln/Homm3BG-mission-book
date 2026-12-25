@@ -117,26 +117,26 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: clash/dragoncurse_castle.typ:45
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Startovní (I) Dílek Mapy"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Startovní (I) Dílky Mapy"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:46
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
-msgstr "2 × Vzdálený (II--III) Dílek Mapy"
+msgid "2 × Far (II--III) Map Tiles"
+msgstr "2 × Vzdálené (II--III) Dílky Mapy"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:47
 #, no-wrap
-msgid "5 × Near (IV--V) Map Tile"
-msgstr "5 × Blízký (IV--V) Dílek Mapy"
+msgid "5 × Near (IV--V) Map Tiles"
+msgstr "5 × Blízkých (IV--V) Dílků Mapy"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:48
 #, no-wrap
 msgid "2 × Center (VI--VII) Map Tiles, blindly choosing one with the Random Town Field and the other with a Dragon Utopia Field."
-msgstr "2 × Středový (VI--VII) Dílky Mapy, náhodně vyberte jeden s Polem Náhodného Města a druhý s Polem Dračí Utopie."
+msgstr "2 × Středové (VI--VII) Dílky Mapy, náhodně vyberte jeden s Polem Náhodného Města a druhý s Polem Dračí Utopie."
 
 #. type: text
 #: clash/dragoncurse_castle.typ:50
@@ -171,14 +171,14 @@ msgstr "Časované Události"
 #. type: text
 #: clash/dragoncurse_castle.typ:62
 #, no-wrap
-msgid "*4th and 8th Round:*"
+msgid "*4th and 8th Rounds:*"
 msgstr "*4. a 8. Kolo:*"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:63
 #, no-wrap
-msgid "Remove all Black Cubes from Water Wheels and Windmills on the map."
-msgstr "Odstraňte všechny Černé Kostičky z Vodních Kol a Větrných Mlýnů na mapě."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
+msgstr "Odstraňte všechny Černé Kostičky ze všech Vodních Kol a Větrných Mlýnů na mapě."
 
 #. type: text
 #: clash/dragoncurse_castle.typ:64

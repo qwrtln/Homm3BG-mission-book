@@ -32,13 +32,13 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - P × Starting (I) Map Tile
+  - P × Starting (I) Map Tiles
   - 2P × Far (II--III) Map Tiles
   - P × Near (IV--V) Map Tiles with Obelisk adjacent to Center Map Tile
   - P × Near (IV--V) Map Tiles without Obelisk
-  - 1 × Center Map Tile. The center Field is "The Hill"
+  - 1 × Center (VI--VII) Map Tile. The center Field is "The Hill"
 
-  == Victory Condition
+  == Victory Conditions
 
   When any player first flags "The Hill", each player, including the one who flagged it, gets two more full turns. After all players have completed their turns, the game ends, and the player who controls "The Hill" at that time wins. However, if "The Hill" has not been flagged by the start of Round 9, the first player to flag it during or after Round 9 immediately wins the game.
 
@@ -51,7 +51,7 @@
   - Players may gain 10~:gold:, 4~:building_materials: or 2~:valuables:.
 
   *4th Round:*
-  - Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, Camp Fire and Pandora's Box.
+  - Remove all Black Cubes from every Water Wheel, Windmill, Mystical Garden, Camp Fire, and Pandora's Box on the map.
 
   *7th Round:*
   - Repeat the Timed Event of Round 4.
@@ -76,11 +76,12 @@
     title-gap: 19.6pt,
     narrow: true,
     tier-size: 10pt,
-    height: per-language(16.31cm, fr: 16.82cm),
+    height: per-language(16.31cm, fr: 16.82cm, pl: 15.3cm),
     columns: (15%, 1fr),
     heights: per-language(
       (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),
       fr: (1.4cm, 1.4cm, 1.8cm, 1.8cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),
+      pl: (1.3cm, 1.3cm, 1.3cm, 1.3cm, 0.8cm, 1.3cm, 1.7cm, 1.3cm, 1.3cm),
     ),
     [\-1/\-1], [Dense Fog – All :unit_ranged-yellow: Units gain disadvantage.],
     [\-1/0], [Raining Ash – All :unit_flying-yellow: Units gain \-2~:initiative-yellow:.],

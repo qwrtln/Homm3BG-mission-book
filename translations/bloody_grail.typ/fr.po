@@ -134,19 +134,19 @@ msgstr "*Scénario pour 2 Joueurs:*"
 #. type: text
 #: clash/bloody_grail.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr "2 × Tuiles de Départ (I)"
 
 #. type: text
 #: clash/bloody_grail.typ:44
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile, all of which must contain an Obelisk"
+msgid "4 × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
 msgstr "4 × Tuiles Proches (IV--V), toutes avec un Obélisque"
 
 #. type: text
 #: clash/bloody_grail.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile, 2 of which must contain a Settlement"
+msgid "4 × Far (II--III) Map Tiles, 2 of which must contain a Settlement"
 msgstr "4 × Tuiles Lointaines (II--III), dont 2 avec une Enclave"
 
 #. type: text
@@ -164,19 +164,19 @@ msgstr "*Scénario pour 4 joueurs:*"
 #. type: text
 #: clash/bloody_grail.typ:49
 #, no-wrap
-msgid "4 × Starting (I) Map Tile"
+msgid "4 × Starting (I) Map Tiles"
 msgstr "4 × Tuiles de Départ (I)"
 
 #. type: text
 #: clash/bloody_grail.typ:50
 #, no-wrap
-msgid "6 × Near (IV--V) Map Tile, 4 of which must contain an Obelisk"
+msgid "6 × Near (IV--V) Map Tiles, 4 of which must contain an Obelisk"
 msgstr "6 × Tuiles Proches (IV--V), dont 4 avec un Obélisque"
 
 #. type: text
 #: clash/bloody_grail.typ:51
 #, no-wrap
-msgid "8 × Far (II--III) Map Tile, 4 of which must contain a Settlement"
+msgid "8 × Far (II--III) Map Tiles, 4 of which must contain a Settlement"
 msgstr "8 × Tuiles Lointaines (II--III), dont 4 avec une Enclave"
 
 #. type: text
@@ -225,13 +225,13 @@ msgstr "Événements programmés"
 #: clash/bloody_grail.typ:70
 #, no-wrap
 msgid "*6th, 9th and 12th Rounds:*"
-msgstr "*Manches 6, 9, 12 :*"
+msgstr "*Manches 6, 9 et 12 :*"
 
 #. type: text
 #: clash/bloody_grail.typ:71
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
-msgstr "Retirez tous les cubes noirs des Moulins à Eau, Moulins à Vent et Jardins Mystiques sur le plateau."
+msgstr "Retirez tous les Cubes Noirs des Moulins à Eau et Moulins à Vent sur le plateau."
 
 #. type: text
 #: clash/bloody_grail.typ:72

@@ -176,7 +176,7 @@ msgstr ""
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:58
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
+msgid "*3 × Far (II--III) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -188,7 +188,7 @@ msgstr ""
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:61
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
+msgid "*4 × Near (IV--V) Map Tiles*"
 msgstr ""
 
 #. type: text

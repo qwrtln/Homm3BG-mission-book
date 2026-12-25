@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -133,19 +133,19 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:44
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_hunt.typ:45
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
+msgid "2 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_hunt.typ:46
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
+msgid "2 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -163,19 +163,19 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:52
 #, no-wrap
-msgid "3 × Starting (I) Map Tile"
+msgid "3 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_hunt.typ:53
 #, no-wrap
-msgid "3 × Far (II--III) Map Tile"
+msgid "3 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_hunt.typ:54
 #, no-wrap
-msgid "3 × Near (IV--V) Map Tile"
+msgid "3 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -217,7 +217,7 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:68
 #, no-wrap
-msgid "Remove all Black Cubes from all the Water Wheels, Windmills and Mystical Gardens on the map."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr ""
 
 #. type: text

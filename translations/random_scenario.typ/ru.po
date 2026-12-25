@@ -106,7 +106,7 @@ msgstr ""
 #: sections/random_scenario.typ:38 sections/random_scenario.typ:42
 #: sections/random_scenario.typ:47
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
+msgid "2 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -130,7 +130,7 @@ msgstr ""
 #. type: text
 #: sections/random_scenario.typ:48
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
+msgid "2 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text

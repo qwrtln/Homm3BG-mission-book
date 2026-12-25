@@ -189,7 +189,7 @@ msgstr "*5. a 9. Kolo (pouze pro Scénář 2 hráčů):*"
 #: clash/chain_link.typ:52
 #, fuzzy, no-wrap
 #| msgid "The second player gains 1~:movement:."
-msgid "*2nd, 6th, and 10th Round:*"
+msgid "*2nd, 6th and 10th Rounds:*"
 msgstr "Druhý hráč získává 1~:movement:."
 
 #. type: text

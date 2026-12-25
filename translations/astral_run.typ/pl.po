@@ -116,26 +116,26 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: clash/astral_run.typ:35
 #, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
-msgstr "_G_ × Początkowy (I) Kafelek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
 #: clash/astral_run.typ:36
 #, no-wrap
-msgid "2#emph[P] × Far (II--III) Map Tiles"
-msgstr "2#emph[G] × Daleki (II--III) Kafelek Mapy"
+msgid "2P × Far (II--III) Map Tiles"
+msgstr "2G × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
 #: clash/astral_run.typ:37
 #, no-wrap
-msgid "_P_ × Near (IV--V) Map Tiles"
-msgstr "_G_ × Bliski (IV--V) Kafelek Mapy"
+msgid "P × Near (IV--V) Map Tiles"
+msgstr "G × Bliskich (IV--V) Kafelków Mapy"
 
 #. type: text
 #: clash/astral_run.typ:38
 #, no-wrap
 msgid "6 × Near (IV--V) Map Tiles with an Obelisk"
-msgstr "6 × Bliski (IV--V) Kafelek Mapy z Obeliskiem"
+msgstr "6 × Bliskich (IV--V) Kafelków Mapy z Obeliskiem"
 
 #. type: text
 #: clash/astral_run.typ:39
@@ -218,8 +218,8 @@ msgstr "*4. Runda:*"
 #. type: text
 #: clash/astral_run.typ:58
 #, no-wrap
-msgid "Remove all Black Cubes from the Map, except those on Learning Stones."
-msgstr "Usuń wszystkie Czarne Kostki z Mapy, z wyjątkiem tych na Kamieniach Wiedzy."
+msgid "Remove all Black Cubes from the map except those on Learning Stones."
+msgstr "Usuń z~mapy wszystkie Czarne Kostki z~wyjątkiem tych na Kamieniach Wiedzy."
 
 #. type: text
 #: clash/astral_run.typ:60

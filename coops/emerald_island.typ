@@ -38,8 +38,8 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - P × Starting (I) Map Tile
-  - 4P × Far (II--III) Map Tile
+  - P × Starting (I) Map Tiles
+  - 4P × Far (II--III) Map Tiles
 
   == Victory Conditions
 

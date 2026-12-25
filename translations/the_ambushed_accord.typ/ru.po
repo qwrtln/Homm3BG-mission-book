@@ -135,13 +135,13 @@ msgstr ""
 #. type: text
 #: coops/the_ambushed_accord.typ:43
 #, fuzzy, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
+msgid "P × Starting (I) Map Tiles"
 msgstr "2 × Стартовый (I) фрагмент карты"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:44
 #, fuzzy, no-wrap
-msgid "1 × Center (VI–VII) Map Tile"
+msgid "1 × Center (VI--VII) Map Tile"
 msgstr "4 × Дальний (II--III) фрагмент карты 4 × Ближний (IV--V) фрагмент карты с полем Обелиска"
 
 #. type: text

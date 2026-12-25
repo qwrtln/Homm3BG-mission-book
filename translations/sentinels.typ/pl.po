@@ -192,20 +192,20 @@ msgstr "Ułóż poniższe Kafelki Mapy zgodnie z układem pokazanym na mapie Sce
 #: clash/arcane_artillery.typ:43 clash/dragoncurse_castle.typ:45
 #: clash/the_hunt.typ:42
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Początkowy (I) Kafelek Mapy"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Początkowe (I) Kafelki Mapy"
 
 #. type: text
 #: coops/sentinels.typ:46 clash/force_of_will.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile"
-msgstr "4 × Daleki (II--III) Kafelek Mapy"
+msgid "4 × Far (II--III) Map Tiles"
+msgstr "4 × Dalekie (II--III) Kafelki Mapy"
 
 #. type: text
 #: coops/sentinels.typ:47
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
-msgstr "4 × Bliski (IV--V) Kafelek Mapy z Obeliskiem"
+msgid "4 × Near (IV--V) Map Tiles with the Obelisk Field"
+msgstr "4 × Bliskie (IV--V) Kafelki Mapy z Obeliskiem"
 
 #. type: text
 #: coops/sentinels.typ:49 coops/titans_stronghold.typ:56
@@ -289,8 +289,8 @@ msgstr "*Runda 6.:*"
 #. type: text
 #: coops/sentinels.typ:62 coops/titans_stronghold.typ:69
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
-msgstr "Usuń Czarne Kostki z każdego Wiatraka, Młyna Wodnego i Mistycznego Ogródu."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
+msgstr "Usuń wszystkie Czarne Kostki z każdego Młyna Wodnego, Wiatraka i Mistycznego Ogrodu na mapie."
 
 #. type: text
 #: coops/sentinels.typ:63 coops/sentinels.typ:66 coops/sentinels.typ:72

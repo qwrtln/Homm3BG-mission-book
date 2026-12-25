@@ -35,9 +35,9 @@
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
   - 4 × Starting (I) Map Tiles
-  - 8 × Far (II–III) Map Tiles
-  - 8 × Near (IV–V) Map Tiles
-  - 2 × Center (VI–VII) Map Tiles with Dragon Utopia
+  - 8 × Far (II--III) Map Tiles
+  - 8 × Near (IV--V) Map Tiles
+  - 2 × Center (VI--VII) Map Tiles with Dragon Utopia
 
   == Victory Conditions
 
@@ -64,10 +64,10 @@
   - All Heroes gain +1~:movement:
 
   *6th Round:*
-  - Remove all Far (II–III) Map Tiles.
+  - Remove all Far (II--III) Map Tiles.
 
   *9th Round:*
-  - Remove all Near (IV–V) Map Tiles.
+  - Remove all Near (IV--V) Map Tiles.
 
   #next-column(spread: true)
 

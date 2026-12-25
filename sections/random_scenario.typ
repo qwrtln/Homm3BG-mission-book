@@ -35,17 +35,17 @@
 
   *Small (S) Map:* 8 Rounds, and give every player:
   - 1 × Starting (I) Map Tile
-  - 2 × Far (II--III) Map Tile
+  - 2 × Far (II--III) Map Tiles
 
   *Medium (M) Map:* 12 Rounds, and give every player:
   - 1 × Starting (I) Map Tile
-  - 2 × Far (II--III) Map Tile
+  - 2 × Far (II--III) Map Tiles
   - 1 × Near (IV--V) Map Tile
 
   *Large (XL) Map:* 16 Rounds, and give every player:
   - 1 × Starting (I) Map Tile
-  - 2 × Far (II--III) Map Tile
-  - 2 × Near (IV--V) Map Tile
+  - 2 × Far (II--III) Map Tiles
+  - 2 × Near (IV--V) Map Tiles
 
   #game-table(
     title: [Central Map Tile(s)],

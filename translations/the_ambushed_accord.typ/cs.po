@@ -137,14 +137,14 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #: coops/the_ambushed_accord.typ:43
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
-msgid "_P_ × Starting (I) Map Tiles"
+msgid "P × Starting (I) Map Tiles"
 msgstr "H × Startovní (I) Dílek Mapy"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:44
 #, fuzzy, no-wrap
 #| msgid "4P × Far (II--III) Map Tile"
-msgid "1 × Center (VI–VII) Map Tile"
+msgid "1 × Center (VI--VII) Map Tile"
 msgstr "4H × Vzdálený (II--III) Dílek Mapy"
 
 #. type: text

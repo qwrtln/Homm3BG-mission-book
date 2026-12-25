@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -133,19 +133,19 @@ msgstr ""
 #. type: text
 #: clash/bloody_grail.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/bloody_grail.typ:44
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile, all of which must contain an Obelisk"
+msgid "4 × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
 msgstr ""
 
 #. type: text
 #: clash/bloody_grail.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile, 2 of which must contain a Settlement"
+msgid "4 × Far (II--III) Map Tiles, 2 of which must contain a Settlement"
 msgstr ""
 
 #. type: text
@@ -163,19 +163,19 @@ msgstr ""
 #. type: text
 #: clash/bloody_grail.typ:49
 #, no-wrap
-msgid "4 × Starting (I) Map Tile"
+msgid "4 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/bloody_grail.typ:50
 #, no-wrap
-msgid "6 × Near (IV--V) Map Tile, 4 of which must contain an Obelisk"
+msgid "6 × Near (IV--V) Map Tiles, 4 of which must contain an Obelisk"
 msgstr ""
 
 #. type: text
 #: clash/bloody_grail.typ:51
 #, no-wrap
-msgid "8 × Far (II--III) Map Tile, 4 of which must contain a Settlement"
+msgid "8 × Far (II--III) Map Tiles, 4 of which must contain a Settlement"
 msgstr ""
 
 #. type: text

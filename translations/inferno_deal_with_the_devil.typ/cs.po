@@ -160,8 +160,8 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:56
 #, no-wrap
-msgid "*3 × Starting (I) Map Tile*"
-msgstr "*3 × Startovní (I) Dílek Mapy*"
+msgid "*3 × Starting (I) Map Tiles*"
+msgstr "*3 × Startovní (I) Dílky Mapy*"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:57
@@ -184,8 +184,8 @@ msgstr "1 × Bašta (S4)"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:61
 #, no-wrap
-msgid "*7 × Far (II--III) Map Tile*"
-msgstr "*7 × Vzdálený (II--III) Dílek Mapy*"
+msgid "*7 × Far (II--III) Map Tiles*"
+msgstr "*7 × Vzdálených (II--III) Dílků Mapy*"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:62

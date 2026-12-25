@@ -115,26 +115,26 @@ msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: coops/wandering_dragons.typ:40
 #, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
-msgstr "_J_ × tuiles de Départ (I)"
+msgid "P × Starting (I) Map Tiles"
+msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
 #: coops/wandering_dragons.typ:41
 #, no-wrap
-msgid "_P_ × Far (II–III) Map Tiles"
-msgstr "_J_ × tuiles Lointaines (II–III)"
+msgid "P × Far (II--III) Map Tiles"
+msgstr "J × Tuiles Lointaines (II--III)"
 
 #. type: text
 #: coops/wandering_dragons.typ:42
 #, no-wrap
-msgid "2#emph[P] × Near (IV–V) Map Tiles"
-msgstr "2#emph[J] × tuiles Proches (IV–V)"
+msgid "2P × Near (IV--V) Map Tiles"
+msgstr "2J × Tuiles Proches (IV--V)"
 
 #. type: text
 #: coops/wandering_dragons.typ:43
 #, no-wrap
-msgid "1 × Center (VI–VII) Map Tile with Dragon Utopia"
-msgstr "1 × tuile Centrale (VI–VII) avec Terres Désolées"
+msgid "1 × Center (VI--VII) Map Tile with Dragon Utopia"
+msgstr "1 × Tuile Centrale (VI--VII) avec Terres Désolées"
 
 #. type: text
 #: coops/wandering_dragons.typ:45
@@ -163,8 +163,8 @@ msgstr "*Manche 4 :*"
 #. type: text
 #: coops/wandering_dragons.typ:52
 #, no-wrap
-msgid "Remove all Black Cubes from all Water Wheels and Windmills on the map."
-msgstr "Retirez tous les cubes noirs de tous les Moulins à eau et Moulins à Vent du plateau."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
+msgstr "Retirez tous les Cubes Noirs des Moulins à Eau et Moulins à Vent sur le plateau."
 
 #. type: text
 #: coops/wandering_dragons.typ:53

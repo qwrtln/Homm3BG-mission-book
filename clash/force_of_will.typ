@@ -40,17 +40,17 @@
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
 
   *For a 2-player Scenario:*
-  - 2 × Starting (I) Map Tile
-  - 2 × Near (IV--V) Map Tile
-  - 4 × Far (II--III) Map Tile
+  - 2 × Starting (I) Map Tiles
+  - 2 × Near (IV--V) Map Tiles
+  - 4 × Far (II--III) Map Tiles
   - 1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field
 
   #per-language(next-column(spread: true), fr: none)
 
   *For a 3-player Scenario:*
-  - 3 × Starting (I) Map Tile
-  - 3 × Near (IV--V) Map Tile
-  - 6 × Far (II--III) Map Tile
+  - 3 × Starting (I) Map Tiles
+  - 3 × Near (IV--V) Map Tiles
+  - 6 × Far (II--III) Map Tiles
   - 1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field
 
   == Victory Conditions

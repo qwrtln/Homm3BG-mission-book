@@ -268,8 +268,8 @@ msgstr "Ułóż poniższe Kafelki Mapy zgodnie z układem pokazanym na mapie Sce
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:79
 #, no-wrap
-msgid "*2 × Starting (I) Map Tile*"
-msgstr "*2 × Początkowy (I) Kafelek Mapy*"
+msgid "*2 × Starting (I) Map Tiles*"
+msgstr "*2 × Początkowe (I) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:80
@@ -286,8 +286,8 @@ msgstr "1 × Bastion (S4)"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:83
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
-msgstr "*3 × Daleki (II--III) Kafelek Mapy*"
+msgid "*3 × Far (II--III) Map Tiles*"
+msgstr "*3 × Dalekie (II--III) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:84
@@ -304,8 +304,8 @@ msgstr "1 × Bastion (wybierz z: F10--F12)"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:87
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
-msgstr "*2 × Bliski (IV--V) Kafelek Mapy*"
+msgid "*2 × Near (IV--V) Map Tiles*"
+msgstr "*2 × Bliskie (IV--V) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:88
@@ -376,7 +376,7 @@ msgstr "Przegrywasz jedno starcie w Walce."
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:108
 #, no-wrap
-msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of the Round 13."
+msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of Round 13."
 msgstr "Nie pokonasz Wrogiego Bohatera i Armii Złotych Smoków do końca Rundy 13."
 
 #. type: text

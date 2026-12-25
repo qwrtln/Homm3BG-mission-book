@@ -128,14 +128,14 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: coops/the_ambushed_accord.typ:43
 #, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
-msgstr "_G_ × Początkowy (I) Kafelek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:44
 #, no-wrap
-msgid "1 × Center (VI–VII) Map Tile"
-msgstr "1 × Centralny (VI–VII) Kafelek Mapy"
+msgid "1 × Center (VI--VII) Map Tile"
+msgstr "1 × Centralny (VI--VII) Kafelek Mapy"
 
 #. type: text
 #: coops/the_ambushed_accord.typ:46

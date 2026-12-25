@@ -160,7 +160,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:56
 #, no-wrap
-msgid "*3 × Starting (I) Map Tile*"
+msgid "*3 × Starting (I) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -184,7 +184,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:61
 #, no-wrap
-msgid "*7 × Far (II--III) Map Tile*"
+msgid "*7 × Far (II--III) Map Tiles*"
 msgstr ""
 
 #. type: text

@@ -267,7 +267,7 @@ msgstr "Возьмите следующие фрагменты карты и р�
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:79
 #, no-wrap
-msgid "*2 × Starting (I) Map Tile*"
+msgid "*2 × Starting (I) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -285,7 +285,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:83
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
+msgid "*3 × Far (II--III) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -303,7 +303,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:87
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
+msgid "*2 × Near (IV--V) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -375,7 +375,7 @@ msgstr ""
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:108
 #, no-wrap
-msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of the Round 13."
+msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of Round 13."
 msgstr ""
 
 #. type: text

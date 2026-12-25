@@ -32,21 +32,23 @@
 
   *Town Buildings:* :bronze: Dwelling
 
-  *Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must contain a Settlement
+  *Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, which must contain a Settlement
 
   == Map Setup
 
-  Take the following Map Tiles and arrange them as shown in the Scenario map layout:
+  Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
   - If playing Alliance mode, alternate starting Tile placement such that allies do not start adjacent to each other.
 
+  #next-column()
+
   *For a 2-player Scenario:*
-  - 2 × Starting (I) Map Tile
-  - 4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks
+  - 2 × Starting (I) Map Tiles
+  - 4 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks
   - 1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field
 
   *For a 3-6 player Scenario:*
-  - P × Starting (I) Map Tile
-  - 6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks
+  - P × Starting (I) Map Tiles
+  - 6 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks
   - 1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field
 
   == Victory Conditions
@@ -57,7 +59,7 @@
 
   At the end of the 12th Round, if the Dragon Utopia is not flagged by any player, all players lose the Scenario.
 
-  #align(center, picture("art/prayer.png", width: per-language(55%, de: 45%, fr: 45%), opacity: 20%))
+  #align(center, picture("art/prayer.png", width: 45%, opacity: 20%))
 
   == Timed Events
 
@@ -67,7 +69,7 @@
   - All the remaining players gain +1~:movement:, and :morale_positive: Token (for Necropolis, +1 to hand size :hand: this turn).
 
   *6th Round:*
-  - Remove all Black Cubes from every Tile.
+  - Remove all Black Cubes from the map.
 
   == Additional Rules
 

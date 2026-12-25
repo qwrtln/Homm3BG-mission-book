@@ -30,7 +30,7 @@
   - P × Starting (I) Map Tiles
   - 7 × Near (IV--V) Map Tiles (4 with Obelisks)
 
-  == Victory Condition
+  == Victory Conditions
 
   The game ends when one or more Victory Conditions are met: Player who
   - starts their turn controlling three or more Obelisks or
@@ -41,7 +41,7 @@
   == Timed Events
 
   *3rd, 6th and 8th Rounds:*
-  - Remove all Black Cubes from the Map.
+  - Remove all Black Cubes from the map.
 
   == Additional Rules
 
