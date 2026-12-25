@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-07-02 10:48+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,10 +17,10 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#. type: text
+#. type: command
 #: sections/random_scenario.typ:4
 #, no-wrap
-msgid "Random Scenario"
+msgid "#chapter(title: [Random Scenario], image: \"images/random.png\", capitals: true) <random-scenario>"
 msgstr ""
 
 #. type: text
@@ -83,6 +83,12 @@ msgstr ""
 msgid "*Capture the Grail* -- Start a map with the Grail in the middle. Standard Grail rules apply: spend 2~:movement: to dig it up, and bring it to your Town."
 msgstr ""
 
+#. type: command
+#: sections/random_scenario.typ:32
+#, no-wrap
+msgid "#next-column() // before: == Map Size"
+msgstr "#next-column()"
+
 #. type: text
 #: sections/random_scenario.typ:34
 #, no-wrap
@@ -133,48 +139,30 @@ msgstr ""
 msgid "2 × Near (IV--V) Map Tiles"
 msgstr ""
 
-#. type: text
-#: sections/random_scenario.typ:51
+#. type: command
+#: sections/random_scenario.typ:50
 #, no-wrap
-msgid "Central Map Tile(s)"
+msgid ""
+"#game-table(\n"
+"  title: [Central Map Tile(s)],\n"
+"  narrow: true,\n"
+"  height: 9.68cm,\n"
+"  width: 99%,\n"
+"  columns: (1.7em, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Free-for-All], [King of the Hill], [Capture the Grail]),\n"
+"  header-height: 1.4cm,\n"
+"  heights: (1.8cm, 2.2cm, 1.8cm),\n"
+"  [S], tile(\"near-tile.png\"), tile(\"center-tile.png\") + [with a Dragon Utopia #box[(C1 or C3)]], tile(\"center-tile.png\") + [with a \\ Grail \\ #box[(C2 or C4)]],\n"
+"  [M], tile(\"medium.png\", width: 56pt), above, above,\n"
+"  [XL], tile(\"center-tile.png\"), above, above,\n"
+")"
 msgstr ""
 
-#. In English: 9.68cm - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:53
+#. type: command
+#: sections/random_scenario.typ:65
 #, no-wrap
-msgid "Layout: height of the center table"
-msgstr "="
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "Free-for-All"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "King of the Hill"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "Capture the Grail"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:59
-#, no-wrap
-msgid "with a Dragon Utopia #box[(C1 or C3)]"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:59
-#, no-wrap
-msgid "with a \\ Grail \\ #box[(C2 or C4)]"
-msgstr ""
+msgid "#pagebreak() // before: == Map Setup"
+msgstr "#pagebreak()"
 
 #. type: text
 #: sections/random_scenario.typ:67
@@ -194,22 +182,15 @@ msgstr ""
 msgid "The following *example* shows building the map for a *3-player XL Free-for-All*, with player 1 playing as #text(rampart-green)[*Rampart*], player 2 as #text(inferno-red)[*Inferno*], and player 3 as #text(castle-blue)[*Castle*]. First, put the Center (VI--VII) Map Tile in the middle, and then proceed to distribute Near (IV--V) Map Tiles in the following order:"
 msgstr ""
 
-#. type: text
-#: sections/random_scenario.typ:78
+#. type: command
+#: sections/random_scenario.typ:77
 #, no-wrap
-msgid "Player 3: Castle"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:79
-#, no-wrap
-msgid "Player 2: Inferno"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:80
-#, no-wrap
-msgid "Player 1: Rampart"
+msgid ""
+"#steps-by-player(\n"
+"  castle: [Player 3: Castle],\n"
+"  inferno: [Player 2: Inferno],\n"
+"  rampart: [Player 1: Rampart],\n"
+")"
 msgstr ""
 
 #. type: text
@@ -217,6 +198,18 @@ msgstr ""
 #, no-wrap
 msgid "Then, keeping the same order, place Far (II--III) Map Tiles, and finally Starting (I) Map Tiles:"
 msgstr ""
+
+#. type: command
+#: sections/random_scenario.typ:85
+#, no-wrap
+msgid "#last-steps"
+msgstr "#last-steps"
+
+#. type: command
+#: sections/random_scenario.typ:87
+#, no-wrap
+msgid "#pagebreak() // before: == Player Setup"
+msgstr "#pagebreak()"
 
 #. type: text
 #: sections/random_scenario.typ:89
@@ -230,127 +223,58 @@ msgstr ""
 msgid "Choose your *starting conditions* and *Town strength*."
 msgstr ""
 
-#. type: text
-#: sections/random_scenario.typ:98
+#. type: command
+#: sections/random_scenario.typ:93
 #, no-wrap
-msgid "Starting Conditions"
+msgid "#v(4pt)"
+msgstr "#v(4pt)"
+
+#. type: command
+#: sections/random_scenario.typ:95
+#, no-wrap
+msgid ""
+"#table-frame(\n"
+"  height: 13.76cm,\n"
+"  table-rows(\n"
+"    title: [Starting Conditions],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Stingy], [Fair], [Generous]),\n"
+"    heights: (1.8cm, 1.4cm),\n"
+"    align-cells: left,\n"
+"    [Army],\n"
+"      [2 × \"Few\" cheapest :bronze: Units],\n"
+"      [\"Pack\" of cheap :bronze: Units \\ \"Few\" chosen :bronze: Units],\n"
+"      [\"Pack\" of chosen :bronze: Units \\ \"Few\" cheap :silver: Units],\n"
+"    [Starting Resources],\n"
+"      [10~:gold:, 3~:building_materials:, 1~:valuables:],\n"
+"      [16~:gold:, 5~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 8~:building_materials:, 2~:valuables:],\n"
+"  ),\n"
+"  table-rows(\n"
+"    title: [Town Strength],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Settlement], [City], [Capitol]),\n"
+"    heights: (1.4cm, 2.0cm),\n"
+"    align-cells: left,\n"
+"    [Starting Income],\n"
+"      [10~:gold:, 0~:building_materials:, 0~:valuables:],\n"
+"      [15~:gold:, 0~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 2~:building_materials:, 1~:valuables:],\n"
+"    [Town Buildings],\n"
+"      [:bronze: Dwelling],\n"
+"      [:bronze: Dwelling \\ City Hall],\n"
+"      [:bronze: Dwelling \\ City Hall \\ Citadel],\n"
+"  ),\n"
+")"
 msgstr ""
 
-#. In English: 12% - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:100
+#. type: command
+#: sections/random_scenario.typ:131
 #, no-wrap
-msgid "Layout: width of the first column of the starting table"
-msgstr "="
-
-#. type: text
-#: sections/random_scenario.typ:101
-#, no-wrap
-msgid "Stingy"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:101
-#, no-wrap
-msgid "Fair"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:101
-#, no-wrap
-msgid "Generous"
-msgstr ""
-
-#. In English: (1.8cm, 1.4cm) - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:102
-#, no-wrap
-msgid "Layout: row heights of the starting table"
-msgstr "="
-
-#. type: text
-#: sections/random_scenario.typ:104
-#, no-wrap
-msgid "Army"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:105
-#, no-wrap
-msgid "2 × \"Few\" cheapest :bronze: Units"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:106
-#, no-wrap
-msgid "\"Pack\" of cheap :bronze: Units \\ \"Few\" chosen :bronze: Units"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:107
-#, no-wrap
-msgid "\"Pack\" of chosen :bronze: Units \\ \"Few\" cheap :silver: Units"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:108
-#, no-wrap
-msgid "Starting Resources"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:114
-#, no-wrap
-msgid "Town Strength"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "Settlement"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "City"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "Capitol"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:120
-#, no-wrap
-msgid "Starting Income"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:124
-#, no-wrap
-msgid "Town Buildings"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:125
-#, no-wrap
-msgid ":bronze: Dwelling"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:126
-#, no-wrap
-msgid ":bronze: Dwelling \\ City Hall"
-msgstr ""
-
-#. type: text
-#: sections/random_scenario.typ:127
-#, no-wrap
-msgid ":bronze: Dwelling \\ City Hall \\ Citadel"
-msgstr ""
+msgid "#v(11pt)"
+msgstr "#v(11pt)"
 
 #. type: text
 #: sections/random_scenario.typ:134
@@ -405,6 +329,12 @@ msgstr ""
 #, no-wrap
 msgid "Repeat event of Round 6."
 msgstr ""
+
+#. type: command
+#: sections/random_scenario.typ:148
+#, no-wrap
+msgid "#next-column(spread: true) // before: == Additional Rules"
+msgstr "#next-column(spread: true)"
 
 #. type: text
 #: sections/random_scenario.typ:150

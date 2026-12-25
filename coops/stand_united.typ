@@ -5,8 +5,6 @@
   image: "images/skills/interference.png",
 ) <stand-united>
 
-#show: closer.with(per-language(100%, "text spacing"))
-
 #columns(2, fill-page: false)[
   *Author:* NeuroN
 
@@ -39,8 +37,6 @@
   - P × Far (II--III) Map Tiles
   - P × Near (IV--V) Map Tiles, all of which must contain an Obelisk
   - 1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia
-
-  #per-language(none, "break before 'AI Enemy Setup'")
 
   == AI Enemy Setup
 
@@ -82,17 +78,15 @@
 
   #next-column(spread: true)
 
-  #v(per-language(0pt, "space above the 2-player map"))
-
   #map("stand_united_2p.png", width: 70%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)
 ]
 
-#backdrop("art/cove_part.png", x: 15.8cm, y: per-language(18.17cm, "y of the picture cove_part"), width: 10.5cm, opacity: 15%)
+#backdrop("art/cove_part.png", x: 15.8cm, y: 18.17cm, width: 10.5cm, opacity: 15%)
 
-#map("stand_united_3p.png", width: 8.87cm, at: (15cm, per-language(16.61cm, "y of the picture stand_united_3p")))[
+#map("stand_united_3p.png", width: 8.87cm, at: (15cm, 16.61cm))[
   #caption-at(50%, 109.31%)[3-PLAYER SCENARIO]
 ]
 
-#map("stand_united_4p.png", width: 9.56cm, at: (6.5cm, per-language(23.11cm, "y of the picture stand_united_4p")))[
+#map("stand_united_4p.png", width: 9.56cm, at: (6.5cm, 23.11cm))[
   #caption-at(50%, 109.31%)[4-PLAYER SCENARIO]
 ]

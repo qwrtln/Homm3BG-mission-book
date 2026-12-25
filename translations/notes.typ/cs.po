@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:09+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-05-04 14:04+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,8 +18,14 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.12-dev\n"
 
-#. type: text
+#. type: command
 #: sections/notes.typ:3
 #, no-wrap
-msgid "Notes"
-msgstr "Poznámky"
+msgid "#chapter(title: [Notes], image: \"images/skills/intelligence.png\") <notes>"
+msgstr "#chapter(title: [Poznámky], image: \"images/skills/intelligence.png\") <notes>"
+
+#. type: command
+#: sections/notes.typ:5
+#, no-wrap
+msgid "#notes-shade"
+msgstr "#notes-shade"

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:09+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-06-23 13:01+0000\n"
 "Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,51 +18,75 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.13-dev\n"
 
-#. type: text
+#. type: command
 #: sections/credits.typ:3
 #, no-wrap
-msgid "Credits"
-msgstr "Mitwirkende"
+msgid "#chapter(title: [Credits], image: \"images/experience.png\") <credits>"
+msgstr "#chapter(title: [Mitwirkende], image: \"images/experience.png\") <credits>"
+
+#. type: command
+#: sections/credits.typ:5
+#, no-wrap
+msgid "#v(12pt)"
+msgstr "#v(12pt)"
 
 #. type: text
-#: sections/credits.typ:6
+#: sections/credits.typ:8
 #, no-wrap
 msgid "This project shamelessly borrows best practices from the #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], including GitHub engineering, and translation framework. You should check it out if you haven't seen it yet."
 msgstr "Dieses Projekt übernimmt schamlos bewährte Methoden aus dem #link(\"https://github.com/Heegu-sama/Homm3BG\")[*Rule Book Rewrite Project*], einschließlich GitHub-Engineering und Übersetzungsframework. Schaut es euch an, falls ihr es noch nicht gesehen habt."
 
 #. type: text
-#: sections/credits.typ:9
+#: sections/credits.typ:11
 #, no-wrap
 msgid "*Scenario templating, tooling and automation*: Andrzej Wiącek, Tomáš Zeman"
 msgstr "*Szenario-Vorlagen, Tools und Automatisierung*: Andrzej Wiącek, Tomáš Zeman"
 
 #. type: text
-#: sections/credits.typ:11
+#: sections/credits.typ:13
 #, no-wrap
 msgid "*Contributing scenarios:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
 msgstr "*Szenarien beigesteuert:* Andrzej Wiącek, Tomáš Zeman, Xavier Borelly, Justus Törmälehto, Saveliy Ivanov, Tyson Heckert, Adam Obuchowicz, Vojtěch Růžička, Christian Jakobsen, Hubert Baranowski."
 
-#. type: text
-#: sections/credits.typ:13
+#. type: command
+#: sections/credits.typ:15
 #, no-wrap
-msgid "Translators placeholder"
+msgid "#translators[Translators placeholder]"
 msgstr ""
 
 #. type: text
-#: sections/credits.typ:15
+#: sections/credits.typ:17
 #, fuzzy, no-wrap
 #| msgid "*Special thanks*: Patrick Kersten for #link(\"https://zedero.github.io/HoMM3BoardgameScenarioEditor/\")[Scenario Map Editor]. Everyone from Archon Studio, for producing the game and answering our incessant queries about rules and other topics. Jon Van Caneghem and everyone involved with the development of the original video game. Everyone who has supported the project with suggestions, corrections, image resources, and words of encouragement either on Discord or BoardGameGeek."
 msgid "*Special thanks*: Patrick Kersten for #link(\"https://zedero.github.io/homm3boardgame/\")[Scenario Map Editor]. Everyone from Archon Studio, for producing the game and answering our incessant queries about rules and other topics. Jon Van Caneghem and everyone involved with the development of the original video game. Everyone who has supported the project with suggestions, corrections, image resources, and words of encouragement either on Discord or BoardGameGeek."
 msgstr "*Besonderen Dank an*: Patrick Kersten für den #link(\"https://zedero.github.io/HoMM3BoardgameScenarioEditor/\")[Scenario Map Editor]. Alle vom Archon Studio, für die Produktion des Spiels und die Beantwortung unserer unablässigen Anfragen zu den Regeln und anderen Themen. Jon Van Caneghem und alle, die an der Entwicklung des originalen Videospiels beteiligt waren. Alle, die das Projekt mit Vorschlägen, Korrekturen, Bildressourcen und Worte der Ermutigung auf Discord oder BoardGameGeek unterstützt haben."
 
 #. type: text
-#: sections/credits.typ:20
+#: sections/credits.typ:22
 #, no-wrap
 msgid "*Cover art*: Iana Vengerova"
 msgstr ""
 
 #. type: text
-#: sections/credits.typ:22
+#: sections/credits.typ:24
 #, no-wrap
 msgid "*Artwork borrowed from the official release was made by*: Tomasz Badalski, Yoann Boissonnet, Shen Fei, Viviane Tybusch Souza, Iana Vengerova, Bartosz Winkler"
 msgstr ""
+
+#. type: command
+#: sections/credits.typ:26
+#, no-wrap
+msgid "#next-column(spread: true) // before: #v(1fr)"
+msgstr "#next-column(spread: true)"
+
+#. type: command
+#: sections/credits.typ:28 sections/credits.typ:32
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
+#: sections/credits.typ:30
+#, no-wrap
+msgid "#move(dx: 4pt, dy: 20pt, picture(\"art/genie.png\", width: 130%, opacity: 20%))"
+msgstr "#move(dx: 4pt, dy: 20pt, picture(\"art/genie.png\", width: 130%, opacity: 20%))"

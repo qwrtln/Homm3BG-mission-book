@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-06-24 12:17+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,653 +17,758 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.6\n"
 
-#. type: text
-#: clash/the_hunt.typ:4
+#. type: command
+#: clash/the_hunt.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Scénario Affrontement"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [The Hunt],\n"
+"  image: \"images/spells/slayer.png\",\n"
+") <the-hunt>"
+msgstr ""
+"#scenario(\n"
+"  type: [Scénario Affrontement],\n"
+"  title: [La Chasse],\n"
+"  image: \"images/spells/slayer.png\",\n"
+") <the-hunt>"
 
 #. type: text
-#: clash/the_hunt.typ:5
-#, no-wrap
-msgid "The Hunt"
-msgstr "La Chasse"
-
-#. In English: 100% - write = for the same value
-#. type: layout
-#: clash/the_hunt.typ:9
-#, no-wrap
-msgid "Layout: text spacing"
-msgstr "="
-
-#. type: text
-#: clash/the_hunt.typ:12
+#: clash/the_hunt.typ:10
 #, no-wrap
 msgid "*Author:* Mateusz \"MATMOT\" Motyka"
 msgstr "*Auteur :* Mateusz «MATMOT» Motyka"
 
 #. type: text
-#: clash/the_hunt.typ:14
+#: clash/the_hunt.typ:12
 #, no-wrap
 msgid "*Source:* #link(\"https://boardgamegeek.com/filepage/277736/clash-scenario-the-hunt-v10\")[BoardGameGeek]"
 msgstr "*Source:* #link(\"https://boardgamegeek.com/filepage/277736/clash-scenario-the-hunt-v10\")[BoardGameGeek]"
 
 #. type: text
-#: clash/the_hunt.typ:16
+#: clash/the_hunt.typ:14
 #, no-wrap
 msgid "_The land quivers under the reign of the fearsome Dragon. The one who dares to slay this monstrous beast shall ascend to the throne, crowned as the rightful ruler of the shattered kingdom._"
 msgstr "_La terre tremble sous le règne du redoutable Dragon. Celui qui osera pourfendre cette bête monstrueuse se verra offrir le trône, couronné souverain légitime de ce royaume brisé._"
 
 #. type: text
-#: clash/the_hunt.typ:19
+#: clash/the_hunt.typ:17
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Durée du Scénario"
 
 #. type: text
-#: clash/the_hunt.typ:21
+#: clash/the_hunt.typ:19
 #, no-wrap
 msgid "14 Rounds"
 msgstr "14 manches"
 
 #. type: text
-#: clash/the_hunt.typ:23
+#: clash/the_hunt.typ:21
 #, no-wrap
 msgid "Player Setup"
 msgstr "Préparation des Joueurs"
 
 #. type: text
-#: clash/the_hunt.typ:25
+#: clash/the_hunt.typ:23
 #, no-wrap
 msgid "*Player Count:* 2 or 3"
 msgstr "*Nombre de Joueurs :* 2 ou 3"
 
 #. type: text
-#: clash/the_hunt.typ:27
+#: clash/the_hunt.typ:25
 #, no-wrap
 msgid "*Starting Resources:* 15~:gold:, 4~:building_materials:, 2~:valuables:"
 msgstr "*Ressources de Départ :* 15~:gold:, 4~:building_materials:, 2~:valuables:"
 
 #. type: text
-#: clash/the_hunt.typ:29
+#: clash/the_hunt.typ:27
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 msgstr "*Revenus de Départ :* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: clash/the_hunt.typ:31
+#: clash/the_hunt.typ:29
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Unités de Départ :*"
 
 #. type: text
-#: clash/the_hunt.typ:32
+#: clash/the_hunt.typ:30
 #, no-wrap
 msgid "A \"Pack\" of the cheapest :bronze: Units"
 msgstr "«Groupe» d'unités :bronze: les moins chères"
 
 #. type: text
-#: clash/the_hunt.typ:33
+#: clash/the_hunt.typ:31
 #, no-wrap
 msgid "A \"Few\" of the most expensive :bronze: Units"
 msgstr "«Quelques» unités :bronze: les plus chères"
 
 #. type: text
-#: clash/the_hunt.typ:35
+#: clash/the_hunt.typ:33
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling, City Hall"
 msgstr "*Bâtiments de Départ :* Demeure :bronze:, Salle du Conseil"
 
 #. type: text
-#: clash/the_hunt.typ:37
+#: clash/the_hunt.typ:35
 #, no-wrap
 msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile"
 msgstr "*Réserve de Tuiles:* Chaque Joueur prend 1 Tuile Lointaine (II--III) au hasard."
 
 #. type: text
-#: clash/the_hunt.typ:39
+#: clash/the_hunt.typ:37
 #, no-wrap
 msgid "Map Setup"
 msgstr "Préparation du Plateau"
 
 #. type: text
-#: clash/the_hunt.typ:41
+#: clash/the_hunt.typ:39
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout."
 msgstr "Prenez les Tuiles suivantes et disposez-les comme indiqué sur le schéma du Scénario:"
 
 #. type: text
-#: clash/the_hunt.typ:43
+#: clash/the_hunt.typ:41
 #, no-wrap
 msgid "*For a 2-player Scenario:*"
 msgstr "*Scénario pour 2 Joueurs:*"
 
 #. type: text
-#: clash/the_hunt.typ:44
+#: clash/the_hunt.typ:42
 #, no-wrap
 msgid "2 × Starting (I) Map Tiles"
 msgstr "2 × Tuiles de Départ (I)"
 
 #. type: text
-#: clash/the_hunt.typ:45
+#: clash/the_hunt.typ:43
 #, no-wrap
 msgid "2 × Far (II--III) Map Tiles"
 msgstr "2 × Tuiles Lointaines (II--III)"
 
 #. type: text
-#: clash/the_hunt.typ:46
+#: clash/the_hunt.typ:44
 #, no-wrap
 msgid "2 × Near (IV--V) Map Tiles"
 msgstr "2 × Tuiles Proches (IV--V)"
 
 #. type: text
-#: clash/the_hunt.typ:47 clash/the_hunt.typ:55
+#: clash/the_hunt.typ:45 clash/the_hunt.typ:53
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile"
 msgstr "1 × Tuile Centrale (VI--VII)"
 
+#. type: command
+#: clash/the_hunt.typ:47
+#, no-wrap
+msgid "#next-column(spread: true) // before: *For a 3-player Scenario:*"
+msgstr "#next-column(spread: true)"
+
 #. type: text
-#: clash/the_hunt.typ:51
+#: clash/the_hunt.typ:49
 #, no-wrap
 msgid "*For a 3-player Scenario:*"
 msgstr "*Scénario pour 3 Joueurs:*"
 
 #. type: text
-#: clash/the_hunt.typ:52
+#: clash/the_hunt.typ:50
 #, no-wrap
 msgid "3 × Starting (I) Map Tiles"
 msgstr "3 × Tuiles de Départ (I)"
 
 #. type: text
-#: clash/the_hunt.typ:53
+#: clash/the_hunt.typ:51
 #, no-wrap
 msgid "3 × Far (II--III) Map Tiles"
 msgstr "3 × Tuiles Lointaines (II--III)"
 
 #. type: text
-#: clash/the_hunt.typ:54
+#: clash/the_hunt.typ:52
 #, no-wrap
 msgid "3 × Near (IV--V) Map Tiles"
 msgstr "3 × Tuiles Proches (IV--V)"
 
 #. type: text
-#: clash/the_hunt.typ:57
+#: clash/the_hunt.typ:55
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Conditions de Victoire"
 
 #. type: text
-#: clash/the_hunt.typ:59
+#: clash/the_hunt.typ:57
 #, no-wrap
 msgid "Slay the Dragon Boss with your Main Hero."
 msgstr "Tuer le Boss Dragon avec votre Héros Principal."
 
 #. type: text
-#: clash/the_hunt.typ:61
+#: clash/the_hunt.typ:59
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Conditions de Défaite"
 
 #. type: text
-#: clash/the_hunt.typ:63
+#: clash/the_hunt.typ:61
 #, no-wrap
 msgid "If the Dragon Boss still lives at the end of the 14th Round, all players lose the Scenario."
 msgstr "Si le Boss Dragon est encore en vie à la fin de la Manche 14, tous les Joueurs perdent le Scénario."
 
 #. type: text
-#: clash/the_hunt.typ:65
+#: clash/the_hunt.typ:63
 #, no-wrap
 msgid "Timed Events"
 msgstr "Événements programmés"
 
 #. type: text
-#: clash/the_hunt.typ:67
+#: clash/the_hunt.typ:65
 #, no-wrap
 msgid "*4th, 8th and 12th Rounds:*"
 msgstr "*Manches 4, 8 et 12 :*"
 
 #. type: text
-#: clash/the_hunt.typ:68
+#: clash/the_hunt.typ:66
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr "Retirez tous les Cubes Noirs des Moulins à Eau, Moulins à Vent et Jardins Mystiques sur le plateau."
 
 #. type: text
-#: clash/the_hunt.typ:70
+#: clash/the_hunt.typ:68
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Règles Additionnelles"
 
 #. type: text
-#: clash/the_hunt.typ:72
+#: clash/the_hunt.typ:70
 #, no-wrap
 msgid "Before the start of this Scenario:"
 msgstr "Avant le début de ce Scénario:"
 
 #. type: text
-#: clash/the_hunt.typ:73
+#: clash/the_hunt.typ:71
 #, no-wrap
 msgid "Select one of the Dragons from the boss list: Azure Dragon, Crystal Dragon, Rust Dragon, or Faerie Dragon. You can choose randomly by picking one of the four shuffled Statistic Cards: _Attack_ -- Azure, _Defense_ -- Crystal, _Knowledge_ -- Rust, _Power_ -- Faerie."
 msgstr "Sélectionnez un des Dragons de la liste de Boss: Dragon Azure, Dragon de Cristal, Dragon de Rouille ou Dragon Féérique. Vous pouvez choisir au hasard en piochant une des quatre Cartes Caractéristiques: _Attaque_ -- Azure, _Défense_ -- Cristal, _Savoir_ -- Rouille, _Puissance_ -- Féérique."
 
 #. type: text
-#: clash/the_hunt.typ:75
+#: clash/the_hunt.typ:73
 #, no-wrap
 msgid "Place a Black Cube or a Miniature representing the Dragon in the center of the Center Map Tile."
 msgstr "Placez un Cube Noir ou une Figurine représentant le Dragon au centre de la Tuile Centrale (VI--VII)."
 
+#. type: command
+#: clash/the_hunt.typ:75
+#, no-wrap
+msgid "#next-column(spread: true) // before: During this Scenario:"
+msgstr "#next-column(spread: true)"
+
 #. type: text
-#: clash/the_hunt.typ:79
+#: clash/the_hunt.typ:77
 #, no-wrap
 msgid "During this Scenario:"
 msgstr "Pendant ce Scénario:"
 
 #. type: text
-#: clash/the_hunt.typ:80
+#: clash/the_hunt.typ:78
 #, no-wrap
 msgid "Only a Main Hero can kill the Dragon."
 msgstr "Seul le Héros Principal peut tuer le Dragon."
 
 #. type: text
-#: clash/the_hunt.typ:81
+#: clash/the_hunt.typ:79
 #, no-wrap
 msgid "The final battle with the Dragon occurs at the center Field of the Center Map Tile. Please refer to the encounter rules specified in the rules of the selected Dragon Boss."
 msgstr "Le combat final avec le Dragon se produit sur la Case au centre de la Tuile Centrale. Se référer aux règles spécifiques de chaque Dragon pour ce combat."
 
 #. type: text
-#: clash/the_hunt.typ:83
+#: clash/the_hunt.typ:81
 #, no-wrap
 msgid "While fighting a Dragon Boss, ignore Gorgon's special ability."
 msgstr "Durant ce combat, ignorez la capacité spéciale des Gorgones."
 
 #. type: text
-#: clash/the_hunt.typ:84
+#: clash/the_hunt.typ:82
 #, no-wrap
 msgid "Heroes are unable to retreat from battles with the Dragon Boss."
 msgstr "Les Héros ne peuvent pas fuir le combat contre le Boss Dragon."
 
 #. type: text
-#: clash/the_hunt.typ:85
+#: clash/the_hunt.typ:83
 #, no-wrap
 msgid "When each player Visits an Obelisk, they can choose to roll a Treasure Die or receive 1~:experience:."
 msgstr "Quand un Joueur Visite un Obélisque, il choisit de lancer un Dé de Trésor ou gagner 1~:experience:."
 
 #. type: text
-#: clash/the_hunt.typ:86
+#: clash/the_hunt.typ:84
 #, no-wrap
 msgid "Players can Visit each Obelisk only once. Afterwards, they must place their Faction Cube on the Field."
 msgstr "Chaque Joueur ne peut Visiter chaque Obélisque qu'une fois. Après, il doit placer un Cube de Faction sur la Case."
 
 #. type: text
-#: clash/the_hunt.typ:88
+#: clash/the_hunt.typ:86
 #, no-wrap
 msgid "In the boss encounter, there is no battle Round limit."
 msgstr "Le Combat de Boss n'a pas de limite de Tour de Combat."
 
-#. type: text
+#. type: command
+#: clash/the_hunt.typ:88
+#, no-wrap
+msgid "#next-column(spread: true) // before: #map(\"the-hunt-2.png\", width: 100%, capt..."
+msgstr "#next-column(spread: true)"
+
+#. type: command
+#: clash/the_hunt.typ:90
+#, no-wrap
+msgid "#map(\"the-hunt-2.png\", width: 100%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)"
+msgstr "#map(\"the-hunt-2.png\", width: 100%, caption: [SCÉNARIO POUR 2 JOUEURS], caption-size: 9.96pt)"
+
+#. type: command
 #: clash/the_hunt.typ:92
 #, no-wrap
-msgid "2-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 2 JOUEURS"
+msgid ""
+"#map(\"the-hunt-3.png\", width: 12.23cm, at: (11cm, 20.34cm))[\n"
+"  #caption-at(50%, 104.08%)[3-PLAYER SCENARIO]\n"
+"]"
+msgstr ""
+"#map(\"the-hunt-3.png\", width: 12.23cm, at: (11cm, 20.34cm))[\n"
+"  #caption-at(50%, 104.08%)[SCÉNARIO POUR 3 JOUEURS]\n"
+"]"
 
-#. type: text
-#: clash/the_hunt.typ:95
+#. type: command
+#: clash/the_hunt.typ:97
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
-msgstr "SCÉNARIO POUR 3 JOUEURS"
+msgid "#pagebreak() // before: #beside(\"art/azure_dragon.jpg\", width: 5..."
+msgstr "#pagebreak()"
 
 #. type: text
-#: clash/the_hunt.typ:102
+#: clash/the_hunt.typ:100
 #, no-wrap
 msgid "*BOSS: AZURE DRAGON*"
 msgstr "*BOSS: DRAGON AZURE*"
 
+#. type: command
+#: clash/the_hunt.typ:102 clash/the_hunt.typ:109 clash/the_hunt.typ:116
+#: clash/the_hunt.typ:147 clash/the_hunt.typ:152 clash/the_hunt.typ:159
+#: clash/the_hunt.typ:194 clash/the_hunt.typ:200 clash/the_hunt.typ:207
+#: clash/the_hunt.typ:240 clash/the_hunt.typ:249 clash/the_hunt.typ:256
+#, no-wrap
+msgid "#v(6pt)"
+msgstr "#v(6pt)"
+
 #. type: text
-#: clash/the_hunt.typ:106
+#: clash/the_hunt.typ:104
 #, no-wrap
 msgid "_Little is known of the Azure Dragon. It is both rare and mighty, thus few have seen it, and fewer still have survived its attacks. This powerful creature is not much bigger than most dragons, but is said to be capable of enduring prolonged physical attack. It is said those standing face-to-face with an Azure Dragon tend to freeze from pure fear._"
 msgstr "_On ne sait que peu de chose sur le Dragon Azure. Il est rare et puissant, peu en ont vu et encore moins ont survécu à son attaque. Cette puissante créature n'est pas plus grande que la plupart des dragons, mais peut subir de longues attaques physiques. On dit que se trouver face à face avec un Dragon Azure, c'est être glacé de peur._"
 
 #. type: text
-#: clash/the_hunt.typ:113
+#: clash/the_hunt.typ:111
 #, no-wrap
 msgid "*Fighting the Azure Dragon:*"
 msgstr "*Combattre le Dragon Azure:*"
 
 #. type: text
-#: clash/the_hunt.typ:114
+#: clash/the_hunt.typ:112
 #, no-wrap
 msgid "Place the Azure Dragon Miniature/Card on the battlefield. Ignore its ability."
 msgstr "Placez la Figurine/Carte du Dragon Azure sur le Plateau de Combat. Ignorez sa capacité."
 
 #. type: text
-#: clash/the_hunt.typ:116
+#: clash/the_hunt.typ:114
 #, no-wrap
 msgid "Prepare a pile of discarded Artifacts and shuffle it."
 msgstr "Préparez une pile d'Artefacts défaussés et mélangez-la."
 
 #. type: text
-#: clash/the_hunt.typ:120 clash/the_hunt.typ:163 clash/the_hunt.typ:211
-#: clash/the_hunt.typ:260
+#: clash/the_hunt.typ:118 clash/the_hunt.typ:161 clash/the_hunt.typ:209
+#: clash/the_hunt.typ:258
 #, no-wrap
 msgid "*Rules:*"
 msgstr "*Règles:*"
 
 #. type: text
-#: clash/the_hunt.typ:121
+#: clash/the_hunt.typ:119
 #, no-wrap
 msgid "_Hoarding Tendency:_ At the start of each Turn, randomly choose a Card from the shuffled pile of discarded Artifacts. If the Artifact is:"
 msgstr "_Syllogomanie:_ Au début de chaque Tour, choisissez au hasard une Carte de la pile d'Artefacts défaussés. Si l'Artefact est:"
 
 #. type: text
-#: clash/the_hunt.typ:123
+#: clash/the_hunt.typ:121
 #, no-wrap
 msgid "A weapon: The Dragon gains one Breath attack that targets three creatures in a row. The Unit directly hit in the middle suffers full damage, while the Units on both sides suffer 3~:damage: less."
 msgstr "Une Arme: Le Dragon gagne un Souffle qui cible trois créatures en ligne. L'Unité directement touchée subit les dégâts maximum, les Unités de chaque côté subissent 3~:damage: de moins."
 
 #. type: text
-#: clash/the_hunt.typ:125
+#: clash/the_hunt.typ:123
 #, no-wrap
 msgid "A piece of armor, shield, or clothing: The Dragon gains 3~:defense:, represented with spare Faction Cubes. Remove them after they have absorbed damage."
 msgstr "Une Armure, Bouclier ou Vêtement: Le Dragon gagne 3~:defense:, représenté par des Cubes de Faction. Retirez-les après qu'ils aient absorbé des dégâts."
 
 #. type: text
-#: clash/the_hunt.typ:127
+#: clash/the_hunt.typ:125
 #, no-wrap
 msgid "A trinket: The Azure Dragon roars and summons an ice storm, causing all creatures to freeze in fear. This results in every Unit moving only 1 Field per Round, while the Azure Dragon can fly to any Field on the Combat Board."
 msgstr "Un Bijou: Le Dragon rugit et invoque une tempête de glace, glaçant de peur toutes les créatures. Chaque Unité ne peut se déplacer que d'une Case par Tour, le Dragon peut voler sur n'importe quelle case du Plateau de Combat."
 
 #. type: text
-#: clash/the_hunt.typ:129
+#: clash/the_hunt.typ:127
 #, no-wrap
 msgid "The Azure Dragon is immune to all Spells cast against it."
 msgstr "Le Dragon est immunisé à tous les Sorts le ciblant."
 
 #. type: text
-#: clash/the_hunt.typ:130
+#: clash/the_hunt.typ:128
 #, no-wrap
 msgid "Buffs and enhancements cast on player's Units remain effective."
 msgstr "Les Sorts lancés sur les Unités du Joueur restent efficaces."
 
-#. In English: 4.59cm - write = for the same value
-#. type: layout
-#: clash/the_hunt.typ:136
+#. type: command
+#: clash/the_hunt.typ:131
 #, no-wrap
-msgid "Layout: height of the first table"
-msgstr "="
+msgid "#v(18pt)"
+msgstr "#v(18pt)"
+
+#. type: command
+#: clash/the_hunt.typ:133
+#, no-wrap
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.59cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 1.8cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 22], [:hp: 30], [:hp: 40 \\ +2~:attack-yellow: \\ +2~:defense-yellow:],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.59cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Facile], [:silver-20: Normal], [:golden-20: Difficile], [:azure-20: Impossible]),\n"
+"  heights: 1.8cm,\n"
+"  dark-column: false,\n"
+"  [Pas de changement \\ additionnel], [:hp: 22], [:hp: 30], [:hp: 40 \\ +2~:attack-yellow: \\ +2~:defense-yellow:],\n"
+"))"
+
+#. type: command
+#: clash/the_hunt.typ:142
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/crystal_dragon.jpg\", width:..."
+msgstr "#pagebreak()"
 
 #. type: text
-#: clash/the_hunt.typ:138 clash/the_hunt.typ:182 clash/the_hunt.typ:231
-#: clash/the_hunt.typ:281
-#, no-wrap
-msgid ":bronze-20: Easy"
-msgstr ":bronze-20: Facile"
-
-#. type: text
-#: clash/the_hunt.typ:138 clash/the_hunt.typ:182 clash/the_hunt.typ:231
-#: clash/the_hunt.typ:281
-#, no-wrap
-msgid ":silver-20: Normal"
-msgstr ":silver-20: Normal"
-
-#. type: text
-#: clash/the_hunt.typ:138 clash/the_hunt.typ:182 clash/the_hunt.typ:231
-#: clash/the_hunt.typ:281
-#, no-wrap
-msgid ":golden-20: Hard"
-msgstr ":golden-20: Difficile"
-
-#. type: text
-#: clash/the_hunt.typ:138 clash/the_hunt.typ:182 clash/the_hunt.typ:231
-#: clash/the_hunt.typ:281
-#, no-wrap
-msgid ":azure-20: Impossible"
-msgstr ":azure-20: Impossible"
-
-#. type: text
-#: clash/the_hunt.typ:141 clash/the_hunt.typ:185 clash/the_hunt.typ:234
-#: clash/the_hunt.typ:284
-#, no-wrap
-msgid "No additional \\ changes"
-msgstr "Pas de changement \\ additionnel"
-
-#. type: text
-#: clash/the_hunt.typ:147
+#: clash/the_hunt.typ:145
 #, no-wrap
 msgid "*BOSS: CRYSTAL DRAGON*"
 msgstr "*BOSS: DRAGON DE CRISTAL*"
 
 #. type: text
-#: clash/the_hunt.typ:151
+#: clash/the_hunt.typ:149
 #, no-wrap
 msgid "_Made entirely from red crystal and brought to life through magical means, the Crystal Dragon is literally semitransparent, lit from the center by its magical heart. Used frequently as a training tool for young dragon slayers, many wizards also create these creatures for the crystal they shed._"
 msgstr "_Entièrement fait de cristal rouge et amené à la vie par magie, le Dragon de Cristal est littéralement semi transparent, éclairé en son centre par son cœur magique. Utilisé fréquemment comme outil d'entrainement pour les jeunes chasseurs de dragons, les sorciers les créent aussi pour leur mue de cristal._"
 
 #. type: text
-#: clash/the_hunt.typ:156
+#: clash/the_hunt.typ:154
 #, no-wrap
 msgid "*Fighting the Crystal Dragon:*"
 msgstr "*Combattre le Dragon de Cristal:*"
 
 #. type: text
-#: clash/the_hunt.typ:157
+#: clash/the_hunt.typ:155
 #, no-wrap
 msgid "Place the Crystal Dragon Miniature/Card on the battlefield. Ignore its ability."
 msgstr "Placez la Figurine/Carte du Dragon sur le Plateau de Combat. Ignorez sa capacité."
 
 #. type: text
-#: clash/the_hunt.typ:159
+#: clash/the_hunt.typ:157
 #, no-wrap
 msgid "Place two Gold Golems and two Diamond Golems on the battlefield."
 msgstr "Placez deux Golems d'Or et deux Golems de Diamant sur le Plateau de Combat."
 
 #. type: text
-#: clash/the_hunt.typ:164
+#: clash/the_hunt.typ:162
 #, no-wrap
 msgid "At the start of every battle Round, check if any of the Golems were removed in the previous Round. If so, spawn one new Diamond or Gold Golem (chosen randomly) in the last row of the battlefield."
 msgstr "Au début du Combat, vérifiez si un des Golems a été retiré au Tour précédent. Si oui, placez un nouveau Golem d'or ou de Diamant au hasard sur la ligne arrière du Plateau."
 
 #. type: text
-#: clash/the_hunt.typ:166
+#: clash/the_hunt.typ:164
 #, no-wrap
 msgid "_Golem Devour:_ The Crystal Dragon can consume Golems to regain health. During its Turn, if the Crystal Dragon is adjacent to a Golem, it can choose to consume it, removing a certain amount of :damage: based on the type of Golem consumed:"
 msgstr "_Absorption de Golem:_ Le Dragon peut absorber des Golems pour se régénérer. Pendant son Tour, si le Dragon est adjacent à un Golem, il peut choisir de l'absorber pour retirer un nombre de :damage: en fonction du type de Golem:"
 
 #. type: text
-#: clash/the_hunt.typ:168
+#: clash/the_hunt.typ:166
 #, no-wrap
 msgid "Consuming a Gold Golem: Remove 2~:damage:."
 msgstr "Golem d'Or: Retirez 2~:damage:."
 
 #. type: text
-#: clash/the_hunt.typ:169
+#: clash/the_hunt.typ:167
 #, no-wrap
 msgid "Consuming a Diamond Golem: Remove 4~:damage:."
 msgstr "Golem de Diamant: Retirez 4~:damage:."
 
 #. type: text
-#: clash/the_hunt.typ:171
+#: clash/the_hunt.typ:169
 #, no-wrap
 msgid "*Note:* The Crystal Dragon can only consume one Golem per Turn."
 msgstr "*Note:* Le Dragon ne peut absorber qu'un Golem par Tour."
 
 #. type: text
-#: clash/the_hunt.typ:172
+#: clash/the_hunt.typ:170
 #, no-wrap
 msgid "Golem Abilities: Gold and Diamond Golems do not possess any additional abilities beyond those specified on their Cards. They primarily serve as fodder for the Crystal Dragon's health regeneration."
 msgstr "Capacités de Golem: Les Golems d'Or et de Diamant n'ont pas d'autres capacités que celle de leurs Cartes. Ils servent principalement de sacrifice pour la régénération du Dragon."
 
 #. type: text
-#: clash/the_hunt.typ:174
+#: clash/the_hunt.typ:172
 #, no-wrap
 msgid "The Crystal Dragon _retaliates twice_ per battle Round."
 msgstr "Le Dragon _riposte deux fois_ par Tour de Combat."
 
-#. type: text
-#: clash/the_hunt.typ:187
+#. type: command
+#: clash/the_hunt.typ:175
 #, no-wrap
-msgid ":hp: 26 \\ +1 Retaliation"
-msgstr ":hp: 26 \\ +1 Riposte"
+msgid "#v(20.5pt)"
+msgstr "#v(20.5pt)"
+
+#. type: command
+#: clash/the_hunt.typ:177
+#, no-wrap
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.61cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 2.8cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes],\n"
+"    [:hp: 22],\n"
+"    [:hp: 26 \\ +1 Retaliation],\n"
+"    [:hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ consuming Golems],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.61cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Facile], [:silver-20: Normal], [:golden-20: Difficile], [:azure-20: Impossible]),\n"
+"  heights: 2.8cm,\n"
+"  dark-column: false,\n"
+"  [Pas de changement \\ additionnel],\n"
+"    [:hp: 22],\n"
+"    [:hp: 26 \\ +1 Riposte],\n"
+"    [:hp: 32 \\ +1 Riposte \\ Retirez 2~:damage-yellow: supplémentaire par absorption],\n"
+"))"
+
+#. type: command
+#: clash/the_hunt.typ:189
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/rust_dragon.jpg\", width: 5...."
+msgstr "#pagebreak()"
 
 #. type: text
-#: clash/the_hunt.typ:188
-#, no-wrap
-msgid ":hp: 32 \\ +1 Retaliation \\ Remove additional 2~:damage-yellow: by \\ consuming Golems"
-msgstr ":hp: 32 \\ +1 Riposte \\ Retirez 2~:damage-yellow: supplémentaire par absorption"
-
-#. type: text
-#: clash/the_hunt.typ:194
+#: clash/the_hunt.typ:192
 #, no-wrap
 msgid "*BOSS: RUST DRAGON #small-note[REQUIRES FORTRESS EXPANSION]*"
 msgstr "*BOSS: DRAGON DE ROUILLE #small-note[EXTENSION FORTERESSE]*"
 
 #. type: text
-#: clash/the_hunt.typ:198
+#: clash/the_hunt.typ:196
 #, no-wrap
 msgid "_Rust Dragons are known to hunt Gorgons, and live and feed in sulfur mines. With this appetite, Rust Dragons spew a concentrated acid as their primary attack. This acid is capable of eating through the strongest armor, lowering the defense of its target while inflicting further damage._"
 msgstr "_Les Dragons de Rouille sont connus pour chasser les Gorgones, habitent et se nourrissent dans les Mines de souffre. Avec cet appétit, les dragons de Rouille crachent un acide concentré comme attaque principale. Cet acide est capable de ronger même la plus dure des armures, abaissant les défenses de leur cible tout en faisant des dégâts._"
 
 #. type: text
-#: clash/the_hunt.typ:204
+#: clash/the_hunt.typ:202
 #, no-wrap
 msgid "*Fighting the Rust Dragon:*"
 msgstr "*Combattre le Dragon de Rouille:*"
 
 #. type: text
-#: clash/the_hunt.typ:205
+#: clash/the_hunt.typ:203
 #, no-wrap
 msgid "Place the Rust Dragon Miniature/Card on the battlefield. Ignore its ability."
 msgstr "Placez la Figurine ou la Carte sur le Plateau de Combat. Ignorez sa capacité."
 
 #. type: text
-#: clash/the_hunt.typ:207
+#: clash/the_hunt.typ:205
 #, no-wrap
 msgid "Prepare four spare M&M Deck Cards to mark pools of acid."
 msgstr "Préparez quatre Cartes non utilisées pour marquer les mares d'acide."
 
 #. type: text
-#: clash/the_hunt.typ:212
+#: clash/the_hunt.typ:210
 #, no-wrap
 msgid "The Rust Dragon is immune to basic Spells."
 msgstr "Le Dragon est immunisé aux Sorts Basiques."
 
 #. type: text
-#: clash/the_hunt.typ:213
+#: clash/the_hunt.typ:211
 #, no-wrap
 msgid "_Corrosive Vomit:_ The Rust Dragon has a powerful crowd control ability that allows it to spew four pools of sulfuric acid onto the battlefield _at the beginning_ of each Combat Round. Use M&M Deck Cards placed face down to mark their locations."
 msgstr "_Crachat Corrosif:_ Le Dragon a une puissante capacité de contrôle de foule qui permet de cracher quatre mares d'acide sulfurique sur le Plateau de Combat _au début_ de chaque Tour de Combat. Utilisez les Cartes face cachée pour marquer la position des mares."
 
 #. type: text
-#: clash/the_hunt.typ:215
+#: clash/the_hunt.typ:213
 #, no-wrap
 msgid "The Rust Dragon cannot place pools on the same Fields as in the previous Round. Mark the Fields with spare Faction Cubes to indicate where the pools were located."
 msgstr "Le Dragon ne peut pas placer de mares sur la même Case qu'au Tour précédent. Marquez les cases précédentes avec des Cubes de Faction non utilisés."
 
 #. type: text
-#: clash/the_hunt.typ:217
+#: clash/the_hunt.typ:215
 #, no-wrap
 msgid "The pools of sulfuric acid block battlefield Fields and impede movement for one Round only. They serve as Obstacles for both players and the Dragon."
 msgstr "Les mares bloquent la case et entravent les mouvements pour le Tour. Ils font obstacle aux Joueurs et au Dragon."
 
 #. type: text
-#: clash/the_hunt.typ:219
+#: clash/the_hunt.typ:217
 #, no-wrap
 msgid "The Rust Dragon's passive ability, _Corrosion_, decreases an enemy Unit's armor by 2 with each attack. Place a spare Faction Cube on the Unit's Card to indicate this effect. Corrosion stacks up to \\-4~:defense:."
 msgstr "La capacité passive du Dragon, _Corrosion_, diminue la défense d'une Unité de 2 pour chaque attaque. Placez un Cube de Faction non utilisé sur la Carte de l'Unité pour marquer cet effet. La Corrosion s'empile jusqu'à \\-4~:defense:."
 
-#. type: text
-#: clash/the_hunt.typ:234
+#. type: command
+#: clash/the_hunt.typ:221
 #, no-wrap
-msgid ":hp: 40 \\ +1 to Corrosion armor decrease"
-msgstr ":hp: 40 \\ +1 à la diminution de défense de Corrosion"
+msgid "#v(5em)"
+msgstr "#v(5em)"
+
+#. type: command
+#: clash/the_hunt.typ:224
+#, no-wrap
+msgid "#v(8.4pt)"
+msgstr "#v(8.4pt)"
+
+#. type: command
+#: clash/the_hunt.typ:226
+#, no-wrap
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.1cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 2.5cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 20], [:hp: 32], [:hp: 40 \\ +1 to Corrosion armor decrease],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 5.1cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Facile], [:silver-20: Normal], [:golden-20: Difficile], [:azure-20: Impossible]),\n"
+"  heights: 2.5cm,\n"
+"  dark-column: false,\n"
+"  [Pas de changement \\ additionnel], [:hp: 20], [:hp: 32], [:hp: 40 \\ +1 à la diminution de défense de Corrosion],\n"
+"))"
+
+#. type: command
+#: clash/the_hunt.typ:235
+#, no-wrap
+msgid "#pagebreak() // before: #beside(\"art/faerie_dragon.jpg\", width: ..."
+msgstr "#pagebreak()"
 
 #. type: text
-#: clash/the_hunt.typ:240
+#: clash/the_hunt.typ:238
 #, no-wrap
 msgid "*BOSS: FAERIE DRAGON #small-note[REQUIRES RAMPART EXPANSION]*"
 msgstr "*BOSS: DRAGON FÉÉRIQUE #small-note[EXTENSION REMPART]*"
 
 #. type: text
-#: clash/the_hunt.typ:244
+#: clash/the_hunt.typ:242
 #, no-wrap
 msgid "_Faerie Dragons are deceptively cute, but in truth, are mischievous tricksters. Little is known about these notorious troublemakers. What is known is found more in storybooks than magical tomes. Some say they are invisible. Some say they can cast spells. Some say Magic Mirror is one of their natural defensive traits._"
 msgstr "_Les Dragons Féériques sont faussement mignons, mais en vérité, ce sont de méchants farceurs. Peu de choses sont connues sur ces fauteurs de troubles notoires. Ce que l'on sait se trouve plus dans des livres de contes que des livres magiques. Certains les pensent invisibles. Certains pensent qu'ils lancent des Sorts. Certains pensent que Miroir Magique est une de leur défense naturelle._"
 
 #. type: text
-#: clash/the_hunt.typ:253
+#: clash/the_hunt.typ:251
 #, no-wrap
 msgid "*Fighting the Faerie Dragon:*"
 msgstr "*Combattre le Dragon Féérique:*"
 
 #. type: text
-#: clash/the_hunt.typ:254
+#: clash/the_hunt.typ:252
 #, no-wrap
 msgid "Place 2 Faerie Dragon Cards on the battlefield. Ignore their abilities."
 msgstr "Placez 2 Dragons Féériques sur le Plateau de Combat. Ignorez leur capacité."
 
 #. type: text
-#: clash/the_hunt.typ:256
+#: clash/the_hunt.typ:254
 #, no-wrap
 msgid "Place 1 Dendroid Card from the :silver: Neutral Units Deck onto the battlefield, and place 3 additional Cards face down to represent the other 3 Dendroids."
 msgstr "Placez 1 Carte de Dendroïde du Deck d'Unité Neutre :silver: sur le Plateau, et placez 3 Cartes supplémentaires face cachée pour représenter 3 autres Dendroïdes."
 
 #. type: text
-#: clash/the_hunt.typ:261
+#: clash/the_hunt.typ:259
 #, no-wrap
 msgid "The Faerie Dragon is immune to basic Spells."
 msgstr "Le Dragon est immunisé aux Sorts basiques."
 
 #. type: text
-#: clash/the_hunt.typ:262
+#: clash/the_hunt.typ:260
 #, no-wrap
 msgid "The Faerie Dragon can cast up to two different Spells per battle Round."
 msgstr "Le Dragon peut lancer jusqu'à deux Sorts différents par Tour."
 
 #. type: text
-#: clash/the_hunt.typ:263
+#: clash/the_hunt.typ:261
 #, no-wrap
 msgid "All Spells are displayed visibly next to the Combat Board:"
 msgstr "Chaque Sort est placé face visible:"
 
 #. type: text
-#: clash/the_hunt.typ:264
+#: clash/the_hunt.typ:262
 #, no-wrap
 msgid "The first Spell is _Lightning_."
 msgstr "Le 1er Sort est _Éclair_."
 
 #. type: text
-#: clash/the_hunt.typ:265
+#: clash/the_hunt.typ:263
 #, no-wrap
 msgid "The second Spell is _Cure_."
 msgstr "Le 2ème Sort est _Soin_."
 
 #. type: text
-#: clash/the_hunt.typ:266
+#: clash/the_hunt.typ:264
 #, no-wrap
 msgid "For the third Spell, the Faerie Dragon randomly picks an expert Spell from the Spell Deck, excluding Map :map: Spells. If a Map :map: Spell is picked, draw another Spell."
 msgstr "Pour le 3ème Sort, le Dragon prend au hasard un Sort Expert du Deck de Sort, en excluant les Sorts :map:. Si un Sort :map: est pioché, piochez un autre Sort."
 
 #. type: text
-#: clash/the_hunt.typ:268
+#: clash/the_hunt.typ:266
 #, no-wrap
 msgid "_Trickster:_ In the first Round of the battle, the first targeted Faerie Dragon is a mere mirage. It inflicts damage, but disappears from the battlefield when hit by an enemy."
 msgstr "_Farceur:_ Au premier Tour de Combat, le premier Dragon Féérique ciblé n'est qu'un simple Mirage. Il inflige des dégâts, mais disparaît du Plateau à la première touche ennemie."
 
 #. type: text
-#: clash/the_hunt.typ:270
+#: clash/the_hunt.typ:268
 #, no-wrap
 msgid "Dendroids' Ability: Each Dendroid holds a key to the Faerie Dragon's power. After the second Dendroid dies, start removing one Spell from the Faerie Dragon's spellbook, beginning with the third Spell. Decrease the dragon's Spell Empowerment :empower: by one (starting from its maximum) upon vanquishing the #plain(\"2nd\"), #plain(\"3rd\"), and #plain(\"4th\") Dendroids. When there are no Dendroids left, the dragon loses the ability to cast Spells."
 msgstr "Capacité des Dendroïdes: Chaque Dendroïde possède une partie du pouvoir du Dragon Féérique. À la mort du 2ème Dendroïde, retirez un Sort du Grimoire du Dragon, en commençant par le 3ème. Diminuer de 1~:empower: (en commençant par le maximum) en vainquant le 2ème, 3ème et 4ème Dendroïde. Sans Dendroïde, le Dragon perd sa capacité à lancer des Sorts."
 
-#. In English: 4.08cm - write = for the same value
-#. type: layout
-#: clash/the_hunt.typ:279
+#. type: command
+#: clash/the_hunt.typ:274
 #, no-wrap
-msgid "Layout: height of the second table"
-msgstr "="
+msgid "#v(15.5pt)"
+msgstr "#v(15.5pt)"
 
-#. type: text
-#: clash/the_hunt.typ:284
+#. type: command
+#: clash/the_hunt.typ:276
 #, no-wrap
-msgid ":hp: 32 \\ +1 Mirage"
-msgstr ":hp: 32 \\ +1 Mirage"
+msgid ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.08cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),\n"
+"  heights: 1.6cm,\n"
+"  dark-column: false,\n"
+"  [No additional \\ changes], [:hp: 18], [:hp: 26], [:hp: 32 \\ +1 Mirage],\n"
+"))"
+msgstr ""
+"#pad(bottom: -12pt, game-table(\n"
+"  height: 4.08cm,\n"
+"  columns: (1fr, 1fr, 1fr, 1fr),\n"
+"  header: ([:bronze-20: Facile], [:silver-20: Normal], [:golden-20: Difficile], [:azure-20: Impossible]),\n"
+"  heights: 1.6cm,\n"
+"  dark-column: false,\n"
+"  [Pas de changement \\ additionnel], [:hp: 18], [:hp: 26], [:hp: 32 \\ +1 Mirage],\n"
+"))"

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-07-02 10:40+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.6\n"
 
-#. type: text
+#. type: command
 #: sections/random_scenario.typ:4
 #, no-wrap
-msgid "Random Scenario"
-msgstr "Scénario Aléatoire"
+msgid "#chapter(title: [Random Scenario], image: \"images/random.png\", capitals: true) <random-scenario>"
+msgstr "#chapter(title: [Scénario Aléatoire], image: \"images/random.png\", capitals: true) <random-scenario>"
 
 #. type: text
 #: sections/random_scenario.typ:7
@@ -83,6 +83,12 @@ msgstr "*Roi de la Colline* -- Commencez un Plateau avec des Terres Désolées a
 msgid "*Capture the Grail* -- Start a map with the Grail in the middle. Standard Grail rules apply: spend 2~:movement: to dig it up, and bring it to your Town."
 msgstr "*Capture du Graal* -- Commencez un Plateau avec le Graal au centre. Appliquez les règles standards du Graal: dépensez 2~:movement: pour obtenir le Jeton et l'apporter à votre Ville."
 
+#. type: command
+#: sections/random_scenario.typ:32
+#, no-wrap
+msgid "#next-column() // before: == Map Size"
+msgstr "#next-column()"
+
 #. type: text
 #: sections/random_scenario.typ:34
 #, no-wrap
@@ -133,48 +139,43 @@ msgstr "*Grand Plateau (XL):* 16 Manches et donnez à chaque Joueur:"
 msgid "2 × Near (IV--V) Map Tiles"
 msgstr "2 × Tuiles Proches (IV--V)"
 
-#. type: text
-#: sections/random_scenario.typ:51
+#. type: command
+#: sections/random_scenario.typ:50
 #, no-wrap
-msgid "Central Map Tile(s)"
-msgstr "Tuile(s) Centre"
+msgid ""
+"#game-table(\n"
+"  title: [Central Map Tile(s)],\n"
+"  narrow: true,\n"
+"  height: 9.68cm,\n"
+"  width: 99%,\n"
+"  columns: (1.7em, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Free-for-All], [King of the Hill], [Capture the Grail]),\n"
+"  header-height: 1.4cm,\n"
+"  heights: (1.8cm, 2.2cm, 1.8cm),\n"
+"  [S], tile(\"near-tile.png\"), tile(\"center-tile.png\") + [with a Dragon Utopia #box[(C1 or C3)]], tile(\"center-tile.png\") + [with a \\ Grail \\ #box[(C2 or C4)]],\n"
+"  [M], tile(\"medium.png\", width: 56pt), above, above,\n"
+"  [XL], tile(\"center-tile.png\"), above, above,\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  title: [Tuile(s) Centre],\n"
+"  narrow: true,\n"
+"  height: 9.68cm,\n"
+"  width: 99%,\n"
+"  columns: (1.7em, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Chacun pour Soi], [Roi de la Colline], [Capture du Graal]),\n"
+"  header-height: 1.4cm,\n"
+"  heights: (1.8cm, 2.2cm, 1.8cm),\n"
+"  [S], tile(\"near-tile.png\"), tile(\"center-tile.png\") + [avec Terres Désolées #box[(C1 ou C3)]], tile(\"center-tile.png\") + [avec un \\ Graal \\ #box[(C2 ou C4)]],\n"
+"  [M], tile(\"medium.png\", width: 56pt), above, above,\n"
+"  [XL], tile(\"center-tile.png\"), above, above,\n"
+")"
 
-#. In English: 9.68cm - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:53
+#. type: command
+#: sections/random_scenario.typ:65
 #, no-wrap
-msgid "Layout: height of the center table"
-msgstr "="
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "Free-for-All"
-msgstr "Chacun pour Soi"
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "King of the Hill"
-msgstr "Roi de la Colline"
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "Capture the Grail"
-msgstr "Capture du Graal"
-
-#. type: text
-#: sections/random_scenario.typ:59
-#, no-wrap
-msgid "with a Dragon Utopia #box[(C1 or C3)]"
-msgstr "avec Terres Désolées #box[(C1 ou C3)]"
-
-#. type: text
-#: sections/random_scenario.typ:59
-#, no-wrap
-msgid "with a \\ Grail \\ #box[(C2 or C4)]"
-msgstr "avec un \\ Graal \\ #box[(C2 ou C4)]"
+msgid "#pagebreak() // before: == Map Setup"
+msgstr "#pagebreak()"
 
 #. type: text
 #: sections/random_scenario.typ:67
@@ -194,29 +195,39 @@ msgstr "Placez en premier la Tuile Centrale pour la taille et le type de Scénar
 msgid "The following *example* shows building the map for a *3-player XL Free-for-All*, with player 1 playing as #text(rampart-green)[*Rampart*], player 2 as #text(inferno-red)[*Inferno*], and player 3 as #text(castle-blue)[*Castle*]. First, put the Center (VI--VII) Map Tile in the middle, and then proceed to distribute Near (IV--V) Map Tiles in the following order:"
 msgstr "L'*exemple* suivant montre la construction du Plateau pour *3-Joueurs XL Chacun pour Soi*, avec le Joueur 1 #text(rampart-green)[*Rempart*], le Joueur 2 #text(inferno-red)[*Hadès*] et le Joueur 3 #text(castle-blue)[*Château*]. Placez en premier la Tuile Centrale (VI--VII) au centre, puis placez les Tuiles Proches (IV--V) dans l'ordre suivant:"
 
-#. type: text
-#: sections/random_scenario.typ:78
+#. type: command
+#: sections/random_scenario.typ:77
 #, no-wrap
-msgid "Player 3: Castle"
-msgstr "Joueur 3: Château"
-
-#. type: text
-#: sections/random_scenario.typ:79
-#, no-wrap
-msgid "Player 2: Inferno"
-msgstr "Joueur 2: Hadès"
-
-#. type: text
-#: sections/random_scenario.typ:80
-#, no-wrap
-msgid "Player 1: Rampart"
-msgstr "Joueur 1: Rempart"
+msgid ""
+"#steps-by-player(\n"
+"  castle: [Player 3: Castle],\n"
+"  inferno: [Player 2: Inferno],\n"
+"  rampart: [Player 1: Rampart],\n"
+")"
+msgstr ""
+"#steps-by-player(\n"
+"  castle: [Joueur 3: Château],\n"
+"  inferno: [Joueur 2: Hadès],\n"
+"  rampart: [Joueur 1: Rempart],\n"
+")"
 
 #. type: text
 #: sections/random_scenario.typ:83
 #, no-wrap
 msgid "Then, keeping the same order, place Far (II--III) Map Tiles, and finally Starting (I) Map Tiles:"
 msgstr "Puis, continuez avec le même ordre pour les Tuiles Lointaines (II--III), et Les Tuiles de Départ (I):"
+
+#. type: command
+#: sections/random_scenario.typ:85
+#, no-wrap
+msgid "#last-steps"
+msgstr "#last-steps"
+
+#. type: command
+#: sections/random_scenario.typ:87
+#, no-wrap
+msgid "#pagebreak() // before: == Player Setup"
+msgstr "#pagebreak()"
 
 #. type: text
 #: sections/random_scenario.typ:89
@@ -230,127 +241,93 @@ msgstr "PRÉPARATION DES JOUEURS"
 msgid "Choose your *starting conditions* and *Town strength*."
 msgstr "Choisissez vos *Conditions de Départ* et la *Force de la Ville*."
 
-#. type: text
-#: sections/random_scenario.typ:98
+#. type: command
+#: sections/random_scenario.typ:93
 #, no-wrap
-msgid "Starting Conditions"
-msgstr "Conditions de Départ"
+msgid "#v(4pt)"
+msgstr "#v(4pt)"
 
-#. In English: 12% - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:100
+#. type: command
+#: sections/random_scenario.typ:95
 #, no-wrap
-msgid "Layout: width of the first column of the starting table"
-msgstr "14%"
+msgid ""
+"#table-frame(\n"
+"  height: 13.76cm,\n"
+"  table-rows(\n"
+"    title: [Starting Conditions],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Stingy], [Fair], [Generous]),\n"
+"    heights: (1.8cm, 1.4cm),\n"
+"    align-cells: left,\n"
+"    [Army],\n"
+"      [2 × \"Few\" cheapest :bronze: Units],\n"
+"      [\"Pack\" of cheap :bronze: Units \\ \"Few\" chosen :bronze: Units],\n"
+"      [\"Pack\" of chosen :bronze: Units \\ \"Few\" cheap :silver: Units],\n"
+"    [Starting Resources],\n"
+"      [10~:gold:, 3~:building_materials:, 1~:valuables:],\n"
+"      [16~:gold:, 5~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 8~:building_materials:, 2~:valuables:],\n"
+"  ),\n"
+"  table-rows(\n"
+"    title: [Town Strength],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Settlement], [City], [Capitol]),\n"
+"    heights: (1.4cm, 2.0cm),\n"
+"    align-cells: left,\n"
+"    [Starting Income],\n"
+"      [10~:gold:, 0~:building_materials:, 0~:valuables:],\n"
+"      [15~:gold:, 0~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 2~:building_materials:, 1~:valuables:],\n"
+"    [Town Buildings],\n"
+"      [:bronze: Dwelling],\n"
+"      [:bronze: Dwelling \\ City Hall],\n"
+"      [:bronze: Dwelling \\ City Hall \\ Citadel],\n"
+"  ),\n"
+")"
+msgstr ""
+"#table-frame(\n"
+"  height: 13.76cm,\n"
+"  table-rows(\n"
+"    title: [Conditions de Départ],\n"
+"    width: 99%,\n"
+"    columns: (14%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Avare], [Honnête], [Généreux]),\n"
+"    heights: (2.4cm, 1.4cm),\n"
+"    align-cells: left,\n"
+"    [Armée],\n"
+"      [2 × Unités «Quelques» :bronze: les moins chers],\n"
+"      [Unité «Groupe» :bronze: la moins chère \\ Unité «Quelques» :bronze: au choix],\n"
+"      [Unité «Groupe» :bronze: au choix \\ Unité «Quelques» :silver: la moins chère],\n"
+"    [Ressources de Départ],\n"
+"      [10~:gold:, 3~:building_materials:, 1~:valuables:],\n"
+"      [16~:gold:, 5~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 8~:building_materials:, 2~:valuables:],\n"
+"  ),\n"
+"  table-rows(\n"
+"    title: [Force de la Ville],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Campement], [Cité], [Capitale]),\n"
+"    heights: (1.4cm, 2.0cm),\n"
+"    align-cells: left,\n"
+"    [Revenus de Départ],\n"
+"      [10~:gold:, 0~:building_materials:, 0~:valuables:],\n"
+"      [15~:gold:, 0~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 2~:building_materials:, 1~:valuables:],\n"
+"    [Bâtiments de Départ],\n"
+"      [Demeure :bronze:],\n"
+"      [Demeure :bronze: \\ Salle du Conseil],\n"
+"      [Demeure :bronze: \\ Salle du Conseil \\ Citadelle],\n"
+"  ),\n"
+")"
 
-#. type: text
-#: sections/random_scenario.typ:101
+#. type: command
+#: sections/random_scenario.typ:131
 #, no-wrap
-msgid "Stingy"
-msgstr "Avare"
-
-#. type: text
-#: sections/random_scenario.typ:101
-#, no-wrap
-msgid "Fair"
-msgstr "Honnête"
-
-#. type: text
-#: sections/random_scenario.typ:101
-#, no-wrap
-msgid "Generous"
-msgstr "Généreux"
-
-#. In English: (1.8cm, 1.4cm) - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:102
-#, no-wrap
-msgid "Layout: row heights of the starting table"
-msgstr "(2.4cm, 1.4cm)"
-
-#. type: text
-#: sections/random_scenario.typ:104
-#, no-wrap
-msgid "Army"
-msgstr "Armée"
-
-#. type: text
-#: sections/random_scenario.typ:105
-#, no-wrap
-msgid "2 × \"Few\" cheapest :bronze: Units"
-msgstr "2 × Unités «Quelques» :bronze: les moins chers"
-
-#. type: text
-#: sections/random_scenario.typ:106
-#, no-wrap
-msgid "\"Pack\" of cheap :bronze: Units \\ \"Few\" chosen :bronze: Units"
-msgstr "Unité «Groupe» :bronze: la moins chère \\ Unité «Quelques» :bronze: au choix"
-
-#. type: text
-#: sections/random_scenario.typ:107
-#, no-wrap
-msgid "\"Pack\" of chosen :bronze: Units \\ \"Few\" cheap :silver: Units"
-msgstr "Unité «Groupe» :bronze: au choix \\ Unité «Quelques» :silver: la moins chère"
-
-#. type: text
-#: sections/random_scenario.typ:108
-#, no-wrap
-msgid "Starting Resources"
-msgstr "Ressources de Départ"
-
-#. type: text
-#: sections/random_scenario.typ:114
-#, no-wrap
-msgid "Town Strength"
-msgstr "Force de la Ville"
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "Settlement"
-msgstr "Campement"
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "City"
-msgstr "Cité"
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "Capitol"
-msgstr "Capitale"
-
-#. type: text
-#: sections/random_scenario.typ:120
-#, no-wrap
-msgid "Starting Income"
-msgstr "Revenus de Départ"
-
-#. type: text
-#: sections/random_scenario.typ:124
-#, no-wrap
-msgid "Town Buildings"
-msgstr "Bâtiments de Départ"
-
-#. type: text
-#: sections/random_scenario.typ:125
-#, no-wrap
-msgid ":bronze: Dwelling"
-msgstr "Demeure :bronze:"
-
-#. type: text
-#: sections/random_scenario.typ:126
-#, no-wrap
-msgid ":bronze: Dwelling \\ City Hall"
-msgstr "Demeure :bronze: \\ Salle du Conseil"
-
-#. type: text
-#: sections/random_scenario.typ:127
-#, no-wrap
-msgid ":bronze: Dwelling \\ City Hall \\ Citadel"
-msgstr "Demeure :bronze: \\ Salle du Conseil \\ Citadelle"
+msgid "#v(11pt)"
+msgstr "#v(11pt)"
 
 #. type: text
 #: sections/random_scenario.typ:134
@@ -405,6 +382,12 @@ msgstr "*Manche 12:*"
 #, no-wrap
 msgid "Repeat event of Round 6."
 msgstr "Répétez les événements de la Manche 6."
+
+#. type: command
+#: sections/random_scenario.typ:148
+#, no-wrap
+msgid "#next-column(spread: true) // before: == Additional Rules"
+msgstr "#next-column(spread: true)"
 
 #. type: text
 #: sections/random_scenario.typ:150

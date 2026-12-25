@@ -112,30 +112,27 @@ A number after the name changes the size: `:might-12:`.
 
 A translation is often longer than the English text.
 It must still take as many pages, and look like the page before the change.
-The English file marks the values that a translation can change, and gives each a name:
-
-- `per-language(20cm, "y of the map")` can stand in place of any value. English gets 20 cm.
-- `#show: closer.with(per-language(100%, "text spacing"))`, below `#scenario(...)`, lets a translation put paragraphs, list items and headings closer together.
-- `#per-language(none, "break before the maps")` lets a translation add a break. Leave an empty line before and after it. Otherwise it ends up in the text to translate.
-
-Every name can be used once in a file.
-If the value you need is not marked yet, mark it in the English file and run `tools/translate.sh`.
-
-The value itself goes into the `.po` file of your language, never into the English file.
-Look for the strings that start with `Layout:`. A comment shows the English value:
+The English file knows nothing about that. It holds only what the English page needs.
+Every command that stands alone is a string in the `.po` file, just as it is in the English file.
+Change its values in your translation:
 
 ```
-#. In English: 20cm - write = for the same value
-msgid "Layout: y of the map"
-msgstr "18.5cm"
+msgid "#map(\"chain_link.png\", at: (15cm, 24.57cm), caption: [MAP LAYOUT])"
+msgstr "#map(\"chain_link.png\", at: (15cm, 24.3cm), caption: [UKŁAD MAPY])"
 ```
 
-- Write `=` to take the English value. An empty string does the same, but counts as not translated.
-- Write a length (`18.5cm`), a share (`80%`), a list (`(1.4cm, 1.8cm)`), `none`, or a break: `colbreak()`, `next-column(spread: true)`, `pagebreak()`, `v(-13pt)`.
-- If a value can't be used, `tools/translate.sh` says so and the book takes the English one.
+- If nothing has to change, copy the English command.
+- To leave a command out, write `#none`.
+- To add a break, put it at the start of the text it comes before: `#colbreak() Warunki Zwycięstwa`. You can use `#colbreak()`, `#next-column(spread: true)`, `#pagebreak()` and `#v(12pt)`. It works for headings and list items too.
+- To put paragraphs, list items and headings closer together, add `#show: closer.with(80%)` below the `#scenario(...)` command, with an empty line between them.
+- A break has a note behind it, such as `#colbreak() // before: == Map Setup`. It only says where the break is. You can leave it out.
+- If a command can't be used, `tools/translate.sh` says why, and the book takes the English one.
 
-A map or a picture that stands at another place in one language does so on purpose.
-A new English value changes only the languages that have `=`.
+A command around paragraphs, such as `#columns(2)[...]`, is not a string. Its paragraphs are.
+
+When somebody changes a command in the English file, it becomes fuzzy in all translations.
+Until each of them is updated, they show the English command, with its English text and places.
+So look at the `.po` files whenever you change one.
 
 ## Bringing over a LaTeX scenario
 

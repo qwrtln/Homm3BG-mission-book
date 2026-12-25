@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2026-08-22 17:01+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,17 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#. type: text
-#: clash/arcane_artillery.typ:4
+#. type: command
+#: clash/arcane_artillery.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Tryb Starcia"
-
-#. type: text
-#: clash/arcane_artillery.typ:5 clash/arcane_artillery.typ:97
-#, no-wrap
-msgid "Arcane Artillery"
-msgstr "Mistyczna Artyleria"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Arcane Artillery],\n"
+"  image: \"images/spells/precision.png\",\n"
+") <arcane-artillery>"
+msgstr ""
+"#scenario(\n"
+"  type: [Tryb Starcia],\n"
+"  title: [Mistyczna Artyleria],\n"
+"  image: \"images/spells/precision.png\",\n"
+") <arcane-artillery>"
 
 #. type: text
 #: clash/arcane_artillery.typ:10
@@ -131,6 +135,12 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 msgid "If playing Alliance mode, alternate starting Tile placement such that allies do not start adjacent to each other."
 msgstr "Jeśli gracie w trybie Sojuszu, rozmieszczajcie początkowe Kafelki tak, by sojusznicy nie zaczynali obok siebie."
 
+#. type: command
+#: clash/arcane_artillery.typ:42
+#, no-wrap
+msgid "#next-column() // before: *For a 2-player Scenario:*"
+msgstr "#next-column()"
+
 #. type: text
 #: clash/arcane_artillery.typ:44
 #, no-wrap
@@ -196,6 +206,12 @@ msgstr "Warunki Przegranej"
 #, no-wrap
 msgid "At the end of the 12th Round, if the Dragon Utopia is not flagged by any player, all players lose the Scenario."
 msgstr "Na koniec 12. Rundy, jeśli Smocza Utopia nie zostanie oflagowana przez żadnego gracza, wszyscy przegrywają."
+
+#. type: command
+#: clash/arcane_artillery.typ:62
+#, no-wrap
+msgid "#align(center, picture(\"art/prayer.png\", width: 45%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/prayer.png\", width: 45%, opacity: 20%))"
 
 #. type: text
 #: clash/arcane_artillery.typ:64
@@ -293,61 +309,59 @@ msgstr "Na początku swojej tury gracz otrzymuje Mistyczne Pociski w liczbie ró
 msgid "_In Alliance Mode, add a Gold Unit for each extra alliance member to the Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._"
 msgstr "_W trybie Sojuszu dodaj Złotą Jednostkę za każdego dodatkowego członka sojuszu do walki o Smoczą Utopię (+1 przy drużynach 2-osobowych, +2 przy drużynach 3-osobowych)._"
 
+#. type: command
+#: clash/arcane_artillery.typ:85
+#, no-wrap
+msgid "#v(48pt)"
+msgstr "#v(48pt)"
+
+#. type: command
+#: clash/arcane_artillery.typ:87
+#, no-wrap
+msgid "#next-column(spread: true) // before: #align(center, picture(\"art/magic_arrow...."
+msgstr "#next-column(spread: true)"
+
+#. type: command
+#: clash/arcane_artillery.typ:89
+#, no-wrap
+msgid "#align(center, picture(\"art/magic_arrow.png\", width: 90%, opacity: 30%))"
+msgstr "#align(center, picture(\"art/magic_arrow.png\", width: 90%, opacity: 30%))"
+
 #. type: text
 #: clash/arcane_artillery.typ:91
 #, no-wrap
 msgid "*Players can spend Arcane Spikes during Combat to cast:*"
 msgstr "*Gracze mogą zużywać Mistyczne Pociski podczas Walki, aby rzucić:*"
 
-#. In English: 8.15cm - write = for the same value
-#. type: layout
-#: clash/arcane_artillery.typ:95
+#. type: command
+#: clash/arcane_artillery.typ:93
 #, no-wrap
-msgid "Layout: height of the spell table"
-msgstr "7.68cm"
-
-#. In English: 1.8cm - write = for the same value
-#. type: layout
-#: clash/arcane_artillery.typ:98
-#, no-wrap
-msgid "Layout: row heights of the spell table"
-msgstr "(1.4cm, 1.8cm, 1.8cm)"
-
-#. type: text
-#: clash/arcane_artillery.typ:99
-#, no-wrap
-msgid "1 Spike"
-msgstr "1 Pocisk"
-
-#. type: text
-#: clash/arcane_artillery.typ:99
-#, no-wrap
-msgid ":activation-yellow: Deal 1~:damage-yellow: to \\ the target Unit."
-msgstr ":activation-yellow: Zadaj 1~:damage-yellow: wybranej Jednostce."
-
-#. type: text
-#: clash/arcane_artillery.typ:100
-#, no-wrap
-msgid "2 Spikes"
-msgstr "2 Pociski"
-
-#. type: text
-#: clash/arcane_artillery.typ:101
-#, no-wrap
-msgid ":ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat."
-msgstr ":ongoing-yellow: Jak wyżej, plus zmniejsz :defense-yellow:~Jednostki o~1 do końca Walki."
-
-#. type: text
-#: clash/arcane_artillery.typ:102
-#, no-wrap
-msgid "3 Spikes"
-msgstr "3 Pociski"
-
-#. type: text
-#: clash/arcane_artillery.typ:103
-#, no-wrap
-msgid ":ongoing-yellow: As above, plus the Unit has its special ability negated until the end of Combat."
-msgstr ":ongoing-yellow: Jak wyżej, plus Jednostka traci zdolność specjalną do końca Walki."
+msgid ""
+"#game-table(\n"
+"  narrow: true,\n"
+"  height: 8.15cm,\n"
+"  columns: (24%, 66%),\n"
+"  title-cell: [Arcane Artillery],\n"
+"  heights: 1.8cm,\n"
+"  [1 Spike], [:activation-yellow: Deal 1~:damage-yellow: to \\ the target Unit.],\n"
+"  [2 Spikes],\n"
+"    [:ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat.],\n"
+"  [3 Spikes],\n"
+"    [:ongoing-yellow: As above, plus the Unit has its special ability negated until the end of Combat.],\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  narrow: true,\n"
+"  height: 7.68cm,\n"
+"  columns: (24%, 66%),\n"
+"  title-cell: [Mistyczna Artyleria],\n"
+"  heights: (1.4cm, 1.8cm, 1.8cm),\n"
+"  [1 Pocisk], [:activation-yellow: Zadaj 1~:damage-yellow: wybranej Jednostce.],\n"
+"  [2 Pociski],\n"
+"    [:ongoing-yellow: Jak wyżej, plus zmniejsz :defense-yellow:~Jednostki o~1 do końca Walki.],\n"
+"  [3 Pociski],\n"
+"    [:ongoing-yellow: Jak wyżej, plus Jednostka traci zdolność specjalną do końca Walki.],\n"
+")"
 
 #. type: text
 #: clash/arcane_artillery.typ:106
@@ -391,32 +405,44 @@ msgstr "Każdy gracz może rzucić tylko *jedną Mistyczną Artylerię na Rundę
 msgid "_In Alliance Mode, allies can cast Arcane Artillery on allied Unit's activation._"
 msgstr "_W trybie Sojuszu sojusznicy mogą rzucić Mistyczną Artylerię w trakcie aktywacji sojuszniczej Jednostki._"
 
-#. type: text
+#. type: command
+#: clash/arcane_artillery.typ:115
+#, no-wrap
+msgid "#pagebreak() // before: #backdrop(\"art/astrologers.png\", x: 10.5..."
+msgstr "#pagebreak()"
+
+#. type: command
+#: clash/arcane_artillery.typ:117
+#, no-wrap
+msgid "#backdrop(\"art/astrologers.png\", x: 10.5cm, y: 13.58cm, width: 21cm, opacity: 7%)"
+msgstr "#backdrop(\"art/astrologers.png\", x: 10.5cm, y: 13.58cm, width: 21cm, opacity: 7%)"
+
+#. type: command
 #: clash/arcane_artillery.typ:119
 #, no-wrap
-msgid "2-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 2-OSOBOWY"
+msgid "#map(\"arcane_artillery_2p.png\", width: 7.56cm, at: (5.7cm, 5.57cm), caption: [2-PLAYER SCENARIO])"
+msgstr "#map(\"arcane_artillery_2p.png\", width: 7.56cm, at: (5.7cm, 5.57cm), caption: [SCENARIUSZ 2-OSOBOWY])"
 
-#. type: text
+#. type: command
 #: clash/arcane_artillery.typ:120
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 3-OSOBOWY"
+msgid "#map(\"arcane_artillery_3p.png\", width: 7.98cm, at: (5.7cm, 12.88cm), caption: [3-PLAYER SCENARIO])"
+msgstr "#map(\"arcane_artillery_3p.png\", width: 7.98cm, at: (5.7cm, 12.88cm), caption: [SCENARIUSZ 3-OSOBOWY])"
 
-#. type: text
+#. type: command
 #: clash/arcane_artillery.typ:121
 #, no-wrap
-msgid "4-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 4-OSOBOWY"
+msgid "#map(\"arcane_artillery_4p.png\", width: 7.98cm, at: (14.7cm, 12.88cm), caption: [4-PLAYER SCENARIO])"
+msgstr "#map(\"arcane_artillery_4p.png\", width: 7.98cm, at: (14.7cm, 12.88cm), caption: [SCENARIUSZ 4-OSOBOWY])"
 
-#. type: text
+#. type: command
 #: clash/arcane_artillery.typ:122
 #, no-wrap
-msgid "5-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 5-OSOBOWY"
+msgid "#map(\"arcane_artillery_5p.png\", width: 7.98cm, at: (5.7cm, 21.55cm), caption: [5-PLAYER SCENARIO])"
+msgstr "#map(\"arcane_artillery_5p.png\", width: 7.98cm, at: (5.7cm, 21.55cm), caption: [SCENARIUSZ 5-OSOBOWY])"
 
-#. type: text
+#. type: command
 #: clash/arcane_artillery.typ:123
 #, no-wrap
-msgid "6-PLAYER SCENARIO"
-msgstr "SCENARIUSZ 6-OSOBOWY"
+msgid "#map(\"arcane_artillery_6p.png\", width: 7.98cm, at: (14.24cm, 21.55cm), caption: [6-PLAYER SCENARIO])"
+msgstr "#map(\"arcane_artillery_6p.png\", width: 7.98cm, at: (14.24cm, 21.55cm), caption: [SCENARIUSZ 6-OSOBOWY])"

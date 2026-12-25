@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2024-10-29 15:06+0000\n"
 "Last-Translator: krazanas <krazi321@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,11 +18,11 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.8.2-dev\n"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:3
 #, no-wrap
-msgid "Introduction"
-msgstr "Wprowadzenie"
+msgid "#chapter(title: [Introduction], image: \"images/spells/forgetfulness.png\") <introduction>"
+msgstr "#chapter(title: [Wprowadzenie], image: \"images/spells/forgetfulness.png\") <introduction>"
 
 #. type: text
 #: sections/introduction.typ:6
@@ -42,11 +42,11 @@ msgstr "Czas Gry"
 msgid "You can estimate your *minimal* play time using the following formula:"
 msgstr "Możesz oszacować swój *minimalny* czas gry, korzystając z~następującego wzoru:"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:15
 #, no-wrap
-msgid "Play Time = *_P_×_R_×5* [min]"
-msgstr "Czas Gry = *_G_×_R_×5* [min]"
+msgid "#align(center)[Play Time = *_P_×_R_×5* [min]]"
+msgstr "#align(center)[Czas Gry = *_G_×_R_×5* [min]]"
 
 #. type: text
 #: sections/introduction.typ:17
@@ -54,17 +54,17 @@ msgstr "Czas Gry = *_G_×_R_×5* [min]"
 msgid "Where:"
 msgstr "Gdzie:"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:19
 #, no-wrap
-msgid "*P* -- number of players"
-msgstr "*G* -- liczba graczy"
+msgid "#pad(left: 1em)[*P* -- number of players]"
+msgstr "#pad(left: 1em)[*G* -- liczba graczy]"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:21
 #, no-wrap
-msgid "*R* -- number of Rounds"
-msgstr "*R* -- liczba Rund"
+msgid "#pad(left: 1em)[*R* -- number of Rounds]"
+msgstr "#pad(left: 1em)[*R* -- liczba Rund]"
 
 #. type: text
 #: sections/introduction.typ:23
@@ -89,6 +89,12 @@ msgstr "Tryb Kooperacyjny"
 #, no-wrap
 msgid "In our experience, this is the best mode to enjoy with friends on the tabletop. It makes for a relaxed game, where you strategize together how to achieve the victory conditions. Every cooperative Scenario in this book brings its own unique mechanics to the game."
 msgstr "Z~naszego doświadczenia wynika, że to najlepszy tryb do wspólnej gry ze znajomymi przy stole. To spokojne rozgrywki, w~których wspólnie planujecie, jak spełnić warunki zwycięstwa. Każdy kooperacyjny Scenariusz w~tej księdze wnosi do gry własne, unikalne mechaniki."
+
+#. type: command
+#: sections/introduction.typ:36
+#, no-wrap
+msgid "#next-column(spread: true) // before: If you're new to the game and want to tr..."
+msgstr "#next-column(spread: true)"
 
 #. type: text
 #: sections/introduction.typ:38
@@ -150,6 +156,12 @@ msgstr "Więcej Scenariuszy"
 msgid "Check out the #link(\"https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/drafts/drafts.pdf\")[Draft Scenarios] booklet. It collects new Scenarios that wait for playtests before they graduate into this book. Play them and share your feedback to help them get here."
 msgstr "Zajrzyj do książeczki #link(\"https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/drafts/drafts.pdf\")[Draft Scenarios] (w~języku angielskim). Zawiera ona nowe Scenariusze, które czekają na testy, zanim trafią do tej księgi. Zagraj w~nie i~podziel się opinią, aby pomóc autorom."
 
+#. type: command
+#: sections/introduction.typ:78
+#, no-wrap
+msgid "#next-column(spread: true) // before: == General Recommendations"
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: sections/introduction.typ:80
 #, no-wrap
@@ -191,3 +203,15 @@ msgstr "Karty Ekonomii (zwłaszcza te dające :gold: i~:valuables:) należą do 
 #, no-wrap
 msgid "More often than not, it's not worth holding onto a Card for too long. It's better to cycle through your Deck quickly rather than keep that special Card for multiple Rounds for the best occasion."
 msgstr "Na ogół nie opłaca się zbyt długo trzymać Karty na ręce. Lepiej szybko przechodzić przez Talię, niż przez wiele Rund trzymać specjalną Kartę w~oczekiwaniu na najlepszą okazję."
+
+#. type: command
+#: sections/introduction.typ:91 sections/introduction.typ:95
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
+#: sections/introduction.typ:93
+#, no-wrap
+msgid "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
+msgstr "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"

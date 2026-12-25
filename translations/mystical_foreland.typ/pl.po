@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2026-11-19 20:36+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,604 +17,618 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#. type: text
-#: clash/mystical_foreland.typ:4
+#. type: command
+#: clash/mystical_foreland.typ:3
 #, no-wrap
-msgid "Clash/Alliance Scenario"
-msgstr "Starcie/Tryb Sojuszu"
+msgid ""
+"#scenario(\n"
+"  type: [Clash/Alliance Scenario],\n"
+"  title: [Mystical Foreland],\n"
+"  image: \"images/skills/pathfinding.png\",\n"
+") <mystical-foreland>"
+msgstr ""
+"#scenario(\n"
+"  type: [Starcie/Tryb Sojuszu],\n"
+"  title: [Tajemne Rubieże],\n"
+"  image: \"images/skills/pathfinding.png\",\n"
+") <mystical-foreland>\n"
+"\n"
+"#show: closer.with(80%)"
 
 #. type: text
-#: clash/mystical_foreland.typ:5
-#, no-wrap
-msgid "Mystical Foreland"
-msgstr "Tajemne Rubieże"
-
-#. In English: 100% - write = for the same value
-#. type: layout
-#: clash/mystical_foreland.typ:9
-#, no-wrap
-msgid "Layout: text spacing"
-msgstr "80%"
-
-#. type: text
-#: clash/mystical_foreland.typ:13
+#: clash/mystical_foreland.typ:11
 #, no-wrap
 msgid "*Author:* BoberL"
 msgstr "*Autor:* BoberL"
 
 #. type: text
-#: clash/mystical_foreland.typ:15
+#: clash/mystical_foreland.typ:13
 #, no-wrap
 msgid "_Colonization of the unseen lands went well, until your scouts brought news of unknown horse trails by the nearby lake. You are not the only one looking for the Mystical Foreland. Double the nightguard and move out at dawn._"
 msgstr "_Kolonizacja nieznanych ziem szła dobrze, dopóki twoi zwiadowcy nie przynieśli wieści o~nieznanych śladach koni nad pobliskim jeziorem. Nie tylko ty szukasz Tajemnych Rubieży. Podwój nocną straż i~wyrusz o~świcie._"
 
 #. type: text
-#: clash/mystical_foreland.typ:19
+#: clash/mystical_foreland.typ:17
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Długość Scenariusza"
 
 #. type: text
-#: clash/mystical_foreland.typ:21
+#: clash/mystical_foreland.typ:19
 #, no-wrap
 msgid "16 Rounds"
 msgstr "16 Rund"
 
 #. type: text
-#: clash/mystical_foreland.typ:23
+#: clash/mystical_foreland.typ:21
 #, no-wrap
 msgid "Player Setup"
 msgstr "Przygotowanie Graczy"
 
 #. type: text
-#: clash/mystical_foreland.typ:25
+#: clash/mystical_foreland.typ:23
 #, no-wrap
 msgid "*Player Count:* 4"
 msgstr "*Liczba Graczy:* 4"
 
 #. type: text
-#: clash/mystical_foreland.typ:27
+#: clash/mystical_foreland.typ:25
 #, no-wrap
 msgid "*Starting Resources:* 14~:gold:, 3~:building_materials:, 1~:valuables:"
 msgstr "*Zasoby Początkowe:* 14~:gold:, 3~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: clash/mystical_foreland.typ:29
+#: clash/mystical_foreland.typ:27
 #, no-wrap
 msgid "*Starting Income:* 15~:gold:, 0~:building_materials:, 0~:valuables:"
 msgstr "*Początkowy Przychód:* 15~:gold:, 0~:building_materials:, 0~:valuables:"
 
 #. type: text
-#: clash/mystical_foreland.typ:31
+#: clash/mystical_foreland.typ:29
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Jednostki Początkowe:*"
 
 #. type: text
-#: clash/mystical_foreland.typ:32
+#: clash/mystical_foreland.typ:30
 #, no-wrap
 msgid "Search~(2) the :bronze: Neutral Deck"
 msgstr "Przeszukaj~(2) Neutralną Talię :bronze:"
 
 #. type: text
-#: clash/mystical_foreland.typ:33
+#: clash/mystical_foreland.typ:31
 #, no-wrap
 msgid "A \"Few\" chosen :bronze: Units"
 msgstr "„Garstka” wybranych :bronze: Jednostek"
 
 #. type: text
-#: clash/mystical_foreland.typ:35
+#: clash/mystical_foreland.typ:33
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Budynki Początkowe:* :bronze: Siedlisko"
 
 #. type: text
-#: clash/mystical_foreland.typ:37
+#: clash/mystical_foreland.typ:35
 #, no-wrap
 msgid "Map Setup"
 msgstr "Przygotowanie Mapy"
 
 #. type: text
-#: clash/mystical_foreland.typ:39
+#: clash/mystical_foreland.typ:37
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
 msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza:"
 
 #. type: text
-#: clash/mystical_foreland.typ:40
+#: clash/mystical_foreland.typ:38
 #, no-wrap
 msgid "4 × Starting (I) Map Tiles"
 msgstr "4 × Początkowe (I) Kafelki Mapy"
 
 #. type: text
-#: clash/mystical_foreland.typ:41
+#: clash/mystical_foreland.typ:39
 #, no-wrap
 msgid "8 × Far (II--III) Map Tiles"
 msgstr "8 × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
-#: clash/mystical_foreland.typ:42
+#: clash/mystical_foreland.typ:40
 #, no-wrap
 msgid "14 × Near (IV--V) Map Tiles (6 Land, 6 Sea, 2 Subterranean). These Tiles should not contain any Obelisks."
 msgstr "14 × Bliskich (IV--V) Kafelków Mapy (6~Lądu, 6~Morza, 2~Podziemi). Kafelki te nie powinny zawierać Obelisków."
 
 #. type: text
-#: clash/mystical_foreland.typ:43
+#: clash/mystical_foreland.typ:41
 #, no-wrap
 msgid "3 × Center (VI--VII) Map Tiles (1 Grail, 1 Sea, 1 Subterranean)"
 msgstr "3 × Centralne (VI--VII) Kafelki Mapy (1~Graala, 1~Morza, 1~Podziemi)"
 
 #. type: text
-#: clash/mystical_foreland.typ:45
+#: clash/mystical_foreland.typ:43
 #, no-wrap
 msgid "Green-tinted Tiles in the Scenario map layout contain *Creature Banks*."
 msgstr "Kafelki zabarwione na zielono na mapie Scenariusza zawierają *Banki Stworzeń*."
 
-#. In English: none - write = for the same value
-#. type: layout
-#: clash/mystical_foreland.typ:47
-#, no-wrap
-msgid "Layout: break before 'Victory Conditions'"
-msgstr "next-column(spread: true)"
-
 #. type: text
-#: clash/mystical_foreland.typ:49
+#: clash/mystical_foreland.typ:45
 #, no-wrap
 msgid "Victory Conditions"
-msgstr "Warunki Zwycięstwa"
+msgstr "#next-column(spread: true) Warunki Zwycięstwa"
 
 #. type: text
-#: clash/mystical_foreland.typ:51
+#: clash/mystical_foreland.typ:47
 #, no-wrap
 msgid "Obtain the Grail Token and bring it to your Faction Town, OR"
 msgstr "Zdobądź Żeton Graala i~przynieś go do Miasta swojej Frakcji, LUB"
 
 #. type: text
-#: clash/mystical_foreland.typ:52
+#: clash/mystical_foreland.typ:48
 #, no-wrap
 msgid "Eliminate all opponents."
 msgstr "Wyeliminuj wszystkich przeciwników."
 
 #. type: text
-#: clash/mystical_foreland.typ:54
+#: clash/mystical_foreland.typ:50
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Warunki Przegranej"
 
 #. type: text
-#: clash/mystical_foreland.typ:56
+#: clash/mystical_foreland.typ:52
 #, no-wrap
 msgid "If no player brings the Grail Token to their Town, all players lose the Scenario."
 msgstr "Jeśli żaden gracz nie przyniesie Graala do swojego Miasta, wszyscy przegrywają Scenariusz."
 
 #. type: text
-#: clash/mystical_foreland.typ:58
+#: clash/mystical_foreland.typ:54
 #, no-wrap
 msgid "Timed Events"
 msgstr "Wydarzenia Czasowe"
 
 #. type: text
-#: clash/mystical_foreland.typ:60
+#: clash/mystical_foreland.typ:56
 #, no-wrap
 msgid "*4th Round:*"
 msgstr "*4. Runda:*"
 
 #. type: text
-#: clash/mystical_foreland.typ:61
+#: clash/mystical_foreland.typ:57
 #, no-wrap
 msgid "Each player may immediately :reinforce: one :bronze: Unit of their choice for free, or one :silver: Unit of their choice at a cost reduced by 4~:gold:."
 msgstr "Każdy gracz może :reinforce: wybraną :bronze: Jednostkę za darmo, albo :silver: ze zniżką 4~:gold:."
 
 #. type: text
-#: clash/mystical_foreland.typ:63
+#: clash/mystical_foreland.typ:59
 #, no-wrap
 msgid "*6th Round:*"
 msgstr "*6. Runda:*"
 
 #. type: text
-#: clash/mystical_foreland.typ:64
+#: clash/mystical_foreland.typ:60
 #, no-wrap
 msgid "Remove all Black Cubes from the map except those on Learning Stones."
 msgstr "Usuń z~mapy wszystkie Czarne Kostki z~wyjątkiem tych na Kamieniach Wiedzy."
 
 #. type: text
-#: clash/mystical_foreland.typ:66
+#: clash/mystical_foreland.typ:62
 #, no-wrap
 msgid "*8th Round:*"
 msgstr "*8. Runda:*"
 
 #. type: text
-#: clash/mystical_foreland.typ:67
+#: clash/mystical_foreland.typ:63
 #, no-wrap
 msgid "Increase your :gold:, :building_materials: or :valuables: income once."
 msgstr "Każdy gracz zwiększa swój przychód :gold:, :building_materials: albo :valuables: o~1~pole."
 
 #. type: text
-#: clash/mystical_foreland.typ:69
+#: clash/mystical_foreland.typ:65
 #, no-wrap
 msgid "*9th Round:*"
 msgstr "*9. Runda:*"
 
 #. type: text
-#: clash/mystical_foreland.typ:70
+#: clash/mystical_foreland.typ:66
 #, no-wrap
 msgid "Draw and resolve an additional Event Card. Drawer rotates clockwise after each."
 msgstr "Dobierz i~rozpatrz dodatkową Kartę Wydarzenia. Po każdej z~nich zmieniaj dobierającego zgodnie z~ruchem wskazówek zegara."
 
 #. type: text
-#: clash/mystical_foreland.typ:73
+#: clash/mystical_foreland.typ:69
 #, no-wrap
 msgid "*10th Round:*"
 msgstr "*10. Runda:*"
 
 #. type: text
-#: clash/mystical_foreland.typ:74 clash/mystical_foreland.typ:82
+#: clash/mystical_foreland.typ:70 clash/mystical_foreland.typ:78
 #, no-wrap
 msgid "Repeat the Timed Events of Round 6."
 msgstr "Powtórz Wydarzenia Czasowe z~6. Rundy."
 
 #. type: text
-#: clash/mystical_foreland.typ:75
+#: clash/mystical_foreland.typ:71
 #, no-wrap
 msgid "From now on, the *Custom Combat Rule* applies (see Additional Rules below)."
 msgstr "Od tej chwili obowiązuje *Specjalna Zasada Walki* (patrz Dodatkowe Zasady)."
 
 #. type: text
-#: clash/mystical_foreland.typ:77
+#: clash/mystical_foreland.typ:73
 #, no-wrap
 msgid "*12th Round:*"
 msgstr "*12. Runda:*"
 
 #. type: text
-#: clash/mystical_foreland.typ:78
+#: clash/mystical_foreland.typ:74
 #, no-wrap
 msgid "Each player may :pay: 5~:gold: to Search~(2) the :artifact:, :skill:, or :spellpower: Deck. A player may do this up to 3 times, paying 5~:gold: each time."
 msgstr "Każdy gracz może :pay: 5~:gold:, aby Przeszukać~(2) Talię :artifact:, :skill: lub :spellpower:. Możesz to zrobić maksymalnie 3 razy, za każdym razem płacąc 5~:gold:."
 
 #. type: text
-#: clash/mystical_foreland.typ:81
+#: clash/mystical_foreland.typ:77
 #, no-wrap
 msgid "*14th Round:*"
 msgstr "*14. Runda:*"
 
+#. type: command
+#: clash/mystical_foreland.typ:81
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2, fill-page: false)["
+msgstr "#pagebreak()"
+
 #. type: text
-#: clash/mystical_foreland.typ:88
+#: clash/mystical_foreland.typ:84
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Dodatkowe Zasady"
 
 #. type: text
-#: clash/mystical_foreland.typ:90
+#: clash/mystical_foreland.typ:86
 #, no-wrap
 msgid "Setup Changes"
 msgstr "Zmiany w~Przygotowaniu"
 
 #. type: text
-#: clash/mystical_foreland.typ:92
+#: clash/mystical_foreland.typ:88
 #, no-wrap
 msgid "Before the game, remove the *Diplomacy* and *Pathfinding* Abilities, the *Den of Thieves*, *Mercenary Camp*, and *Prison* Events, and the *Ambassador's Sash* and *Diplomat's Ring* Artifacts."
 msgstr "Przed grą usuń Zdolności *Dyplomacja* i~*Znajdowanie Drogi*, Wydarzenia *Zbójecka Kryjówka*, *Obóz Najemników* i~*Więzienie* oraz Artefakty *Szarfa Ambasadora* i~*Pierścień Dyplomaty*."
 
 #. type: text
-#: clash/mystical_foreland.typ:93
+#: clash/mystical_foreland.typ:89
 #, no-wrap
 msgid "Before the game, split the :artifact: Deck by rarity into 3 separate Decks: *Relic*, *Major*, and *Minor*."
 msgstr "Przed grą podziel Talię :artifact: według rzadkości na 3 osobne Talie: *Relikty*, *Mocne* i~*Słabe*."
 
 #. type: text
-#: clash/mystical_foreland.typ:94
+#: clash/mystical_foreland.typ:90
 #, no-wrap
 msgid "Level VII Neutral Combats cannot be skipped."
 msgstr "Walk z~Jednostkami Neutralnymi VII Poziomu nie można pominąć."
 
 #. type: text
-#: clash/mystical_foreland.typ:95
+#: clash/mystical_foreland.typ:91
 #, no-wrap
 msgid "If you defeat an enemy Hero, gain 1~:experience: and Search~(2) the Ability or :artifact: Deck."
 msgstr "Jeśli pokonasz wrogiego Bohatera, zyskaj 1~:experience: i~Przeszukaj~(2) Talię Zdolności lub :artifact:."
 
 #. type: text
-#: clash/mystical_foreland.typ:96
+#: clash/mystical_foreland.typ:92
 #, no-wrap
 msgid "Depending on the difficulty, players can choose their starting bonus:"
 msgstr "W~zależności od poziomu trudności gracze mogą wybrać swoją premię początkową:"
 
 #. type: text
-#: clash/mystical_foreland.typ:97
+#: clash/mystical_foreland.typ:93
 #, no-wrap
 msgid "*Easy*: Roll 2~:resource: or 2~:treasure: and gain both bonuses *OR* Search~(4) any :artifact: Deck."
 msgstr "*Łatwy:* Rzuć 2~:resource: lub 2~:treasure: i~zyskaj obie premie *ALBO* Przeszukaj~(4) dowolną Talię :artifact:."
 
 #. type: text
-#: clash/mystical_foreland.typ:98
+#: clash/mystical_foreland.typ:94
 #, no-wrap
 msgid "*Normal*: Roll 2~:resource: or 2~:treasure: and gain one chosen bonus *OR* Search~(3) the *Major* or *Minor* :artifact: Deck."
 msgstr "*Normalny:* Rzuć 2~:resource: lub 2~:treasure: i~zyskaj wybraną premię *ALBO* Przeszukaj~(3) Talię *Mocnych* lub *Słabych* :artifact:."
 
 #. type: text
-#: clash/mystical_foreland.typ:99
+#: clash/mystical_foreland.typ:95
 #, no-wrap
 msgid "*Hard*: Roll 2~:resource: and gain one chosen bonus *OR* Search~(2) the *Major* or *Minor* :artifact: Deck."
 msgstr "*Trudny:* Rzuć 2~:resource: i~zyskaj wybraną premię *ALBO* Przeszukaj~(2) Talię *Mocnych* albo *Słabych* :artifact:."
 
 #. type: text
-#: clash/mystical_foreland.typ:100
+#: clash/mystical_foreland.typ:96
 #, no-wrap
 msgid "*Impossible*: Roll 1~:resource: and gain its bonus *OR* Search~(2) the *Minor* :artifact: Deck."
 msgstr "*Niemożliwy:* Rzuć 1~:resource: i~zyskaj jej premię *ALBO* Przeszukaj~(2) Talię *Słabych* :artifact:."
 
 #. type: text
-#: clash/mystical_foreland.typ:102
+#: clash/mystical_foreland.typ:98
 #, no-wrap
 msgid "Gameplay Rule Adjustments"
 msgstr "Zmiany w~Zasadach Rozgrywki"
 
 #. type: text
-#: clash/mystical_foreland.typ:104
+#: clash/mystical_foreland.typ:100
 #, no-wrap
 msgid "When you Search the :artifact: Deck, roll 2 Attack Dice to determine which :artifact: Deck to draw from. The result depends on the Tile your Hero stands on, as shown in the table below."
 msgstr "Przed Przeszukaniem Talii :artifact: rzuć 2 Kośćmi Ataku, aby ustalić, z~której Talii dobierasz. Wynik zależy od Kafelka, na którym stoi twój Bohater, zgodnie z~tabelą poniżej."
 
 #. type: text
-#: clash/mystical_foreland.typ:106
+#: clash/mystical_foreland.typ:102
 #, no-wrap
 msgid "If playing Alliance mode, the team that's being attacked may :pay: 10~:gold: to move either Player to the defending town and allow them to use their Deck."
 msgstr "W~trybie Sojuszu atakowana drużyna może :pay: 10~:gold:, aby przenieść dowolnego ze swoich graczy do bronionego Miasta i~pozwolić mu użyć swojej Talii."
 
 #. type: text
-#: clash/mystical_foreland.typ:108
+#: clash/mystical_foreland.typ:104
 #, no-wrap
 msgid "Map Constraints"
 msgstr "Ograniczenia Mapy"
 
 #. type: text
-#: clash/mystical_foreland.typ:110
+#: clash/mystical_foreland.typ:106
 #, no-wrap
 msgid "A Hero may not cross a *Red Border*, drawn as a red line between two Tiles in the Scenario map layout, by any means."
 msgstr "Bohater nie może w~żaden sposób przekroczyć *Czerwonej Granicy*, oznaczonej na mapie Scenariusza czerwoną linią między dwoma Kafelkami."
 
 #. type: text
-#: clash/mystical_foreland.typ:111
+#: clash/mystical_foreland.typ:107
 #, no-wrap
 msgid "The Grail Tile and the two Sea Tiles adjacent to it are also Subterranean, as marked in the Scenario map layout."
 msgstr "Kafelek Graala i~dwa sąsiadujące z~nim Kafelki Morza są Kafelkami Podziemi."
 
 #. type: text
-#: clash/mystical_foreland.typ:112
+#: clash/mystical_foreland.typ:108
 #, no-wrap
 msgid "Entering or leaving a Sea Tile costs only an extra 1~:movement:."
 msgstr "Wejście na Kafelek Morza lub opuszczenie go kosztuje tylko 1~dodatkowy :movement:."
 
 #. type: text
-#: clash/mystical_foreland.typ:113
+#: clash/mystical_foreland.typ:109
 #, no-wrap
 msgid "If playing Alliance mode, alternate starting Tile placement such that allies do not start adjacent to each other."
 msgstr "W~trybie Sojuszu rozmieśćcie początkowe Kafelki naprzemiennie w~taki sposób, by sojusznicy nie zaczynali obok siebie."
 
 #. type: text
-#: clash/mystical_foreland.typ:115
+#: clash/mystical_foreland.typ:111
 #, no-wrap
 msgid "Grail Rules"
 msgstr "Zasady Graala"
 
 #. type: text
-#: clash/mystical_foreland.typ:117
+#: clash/mystical_foreland.typ:113
 #, no-wrap
 msgid "To conquer the Grail (VII), players fight the *Grail Army* instead of the regular Neutral army. It contains the regular Neutral Units plus an extra 1~:azure: Unit and 1~:golden: Unit. Enemy Units get a permanent *Stack Token* according to the difficulty:"
 msgstr "Aby zdobyć Graala (VII), gracze walczą z~*Armią Graala* zamiast ze zwykłą armią Neutralną. Składa się ona ze zwykłych Jednostek Neutralnych oraz dodatkowej 1~:azure: i~1~:golden: Jednostki. Wrogie Jednostki otrzymują stałe *Żetony Ulepszonej Jednostki* zależnie od poziomu trudności:"
 
 #. type: text
-#: clash/mystical_foreland.typ:120
+#: clash/mystical_foreland.typ:116
 #, no-wrap
 msgid "*Easy*: 1~*Stack Token* placed on any :golden: Unit."
 msgstr "*Łatwy:* 1~*Żeton Ulepszonej Jednostki* na dowolnej :golden: Jednostce."
 
 #. type: text
-#: clash/mystical_foreland.typ:121
+#: clash/mystical_foreland.typ:117
 #, no-wrap
 msgid "*Normal*: 1~*Stack Token* placed on any :azure: Unit."
 msgstr "*Normalny:* 1~*Żeton Ulepszonej Jednostki* na dowolnej :azure: Jednostce."
 
 #. type: text
-#: clash/mystical_foreland.typ:122
+#: clash/mystical_foreland.typ:118
 #, no-wrap
 msgid "*Hard*: 2~*Stack Tokens* placed on 1~:golden: Unit and 1~:azure: Unit."
 msgstr "*Trudny:* 2~*Żetony Ulepszonej Jednostki* na 1~:golden: i~1~:azure: Jednostce."
 
 #. type: text
-#: clash/mystical_foreland.typ:123
+#: clash/mystical_foreland.typ:119
 #, no-wrap
 msgid "*Impossible*: 2~*Stack Tokens* placed on any :azure: Units."
 msgstr "*Niemożliwy:* 2~*Żetony Ulepszonej Jednostki* na :azure: Jednostkach."
 
 #. type: text
-#: clash/mystical_foreland.typ:124
+#: clash/mystical_foreland.typ:120
 #, no-wrap
 msgid "A player who is defeated in Combat or surrenders drops the Grail Token on the Field where the Hero was defeated or surrendered."
 msgstr "Pokonany lub poddający się Bohater zostawia Żeton Graala na swoim Polu."
 
 #. type: text
-#: clash/mystical_foreland.typ:125
+#: clash/mystical_foreland.typ:121
 #, no-wrap
 msgid "A player holding the Grail gains extra 1~:movement: every Turn."
 msgstr "Gracz posiadający Graala zyskuje w~każdej Turze dodatkowy 1~:movement:."
 
 #. type: text
-#: clash/mystical_foreland.typ:126
+#: clash/mystical_foreland.typ:122
 #, no-wrap
 msgid "A player holding the Grail Token has their :hand: Limit increased by 2."
 msgstr "Gracz posiadający Żeton Graala ma limit :hand: zwiększony o~2."
 
 #. type: text
-#: clash/mystical_foreland.typ:127
+#: clash/mystical_foreland.typ:123
 #, no-wrap
 msgid "If a Hero holding the Grail Token uses Angel Wings to fly over Blocked Fields, Dimension Door, Fly or Town Portal, the Grail Token is placed on the Field the Hero occupied before the move."
 msgstr "Jeśli Bohater z~Żetonem Graala użyje Skrzydeł Anioła (nad Zablokowanymi Polami), Wrót Wymiarów, Lotu lub Magicznego Portalu, Żeton zostaje na Polu sprzed ruchu."
 
 #. type: text
-#: clash/mystical_foreland.typ:129
+#: clash/mystical_foreland.typ:125
 #, no-wrap
 msgid "Neutral Unit Recruitment"
 msgstr "Rekrutacja Neutrali"
 
 #. type: text
-#: clash/mystical_foreland.typ:131
+#: clash/mystical_foreland.typ:127
 #, no-wrap
 msgid "Once during your Turn, you may :pay: one of the following costs to Search~(2) the Neutral Units Deck. Each option requires the Town Buildings listed before it. You cannot use Empowered Scouting for this Search."
 msgstr "Raz na Turę możesz :pay: jeden z~poniższych kosztów, aby Przeszukać~(2) Talię Jednostek Neutralnych. Każda opcja wymaga podanych Budynków. Nie możesz użyć Ulepszonego Odkrywania."
 
 #. type: text
-#: clash/mystical_foreland.typ:134
+#: clash/mystical_foreland.typ:130
 #, no-wrap
 msgid ":bronze: *Dwelling*: 3~:gold:, 1~:building_materials: for :bronze:"
 msgstr ":bronze: *Siedlisko:* 3~:gold:, 1~:building_materials: za :bronze:"
 
 #. type: text
-#: clash/mystical_foreland.typ:135
+#: clash/mystical_foreland.typ:131
 #, no-wrap
 msgid ":silver: *Dwelling*: 4~:gold:, 2~:building_materials: for :silver:"
 msgstr ":silver: *Siedlisko:* 4~:gold:, 2~:building_materials: za :silver:"
 
 #. type: text
-#: clash/mystical_foreland.typ:136
+#: clash/mystical_foreland.typ:132
 #, no-wrap
 msgid ":golden: *Dwelling*: 6~:gold:, 3~:building_materials:, 1~:valuables: for :golden:"
 msgstr ":golden: *Siedlisko:* 6~:gold:, 3~:building_materials:, 1~:valuables: za :golden:"
 
 #. type: text
-#: clash/mystical_foreland.typ:137
+#: clash/mystical_foreland.typ:133
 #, no-wrap
 msgid ":golden: *Dwelling*, *Citadel*: 8~:gold:, 4~:building_materials:, 2~:valuables: for :azure:"
 msgstr ":golden: *Siedlisko*, *Cytadela:* 8~:gold:, 4~:building_materials:, 2~:valuables: za :azure:"
 
 #. type: text
-#: clash/mystical_foreland.typ:139
+#: clash/mystical_foreland.typ:135
 #, no-wrap
 msgid "You may then choose one of the Units and :pay: its full cost to recruit it."
 msgstr "Możesz :recruit: jedną z~nich za pełny koszt."
 
 #. type: text
-#: clash/mystical_foreland.typ:141
+#: clash/mystical_foreland.typ:137
 #, no-wrap
 msgid "Field Rewards"
 msgstr "Efekty Pól"
 
 #. type: text
-#: clash/mystical_foreland.typ:143
+#: clash/mystical_foreland.typ:139
 #, no-wrap
 msgid "*Temple of the Sea*: 15~:gold:. Search~(3) the :artifact: Deck *twice*. You may remove 2 Statistic Cards from your Deck or Discard Pile and take their Empowered counterparts into your hand in their stead."
 msgstr "*Świątynia Morza:* 15~:gold:. *Dwukrotnie* Przeszukaj~(3) Talię :artifact:. Możesz usunąć 2 Karty Statystyk z~Talii lub stosu kart odrzuconych i~wziąć na rękę ich Ulepszone odpowiedniki."
 
+#. type: command
+#: clash/mystical_foreland.typ:143
+#, no-wrap
+msgid "#next-column() // before: - *Random Town:* You may :recruit: and :..."
+msgstr "#next-column()"
+
 #. type: text
-#: clash/mystical_foreland.typ:149
+#: clash/mystical_foreland.typ:145
 #, no-wrap
 msgid "*Random Town:* You may :recruit: and :reinforce: one of the Units from the defending Town for half its cost, excluding :valuables: (rounded down). _Example: After defeating a Castle Army, you may now :recruit: and :reinforce: Archangels for 25~:gold: and 3~:valuables:._"
 msgstr "*Losowe Miasto:* Możesz :recruit: i~:reinforce: jedną z~Jednostek bronionego Miasta za połowę kosztu (zaokrąglając w~dół), nie licząc :valuables:. _Przykład: po pokonaniu armii Zamku możesz :recruit: i~:reinforce: Archanioły za 25~:gold: i~3~:valuables:._"
 
 #. type: text
-#: clash/mystical_foreland.typ:150
+#: clash/mystical_foreland.typ:146
 #, no-wrap
 msgid "*Cyclops Stockpile*: 10~:building_materials:, 5~:valuables:. Your Units gain a permanent +1~:attack: and +1~:initiative:, including Units you Recruit later."
 msgstr "*Kryjówka Cyklopów:* 10~:building_materials:, 5~:valuables:. Twoje Jednostki otrzymują stałe +1~:attack: i~+1~:initiative:, także zrekrutowane później."
 
 #. type: text
-#: clash/mystical_foreland.typ:151
+#: clash/mystical_foreland.typ:147
 #, no-wrap
 msgid "Stepping on a Sanctuary Field lets you Search~(2) your Deck."
 msgstr "Wejście na Pole Sanktuarium pozwala Przeszukać~(2) swoją Talię."
 
 #. type: text
-#: clash/mystical_foreland.typ:153
+#: clash/mystical_foreland.typ:149
 #, no-wrap
 msgid "Custom Combat Rule"
 msgstr "Specjalna Zasada Walki"
 
 #. type: text
-#: clash/mystical_foreland.typ:155
+#: clash/mystical_foreland.typ:151
 #, no-wrap
 msgid "Starting in the 10th Round, the following rules apply:"
 msgstr "Od 10. Rundy obowiązują następujące zasady:"
 
 #. type: text
-#: clash/mystical_foreland.typ:156
+#: clash/mystical_foreland.typ:152
 #, no-wrap
 msgid "Place one extra *Stack Token* on each enemy Neutral :golden: Unit. Do not place it in Combat against the *Grail Army* or another player."
 msgstr "Umieść dodatkowy *Żeton Ulepszonej Jednostki* na każdej wrogiej Neutralnej :golden: Jednostce (poza Walką z~*Armią Graala* lub graczem)."
 
 #. type: text
-#: clash/mystical_foreland.typ:157
+#: clash/mystical_foreland.typ:153
 #, no-wrap
 msgid "For each extra *Stack Token*, the Hero gains additional +1~:movement:."
 msgstr "Za każdy dodatkowy *Żeton Ulepszonej Jednostki* Bohater zyskuje +1~:movement:."
 
 #. type: text
-#: clash/mystical_foreland.typ:158
+#: clash/mystical_foreland.typ:154
 #, no-wrap
 msgid "For every :golden: Unit you defeat in a Neutral Combat, gain 5~:gold: and either 2~:building_materials: or 1~:valuables:."
 msgstr "Za każdą :golden: Jednostkę pokonaną w~Neutralnej Walce zyskaj 5~:gold: oraz do wyboru 2~:building_materials: lub 1~:valuables:."
 
-#. type: text
-#: clash/mystical_foreland.typ:173
+#. type: command
+#: clash/mystical_foreland.typ:157
 #, no-wrap
-msgid "Artifact Rolls"
-msgstr "Rzuty na Artefakty"
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
 
-#. type: text
-#: clash/mystical_foreland.typ:177
+#. type: command
+#: clash/mystical_foreland.typ:168
 #, no-wrap
-msgid "Type"
-msgstr "Typ"
+msgid ""
+"#game-table(\n"
+"  title: [Artifact Rolls],\n"
+"  title-gap: 11.1pt,\n"
+"  height: 9.68cm,\n"
+"  columns: (18%, 1fr, 1fr, 1fr),\n"
+"  header: ([Type], [Starting (I) \\ Far (II--III)], [Near (IV--V)], [Center (VI--VII)]),\n"
+"  header-height: 1.25cm,\n"
+"  heights: 1.8cm,\n"
+"  [Relic], rolls(\"+1 +1\"), rolls(\"+1 +1\", \"0 +1\"), rolls(\"+1 +1\", \"0 +1\", \"0 0\"),\n"
+"  [Major], rolls(\"0 +1\", \"0 0\"), rolls(\"0 0\", \"–1 +1\"), rolls(\"0 –1\", \"–1 +1\"),\n"
+"  [Minor], rolls(\"–1 –1\", \"–1 0\", \"–1 +1\"), rolls(\"–1 –1\", \"–1 0\"), rolls(\"–1 –1\"),\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  title: [Rzuty na Artefakty],\n"
+"  title-gap: 11.1pt,\n"
+"  height: 9.68cm,\n"
+"  columns: (18%, 1fr, 1fr, 1fr),\n"
+"  header: ([Typ], [Początkowy (I) \\ Daleki (II--III)], [Bliski (IV--V)], [Centralny (VI--VII)]),\n"
+"  header-height: 1.25cm,\n"
+"  heights: 1.8cm,\n"
+"  [Relikty], rolls(\"+1 +1\"), rolls(\"+1 +1\", \"0 +1\"), rolls(\"+1 +1\", \"0 +1\", \"0 0\"),\n"
+"  [Mocne], rolls(\"0 +1\", \"0 0\"), rolls(\"0 0\", \"–1 +1\"), rolls(\"0 –1\", \"–1 +1\"),\n"
+"  [Słabe], rolls(\"–1 –1\", \"–1 0\", \"–1 +1\"), rolls(\"–1 –1\", \"–1 0\"), rolls(\"–1 –1\"),\n"
+")"
 
-#. type: text
-#: clash/mystical_foreland.typ:177
-#, no-wrap
-msgid "Starting (I) \\ Far (II--III)"
-msgstr "Początkowy (I) \\ Daleki (II--III)"
-
-#. type: text
-#: clash/mystical_foreland.typ:177
-#, no-wrap
-msgid "Near (IV--V)"
-msgstr "Bliski (IV--V)"
-
-#. type: text
-#: clash/mystical_foreland.typ:177
-#, no-wrap
-msgid "Center (VI--VII)"
-msgstr "Centralny (VI--VII)"
-
-#. type: text
-#: clash/mystical_foreland.typ:180
-#, no-wrap
-msgid "Relic"
-msgstr "Relikty"
-
-#. type: text
+#. type: command
 #: clash/mystical_foreland.typ:181
 #, no-wrap
-msgid "Major"
-msgstr "Mocne"
+msgid "#v(4.4pt)"
+msgstr "#v(4.4pt)"
 
-#. type: text
-#: clash/mystical_foreland.typ:182
+#. type: command
+#: clash/mystical_foreland.typ:183
 #, no-wrap
-msgid "Minor"
-msgstr "Słabe"
+msgid "#pagebreak() // before: #backdrop(\"art/implosion.png\", x: 10.5cm..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: clash/mystical_foreland.typ:195
+#. type: command
+#: clash/mystical_foreland.typ:185
 #, no-wrap
-msgid "Grail"
-msgstr "Graal"
+msgid "#backdrop(\"art/implosion.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 10%)"
+msgstr "#backdrop(\"art/implosion.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 10%)"
 
-#. type: text
-#: clash/mystical_foreland.typ:196
+#. type: command
+#: clash/mystical_foreland.typ:187
 #, no-wrap
-msgid "Subterranean \\ Tiles"
-msgstr "Kafelki \\ Podziemi"
-
-#. type: text
-#: clash/mystical_foreland.typ:197
-#, no-wrap
-msgid "SCENARIO MAP LAYOUT"
-msgstr "UKŁAD MAPY SCENARIUSZA"
+msgid ""
+"#map(\"mystical_foreland.png\", width: 15.29cm, at: (10.5cm, 14.85cm))[\n"
+"  #pointer((91.9%, 17.3%), ((89.5%, 23.1%), (88.7%, 27.7%), (83.1%, 30.1%)))\n"
+"  #pointer((91.9%, 17.3%), (91.9%, 34.6%))\n"
+"  #pointer((91.9%, 17.3%), ((98.5%, 27.6%), (108.4%, 36.2%), (101.7%, 46.5%)), ((99.0%, 50.6%), (94.5%, 51.2%), (90.0%, 51.2%)))\n"
+"  #tag(92.13%, 38.32%)[Grail]\n"
+"  #label(91.87%, 12.72%, leading: 0.32em)[Subterranean \\ Tiles]\n"
+"  #caption-at(50%, 106.59%, size: 11.96pt)[SCENARIO MAP LAYOUT]\n"
+"]"
+msgstr ""
+"#map(\"mystical_foreland.png\", width: 15.29cm, at: (10.5cm, 14.85cm))[\n"
+"  #pointer((91.9%, 17.3%), ((89.5%, 23.1%), (88.7%, 27.7%), (83.1%, 30.1%)))\n"
+"  #pointer((91.9%, 17.3%), (91.9%, 34.6%))\n"
+"  #pointer((91.9%, 17.3%), ((98.5%, 27.6%), (108.4%, 36.2%), (101.7%, 46.5%)), ((99.0%, 50.6%), (94.5%, 51.2%), (90.0%, 51.2%)))\n"
+"  #tag(92.13%, 38.32%)[Graal]\n"
+"  #label(91.87%, 12.72%, leading: 0.32em)[Kafelki \\ Podziemi]\n"
+"  #caption-at(50%, 106.59%, size: 11.96pt)[UKŁAD MAPY SCENARIUSZA]\n"
+"]"

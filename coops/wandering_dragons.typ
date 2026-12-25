@@ -6,8 +6,6 @@
   image: "images/quiet_eye_of_the_dragon.png",
 ) <wandering-dragons>
 
-#show: closer.with(per-language(100%, "text spacing"))
-
 #columns(2, fill-page: false)[
   *Authors:* Niilo Salonen, Juhani Salonen
 
@@ -98,12 +96,12 @@
   - *Obelisk:* Roll :treasure: and :resource: and resolve both.
 ]
 
-#backdrop("art/fireball.png", x: 10.73cm, y: per-language(20.16cm, "y of the picture fireball"), width: 17.85cm, opacity: 7%)
+#backdrop("art/fireball.png", x: 10.73cm, y: 20.16cm, width: 17.85cm, opacity: 7%)
 
-#map("wandering_dragons_2p.png", width: 12.03cm, at: (13cm, per-language(15.49cm, "y of the picture wandering_dragons_2p")))[
+#map("wandering_dragons_2p.png", width: 12.03cm, at: (13cm, 15.49cm))[
   #caption-at(70.79%, 103.68%)[2-PLAYER SCENARIO]
 ]
 
-#map("wandering_dragons_3p.png", width: 10.62cm, at: (7.2cm, per-language(21.99cm, "y of the picture wandering_dragons_3p")))[
-  #caption-at(per-language(95.2%, "x of the 3-player map caption"), 58.51%)[3-PLAYER SCENARIO]
+#map("wandering_dragons_3p.png", width: 10.62cm, at: (7.2cm, 21.99cm))[
+  #caption-at(95.2%, 58.51%)[3-PLAYER SCENARIO]
 ]

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-11-14 17:56+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.8\n"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:3
 #, no-wrap
-msgid "Introduction"
-msgstr "Introduction"
+msgid "#chapter(title: [Introduction], image: \"images/spells/forgetfulness.png\") <introduction>"
+msgstr "#chapter(title: [Introduction], image: \"images/spells/forgetfulness.png\") <introduction>"
 
 #. type: text
 #: sections/introduction.typ:6
@@ -41,11 +41,11 @@ msgstr "Temps de Jeu"
 msgid "You can estimate your *minimal* play time using the following formula:"
 msgstr "Vous pouvez estimer votre temps de jeu *minimal* avec la formule suivante:"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:15
 #, no-wrap
-msgid "Play Time = *_P_×_R_×5* [min]"
-msgstr "Temps de Jeu = *_P_×_R_×5* [min]"
+msgid "#align(center)[Play Time = *_P_×_R_×5* [min]]"
+msgstr "#align(center)[Temps de Jeu = *_P_×_R_×5* [min]]"
 
 #. type: text
 #: sections/introduction.typ:17
@@ -53,17 +53,17 @@ msgstr "Temps de Jeu = *_P_×_R_×5* [min]"
 msgid "Where:"
 msgstr "Avec:"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:19
 #, no-wrap
-msgid "*P* -- number of players"
-msgstr "*P* -- nombre de Joueurs"
+msgid "#pad(left: 1em)[*P* -- number of players]"
+msgstr "#pad(left: 1em)[*P* -- nombre de Joueurs]"
 
-#. type: text
+#. type: command
 #: sections/introduction.typ:21
 #, no-wrap
-msgid "*R* -- number of Rounds"
-msgstr "*R* -- nombre de Manches"
+msgid "#pad(left: 1em)[*R* -- number of Rounds]"
+msgstr "#pad(left: 1em)[*R* -- nombre de Manches]"
 
 #. type: text
 #: sections/introduction.typ:23
@@ -88,6 +88,12 @@ msgstr "MODE COOPÉRATIF"
 #, no-wrap
 msgid "In our experience, this is the best mode to enjoy with friends on the tabletop. It makes for a relaxed game, where you strategize together how to achieve the victory conditions. Every cooperative Scenario in this book brings its own unique mechanics to the game."
 msgstr "D'après notre expérience, c'est le meilleur mode pour jouer entre amis sur la table. Il offre une partie détendue, où vous élaborez ensemble une stratégie pour atteindre les conditions de victoire. Chaque scénario coopératif de ce livre apporte au jeu ses propres mécaniques uniques."
+
+#. type: command
+#: sections/introduction.typ:36
+#, no-wrap
+msgid "#next-column(spread: true) // before: If you're new to the game and want to tr..."
+msgstr "#next-column(spread: true)"
 
 #. type: text
 #: sections/introduction.typ:38
@@ -149,6 +155,12 @@ msgstr "Autres Scénarios"
 msgid "Check out the #link(\"https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/drafts/drafts.pdf\")[Draft Scenarios] booklet. It collects new Scenarios that wait for playtests before they graduate into this book. Play them and share your feedback to help them get here."
 msgstr "Découvrez le livret des #link(\"https://raw.githubusercontent.com/qwrtln/Homm3BG-mission-book-build-artifacts/drafts/drafts.pdf\")[Scénarios Brouillons] : de nouveaux scénarios en attente de tests. Jouez-y et partagez vos retours !"
 
+#. type: command
+#: sections/introduction.typ:78
+#, no-wrap
+msgid "#next-column(spread: true) // before: == General Recommendations"
+msgstr "#next-column(spread: true)"
+
 #. type: text
 #: sections/introduction.typ:80
 #, no-wrap
@@ -190,3 +202,15 @@ msgstr "Les cartes Économie (surtout :gold: et :valuables:) comptent parmi les 
 #, no-wrap
 msgid "More often than not, it's not worth holding onto a Card for too long. It's better to cycle through your Deck quickly rather than keep that special Card for multiple Rounds for the best occasion."
 msgstr "Il ne vaut souvent pas la peine de garder une carte trop longtemps. Mieux vaut faire tourner votre deck que conserver une carte spéciale plusieurs manches pour la meilleure occasion."
+
+#. type: command
+#: sections/introduction.typ:91 sections/introduction.typ:95
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
+#: sections/introduction.typ:93
+#, no-wrap
+msgid "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
+msgstr "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"

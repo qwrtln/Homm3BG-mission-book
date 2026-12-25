@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-05-04 14:04+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,16 +18,20 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.12-dev\n"
 
-#. In English: "layout/cover_subtitle.png" - write = for the same value
-#. type: layout
-#: sections/title_page.typ:6
+#. type: command
+#: sections/title_page.typ:3
 #, no-wrap
-msgid "Layout: picture of the subtitle"
-msgstr "\"/translations/art/cs/cover_subtitle.png\""
-
-#. In English: 357.2pt - write = for the same value
-#. type: layout
-#: sections/title_page.typ:7
-#, no-wrap
-msgid "Layout: width of the subtitle"
-msgstr "297.7pt"
+msgid ""
+"#cover(\n"
+"  \"layout/cover.jpg\",\n"
+"  title: \"layout/cover_title.png\",\n"
+"  subtitle: \"layout/cover_subtitle.png\",\n"
+"  subtitle-width: 357.2pt,\n"
+")"
+msgstr ""
+"#cover(\n"
+"  \"layout/cover.jpg\",\n"
+"  title: \"layout/cover_title.png\",\n"
+"  subtitle: \"/translations/art/cs/cover_subtitle.png\",\n"
+"  subtitle-width: 297.7pt,\n"
+")"

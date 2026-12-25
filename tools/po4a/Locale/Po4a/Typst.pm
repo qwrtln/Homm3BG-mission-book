@@ -3,14 +3,17 @@
 # What a translator gets to see, and what stays as it is:
 #
 #   * Every heading, paragraph and list item is one string. Its lines are joined.
-#   * Text in [brackets] that belongs to a command is a string of its own:
-#     #map("chain_link.png", caption: [MAP LAYOUT])  gives  MAP LAYOUT
+#   * A command that stands alone is one string too, just as it is in the file, with all its
+#     settings, so that a translation can have its own:  #map("chain_link.png", at: (15cm, 24.57cm))
+#     What a translation writes there takes the place of the command. It can be several commands,
+#     or #none for no command at all.
+#   * A command around paragraphs, such as #columns(2)[...], is not a string. Its paragraphs are.
+#   * A translation can start with a break, such as #colbreak(). It comes before the heading, the
+#     list item or the paragraph.
 #   * A command in the middle of a sentence stays in the sentence, so that the
 #     translator can move it:  Pay 2~:gold: to #link(<the-hunt>)[start the hunt].
-#   * A value that a translation can change,  per-language(20cm, "y of the map"),  gives
-#     Layout: y of the map.  The translated file gets the value from the .po file in its place.
-#   * Text in "quotes" inside a command (file names, addresses), comments and
-#     strings without a single letter, such as  5~:gold:  are left alone.
+#   * Comments, commands such as #import, and paragraphs without a single letter, such as
+#     5~:gold:  are left alone.
 #
 # docs/typst.md explains this for translators.
 
@@ -117,49 +120,133 @@ sub code {
             $i = $j;
             next;
         }
-        elsif ($c eq 'p' && substr($$t, $i, 13) eq 'per-language(' && substr($$t, $i - 1, 1) !~ /[\w-]/) {
-            $j = $self->group_end($i + 12);
-            $out .= $self->layout($i, $j);
-            $i = $j;
-            next;
-        }
         $out .= substr($$t, $i, $j - $i);
         $i = $j;
     }
     return $out;
 }
 
-# The value that a translation has for  per-language(value, "name").
-sub layout {
+# Whether a command holds paragraphs, and not just values, short texts and other commands.
+# Its paragraphs start on a new line after a bracket.
+sub holds_text {
     my ($self, $i, $end) = @_;
-    my $source = substr($self->{typst}{text}, $i, $end - $i);
-    my $line   = 1 + (substr($self->{typst}{text}, 0, $i) =~ tr/\n//);
-    my $where  = "$self->{typst}{file}:$line";
-    my ($english, $name) = $source =~ /^per-language\(\s*(.*?),\s*"([^"]+)"\s*,?\s*\)$/s
-        or die wrap_mod("po4a::typst", "%s: write per-language(value, \"name\")", $where);
-    die wrap_mod("po4a::typst", "%s: two values have the name \"%s\"", $where, $name) if $self->{typst}{names}{$name}++;
-    $english =~ s/\s+/ /g;
-    my $string = "Layout: $name";
-    my $value  = $self->translate($string, $where, 'layout', wrap => 0,
-        comment => "In English: $english - write = for the same value");
-    return $english if $value eq $string || $value =~ /^\s*=?\s*$/;
-    return $value if is_layout($value);
-    warn wrap_mod("po4a::typst", "%s: the translation has a value that can't be used, so the English one is: %s",
-        $where, encode('UTF-8', $value));
-    return $english;
+    my $t = \$self->{typst}{text};
+    while ($i < $end) {
+        my $c = substr($$t, $i, 1);
+        if ($c eq '"') { $i = $self->string_end($i); next }
+        if ($c eq '/' && $self->comment_at($i)) { $i = $self->line_end($i); next }
+        if ($c eq '[') {
+            my $close = $self->group_end($i) - 1;
+            return 1 if substr($$t, $i + 1, $close - $i - 1) =~ /^[ \t]*\n/ && $self->has_paragraph($i + 1, $close);
+            $i = $close;
+        }
+        $i++;
+    }
+    return 0;
 }
 
-# Whether a translation holds nothing but lengths, numbers, breaks and the like, or a picture.
-sub is_layout {
-    my ($value) = @_;
-    return 1 if $value =~ m{^"[\w/.-]+"$};
-    return $value =~ /^(?<value>
-        -?\d+(?:\.\d+)?(?:cm|mm|pt|em|fr|%)?
-        | none | auto | true | false
-        | (?:colbreak|next-column|pagebreak)\((?:(?:weak|spread):[ ](?:true|false))?\)
-        | [vh]\((?&value)\)
-        | \((?&value)(?:,[ ]*(?&value))*,?\)
-    )$/x;
+sub has_paragraph {
+    my ($self, $i, $end) = @_;
+    my $t = \$self->{typst}{text};
+    while ($i < $end) {
+        if (substr($$t, $i, 1) =~ /\s/) { $i++; next }
+        if ($self->comment_at($i)) { $i = $self->line_end($i); next }
+        my $j = substr($$t, $i, 1) eq '#' ? $self->command_end($i) : undef;
+        return 1 unless defined $j && $self->alone($j, $end);
+        return 1 if $self->holds_text($i, $j);
+        $i = $j;
+    }
+    return 0;
+}
+
+# Translates a whole command.
+sub command {
+    my ($self, $i, $end) = @_;
+    my $source = substr($self->{typst}{text}, $i, $end - $i);
+    my $before = substr($self->{typst}{text}, 0, $i);
+    my $line   = 1 + ($before =~ tr/\n//);
+    my ($indent) = $before =~ /([ \t]*)[^\n]*$/;
+
+    my $string = $source =~ s/\n\Q$indent\E/\n/gr;
+    # The same break can stand in a file many times, so say which one it is.
+    my $break = $string =~ /^#(?:colbreak|next-column|pagebreak)\(/;
+    if ($break && substr($self->{typst}{text}, $end) =~ m{^(?:\s|//[^\n]*\n)*([^\n]*[^\s\]][^\n]*)}) {
+        $string .= " // before: " . ($1 =~ s/^(.{40}).+/$1.../r);
+    }
+    my $translated = $self->translate($string, "$self->{typst}{file}:$line", 'command', wrap => 0);
+    return $source if $translated eq $string;
+    $translated =~ s{\s*// before: [^\n]*}{} if $break;
+    my ($safe, $problem) = $self->safe_commands($translated, $string);
+    if ($problem) {
+        warn wrap_mod("po4a::typst", "%s:%d: the translation has %s, so the English command is used: %s",
+            $self->{typst}{file}, $line, encode('UTF-8', $problem), encode('UTF-8', $translated));
+        return $source;
+    }
+    return $safe =~ s/\n(?=[^\n])/\n$indent/gr;
+}
+
+# The same as safe(), for a translation of a whole command.
+sub safe_commands {
+    my ($self, $string, $english) = @_;
+    my %names = (%{ commands() }, map { $_ => 1 } $english =~ /([a-zA-Z][\w-]*)(?=\()/g);
+    my ($out, @open) = ('');
+    pos($string) = 0;
+    while (pos($string) < length $string) {
+        if ($string =~ /\G(\s+)/gc) { $out .= $1; next }
+        if ($string =~ m{\G(//[^\n]*)}gc) { $out .= $1; next }
+        if (!@open) {
+            if ($string =~ /\G(#none)(?![\w(\[-])/gc) { $out .= $1; next }
+            if ($string =~ /\G(#show: closer\.with)(?=\()/gc) { $out .= $1; next }
+            if ($string =~ /\G(<[\w-]+>)/gc) { $out .= $1; next }
+            if ($string =~ /\G#([a-zA-Z][\w-]*)(?=[(\[])/gc) {
+                return (undef, "the unknown command #$1") unless $names{$1};
+                $out .= "#$1";
+            }
+            elsif ($out !~ /[\w)\]]$/ || $string !~ /\G[(\[]/) { return (undef, "text where only commands can be") }
+        }
+        if ($string =~ /\G("(?:[^"\\]|\\.)*")/gcs) {
+            my $quoted = $1;
+            my $file   = $quoted =~ s/^"\/?|"$//gr;
+            return (undef, "the unknown picture $quoted")
+                if $file =~ /\.(?:png|jpg|svg)$/ && index($english, $quoted) < 0 && !grep { -e "$_$file" } '', 'assets/', 'assets/maps/';
+            $out .= $quoted;
+            next;
+        }
+        if ($string =~ /\G(\[((?:\\.|[^\[\]\\]|(?1))*)\])/gcs) {
+            my ($safe, $problem) = $self->safe($2, $english);
+            return (undef, $problem) if $problem;
+            $out .= "[$safe]";
+            next;
+        }
+        $string =~ /\G(.)/gcs;
+        my $c = $1;
+        if ($c eq '(') { push @open, $c }
+        elsif ($c eq ')') { return (undef, "a ) without a (") unless pop @open }
+        elsif ($c =~ /[\[\]"]/) { return (undef, "a $c without its pair") }
+        elsif ($c =~ /[^\x20-\x7e]/) { return (undef, "the sign $c outside of a text") }
+        elsif ($c =~ /[a-zA-Z]/) {
+            $string =~ /\G([\w-]*)/gc;
+            my $name = $c . $1;
+            return (undef, "the unknown command $name") if $string =~ /\G(?=\()/ && !$names{$name};
+            $c = $name;
+        }
+        elsif ($c =~ /\d/) { $string =~ /\G([\w.%]*)/gc; $c .= $1 }
+        $out .= $c;
+    }
+    return (undef, "a ( without a )") if @open;
+    foreach my $label ($english =~ /(<[\w-]+>)$/) {
+        return (undef, "no $label, which links need") if index($out, $label) < 0;
+    }
+    return ($out, "");
+}
+
+# Takes the breaks off the start of a translation: they go before the mark of its heading or list item.
+sub breaks {
+    my ($self, $translated, $before) = @_;
+    my ($indent) = $before =~ /([ \t]*)$/;
+    my $breaks = '';
+    $breaks .= "$1\n\n$indent" while $translated =~ s/^\s*(#(?:colbreak|next-column|pagebreak|v)\([^()\[\]]*\))\s+(?=\S)//;
+    return ($breaks, $translated);
 }
 
 # Translates text from $i to $end: headings, paragraphs, lists and commands.
@@ -182,21 +269,30 @@ sub content {
             next;
         }
         # The mark of a heading or list item, or the bold part of  / +1: text
+        my $mark = '';
         if ($$t =~ m{\G(?:=+|[-+]|/ [^:\n]*:)[ ]+}gc) {
-            $out .= substr($$t, $i, pos($$t) - $i);
+            $mark = substr($$t, $i, pos($$t) - $i);
             $i = pos $$t;
         }
+        my ($breaks, $piece);
         # A command that stands alone, not in a sentence.
         if (substr($$t, $i, 1) eq '#') {
             my $j = $self->command_end($i);
             if (defined $j && $self->alone($j, $end)) {
-                $out .= $self->code($i, $j);
+                if (substr($$t, $i, $j - $i) =~ /^#(?:import|include|let|set|show)\b/ || $self->holds_text($i, $j)) {
+                    $out .= $mark . $self->code($i, $j);
+                }
+                else {
+                    ($breaks, $piece) = $mark ? $self->breaks($self->command($i, $j), $out) : ('', $self->command($i, $j));
+                    $out .= $breaks . $mark . $piece;
+                }
                 $i = $j;
                 next;
             }
         }
         my $j = $self->paragraph_end($i, $end);
-        $out .= $self->text($i, $j);
+        ($breaks, $piece) = $self->breaks($self->text($i, $j), $out);
+        $out .= $breaks . $mark . $piece;
         $i = $j;
     }
     return $out;
@@ -291,7 +387,7 @@ sub safe {
                 $out .= $settings;
                 if (index($english, $settings) < 0) {
                     return (undef, "a link to $1, which the English text does not have") if $settings =~ /(<[^<>]*>)/;
-                    return (undef, "the wrong kind of quotation marks after #$name") if $settings =~ s/"(?:[^"\\]|\\.)*"//gr =~ /[^\x00-\x7f]/;
+                    return (undef, "the wrong kind of quotation marks after #$name") if $settings =~ s/"(?:[^"\\]|\\.)*"|(\[(?:[^\[\]]|(?1))*\])//gr =~ /[^\x00-\x7f]/;
                 }
             }
             if ($string =~ /\G\[/gc) { $out .= '['; push @open, 'command' }
@@ -328,7 +424,7 @@ sub safe {
 # The commands a translator can use: all of lib/book.typ, and a few of Typst itself.
 sub commands {
     state $commands = do {
-        my %found = map { $_ => 1 } qw(box emph footnote h highlight linebreak link smallcaps strong sub super text underline v);
+        my %found = map { $_ => 1 } qw(align box colbreak emph footnote h highlight linebreak link pagebreak smallcaps strong sub super text underline v);
         open my $file, '<', 'lib/book.typ' or die wrap_mod("po4a::typst", "run this in the folder of the book: no lib/book.typ here");
         while (<$file>) { $found{$1} = 1 if /^#let ([a-zA-Z][\w-]*)/ }
         \%found;

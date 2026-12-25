@@ -6,8 +6,6 @@
   image: "images/skills/earth_magic.png",
 ) <the-ambushed-accord>
 
-#show: closer.with(per-language(100%, "text spacing"))
-
 #columns(2, fill-page: false)[
   *Author:* Wololoeren
 
@@ -97,12 +95,12 @@
   #game-table(
     title: [Difficulty Settings],
     narrow: true,
-    height: per-language(11.21cm, "height of the table"),
+    height: 11.21cm,
     width: 93%,
     columns: (28%, 1fr),
     header: ([Difficulty], [Changes to #box[Timed] Event Fights]),
     header-height: 1.6cm,
-    heights: per-language((1.6cm, 1.6cm, 2.2cm, 1.8cm), "row heights of the table"),
+    heights: (1.6cm, 1.6cm, 2.2cm, 1.8cm),
     [Easy], [Remove a Unit from every Timed Event Fight.],
     [Normal], [No Change],
     [Hard], [Add an Initiative Stack Token#mark to a #box[random] Unit of the fights on Rounds 4, 7 and 9.],
@@ -112,7 +110,7 @@
   #marked-note[See Naval-Battles Mission Book for details.]
 ]
 
-#map("the_ambushed_accord_px.png", width: 6.41cm, at: (10.5cm, per-language(23.8cm, "y of the picture the_ambushed_accord_px")))[
+#map("the_ambushed_accord_px.png", width: 6.41cm, at: (10.5cm, 23.8cm))[
   #label(74.95%, 65.5%, color: sky-blue, size: 9.96pt)[P1]
   #label(81.18%, 34.48%, color: sky-blue, size: 9.96pt)[P2]
   #label(56.23%, 12.74%, color: sky-blue, size: 9.96pt)[P3]

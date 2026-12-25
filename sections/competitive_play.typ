@@ -2,8 +2,6 @@
 
 #chapter(title: [Competitive Play], image: "images/spells/haste.png") <competitive-play>
 
-#show: closer.with(per-language(100%, "text spacing"))
-
 #v(11.5pt)
 
 #columns(2)[

@@ -6,8 +6,6 @@
   image: "images/spells/slayer.png",
 ) <the-hunt>
 
-#show: closer.with(per-language(100%, "text spacing"))
-
 #columns(2)[
   *Author:* Mateusz "MATMOT" Motyka
 
@@ -133,7 +131,7 @@
 #v(18pt)
 
 #pad(bottom: -12pt, game-table(
-  height: per-language(4.59cm, "height of the first table"),
+  height: 4.59cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),
   heights: 1.8cm,
@@ -276,7 +274,7 @@
 #v(15.5pt)
 
 #pad(bottom: -12pt, game-table(
-  height: per-language(4.08cm, "height of the second table"),
+  height: 4.08cm,
   columns: (1fr, 1fr, 1fr, 1fr),
   header: ([:bronze-20: Easy], [:silver-20: Normal], [:golden-20: Hard], [:azure-20: Impossible]),
   heights: 1.6cm,

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-06-22 00:57+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#. type: text
+#. type: command
 #: sections/random_scenario.typ:4
 #, no-wrap
-msgid "Random Scenario"
-msgstr "Losowy Scenariusz"
+msgid "#chapter(title: [Random Scenario], image: \"images/random.png\", capitals: true) <random-scenario>"
+msgstr "#chapter(title: [Losowy Scenariusz], image: \"images/random.png\", capitals: true) <random-scenario>"
 
 #. type: text
 #: sections/random_scenario.typ:7
@@ -82,6 +82,12 @@ msgstr "*Król wzgórza* -- Rozpocznij mapę ze Smoczą Utopią pośrodku. Nie m
 msgid "*Capture the Grail* -- Start a map with the Grail in the middle. Standard Grail rules apply: spend 2~:movement: to dig it up, and bring it to your Town."
 msgstr "*Zdobądź Graal* -- Rozpocznij mapę z Graalem pośrodku. Obowiązują standardowe zasady Graala: wydaj 2~:movement:, aby go wykopać, i przynieś do swojego Miasta."
 
+#. type: command
+#: sections/random_scenario.typ:32
+#, no-wrap
+msgid "#next-column() // before: == Map Size"
+msgstr "#next-column()"
+
 #. type: text
 #: sections/random_scenario.typ:34
 #, no-wrap
@@ -132,48 +138,43 @@ msgstr "*Duża (XL):* 16 Rund, rozdaj każdemu graczowi:"
 msgid "2 × Near (IV--V) Map Tiles"
 msgstr "2 × Bliskie (IV--V) Kafelki Mapy"
 
-#. type: text
-#: sections/random_scenario.typ:51
+#. type: command
+#: sections/random_scenario.typ:50
 #, no-wrap
-msgid "Central Map Tile(s)"
-msgstr "Centralne Kafelki Mapy"
+msgid ""
+"#game-table(\n"
+"  title: [Central Map Tile(s)],\n"
+"  narrow: true,\n"
+"  height: 9.68cm,\n"
+"  width: 99%,\n"
+"  columns: (1.7em, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Free-for-All], [King of the Hill], [Capture the Grail]),\n"
+"  header-height: 1.4cm,\n"
+"  heights: (1.8cm, 2.2cm, 1.8cm),\n"
+"  [S], tile(\"near-tile.png\"), tile(\"center-tile.png\") + [with a Dragon Utopia #box[(C1 or C3)]], tile(\"center-tile.png\") + [with a \\ Grail \\ #box[(C2 or C4)]],\n"
+"  [M], tile(\"medium.png\", width: 56pt), above, above,\n"
+"  [XL], tile(\"center-tile.png\"), above, above,\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  title: [Centralne Kafelki Mapy],\n"
+"  narrow: true,\n"
+"  height: 10.19cm,\n"
+"  width: 99%,\n"
+"  columns: (1.7em, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Potyczka], [Król wzgórza], [Zdobądź Graal]),\n"
+"  header-height: 1.4cm,\n"
+"  heights: (1.8cm, 2.2cm, 1.8cm),\n"
+"  [S], tile(\"near-tile.png\"), tile(\"center-tile.png\") + [ze Smoczą Utopią (C1 albo C3)], tile(\"center-tile.png\") + [z Graalem \\ (C2 albo C4)],\n"
+"  [M], tile(\"medium.png\", width: 56pt), above, above,\n"
+"  [XL], tile(\"center-tile.png\"), above, above,\n"
+")"
 
-#. In English: 9.68cm - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:53
+#. type: command
+#: sections/random_scenario.typ:65
 #, no-wrap
-msgid "Layout: height of the center table"
-msgstr "10.19cm"
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "Free-for-All"
-msgstr "Potyczka"
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "King of the Hill"
-msgstr "Król wzgórza"
-
-#. type: text
-#: sections/random_scenario.typ:56
-#, no-wrap
-msgid "Capture the Grail"
-msgstr "Zdobądź Graal"
-
-#. type: text
-#: sections/random_scenario.typ:59
-#, no-wrap
-msgid "with a Dragon Utopia #box[(C1 or C3)]"
-msgstr "ze Smoczą Utopią (C1 albo C3)"
-
-#. type: text
-#: sections/random_scenario.typ:59
-#, no-wrap
-msgid "with a \\ Grail \\ #box[(C2 or C4)]"
-msgstr "z Graalem \\ (C2 albo C4)"
+msgid "#pagebreak() // before: == Map Setup"
+msgstr "#pagebreak()"
 
 #. type: text
 #: sections/random_scenario.typ:67
@@ -193,29 +194,39 @@ msgstr "Najpierw umieść Centralny Kafelek Mapy dla twojego typu i rozmiaru Sce
 msgid "The following *example* shows building the map for a *3-player XL Free-for-All*, with player 1 playing as #text(rampart-green)[*Rampart*], player 2 as #text(inferno-red)[*Inferno*], and player 3 as #text(castle-blue)[*Castle*]. First, put the Center (VI--VII) Map Tile in the middle, and then proceed to distribute Near (IV--V) Map Tiles in the following order:"
 msgstr "Przykład poniżej pokazuje budowanie mapy dla *3-osobowej XL potyczki*, z graczem 1 grającym jako #text(rampart-green)[*Bastion*], graczem 2 jako #text(inferno-red)[*Inferno*], i graczem 3 jako #text(castle-blue)[*Zamek*]. Umieść Centralny (VI--VII) Kafelek pośrodku, a następnie umieszczaj Bliskie (IV--V) Kafelki w następującej kolejności:"
 
-#. type: text
-#: sections/random_scenario.typ:78
+#. type: command
+#: sections/random_scenario.typ:77
 #, no-wrap
-msgid "Player 3: Castle"
-msgstr "Gracz 3: Zamek"
-
-#. type: text
-#: sections/random_scenario.typ:79
-#, no-wrap
-msgid "Player 2: Inferno"
-msgstr "Gracz 2: Inferno"
-
-#. type: text
-#: sections/random_scenario.typ:80
-#, no-wrap
-msgid "Player 1: Rampart"
-msgstr "Gracz 1: Bastion"
+msgid ""
+"#steps-by-player(\n"
+"  castle: [Player 3: Castle],\n"
+"  inferno: [Player 2: Inferno],\n"
+"  rampart: [Player 1: Rampart],\n"
+")"
+msgstr ""
+"#steps-by-player(\n"
+"  castle: [Gracz 3: Zamek],\n"
+"  inferno: [Gracz 2: Inferno],\n"
+"  rampart: [Gracz 1: Bastion],\n"
+")"
 
 #. type: text
 #: sections/random_scenario.typ:83
 #, no-wrap
 msgid "Then, keeping the same order, place Far (II--III) Map Tiles, and finally Starting (I) Map Tiles:"
 msgstr "Zachowując tę samą kolejność, umieść Dalekie (II--III) Kafelki i na końcu Początkowe (I):"
+
+#. type: command
+#: sections/random_scenario.typ:85
+#, no-wrap
+msgid "#last-steps"
+msgstr "#last-steps"
+
+#. type: command
+#: sections/random_scenario.typ:87
+#, no-wrap
+msgid "#pagebreak() // before: == Player Setup"
+msgstr "#pagebreak()"
 
 #. type: text
 #: sections/random_scenario.typ:89
@@ -229,127 +240,93 @@ msgstr "PRZYGOTOWANIE GRACZY"
 msgid "Choose your *starting conditions* and *Town strength*."
 msgstr "Wybierz *warunki początkowe* i *siłę Miasta*."
 
-#. type: text
-#: sections/random_scenario.typ:98
+#. type: command
+#: sections/random_scenario.typ:93
 #, no-wrap
-msgid "Starting Conditions"
-msgstr "Warunki początkowe"
+msgid "#v(4pt)"
+msgstr "#v(4pt)"
 
-#. In English: 12% - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:100
+#. type: command
+#: sections/random_scenario.typ:95
 #, no-wrap
-msgid "Layout: width of the first column of the starting table"
-msgstr "="
+msgid ""
+"#table-frame(\n"
+"  height: 13.76cm,\n"
+"  table-rows(\n"
+"    title: [Starting Conditions],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Stingy], [Fair], [Generous]),\n"
+"    heights: (1.8cm, 1.4cm),\n"
+"    align-cells: left,\n"
+"    [Army],\n"
+"      [2 × \"Few\" cheapest :bronze: Units],\n"
+"      [\"Pack\" of cheap :bronze: Units \\ \"Few\" chosen :bronze: Units],\n"
+"      [\"Pack\" of chosen :bronze: Units \\ \"Few\" cheap :silver: Units],\n"
+"    [Starting Resources],\n"
+"      [10~:gold:, 3~:building_materials:, 1~:valuables:],\n"
+"      [16~:gold:, 5~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 8~:building_materials:, 2~:valuables:],\n"
+"  ),\n"
+"  table-rows(\n"
+"    title: [Town Strength],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Settlement], [City], [Capitol]),\n"
+"    heights: (1.4cm, 2.0cm),\n"
+"    align-cells: left,\n"
+"    [Starting Income],\n"
+"      [10~:gold:, 0~:building_materials:, 0~:valuables:],\n"
+"      [15~:gold:, 0~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 2~:building_materials:, 1~:valuables:],\n"
+"    [Town Buildings],\n"
+"      [:bronze: Dwelling],\n"
+"      [:bronze: Dwelling \\ City Hall],\n"
+"      [:bronze: Dwelling \\ City Hall \\ Citadel],\n"
+"  ),\n"
+")"
+msgstr ""
+"#table-frame(\n"
+"  height: 13.76cm,\n"
+"  table-rows(\n"
+"    title: [Warunki początkowe],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Skąpe], [Uczciwe], [Hojne]),\n"
+"    heights: (2.4cm, 1.4cm),\n"
+"    align-cells: left,\n"
+"    [Armia],\n"
+"      [2 × „Garstka” najtańszych :bronze: Jednostek],\n"
+"      [„Grupa” najtańszych :bronze: Jednostek \\ „Garstka” wybranych :bronze: Jednostek],\n"
+"      [„Grupa” wybranych :bronze: Jednostek \\ „Garstka” najtańszych :silver: Jednostek],\n"
+"    [Zasoby],\n"
+"      [10~:gold:, 3~:building_materials:, 1~:valuables:],\n"
+"      [16~:gold:, 5~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 8~:building_materials:, 2~:valuables:],\n"
+"  ),\n"
+"  table-rows(\n"
+"    title: [Siła Miasta],\n"
+"    width: 99%,\n"
+"    columns: (12%, 1fr, 1fr, 1fr),\n"
+"    header: ([], [Osada], [Ratusz], [Kapitol]),\n"
+"    heights: (1.4cm, 2.0cm),\n"
+"    align-cells: left,\n"
+"    [Przychód],\n"
+"      [10~:gold:, 0~:building_materials:, 0~:valuables:],\n"
+"      [15~:gold:, 0~:building_materials:, 1~:valuables:],\n"
+"      [20~:gold:, 2~:building_materials:, 1~:valuables:],\n"
+"    [Budynki Miasta],\n"
+"      [:bronze: Siedlisko],\n"
+"      [:bronze: Siedlisko \\ Ratusz],\n"
+"      [:bronze: Siedlisko \\ Ratusz \\ Cytadela],\n"
+"  ),\n"
+")"
 
-#. type: text
-#: sections/random_scenario.typ:101
+#. type: command
+#: sections/random_scenario.typ:131
 #, no-wrap
-msgid "Stingy"
-msgstr "Skąpe"
-
-#. type: text
-#: sections/random_scenario.typ:101
-#, no-wrap
-msgid "Fair"
-msgstr "Uczciwe"
-
-#. type: text
-#: sections/random_scenario.typ:101
-#, no-wrap
-msgid "Generous"
-msgstr "Hojne"
-
-#. In English: (1.8cm, 1.4cm) - write = for the same value
-#. type: layout
-#: sections/random_scenario.typ:102
-#, no-wrap
-msgid "Layout: row heights of the starting table"
-msgstr "(2.4cm, 1.4cm)"
-
-#. type: text
-#: sections/random_scenario.typ:104
-#, no-wrap
-msgid "Army"
-msgstr "Armia"
-
-#. type: text
-#: sections/random_scenario.typ:105
-#, no-wrap
-msgid "2 × \"Few\" cheapest :bronze: Units"
-msgstr "2 × „Garstka” najtańszych :bronze: Jednostek"
-
-#. type: text
-#: sections/random_scenario.typ:106
-#, no-wrap
-msgid "\"Pack\" of cheap :bronze: Units \\ \"Few\" chosen :bronze: Units"
-msgstr "„Grupa” najtańszych :bronze: Jednostek \\ „Garstka” wybranych :bronze: Jednostek"
-
-#. type: text
-#: sections/random_scenario.typ:107
-#, no-wrap
-msgid "\"Pack\" of chosen :bronze: Units \\ \"Few\" cheap :silver: Units"
-msgstr "„Grupa” wybranych :bronze: Jednostek \\ „Garstka” najtańszych :silver: Jednostek"
-
-#. type: text
-#: sections/random_scenario.typ:108
-#, no-wrap
-msgid "Starting Resources"
-msgstr "Zasoby"
-
-#. type: text
-#: sections/random_scenario.typ:114
-#, no-wrap
-msgid "Town Strength"
-msgstr "Siła Miasta"
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "Settlement"
-msgstr "Osada"
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "City"
-msgstr "Ratusz"
-
-#. type: text
-#: sections/random_scenario.typ:117
-#, no-wrap
-msgid "Capitol"
-msgstr "Kapitol"
-
-#. type: text
-#: sections/random_scenario.typ:120
-#, no-wrap
-msgid "Starting Income"
-msgstr "Przychód"
-
-#. type: text
-#: sections/random_scenario.typ:124
-#, no-wrap
-msgid "Town Buildings"
-msgstr "Budynki Miasta"
-
-#. type: text
-#: sections/random_scenario.typ:125
-#, no-wrap
-msgid ":bronze: Dwelling"
-msgstr ":bronze: Siedlisko"
-
-#. type: text
-#: sections/random_scenario.typ:126
-#, no-wrap
-msgid ":bronze: Dwelling \\ City Hall"
-msgstr ":bronze: Siedlisko \\ Ratusz"
-
-#. type: text
-#: sections/random_scenario.typ:127
-#, no-wrap
-msgid ":bronze: Dwelling \\ City Hall \\ Citadel"
-msgstr ":bronze: Siedlisko \\ Ratusz \\ Cytadela"
+msgid "#v(11pt)"
+msgstr "#v(11pt)"
 
 #. type: text
 #: sections/random_scenario.typ:134
@@ -404,6 +381,12 @@ msgstr "*12. Runda:*"
 #, no-wrap
 msgid "Repeat event of Round 6."
 msgstr "Powtórz wydarzenie z 6. Rundy."
+
+#. type: command
+#: sections/random_scenario.typ:148
+#, no-wrap
+msgid "#next-column(spread: true) // before: == Additional Rules"
+msgstr "#next-column(spread: true)"
 
 #. type: text
 #: sections/random_scenario.typ:150

@@ -76,9 +76,9 @@
     title-gap: 19.6pt,
     narrow: true,
     tier-size: 10pt,
-    height: per-language(16.31cm, "height of the Battlefield Conditions table"),
+    height: 16.31cm,
     columns: (15%, 1fr),
-    heights: per-language((1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm), "row heights of the Battlefield Conditions table"),
+    heights: (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm),
     [\-1/\-1], [Dense Fog – All :unit_ranged-yellow: Units gain disadvantage.],
     [\-1/0], [Raining Ash – All :unit_flying-yellow: Units gain \-2~:initiative-yellow:.],
     [\-1/+1], [Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:.],
@@ -89,8 +89,6 @@
     [+1/0], [Tail Wind – :unit_flying-yellow: Units gain +1 Movement.],
     [+1/+1], [Perfect Conditions – All :unit_ranged-yellow: Units gain advantage.],
   )
-
-  #per-language(none, "space below the Battlefield Conditions table")
 
   #v(-3.2pt)
 

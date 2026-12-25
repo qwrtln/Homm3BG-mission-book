@@ -92,10 +92,10 @@
 
   #game-table(
     narrow: true,
-    height: per-language(8.15cm, "height of the spell table"),
+    height: 8.15cm,
     columns: (24%, 66%),
     title-cell: [Arcane Artillery],
-    heights: per-language(1.8cm, "row heights of the spell table"),
+    heights: 1.8cm,
     [1 Spike], [:activation-yellow: Deal 1~:damage-yellow: to \ the target Unit.],
     [2 Spikes],
       [:ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat.],

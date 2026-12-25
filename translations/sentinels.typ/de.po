@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -16,17 +16,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.6\n"
 
-#. type: text
-#: coops/sentinels.typ:4
+#. type: command
+#: coops/sentinels.typ:3
 #, no-wrap
-msgid "Cooperative Scenario"
-msgstr "Kooperatives Szenario"
-
-#. type: text
-#: coops/sentinels.typ:5
-#, no-wrap
-msgid "Sentinels"
-msgstr "Wächter"
+msgid ""
+"#scenario(\n"
+"  type: [Cooperative Scenario],\n"
+"  title: [Sentinels],\n"
+"  image: \"images/sentinel.png\",\n"
+") <sentinels>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kooperatives Szenario],\n"
+"  title: [Wächter],\n"
+"  image: \"images/sentinel.png\",\n"
+") <sentinels>"
 
 #. type: text
 #: coops/sentinels.typ:10
@@ -117,6 +121,12 @@ msgstr "*Gebietsvorrat:* Jeder Spieler erhält zufällig 1 Nahes Gebiet (IV--V) 
 #, no-wrap
 msgid "*Additional Bonus:* Search (2) the Artifact Deck"
 msgstr "*Zusätzlicher Bonus:* Durchsuche (2) den Artefaktstapel"
+
+#. type: command
+#: coops/sentinels.typ:40
+#, no-wrap
+msgid "#next-column() // before: == Map Setup"
+msgstr "#next-column()"
 
 #. type: text
 #: coops/sentinels.typ:42
@@ -412,70 +422,78 @@ msgstr "Platziert die Verstärkungen in der hinteren Reihe des Gegners von links
 msgid "When a player retreats, the enemy army draws up to a minimum of 4 Units and takes these as starting Units to the next fight."
 msgstr "Wenn sich ein Spieler zurückzieht, wird die feindliche Armee auf ein Minimum von 4 Einheiten aufgefüllt. Diese sind die Starteinheiten im nächsten Kampf."
 
-#. In English: 7.51cm - write = for the same value
-#. type: layout
+#. type: command
 #: coops/sentinels.typ:118
 #, no-wrap
-msgid "Layout: y of the picture sentinels"
-msgstr "8.1cm"
+msgid "#map(\"sentinels.png\", width: 8.4cm, at: (15.5cm, 7.51cm))"
+msgstr "#map(\"sentinels.png\", width: 8.4cm, at: (15.5cm, 8.1cm))"
 
-#. type: text
-#: coops/sentinels.typ:125
+#. type: command
+#: coops/sentinels.typ:120 coops/sentinels.typ:148
 #, no-wrap
-msgid "Strength of Enemy Armies"
-msgstr "Schwierigkeitsgrad der feindlichen Armeen"
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
 
-#. In English: 15% - write = for the same value
-#. type: layout
-#: coops/sentinels.typ:127
+#. type: command
+#: coops/sentinels.typ:122
 #, no-wrap
-msgid "Layout: width of the first table column"
-msgstr "="
+msgid "#v(4pt)"
+msgstr "#v(4pt)"
 
-#. type: text
-#: coops/sentinels.typ:128
+#. type: command
+#: coops/sentinels.typ:124
 #, no-wrap
-msgid "Rounds 6 + 7"
-msgstr "Runden 6 + 7"
+msgid ""
+"#game-table(\n"
+"  title: [Strength of Enemy Armies],\n"
+"  height: 10.19cm,\n"
+"  columns: (15%, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Rounds 6 + 7], [Rounds 8 + 9], [Round 10]),\n"
+"  heights: 1.4cm,\n"
+"  [Easy],\n"
+"    [:bronze::silver::silver::silver::golden:],\n"
+"    [:silver::silver::silver::golden::golden:],\n"
+"    [:silver::silver::golden::azure:#mark \\ (2:bronze:, 4:silver:, 3:golden:, 1:azure:)],\n"
+"  [Normal],\n"
+"    [:silver::silver::silver::golden::golden:],\n"
+"    [:silver::silver::silver::golden::azure:],\n"
+"    [:golden::golden::golden::azure:#mark \\ (2:silver:, 7:golden:, 1:azure:)],\n"
+"  [Hard],\n"
+"    [:silver::silver::golden::golden::golden:],\n"
+"    [:silver::silver::golden::golden::azure:],\n"
+"    [:golden::golden::azure::azure:#mark \\ (2:silver:, 6:golden:, 2:azure:)],\n"
+"  [Impossible],\n"
+"    [:silver::golden::golden::golden::golden:],\n"
+"    [:golden::golden::golden::golden::azure:],\n"
+"    [:golden::azure::azure::azure:#mark \\ (7:golden:, 3:azure:)],\n"
+")"
+msgstr ""
+"#game-table(\n"
+"  title: [Schwierigkeitsgrad der feindlichen Armeen],\n"
+"  height: 10.19cm,\n"
+"  columns: (15%, 1fr, 1fr, 1fr),\n"
+"  header: ([], [Runden 6 + 7], [Runden 8 + 9], [Runde 10]),\n"
+"  heights: 1.4cm,\n"
+"  [Leicht],\n"
+"    [:bronze::silver::silver::silver::golden:],\n"
+"    [:silver::silver::silver::golden::golden:],\n"
+"    [:silver::silver::golden::azure:#mark \\ (2:bronze:, 4:silver:, 3:golden:, 1:azure:)],\n"
+"  [Normal],\n"
+"    [:silver::silver::silver::golden::golden:],\n"
+"    [:silver::silver::silver::golden::azure:],\n"
+"    [:golden::golden::golden::azure:#mark \\ (2:silver:, 7:golden:, 1:azure:)],\n"
+"  [Experte],\n"
+"    [:silver::silver::golden::golden::golden:],\n"
+"    [:silver::silver::golden::golden::azure:],\n"
+"    [:golden::golden::azure::azure:#mark \\ (2:silver:, 6:golden:, 2:azure:)],\n"
+"  [Unmöglich],\n"
+"    [:silver::golden::golden::golden::golden:],\n"
+"    [:golden::golden::golden::golden::azure:],\n"
+"    [:golden::azure::azure::azure:#mark \\ (7:golden:, 3:azure:)],\n"
+")"
 
-#. type: text
-#: coops/sentinels.typ:128
-#, no-wrap
-msgid "Rounds 8 + 9"
-msgstr "Runden 8 + 9"
-
-#. type: text
-#: coops/sentinels.typ:128
-#, no-wrap
-msgid "Round 10"
-msgstr "Runde 10"
-
-#. type: text
-#: coops/sentinels.typ:130
-#, no-wrap
-msgid "Easy"
-msgstr "Leicht"
-
-#. type: text
-#: coops/sentinels.typ:134
-#, no-wrap
-msgid "Normal"
-msgstr "Normal"
-
-#. type: text
-#: coops/sentinels.typ:138
-#, no-wrap
-msgid "Hard"
-msgstr "Experte"
-
-#. type: text
-#: coops/sentinels.typ:142
-#, no-wrap
-msgid "Impossible"
-msgstr "Unmöglich"
-
-#. type: text
+#. type: command
 #: coops/sentinels.typ:150
 #, no-wrap
-msgid "Always 1 Unit of Azure Dragons (starting Units of Boss Army). The rest is random."
-msgstr "Immer 1 Einheit Azurdrachen (Starteinheiten der Boss-Armee). Der Rest wird zufällig bestimmt."
+msgid "#marked-note[Always 1 Unit of Azure Dragons (starting Units of Boss Army). The rest is random.]"
+msgstr "#marked-note[Immer 1 Einheit Azurdrachen (Starteinheiten der Boss-Armee). Der Rest wird zufällig bestimmt.]"

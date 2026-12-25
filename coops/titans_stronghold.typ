@@ -6,8 +6,6 @@
   image: "images/spells/earthquake.png",
 ) <titans-stronghold>
 
-#show: closer.with(per-language(100%, "text spacing"))
-
 #columns(2)[
   *Author:* Invoceusse
 
@@ -63,7 +61,7 @@
 
   There are undefeated Units left in the Titans' Stronghold at the end of Round 16 (15 on Impossible difficulty).
 
-  #backdrop("art/shackles_of_war.png", x: per-language(11cm, "x of the picture shackles_of_war"), y: per-language(25.56cm, "y of the picture shackles_of_war"), width: per-language(6.38cm, "width of the picture shackles_of_war"), opacity: 20%, mirrored: per-language(false, "whether the picture shackles_of_war is mirrored"))
+  #backdrop("art/shackles_of_war.png", x: 11cm, y: 25.56cm, width: 6.38cm, opacity: 20%, mirrored: false)
 
   #v(18pt)
 
@@ -98,7 +96,7 @@
 
   #v(1fr)
 
-  #align(center, picture("art/dimension_door.png", width: per-language(100%, "width of the picture dimension_door"), opacity: 20%))
+  #align(center, picture("art/dimension_door.png", width: 100%, opacity: 20%))
 
   #v(1fr)
 ]

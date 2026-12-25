@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-11-14 19:06+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,165 +17,171 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.8\n"
 
-#. type: text
+#. type: command
 #: sections/competitive_play.typ:3
 #, no-wrap
-msgid "Competitive Play"
-msgstr "Jeu Compétitif"
+msgid "#chapter(title: [Competitive Play], image: \"images/spells/haste.png\") <competitive-play>"
+msgstr ""
+"#chapter(title: [Jeu Compétitif], image: \"images/spells/haste.png\") <competitive-play>\n"
+"\n"
+"#show: closer.with(90%)"
 
-#. In English: 100% - write = for the same value
-#. type: layout
+#. type: command
 #: sections/competitive_play.typ:5
 #, no-wrap
-msgid "Layout: text spacing"
-msgstr "90%"
+msgid "#v(11.5pt)"
+msgstr "#v(11.5pt)"
 
 #. type: text
-#: sections/competitive_play.typ:10
+#: sections/competitive_play.typ:8
 #, no-wrap
 msgid "We've compiled some custom rules and best practices for fair competitive play. They are intended for Clash Scenarios, where they reduce randomness and the luck factor. Keep in mind that these are just the *opinions of the authors* of this book. Enjoy!"
 msgstr "Nous avons compilé quelques règles maison et bonnes pratiques pour un jeu compétitif équitable. Elles sont destinées aux scénarios Affrontement, où elles réduisent le hasard et la part de chance. Gardez à l'esprit que ce ne sont que les *opinions des auteurs* de ce livre. Amusez-vous bien !"
 
 #. type: text
-#: sections/competitive_play.typ:15
+#: sections/competitive_play.typ:13
 #, no-wrap
 msgid "Magic Arrows"
 msgstr "Flèche Magique"
 
 #. type: text
-#: sections/competitive_play.typ:17
+#: sections/competitive_play.typ:15
 #, no-wrap
 msgid "Except for the Magic Arrow, each Spell appears exactly twice in the Spell Deck. After players prepare their starting M&M Decks, it is recommended to remove Magic Arrows from the Spell Deck until no more than two remain."
 msgstr "Hors Flèche magique, chaque sort est en double dans le deck Sort. Une fois les decks de Départ M&M préparés, il est recommandé de retirer des Flèches magiques du deck Sort jusqu'à n'en laisser que deux."
 
 #. type: text
-#: sections/competitive_play.typ:20
+#: sections/competitive_play.typ:18
 #, no-wrap
 msgid "_(Optional)_~Guaranteed~Settlement"
 msgstr "_(Optionnel)_ Enclave Garantie"
 
 #. type: text
-#: sections/competitive_play.typ:22
+#: sections/competitive_play.typ:20
 #, no-wrap
 msgid "When distributing Far Tiles (II--III) between players, each player's pool of Map Tiles must include one Settlement."
 msgstr "À la distribution des Tuiles Lointaines (II--III), chaque joueur doit avoir au moins une Tuile avec une Enclave."
 
 #. type: text
-#: sections/competitive_play.typ:24
+#: sections/competitive_play.typ:22
 #, no-wrap
 msgid "_(Optional)_ War Machines as Artifacts"
 msgstr "_(Optionnel)_ Machines de Guerre en Artefacts"
 
 #. type: text
-#: sections/competitive_play.typ:26
+#: sections/competitive_play.typ:24
 #, no-wrap
 msgid "Before the match, shuffle one Card of each War Machine into the Artifact Deck (or the Major Artifact Deck, if you split it as in Tournament Mode)."
 msgstr "Avant la partie, mélangez une carte de chaque machine de guerre dans le deck Artefact (ou Artefact Majeur, s'il est divisé comme en Mode Tournoi)."
 
 #. type: text
-#: sections/competitive_play.typ:28
+#: sections/competitive_play.typ:26
 #, no-wrap
 msgid "Round One Mulligan"
 msgstr "Mulligan Manche 1"
 
 #. type: text
-#: sections/competitive_play.typ:30
+#: sections/competitive_play.typ:28
 #, no-wrap
 msgid "At the start of your turn in the 1st Round, you may once reshuffle your hand back into your M&M Deck and draw a new starting hand."
 msgstr "Au début de votre tour de la manche 1, vous pouvez remélanger une fois votre main dans votre deck M&M et piocher une nouvelle main."
 
 #. type: text
-#: sections/competitive_play.typ:32
+#: sections/competitive_play.typ:30
 #, no-wrap
 msgid "Trading Post"
 msgstr "Comptoir"
 
 #. type: text
-#: sections/competitive_play.typ:34
+#: sections/competitive_play.typ:32
 #, no-wrap
 msgid "Although rules as written state that you can remove only one Card from your hand while visiting a Trading Post, it is recommended to allow removing as many as you like."
 msgstr "Les règles n'autorisent qu'une carte retirée de la main en visitant un Comptoir ; il est recommandé d'en autoriser autant que souhaité."
 
 #. type: text
-#: sections/competitive_play.typ:36
+#: sections/competitive_play.typ:34
 #, no-wrap
 msgid "Tier V--VII Combat on Hard+ \\ Difficulty"
 msgstr "Combat de Niveau V--VII en Difficulté \\ Difficile+"
 
 #. type: text
-#: sections/competitive_play.typ:38
+#: sections/competitive_play.typ:36
 #, no-wrap
 msgid "Treat Level V--VII Combats as one difficulty step lower when playing on Hard or Impossible. For example, a Level VII Combat on Hard will be against 2 × :azure: Neutral Units."
 msgstr "Traitez les Combats de Niveau V--VII comme s'ils étaient d'un cran de difficulté en dessous lorsque vous jouez en Difficile ou Impossible. Par exemple, un Combat de Niveau VII en Difficile affrontera 2 × Unités neutres :azure:."
 
 #. type: text
-#: sections/competitive_play.typ:41
+#: sections/competitive_play.typ:39
 #, no-wrap
 msgid "Victory Points"
 msgstr "Points de Victoire"
 
 #. type: text
-#: sections/competitive_play.typ:43
+#: sections/competitive_play.typ:41
 #, no-wrap
 msgid "When playing with the optional Victory Points from the Tournament book, the following rules apply (unless overruled by the Scenario):"
 msgstr "En jouant avec les Points de Victoire optionnels du Livre de Tournoi, les règles suivantes s'appliquent (sauf règle contraire du Scénario):"
 
 #. type: text
-#: sections/competitive_play.typ:44
+#: sections/competitive_play.typ:42
 #, no-wrap
 msgid "Faction Towns grant 1 VP."
 msgstr "La Ville de Faction donne 1 VP."
 
 #. type: text
-#: sections/competitive_play.typ:45
+#: sections/competitive_play.typ:43
 #, no-wrap
 msgid "Possessing the Grail at the end of the match grants 3 VPs. If the Grail was transported to that player's Faction Town, it grants 5 VPs instead."
 msgstr "Posséder le Graal à la fin de la partie donne 3 VPs. Si le Graal a été déposé dans la Ville de Faction, il donne à la place 5 VPs ."
 
 #. type: text
-#: sections/competitive_play.typ:46
+#: sections/competitive_play.typ:44
 #, no-wrap
 msgid "Capturing a Dragon Utopia grants 3 VPs."
 msgstr "Capturer les Terres Désolées donne 3 VPs."
 
 #. type: text
-#: sections/competitive_play.typ:48
+#: sections/competitive_play.typ:46
 #, no-wrap
 msgid "Combat with Neutral Units"
 msgstr "Combat avec Unités Neutres"
 
 #. type: text
-#: sections/competitive_play.typ:50
+#: sections/competitive_play.typ:48
 #, no-wrap
 msgid "During Combat with Neutral Units in Clash Scenarios, if a player decides to deploy their Units only on one half (left or right) of the Combat Board, the player positioning the Neutral Units must do the same."
 msgstr "Durant un Combat avec des Unités Neutres en Scénarios Affrontement, si le joueur décide de déployer ses Unités d'un seul côté (gauche ou droite) du Plateau de Combat, le joueur déployant les Unités Neutres doit faire pareil."
 
 #. type: text
-#: sections/competitive_play.typ:52
+#: sections/competitive_play.typ:50
 #, no-wrap
 msgid "Placing Neutral Units far apart only makes the other player waste :movement:, which slows the game down. The exception to this rule is when there are three Neutral :unit_ground: or :unit_flying: Units to position, as all of them must go to the front line. See examples that follow."
 msgstr "Placer les Unités Neutres éloignées ne fait que gaspiller un :movement: par l'autre joueur, ce qui rallonge le jeu. L'exception à cette règle est lorsqu'il y a trois Unités Neutres :unit_ground: ou :unit_flying: à déployer, car elles sont placées en ligne de front. Voir les exemples suivants."
 
-#. type: text
-#: sections/competitive_play.typ:63
+#. type: command
+#: sections/competitive_play.typ:55
 #, no-wrap
-msgid "Neutral Units are positioned correctly."
-msgstr "Unités neutres positionnées correctement."
+msgid "#pagebreak() // before: #block(height: 695pt, breakable: false, ..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: sections/competitive_play.typ:64
+#. type: command
+#: sections/competitive_play.typ:58
 #, no-wrap
-msgid "Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too."
-msgstr "Interdit : les Unités Nécropole sont sur la moitié gauche, les Paysans doivent donc aussi commencer à gauche."
-
-#. type: text
-#: sections/competitive_play.typ:65
-#, no-wrap
-msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
-msgstr "*Exception :* Trois Unités non-:unit_ranged: doivent être en ligne de front."
-
-#. type: text
-#: sections/competitive_play.typ:66
-#, no-wrap
-msgid "The Boars must occupy one of the green Fields."
-msgstr "Les Sangliers doivent occuper une des Cases vertes."
+msgid ""
+"#block(height: 695pt, breakable: false, grid(\n"
+"  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 11pt,\n"
+"  inset: (left: 47.6pt),\n"
+"  picture-with-text(\"examples/battle_good.png\")[Neutral Units are positioned correctly.],\n"
+"  picture-with-text(\"examples/battle_bad.png\")[Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too.],\n"
+"  picture-with-text(\"examples/battle_exception.png\")[*Exception:* Three non-:unit_ranged: Units must be positioned on the front line.],\n"
+"  picture-with-text(\"examples/battle_ranged_bad.png\")[The Boars must occupy one of the green Fields.],\n"
+"))"
+msgstr ""
+"#block(height: 695pt, breakable: false, grid(\n"
+"  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 11pt,\n"
+"  inset: (left: 47.6pt),\n"
+"  picture-with-text(\"examples/battle_good.png\")[Unités neutres positionnées correctement.],\n"
+"  picture-with-text(\"examples/battle_bad.png\")[Interdit : les Unités Nécropole sont sur la moitié gauche, les Paysans doivent donc aussi commencer à gauche.],\n"
+"  picture-with-text(\"examples/battle_exception.png\")[*Exception :* Trois Unités non-:unit_ranged: doivent être en ligne de front.],\n"
+"  picture-with-text(\"examples/battle_ranged_bad.png\")[Les Sangliers doivent occuper une des Cases vertes.],\n"
+"))"

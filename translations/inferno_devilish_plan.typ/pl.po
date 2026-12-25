@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2024-10-29 23:06+0000\n"
 "Last-Translator: krazanas <krazi321@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,23 +18,23 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.8.2-dev\n"
 
-#. type: text
-#: campaigns/inferno_devilish_plan.typ:3
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:2
 #, no-wrap
-msgid "Inferno Campaign − Dungeons and Devils"
-msgstr "Kampania Inferna − Podziemia i Diabły"
-
-#. type: text
-#: campaigns/inferno_devilish_plan.typ:4
-#, no-wrap
-msgid "1\\. A Devilish Plan"
-msgstr "1\\. Diabelski Plan"
-
-#. type: text
-#: campaigns/inferno_devilish_plan.typ:6
-#, no-wrap
-msgid "Dungeons and Devils"
-msgstr "Podziemia i Diabły"
+msgid ""
+"#scenario(\n"
+"  type: [Inferno Campaign − Dungeons and Devils],\n"
+"  title: [1\\. A Devilish Plan],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+"  campaign: [Dungeons and Devils],\n"
+") <inferno-devilish-plan>"
+msgstr ""
+"#scenario(\n"
+"  type: [Kampania Inferna − Podziemia i Diabły],\n"
+"  title: [1\\. Diabelski Plan],\n"
+"  image: \"images/spells/fire_wall.png\",\n"
+"  campaign: [Podziemia i Diabły],\n"
+") <inferno-devilish-plan>"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:10
@@ -253,331 +253,356 @@ msgstr "1 × Magiczna Strzała"
 msgid "*Abilities:* Archery (always Basic effect)"
 msgstr "*Zdolności:* Łucznictwo (zawsze efekt Podstawowy)"
 
-#. In English: 50% - write = for the same value
-#. type: layout
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:68
+#: campaigns/inferno_devilish_plan.typ:72
+#: campaigns/inferno_devilish_plan.typ:156
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
 #: campaigns/inferno_devilish_plan.typ:70
 #, no-wrap
-msgid "Layout: width of the picture slayer"
-msgstr "="
-
-#. In English: none - write = for the same value
-#. type: layout
-#: campaigns/inferno_devilish_plan.typ:74
-#, no-wrap
-msgid "Layout: break before 'Map Setup'"
-msgstr "="
+msgid "#align(center, picture(\"art/slayer.png\", width: 50%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/slayer.png\", width: 50%, opacity: 20%))"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:76
+#: campaigns/inferno_devilish_plan.typ:74
 #, no-wrap
 msgid "Map Setup"
 msgstr "Przygotowanie Mapy"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:78
+#: campaigns/inferno_devilish_plan.typ:76
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
 msgstr "Ułóż poniższe Kafelki Mapy zgodnie z układem pokazanym na mapie Scenariusza:"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:80
+#: campaigns/inferno_devilish_plan.typ:78
 #, no-wrap
 msgid "*2 × Starting (I) Map Tiles*"
 msgstr "*2 × Początkowe (I) Kafelki Mapy*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:81
+#: campaigns/inferno_devilish_plan.typ:79
 #, no-wrap
 msgid "1 × Inferno (S6)"
 msgstr "1 × Inferno (S6)"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:82
+#: campaigns/inferno_devilish_plan.typ:80
 #, no-wrap
 msgid "1 × Rampart (S4)"
 msgstr "1 × Bastion (S4)"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:84
+#: campaigns/inferno_devilish_plan.typ:82
 #, no-wrap
 msgid "*3 × Far (II--III) Map Tiles*"
 msgstr "*3 × Dalekie (II--III) Kafelki Mapy*"
 
-#. type: text
-#: campaigns/inferno_devilish_plan.typ:85
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:83
 #, no-wrap
-msgid "2 × Inferno (choose from: F16--F18, \\#F10)"
-msgstr "2 × Inferno (wybierz z: F16--F18, \\#F10)"
+msgid "#box[2 × Inferno (choose from: F16--F18, \\#F10)]"
+msgstr "#box[2 × Inferno (wybierz z: F16--F18, \\#F10)]"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:86
+#: campaigns/inferno_devilish_plan.typ:84
 #, no-wrap
 msgid "1 × Rampart (choose from: F10--F12)"
 msgstr "1 × Bastion (wybierz z: F10--F12)"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:88
+#: campaigns/inferno_devilish_plan.typ:86
 #, no-wrap
 msgid "*2 × Near (IV--V) Map Tiles*"
 msgstr "*2 × Bliskie (IV--V) Kafelki Mapy*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:89
+#: campaigns/inferno_devilish_plan.typ:87
 #, no-wrap
 msgid "2 × Rampart (N7, N8)"
 msgstr "2 × Bastion (N7, N8)"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:91
+#: campaigns/inferno_devilish_plan.typ:89
 #, no-wrap
 msgid "*1 × Center (VI--VII) Map Tile*"
 msgstr "*1 × Centralny (VI--VII) Kafelek Mapy*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:92
+#: campaigns/inferno_devilish_plan.typ:90
 #, no-wrap
 msgid "1 × Dragon Utopia Center Map Tile (C1)"
 msgstr "1 × Kafelek ze Smoczą Utopią (C1)"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:94
+#: campaigns/inferno_devilish_plan.typ:92
 #, no-wrap
 msgid "Heroes Placement"
 msgstr "Ustawienie Bohaterów"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:96
+#: campaigns/inferno_devilish_plan.typ:94
 #, no-wrap
 msgid "The Enemy Hero is represented by one Rampart Faction Hero model of your choice and appears in the center Field of the S4 Starting Map Tile."
 msgstr "Wrogi Bohater jest reprezentowany przez dowolną figurkę Bohatera Bastionu i pojawia się w środkowym polu Początkowego Kafelka S4."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:99
+#: campaigns/inferno_devilish_plan.typ:97
 #, no-wrap
 msgid "Place your Hero in the center Field of the Inferno Starting Map Tile."
 msgstr "Umieść swojego Bohatera na środkowym polu Początkowego Kafelka Mapy Inferno."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:101
+#: campaigns/inferno_devilish_plan.typ:99
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Warunki Zwycięstwa"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:103
+#: campaigns/inferno_devilish_plan.typ:101
 #, no-wrap
 msgid "Defeat the Enemy Hero and the Gold Dragons Armies."
 msgstr "Pokonaj Wrogiego Bohatera i Armię Złotych Smoków."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:105
+#: campaigns/inferno_devilish_plan.typ:103
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Warunki Przegranej"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:107
+#: campaigns/inferno_devilish_plan.typ:105
 #, no-wrap
 msgid "You lose if any of the following occur:"
 msgstr "Przegrywasz, jeśli wystąpi którakolwiek z poniższych sytuacji:"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:108
+#: campaigns/inferno_devilish_plan.typ:106
 #, no-wrap
 msgid "You lose one Combat encounter."
 msgstr "Przegrywasz jedno starcie w Walce."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:109
+#: campaigns/inferno_devilish_plan.typ:107
 #, no-wrap
 msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of Round 13."
 msgstr "Nie pokonasz Wrogiego Bohatera i Armii Złotych Smoków do końca Rundy 13."
 
-#. In English: 25.32cm - write = for the same value
-#. type: layout
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:109
+#, no-wrap
+msgid "#backdrop(\"art/fire_magic.png\", x: 5cm, y: 25.32cm, width: 3.82cm, opacity: 20%)"
+msgstr "#backdrop(\"art/fire_magic.png\", x: 5cm, y: 25.32cm, width: 3.82cm, opacity: 20%)"
+
+#. type: command
 #: campaigns/inferno_devilish_plan.typ:111
 #, no-wrap
-msgid "Layout: y of the picture fire_magic"
-msgstr "="
+msgid "#next-column() // before: == Timed Events"
+msgstr "#next-column()"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:115
+#: campaigns/inferno_devilish_plan.typ:113
 #, no-wrap
 msgid "Timed Events"
 msgstr "Wydarzenia Czasowe"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:117
+#: campaigns/inferno_devilish_plan.typ:115
 #, no-wrap
 msgid "*1st Round:*"
 msgstr "*1. Runda:*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:118
+#: campaigns/inferno_devilish_plan.typ:116
 #, no-wrap
 msgid "Read \"Introduction\" section."
 msgstr "Przeczytaj fragment „Wprowadzenie”."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:120
+#: campaigns/inferno_devilish_plan.typ:118
 #, no-wrap
 msgid "*2nd Round:*"
 msgstr "*2. Runda:*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:121
+#: campaigns/inferno_devilish_plan.typ:119
 #, no-wrap
 msgid "Read \"The Queen\" section."
 msgstr "Przeczytaj fragment „Królowa”."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:123
+#: campaigns/inferno_devilish_plan.typ:121
 #, no-wrap
 msgid "*9th Round:*"
 msgstr "*9. Runda:*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:124
+#: campaigns/inferno_devilish_plan.typ:122
 #, no-wrap
 msgid "Reinforce the \"Few\" Elves in Ivor's army to a \"Pack\" of Elves."
 msgstr "„Garstka” Elfów z Armii Ivora zostaje Wzmocniona do „Grupy” Elfów."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:125
+#: campaigns/inferno_devilish_plan.typ:123
 #, no-wrap
 msgid "Add an Ammo Cart to Ivor's Army."
 msgstr "Armia Ivora zyskuje Wóz z Amunicją."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:127
+#: campaigns/inferno_devilish_plan.typ:125
 #, no-wrap
 msgid "*10th Round:*"
 msgstr "*10. Runda:*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:128
+#: campaigns/inferno_devilish_plan.typ:126
 #, no-wrap
 msgid "Add an Arrow Tower to Ivor's Army."
 msgstr "Armia Ivora zyskuje Wieżę Łuczniczą."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:130
+#: campaigns/inferno_devilish_plan.typ:128
 #, no-wrap
 msgid "*13th Round:*"
 msgstr "*13. Runda:*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:131
+#: campaigns/inferno_devilish_plan.typ:129
 #, no-wrap
 msgid "At the end of the Round, if both the Enemy Hero and the Gold Dragons Armies are not defeated, all is lost -- you lose!"
 msgstr "Na koniec Rundy, jeśli nie zostaną pokonani Wrogi Bohater i Armia Złotych Smoków, wszystko stracone -- przegrywasz!"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:133
+#: campaigns/inferno_devilish_plan.typ:131
 #, no-wrap
 msgid "*When you complete the Scenario:*"
 msgstr "*Po ukończeniu Scenariusza:*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:134
+#: campaigns/inferno_devilish_plan.typ:132
 #, no-wrap
 msgid "Read: \"Congratulations! You have completed your quest to kill the fearsome beast, and can claim victory!\""
 msgstr "Przeczytaj: „Gratulacje! Udało ci się zabić bestię i wygrywasz grę!”"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:136
+#: campaigns/inferno_devilish_plan.typ:134
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Dodatkowe Zasady"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:138
+#: campaigns/inferno_devilish_plan.typ:136
 #, no-wrap
 msgid "During this \"Inferno\" Campaign Scenario, the following rules apply:"
 msgstr "W trakcie Scenariusza kampanii „Inferno” obowiązują następujące zasady:"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:139
+#: campaigns/inferno_devilish_plan.typ:137
 #, no-wrap
 msgid "Your Hero does not gain Experience past Level 5."
 msgstr "Twój Bohater nie zdobywa doświadczenia powyżej poziomu 5."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:140
+#: campaigns/inferno_devilish_plan.typ:138
 #, no-wrap
 msgid "The Enemy Hero does not move and only waits in their Town. They start with Walls and a Gate on their side of the Combat Board."
 msgstr "Wrogi Bohater nie porusza się i jedynie czeka w swoim Mieście. Zaczyna z Murami i Bramą."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:141
+#: campaigns/inferno_devilish_plan.typ:139
 #, no-wrap
 msgid "The N7 Map Tile cannot be entered until Ivor is defeated."
 msgstr "Na Kafelek N7 nie można wejść, dopóki Ivor nie zostanie pokonany."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:142
+#: campaigns/inferno_devilish_plan.typ:140
 #, no-wrap
 msgid "At the Dragon Utopia location, your Hero fights the Gold Dragons Army."
 msgstr "W Smoczej Utopii twój Bohater walczy z Armią Złotych Smoków."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:143
+#: campaigns/inferno_devilish_plan.typ:141
 #, no-wrap
 msgid "The \"Castle Gate\" cannot be built."
 msgstr "Nie możesz zbudować „Wrót Wymiarów”."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:144
+#: campaigns/inferno_devilish_plan.typ:142
 #, no-wrap
 msgid "If your Hero Visits an Obelisk, you may Search (2) the Ability Deck, the Artifact Deck, or the Spell Deck."
 msgstr "Jeśli twój Bohater Odwiedzi Obelisk, możesz Przeszukać (2) Talię Umiejętności, Talię Artefaktów lub Talię Zaklęć."
 
-#. In English: 27.78% - write = for the same value
-#. type: layout
-#: campaigns/inferno_devilish_plan.typ:154
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:145
 #, no-wrap
-msgid "Layout: x of the Inferno label on the map"
-msgstr "="
+msgid "#pagebreak() // before: #v(-2em)"
+msgstr "#pagebreak()"
+
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:147
+#, no-wrap
+msgid "#v(-2em)"
+msgstr "#v(-2em)"
+
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:149
+#, no-wrap
+msgid ""
+"#map(\"inferno_devilish_plan.png\", width: 18cm, at: (10.64cm, 7.89cm))[\n"
+"  #label(11.11%, 4.55%)[N8]\n"
+"  #label(72.22%, 6.17%)[N7]\n"
+"  #label(27.78%, 98.07%)[Inferno \\ Map Tiles]\n"
+"]"
+msgstr ""
+"#map(\"inferno_devilish_plan.png\", width: 18cm, at: (10.64cm, 7.89cm))[\n"
+"  #label(11.11%, 4.55%)[N8]\n"
+"  #label(72.22%, 6.17%)[N7]\n"
+"  #label(27.78%, 98.07%)[Kafelki \\ Inferna]\n"
+"]"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:154
-#, no-wrap
-msgid "Inferno \\ Map Tiles"
-msgstr "Kafelki \\ Inferna"
-
-#. type: text
-#: campaigns/inferno_devilish_plan.typ:160
+#: campaigns/inferno_devilish_plan.typ:158
 #, no-wrap
 msgid "The Story"
 msgstr "Opowieść"
 
-#. In English: 17.27cm - write = for the same value
-#. type: layout
-#: campaigns/inferno_devilish_plan.typ:164
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:160
 #, no-wrap
-msgid "Layout: y of the picture efreet"
-msgstr "="
+msgid "#v(15pt)"
+msgstr "#v(15pt)"
+
+#. type: command
+#: campaigns/inferno_devilish_plan.typ:162
+#, no-wrap
+msgid "#on-page(x: 15.9cm, y: 17.27cm, picture(\"art/efreet.jpg\", width: 7.23cm))"
+msgstr "#on-page(x: 15.9cm, y: 17.27cm, picture(\"art/efreet.jpg\", width: 7.23cm))"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:166
+#: campaigns/inferno_devilish_plan.typ:164
 #, no-wrap
 msgid "*Introduction*"
 msgstr "*Wprowadzenie*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:168
+#: campaigns/inferno_devilish_plan.typ:166
 #, no-wrap
 msgid "Our underlings have done well. They have managed to raise a volcano and erect a fort in a sparsely populated forest just outside of Erathia's border. While the Dungeon Overlords make their way underground toward the Erathian capitol, you must strike at their allies, the elves of AvLee."
 msgstr "Nasze sprawy mają się dobrze. Udało nam się otworzyć wulkan i zbudować fort w odludnym lesie rosnącym zaraz przy granicy Erathii. Prace nad tunelem prowadzącym do stolicy wroga posuwają się szybko. Twoim obecnym zadaniem jest zaatakowanie sprzymierzeńców Erathii -- Elfów z AvLee."
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:172
+#: campaigns/inferno_devilish_plan.typ:170
 #, no-wrap
 msgid "*The Queen*"
 msgstr "*Królowa*"
 
 #. type: text
-#: campaigns/inferno_devilish_plan.typ:174
+#: campaigns/inferno_devilish_plan.typ:172
 #, no-wrap
 msgid "The Gold Dragon Queen is a powerful ally of AvLee. You must find her lair and see to her demise, as this will greatly weaken the elves and make them less of a threat to our plans to destroy Erathia. Go now, and make us proud!"
 msgstr "Królowa Złotych Smoków to potężny sprzymierzeniec AvLee. Musisz odnaleźć jej legowisko i zniszczyć ją. To znacznie osłabi AvLee, a dla nas droga do Erathii stanie otworem. Odejdź teraz i powróć w chwale!"

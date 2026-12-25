@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-05-04 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,289 +18,336 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.12-dev\n"
 
-#. type: text
-#: clash/the_fractured_kingdoms.typ:4
+#. type: command
+#: clash/the_fractured_kingdoms.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Střet"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [The Fractured Kingdoms],\n"
+"  image: \"images/two_way_monolith.png\",\n"
+"  lines: 1,\n"
+") <the-fractured-kingdoms>"
+msgstr ""
+"#scenario(\n"
+"  type: [Střet],\n"
+"  title: [Rozpolcené Království],\n"
+"  image: \"images/two_way_monolith.png\",\n"
+"  lines: 1,\n"
+") <the-fractured-kingdoms>\n"
+"\n"
+"#show: closer.with(90%)"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:5
-#, no-wrap
-msgid "The Fractured Kingdoms"
-msgstr "Rozpolcené Království"
-
-#. In English: 1 - write = for the same value
-#. type: layout
-#: clash/the_fractured_kingdoms.typ:7
-#, no-wrap
-msgid "Layout: lines in the title"
-msgstr "="
-
-#. In English: 100% - write = for the same value
-#. type: layout
-#: clash/the_fractured_kingdoms.typ:10
-#, no-wrap
-msgid "Layout: text spacing"
-msgstr "90%"
-
-#. type: text
-#: clash/the_fractured_kingdoms.typ:13
+#: clash/the_fractured_kingdoms.typ:11
 #, no-wrap
 msgid "*Author:* mopo"
 msgstr "*Autor:* mopo"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:15
+#: clash/the_fractured_kingdoms.typ:13
 #, no-wrap
 msgid "_A terrible Armageddon has struck the lands. Five rulers have found their kingdoms broken and torn apart, but after some time has passed, they discovered their lands had drifted in the magic-laden space of this universe to collide with one another. All five recognize that their first priority must be to rebuild and regrow, and they form a five-kingdom alliance. However, each also knows in the back of their minds that whoever breaks the alliance first, would gain a sharp first-strike advantage..._"
 msgstr "_Strašlivý Armagedon dopadl na zemi. Království všech pěti vládců se nacházela rozpadlá a roztrhaná na kusy, čas plynul. Po nějaké době vládci zjistili, že se jejich země skrz pohyb přes magií překypující prostor dostaly do vzájemné kolize s jednou další. Všech pět vládců se shodlo, že jejich nejvyšší priorita musí být budování a růst, a tak utvoří spojenectví pěti království. Avšak každý z nich má na paměti, že kdokoli prolomí alianci jako první, zajistí si výhodu jednoznačnou první rány..._"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:17
+#: clash/the_fractured_kingdoms.typ:15
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Délka Scénáře"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:19
+#: clash/the_fractured_kingdoms.typ:17
 #, no-wrap
 msgid "16 Rounds"
 msgstr "16 Kol"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:21
+#: clash/the_fractured_kingdoms.typ:19
 #, no-wrap
 msgid "Player Setup"
 msgstr "Příprava Hráče"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:23
+#: clash/the_fractured_kingdoms.typ:21
 #, no-wrap
 msgid "*Player Count:* 5 (free-for-all)"
 msgstr "*Počet Hráčů:* 5 (každý proti každému)"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:25
+#: clash/the_fractured_kingdoms.typ:23
 #, no-wrap
 msgid "*Starting Resources:* 10~:gold:, 6~:building_materials:, 1~:valuables:"
 msgstr "*Úvodní Suroviny:* 10~:gold:, 6~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:27
+#: clash/the_fractured_kingdoms.typ:25
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 msgstr "*Úvodní Příjem:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:29
+#: clash/the_fractured_kingdoms.typ:27
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Úvodní Jednotky:*"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:30
+#: clash/the_fractured_kingdoms.typ:28
 #, no-wrap
 msgid "3 × A \"Few\" :bronze: Units"
 msgstr "3 × Hrstku :bronze: Jednotek"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:32
+#: clash/the_fractured_kingdoms.typ:30
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Městské Budovy:* :bronze: Obydlí"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:34
+#: clash/the_fractured_kingdoms.typ:32
 #, no-wrap
 msgid "Map Setup"
 msgstr "Příprava Mapy"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:36
+#: clash/the_fractured_kingdoms.typ:34
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
 msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:37
+#: clash/the_fractured_kingdoms.typ:35
 #, no-wrap
 msgid "5 × Starting (I) Map Tiles; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
 msgstr "5 × Startovních (I) Dílků Mapy; *Natočte je* tak, že jejich *blokovaná Pole* odpovídají těm na mapě Scénáře"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:38
+#: clash/the_fractured_kingdoms.typ:36
 #, no-wrap
 msgid "10 × Near (IV--V) Map Tiles"
 msgstr "10 × Blízkých (IV--V) Dílků Mapy"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:39
+#: clash/the_fractured_kingdoms.typ:37
 #, no-wrap
 msgid "10 × Far (II--III) Map Tiles"
 msgstr "10 × Vzdálených (II--III) Dílků Mapy"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:40
+#: clash/the_fractured_kingdoms.typ:38
 #, no-wrap
 msgid "5 × Center (VI--VII) Map Tiles"
 msgstr "5 × Středových (VI--VII) Dílků Mapy"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:42
+#: clash/the_fractured_kingdoms.typ:40
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Podmínky Vítězství"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:44
+#: clash/the_fractured_kingdoms.typ:42
 #, no-wrap
 msgid "Score the most Victory Points (VPs) by the end of the 16th Round."
 msgstr "Zaskórujte nejvíce Vítězných Bodů (VB) do konce 16. Kola."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:46
+#: clash/the_fractured_kingdoms.typ:44
 #, no-wrap
 msgid "Timed Events"
 msgstr "Časované Události"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:48
+#: clash/the_fractured_kingdoms.typ:46
 #, no-wrap
 msgid "*4th Round:*"
 msgstr "*4. Kolo:*"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:49
+#: clash/the_fractured_kingdoms.typ:47
 #, no-wrap
 msgid "All yellow borders on the Starting (I) Map Tiles are ignored until the end of the game."
 msgstr "Ignorujte všechny žluté hranice na Startovních (I) Dílcích Mapy až do konce hry."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:51
+#: clash/the_fractured_kingdoms.typ:49
 #, no-wrap
 msgid "*6th, 9th and 12th Rounds:*"
 msgstr "*6., 9. a 12. Kolo:*"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:52
+#: clash/the_fractured_kingdoms.typ:50
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr "Odstraňte všechny Černé Kostičky ze všech Vodních Kol a Větrných Mlýnů na mapě."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:54
+#: clash/the_fractured_kingdoms.typ:52
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Dodatečná Pravidla"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:56
+#: clash/the_fractured_kingdoms.typ:54
 #, no-wrap
 msgid "Before this Scenario:"
 msgstr "Před tímto Scénářem:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:57
+#: clash/the_fractured_kingdoms.typ:55
 #, no-wrap
 msgid "Split the Artifact Deck by rarity into 3 separate Decks (Minor, Major, and Relic). A player may gain only Minor Artifacts on Starting or Far Tiles, Minor or Major Artifacts on Near Tiles, and Major or Relic Artifacts on Center Tiles."
 msgstr "Rozdělte Balíček Artefaktů podle vzácnosti na 3 samostatné Balíčky (Menší, Větší a Relikvie). Hráč smí získat pouze Menší Artefakty na Startovních nebo Vzdálených Dílcích, Menší nebo Větší Artefakty na Blízkých Dílcích a Větší nebo Relikvie na Středových Dílcích."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:59
+#: clash/the_fractured_kingdoms.typ:57
 #, no-wrap
 msgid "Split the Spell Deck into 2 separate Decks (Basic and Expert Spells). Magic Arrow is a Basic Spell. A player may gain only Basic Spells on Starting or Far Tiles, Expert Spells on Near or Center Tiles."
 msgstr "Rozdělte Balíček Kouzel na 2 samostatné Balíčky (Základní a Expertní Kouzla). Magický Šíp je Základní Kouzlo. Hráč smí získat pouze Základní Kouzla na Startovních nebo Vzdálených Dílcích, Expertní Kouzla pouze na Blízkých nebo Středových Dílcích."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:62
+#: clash/the_fractured_kingdoms.typ:60
 #, no-wrap
 msgid "During this Scenario:"
 msgstr "Během tohoto Scénáře:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:63
+#: clash/the_fractured_kingdoms.typ:61
 #, no-wrap
 msgid "Each :movement_token_green: in the map layout is a one-way monolith. Any Hero on the Field an :movement_token_green: points away from can pay 1~:movement: to go to the Field that :movement_token_green: is pointing to."
 msgstr "Každý :movement_token_green: na plánu mapy je jednosměrný monolit. Libovolný Hrdina na Poli s :movement_token_green: mířícím ven může zaplatit 1~:movement: aby se dostal na Pole kam :movement_token_green: míří."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:65
+#: clash/the_fractured_kingdoms.typ:63
 #, no-wrap
 msgid "You can defend your Town with your Hero if you have your Main Hero on your Starting (I) Map Tile."
 msgstr "Můžete bránit své Město svým Hrdinou, máte-li Hlavního Hrdinu na Startovním (I) Dílku Mapy."
 
+#. type: command
+#: clash/the_fractured_kingdoms.typ:65
+#, no-wrap
+msgid "#next-column(spread: true) // before: Victory Points are counted in accordance..."
+msgstr "#next-column(spread: true)"
+
 #. type: text
-#: clash/the_fractured_kingdoms.typ:69
+#: clash/the_fractured_kingdoms.typ:67
 #, no-wrap
 msgid "Victory Points are counted in accordance to the Tournament book. Additionally, you get:"
 msgstr "Vítězné Body (VB) se počítají podle knihy Turnajů. Navíc získá:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:70
+#: clash/the_fractured_kingdoms.typ:68
 #, no-wrap
 msgid "2 VP for flagging a Dragon Utopia for the first time"
 msgstr "2 VB hráč, který ovládal Dračí Utopii jako první"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:71
+#: clash/the_fractured_kingdoms.typ:69
 #, no-wrap
 msgid "2 VP for having the Dragon Utopia flagged at the end of the game"
 msgstr "2 VB hráč, který ovládá Dračí Utopii na konci hry"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:72
+#: clash/the_fractured_kingdoms.typ:70
 #, no-wrap
 msgid "5 VP for bringing the Grail to your Faction Town OR 3 VP for being in possession of the Grail at the end of the game"
 msgstr "5 VB hráč, který donesl Grál do svého města NEBO 3 VB hráč, který má Grál u sebe"
 
-#. In English: next-column(spread: true) - write = for the same value
-#. type: layout
-#: clash/the_fractured_kingdoms.typ:74
+#. type: command
+#: clash/the_fractured_kingdoms.typ:72
 #, no-wrap
-msgid "Layout: break before 'Optional Rules'"
-msgstr "="
+msgid "#next-column(spread: true) // before: == Optional Rules"
+msgstr "#next-column(spread: true)"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:76
+#: clash/the_fractured_kingdoms.typ:74
 #, no-wrap
 msgid "Optional Rules"
 msgstr "Volitelná Pravidla"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:78
+#: clash/the_fractured_kingdoms.typ:76
 #, no-wrap
 msgid "All :movement_token_green: indicate two-way monoliths instead of one-way. Heroes can travel in either direction by paying 1~:movement:."
 msgstr "Všechny :movement_token_green: označují dvousměrné monolity místo jednosměrných. Hrdinové smí cestovat oběma směry zaplacením 1~:movement:."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:80
+#: clash/the_fractured_kingdoms.typ:78
 #, no-wrap
 msgid "The monoliths start inactive (place them the inactive :movement_token_red: side up). Heroes must pay 1~:building_materials: and 1~:movement: to activate them."
 msgstr "Monolity jsou na začátku neaktivní (otočte :movement_token_red: stranou nahoru). Hrdinové musí zaplatit 1~:building_materials: a 1~:movement: aby Monolit aktivovali."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:82
+#: clash/the_fractured_kingdoms.typ:80
 #, no-wrap
 msgid "Heroes can destroy monoliths by paying 1~:movement:. Flip a destroyed monolith to the :movement_token_red: side up."
 msgstr "Hrdinové mohou Monolit zničit zaplacením 1~:movement:. Otočte zničený Monolit :movement_token_red: stranou nahoru."
 
-#. In English: 18.01cm - write = for the same value
-#. type: layout
-#: clash/the_fractured_kingdoms.typ:88
+#. type: command
+#: clash/the_fractured_kingdoms.typ:84
 #, no-wrap
-msgid "Layout: y of the picture the_fractured_kingdoms"
-msgstr "18.56cm"
+msgid "#backdrop(\"art/two_way_monolith.png\", x: 11.34cm, y: 18.86cm, width: 25.2cm, opacity: 7%)"
+msgstr "#backdrop(\"art/two_way_monolith.png\", x: 11.34cm, y: 18.86cm, width: 25.2cm, opacity: 7%)"
 
-#. In English: 4cm - write = for the same value
-#. type: layout
-#: clash/the_fractured_kingdoms.typ:89
+#. type: command
+#: clash/the_fractured_kingdoms.typ:86
 #, no-wrap
-msgid "Layout: width of the note about green borders"
-msgstr "="
-
-#. type: text
-#: clash/the_fractured_kingdoms.typ:89
-#, no-wrap
-msgid "Green borders mean adjacent Tiles."
-msgstr "Zelené hranice značí sousední Dílky."
+msgid ""
+"#map(\"the_fractured_kingdoms.png\", width: 18.9cm, at: (10.5cm, 18.01cm))[\n"
+"  #label(15.8%, 4%, color: green, size: 9.96pt, box(width: 4cm, align(left)[Green borders mean adjacent Tiles.]))\n"
+"  #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (39.4%, 44.6%))\n"
+"  #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (50.0%, 36.5%))\n"
+"\n"
+"  #green-border(62.7%, 45.7%, -13deg)\n"
+"  #green-border(39.4%, 45.4%, -162deg)\n"
+"  #green-border(51.3%, 36.5%, -90deg)\n"
+"  #green-border(43.7%, 59.4%, 127deg)\n"
+"  #green-border(57.9%, 59.4%, 65deg)\n"
+"\n"
+"  #monolith-arrow(67.7%, 69.9%, 142deg)\n"
+"  #monolith-arrow(78.6%, 80.2%, -38deg)\n"
+"  #monolith-arrow(76.0%, 39.0%, 72deg)\n"
+"  #monolith-arrow(88.1%, 31.4%, -108deg)\n"
+"  #monolith-arrow(45.8%, 8.8%, 176deg)\n"
+"  #monolith-arrow(48.7%, 22.5%, -4deg)\n"
+"  #monolith-arrow(10.3%, 41.1%, 99deg)\n"
+"  #monolith-arrow(24.6%, 43.3%, -81deg)\n"
+"  #monolith-arrow(37.6%, 72.1%, -155deg)\n"
+"  #monolith-arrow(31.2%, 86.1%, 25deg)\n"
+"\n"
+"  #blocked-field(39.7%, 33.0%, 25.5deg)\n"
+"  #blocked-field(62.7%, 33.1%, -23deg)\n"
+"  #blocked-field(69.5%, 56.0%, -67.7deg)\n"
+"  #blocked-field(50.7%, 69.3%, 0deg)\n"
+"  #blocked-field(31.9%, 55.4%, 71deg)\n"
+"]"
+msgstr ""
+"#map(\"the_fractured_kingdoms.png\", width: 18.9cm, at: (10.5cm, 18.56cm))[\n"
+"  #label(15.8%, 4%, color: green, size: 9.96pt, box(width: 4cm, align(left)[Zelené hranice značí sousední Dílky.]))\n"
+"  #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (39.4%, 44.6%))\n"
+"  #pointer(color: green, width: 1.5pt, (19.3%, 5.3%), (50.0%, 36.5%))\n"
+"\n"
+"  #green-border(62.7%, 45.7%, -13deg)\n"
+"  #green-border(39.4%, 45.4%, -162deg)\n"
+"  #green-border(51.3%, 36.5%, -90deg)\n"
+"  #green-border(43.7%, 59.4%, 127deg)\n"
+"  #green-border(57.9%, 59.4%, 65deg)\n"
+"\n"
+"  #monolith-arrow(67.7%, 69.9%, 142deg)\n"
+"  #monolith-arrow(78.6%, 80.2%, -38deg)\n"
+"  #monolith-arrow(76.0%, 39.0%, 72deg)\n"
+"  #monolith-arrow(88.1%, 31.4%, -108deg)\n"
+"  #monolith-arrow(45.8%, 8.8%, 176deg)\n"
+"  #monolith-arrow(48.7%, 22.5%, -4deg)\n"
+"  #monolith-arrow(10.3%, 41.1%, 99deg)\n"
+"  #monolith-arrow(24.6%, 43.3%, -81deg)\n"
+"  #monolith-arrow(37.6%, 72.1%, -155deg)\n"
+"  #monolith-arrow(31.2%, 86.1%, 25deg)\n"
+"\n"
+"  #blocked-field(39.7%, 33.0%, 25.5deg)\n"
+"  #blocked-field(62.7%, 33.1%, -23deg)\n"
+"  #blocked-field(69.5%, 56.0%, -67.7deg)\n"
+"  #blocked-field(50.7%, 69.3%, 0deg)\n"
+"  #blocked-field(31.9%, 55.4%, 71deg)\n"
+"]"

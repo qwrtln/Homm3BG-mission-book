@@ -115,7 +115,7 @@
   - When a player retreats, the enemy army draws up to a minimum of 4 Units and takes these as starting Units to the next fight.
 ]
 
-#map("sentinels.png", width: 8.4cm, at: (15.5cm, per-language(7.51cm, "y of the picture sentinels")))
+#map("sentinels.png", width: 8.4cm, at: (15.5cm, 7.51cm))
 
 #v(1fr)
 
@@ -124,7 +124,7 @@
 #game-table(
   title: [Strength of Enemy Armies],
   height: 10.19cm,
-  columns: (per-language(15%, "width of the first table column"), 1fr, 1fr, 1fr),
+  columns: (15%, 1fr, 1fr, 1fr),
   header: ([], [Rounds 6 + 7], [Rounds 8 + 9], [Round 10]),
   heights: 1.4cm,
   [Easy],

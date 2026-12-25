@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-05-04 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,17 +18,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.12-dev\n"
 
-#. type: text
-#: clash/dragoncurse_castle.typ:4
+#. type: command
+#: clash/dragoncurse_castle.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr "Střet"
-
-#. type: text
-#: clash/dragoncurse_castle.typ:5
-#, no-wrap
-msgid "Dragoncurse Castle"
-msgstr "Hrad Dračí Kletby"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Dragoncurse Castle],\n"
+"  image: \"images/spells/town_portal.png\",\n"
+") <dragoncurse-castle>"
+msgstr ""
+"#scenario(\n"
+"  type: [Střet],\n"
+"  title: [Hrad Dračí Kletby],\n"
+"  image: \"images/spells/town_portal.png\",\n"
+") <dragoncurse-castle>"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:10
@@ -102,12 +106,23 @@ msgstr "2 × Hrstku nejlevnějších :bronze: Jednotek"
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Městské Budovy:* :bronze: Obydlí"
 
-#. In English: 100% - write = for the same value
-#. type: layout
+#. type: command
+#: clash/dragoncurse_castle.typ:36
+#, no-wrap
+msgid "#v(1fr)"
+msgstr "#v(1fr)"
+
+#. type: command
 #: clash/dragoncurse_castle.typ:38
 #, no-wrap
-msgid "Layout: width of the picture vision"
-msgstr "="
+msgid "#align(center, picture(\"art/vision.png\", width: 100%, opacity: 20%))"
+msgstr "#align(center, picture(\"art/vision.png\", width: 100%, opacity: 20%))"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:40
+#, no-wrap
+msgid "#next-column() // before: == Map Setup"
+msgstr "#next-column()"
 
 #. type: text
 #: clash/dragoncurse_castle.typ:42
@@ -193,6 +208,12 @@ msgstr "Odstraňte všechny Černé Kostičky ze všech Vodních Kol a Větrnýc
 msgid "All Heroes gain +1~:movement:"
 msgstr "Všichni Hrdinové získávají +1~:movement:"
 
+#. type: command
+#: clash/dragoncurse_castle.typ:67
+#, no-wrap
+msgid "#pagebreak() // before: #columns(2, fill-page: false)["
+msgstr "#pagebreak()"
+
 #. type: text
 #: clash/dragoncurse_castle.typ:70
 #, no-wrap
@@ -247,9 +268,26 @@ msgstr "Dočasnému transportu armády za 8~:gold:, když je Náhodné Město na
 msgid "The first player to Visit the Dragon Utopia (after defeating the defending :azure: Unit(s)) draws Cards from the Neutral Units :azure: Deck until a Dragon not associated with any Faction is drawn. The player may immediately Recruit that Dragon for free."
 msgstr "První hráč, který navštíví Dračí Utopii (po porážce bránící Jednotky Azurového draka), dobere Karty z Balíčku Neutrálních Jednotek :azure:, dokud nebude nalezen Drak, který není spojený s žádnou Frakcí. Hráč může okamžitě tohoto Draka zdarma Naverbovat."
 
-#. In English: 21.48cm - write = for the same value
-#. type: layout
+#. type: command
+#: clash/dragoncurse_castle.typ:82
+#, no-wrap
+msgid "#next-column(spread: true) // before: #v(63pt)"
+msgstr "#next-column(spread: true)"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:84
+#, no-wrap
+msgid "#v(63pt)"
+msgstr "#v(63pt)"
+
+#. type: command
+#: clash/dragoncurse_castle.typ:86
+#, no-wrap
+msgid "#align(center, picture(\"images/spells/earthquake.png\", width: 100%, opacity: 20%))"
+msgstr "#align(center, picture(\"images/spells/earthquake.png\", width: 100%, opacity: 20%))"
+
+#. type: command
 #: clash/dragoncurse_castle.typ:89
 #, no-wrap
-msgid "Layout: y of the picture dragoncurse-castle"
-msgstr "22.03cm"
+msgid "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 21.48cm))"
+msgstr "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 22.03cm))"

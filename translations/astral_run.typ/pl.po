@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2026-03-23 23:03+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,17 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#. type: text
-#: clash/astral_run.typ:4
+#. type: command
+#: clash/astral_run.typ:3
 #, no-wrap
-msgid "Clash/Alliance Scenario"
-msgstr "Starcie/Tryb Sojuszu"
-
-#. type: text
-#: clash/astral_run.typ:5
-#, no-wrap
-msgid "Astral Run"
-msgstr "Astralny Bieg"
+msgid ""
+"#scenario(\n"
+"  type: [Clash/Alliance Scenario],\n"
+"  title: [Astral Run],\n"
+"  image: \"images/astral.png\",\n"
+") <astral-run>"
+msgstr ""
+"#scenario(\n"
+"  type: [Starcie/Tryb Sojuszu],\n"
+"  title: [Astralny Bieg],\n"
+"  image: \"images/astral.png\",\n"
+") <astral-run>"
 
 #. type: text
 #: clash/astral_run.typ:10
@@ -305,11 +309,23 @@ msgstr "*Wrota Astralne:* Nie można do nich wejść z innego Kafelka Mapy. Po w
 msgid "Gain 1~:experience: after a Combat against an enemy Main Hero, unless one of the players surrenders or retreats."
 msgstr "Zyskaj 1~:experience: po Walce z Bohaterem Głównym przeciwnika, chyba że jeden z graczy podda się lub wycofa."
 
-#. type: text
-#: clash/astral_run.typ:82
+#. type: command
+#: clash/astral_run.typ:81
 #, no-wrap
-msgid "SCENARIO MAP LAYOUT"
-msgstr "UKŁAD MAPY"
+msgid ""
+"#map(\"astral_run.png\", width: 9.84cm, at: (6.44cm, 21.06cm))[\n"
+"  #caption-at(43%, 105.5%, size: 11.96pt)[SCENARIO MAP LAYOUT]\n"
+"]"
+msgstr ""
+"#map(\"astral_run.png\", width: 9.84cm, at: (6.44cm, 21.06cm))[\n"
+"  #caption-at(43%, 105.5%, size: 11.96pt)[UKŁAD MAPY]\n"
+"]"
+
+#. type: command
+#: clash/astral_run.typ:85
+#, no-wrap
+msgid "#next-column() // before: - *Grail Token:* When gained, Search~(4)..."
+msgstr "#next-column()"
 
 #. type: text
 #: clash/astral_run.typ:87
@@ -341,15 +357,14 @@ msgstr "*Smocza Utopia:* Weź dowolną Kartę ze stosu kart odrzuconych. Możesz
 msgid "*11-Round game:* Remove _P_~×~Near #box[(IV--V)] Map Tiles and replace the Center #box[(VI--VII)] Tile with a Near #box[(IV--V)] Map Tile without an Obelisk."
 msgstr "*Gra na 11 Rund:* Usuń _P_ × Bliskich (IV--V) Kafelków Mapy i zastąp Centralny (VI--VII) Kafelek Bliskim (IV--V) Kafelkiem Mapy bez Obelisku."
 
-#. In English: 16.49cm - write = for the same value
-#. type: layout
+#. type: command
 #: clash/astral_run.typ:93
 #, no-wrap
-msgid "Layout: y of the picture astral_run_short"
-msgstr "17.51cm"
-
-#. type: text
-#: clash/astral_run.typ:94
-#, no-wrap
-msgid "SHORT GAME MAP LAYOUT"
-msgstr "UKŁAD MAPY KRÓTSZEJ GRY"
+msgid ""
+"#map(\"astral_run_short.png\", width: 9.53cm, at: (15.35cm, 16.49cm))[\n"
+"  #caption-at(48.6%, 106.6%, size: 11.96pt)[SHORT GAME MAP LAYOUT]\n"
+"]"
+msgstr ""
+"#map(\"astral_run_short.png\", width: 9.53cm, at: (15.35cm, 17.51cm))[\n"
+"  #caption-at(48.6%, 106.6%, size: 11.96pt)[UKŁAD MAPY KRÓTSZEJ GRY]\n"
+"]"

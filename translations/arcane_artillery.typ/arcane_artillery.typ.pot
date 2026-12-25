@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,16 +16,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. type: text
-#: clash/arcane_artillery.typ:4
+#. type: command
+#: clash/arcane_artillery.typ:3
 #, no-wrap
-msgid "Clash Scenario"
-msgstr ""
-
-#. type: text
-#: clash/arcane_artillery.typ:5 clash/arcane_artillery.typ:97
-#, no-wrap
-msgid "Arcane Artillery"
+msgid ""
+"#scenario(\n"
+"  type: [Clash Scenario],\n"
+"  title: [Arcane Artillery],\n"
+"  image: \"images/spells/precision.png\",\n"
+") <arcane-artillery>"
 msgstr ""
 
 #. type: text
@@ -130,6 +129,12 @@ msgstr ""
 msgid "If playing Alliance mode, alternate starting Tile placement such that allies do not start adjacent to each other."
 msgstr ""
 
+#. type: command
+#: clash/arcane_artillery.typ:42
+#, no-wrap
+msgid "#next-column() // before: *For a 2-player Scenario:*"
+msgstr ""
+
 #. type: text
 #: clash/arcane_artillery.typ:44
 #, no-wrap
@@ -194,6 +199,12 @@ msgstr ""
 #: clash/arcane_artillery.typ:60
 #, no-wrap
 msgid "At the end of the 12th Round, if the Dragon Utopia is not flagged by any player, all players lose the Scenario."
+msgstr ""
+
+#. type: command
+#: clash/arcane_artillery.typ:62
+#, no-wrap
+msgid "#align(center, picture(\"art/prayer.png\", width: 45%, opacity: 20%))"
 msgstr ""
 
 #. type: text
@@ -292,60 +303,46 @@ msgstr ""
 msgid "_In Alliance Mode, add a Gold Unit for each extra alliance member to the Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._"
 msgstr ""
 
+#. type: command
+#: clash/arcane_artillery.typ:85
+#, no-wrap
+msgid "#v(48pt)"
+msgstr ""
+
+#. type: command
+#: clash/arcane_artillery.typ:87
+#, no-wrap
+msgid "#next-column(spread: true) // before: #align(center, picture(\"art/magic_arrow...."
+msgstr ""
+
+#. type: command
+#: clash/arcane_artillery.typ:89
+#, no-wrap
+msgid "#align(center, picture(\"art/magic_arrow.png\", width: 90%, opacity: 30%))"
+msgstr ""
+
 #. type: text
 #: clash/arcane_artillery.typ:91
 #, no-wrap
 msgid "*Players can spend Arcane Spikes during Combat to cast:*"
 msgstr ""
 
-#. In English: 8.15cm - write = for the same value
-#. type: layout
-#: clash/arcane_artillery.typ:95
+#. type: command
+#: clash/arcane_artillery.typ:93
 #, no-wrap
-msgid "Layout: height of the spell table"
-msgstr ""
-
-#. In English: 1.8cm - write = for the same value
-#. type: layout
-#: clash/arcane_artillery.typ:98
-#, no-wrap
-msgid "Layout: row heights of the spell table"
-msgstr ""
-
-#. type: text
-#: clash/arcane_artillery.typ:99
-#, no-wrap
-msgid "1 Spike"
-msgstr ""
-
-#. type: text
-#: clash/arcane_artillery.typ:99
-#, no-wrap
-msgid ":activation-yellow: Deal 1~:damage-yellow: to \\ the target Unit."
-msgstr ""
-
-#. type: text
-#: clash/arcane_artillery.typ:100
-#, no-wrap
-msgid "2 Spikes"
-msgstr ""
-
-#. type: text
-#: clash/arcane_artillery.typ:101
-#, no-wrap
-msgid ":ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat."
-msgstr ""
-
-#. type: text
-#: clash/arcane_artillery.typ:102
-#, no-wrap
-msgid "3 Spikes"
-msgstr ""
-
-#. type: text
-#: clash/arcane_artillery.typ:103
-#, no-wrap
-msgid ":ongoing-yellow: As above, plus the Unit has its special ability negated until the end of Combat."
+msgid ""
+"#game-table(\n"
+"  narrow: true,\n"
+"  height: 8.15cm,\n"
+"  columns: (24%, 66%),\n"
+"  title-cell: [Arcane Artillery],\n"
+"  heights: 1.8cm,\n"
+"  [1 Spike], [:activation-yellow: Deal 1~:damage-yellow: to \\ the target Unit.],\n"
+"  [2 Spikes],\n"
+"    [:ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat.],\n"
+"  [3 Spikes],\n"
+"    [:ongoing-yellow: As above, plus the Unit has its special ability negated until the end of Combat.],\n"
+")"
 msgstr ""
 
 #. type: text
@@ -390,32 +387,44 @@ msgstr ""
 msgid "_In Alliance Mode, allies can cast Arcane Artillery on allied Unit's activation._"
 msgstr ""
 
-#. type: text
+#. type: command
+#: clash/arcane_artillery.typ:115
+#, no-wrap
+msgid "#pagebreak() // before: #backdrop(\"art/astrologers.png\", x: 10.5..."
+msgstr ""
+
+#. type: command
+#: clash/arcane_artillery.typ:117
+#, no-wrap
+msgid "#backdrop(\"art/astrologers.png\", x: 10.5cm, y: 13.58cm, width: 21cm, opacity: 7%)"
+msgstr ""
+
+#. type: command
 #: clash/arcane_artillery.typ:119
 #, no-wrap
-msgid "2-PLAYER SCENARIO"
+msgid "#map(\"arcane_artillery_2p.png\", width: 7.56cm, at: (5.7cm, 5.57cm), caption: [2-PLAYER SCENARIO])"
 msgstr ""
 
-#. type: text
+#. type: command
 #: clash/arcane_artillery.typ:120
 #, no-wrap
-msgid "3-PLAYER SCENARIO"
+msgid "#map(\"arcane_artillery_3p.png\", width: 7.98cm, at: (5.7cm, 12.88cm), caption: [3-PLAYER SCENARIO])"
 msgstr ""
 
-#. type: text
+#. type: command
 #: clash/arcane_artillery.typ:121
 #, no-wrap
-msgid "4-PLAYER SCENARIO"
+msgid "#map(\"arcane_artillery_4p.png\", width: 7.98cm, at: (14.7cm, 12.88cm), caption: [4-PLAYER SCENARIO])"
 msgstr ""
 
-#. type: text
+#. type: command
 #: clash/arcane_artillery.typ:122
 #, no-wrap
-msgid "5-PLAYER SCENARIO"
+msgid "#map(\"arcane_artillery_5p.png\", width: 7.98cm, at: (5.7cm, 21.55cm), caption: [5-PLAYER SCENARIO])"
 msgstr ""
 
-#. type: text
+#. type: command
 #: clash/arcane_artillery.typ:123
 #, no-wrap
-msgid "6-PLAYER SCENARIO"
+msgid "#map(\"arcane_artillery_6p.png\", width: 7.98cm, at: (14.24cm, 21.55cm), caption: [6-PLAYER SCENARIO])"
 msgstr ""

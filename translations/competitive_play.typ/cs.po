@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:23+0000\n"
+"POT-Creation-Date: 2026-12-25 22:58+0000\n"
 "PO-Revision-Date: 2025-05-04 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -18,172 +18,166 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "X-Generator: Weblate 5.12-dev\n"
 
-#. type: text
+#. type: command
 #: sections/competitive_play.typ:3
-#, fuzzy, no-wrap
-#| msgid "Recommendations"
-msgid "Competitive Play"
-msgstr "Doporučení"
+#, no-wrap
+msgid "#chapter(title: [Competitive Play], image: \"images/spells/haste.png\") <competitive-play>"
+msgstr ""
 
-#. In English: 100% - write = for the same value
-#. type: layout
+#. type: command
 #: sections/competitive_play.typ:5
 #, no-wrap
-msgid "Layout: text spacing"
-msgstr "="
+msgid "#v(11.5pt)"
+msgstr "#v(11.5pt)"
 
 #. type: text
-#: sections/competitive_play.typ:10
+#: sections/competitive_play.typ:8
 #, fuzzy, no-wrap
 #| msgid "We've compiled some custom rules and best practices to enhance your gaming experience. Keep in mind that these are just the *opinions of the authors* of this book. Enjoy!"
 msgid "We've compiled some custom rules and best practices for fair competitive play. They are intended for Clash Scenarios, where they reduce randomness and the luck factor. Keep in mind that these are just the *opinions of the authors* of this book. Enjoy!"
 msgstr "Dali jsme dohromady některá vlastní pravidla a osvědčené postupy, které zlepší váš herní zážitek. Mějte na paměti, že se jedná pouze o *názory autorů* této knihy. Ať se líbí!"
 
 #. type: text
-#: sections/competitive_play.typ:15
+#: sections/competitive_play.typ:13
 #, no-wrap
 msgid "Magic Arrows"
 msgstr "Magické Šípy"
 
 #. type: text
-#: sections/competitive_play.typ:17
+#: sections/competitive_play.typ:15
 #, no-wrap
 msgid "Except for the Magic Arrow, each Spell appears exactly twice in the Spell Deck. After players prepare their starting M&M Decks, it is recommended to remove Magic Arrows from the Spell Deck until no more than two remain."
 msgstr "Kromě Magického Šípu se každé Kouzlo v Balíčku Kouzel objevuje přesně dvakrát. Po přípravě Úvodních M&M Balíčků všech hráčů se doporučuje odstranit Magické Šípy z Balíčku Kouzel, dokud nezůstanou více než dva."
 
 #. type: text
-#: sections/competitive_play.typ:20
+#: sections/competitive_play.typ:18
 #, fuzzy, no-wrap
 #| msgid "Guaranteed Settlement"
 msgid "_(Optional)_~Guaranteed~Settlement"
 msgstr "Garantovaná Osada"
 
 #. type: text
-#: sections/competitive_play.typ:22
+#: sections/competitive_play.typ:20
 #, no-wrap
 msgid "When distributing Far Tiles (II--III) between players, each player's pool of Map Tiles must include one Settlement."
 msgstr "Při rozdělování Vzdálených Dílků (II--III) mezi hráče musí každý hráč mít jeden dílek s Osadou."
 
 #. type: text
-#: sections/competitive_play.typ:24
+#: sections/competitive_play.typ:22
 #, no-wrap
 msgid "_(Optional)_ War Machines as Artifacts"
 msgstr ""
 
 #. type: text
-#: sections/competitive_play.typ:26
+#: sections/competitive_play.typ:24
 #, no-wrap
 msgid "Before the match, shuffle one Card of each War Machine into the Artifact Deck (or the Major Artifact Deck, if you split it as in Tournament Mode)."
 msgstr ""
 
 #. type: text
-#: sections/competitive_play.typ:28
+#: sections/competitive_play.typ:26
 #, no-wrap
 msgid "Round One Mulligan"
 msgstr "Druhá Šance v Prvním Kole"
 
 #. type: text
-#: sections/competitive_play.typ:30
+#: sections/competitive_play.typ:28
 #, no-wrap
 msgid "At the start of your turn in the 1st Round, you may once reshuffle your hand back into your M&M Deck and draw a new starting hand."
 msgstr ""
 
 #. type: text
-#: sections/competitive_play.typ:32
+#: sections/competitive_play.typ:30
 #, no-wrap
 msgid "Trading Post"
 msgstr "Tržiště"
 
 #. type: text
-#: sections/competitive_play.typ:34
+#: sections/competitive_play.typ:32
 #, fuzzy, no-wrap
 #| msgid "Although rules as written state that you can remove only one Card from your hand while Visiting a Trading Post, it is recommended to allow removing as many as you like."
 msgid "Although rules as written state that you can remove only one Card from your hand while visiting a Trading Post, it is recommended to allow removing as many as you like."
 msgstr "I když pravidla říkají, že při Navštívení Tržiště můžete odstranit pouze jednu Kartu z ruky, doporučuje se povolit odstranění libovolného počtu karet."
 
 #. type: text
-#: sections/competitive_play.typ:36
+#: sections/competitive_play.typ:34
 #, no-wrap
 msgid "Tier V--VII Combat on Hard+ \\ Difficulty"
 msgstr "Souboj Úrovně V--VII na Těžkou+ \\ Obtížnost"
 
 #. type: text
-#: sections/competitive_play.typ:38
+#: sections/competitive_play.typ:36
 #, fuzzy, no-wrap
 #| msgid "Treat Level V--VII Combats as one difficulty step lower when playing on Hard or Impossible. For example, a Level VII Combat on Hard will be against 2 × :azure: Neutral Units."
 msgid "Treat Level V--VII Combats as one difficulty step lower when playing on Hard or Impossible. For example, a Level VII Combat on Hard will be against 2 × :azure: Neutral Units."
 msgstr "Souboje úrovně V--VII budou mít o 1 nižší obtížnost při hře na Těžkou nebo Nemožnou obtížnost. Například Souboj Úrovně VII na Těžkou obtížnost bude proti 2 × :azure: Neutrálním Jednotkám."
 
 #. type: text
-#: sections/competitive_play.typ:41
+#: sections/competitive_play.typ:39
 #, no-wrap
 msgid "Victory Points"
 msgstr "Vítězné Body"
 
 #. type: text
-#: sections/competitive_play.typ:43
+#: sections/competitive_play.typ:41
 #, no-wrap
 msgid "When playing with the optional Victory Points from the Tournament book, the following rules apply (unless overruled by the Scenario):"
 msgstr "Při hře s volitelnými Vítěznými Body (VB) z Knihy Turnajů platí následující pravidla (pokud nejsou nahrazena těmi ve scénáři):"
 
 #. type: text
-#: sections/competitive_play.typ:44
+#: sections/competitive_play.typ:42
 #, no-wrap
 msgid "Faction Towns grant 1 VP."
 msgstr "Frakční Města poskytují 1 VB."
 
 #. type: text
-#: sections/competitive_play.typ:45
+#: sections/competitive_play.typ:43
 #, no-wrap
 msgid "Possessing the Grail at the end of the match grants 3 VPs. If the Grail was transported to that player's Faction Town, it grants 5 VPs instead."
 msgstr "Držení Grálu na konci hry poskytuje 3 VB. Pokud byl Grál přemístěn do Frakčního Města hráče, poskytuje 5 VB."
 
 #. type: text
-#: sections/competitive_play.typ:46
+#: sections/competitive_play.typ:44
 #, no-wrap
 msgid "Capturing a Dragon Utopia grants 3 VPs."
 msgstr "Obsazená Dračí Utopie poskytuje 3 VB."
 
 #. type: text
-#: sections/competitive_play.typ:48
+#: sections/competitive_play.typ:46
 #, no-wrap
 msgid "Combat with Neutral Units"
 msgstr "Souboj s Neutrálními Jednotkami"
 
 #. type: text
-#: sections/competitive_play.typ:50
+#: sections/competitive_play.typ:48
 #, fuzzy, no-wrap
 #| msgid "During Combat with Neutral Units in clash Scenarios, if a player decides to deploy their Units only on one half (left or right) of the battle Board, the player positioning the Neutral Units must do the same."
 msgid "During Combat with Neutral Units in Clash Scenarios, if a player decides to deploy their Units only on one half (left or right) of the Combat Board, the player positioning the Neutral Units must do the same."
 msgstr "Pokud se během Souboje s Neutrálními Jednotkami ve Scénářích Střet hráč rozhodne umístit své Jednotky pouze na jednu polovinu (levou nebo pravou) Desky Bojiště, hráč umisťující Neutrální Jednotky musí udělat totéž."
 
 #. type: text
-#: sections/competitive_play.typ:52
+#: sections/competitive_play.typ:50
 #, fuzzy, no-wrap
 #| msgid "Placing Neutral Units far apart only makes the other player waste MPs, which slows the game down. The exception to this rule is when there are three Neutral :unit_ground: or :unit_flying: Units to position, as all of them must go to the front line. See examples that follow."
 msgid "Placing Neutral Units far apart only makes the other player waste :movement:, which slows the game down. The exception to this rule is when there are three Neutral :unit_ground: or :unit_flying: Units to position, as all of them must go to the front line. See examples that follow."
 msgstr "Umístění Neutrálních Jednotek daleko od sebe jen přinutí druhého hráče plýtvat BP, což zpomaluje hru. Výjimkou z tohoto pravidla je, když je třeba umístit tři Neutrální :unit_ground: nebo :unit_flying: Jednotky, protože všechny musí jít do přední linie. Viz následující příklady."
 
-#. type: text
-#: sections/competitive_play.typ:63
-#, fuzzy, no-wrap
-msgid "Neutral Units are positioned correctly."
-msgstr "Neutrální Jednotky jsou správně umístěny."
+#. type: command
+#: sections/competitive_play.typ:55
+#, no-wrap
+msgid "#pagebreak() // before: #block(height: 695pt, breakable: false, ..."
+msgstr "#pagebreak()"
 
-#. type: text
-#: sections/competitive_play.typ:64
-#, fuzzy, no-wrap
-msgid "Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too."
-msgstr "Toto rozestavení není povoleno, protože hráč Nekropole umístil své Jednotky na levou polovinu Desky Bojiště. Sedláci musí také začít Souboj na levé straně."
-
-#. type: text
-#: sections/competitive_play.typ:65
-#, fuzzy, no-wrap
-msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
-msgstr "*Výjimka:* Tři ne-:unit_ranged: Jednotky musí být umístěny v přední linii."
-
-#. type: text
-#: sections/competitive_play.typ:66
-#, fuzzy, no-wrap
-msgid "The Boars must occupy one of the green Fields."
-msgstr "Kanci musí obsadit jedno ze zelených Polí."
+#. type: command
+#: sections/competitive_play.typ:58
+#, no-wrap
+msgid ""
+"#block(height: 695pt, breakable: false, grid(\n"
+"  columns: (183.7pt, 183.7pt), column-gutter: 47.6pt, row-gutter: 11pt,\n"
+"  inset: (left: 47.6pt),\n"
+"  picture-with-text(\"examples/battle_good.png\")[Neutral Units are positioned correctly.],\n"
+"  picture-with-text(\"examples/battle_bad.png\")[Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too.],\n"
+"  picture-with-text(\"examples/battle_exception.png\")[*Exception:* Three non-:unit_ranged: Units must be positioned on the front line.],\n"
+"  picture-with-text(\"examples/battle_ranged_bad.png\")[The Boars must occupy one of the green Fields.],\n"
+"))"
+msgstr ""
