@@ -3,6 +3,7 @@
 // built; the dialog searches it.
 
 import { categoryOfPath } from "./scenario-name.ts";
+import { SCENARIO_TEXT } from "./scenario-text/index.ts";
 import { headerArgument, markupToText, withoutComments } from "./typst-source.ts";
 
 /** A scenario that words a rule this way. */
@@ -17,8 +18,13 @@ export interface Phrase {
   text: string;
   /** whether the text is a list item */
   item: boolean;
-  /** the `==` heading it stands under, in the scenario's language, spelled the same way across scenarios */
+  /**
+   * the `==` heading it stands under, or "Starting Units" for a line of that
+   * list, in the scenario's language, spelled the same way across scenarios
+   */
   section: string;
+  /** whether it is a line of the Starting Units list, which stands under a label and not a heading */
+  units?: true;
   /** other ways the translations write that heading */
   spellings?: string[];
   scenarios: PhraseSource[];
@@ -40,6 +46,19 @@ const eventsLeftOut = (path: string): boolean => path.startsWith("campaigns/") |
 
 /** Headings that name the same section under another spelling. */
 const SECTION_NAMES: Record<string, string> = { "Victory Condition": "Victory Conditions" };
+
+const STARTING_UNITS = "Starting Units";
+
+/** A label's words, however it is capitalized and whether a space stands before its colon, as in French. */
+const labelKey = (label: string): string => label.replace(/[*:]/g, "").trim().toLowerCase();
+
+const UNITS_LABELS = new Set(Object.values(SCENARIO_TEXT).map(({ labels }) => labelKey(labels.startingUnits)));
+
+/** The Starting Units label that opens a line, as the line writes it without its colon; null on any other line. */
+export function unitsLabel(line: string): string | null {
+  const label = /^\s*\*([^*]+?)\s*:\s*\*/.exec(line)?.[1];
+  return label !== undefined && UNITS_LABELS.has(labelKey(label)) ? label : null;
+}
 
 /** A longer paragraph is prose to read, not a phrase to reuse. */
 const MAX_PARAGRAPH = 500;
@@ -68,6 +87,38 @@ export function pastBracket(source: string, open: number): number {
   return source.length;
 }
 
+/** The arguments between a command's parentheses, split at their own commas. */
+function argumentsOf(list: string): string[] {
+  const found: string[] = [];
+  let start = 0;
+  for (let at = 0; at < list.length; at++) {
+    const char = list[at];
+    if (char === "(" || char === "[") at = pastBracket(list, at) - 1;
+    else if (char === '"') at += (/^"(?:[^"\\\n]|\\.)*"/.exec(list.slice(at))?.[0].length ?? 1) - 1;
+    else if (char === ",") {
+      found.push(list.slice(start, at));
+      start = at + 1;
+    }
+  }
+  found.push(list.slice(start));
+  return found.map((argument) => argument.trim());
+}
+
+/**
+ * The content a wrapper takes between its parentheses, as in
+ * `#pad(bottom: 1pt, columns(2)[…])`: a block, or another command. Named
+ * arguments and plain values are layout.
+ */
+function wrapped(list: string): string {
+  return argumentsOf(list)
+    .map((argument) => {
+      if (argument.startsWith("[")) return withoutCommands(argument.slice(1, pastBracket(argument, 0) - 1));
+      const call = /^#?([a-zA-Z][\w.-]*)[([]/.exec(argument);
+      return call ? withoutCommands(`#${argument.replace(/^#/, "")}`) : "";
+    })
+    .join("");
+}
+
 /** The source without its commands: a wrapper leaves its content, anything else leaves nothing. */
 function withoutCommands(source: string): string {
   const command = /\\.|#([a-zA-Z][\w.-]*)(:?)/g;
@@ -85,14 +136,19 @@ function withoutCommands(source: string): string {
         at = source[at] === "(" || source[at] === "[" ? pastBracket(source, at) : at + 1;
       }
     } else {
-      if (source[at] === "(") at = pastBracket(source, at);
+      let list = "";
+      if (source[at] === "(") {
+        const end = pastBracket(source, at);
+        list = source.slice(at + 1, end - 1);
+        at = end;
+      }
       const blocks: string[] = [];
       while (source[at] === "[") {
         const end = pastBracket(source, at);
         blocks.push(source.slice(at + 1, end - 1));
         at = end;
       }
-      if (WRAPPERS.has(name)) out += blocks.map(withoutCommands).join("");
+      if (WRAPPERS.has(name)) out += wrapped(list) + blocks.map(withoutCommands).join("");
     }
     done = at;
     command.lastIndex = at;
@@ -145,15 +201,20 @@ function sectionHeadings(lines: string[]): string[] {
   });
 }
 
+/** A phrase of one scenario, with the label over it as that scenario writes it. */
+type Extracted = Omit<Phrase, "scenarios"> & { label?: string };
+
 /** The phrases of one scenario's rules sections, in source order. A list item keeps the items nested in it. */
 export function extractPhrases(source: string): Omit<Phrase, "scenarios">[] {
   const lines = contentLines(source);
-  return phrasesUnder(lines, sectionHeadings(lines));
+  return phrasesUnder(lines, sectionHeadings(lines)).map(({ label: _, ...phrase }) => phrase);
 }
 
 /** The phrases of the lines, each under the English heading in `headings` at its own heading's place. */
-function phrasesUnder(lines: string[], headings: string[]): Omit<Phrase, "scenarios">[] {
-  const phrases: Omit<Phrase, "scenarios">[] = [];
+function phrasesUnder(lines: string[], headings: string[]): Extracted[] {
+  const phrases: Extracted[] = [];
+  // The Starting Units label as written, while the lines are its list's.
+  let units: string | null = null;
   // Null before the first heading, where the author, source and flavor text stand, and in a story.
   let section: string | null = null;
   let sections = 0;
@@ -162,6 +223,7 @@ function phrasesUnder(lines: string[], headings: string[]): Omit<Phrase, "scenar
     const line = lines[at];
     const heading = HEADING.exec(line);
     if (heading) {
+      units = null;
       if (heading[1].length <= 2) {
         const english = headings[sections++];
         section = STORY_HEADING.test(english) ? null : sectionName(english);
@@ -190,13 +252,19 @@ function phrasesUnder(lines: string[], headings: string[]): Omit<Phrase, "scenar
         block.push(lines[at++]);
       }
     }
+    // Any other text ends the list under the label.
+    if (!item) units = block.length === 1 ? unitsLabel(line) : null;
     if (section === null) continue;
     let text = dedented(block);
     if (item) text = text.replace(ITEM, "- ");
     // A paragraph that is one bold or italic label, such as "*1st Round:*", words no rule.
     else if (text.length > MAX_PARAGRAPH || /^(\*[^*\n]*\*|_[^_\n]*_)$/.test(text)) continue;
     if (!/\p{L}/u.test(text)) continue;
-    phrases.push({ text, item: item !== null, section });
+    if (item && units !== null) {
+      // An unfilled line of the template is no wording, and a period does not make one of its own.
+      if (text.includes("...")) continue;
+      phrases.push({ text: text.replace(/\.$/, ""), item: true, section: STARTING_UNITS, units: true, label: units });
+    } else phrases.push({ text, item: item !== null, section });
   }
   return phrases;
 }
@@ -238,17 +306,25 @@ export function mergePhrases(scenarios: PhraseScenario[]): Phrase[] {
     const own = sectionHeadings(lines);
     const headings = english === undefined ? own : sectionHeadings(contentLines(english));
     if (headings.length !== own.length) continue;
+    const spelled = (name: string, spelling: string): void => {
+      const counts = spellings.get(name) ?? new Map<string, number>();
+      spellings.set(name, counts.set(spelling, (counts.get(spelling) ?? 0) + 1));
+    };
     if (english !== undefined) {
       headings.forEach((heading, index) => {
-        const counts = spellings.get(sectionName(heading)) ?? new Map<string, number>();
-        const spelling = markupToText(own[index]);
-        spellings.set(sectionName(heading), counts.set(spelling, (counts.get(spelling) ?? 0) + 1));
+        spelled(sectionName(heading), markupToText(own[index]));
       });
     }
     const title = markupToText(headerArgument(source, "title")?.content ?? "") || path;
-    for (const phrase of phrasesUnder(lines, headings)) {
+    let labelled = false;
+    for (const { label, ...phrase } of phrasesUnder(lines, headings)) {
+      if (english !== undefined && label !== undefined && !labelled) {
+        labelled = true;
+        spelled(STARTING_UNITS, label);
+      }
       if (phrase.section === TIMED_EVENTS && eventsLeftOut(path)) continue;
-      const key = `${phrase.section}\n${phrase.text.replace(/\s+/g, " ")}`;
+      // `~` is a space that does not break: the same wording.
+      const key = `${phrase.section}\n${phrase.text.replace(/[\s~]+/g, " ")}`;
       let found = merged.get(key);
       if (!found) {
         found = { ...phrase, scenarios: [] };

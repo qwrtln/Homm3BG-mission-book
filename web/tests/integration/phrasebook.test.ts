@@ -3,6 +3,8 @@
 
 import type { Page } from "@playwright/test";
 
+import { unitsLabel } from "../../shared/phrasebook.ts";
+import { SCENARIO_TEXT } from "../../shared/scenario-text/index.ts";
 import { editorBox, editorCursor, editorText, flashedLines, setEditorText } from "../helpers/editor.ts";
 import { BUILT_STATUS, chooseFromMenu, expect, test } from "./fixtures.ts";
 
@@ -121,16 +123,20 @@ test("search, filter and insert, from the menu and by key", async ({ app }) => {
   expect(errors, "the page reported errors").toEqual([]);
 });
 
+const POLISH_UNITS_LABEL = SCENARIO_TEXT.pl.labels.startingUnits;
+
 /**
  * Stands in for the translated copies, which are generated and absent from a
- * fresh checkout. A heading `headings` does not name gets a "PL " prefix.
+ * fresh checkout. A heading `headings` does not name gets a "PL " prefix, and
+ * the Starting Units label is the real Polish one.
  */
 async function stubPolish(page: Page, headings: Record<string, string> = {}): Promise<void> {
   await page.route("**/repo/**/translated/pl/**", async (route) => {
     const english = await (await fetch(route.request().url().replace("translated/pl/", ""))).text();
     const body = english
       .replace(/^( *== )(.*)$/gm, (_, sign, heading) => sign + (headings[heading] ?? `PL ${heading}`))
-      .replace(/^( *- )/gm, "$1Polska zasada. ");
+      .replace(/^( *- )/gm, "$1Polska zasada. ")
+      .replaceAll(SCENARIO_TEXT.en.labels.startingUnits, POLISH_UNITS_LABEL);
     await route.fulfill({ contentType: "text/plain; charset=utf-8", body });
   });
 }
@@ -151,7 +157,9 @@ test("a Polish scenario gets Polish wording only, and an English one English aga
   await dialog.locator("#phrasebook-section").click();
   const sections = await dialog.getByRole("listbox", { name: "Section" }).getByRole("option").allTextContents();
   expect(sections.length).toBeGreaterThan(1);
-  expect(sections.slice(1).every((name) => name.startsWith("PL "))).toBe(true);
+  const units = unitsLabel(POLISH_UNITS_LABEL);
+  expect(sections).toContain(units);
+  expect(sections.slice(1).every((name) => name.startsWith("PL ") || name === units)).toBe(true);
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
@@ -162,6 +170,24 @@ test("a Polish scenario gets Polish wording only, and an English one English aga
   await search.fill("obelisk");
   await expect(results.first()).toBeVisible();
   await expect(results.filter({ hasText: "Polska zasada." })).toHaveCount(0);
+});
+
+test("on the Starting Units list, the editor's phrasebook writes into it", async ({ app }) => {
+  const { page, errors } = app;
+  await openWorkspace(page);
+  await setEditorText(page, "== Player Setup\n\n  *Starting Units:*\n  - Old Unit\n\n  *Town Buildings:* None\n");
+  await cursorTo(page, 3);
+  await chooseFromMenu(page, "phrasebook-open");
+  const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+  await expect(dialog.locator("#phrasebook-section")).toHaveText("Starting Units");
+  await dialog.locator("#phrasebook-search").fill("few cheapest silver");
+  const first = dialog.getByRole("listbox", { name: "Results" }).getByRole("option").first();
+  await expect(first).toContainText("Add to Starting Units");
+  await first.click();
+  await expect
+    .poll(() => editorText(page))
+    .toContain('  - Old Unit\n  - A "Few" of the cheapest :silver: Units\n\n  *Town');
+  expect(errors, "the page reported errors").toEqual([]);
 });
 
 for (const { mode, first, last } of [

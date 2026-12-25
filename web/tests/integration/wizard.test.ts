@@ -1496,6 +1496,30 @@ test("the phrasebook lists the chosen game mode's own wording first", async ({ a
   expect(errors, "the page reported errors listing by game mode").toEqual([]);
 });
 
+test("the phrasebook adds Starting Units, one line each", async ({ app }) => {
+  const { page, errors } = app;
+  await reachSetup(page);
+  const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+  const results = dialog.getByRole("listbox", { name: "Results" }).getByRole("option");
+  await runSetup(page, {
+    units: async () => {
+      const units = page.locator("#wizard-units");
+      await units.fill("My own Unit");
+      await page.locator("#wizard-units-phrasebook").click();
+      await expect(dialog.locator("#phrasebook-section")).toHaveText("Starting Units");
+      await expect(results.first()).toContainText("Add to Starting units");
+      await dialog.locator("#phrasebook-search").fill("few cheapest silver");
+      await results.first().click();
+      await expect(units).toHaveValue('My own Unit\nA "Few" of the cheapest :silver: Units');
+      await expect(units).toBeFocused();
+    },
+  });
+  expect(await editorText(page)).toContain(
+    '*Starting Units:*\n  - My own Unit\n  - A "Few" of the cheapest :silver: Units\n',
+  );
+  expect(errors, "the page reported errors picking Units").toEqual([]);
+});
+
 test("the phrasebook writes victory and defeat conditions as paragraphs, with their glyphs and markup", async ({
   app,
 }) => {

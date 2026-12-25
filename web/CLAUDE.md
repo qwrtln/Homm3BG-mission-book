@@ -71,6 +71,9 @@ English.
   copy tells its sections apart, so no list of translated headings is needed.
   `shared/phrase-place.ts` picks the place of an inserted phrase: its own section,
   at the cursor when the cursor is there.
+- The lines of the Starting Units list are a section of their own, though it
+  stands under a bold label and no heading: `unitsLabel()` knows the label as
+  each `shared/scenario-text/` writes it, and a phrase goes into that list.
 - The start wizard opens the phrasebook too (`store.phrasebookTarget`): in the
   wizard's language, on the field's section, writing one line into the field
   (`insertWizardPhrase()`), never into the editor.

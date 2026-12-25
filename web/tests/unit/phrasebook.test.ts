@@ -195,3 +195,79 @@ test("a phrase becomes one line for a wizard field, without list markers", () =>
   );
   assert.equal(phraseLine("A paragraph\nwrapped."), "A paragraph wrapped.");
 });
+
+const SETUP = `#columns(2)[
+  == Player Setup
+
+  *Starting Units:*
+  - A "Few" chosen :bronze: Units
+  - A "Pack" of :silver: ...
+  - Search~(2) the :bronze: Neutral Deck.
+
+  *Town Buildings:*
+  - Citadel
+
+  *Additional Bonus:*
+  - 1~:morale_positive:
+]
+`;
+
+test("the lines under Starting Units are a section of their own, those under other labels are not", () => {
+  const found = extractPhrases(SETUP).map(({ section, text, units }) => [section, text, units ?? false]);
+  assert.deepEqual(found, [
+    ["Starting Units", '- A "Few" chosen :bronze: Units', true],
+    ["Starting Units", "- Search~(2) the :bronze: Neutral Deck", true],
+    ["Player Setup", "- Citadel", false],
+    ["Player Setup", "- 1~:morale_positive:", false],
+  ]);
+});
+
+test("a translation's label names its Starting Units, with or without French's space", () => {
+  const french = (label: string) => SETUP.replace("Player Setup", "Mise en Place").replace("*Starting Units:*", label);
+  const scenario = (path: string, label: string) => ({ path, source: french(label), english: SETUP });
+  const merged = mergePhrases([
+    scenario("clash/a.typ", "*Unités de Départ :*"),
+    scenario("clash/b.typ", "*Unités de Départ :*"),
+    scenario("clash/c.typ", "*Unités de Départ:*"),
+  ]);
+  const units = merged.filter((phrase) => phrase.units);
+  assert.equal(units.length, 2);
+  assert.ok(units.every((phrase) => phrase.section === "Unités de Départ" && phrase.scenarios.length === 3));
+});
+
+test("the book's Starting Units are offered, without the templates' blanks", () => {
+  const units = phrasebook(repoRoot).filter((phrase) => phrase.units);
+  const texts = units.map((phrase) => phrase.text);
+  assert.ok(texts.includes('- A "Few" of the cheapest :silver: Units'));
+  assert.ok(texts.every((text) => !text.includes("...") && !/Citadel|Dwelling/.test(text)));
+});
+
+test("content inside a layout wrapper's parentheses is kept, and arguments and other calls are not", () => {
+  const source = `#import "/lib/book.typ": *
+
+#pad(bottom: -14.5pt, columns(2)[
+  == Additional Rules
+
+  - Inside a nested call.
+  - A #box(inset: (x: 1pt), [boxed]) word and #text(fill: red, [a red]) one.
+
+  #pad(bottom: -12pt, game-table(header: ([Die],), [Cell]))
+
+  #align(center, picture("art/x.png", caption: [Caption]))
+])
+
+#align(center, [
+  == Victory Conditions
+
+  Win.
+])
+`;
+  assert.deepEqual(
+    extractPhrases(source).map(({ section, text }) => [section, text]),
+    [
+      ["Additional Rules", "- Inside a nested call."],
+      ["Additional Rules", "- A boxed word and a red one."],
+      ["Victory Conditions", "Win."],
+    ],
+  );
+});

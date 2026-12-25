@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { headingAt, phrasePlace } from "../../shared/phrase-place.ts";
+import { headingAt, inUnitsList, phrasePlace } from "../../shared/phrase-place.ts";
 import { repoRoot } from "../helpers/repo.ts";
 
 const rule = { text: "- New rule.\n  - Nested.", item: true, section: "Timed Events" };
@@ -110,4 +110,55 @@ test("the section of a line, and none past the end of the columns", () => {
   assert.equal(heading("3rd Round"), "Timed Events");
   assert.equal(heading("- Last."), "Additional Rules");
   assert.equal(heading("#pagebreak"), null);
+});
+
+const unit = { text: "- New Unit.", item: true, section: "Starting Units", units: true as const };
+
+const SETUP = `== Player Setup
+
+  *Starting Units:*
+  - One.
+  - Two.
+
+  *Town Buildings:* None
+
+== Additional Rules
+
+  - Last.
+`;
+
+test("a Unit goes after the list's last one, or after the one the cursor is on", () => {
+  const last = SETUP.replace("Two.\n", "Two.\n  - New Unit.\n");
+  for (const cursor of ["== Player", "*Starting Units:*", "*Town", "- Last."]) {
+    assert.equal(put(SETUP.replace(cursor, `${cursor}|`), unit), last, cursor);
+  }
+  assert.equal(put(SETUP.replace("- One.", "- One.|"), unit), SETUP.replace("One.\n", "One.\n  - New Unit.\n"));
+  assert.equal(phrasePlace(SETUP, 0, unit).section, "Starting Units");
+});
+
+test("Units take the template's unwritten lines one after the other", () => {
+  let text = readFileSync(join(repoRoot, "templates/default.typ"), "utf8");
+  for (const name of ["A", "B", "C", "D"]) text = put(`|${text}`, { ...unit, text: `- ${name}.` });
+  assert.ok(text.includes("*Starting Units:*\n  - A.\n  - B.\n  - C.\n  - D.\n\n"));
+});
+
+test("a label with no list takes its first Unit, in any language", () => {
+  const source = "== Przygotowanie\n\n  *Jednostki Początkowe:*\n\n  *Budynki Początkowe:* Brak\n";
+  assert.equal(put(`|${source}`, unit), source.replace("Początkowe:*\n", "Początkowe:*\n  - New Unit.\n"));
+});
+
+test("the cursor is in the list on its label and its lines only", () => {
+  const lines = SETUP.split("\n");
+  const inside = lines.filter((_, line) => inUnitsList(SETUP, line)).map((line) => line.trim());
+  assert.deepEqual(inside, ["*Starting Units:*", "- One.", "- Two."]);
+});
+
+test("sections inside a wrapper's parentheses take phrases in place", () => {
+  const source = readFileSync(join(repoRoot, "clash/mystical_foreland.typ"), "utf8");
+  const rules = put(`|${source}`, { ...rule, section: "Additional Rules" });
+  assert.ok(rules.indexOf("New rule.") > rules.indexOf("== Additional Rules"));
+  const units = put(`|${source}`, unit);
+  assert.ok(units.includes('  - A "Few" chosen :bronze: Units\n  - New Unit.\n\n  *Town Buildings:*'));
+  const last = put(`|${source}`, { ...rule, section: "Player Setup" });
+  assert.ok(last.indexOf("New rule.") < last.indexOf("== Map Setup"));
 });

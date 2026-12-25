@@ -3,7 +3,7 @@
 
 import { isLatexDraft } from "../../shared/build-plan.ts";
 import { type Language, translatedPath } from "../../shared/languages.ts";
-import { belongsUnder, headingAt, type PhrasePlace, phrasePlace } from "../../shared/phrase-place.ts";
+import { belongsUnder, headingAt, inUnitsList, type PhrasePlace, phrasePlace } from "../../shared/phrase-place.ts";
 import { mergePhrases, type Phrase, type PhraseScenario } from "../../shared/phrasebook.ts";
 import { openDialog, store } from "../store.ts";
 import { requireEditor } from "./editor-api.ts";
@@ -61,7 +61,9 @@ export function placeOf(phrase: Phrase): PhrasePlace {
 /** The phrasebook's name for the section the cursor is in, or "" when it has none. */
 export function cursorSection(phrases: readonly Phrase[]): string {
   const editor = requireEditor();
-  const heading = headingAt(editor.getText(), editor.getCursor().line);
+  const { line } = editor.getCursor();
+  if (inUnitsList(editor.getText(), line)) return phrases.find((phrase) => phrase.units)?.section ?? "";
+  const heading = headingAt(editor.getText(), line);
   return (heading !== null && phrases.find((phrase) => belongsUnder(phrase, heading))?.section) || "";
 }
 
