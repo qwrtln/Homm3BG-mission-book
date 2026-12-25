@@ -19,7 +19,7 @@
 
   == Spielervorbereitung
 
-  *Spieleranzahl:* ...
+  *Fraktionsanzahl:* ...
 
   *Startressourcen:* X~:gold:, Y~:building_materials:, Z~:valuables:
 

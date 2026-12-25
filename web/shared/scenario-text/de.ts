@@ -17,7 +17,7 @@ export const de: ScenarioText = {
     author: "*Autor:* ...",
     lore: "_... 1--2 zwei Absätze, die in die Geschichte einführen ..._",
     rounds: "... Runden",
-    playerCounts: "*Spieleranzahl:* ...",
+    playerCounts: "*Fraktionsanzahl:* ...",
     resources: "*Startressourcen:* X~:gold:, Y~:building_materials:, Z~:valuables:",
     income: "*Starteinkommen:* A~:gold:, B~:building_materials:, C~:valuables:",
     startingUnits: [
@@ -44,7 +44,7 @@ export const de: ScenarioText = {
   },
   labels: {
     author: "*Autor:*",
-    playerCount: "*Spieleranzahl:*",
+    playerCount: "*Fraktionsanzahl:*",
     resources: "*Startressourcen:*",
     income: "*Starteinkommen:*",
     startingUnits: "*Starteinheiten:*",
@@ -84,10 +84,10 @@ export const de: ScenarioText = {
     return `Jeder Spieler erhält zufällig ${parts.join(" und ")}`;
   },
   mapSetupIntro: (perPlayer) =>
-    `Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Karte gezeigt${perPlayer ? " (S steht für die Spieleranzahl)" : ""}:`,
+    `Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Karte gezeigt${perPlayer ? " (F steht für die Fraktionsanzahl)" : ""}:`,
   tiles: (count, kind) => {
     if (typeof count === "object") {
-      return `${count.perPlayer === 1 ? "" : count.perPlayer}S × ${TILES[kind][1]}`;
+      return `${count.perPlayer === 1 ? "" : count.perPlayer}F × ${TILES[kind][1]}`;
     }
     return `${count} × ${plural(count, TILES[kind])}`;
   },
