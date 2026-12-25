@@ -3,7 +3,7 @@
 #scenario(
   type: [Cooperative Scenario],
   title: [Emerald Island],
-  image: "images/logistics.png",
+  image: "images/skills/logistics.png",
 ) <emerald-island>
 
 #columns(2, fill-page: false)[

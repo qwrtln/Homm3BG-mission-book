@@ -1,6 +1,6 @@
 #import "/lib/book.typ": *
 
-#chapter(title: [Competitive Play], image: "art/haste.png") <competitive-play>
+#chapter(title: [Competitive Play], image: "images/spells/haste.png") <competitive-play>
 
 #show: closer.with(pl: 90%, fr: 90%)
 

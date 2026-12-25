@@ -3,7 +3,7 @@
 #scenario(
   type: [Alliance Scenario],
   title: [Brothers in Arms],
-  image: "images/chain_of_lightning.png",
+  image: "images/spells/chain_lightning.png",
 ) <brothers-in-arms>
 
 #columns(2)[

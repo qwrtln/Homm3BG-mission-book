@@ -3,7 +3,7 @@
 #scenario(
   type: [Castle Campaign − The Queen's Gambit],
   title: [2\. Sicilian Dragon],
-  image: "images/catherine.png",
+  image: "images/heroes/catherine.png",
 ) <castle-sicilian-dragon>
 
 #show: closer.with(cs: 90%)

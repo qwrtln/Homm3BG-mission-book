@@ -1,6 +1,6 @@
 #import "/lib/book.typ": *
 
-#chapter(title: [Introduction], image: "images/forgetfulness.png") <introduction>
+#chapter(title: [Introduction], image: "images/spells/forgetfulness.png") <introduction>
 
 #columns(2)[
   This booklet is a labor of love made for players, by players.

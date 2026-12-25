@@ -3,7 +3,7 @@
 #scenario(
   type: [Rampart coop Campaign − Elixir of Life],
   title: [2\. Cutthroats],
-  image: "images/gelu.png",
+  image: "images/heroes/gelu.png",
 ) <rampart-cutthroats>
 
 #columns(2)[

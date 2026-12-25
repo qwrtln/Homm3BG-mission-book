@@ -3,7 +3,7 @@
 #scenario(
   type: [Cooperative Scenario],
   title: [The Ambushed Accord],
-  image: "images/earth_magic.png",
+  image: "images/skills/earth_magic.png",
 ) <the-ambushed-accord>
 
 #show: closer.with(fr: 95%, de: 85%)

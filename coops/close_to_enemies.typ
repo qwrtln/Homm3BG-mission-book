@@ -2,7 +2,7 @@
 #scenario(
   type: [Cooperative Scenario],
   title: [Close to Enemies],
-  image: "images/ballistics.png",
+  image: "images/skills/ballistics.png",
 ) <close-to-enemies>
 
 #show: closer.with(pl: 90%, fr: 90%, cs: 90%, de: 85%)

@@ -6,7 +6,8 @@ import { RadioGroup } from "../ui/RadioGroup.tsx";
 import { UploadPanel } from "../uploads/UploadPanel.tsx";
 import { Pane, type PaneProps } from "./Pane.tsx";
 
-const HEADER_HINT = "PNG or JPG. It shows at the top of the scenario. Drop it here, or add it.";
+const HEADER_HINT =
+  "It shows at the top of the scenario. The library has the skills, spells and heroes of the game. An upload is a PNG or JPG; you can drop it here too.";
 
 const CATEGORY_OPTIONS = WIZARD_CATEGORIES.map((category) => ({ value: category, label: CATEGORY_LABELS[category] }));
 

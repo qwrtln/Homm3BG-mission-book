@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [Secret Bomb Stash],
-  image: "images/implosion.png",
+  image: "images/spells/implosion.png",
 ) <secret-bomb-stash>
 
 #columns(2, fill-page: false)[

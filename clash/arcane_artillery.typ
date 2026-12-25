@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [Arcane Artillery],
-  image: "images/precision.png",
+  image: "images/spells/precision.png",
 ) <arcane-artillery>
 
 #columns(2)[

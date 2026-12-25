@@ -1,9 +1,12 @@
 import { sanitizeFilename } from "../../shared/dom-strings.ts";
+import { headerPictureIn } from "../../shared/header-pictures.ts";
+import { headerArgument } from "../../shared/typst-source.ts";
 import { openDialog, store } from "../store.ts";
 import { refreshUnsavedNote } from "./dirty.ts";
+import { writeHeaderImage } from "./header-picture.ts";
 import { saveUploads } from "./local-store.ts";
 import { showToast } from "./toast.ts";
-import { configureUploadPanel, resetUploadPanel, restoreUploadPanel } from "./upload-panel.ts";
+import { configureUploadPanel, resetUploadPanel, restoreUploadPanel, uploadHeaderPath } from "./upload-panel.ts";
 
 // No server: a chosen file never leaves the browser, it just joins the
 // virtual filesystem the build compiles from, under an editable target name.
@@ -16,6 +19,9 @@ import { configureUploadPanel, resetUploadPanel, restoreUploadPanel } from "./up
 // persisting then would store that transitional set over the one about to
 // be offered, rather than a real user change.
 let restoring = false;
+
+// Where the header upload was staged at the last change.
+let headerPath: string | null = null;
 
 /** Clears every staged upload and its controls. */
 export function resetUploads(): void {
@@ -30,6 +36,7 @@ export function resetUploads(): void {
  */
 export function restoreUploads(files: { path: string; bytes: Uint8Array }[]): void {
   restoreUploadPanel("dialog", files);
+  headerPath = uploadHeaderPath("dialog");
   restoring = false;
 }
 
@@ -45,6 +52,20 @@ function persistStagedUploads(): void {
   void saveUploads(chosenPath, assets);
 }
 
+/**
+ * Points the scenario at a header upload that was just added or renamed, when
+ * the source names one of the book's own pictures or the upload's last name.
+ * Any other image the contributor wrote stays.
+ */
+function followHeaderUpload(): void {
+  const before = headerPath;
+  headerPath = uploadHeaderPath("dialog");
+  if (restoring || !headerPath || headerPath === before) return;
+  const { editorText } = store.getState();
+  const named = `assets/${headerArgument(editorText, "image")?.content}`;
+  if (named === before || headerPictureIn(editorText)) writeHeaderImage(headerPath);
+}
+
 /** The header's "Maps & images" button: opens the uploads dialog. */
 export function openUploadDialog(): void {
   openDialog("upload");
@@ -54,7 +75,10 @@ export function openUploadDialog(): void {
 export function initUploads(): void {
   configureUploadPanel("dialog", {
     slug: () => sanitizeFilename(store.getState().chosenTitle),
-    onChange: persistStagedUploads,
+    onChange() {
+      followHeaderUpload();
+      persistStagedUploads();
+    },
     notify: showToast,
   });
 }

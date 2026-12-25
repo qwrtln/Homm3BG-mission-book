@@ -2,7 +2,7 @@
 #scenario(
   type: [Inferno Campaign − Dungeons and Devils],
   title: [1\. A Devilish Plan],
-  image: "images/firewall.png",
+  image: "images/spells/fire_wall.png",
   campaign: [Dungeons and Devils],
 ) <inferno-devilish-plan>
 

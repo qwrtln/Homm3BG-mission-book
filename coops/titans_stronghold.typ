@@ -3,7 +3,7 @@
 #scenario(
   type: [Cooperative Scenario],
   title: [Titans' Stronghold],
-  image: "images/earthquake.png",
+  image: "images/spells/earthquake.png",
 ) <titans-stronghold>
 
 #show: closer.with(pl: 90%, fr: 85%, de: 90%)

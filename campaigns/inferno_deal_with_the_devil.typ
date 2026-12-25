@@ -3,7 +3,7 @@
 #scenario(
   type: [Inferno Campaign − Dungeons and Devils],
   title: [3\. Deal With the Devil],
-  image: "images/firewall.png",
+  image: "images/spells/fire_wall.png",
 ) <inferno-deal-with-the-devil>
 
 #show: closer.with(fr: 85%)

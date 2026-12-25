@@ -20,7 +20,7 @@ export function UploadDialog() {
         <UploadPanel
           panel="dialog"
           mapCodes
-          headerHint="PNG or JPG. Named after the scenario; rename it if you like."
+          headerHint="The library has the skills, spells and heroes of the game. An upload is a PNG or JPG, named after the scenario; rename it if you like."
           mapsHint={
             <>
               Make one map for the whole scenario, or one per player count and tick the counts it is for. A PNG from the{" "}

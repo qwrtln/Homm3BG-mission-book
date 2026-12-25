@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [The Hunt],
-  image: "images/slayer.png",
+  image: "images/spells/slayer.png",
 ) <the-hunt>
 
 #show: closer.with(pl: 90%, cs: 90%)

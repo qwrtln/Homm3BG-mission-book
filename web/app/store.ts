@@ -51,7 +51,7 @@ export interface SaveState {
 }
 
 /** The dialogs the header opens. */
-export type DialogName = "about" | "help" | "feedback" | "upload" | "signin" | "token" | "phrasebook";
+export type DialogName = "about" | "help" | "feedback" | "upload" | "signin" | "token" | "phrasebook" | "headerpicture";
 
 /** The start wizard's fields that take a phrase, named as the headings of shared/scenario-text/ are. */
 export type WizardPhraseField = "victory" | "defeat" | "events" | "rules";
@@ -130,6 +130,8 @@ export interface UiState extends HeaderState {
   dialogs: Record<DialogName, boolean>;
   /** Set by whatever opens the phrasebook. */
   phrasebookTarget: PhrasebookTarget;
+  /** Whose header image the picker sets: the start wizard's, or the open scenario's ("dialog"). Set by whatever opens it. */
+  headerPictureTarget: UploadPanelId;
   confirm: ConfirmRequest | null;
   toast: ToastNotice | null;
   /** What was downloaded before the dialog that asks for feedback; null means it is closed. */
@@ -444,8 +446,10 @@ export function initialState(): StoreState {
       signin: false,
       token: false,
       phrasebook: false,
+      headerpicture: false,
     },
     phrasebookTarget: "editor",
+    headerPictureTarget: "wizard",
     confirm: null,
     toast: null,
     downloadCallout: null,
