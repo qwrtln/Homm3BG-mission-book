@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,6 +26,13 @@ msgstr ""
 #: campaigns/inferno_steadwicks_fall.typ:5
 #, no-wrap
 msgid "2\\. Steadwick's Fall"
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: campaigns/inferno_steadwicks_fall.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
 msgstr ""
 
 #. type: text
@@ -552,6 +559,13 @@ msgstr ""
 msgid "Read \"Second Warning\" section."
 msgstr ""
 
+#. In English: none - write = for the same value
+#. type: layout
+#: campaigns/inferno_steadwicks_fall.typ:146
+#, no-wrap
+msgid "Layout: break before '16th Round:'"
+msgstr ""
+
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:148
 #, no-wrap
@@ -742,6 +756,13 @@ msgstr ""
 #: campaigns/inferno_steadwicks_fall.typ:231
 #, no-wrap
 msgid "Necropolis \\ Map Tiles"
+msgstr ""
+
+#. In English: 54.25% - write = for the same value
+#. type: layout
+#: campaigns/inferno_steadwicks_fall.typ:232
+#, no-wrap
+msgid "Layout: y of the Castle label on the map"
 msgstr ""
 
 #. type: text

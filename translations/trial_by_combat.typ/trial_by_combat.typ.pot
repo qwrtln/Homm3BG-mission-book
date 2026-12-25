@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -268,80 +268,101 @@ msgstr ""
 msgid "Battlefield Conditions"
 msgstr ""
 
+#. In English: 16.31cm - write = for the same value
+#. type: layout
+#: clash/trial_by_combat.typ:79
+#, no-wrap
+msgid "Layout: height of the Battlefield Conditions table"
+msgstr ""
+
+#. In English: (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm) - write = for the same value
+#. type: layout
+#: clash/trial_by_combat.typ:81
+#, no-wrap
+msgid "Layout: row heights of the Battlefield Conditions table"
+msgstr ""
+
 #. type: text
-#: clash/trial_by_combat.typ:85
+#: clash/trial_by_combat.typ:82
 #, no-wrap
 msgid "Dense Fog – All :unit_ranged-yellow: Units gain disadvantage."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:86
+#: clash/trial_by_combat.typ:83
 #, no-wrap
 msgid "Raining Ash – All :unit_flying-yellow: Units gain \\-2~:initiative-yellow:."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:87
+#: clash/trial_by_combat.typ:84
 #, no-wrap
 msgid "Scorching Earth – All :silver: and :golden: Units start Combat with 1~:damage-yellow:."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:88
+#: clash/trial_by_combat.typ:85
 #, no-wrap
 msgid "Sinking Mud – All :unit_ground-yellow: Units move one space less."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:89
+#: clash/trial_by_combat.typ:86
 #, no-wrap
 msgid "Clear Skies – No effect."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:90
+#: clash/trial_by_combat.typ:87
 #, no-wrap
 msgid "Rocky Terrain – All :unit_ground-yellow: Units gain :defense-yellow: Token."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:91
+#: clash/trial_by_combat.typ:88
 #, no-wrap
 msgid "Fey Trickery – Players Activate their Units in ascending order of Unit Initiative."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:92
+#: clash/trial_by_combat.typ:89
 #, no-wrap
 msgid "Tail Wind – :unit_flying-yellow: Units gain +1 Movement."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:93
+#: clash/trial_by_combat.typ:90
 #, no-wrap
 msgid "Perfect Conditions – All :unit_ranged-yellow: Units gain advantage."
 msgstr ""
 
+#. In English: none - write = for the same value
+#. type: layout
+#: clash/trial_by_combat.typ:93
+#, no-wrap
+msgid "Layout: space below the Battlefield Conditions table"
+msgstr ""
+
 #. type: text
-#: clash/trial_by_combat.typ:102
+#: clash/trial_by_combat.typ:99
 #, no-wrap
 msgid "After winning a Neutral Combat, you may sacrifice 2~:bronze: Units to gain 1~:silver: Unit you defeated."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:103
+#: clash/trial_by_combat.typ:100
 #, no-wrap
 msgid "When a Main Hero is defeated, at the start of that player's next turn, they may Empower any Statistic Card from their M&M Deck, and Search (2) the :silver: Neutral Deck."
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:107
+#: clash/trial_by_combat.typ:104
 #, no-wrap
 msgid "2/4-PLAYER SCENARIO"
 msgstr ""
 
 #. type: text
-#: clash/trial_by_combat.typ:111
+#: clash/trial_by_combat.typ:108
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
 msgstr ""

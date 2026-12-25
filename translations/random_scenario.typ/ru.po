@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-07-02 10:48+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -139,272 +139,293 @@ msgstr ""
 msgid "Central Map Tile(s)"
 msgstr ""
 
+#. In English: 9.68cm - write = for the same value
+#. type: layout
+#: sections/random_scenario.typ:53
+#, no-wrap
+msgid "Layout: height of the center table"
+msgstr "="
+
 #. type: text
-#: sections/random_scenario.typ:55
+#: sections/random_scenario.typ:56
 #, no-wrap
 msgid "Free-for-All"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:55
+#: sections/random_scenario.typ:56
 #, no-wrap
 msgid "King of the Hill"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:55
+#: sections/random_scenario.typ:56
 #, no-wrap
 msgid "Capture the Grail"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:58
+#: sections/random_scenario.typ:59
 #, no-wrap
 msgid "with a Dragon Utopia #box[(C1 or C3)]"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:58
+#: sections/random_scenario.typ:59
 #, no-wrap
 msgid "with a \\ Grail \\ #box[(C2 or C4)]"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:66
+#: sections/random_scenario.typ:67
 #, no-wrap
 msgid "Map Setup"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:68
+#: sections/random_scenario.typ:69
 #, no-wrap
 msgid "First, place the Central Map Tile(s) for your Scenario type and size in the middle. Decide player order before placing the remaining Tiles. In reverse player order, each player places one Tile in descending level (Near → Far → Starting). Every new Tile needs to connect to at least one existing Tile."
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:73
+#: sections/random_scenario.typ:74
 #, no-wrap
 msgid "The following *example* shows building the map for a *3-player XL Free-for-All*, with player 1 playing as #text(rampart-green)[*Rampart*], player 2 as #text(inferno-red)[*Inferno*], and player 3 as #text(castle-blue)[*Castle*]. First, put the Center (VI--VII) Map Tile in the middle, and then proceed to distribute Near (IV--V) Map Tiles in the following order:"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:77
+#: sections/random_scenario.typ:78
 #, no-wrap
 msgid "Player 3: Castle"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:78
+#: sections/random_scenario.typ:79
 #, no-wrap
 msgid "Player 2: Inferno"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:79
+#: sections/random_scenario.typ:80
 #, no-wrap
 msgid "Player 1: Rampart"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:82
+#: sections/random_scenario.typ:83
 #, no-wrap
 msgid "Then, keeping the same order, place Far (II--III) Map Tiles, and finally Starting (I) Map Tiles:"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:88
+#: sections/random_scenario.typ:89
 #, no-wrap
 msgid "Player Setup"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:90
+#: sections/random_scenario.typ:91
 #, no-wrap
 msgid "Choose your *starting conditions* and *Town strength*."
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:95
+#: sections/random_scenario.typ:98
 #, no-wrap
 msgid "Starting Conditions"
 msgstr ""
 
+#. In English: 12% - write = for the same value
+#. type: layout
+#: sections/random_scenario.typ:100
+#, no-wrap
+msgid "Layout: width of the first column of the starting table"
+msgstr "="
+
 #. type: text
-#: sections/random_scenario.typ:97
+#: sections/random_scenario.typ:101
 #, no-wrap
 msgid "Stingy"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:97
+#: sections/random_scenario.typ:101
 #, no-wrap
 msgid "Fair"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:97
+#: sections/random_scenario.typ:101
 #, no-wrap
 msgid "Generous"
 msgstr ""
 
+#. In English: (1.8cm, 1.4cm) - write = for the same value
+#. type: layout
+#: sections/random_scenario.typ:102
+#, no-wrap
+msgid "Layout: row heights of the starting table"
+msgstr "="
+
 #. type: text
-#: sections/random_scenario.typ:100
+#: sections/random_scenario.typ:104
 #, no-wrap
 msgid "Army"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:101
+#: sections/random_scenario.typ:105
 #, no-wrap
 msgid "2 × \"Few\" cheapest :bronze: Units"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:102
+#: sections/random_scenario.typ:106
 #, no-wrap
 msgid "\"Pack\" of cheap :bronze: Units \\ \"Few\" chosen :bronze: Units"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:103
+#: sections/random_scenario.typ:107
 #, no-wrap
 msgid "\"Pack\" of chosen :bronze: Units \\ \"Few\" cheap :silver: Units"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:104
+#: sections/random_scenario.typ:108
 #, no-wrap
 msgid "Starting Resources"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:110
+#: sections/random_scenario.typ:114
 #, no-wrap
 msgid "Town Strength"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:112
+#: sections/random_scenario.typ:117
 #, no-wrap
 msgid "Settlement"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:112
+#: sections/random_scenario.typ:117
 #, no-wrap
 msgid "City"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:112
+#: sections/random_scenario.typ:117
 #, no-wrap
 msgid "Capitol"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:115
+#: sections/random_scenario.typ:120
 #, no-wrap
 msgid "Starting Income"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:119
+#: sections/random_scenario.typ:124
 #, no-wrap
 msgid "Town Buildings"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:120
+#: sections/random_scenario.typ:125
 #, no-wrap
 msgid ":bronze: Dwelling"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:121
+#: sections/random_scenario.typ:126
 #, no-wrap
 msgid ":bronze: Dwelling \\ City Hall"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:122
+#: sections/random_scenario.typ:127
 #, no-wrap
 msgid ":bronze: Dwelling \\ City Hall \\ Citadel"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:129
+#: sections/random_scenario.typ:134
 #, no-wrap
 msgid "Timed Events"
 msgstr "События по раундам"
 
 #. type: text
-#: sections/random_scenario.typ:131
+#: sections/random_scenario.typ:136
 #, no-wrap
 msgid "*1st Round:*"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:132
+#: sections/random_scenario.typ:137
 #, no-wrap
 msgid "All Heroes gain +1~:movement:."
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:134
+#: sections/random_scenario.typ:139
 #, no-wrap
 msgid "*6th and 9th Rounds:*"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:135
+#: sections/random_scenario.typ:140
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:137
+#: sections/random_scenario.typ:142
 #, no-wrap
 msgid "*10th Round:*"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:138
+#: sections/random_scenario.typ:143
 #, no-wrap
 msgid "Player(s) whose Main Hero has the least experience roll 2~:resource:."
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:140
+#: sections/random_scenario.typ:145
 #, no-wrap
 msgid "*12th Round:*"
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:141
+#: sections/random_scenario.typ:146
 #, no-wrap
 msgid "Repeat event of Round 6."
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:145
+#: sections/random_scenario.typ:150
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Дополнительные правила"
 
 #. type: text
-#: sections/random_scenario.typ:147
+#: sections/random_scenario.typ:152
 #, no-wrap
 msgid "When Visiting a an Obelisk, roll 2~:treasure: and choose 1 to resolve."
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:148
+#: sections/random_scenario.typ:153
 #, no-wrap
 msgid "Players can spend their Build Token at any time to perform Trading Post actions."
 msgstr ""
 
 #. type: text
-#: sections/random_scenario.typ:149
+#: sections/random_scenario.typ:154
 #, no-wrap
 msgid "Level VII Combat cannot be skipped by Diplomacy or any other means."
 msgstr ""

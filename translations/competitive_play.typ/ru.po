@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-07-02 10:48+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -24,155 +24,162 @@ msgstr ""
 msgid "Competitive Play"
 msgstr "Рекомендации"
 
+#. In English: 100% - write = for the same value
+#. type: layout
+#: sections/competitive_play.typ:5
+#, no-wrap
+msgid "Layout: text spacing"
+msgstr "="
+
 #. type: text
-#: sections/competitive_play.typ:8
+#: sections/competitive_play.typ:10
 #, fuzzy, no-wrap
 #| msgid "We've compiled some custom rules and best practices to enhance your gaming experience. Keep in mind that these are just the *opinions of the authors* of this book. Enjoy!"
 msgid "We've compiled some custom rules and best practices for fair competitive play. They are intended for Clash Scenarios, where they reduce randomness and the luck factor. Keep in mind that these are just the *opinions of the authors* of this book. Enjoy!"
 msgstr "Мы собрали несколько пользовательских правил и лучших практик для лучшего игрового опыта. Помните, что это лишь *мнения авторов* этой книги. Приятной игры!"
 
 #. type: text
-#: sections/competitive_play.typ:13
+#: sections/competitive_play.typ:15
 #, no-wrap
 msgid "Magic Arrows"
 msgstr "Волшебные стрелы"
 
 #. type: text
-#: sections/competitive_play.typ:15
+#: sections/competitive_play.typ:17
 #, no-wrap
 msgid "Except for the Magic Arrow, each Spell appears exactly twice in the Spell Deck. After players prepare their starting M&M Decks, it is recommended to remove Magic Arrows from the Spell Deck until no more than two remain."
 msgstr "За исключением Волшебной стрелы, все заклинания встречаются в колоде заклинаний ровно два раза. После того как игроки подготовят свои стартовые колоды, рекомендуется убрать Волшебные стрелы из колоды заклинаний, пока их останется не более двух."
 
 #. type: text
-#: sections/competitive_play.typ:18
+#: sections/competitive_play.typ:20
 #, fuzzy, no-wrap
 #| msgid "Guaranteed Settlement"
 msgid "_(Optional)_~Guaranteed~Settlement"
 msgstr "Гарантированный посёлок"
 
 #. type: text
-#: sections/competitive_play.typ:20
+#: sections/competitive_play.typ:22
 #, no-wrap
 msgid "When distributing Far Tiles (II--III) between players, each player's pool of Map Tiles must include one Settlement."
 msgstr "При распределении дальних фрагментов (II--III) между игроками, набор фрагментов карты каждого игрока должен включать один посёлок."
 
 #. type: text
-#: sections/competitive_play.typ:22
+#: sections/competitive_play.typ:24
 #, no-wrap
 msgid "_(Optional)_ War Machines as Artifacts"
 msgstr ""
 
 #. type: text
-#: sections/competitive_play.typ:24
+#: sections/competitive_play.typ:26
 #, no-wrap
 msgid "Before the match, shuffle one Card of each War Machine into the Artifact Deck (or the Major Artifact Deck, if you split it as in Tournament Mode)."
 msgstr ""
 
 #. type: text
-#: sections/competitive_play.typ:26
+#: sections/competitive_play.typ:28
 #, no-wrap
 msgid "Round One Mulligan"
 msgstr "Пересдача в первом раунде"
 
 #. type: text
-#: sections/competitive_play.typ:28
+#: sections/competitive_play.typ:30
 #, no-wrap
 msgid "At the start of your turn in the 1st Round, you may once reshuffle your hand back into your M&M Deck and draw a new starting hand."
 msgstr ""
 
 #. type: text
-#: sections/competitive_play.typ:30
+#: sections/competitive_play.typ:32
 #, no-wrap
 msgid "Trading Post"
 msgstr "Рынок"
 
 #. type: text
-#: sections/competitive_play.typ:32
+#: sections/competitive_play.typ:34
 #, fuzzy, no-wrap
 #| msgid "Although rules as written state that you can remove only one Card from your hand while Visiting a Trading Post, it is recommended to allow removing as many as you like."
 msgid "Although rules as written state that you can remove only one Card from your hand while visiting a Trading Post, it is recommended to allow removing as many as you like."
 msgstr "Хотя по базовым правилам вы можете убрать только одну карту из руки при посещении Рынка, рекомендуется разрешить убирать любое количество карт."
 
 #. type: text
-#: sections/competitive_play.typ:34
+#: sections/competitive_play.typ:36
 #, no-wrap
 msgid "Tier V--VII Combat on Hard+ \\ Difficulty"
 msgstr "Сражение V--VII на уровне \\ тяжелый и выше"
 
 #. type: text
-#: sections/competitive_play.typ:36
+#: sections/competitive_play.typ:38
 #, no-wrap
 msgid "Treat Level V--VII Combats as one difficulty step lower when playing on Hard or Impossible. For example, a Level VII Combat on Hard will be against 2 × :azure: Neutral Units."
 msgstr "Играя на уровнях тяжёлый или невозможный, считайте сражения уровней V–VII на одну ступень сложности ниже. Например, сражение уровня VII на тяжёлом будет против 2 × :azure: нейтральных отрядов."
 
 #. type: text
-#: sections/competitive_play.typ:39
+#: sections/competitive_play.typ:41
 #, no-wrap
 msgid "Victory Points"
 msgstr "Победные очки"
 
 #. type: text
-#: sections/competitive_play.typ:41
+#: sections/competitive_play.typ:43
 #, no-wrap
 msgid "When playing with the optional Victory Points from the Tournament book, the following rules apply (unless overruled by the Scenario):"
 msgstr "При использовании опциональных победных очков из турнирной книги действуют правила (если cценарий не предписывает иное):"
 
 #. type: text
-#: sections/competitive_play.typ:42
+#: sections/competitive_play.typ:44
 #, no-wrap
 msgid "Faction Towns grant 1 VP."
 msgstr "Города фракций дают 1 ПО."
 
 #. type: text
-#: sections/competitive_play.typ:43
+#: sections/competitive_play.typ:45
 #, no-wrap
 msgid "Possessing the Grail at the end of the match grants 3 VPs. If the Grail was transported to that player's Faction Town, it grants 5 VPs instead."
 msgstr "Обладание Граалем в конце матча даёт 3 ПО. Если Грааль был доставлен в город фракции этого игрока, то даётся 5, а не 3."
 
 #. type: text
-#: sections/competitive_play.typ:44
+#: sections/competitive_play.typ:46
 #, no-wrap
 msgid "Capturing a Dragon Utopia grants 3 VPs."
 msgstr "Захват Утопии драконов даёт 3 ПО."
 
 #. type: text
-#: sections/competitive_play.typ:46
+#: sections/competitive_play.typ:48
 #, no-wrap
 msgid "Combat with Neutral Units"
 msgstr "Сражение с нейтральными отрядами"
 
 #. type: text
-#: sections/competitive_play.typ:48
+#: sections/competitive_play.typ:50
 #, no-wrap
 msgid "During Combat with Neutral Units in Clash Scenarios, if a player decides to deploy their Units only on one half (left or right) of the Combat Board, the player positioning the Neutral Units must do the same."
 msgstr "В сражении с нейтральными отрядами в сценариях столкновений, если игрок располагает свои отряды только на одной половине (левой или правой) доски сражения, игрок, располагающий нейтральные отряды, должен поступить так же."
 
 #. type: text
-#: sections/competitive_play.typ:50
+#: sections/competitive_play.typ:52
 #, no-wrap
 msgid "Placing Neutral Units far apart only makes the other player waste :movement:, which slows the game down. The exception to this rule is when there are three Neutral :unit_ground: or :unit_flying: Units to position, as all of them must go to the front line. See examples that follow."
 msgstr "Расположение нейтральных отрядов далеко друг от друга лишь заставляет другого игрока тратить :movement:, что замедляет игру. Исключением из этого правила является случай, когда нужно раcположить трёх нейтральных :unit_ground: или :unit_flying:, поскольку все они должны занять переднюю линию. Смотрите следующие примеры."
 
 #. type: text
-#: sections/competitive_play.typ:61
+#: sections/competitive_play.typ:63
 #, fuzzy, no-wrap
 msgid "Neutral Units are positioned correctly."
 msgstr "Нейтральные отряды расположены \\ правильно."
 
 #. type: text
-#: sections/competitive_play.typ:62
+#: sections/competitive_play.typ:64
 #, fuzzy, no-wrap
 msgid "Not allowed: the Necropolis Units are on the left half, so the Peasants must start there too."
 msgstr "Такое расположение не разрешено, потому что игрок за Некрополис расположил свои отряды в левой половине доски сражений. Крестьяне также должны начать сражение с левой стороны."
 
 #. type: text
-#: sections/competitive_play.typ:63
+#: sections/competitive_play.typ:65
 #, fuzzy, no-wrap
 msgid "*Exception:* Three non-:unit_ranged: Units must be positioned on the front line."
 msgstr "*Исключение:* Три не-:unit_ranged: отряда должны быть расположены на передней линии."
 
 #. type: text
-#: sections/competitive_play.typ:64
+#: sections/competitive_play.typ:66
 #, fuzzy, no-wrap
 msgid "The Boars must occupy one of the green Fields."
 msgstr "Наездники на кабанах должны занять одно из зелёных полей."

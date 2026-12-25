@@ -625,20 +625,22 @@
 }
 
 // ---------------------------------------------------------------- The page
-// A value that differs between languages. Languages that are not named get the first one:
-//   #v(per-language(0pt, pl: -0.5em))
+// A value that a translation can change in its .po file, under the name in quotes:
+//   #v(per-language(0pt, "space above the map"))
+// Inside this file, and in older drafts, the other languages follow the usual value:
+//   per-language(0pt, pl: -0.5em)
 #let per-language(usual, ..others) = others.named().at(language, default: usual)
 
 // The indent of a line that somebody says, in languages that write dialogue with dashes:
 //   #dialogue -- Find it! -- she roared.
 #let dialogue = h(10pt)
 
-// Sets the text of a Scenario closer together in some languages, so that a longer translation
-// takes as many pages as the English text. Goes near the top of the file; 80% means that all
-// spaces between paragraphs, list items and headings have 80% of their usual height:
-//   #show: closer.with(pl: 80%, fr: 90%)
+// Sets the text of a Scenario closer together, so that a longer translation takes as many pages
+// as the English text. Goes near the top of the file. A translation that has 80% in its .po file
+// gets 80% of the usual height for all spaces between paragraphs, list items and headings:
+//   #show: closer.with(per-language(100%, "text spacing"))
 #let closer(..shares, body) = {
-  let share = float(sys.inputs.at("closer", default: per-language(100%, ..shares) / 100%))
+  let share = float(sys.inputs.at("closer", default: per-language(shares.pos().at(0, default: 100%), ..shares.named()) / 100%))
   if share == 1 { return body }
   set par(spacing: gap * share)
   set block(spacing: gap * share)

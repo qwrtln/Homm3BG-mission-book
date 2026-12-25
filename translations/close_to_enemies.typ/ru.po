@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 23:19+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-08-02 19:31+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -28,6 +28,13 @@ msgstr ""
 #, no-wrap
 msgid "Close to Enemies"
 msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:8
+#, no-wrap
+msgid "Layout: text spacing"
+msgstr "="
 
 #. type: text
 #: coops/close_to_enemies.typ:11
@@ -397,6 +404,13 @@ msgstr ""
 msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
 msgstr ""
 
+#. In English: none - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:107
+#, no-wrap
+msgid "Layout: break before 'After drawing an enemy'"
+msgstr "="
+
 #. type: text
 #: coops/close_to_enemies.typ:109
 #, no-wrap
@@ -415,11 +429,46 @@ msgstr ""
 msgid "After winning a combat, gain 2~:experience:."
 msgstr ""
 
+#. In English: pagebreak() - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:115
+#, no-wrap
+msgid "Layout: break before the maps"
+msgstr "="
+
+#. In English: 9cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:117
+#, no-wrap
+msgid "Layout: width of the picture close_to_enemies_p1"
+msgstr "="
+
+#. In English: 4.61cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:117
+#, no-wrap
+msgid "Layout: y of the picture close_to_enemies_p1"
+msgstr "5.0cm"
+
 #. type: text
 #: coops/close_to_enemies.typ:117
 #, no-wrap
 msgid "1-PLAYER SCENARIO | EXAMPLE"
 msgstr ""
+
+#. In English: 13.5cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:119
+#, no-wrap
+msgid "Layout: width of the picture close_to_enemies_p2"
+msgstr "="
+
+#. In English: 10.78cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:119
+#, no-wrap
+msgid "Layout: y of the picture close_to_enemies_p2"
+msgstr "11.87cm"
 
 #. type: text
 #: coops/close_to_enemies.typ:119
@@ -427,11 +476,25 @@ msgstr ""
 msgid "2-PLAYER SCENARIO | EXAMPLE"
 msgstr ""
 
+#. In English: 14.56cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:121
+#, no-wrap
+msgid "Layout: space below the maps"
+msgstr "="
+
 #. type: text
 #: coops/close_to_enemies.typ:124
 #, fuzzy, no-wrap
 msgid "Enemy Clan Armies"
 msgstr "Сила вражеской армии"
+
+#. In English: 9.17cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:125
+#, no-wrap
+msgid "Layout: height of the army table"
+msgstr "="
 
 #. type: text
 #: coops/close_to_enemies.typ:127

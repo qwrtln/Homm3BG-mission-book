@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:09+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,3 +15,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#. In English: "layout/cover_subtitle.png" - write = for the same value
+#. type: layout
+#: sections/title_page.typ:6
+#, no-wrap
+msgid "Layout: picture of the subtitle"
+msgstr ""
+
+#. In English: 357.2pt - write = for the same value
+#. type: layout
+#: sections/title_page.typ:7
+#, no-wrap
+msgid "Layout: width of the subtitle"
+msgstr ""

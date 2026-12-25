@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-09-30 12:02+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-06-23 15:07+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,283 +18,325 @@ msgstr ""
 "X-Generator: Poedit 3.6\n"
 
 #. type: text
-#: coops/stand_united.typ:4
+#: coops/stand_united.typ:3
 #, no-wrap
 msgid "Cooperative Scenario"
 msgstr "Scénario Coopératif"
 
 #. type: text
-#: coops/stand_united.typ:5
+#: coops/stand_united.typ:4
 #, no-wrap
 msgid "Stand United"
 msgstr "Fronts Unis"
 
+#. In English: 100% - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:8
+#, no-wrap
+msgid "Layout: text spacing"
+msgstr "="
+
 #. type: text
-#: coops/stand_united.typ:10
+#: coops/stand_united.typ:11
 #, no-wrap
 msgid "*Author:* NeuroN"
 msgstr "*Auteur :* NeuroN"
 
 #. type: text
-#: coops/stand_united.typ:12
+#: coops/stand_united.typ:13
 #, no-wrap
 msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1332731339614453802/1332731339614453802\")[Archon Studio Discord]"
 msgstr "*Source:* #link(\"https://discord.com/channels/740870068178649108/1332731339614453802/1332731339614453802\")[Archon Studio Discord]"
 
 #. type: text
-#: coops/stand_united.typ:14
+#: coops/stand_united.typ:15
 #, no-wrap
 msgid "_Evil Dragon Lords threaten the entire Enroth. Heroes, with their armies united, march against them in an epic final stand._"
 msgstr "_Les Seigneurs Dragons Maléfiques menacent Enroth tout entier. Les Héros, unis avec leurs armées, marchent à leur rencontre pour un dernier combat épique._"
 
 #. type: text
-#: coops/stand_united.typ:16
+#: coops/stand_united.typ:17
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Durée du Scénario"
 
 #. type: text
-#: coops/stand_united.typ:18
+#: coops/stand_united.typ:19
 #, no-wrap
 msgid "9 Rounds"
 msgstr "9 manches"
 
 #. type: text
-#: coops/stand_united.typ:20
+#: coops/stand_united.typ:21
 #, no-wrap
 msgid "Player Setup"
 msgstr "Préparation des Joueurs"
 
 #. type: text
-#: coops/stand_united.typ:22
+#: coops/stand_united.typ:23
 #, no-wrap
 msgid "*Player Count:* 2--4"
 msgstr "*Nombre de Joueurs :* 2--4"
 
 #. type: text
-#: coops/stand_united.typ:24
+#: coops/stand_united.typ:25
 #, no-wrap
 msgid "*Starting Resources:* 6~:gold:, 2~:building_materials:, 1~:valuables:"
 msgstr "*Ressources de Départ :* 6~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: coops/stand_united.typ:26
+#: coops/stand_united.typ:27
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 msgstr "*Revenus de Départ :* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 
 #. type: text
-#: coops/stand_united.typ:28
+#: coops/stand_united.typ:29
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Unités de Départ :*"
 
 #. type: text
-#: coops/stand_united.typ:29
+#: coops/stand_united.typ:30
 #, no-wrap
 msgid "A \"Few\" of the cheapest :bronze: Units"
 msgstr "«Quelques» unités :bronze: les moins chères"
 
 #. type: text
-#: coops/stand_united.typ:30
+#: coops/stand_united.typ:31
 #, no-wrap
 msgid "A \"Few\" of the cheapest :silver: Units"
 msgstr "«Quelques» unités :silver: les moins chères"
 
 #. type: text
-#: coops/stand_united.typ:32
+#: coops/stand_united.typ:33
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Bâtiments de Départ:* Demeure :bronze:"
 
 #. type: text
-#: coops/stand_united.typ:34
+#: coops/stand_united.typ:35
 #, no-wrap
 msgid "Map Setup"
 msgstr "Préparation du Plateau"
 
 #. type: text
-#: coops/stand_united.typ:36
+#: coops/stand_united.typ:37
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
 msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schéma du scénario (_J_ représente le nombre de joueurs):"
 
 #. type: text
-#: coops/stand_united.typ:37
+#: coops/stand_united.typ:38
 #, no-wrap
 msgid "P × Starting (I) Map Tiles"
 msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
-#: coops/stand_united.typ:38
+#: coops/stand_united.typ:39
 #, no-wrap
 msgid "P × Far (II--III) Map Tiles"
 msgstr "J × Tuiles Lointaines (II--III)"
 
 #. type: text
-#: coops/stand_united.typ:39
+#: coops/stand_united.typ:40
 #, no-wrap
 msgid "P × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
 msgstr "J × Tuiles Proches (IV--V), chacune avec un Obélisque"
 
 #. type: text
-#: coops/stand_united.typ:40
+#: coops/stand_united.typ:41
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia"
 msgstr "1 × Tuile Centrale (VI--VII) qui doit avoir des Terres Désolées"
 
+#. In English: none - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:43
+#, no-wrap
+msgid "Layout: break before 'AI Enemy Setup'"
+msgstr "="
+
 #. type: text
-#: coops/stand_united.typ:42
+#: coops/stand_united.typ:45
 #, no-wrap
 msgid "AI Enemy Setup"
 msgstr "Préparation du Héros I.A."
 
 #. type: text
-#: coops/stand_united.typ:44
+#: coops/stand_united.typ:47
 #, no-wrap
 msgid "*Enemy Deck:* 6 × Might Card, 4 × Magic Card, 4 × Skill Card"
 msgstr "*Deck Ennemi:* 6 × Cartes Force, 4 × Cartes Magie, 4 × Cartes Capacité"
 
 #. type: text
-#: coops/stand_united.typ:46
+#: coops/stand_united.typ:49
 #, no-wrap
 msgid "*Enemy Spells:* 1 × Fireball, 1 × Lightning Bolt, 1 × Weakness, 1 × Curse"
 msgstr "*Sorts Ennemis:* 1 × Boule de Feu, 1 × Éclair, 1 × Faiblesse, 1 × Malédiction"
 
 #. type: text
-#: coops/stand_united.typ:48
+#: coops/stand_united.typ:51
 #, no-wrap
 msgid "*Enemy Skill:* Sorcery"
 msgstr "*Compétence Ennemie:* Sorcellerie"
 
 #. type: text
-#: coops/stand_united.typ:50
+#: coops/stand_united.typ:53
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Conditions de Victoire"
 
 #. type: text
-#: coops/stand_united.typ:52
+#: coops/stand_united.typ:55
 #, no-wrap
 msgid "All players win the Scenario when each player has won a fight in the Dragon Utopia."
 msgstr "Tous les joueurs gagnent quand chacun a gagné un combat dans les Terres Désolées."
 
 #. type: text
-#: coops/stand_united.typ:54
+#: coops/stand_united.typ:57
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Conditions de Défaite"
 
 #. type: text
-#: coops/stand_united.typ:56
+#: coops/stand_united.typ:59
 #, no-wrap
 msgid "If at least one player has failed to defeat the Dragon Utopia by the end of Round 9, the Scenario is lost."
 msgstr "Si au moins un Joueur n'a pas gagné le combat dans les Terres Désolées à la fin de la Manche~9, le Scénario est perdu."
 
 #. type: text
-#: coops/stand_united.typ:58
+#: coops/stand_united.typ:61
 #, no-wrap
 msgid "Timed Events"
 msgstr "Événements programmés"
 
 #. type: text
-#: coops/stand_united.typ:60
+#: coops/stand_united.typ:63
 #, no-wrap
 msgid "*4th Round:*"
 msgstr "*Manche 4:*"
 
 #. type: text
-#: coops/stand_united.typ:61
+#: coops/stand_united.typ:64
 #, no-wrap
 msgid "Roll a :resource: and resolve the result."
 msgstr "Lancez un :resource: et résolvez le résultat."
 
 #. type: text
-#: coops/stand_united.typ:63
+#: coops/stand_united.typ:66
 #, no-wrap
 msgid "*6th Round:*"
 msgstr "*Manche 6:*"
 
 #. type: text
-#: coops/stand_united.typ:64 coops/stand_united.typ:67
+#: coops/stand_united.typ:67 coops/stand_united.typ:70
 #, no-wrap
 msgid "Repeat the event of Round 4."
 msgstr "Répétez les événements de la Manche 4."
 
 #. type: text
-#: coops/stand_united.typ:66
+#: coops/stand_united.typ:69
 #, no-wrap
 msgid "*8th Round:*"
 msgstr "*Manche 8:*"
 
 #. type: text
-#: coops/stand_united.typ:69
+#: coops/stand_united.typ:72
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Règles Additionnelles"
 
 #. type: text
-#: coops/stand_united.typ:71
+#: coops/stand_united.typ:74
 #, no-wrap
 msgid "Remove both Azure Dragons Cards from the :azure: Neutral Units Deck and set one of them aside for later use."
 msgstr "Retirez les Dragons Azures du Deck d'Unités Neutres :azure: et mettez-en un de côté pour plus tard."
 
 #. type: text
-#: coops/stand_united.typ:72
+#: coops/stand_united.typ:75
 #, no-wrap
 msgid "Players cannot recruit Secondary Heroes."
 msgstr "Les Joueurs ne peuvent pas Recruter de Héros Secondaires."
 
 #. type: text
-#: coops/stand_united.typ:73
+#: coops/stand_united.typ:76
 #, no-wrap
 msgid "Level VII Combat cannot be skipped by Diplomacy or any other means."
 msgstr "Le Combat Niveau VII ne peut être évité par Diplomatie ou d'autres moyens."
 
 #. type: text
-#: coops/stand_united.typ:74
+#: coops/stand_united.typ:77
 #, no-wrap
 msgid "Players can use their Build Token to initiate trade with one other chosen player. The two players can freely exchange Resources and can exchange Artifacts or Spells from their hand as if their Heroes were adjacent."
 msgstr "Un Joueur peut utiliser son Jeton Construction pour échanger avec un autre Joueur. Les deux Joueurs échangent librement des Ressources, des Sorts et Artefacts comme si leurs Héros étaient adjacents."
 
 #. type: text
-#: coops/stand_united.typ:75
+#: coops/stand_united.typ:78
 #, no-wrap
 msgid "During the game, players assemble a shared army. Every player can field Units from the shared army during Combat (shared Units' :map: abilities can be activated each Round by only one player)."
 msgstr "Les Joueurs vont créer une armée partagée. Chaque Joueur peut jouer les Unités de l'armée partagée pendant les Combats (les capacités :map: des Unités partagées ne peuvent être activées à chaque Manche que par un Joueur)."
 
 #. type: text
-#: coops/stand_united.typ:76
+#: coops/stand_united.typ:79
 #, no-wrap
 msgid "Upon flagging an Obelisk, discard the top Card from each Neutral Units Deck except :azure:. You can recruit one of these Units. Units recruited this way go into the shared army."
 msgstr "Lors de la Visite d'un Obélisque, défaussez la 1#super[ère] Carte des Decks d'Unités Neutres sauf :azure:. Vous pouvez Recruter une de ces Unités. Les Unités ainsi Recrutées vont dans l'armée partagée."
 
 #. type: text
-#: coops/stand_united.typ:77
+#: coops/stand_united.typ:80
 #, no-wrap
 msgid "During Combat at the Dragon Utopia, one of the Neutral :azure: Units is always the Azure Dragon and the Neutral army uses the AI Deck. Reshuffle the AI Deck and AI Spell Deck at the end of Combat."
 msgstr "Lors du Combat dans les Terres Désolées, une des Unités :azure: est toujours le Dragon Azure et l'Armée Neutre utilise le Deck I.A. Remélangez le Deck I.A. et Sorts I.A. à la fin du Combat."
 
 #. type: text
-#: coops/stand_united.typ:78
+#: coops/stand_united.typ:81
 #, no-wrap
 msgid "After winning Combat at the Dragon Utopia, no Faction Cube is placed on the Dragon Utopia Field. The victorious player puts one of their surviving Faction Units into the shared army and can redistribute their remaining Resources among other players, after which that player gets removed from the game."
 msgstr "Après victoire aux Terres Désolées, aucun Cube de Faction n'est placé sur la case. Le Joueur victorieux place une Unité de Faction survivante dans l'armée partagée et peut redistribuer ses Ressources restantes entre les autres Joueurs, puis ce Joueur est retiré du jeu."
 
+#. In English: 0pt - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:85
+#, no-wrap
+msgid "Layout: space above the 2-player map"
+msgstr "="
+
 #. type: text
-#: coops/stand_united.typ:82
+#: coops/stand_united.typ:87
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr "SCÉNARIO POUR 2 JOUEURS"
 
+#. In English: 18.17cm - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:90
+#, no-wrap
+msgid "Layout: y of the picture cove_part"
+msgstr "17.66cm"
+
+#. In English: 16.61cm - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:92
+#, no-wrap
+msgid "Layout: y of the picture stand_united_3p"
+msgstr "15.6cm"
+
 #. type: text
-#: coops/stand_united.typ:88
+#: coops/stand_united.typ:93
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
 msgstr "SCÉNARIO POUR 3 JOUEURS"
 
+#. In English: 23.11cm - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:96
+#, no-wrap
+msgid "Layout: y of the picture stand_united_4p"
+msgstr "22.6cm"
+
 #. type: text
-#: coops/stand_united.typ:92
+#: coops/stand_united.typ:97
 #, no-wrap
 msgid "4-PLAYER SCENARIO"
 msgstr "SCÉNARIO POUR 4 JOUEURS"

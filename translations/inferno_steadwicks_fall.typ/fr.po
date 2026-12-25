@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-10-22 07:41+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-07-08 14:02+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -29,722 +29,745 @@ msgstr "Campagne Hadès − Donjons et Diables"
 msgid "2\\. Steadwick's Fall"
 msgstr "2\\. La Chute de Steadwick"
 
+#. In English: 100% - write = for the same value
+#. type: layout
+#: campaigns/inferno_steadwicks_fall.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
+msgstr "90%"
+
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:10
+#: campaigns/inferno_steadwicks_fall.typ:12
 #, no-wrap
 msgid "*Author:* Tm335"
 msgstr "*Auteur :* Tm335"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:12
+#: campaigns/inferno_steadwicks_fall.typ:14
 #, no-wrap
 msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1246353361456861276/1246353361456861276\")[Archon Studios Discord]"
 msgstr "*Source:* #link(\"https://discord.com/channels/740870068178649108/1246353361456861276/1246353361456861276\")[Archon Studios Discord]"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:14
+#: campaigns/inferno_steadwicks_fall.typ:16
 #, no-wrap
 msgid "_Catherine Ironfist has enlisted aid from Bracada and AvLee. She knows we are close to Steadwick. We must occupy Steadwick before she arrives. Once we own Erathia's capitol, not even Catherine Ironfist will wrench it from our hands._"
 msgstr "_Catherine Ironfist a recruté de l'aide de Bracada et AvLee. Elle nous sait proche de Steadwick. Nous devons occuper Steadwick avant son arrivée. Une fois que nous possèderons la capitale d'Erathia, même Catherine Ironfist ne pourra l'arracher de nos mains._"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:19
+#: campaigns/inferno_steadwicks_fall.typ:21
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Durée du Scénario"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:21
+#: campaigns/inferno_steadwicks_fall.typ:23
 #, no-wrap
 msgid "16 Rounds"
 msgstr "16 manches"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:23
+#: campaigns/inferno_steadwicks_fall.typ:25
 #, no-wrap
 msgid "Player Setup"
 msgstr "Préparation des Joueurs"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:25
+#: campaigns/inferno_steadwicks_fall.typ:27
 #, no-wrap
 msgid "*Faction:* Inferno"
 msgstr "*Faction :* Hadès"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:27
+#: campaigns/inferno_steadwicks_fall.typ:29
 #, no-wrap
 msgid "*Faction Hero:* Choose any"
 msgstr "*Héros de Faction:* Au choix"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:29
+#: campaigns/inferno_steadwicks_fall.typ:31
 #, no-wrap
 msgid "*Starting Resources:* 15~:gold:, 1~:building_materials:, 1~:valuables:"
 msgstr "*Ressources de Départ :* 15~:gold:, 1~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:31
+#: campaigns/inferno_steadwicks_fall.typ:33
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 0~:valuables:"
 msgstr "*Revenus de Départ :* 10~:gold:, 2~:building_materials:, 0~:valuables:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:33
+#: campaigns/inferno_steadwicks_fall.typ:35
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Unités de Départ:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:34
+#: campaigns/inferno_steadwicks_fall.typ:36
 #, no-wrap
 msgid "A \"Few\" Troglodytes"
 msgstr "«Quelques» Troglodytes"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:35
+#: campaigns/inferno_steadwicks_fall.typ:37
 #, no-wrap
 msgid "A \"Few\" Evil Eyes"
 msgstr "«Quelques» Yeux Démoniaques"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:36
+#: campaigns/inferno_steadwicks_fall.typ:38
 #, no-wrap
 msgid "A \"Pack\" of Familiars"
 msgstr "Un «Groupe» de Familiers"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:38
+#: campaigns/inferno_steadwicks_fall.typ:40
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling, :silver: Dwelling"
 msgstr "*Bâtiments de Départ :* Demeures :bronze: et :silver:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:40
+#: campaigns/inferno_steadwicks_fall.typ:42
 #, no-wrap
 msgid "*Bonus:* Choose one of the following options:"
 msgstr "*Bonus:* Choisissez une des options:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:41
+#: campaigns/inferno_steadwicks_fall.typ:43
 #, no-wrap
 msgid "Add a \"Pack\" of Harpies to your hand."
 msgstr "Ajoutez un «Groupe» de Harpies."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:42
+#: campaigns/inferno_steadwicks_fall.typ:44
 #, no-wrap
 msgid "Add a \"Pack\" of Magogs to your hand."
 msgstr "Ajoutez un «Groupe» de Magogs."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:43
+#: campaigns/inferno_steadwicks_fall.typ:45
 #, no-wrap
 msgid "Add an Ammo Cart to your hand."
 msgstr "Ajoutez un Chariot de Munitions."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:44
+#: campaigns/inferno_steadwicks_fall.typ:46
 #, no-wrap
 msgid "Search (4) the Spell Deck."
 msgstr "Fouillez (4) le Deck de Sort."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:46
+#: campaigns/inferno_steadwicks_fall.typ:48
 #, no-wrap
 msgid "AI Hero Setup"
 msgstr "Préparation du Héros I.A."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:48
+#: campaigns/inferno_steadwicks_fall.typ:50
 #, no-wrap
 msgid "*General Kendal (Castle):*"
 msgstr "*Général Kendal (Château):*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:49
+#: campaigns/inferno_steadwicks_fall.typ:51
 #, no-wrap
 msgid "*Army:*"
 msgstr "*Armée:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:50
+#: campaigns/inferno_steadwicks_fall.typ:52
 #, no-wrap
 msgid "A \"Pack\" of Archangels"
 msgstr "Un «Groupe» d'Archanges"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:51
+#: campaigns/inferno_steadwicks_fall.typ:53
 #, no-wrap
 msgid "A \"Pack\" of Champions"
 msgstr "Un «Groupe» de Champions"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:52
+#: campaigns/inferno_steadwicks_fall.typ:54
 #, no-wrap
 msgid "A \"Pack\" of Zealots"
 msgstr "Un «Groupe» de Zélotes"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:53
+#: campaigns/inferno_steadwicks_fall.typ:55
 #, no-wrap
 msgid "A \"Pack\" of Crusaders"
 msgstr "Un «Groupe» de Paladins"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:54
+#: campaigns/inferno_steadwicks_fall.typ:56
 #, no-wrap
 msgid "A \"Pack\" of Griffins"
 msgstr "Un «Groupe» de Griffons"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:55
+#: campaigns/inferno_steadwicks_fall.typ:57
 #, no-wrap
 msgid "A Ballista War Machine"
 msgstr "Une Machine de Guerre Baliste"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:56 campaigns/inferno_steadwicks_fall.typ:68
+#: campaigns/inferno_steadwicks_fall.typ:58
+#: campaigns/inferno_steadwicks_fall.typ:70
 #, no-wrap
 msgid "*AI Deck:*"
 msgstr "*Deck I.A.:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:57
+#: campaigns/inferno_steadwicks_fall.typ:59
 #, no-wrap
 msgid "5 × Might :might-12: Card"
 msgstr "5 × Carte Force :might-12:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:58
+#: campaigns/inferno_steadwicks_fall.typ:60
 #, no-wrap
 msgid "1 × Magic :magic: Card"
 msgstr "1 × Carte Magie :magic:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:59
+#: campaigns/inferno_steadwicks_fall.typ:61
 #, no-wrap
 msgid "3 × Skill :skill: Card"
 msgstr "3 × Carte Capacité :skill:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:60 campaigns/inferno_steadwicks_fall.typ:71
+#: campaigns/inferno_steadwicks_fall.typ:62
+#: campaigns/inferno_steadwicks_fall.typ:73
 #, no-wrap
 msgid "*Spells:*"
 msgstr "*Sorts:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:61
+#: campaigns/inferno_steadwicks_fall.typ:63
 #, no-wrap
 msgid "2 × Haste"
 msgstr "2 × Hâte"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:62
+#: campaigns/inferno_steadwicks_fall.typ:64
 #, no-wrap
 msgid "*Abilities:*"
 msgstr "*Compétence:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:63
+#: campaigns/inferno_steadwicks_fall.typ:65
 #, no-wrap
 msgid "Artillery#footnote[For General Kendal, the Artillery Ability Card always resolves the Expert effect and the Ballista War Machine Activates every time the Artillery Ability Card is drawn, as well as at the beginning of a Combat Round.]"
 msgstr "Artillerie#footnote[Pour le Général Kendal, la Carte Artillerie résout toujours l'effet Expert et la Baliste s'Active chaque fois que la Carte Artillerie est piochée, tout comme au début de chaque Tour de Combat.]"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:65
+#: campaigns/inferno_steadwicks_fall.typ:67
 #, no-wrap
 msgid "*Charging Heroes (Rampart, Tower, Castle):*"
 msgstr "*Héros de Charge (Rempart, Tour, Château):*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:66
+#: campaigns/inferno_steadwicks_fall.typ:68
 #, no-wrap
 msgid "*Army:* Neutral Army one Level higher than your Hero Level (Max Level VI)#footnote[See page 35, \"Field Difficulty Level Table\" in the Core Rulebook, for further details on the number of Neutral Units you have to draw for this Neutral Army.]"
 msgstr "*Armée:* Armée Neutre d'un Niveau de plus que votre Héros (Max Niveau VI)#footnote[Voir page 35, «Table de Difficulté des Cases» dans le Livre de Règles, pour plus de détails sur le nombre d’Unités d’Armée Neutres à piocher.]"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:69
+#: campaigns/inferno_steadwicks_fall.typ:71
 #, no-wrap
 msgid "2 × :might-12: Might Card"
 msgstr "2 × Cartes Force :might-12:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:70
+#: campaigns/inferno_steadwicks_fall.typ:72
 #, no-wrap
 msgid "2 × :magic: Magic Card"
 msgstr "2 × Cartes Magie :magic:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:72
+#: campaigns/inferno_steadwicks_fall.typ:74
 #, no-wrap
 msgid "2 × Slow#footnote[All the Charging Heroes' Enemies use the same AI and Spell Decks. Reset them after every Combat.]"
 msgstr "2 × Lenteur#footnote[Les Héros de Charge Ennemis utilisent les mêmes Deck I.A. et Sorts à réinitialiser après chaque Combat.]"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:74
+#: campaigns/inferno_steadwicks_fall.typ:76
 #, no-wrap
 msgid "Map Setup"
 msgstr "Préparation du Plateau"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:76
+#: campaigns/inferno_steadwicks_fall.typ:78
 #, no-wrap
 msgid "Take the following Map Tiles and set them up as shown in the Scenario map layout:"
 msgstr "Prenez les Tuiles suivantes et disposez-les comme indiqué sur le schéma du Scénario:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:78
+#: campaigns/inferno_steadwicks_fall.typ:80
 #, no-wrap
 msgid "*2 × Starting (I) Map Tiles*"
 msgstr "*2 × Tuiles de Départ (I):*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:79
+#: campaigns/inferno_steadwicks_fall.typ:81
 #, no-wrap
 msgid "1 × Inferno (S6)"
 msgstr "1 × Hadès (S6)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:80
+#: campaigns/inferno_steadwicks_fall.typ:82
 #, no-wrap
 msgid "1 × Castle (S3)"
 msgstr "1 × Château (S3)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:82
+#: campaigns/inferno_steadwicks_fall.typ:84
 #, no-wrap
 msgid "*6 × Far (II--III) Map Tiles*"
 msgstr "*6 × Tuiles Lointaines (II--III)*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:83
+#: campaigns/inferno_steadwicks_fall.typ:85
 #, no-wrap
 msgid "1 × Castle (F3)"
 msgstr "1 × Château (F3)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:84
+#: campaigns/inferno_steadwicks_fall.typ:86
 #, no-wrap
 msgid "1 × Rampart (F10)"
 msgstr "1 × Rempart (F10)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:85
+#: campaigns/inferno_steadwicks_fall.typ:87
 #, no-wrap
 msgid "1 × Dungeon (F2)"
 msgstr "1 × Donjon (F2)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:86
+#: campaigns/inferno_steadwicks_fall.typ:88
 #, no-wrap
 msgid "1 × Tower (\\#F1)"
 msgstr "1 × Tour (\\#F1)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:87
+#: campaigns/inferno_steadwicks_fall.typ:89
 #, no-wrap
 msgid "1 × Rampart (choose from: F11, F12)"
 msgstr "1 × Rempart (parmi: F11, F12)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:88
+#: campaigns/inferno_steadwicks_fall.typ:90
 #, no-wrap
 msgid "1 × Necropolis (choose from: F4, \\#F6, F7)"
 msgstr "1 × Nécropole (parmi: F4, \\#F6, F7)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:90
+#: campaigns/inferno_steadwicks_fall.typ:92
 #, no-wrap
 msgid "*4 × Near (IV--V) Map Tiles*"
 msgstr "*4 × Tuiles Proches (IV--V)*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:91
+#: campaigns/inferno_steadwicks_fall.typ:93
 #, no-wrap
 msgid "2 × Castle (N3, choose from: \\#N3, N6)"
 msgstr "2 × Château (N3, et parmi: \\#N3, N6)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:92
+#: campaigns/inferno_steadwicks_fall.typ:94
 #, no-wrap
 msgid "1 × Rampart (N8)"
 msgstr "1 × Rempart (N8)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:93
+#: campaigns/inferno_steadwicks_fall.typ:95
 #, no-wrap
 msgid "1 × Necropolis (N4)"
 msgstr "1 × Nécropole (N4)"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:95
+#: campaigns/inferno_steadwicks_fall.typ:97
 #, no-wrap
 msgid "Heroes Placement"
 msgstr "Placement des Héros"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:97
+#: campaigns/inferno_steadwicks_fall.typ:99
 #, no-wrap
 msgid "The Enemy Hero General Kendal is represented by a Castle Faction Hero model and appears on the center Field of the S3 Starting Map Tile."
 msgstr "Le Héros Ennemi Général Kendal est représenté par une Figurine Héros Château et apparaît sur la Case centrale de la Tuile de Départ (S3)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:99
+#: campaigns/inferno_steadwicks_fall.typ:101
 #, no-wrap
 msgid "The Castle Charging Hero is represented by a Castle Faction Hero model and appears on (and owns) the Settlement of the F3 Map Tile."
 msgstr "Le Héros de Charge Château est représenté par une Figurine Héros Château et apparaît sur l'Enclave de la Tuile F3 (qu'il possède)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:101
+#: campaigns/inferno_steadwicks_fall.typ:103
 #, no-wrap
 msgid "The Rampart Charging Hero is represented by a Rampart Faction Hero model and appears on (and owns) the Settlement of the F10 Map Tile."
 msgstr "Le Héros de Charge Rempart est représenté par une Figurine Héros Rempart et apparaît sur l'Enclave de la Tuile F10 (qu'il possède)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:103
+#: campaigns/inferno_steadwicks_fall.typ:105
 #, no-wrap
 msgid "The Tower Charging Hero is represented by one Tower Faction Hero model and appears on (and owns) the Settlement of the \\#F1 Map Tile."
 msgstr "Le Héros de Charge Tour est représenté par une Figurine Héros Tour et apparaît sur l'Enclave de la Tuile \\#F1 (qu'il possède)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:105
+#: campaigns/inferno_steadwicks_fall.typ:107
 #, no-wrap
 msgid "Place your Main Hero on the center Field of the Inferno Starting S6 Map Tile."
 msgstr "Placez votre Héros Principal sur la Case centrale de la Tuile de Départ Hadès S6."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:107
+#: campaigns/inferno_steadwicks_fall.typ:109
 #, no-wrap
 msgid "Place your Secondary Hero, represented by one Dungeon Faction Hero model of your choice, on the Settlement of the F2 Map Tile. This Settlement produces no resources."
 msgstr "Placez votre Héros Secondaire, représenté par une Figurine Héros Donjon, sur l'Enclave de la Tuile F2. Cette enclave ne produit pas de ressources."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:109
+#: campaigns/inferno_steadwicks_fall.typ:111
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Conditions de Victoire"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:111
+#: campaigns/inferno_steadwicks_fall.typ:113
 #, no-wrap
 msgid "Capture all Enemy Settlements (F3, F10, \\#F1) and Steadwick (S3) before Queen Catherine Ironfist arrives at the end of Round 16."
 msgstr "Capturer chaque Enclave Ennemie (F3, F10, \\#F1) et Steadwick (S3) avant que la Reine Catherine Ironfist arrive à la fin de la Manche 16."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:113
+#: campaigns/inferno_steadwicks_fall.typ:115
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Conditions de Défaite"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:115
+#: campaigns/inferno_steadwicks_fall.typ:117
 #, no-wrap
 msgid "You lose if any of the following occur:"
 msgstr "Vous perdez dans les cas suivants:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:116
+#: campaigns/inferno_steadwicks_fall.typ:118
 #, no-wrap
 msgid "You lose one Combat encounter with your Main Hero (Surrendering costs 10~:gold:, and does not count as a defeat)."
 msgstr "Vous perdez un Combat avec votre Héros Principal (Se Rendre coûte 10~:gold:, et ne compte pas comme une défaite)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:117
+#: campaigns/inferno_steadwicks_fall.typ:119
 #, no-wrap
 msgid "You lose your Faction Town on the S6 Map Tile."
 msgstr "Vous perdez votre Ville de Faction sur la Tuile (S6)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:118
+#: campaigns/inferno_steadwicks_fall.typ:120
 #, no-wrap
 msgid "You run out of time -- you have time till the end of Round 16."
 msgstr "Vous manquez de temps -- vous avez jusqu'à la fin de la Manche 16."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:120
+#: campaigns/inferno_steadwicks_fall.typ:122
 #, no-wrap
 msgid "Timed Events"
 msgstr "Événements programmés"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:122
+#: campaigns/inferno_steadwicks_fall.typ:124
 #, no-wrap
 msgid "*1st Round:*"
 msgstr "*Manche 1:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:123
+#: campaigns/inferno_steadwicks_fall.typ:125
 #, no-wrap
 msgid "Read \"Congratulations\" section."
 msgstr "Lisez la section «Félicitations»."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:125
+#: campaigns/inferno_steadwicks_fall.typ:127
 #, no-wrap
 msgid "*2nd Round:*"
 msgstr "*Manche 2:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:126
+#: campaigns/inferno_steadwicks_fall.typ:128
 #, no-wrap
 msgid "Read \"News\" section."
 msgstr "Lisez la section «Les Nouvelles»."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:128
+#: campaigns/inferno_steadwicks_fall.typ:130
 #, no-wrap
 msgid "*5th Round:*"
 msgstr "*Manche 5:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:129
+#: campaigns/inferno_steadwicks_fall.typ:131
 #, no-wrap
 msgid "Read: \"First Report\" section."
 msgstr "Lisez la section «Premier Rapport»."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:131
+#: campaigns/inferno_steadwicks_fall.typ:133
 #, no-wrap
 msgid "*10th Round:*"
 msgstr "*Manche 10:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:132
+#: campaigns/inferno_steadwicks_fall.typ:134
 #, no-wrap
 msgid "For any Enemy Settlements (F3, F10, \\#F1) that have not been defeated, an additional Enemy Charging Hero of that Faction appears on each Settlement at the beginning of this Round."
 msgstr "Pour chaque Enclave Ennemie (F3, F10, \\#F1) qui n'a pas été capturée, un Héros de Charge Ennemi additionnel de cette Faction apparaît sur chaque Enclave au début de cette Manche."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:135
+#: campaigns/inferno_steadwicks_fall.typ:137
 #, no-wrap
 msgid "*11th Round:*"
 msgstr "*Manche 11:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:136
+#: campaigns/inferno_steadwicks_fall.typ:138
 #, no-wrap
 msgid "Read \"Second Report\" section."
 msgstr "Lisez la section «Second Rapport»."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:138
+#: campaigns/inferno_steadwicks_fall.typ:140
 #, no-wrap
 msgid "*13th Round:*"
 msgstr "*Manche 13:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:139
+#: campaigns/inferno_steadwicks_fall.typ:141
 #, no-wrap
 msgid "Read \"First Warning\" section."
 msgstr "Lisez la section «Premier Avertissement»."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:141
+#: campaigns/inferno_steadwicks_fall.typ:143
 #, no-wrap
 msgid "*15th Round:*"
 msgstr "*Manche 15:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:142
+#: campaigns/inferno_steadwicks_fall.typ:144
 #, no-wrap
 msgid "Read \"Second Warning\" section."
 msgstr "Lisez la section «Second Avertissement»."
 
+#. In English: none - write = for the same value
+#. type: layout
+#: campaigns/inferno_steadwicks_fall.typ:146
+#, no-wrap
+msgid "Layout: break before '16th Round:'"
+msgstr "="
+
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:144
+#: campaigns/inferno_steadwicks_fall.typ:148
 #, no-wrap
 msgid "*16th Round:*"
 msgstr "*Manche 16:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:145
+#: campaigns/inferno_steadwicks_fall.typ:149
 #, no-wrap
 msgid "Read \"The Ending\" section *at the end of the Round*."
 msgstr "Lisez la section «La Fin» *à la fin de la Manche*."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:147
+#: campaigns/inferno_steadwicks_fall.typ:151
 #, no-wrap
 msgid "*When you complete the Scenario:*"
 msgstr "*Quand vous complétez le Scénario:*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:148
+#: campaigns/inferno_steadwicks_fall.typ:152
 #, no-wrap
 msgid "Read: \"Congratulations! You captured Steadwick and are victorious!\""
 msgstr "Lisez: «Félicitations! Vous avez capturé Steadwick et êtes victorieux !»"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:150
+#: campaigns/inferno_steadwicks_fall.typ:154
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Règles Additionnelles"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:152
+#: campaigns/inferno_steadwicks_fall.typ:156
 #, no-wrap
 msgid "During this \"Inferno\" Campaign Scenario, the following rules apply:"
 msgstr "Pendant ce Scénario de la Campagne «Hadès», les règles suivantes s'appliquent:"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:153
+#: campaigns/inferno_steadwicks_fall.typ:157
 #, no-wrap
 msgid "General Kendal does not move and only waits in his Town. He starts with Walls, Gate, and Arrow Tower on his side of the Combat Board."
 msgstr "Le Général Kendal ne se déplace pas et attend dans sa Ville. Il commence avec les Murs, la Porte, et la Tourelle de son côté du Plateau de Combat."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:155
+#: campaigns/inferno_steadwicks_fall.typ:159
 #, no-wrap
 msgid "The difficulty Level of every Combat encounter on the map increases by one till the end of the Scenario (see page 35, \"Field Difficulty Level Table\" in the Core Rulebook)."
 msgstr "Le Niveau des Combat sur le Plateau augmente de un jusqu'à la fin du Scénario (Voir page 35, «Table de Difficulté des Cases» du Livre de Règles)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:157
+#: campaigns/inferno_steadwicks_fall.typ:161
 #, no-wrap
 msgid "The Enemy Charging Heroes have only 2 Movement Points, instead of 3. They ignore everything else (including Mines and Settlements if possible) and go straight for the player's Faction Town (on Map Tile S6). They do not pursue the player directly, but if they happen to be on the same Map Tile, they will attack the player's Main Hero (not Secondary)."
 msgstr "Les Héros en Charge Ennemis n'ont que 2 Points de Mouvement, au lieu de 3. Ils ignorent tout (y compris les Mines et les Enclaves si possible) et se déplacent droit vers la Ville de Faction du Joueur (sur la Tuile S6). Ils ne pourchassent pas le Joueur directement, mais s'ils se trouvent sur la même Tuile, ils attaqueront le Héros Principal du Joueur (pas le Secondaire)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:161
+#: campaigns/inferno_steadwicks_fall.typ:165
 #, no-wrap
 msgid "The borders on the Castle Starting Map Tile S3 cannot be crossed by any means until all Enemy Settlements (F3, F10, \\#F1) have been defeated."
 msgstr "Les bordures sur la Tuile de Départ Château S3 ne peuvent être traversées par aucun moyen jusqu'à ce que toutes les Enclaves (F3, F10, \\#F1) soient vaincues."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:163
+#: campaigns/inferno_steadwicks_fall.typ:167
 #, no-wrap
 msgid "Gain 2~:valuables: every time you defeat Enemy Charging Heroes."
 msgstr "Gagnez 2~:valuables: à chaque défaite d'un Héros en Charge Ennemi."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:164
+#: campaigns/inferno_steadwicks_fall.typ:168
 #, no-wrap
 msgid "Obelisks give you 1~:valuables: and function as a \"Castle Gate\" location (only if you have the \"Castle Gate\" built in your Town)."
 msgstr "Les Obélisques vous donnent 1~:valuables: et servent de «Passage Funeste» (seulement si vous avez le «Passage Funeste» construit dans votre Ville)."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:166
+#: campaigns/inferno_steadwicks_fall.typ:170
 #, no-wrap
 msgid "The Story"
 msgstr "L'Histoire"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:168
+#: campaigns/inferno_steadwicks_fall.typ:172
 #, no-wrap
 msgid "*Congratulations*"
 msgstr "*Félicitations*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:170
+#: campaigns/inferno_steadwicks_fall.typ:174
 #, no-wrap
 msgid "You are to be congratulated on your progress so far. You have laid waste to Eastern Erathia, and are now within striking distance of the Erathian capital of Steadwick. You must capture the capital quickly!"
 msgstr "Vous êtes félicités pour vos progrès jusqu'ici. Vous avez ravagé l'Est d'Erathia et maintenant êtes à portée d'attaque de la capitale d'Erathia Steadwick. Vous devez capturer la capitale au plus vite!"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:174
+#: campaigns/inferno_steadwicks_fall.typ:178
 #, no-wrap
 msgid "*News*"
 msgstr "*Les Nouvelles*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:176
+#: campaigns/inferno_steadwicks_fall.typ:180
 #, no-wrap
 msgid "Not only have Bracada and AvLee sent reinforcements, but we have received news that Queen Catherine Ironfist is marching a sizeable army from the south. We must control the capital and its garrisons before she arrives."
 msgstr "Non seulement Bracada et AvLee ont envoyé des renforts, mais nous avons reçu des nouvelles que la Reine Catherine Ironfist marche avec une armée conséquente depuis le sud. Nous devons contrôler la capitale et ses garnisons avant son arrivée."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:179
+#: campaigns/inferno_steadwicks_fall.typ:183
 #, no-wrap
 msgid "You have just received a report on the progress of Queen Catherine. Forces from Nighon and Eeofol are attempting to delay her march to Steadwick, but doubt that they can delay her more than two or three months."
 msgstr "Nous avons reçu un rapport sur l'avancée de la Reine Catherine. Les forces de Nighon et de Eeofol tentent de retarder sa marche vers Steadwick, mais je doute qu'ils la retardent plus de deux ou trois mois."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:182
+#: campaigns/inferno_steadwicks_fall.typ:186
 #, no-wrap
 msgid "*First Report*"
 msgstr "*Premier Rapport*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:184
+#: campaigns/inferno_steadwicks_fall.typ:188
 #, no-wrap
 msgid "You receive a report from the south. Queen Catherine's forces have been sufficiently delayed, allowing you at least two months more to reach the capitol, but our own forces have suffered significant losses. Do not let their sacrifice go to waste."
 msgstr "Vous recevez un rapport du sud. Les forces de la Reine Catherine ont été suffisamment retardées, vous donnant au moins deux mois de plus pour atteindre la capitale, mais vos forces ont subi des pertes conséquentes. Ne gâchez pas leur sacrifice."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:188
+#: campaigns/inferno_steadwicks_fall.typ:192
 #, no-wrap
 msgid "*Second Report*"
 msgstr "*Second Rapport*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:190
+#: campaigns/inferno_steadwicks_fall.typ:194
 #, no-wrap
 msgid "You receive a report from the south. Our forces continue to throw themselves in the path of Queen Catherine's armies, yet she continues to march northward. You have, at most, three or four weeks before she can reach the capital."
 msgstr "Vous recevez un rapport du sud. Nos forces continuent de se jeter sur le trajet de l'armée de la Reine Catherine, mais la marche continue vers le nord. Vous avez, au mieux, trois ou quatre semaines avant son arrivée à la capitale."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:194
+#: campaigns/inferno_steadwicks_fall.typ:198
 #, no-wrap
 msgid "*First Warning*"
 msgstr "*Premier Avertissement*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:196
+#: campaigns/inferno_steadwicks_fall.typ:200
 #, no-wrap
 msgid "Queen Catherine's march continues -- her forces are just two weeks away. If you do not hurry, we will not have time to secure the capital before her arrival."
 msgstr "La Marche de la Reine Catherine continue -- ses forces sont à deux semaines d'ici. Si vous ne vous pressez pas, nous n'aurons pas le temps de sécuriser la capitale avant son arrivée"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:199
+#: campaigns/inferno_steadwicks_fall.typ:203
 #, no-wrap
 msgid "*Second Warning*"
 msgstr "*Second Avertissement*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:201
+#: campaigns/inferno_steadwicks_fall.typ:205
 #, no-wrap
 msgid "Your scouts report sighting Queen Catherine's army seven days to the southwest. If she reaches the capitol before you, all is lost."
 msgstr "Vos éclaireurs ont repéré l'armée de la Reine Catherine à sept jours au sud ouest. Si elle atteint la capitale, tout est perdu."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:204
+#: campaigns/inferno_steadwicks_fall.typ:208
 #, no-wrap
 msgid "*The Ending*"
 msgstr "*La Fin*"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:206
+#: campaigns/inferno_steadwicks_fall.typ:210
 #, no-wrap
 msgid "This morning, a massive army lead by Queen Catherine Ironfist arrived at the Erathian capitol of Steadwick. We have no choice but to retreat our forces. You have failed us... miserably."
 msgstr "Ce matin, une armée massive menée par la Reine Catherine Ironfist est arrivée à la capitale d'Erathia Steadwick. Nous n'avons pas le choix, il faut fuir. Vous avez échoué... lamentablement."
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:210
+#: campaigns/inferno_steadwicks_fall.typ:214
 #, no-wrap
 msgid "If Steadwick has not been captured, the Scenario is lost!"
 msgstr "Si Steadwick n'a pas été capturé, le Scénario est perdu!"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:224
+#: campaigns/inferno_steadwicks_fall.typ:228
 #, no-wrap
 msgid "Steadwick"
 msgstr "Steadwick"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:226
+#: campaigns/inferno_steadwicks_fall.typ:230
 #, no-wrap
 msgid "Rampart \\ Map Tiles"
 msgstr "Tuile \\ Rempart"
 
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:227
+#: campaigns/inferno_steadwicks_fall.typ:231
 #, no-wrap
 msgid "Necropolis \\ Map Tiles"
 msgstr "Tuile \\ Nécropole"
 
+#. In English: 54.25% - write = for the same value
+#. type: layout
+#: campaigns/inferno_steadwicks_fall.typ:232
+#, no-wrap
+msgid "Layout: y of the Castle label on the map"
+msgstr "="
+
 #. type: text
-#: campaigns/inferno_steadwicks_fall.typ:228
+#: campaigns/inferno_steadwicks_fall.typ:232
 #, no-wrap
 msgid "Castle \\ Map Tiles"
 msgstr "Tuile \\ Château"

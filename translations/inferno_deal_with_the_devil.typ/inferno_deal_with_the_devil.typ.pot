@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,6 +26,13 @@ msgstr ""
 #: campaigns/inferno_deal_with_the_devil.typ:5
 #, no-wrap
 msgid "3\\. Deal With the Devil"
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: campaigns/inferno_deal_with_the_devil.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
 msgstr ""
 
 #. type: text
@@ -485,6 +492,13 @@ msgstr ""
 msgid "During Combat with AI, treat Artifacts in Skill Decks just like Abilities. The \"Sword of Hellfire\" will be used in attacks and retaliation attacks. It is not used when attacking Walls or Gates, and remains in effect on the Unit. \"Shield of the Damned\" takes effect when any Charging Army Unit takes attack or retaliation damage. If the AI Skill Card advises to \"do it again\", the Artifacts are not played again immediately, but instead are played as soon as the next Unit is able to use them."
 msgstr ""
 
+#. In English: 18.49cm - write = for the same value
+#. type: layout
+#: campaigns/inferno_deal_with_the_devil.typ:160
+#, no-wrap
+msgid "Layout: y of the picture inferno_deal_with_the_devil"
+msgstr ""
+
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:164
 #, no-wrap
@@ -531,6 +545,13 @@ msgstr ""
 #: campaigns/inferno_deal_with_the_devil.typ:197
 #, no-wrap
 msgid "Our scouts have reported that the enemy has acquired 2 very powerful major artifacts with the help of local seers. They are fools to think these will help them overcome our Kreegan fortress."
+msgstr ""
+
+#. In English: (12%, 25%, 1fr, 28%) - write = for the same value
+#. type: layout
+#: campaigns/inferno_deal_with_the_devil.typ:206
+#, no-wrap
+msgid "Layout: column widths of the table"
 msgstr ""
 
 #. type: text

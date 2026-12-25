@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,6 +26,13 @@ msgstr ""
 #: coops/stand_united.typ:4
 #, no-wrap
 msgid "Stand United"
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:8
+#, no-wrap
+msgid "Layout: text spacing"
 msgstr ""
 
 #. type: text
@@ -140,6 +147,13 @@ msgstr ""
 #: coops/stand_united.typ:41
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile which must contain a Dragon Utopia"
+msgstr ""
+
+#. In English: none - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:43
+#, no-wrap
+msgid "Layout: break before 'AI Enemy Setup'"
 msgstr ""
 
 #. type: text
@@ -280,16 +294,44 @@ msgstr ""
 msgid "After winning Combat at the Dragon Utopia, no Faction Cube is placed on the Dragon Utopia Field. The victorious player puts one of their surviving Faction Units into the shared army and can redistribute their remaining Resources among other players, after which that player gets removed from the game."
 msgstr ""
 
+#. In English: 0pt - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:85
+#, no-wrap
+msgid "Layout: space above the 2-player map"
+msgstr ""
+
 #. type: text
 #: coops/stand_united.typ:87
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr ""
 
+#. In English: 18.17cm - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:90
+#, no-wrap
+msgid "Layout: y of the picture cove_part"
+msgstr ""
+
+#. In English: 16.61cm - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:92
+#, no-wrap
+msgid "Layout: y of the picture stand_united_3p"
+msgstr ""
+
 #. type: text
 #: coops/stand_united.typ:93
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
+msgstr ""
+
+#. In English: 23.11cm - write = for the same value
+#. type: layout
+#: coops/stand_united.typ:96
+#, no-wrap
+msgid "Layout: y of the picture stand_united_4p"
 msgstr ""
 
 #. type: text

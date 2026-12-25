@@ -84,8 +84,11 @@ in `tools/po4a/Locale/Po4a/Typst.pm`.
   Change the `msgid` in the `.po` files along with it.
 - `templates/<lang>/` holds the templates in the other languages, for the builder.
   They are written by hand, not by po4a: change them along with `templates/`.
-- A translation keeps its own places for maps, pictures and table rows, with
-  `per-language(...)` in the English file. Do not make it follow English.
+- A translation keeps its own places for maps, pictures and table rows. The
+  English file only names the value, `per-language(20cm, "y of the map")`; the
+  other languages' values are the `Layout:` strings of their `.po` files (`=`
+  means the English value). Never write another language's value into a `.typ`
+  file, and do not make a translation follow English.
 
 ### Translating
 

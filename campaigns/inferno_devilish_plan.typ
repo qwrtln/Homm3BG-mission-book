@@ -67,11 +67,11 @@
 
   #v(1fr)
 
-  #align(center, picture("art/slayer.png", width: per-language(50%, cs: 30%), opacity: 20%))
+  #align(center, picture("art/slayer.png", width: per-language(50%, "width of the picture slayer"), opacity: 20%))
 
   #v(1fr)
 
-  #per-language(none, cs: colbreak(weak: true))
+  #per-language(none, "break before 'Map Setup'")
 
   == Map Setup
 
@@ -108,7 +108,7 @@
   - You lose one Combat encounter.
   - You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of Round 13.
 
-  #backdrop("art/fire_magic.png", x: 5cm, y: per-language(25.32cm, cs: 25.43cm), width: 3.82cm, opacity: 20%)
+  #backdrop("art/fire_magic.png", x: 5cm, y: per-language(25.32cm, "y of the picture fire_magic"), width: 3.82cm, opacity: 20%)
 
   #next-column()
 
@@ -151,7 +151,7 @@
 #map("inferno_devilish_plan.png", width: 18cm, at: (10.64cm, 7.89cm))[
   #label(11.11%, 4.55%)[N8]
   #label(72.22%, 6.17%)[N7]
-  #label(per-language(27.78%, cs: 23.3%), 98.07%)[Inferno \ Map Tiles]
+  #label(per-language(27.78%, "x of the Inferno label on the map"), 98.07%)[Inferno \ Map Tiles]
 ]
 
 #columns(2)[
@@ -161,7 +161,7 @@
 
   #v(15pt)
 
-  #on-page(x: 15.9cm, y: per-language(17.27cm, cs: 17.8cm, de: 17.8cm, ru: 17.8cm), picture("art/efreet.jpg", width: 7.23cm))
+  #on-page(x: 15.9cm, y: per-language(17.27cm, "y of the picture efreet"), picture("art/efreet.jpg", width: 7.23cm))
 
   *Introduction*
 

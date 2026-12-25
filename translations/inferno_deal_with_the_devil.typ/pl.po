@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2024-10-30 08:58+0000\n"
 "Last-Translator: qwrtln <qwrtln@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -31,615 +31,636 @@ msgstr "Kampania Inferna − Podziemia i Diabły"
 msgid "3\\. Deal With the Devil"
 msgstr "3\\. Rozprawa z Diabłem"
 
+#. In English: 100% - write = for the same value
+#. type: layout
+#: campaigns/inferno_deal_with_the_devil.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
+msgstr "="
+
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:10
+#: campaigns/inferno_deal_with_the_devil.typ:12
 #, no-wrap
 msgid "*Author:* Tm335"
 msgstr "*Autor:* Tm335"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:12
+#: campaigns/inferno_deal_with_the_devil.typ:14
 #, no-wrap
 msgid "*Source:* #link(\"https://discord.com/channels/740870068178649108/1253923753981902939/1253923753981902939\")[Archon Studios Discord]"
 msgstr "#none"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:14
+#: campaigns/inferno_deal_with_the_devil.typ:16
 #, no-wrap
 msgid "_Queen Catherine has liberated Steadwick. A Kreegan envoy has been sent to the royal court asking for one million gold ransom in return for the captive we hold, King Roland Ironfist of Erathia. They were unwilling to pay. It appears they are going to attempt to rescue Roland. We are deep within Eeofol. We are Clan Kreelah. They will never take our captive, and they will never take Kleesive. Prepare for battle!_"
 msgstr "_Królowa Katarzyna wyzwoliła Steadwick. Kreegański wysłannik został wysłany na dwór królewski z żądaniem okupu w wysokości miliona złota w zamian za więźnia, którego mamy w niewoli, króla Rolanda Ironfist z Erathii. Nie chcieli zapłacić. Wygląda na to, że zamierzają uratować Rolanda. Jesteśmy głęboko wewnątrz Eeofolu. Jesteśmy klanem Kreelah. Nigdy nie odbiorą nam więźnia, i nigdy nie odbiorą nam Kleesive. Przygotować się do bitwy!_"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:23
+#: campaigns/inferno_deal_with_the_devil.typ:25
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Długość Scenariusza"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:25
+#: campaigns/inferno_deal_with_the_devil.typ:27
 #, no-wrap
 msgid "14 Rounds"
 msgstr "14 Rund"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:27
+#: campaigns/inferno_deal_with_the_devil.typ:29
 #, no-wrap
 msgid "Player Setup"
 msgstr "Przygotowanie Graczy"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:29
+#: campaigns/inferno_deal_with_the_devil.typ:31
 #, no-wrap
 msgid "*Faction:* Inferno"
 msgstr "*Frakcja:* Inferno"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:31
+#: campaigns/inferno_deal_with_the_devil.typ:33
 #, no-wrap
 msgid "*Faction Hero:* Choose any"
 msgstr "*Bohater Frakcji:* Wybierz dowolnego"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:33
+#: campaigns/inferno_deal_with_the_devil.typ:35
 #, no-wrap
 msgid "*Starting Resources:* 15~:gold:, 3~:building_materials:, 1~:valuables:"
 msgstr "*Zasoby Początkowe:* 15~:gold:, 3~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:35
+#: campaigns/inferno_deal_with_the_devil.typ:37
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 msgstr "*Początkowy Przychód:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:37
+#: campaigns/inferno_deal_with_the_devil.typ:39
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Jednostki Początkowe:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:38
+#: campaigns/inferno_deal_with_the_devil.typ:40
 #, no-wrap
 msgid "A \"Few\" Magogs"
 msgstr "„Garstka” Magogów"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:39
+#: campaigns/inferno_deal_with_the_devil.typ:41
 #, no-wrap
 msgid "A \"Pack\" of Familiars"
 msgstr "„Grupa” Chowańców"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:40
+#: campaigns/inferno_deal_with_the_devil.typ:42
 #, no-wrap
 msgid "A \"Pack\" of Cerebri"
 msgstr "„Grupa” Cerebrów"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:42
+#: campaigns/inferno_deal_with_the_devil.typ:44
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling, :silver: Dwelling, City Hall, Citadel"
 msgstr "*Budynki Początkowe:* :bronze: Siedlisko, :silver: Siedlisko, Ratusz, Cytadela"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:44
+#: campaigns/inferno_deal_with_the_devil.typ:46
 #, no-wrap
 msgid "*Bonus:* Gain a War Machine of your choice."
 msgstr "*Bonus:* Zyskaj wybraną Machinę Wojenną."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:46
-#: campaigns/inferno_deal_with_the_devil.typ:201
+#: campaigns/inferno_deal_with_the_devil.typ:48
+#: campaigns/inferno_deal_with_the_devil.typ:203
 #, no-wrap
 msgid "AI Hero Setup"
 msgstr "Przygotowanie AI"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:48
+#: campaigns/inferno_deal_with_the_devil.typ:50
 #, no-wrap
 msgid "*Faction:* Castle, Rampart"
 msgstr "*Frakcje:* Zamek, Bastion"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:50
+#: campaigns/inferno_deal_with_the_devil.typ:52
 #, no-wrap
 msgid "Refer to the #link(<steadwicks-fall-ai>)[table below the map layout] for detailed information about Units and AI Decks."
 msgstr "Sprawdź #link(<steadwicks-fall-ai>)[tabelę poniżej układu mapy], aby uzyskać szczegółowe informacje o Jednostkach i Taliach AI."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:52
+#: campaigns/inferno_deal_with_the_devil.typ:54
 #, no-wrap
 msgid "Map Setup"
 msgstr "Przygotowanie Mapy"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:54
+#: campaigns/inferno_deal_with_the_devil.typ:56
 #, no-wrap
 msgid "Take the following Map Tiles and set them up as shown in the Scenario map layout:"
 msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza:"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:56
+#: campaigns/inferno_deal_with_the_devil.typ:58
 #, no-wrap
 msgid "*3 × Starting (I) Map Tiles*"
 msgstr "*3 × Początkowe (I) Kafelki Mapy*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:57
+#: campaigns/inferno_deal_with_the_devil.typ:59
 #, no-wrap
 msgid "1 × Inferno (S6)"
 msgstr "1 × Inferno (S6)"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:58
+#: campaigns/inferno_deal_with_the_devil.typ:60
 #, no-wrap
 msgid "1 × Castle (S3)"
 msgstr "1 × Zamek (S3)"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:59
+#: campaigns/inferno_deal_with_the_devil.typ:61
 #, no-wrap
 msgid "1 × Rampart (S4)"
 msgstr "1 × Bastion (S4)"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:61
+#: campaigns/inferno_deal_with_the_devil.typ:63
 #, no-wrap
 msgid "*7 × Far (II--III) Map Tiles*"
 msgstr "*7 × Dalekich (II--III) Kafelków Mapy*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:62
+#: campaigns/inferno_deal_with_the_devil.typ:64
 #, no-wrap
 msgid "3 × Inferno (F16, F17, F18)"
 msgstr "3 × Inferno (F16, F17, F18)"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:63
+#: campaigns/inferno_deal_with_the_devil.typ:65
 #, no-wrap
 msgid "3 × Castle (F3, \\#F4, F6)"
 msgstr "3 × Zamek (F3, \\#F4, F6)"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:64
+#: campaigns/inferno_deal_with_the_devil.typ:66
 #, no-wrap
 msgid "1 × Rampart (F12)"
 msgstr "1 × Bastion (F12)"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:66
+#: campaigns/inferno_deal_with_the_devil.typ:68
 #, no-wrap
 msgid "*1 × Near (IV--V) Map Tile*"
 msgstr "*1 × Bliski (IV--V) Kafelek Mapy*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:67
+#: campaigns/inferno_deal_with_the_devil.typ:69
 #, no-wrap
 msgid "1 × Inferno (N12)"
 msgstr "1 × Inferno (N12)"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:69
+#: campaigns/inferno_deal_with_the_devil.typ:71
 #, no-wrap
 msgid "Heroes Placement"
 msgstr "Ustawienie Bohaterów"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:71
+#: campaigns/inferno_deal_with_the_devil.typ:73
 #, no-wrap
 msgid "The Enemy Charging Rampart Hero \\#1 starts on the center Field of the S4 Starting Map Tile."
 msgstr "Szarżująca Armia Bastionu \\#1 zaczyna na środkowym Polu Kafelka S4."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:73
+#: campaigns/inferno_deal_with_the_devil.typ:75
 #, no-wrap
 msgid "The Enemy Charging Castle Hero \\#1 starts on the center Field of S3 Starting Map Tile."
 msgstr "Szarżująca Armia Zamku \\#1 zaczyna na środkowym Polu Kafelka S3."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:75
+#: campaigns/inferno_deal_with_the_devil.typ:77
 #, no-wrap
 msgid "Place your Hero on the center Field of the S6 Inferno Starting Map Tile."
 msgstr "Umieść swojego Bohatera na środkowym Polu Początkowego Kafelka Mapy Inferno S6."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:77
+#: campaigns/inferno_deal_with_the_devil.typ:79
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Warunki Zwycięstwa"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:79
+#: campaigns/inferno_deal_with_the_devil.typ:81
 #, no-wrap
 msgid "Defend your main fortress, Kleesive, from all Charging Enemy Heros, and from the Final Charging Army."
 msgstr "Obroń swoją główną twierdzę, Kleesive, przed wszystkimi Szarżującymi Armiami."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:81
+#: campaigns/inferno_deal_with_the_devil.typ:83
 #, no-wrap
 msgid "Defeat Conditions"
 msgstr "Warunki Przegranej"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:83
+#: campaigns/inferno_deal_with_the_devil.typ:85
 #, no-wrap
 msgid "You lose if any of the following occur:"
 msgstr "Przegrywasz, jeśli zdarzy się którekolwiek z poniższych:"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:84
+#: campaigns/inferno_deal_with_the_devil.typ:86
 #, no-wrap
 msgid "You lose one Combat encounter with your Main Hero. Surrender is not an option."
 msgstr "Przegrywasz Walkę swoim Bohaterem Głównym. Poddanie się nie jest opcją."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:86
+#: campaigns/inferno_deal_with_the_devil.typ:88
 #, no-wrap
 msgid "Clan Kreelah fails to defend Kleesive against the Enemy Charging Heros attempting to rescue your captive King Roland."
 msgstr "Klan Kreelah nie zdoła obronić Kleesive przed Szarżującymi Bohaterami, którzy próbują uwolnić twojego jeńca Króla Rolanda."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:88
+#: campaigns/inferno_deal_with_the_devil.typ:90
 #, no-wrap
 msgid "Timed Events"
 msgstr "Wydarzenia Czasowe"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:90
+#: campaigns/inferno_deal_with_the_devil.typ:92
 #, no-wrap
 msgid "*1st Round:*"
 msgstr "*1. Runda:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:91
+#: campaigns/inferno_deal_with_the_devil.typ:93
 #, no-wrap
 msgid "Read \"Refusal\" section."
 msgstr "Przeczytaj fragment „Odmowa”."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:93
+#: campaigns/inferno_deal_with_the_devil.typ:95
 #, no-wrap
 msgid "*2nd Round:*"
 msgstr "*2. Runda:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:94
+#: campaigns/inferno_deal_with_the_devil.typ:96
 #, no-wrap
 msgid "Read \"Enemy at the gates\" section."
 msgstr "Przeczytaj fragment „Wróg u bram”."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:96
+#: campaigns/inferno_deal_with_the_devil.typ:98
 #, no-wrap
 msgid "*3rd Round:*"
 msgstr "*3. Runda:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:97
+#: campaigns/inferno_deal_with_the_devil.typ:99
 #, no-wrap
 msgid "Read \"Scout Report\" section."
 msgstr "Przeczytaj fragment „Raport Zwiadowców”."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:99
+#: campaigns/inferno_deal_with_the_devil.typ:101
 #, no-wrap
 msgid "*4th Round:*"
 msgstr "*4. Runda:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:100
+#: campaigns/inferno_deal_with_the_devil.typ:102
 #, no-wrap
 msgid "The first armies will attack this Round and next Round. Prepare your defenses!"
 msgstr "Pierwsze armie zaatakują w tej Rundzie i w następnej. Przygotować nasze obrony!"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:102
+#: campaigns/inferno_deal_with_the_devil.typ:104
 #, no-wrap
 msgid "*7th Round:*"
 msgstr "*7. Runda:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:103
+#: campaigns/inferno_deal_with_the_devil.typ:105
 #, no-wrap
 msgid "The Enemy Castle Charging Hero \\#2 appears on the Settlement Field of the F3 Tile or on the center Field of S3 Starting Map Tile (your choice)."
 msgstr "Szarżująca Armia Zamku \\#2 pojawia się na Polu Osady Kafelka F3 albo na środkowym Polu Początkowego Kafelka Mapy S3 (twój wybór)."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:104
+#: campaigns/inferno_deal_with_the_devil.typ:106
 #, no-wrap
 msgid "The Enemy Rampart Charging Hero \\#2 appears on the center Field of the S4 Starting Map Tile."
 msgstr "Szarżująca Armia Bastionu \\#2 pojawia się na środkowym Polu Początkowego Kafelka Mapy S4."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:106
+#: campaigns/inferno_deal_with_the_devil.typ:108
 #, no-wrap
 msgid "*10th Round:*"
 msgstr "*10. Runda:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:107
+#: campaigns/inferno_deal_with_the_devil.typ:109
 #, no-wrap
 msgid "The second armies will attack this Round and next Round. Prepare your defenses!"
 msgstr "Kolejne armie zaatakują w tej i następnej Rundzie. Przygotować nasze obrony!"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:109
+#: campaigns/inferno_deal_with_the_devil.typ:111
 #, no-wrap
 msgid "*12th Round:*"
 msgstr "*12. Runda:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:110
+#: campaigns/inferno_deal_with_the_devil.typ:112
 #, no-wrap
 msgid "The Final Charging Enemy Army appears on the Settlement Field of the F3 Tile. This army has 4~:movement: per Turn."
 msgstr "Ostatnia Szarżująca Armia pojawia się na Osadzie Kafelka F3. Ta armia ma 4~:movement: na turę."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:113
+#: campaigns/inferno_deal_with_the_devil.typ:115
 #, no-wrap
 msgid "*14th Round:*"
 msgstr "*14. Runda:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:114
+#: campaigns/inferno_deal_with_the_devil.typ:116
 #, no-wrap
 msgid "The Final Charging Army will attack this Round. We must hold Kleesive at all costs!"
 msgstr "Ostatnia Szarżująca Armia zaatakuje w tej Rundzie. Musimy bronić Kleesive za wszelką cenę!"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:117
+#: campaigns/inferno_deal_with_the_devil.typ:119
 #, no-wrap
 msgid "*When you complete the Scenario:*"
 msgstr "*Po zakończeniu Scenariusza:*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:118
+#: campaigns/inferno_deal_with_the_devil.typ:120
 #, no-wrap
 msgid "Read: \"Congratulations! You have defended Kleesive and are victorious!\""
 msgstr "Przeczytaj: „Gratulacje! Obroniłeś Kleesive i jesteś zwycięzcą!”"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:120
+#: campaigns/inferno_deal_with_the_devil.typ:122
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Dodatkowe Zasady"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:122
+#: campaigns/inferno_deal_with_the_devil.typ:124
 #, no-wrap
 msgid "During this \"Inferno\" Campaign Scenario, the following rules apply:"
 msgstr "W trakcie Scenariusza kampanii „Inferno” obowiązują następujące zasady:"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:123
+#: campaigns/inferno_deal_with_the_devil.typ:125
 #, no-wrap
 msgid "Your Main Hero can only travel in Inferno Map Tiles. You cannot enter any other Map Tile type."
 msgstr "Twój Bohater Główny przemieszcza się tylko po Kafelkach mapy Inferno. Nie możesz wejść na żaden inny typ Kafelka."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:124
+#: campaigns/inferno_deal_with_the_devil.typ:126
 #, no-wrap
 msgid "You cannot recruit a Secondary Hero."
 msgstr "Nie możesz rekrutować Bohatera Pomocniczego."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:125
+#: campaigns/inferno_deal_with_the_devil.typ:127
 #, no-wrap
 msgid "You cannot attack Enemy Charging Heroes. You can only defend against them while inside of Kleesive."
 msgstr "Nie możesz atakować Szarżujących Bohaterów Wroga. Możesz tylko bronić się przed nimi będąc wewnątrz Kleesive."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:126
+#: campaigns/inferno_deal_with_the_devil.typ:128
 #, no-wrap
 msgid "Gain 3~:gold: when you defeat a Charging Hero's Army."
 msgstr "Zyskaj 3~:gold:, gdy pokonasz Szarżującą Armię."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:127
+#: campaigns/inferno_deal_with_the_devil.typ:129
 #, no-wrap
 msgid "If an Enemy Charging Hero enters a Map Tile or Field that your Main Hero is on (exception is if you are in your Inferno city Kleesive), or if a charging Hero attacks Kleesive and you are not present in your city of Kleesive, you are immediately transported back to Kleesive, you lose any remaining Movement Points you have, lose 3~:gold:, gain :morale_negative:, and randomly discard 1 Card from your hand."
 msgstr "Jeśli Szarżująca Armia wejdzie na Kafelek lub Pole, na którym znajduje się Twój Bohater Główny (wyjątek stanowi, gdy jesteś w swoim mieście Inferno Kleesive), lub jeśli Szarżująca Armia zaatakuje Kleesive, a Ty nie jesteś obecny w swoim mieście Kleesive, natychmiast zostajesz przeniesiony z powrotem do Kleesive, tracisz wszystkie pozostałe Punkty Ruchu, tracisz 3~:gold:, otrzymujesz :morale_negative: i losowo odrzucasz 1 Kartę z ręki."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:131
+#: campaigns/inferno_deal_with_the_devil.typ:133
 #, no-wrap
 msgid "Enemy Charging Heroes move only 2~:movement:. The Final Charging Army moves 4~:movement:. They take the shortest route to Kleesive. If you own a Mine in a Map Tile they enter, they will capture the Mine (but will not \"backtrack\" to do so), and then continue along the shortest route to Kleesive. They ignore everything else. They also make use of Stables 1~:movement: bonus."
 msgstr "Szarżujące Armie poruszają się tylko 2~:movement:. Ostatnia Szarżująca Armia porusza się 4~:movement:. Podążają najkrótszą drogą do Kleesive. Jeśli posiadasz kopalnię na Kafelku mapy, na który wchodzą, przejmą ją (ale nie „wrócą się” po nią), a następnie kontynuują najkrótszą drogą do Kleesive. Ignorują wszystko inne. Korzystają także z bonusu 1 Punktu Ruchu ze Stajni."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:135
+#: campaigns/inferno_deal_with_the_devil.typ:137
 #, no-wrap
 msgid "Enemy Charging Heros always move amongst each to not \"block\" each other's paths (thus slowing each other down). The Enemy Charging Hero that can get closest to Kleesive will move before any others."
 msgstr "Szarżujące Armie zawsze poruszają się tak, aby nie „blokować” sobie nawzajem dróg (spowalniając się nawzajem). Szarżujący Armia, która jest najbliżej Kleesive, będzie poruszała się przed innymi."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:137
+#: campaigns/inferno_deal_with_the_devil.typ:139
 #, no-wrap
 msgid "Castle and Rampart already have all Mines controlled in their territory (non-Inferno Map Tiles). Place enemy Cubes on all of their Mines."
 msgstr "Zamek i Bastion mają już zdobyte wszystkie kopalnie na swoim terytorium (Kafelki Mapy nie-Inferno). Umieść Kostki wroga na wszystkich ich kopalniach."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:139
+#: campaigns/inferno_deal_with_the_devil.typ:141
 #, no-wrap
 msgid "Your Walls, Gates, and Arrow Tower in Kleesive are rebuilt after each battle."
 msgstr "Twoje mury, bramy i wieża łuczicza w Kleesive są odbudowane po każdej bitwie."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:143
+#: campaigns/inferno_deal_with_the_devil.typ:145
 #, no-wrap
 msgid "Enemy :unit_flying: Units will fly over Walls and Gates to attack your Units whenever possible."
 msgstr "Jednostki :unit_flying: wroga będą przelatywały nad murami i bramami, aby atakować Twoje Jednostki, gdy tylko jest to możliwe."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:144
+#: campaigns/inferno_deal_with_the_devil.typ:146
 #, no-wrap
 msgid "Enemy :unit_ranged: Units will always attack the Arrow Tower once there are no other :unit_ranged: Units to attack."
 msgstr "Jednostki :unit_ranged: wroga zawsze zaatakują Wieżę Łucziczą, gdy nie ma innych Jednostek :unit_ranged: do zaatakowania."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:145
+#: campaigns/inferno_deal_with_the_devil.typ:147
 #, no-wrap
 msgid "Enemy Units will always attack your Units if possible. Only when that is not possible, then the Gate, and then Walls will be attacked."
 msgstr "Jednostki wroga zawsze zaatakują Twoje Jednostki, jeśli to możliwe. Tylko wtedy, gdy jest to niemożliwe, będą atakowane bramy, a następnie mury."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:149
+#: campaigns/inferno_deal_with_the_devil.typ:151
 #, no-wrap
 msgid "During Combat with AI, treat Artifacts in Skill Decks just like Abilities. The \"Sword of Hellfire\" will be used in attacks and retaliation attacks. It is not used when attacking Walls or Gates, and remains in effect on the Unit. \"Shield of the Damned\" takes effect when any Charging Army Unit takes attack or retaliation damage. If the AI Skill Card advises to \"do it again\", the Artifacts are not played again immediately, but instead are played as soon as the next Unit is able to use them."
 msgstr "Podczas Walki z AI traktuj Artefakty w Talii Umiejętności tak samo jak Karty Zdolności. „Miecz Ognia Piekielnego” będzie używany w atakach i kontratakach. Nie jest używany podczas atakowania Murów lub Bram i pozostaje aktywny na Jednostce. Efekt „Tarczy Potępionych” wchodzi w życie, gdy jakakolwiek Jednostka Szarżującej Armii otrzyma obrażenia od ataku lub kontrataku. Jeśli Karta Umiejętności AI zaleca „powtórzenie”, Karty Artefaktów nie są natychmiastowo używane ponownie, lecz są używane, gdy następna Jednostka będzie mogła z nich skorzystać."
 
+#. In English: 18.49cm - write = for the same value
+#. type: layout
+#: campaigns/inferno_deal_with_the_devil.typ:160
+#, no-wrap
+msgid "Layout: y of the picture inferno_deal_with_the_devil"
+msgstr "18.62cm"
+
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:162
+#: campaigns/inferno_deal_with_the_devil.typ:164
 #, no-wrap
 msgid "Kleesive"
 msgstr "Kleesive"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:178
+#: campaigns/inferno_deal_with_the_devil.typ:180
 #, no-wrap
 msgid "The Story"
 msgstr "Opowieść"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:180
+#: campaigns/inferno_deal_with_the_devil.typ:182
 #, no-wrap
 msgid "*Refusal*"
 msgstr "*Odmowa*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:182
+#: campaigns/inferno_deal_with_the_devil.typ:184
 #, no-wrap
 msgid "Queen Catherine Ironfist refuses our ransom demand, and they are amassing armies for a rescue operation. Clan Kreelah, prepare our defenses! Protect Kleesive at all costs. We have the advantage."
 msgstr "Królowa Katarzyna Ironfist odrzuca nasze żądanie okupu i gromadzi armie do operacji ratunkowej. Klanie Kreelah, przygotuj nasze obrony! Chroń Kleesive za wszelką cenę. Mamy przewagę."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:187
+#: campaigns/inferno_deal_with_the_devil.typ:189
 #, no-wrap
 msgid "*Enemy at the gates*"
 msgstr "*Wróg u bram*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:189
+#: campaigns/inferno_deal_with_the_devil.typ:191
 #, no-wrap
 msgid "Castle and AvLee armies will be at our gates soon. They must come through the volcanic corridor to our east. We cannot meet them in battle on the field, we must defend from within Kleesive, where their magic is diminished on this cursed ground."
 msgstr "Armie Zamku i AvLee będą wkrótce u naszych bram. Muszą przejść przez wulkaniczny korytarz na wschodzie. Nie możemy stawać z nimi do walki w polu, musimy bronić się wewnątrz Kleesive, gdzie ich magia jest osłabiona na tej przeklętej ziemi."
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:193
+#: campaigns/inferno_deal_with_the_devil.typ:195
 #, no-wrap
 msgid "*Scout Report*"
 msgstr "*Raport Zwiadowców*"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:195
+#: campaigns/inferno_deal_with_the_devil.typ:197
 #, no-wrap
 msgid "Our scouts have reported that the enemy has acquired 2 very powerful major artifacts with the help of local seers. They are fools to think these will help them overcome our Kreegan fortress."
 msgstr "Nasi zwiadowcy zgłosili, że wróg zdobył 2 bardzo potężne artefakty z pomocą lokalnych pustelników. Są głupcami, jeśli myślą, że pomogą im one pokonać naszą kreegańską fortecę."
 
+#. In English: (12%, 25%, 1fr, 28%) - write = for the same value
+#. type: layout
+#: campaigns/inferno_deal_with_the_devil.typ:206
+#, no-wrap
+msgid "Layout: column widths of the table"
+msgstr "="
+
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
+#: campaigns/inferno_deal_with_the_devil.typ:207
 #, no-wrap
 msgid "Enemy"
 msgstr "Wróg"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
+#: campaigns/inferno_deal_with_the_devil.typ:207
 #, no-wrap
 msgid "Units"
 msgstr "Jednostki"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
+#: campaigns/inferno_deal_with_the_devil.typ:207
 #, no-wrap
 msgid "AI Deck"
 msgstr "Talia AI"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:205
+#: campaigns/inferno_deal_with_the_devil.typ:207
 #, no-wrap
 msgid "Artifacts/Abilities"
 msgstr "Artefakty/Zdolności"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:209
+#: campaigns/inferno_deal_with_the_devil.typ:211
 #, no-wrap
 msgid "Rampart Charging Army \\#1"
 msgstr "Szarżująca Armia Bastionu \\#1"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:210
+#: campaigns/inferno_deal_with_the_devil.typ:212
 #, no-wrap
 msgid "\"Few\" Unicorns \\ \"Pack\" of Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves \\ \"Few\" Centaurs"
 msgstr "„Garstka” Jednorożców \\ „Grupa” Pegazów \\ „Grupa” Elfów \\ „Grupa” Krasnoludów \\ „Garstka” Centaurów"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:211
+#: campaigns/inferno_deal_with_the_devil.typ:213
 #, no-wrap
 msgid "3~×~Might :might-yellow-12: Card \\ 2~×~Skill :skill-yellow: Card \\ \\ _Armies use the same Deck. Reshuffle after every Combat._"
 msgstr "3~×~Karta Mocy :might-yellow-12: \\ 2~×~Karta Umiejętności~:skill-yellow: \\ \\ _Armie używają tej samej Talii. Tasuj po każdej Walce._"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:212
+#: campaigns/inferno_deal_with_the_devil.typ:214
 #, no-wrap
 msgid "1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ \\ _Armies use the same Deck.~Reshuffle after \\ every Combat._"
 msgstr "1~×~Tarcza Potępionych _(Górny efekt)_ \\ 1~×~Miecz Ognia Piekielnego _(Górny efekt)_ \\ \\ _Armie używają tej samej Talii. Tasuj po każdej Walce._"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:213
+#: campaigns/inferno_deal_with_the_devil.typ:215
 #, no-wrap
 msgid "Castle Charging Army \\#1"
 msgstr "Szarżująca Armia Zamku \\ \\#1"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:214
+#: campaigns/inferno_deal_with_the_devil.typ:216
 #, no-wrap
 msgid "\"Few\" Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ \"Pack\" of Elves \\ \"Pack\" of Marksmen"
 msgstr "„Garstka” Czempionów \\ „Grupa” Kapłanów \\ „Grupa” Gryfów \\ „Grupa” Elfów \\ „Grupa” Kuszników"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:216
+#: campaigns/inferno_deal_with_the_devil.typ:218
 #, no-wrap
 msgid "Rampart Charging Army \\#2"
 msgstr "Szarżująca Armia Bastionu \\#2"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:217
+#: campaigns/inferno_deal_with_the_devil.typ:219
 #, no-wrap
 msgid "\"Pack\" of Unicorns \\ \"Pack\" of Dendroids \\ \"Few\" Pegasi \\ \"Pack\" of Elves \\ \"Pack\" of Dwarves"
 msgstr "„Grupa” Jednorożców \\ „Grupa” Entów \\ „Garstka” Pegazów \\ „Grupa” Elfów \\ „Grupa” Krasnoludów"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:219
+#: campaigns/inferno_deal_with_the_devil.typ:221
 #, no-wrap
 msgid "Castle Charging Army \\#2"
 msgstr "Szarżująca Armia Zamku \\ \\#2"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:220
+#: campaigns/inferno_deal_with_the_devil.typ:222
 #, no-wrap
 msgid "\"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Few\" Crusaders \\ \"Few\" Griffins \\ \"Pack\" of Halberdiers"
 msgstr "„Grupa” Czempionów \\ „Grupa” Kapłanów \\ „Garstka” Krzyżowców \\ „Garstka” Gryfów \\ „Grupa”~Halabardników"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:222
+#: campaigns/inferno_deal_with_the_devil.typ:224
 #, no-wrap
 msgid "Final Charging Army"
 msgstr "Ostatnia Szarżująca Armia"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:223
+#: campaigns/inferno_deal_with_the_devil.typ:225
 #, no-wrap
 msgid "\"Few\" Archangels \\ \"Pack\" of Unicorns \\ \"Pack\" of Champions \\ \"Pack\" of Zealots \\ \"Pack\" of Griffins \\ Ballista War Machine"
 msgstr "„Garstka” Archaniołów \\ „Grupa” Jednorożców \\ „Grupa” Czempionów \\ „Grupa” Kapłanów \\ „Grupa” Gryfów \\ Machina Wojenna Balista"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:224
+#: campaigns/inferno_deal_with_the_devil.typ:226
 #, no-wrap
 msgid "3~×~Might :might-yellow-12: Card \\ 3~×~Skill :skill-yellow: Card"
 msgstr "3~×~Karta Mocy :might-yellow-12: \\ 3~×~Karta Umiejętności~:skill-yellow:"
 
 #. type: text
-#: campaigns/inferno_deal_with_the_devil.typ:225
+#: campaigns/inferno_deal_with_the_devil.typ:227
 #, no-wrap
 msgid "1~×~Shield~of~the~Damned _(Top~effect)_ \\ 1~×~Sword~of~Hellfire _(Top~effect)_ \\ 1~×~Ballistics _(Basic \\ effect)_ \\ 1~×~First~Aid _(Expert \\ effect)_"
 msgstr "1~×~Tarcza Potępionych _(Górny efekt)_ \\ 1~×~Miecz Ognia Piekielnego _(Górny efekt)_ \\ 1~×~Balistyka _(Efekt Podstawowy)_ \\ 1~×~Pierwsza Pomoc _(Efekt Mistrzowski)_"

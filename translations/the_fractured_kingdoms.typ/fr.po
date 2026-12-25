@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-09-30 11:56+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-06-30 15:20+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -29,242 +29,277 @@ msgstr "Scénario Affrontement"
 msgid "The Fractured Kingdoms"
 msgstr "Les Royaumes Brisés"
 
-#. type: text
+#. In English: 1 - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:7
+#, no-wrap
+msgid "Layout: lines in the title"
+msgstr "="
+
+#. In English: 100% - write = for the same value
+#. type: layout
 #: clash/the_fractured_kingdoms.typ:10
+#, no-wrap
+msgid "Layout: text spacing"
+msgstr "="
+
+#. type: text
+#: clash/the_fractured_kingdoms.typ:13
 #, no-wrap
 msgid "*Author:* mopo"
 msgstr "*Auteur :* mopo"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:12
+#: clash/the_fractured_kingdoms.typ:15
 #, no-wrap
 msgid "_A terrible Armageddon has struck the lands. Five rulers have found their kingdoms broken and torn apart, but after some time has passed, they discovered their lands had drifted in the magic-laden space of this universe to collide with one another. All five recognize that their first priority must be to rebuild and regrow, and they form a five-kingdom alliance. However, each also knows in the back of their minds that whoever breaks the alliance first, would gain a sharp first-strike advantage..._"
 msgstr "_Un terrible Armageddon a frappé les terres. Cinq souverains, cinq royaumes brisés. Avec du temps, ils découvrirent que leurs terres avaient dérivé dans l'espace de magie de l'univers avant de se percuter. Les cinq reconnurent que la priorité première était de se reconstruire, se redévelopper, et formèrent l'Alliance des Cinq Royaumes. Cependant, chacun garde aussi en tête que celui qui brisera l'alliance en premier aura le net avantage de frapper en premier..._"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:14
+#: clash/the_fractured_kingdoms.typ:17
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Durée du Scénario"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:16
+#: clash/the_fractured_kingdoms.typ:19
 #, no-wrap
 msgid "16 Rounds"
 msgstr "16 manches"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:18
+#: clash/the_fractured_kingdoms.typ:21
 #, no-wrap
 msgid "Player Setup"
 msgstr "Préparation des Joueurs"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:20
+#: clash/the_fractured_kingdoms.typ:23
 #, no-wrap
 msgid "*Player Count:* 5 (free-for-all)"
 msgstr "*Nombre de Joueurs :* 5 (chacun pour soi)"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:22
+#: clash/the_fractured_kingdoms.typ:25
 #, no-wrap
 msgid "*Starting Resources:* 10~:gold:, 6~:building_materials:, 1~:valuables:"
 msgstr "*Ressources de Départ :* 10~:gold:, 6~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:24
+#: clash/the_fractured_kingdoms.typ:27
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 msgstr "*Revenus de Départ :* 10~:gold:, 0~:building_materials:, 0~:valuables:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:26
+#: clash/the_fractured_kingdoms.typ:29
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Unités de Départ :*"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:27
+#: clash/the_fractured_kingdoms.typ:30
 #, no-wrap
 msgid "3 × A \"Few\" :bronze: Units"
 msgstr "3 × Unités «Quelques» :bronze:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:29
+#: clash/the_fractured_kingdoms.typ:32
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Bâtiments de Départ:* Demeure :bronze:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:31
+#: clash/the_fractured_kingdoms.typ:34
 #, no-wrap
 msgid "Map Setup"
 msgstr "Préparation du Plateau"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:33
+#: clash/the_fractured_kingdoms.typ:36
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
 msgstr "Prenez les Tuiles suivantes et placez-les comme indiqué dans les images de la Préparation du Plateau:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:34
+#: clash/the_fractured_kingdoms.typ:37
 #, no-wrap
 msgid "5 × Starting (I) Map Tiles; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
 msgstr "5 × Tuiles de Départ (I); *orientez-les* pour que les *Cases Bloquées* correspondent au schéma du Scénario"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:35
+#: clash/the_fractured_kingdoms.typ:38
 #, no-wrap
 msgid "10 × Near (IV--V) Map Tiles"
 msgstr "10 × Tuiles Proches (IV--V)"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:36
+#: clash/the_fractured_kingdoms.typ:39
 #, no-wrap
 msgid "10 × Far (II--III) Map Tiles"
 msgstr "10 × Tuiles Lointaines (II--III)"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:37
+#: clash/the_fractured_kingdoms.typ:40
 #, no-wrap
 msgid "5 × Center (VI--VII) Map Tiles"
 msgstr "5 × Tuiles Centrales (VI--VII)"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:39
+#: clash/the_fractured_kingdoms.typ:42
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Conditions de Victoire"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:41
+#: clash/the_fractured_kingdoms.typ:44
 #, no-wrap
 msgid "Score the most Victory Points (VPs) by the end of the 16th Round."
 msgstr "Marquer le plus de Points de Victoire (VP) à la fin de la Manche 16."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:43
+#: clash/the_fractured_kingdoms.typ:46
 #, no-wrap
 msgid "Timed Events"
 msgstr "Événements programmés"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:45
+#: clash/the_fractured_kingdoms.typ:48
 #, no-wrap
 msgid "*4th Round:*"
 msgstr "*Manche 4:*"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:46
+#: clash/the_fractured_kingdoms.typ:49
 #, no-wrap
 msgid "All yellow borders on the Starting (I) Map Tiles are ignored until the end of the game."
 msgstr "Les bordures jaunes des Tuiles de Départ (I) sont ignorées jusqu'à la fin de la partie."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:48
+#: clash/the_fractured_kingdoms.typ:51
 #, no-wrap
 msgid "*6th, 9th and 12th Rounds:*"
 msgstr "*Manches 6, 9 et 12 :*"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:49
+#: clash/the_fractured_kingdoms.typ:52
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr "Retirez tous les Cubes Noirs des Moulins à Eau et Moulins à Vent sur le plateau."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:51
+#: clash/the_fractured_kingdoms.typ:54
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Règles Additionnelles"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:53
+#: clash/the_fractured_kingdoms.typ:56
 #, no-wrap
 msgid "Before this Scenario:"
 msgstr "Avant ce Scénario:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:54
+#: clash/the_fractured_kingdoms.typ:57
 #, no-wrap
 msgid "Split the Artifact Deck by rarity into 3 separate Decks (Minor, Major, and Relic). A player may gain only Minor Artifacts on Starting or Far Tiles, Minor or Major Artifacts on Near Tiles, and Major or Relic Artifacts on Center Tiles."
 msgstr "Séparez le Deck Artefact en 3 par rareté. Un Joueur ne gagne que du Mineur sur les Tuiles de Départ ou Lointaines, Mineur ou Majeur sur les Proches et Majeur ou Relique sur les Centres."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:56
+#: clash/the_fractured_kingdoms.typ:59
 #, no-wrap
 msgid "Split the Spell Deck into 2 separate Decks (Basic and Expert Spells). Magic Arrow is a Basic Spell. A player may gain only Basic Spells on Starting or Far Tiles, Expert Spells on Near or Center Tiles."
 msgstr "Séparez le Deck Sort en 2 (Sorts Basiques et Experts). Flèche Magique est un Sort Basique. Un Joueur ne gagne que des Sorts Basiques sur les Tuiles de Départ ou Lointaines et Experts sur les Proches ou Centre."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:59
+#: clash/the_fractured_kingdoms.typ:62
 #, no-wrap
 msgid "During this Scenario:"
 msgstr "Pendant ce Scénario:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:60
+#: clash/the_fractured_kingdoms.typ:63
 #, no-wrap
 msgid "Each :movement_token_green: in the map layout is a one-way monolith. Any Hero on the Field an :movement_token_green: points away from can pay 1~:movement: to go to the Field that :movement_token_green: is pointing to."
 msgstr "Chaque :movement_token_green: sur le Plateau est un monolithe à sens unique. Un Héros sur une Case avec une :movement_token_green: vers l'extérieur peut payer 1~:movement: pour aller sur la Case pointée par la :movement_token_green:."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:62
+#: clash/the_fractured_kingdoms.typ:65
 #, no-wrap
 msgid "You can defend your Town with your Hero if you have your Main Hero on your Starting (I) Map Tile."
 msgstr "Vous pouvez défendre votre Ville avec votre Héros si votre Héros Principal est sur la Tuile de Départ (I)."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:66
+#: clash/the_fractured_kingdoms.typ:69
 #, no-wrap
 msgid "Victory Points are counted in accordance to the Tournament book. Additionally, you get:"
 msgstr "Les Points de Victoire sont comptés selon les Règles du Livre de Tournoi. De plus, gagnez:"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:67
+#: clash/the_fractured_kingdoms.typ:70
 #, no-wrap
 msgid "2 VP for flagging a Dragon Utopia for the first time"
 msgstr "2 VP en Revendiquant les Terres Désolées pour la première fois"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:68
+#: clash/the_fractured_kingdoms.typ:71
 #, no-wrap
 msgid "2 VP for having the Dragon Utopia flagged at the end of the game"
 msgstr "2 VP en ayant Revendiqué les Terres Désolées à la fin de la partie"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:69
+#: clash/the_fractured_kingdoms.typ:72
 #, no-wrap
 msgid "5 VP for bringing the Grail to your Faction Town OR 3 VP for being in possession of the Grail at the end of the game"
 msgstr "5 VP en ayant le Graal dans votre Ville de Faction OU 3 VP en possédant le Graal à la fin de la partie"
 
+#. In English: next-column(spread: true) - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:74
+#, no-wrap
+msgid "Layout: break before 'Optional Rules'"
+msgstr "="
+
 #. type: text
-#: clash/the_fractured_kingdoms.typ:73
+#: clash/the_fractured_kingdoms.typ:76
 #, no-wrap
 msgid "Optional Rules"
 msgstr "Règles Optionnelles"
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:75
+#: clash/the_fractured_kingdoms.typ:78
 #, no-wrap
 msgid "All :movement_token_green: indicate two-way monoliths instead of one-way. Heroes can travel in either direction by paying 1~:movement:."
 msgstr "Les :movement_token_green: indiquent des monolithes double sens. Les Héros peuvent se déplacer dans les deux directions en payant 1~:movement:."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:77
+#: clash/the_fractured_kingdoms.typ:80
 #, no-wrap
 msgid "The monoliths start inactive (place them the inactive :movement_token_red: side up). Heroes must pay 1~:building_materials: and 1~:movement: to activate them."
 msgstr "Les monolithes commencent inactifs (placez la face inactive :movement_token_red: visible). Un Héros doit payer 1~:building_materials: et 1~:movement: pour l'activer."
 
 #. type: text
-#: clash/the_fractured_kingdoms.typ:79
+#: clash/the_fractured_kingdoms.typ:82
 #, no-wrap
 msgid "Heroes can destroy monoliths by paying 1~:movement:. Flip a destroyed monolith to the :movement_token_red: side up."
 msgstr "Un Héros peut détruire un monolithe en payant 1~:movement:. Retournez un monolithe détruit sur la face :movement_token_red:."
 
+#. In English: 18.01cm - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:88
+#, no-wrap
+msgid "Layout: y of the picture the_fractured_kingdoms"
+msgstr "="
+
+#. In English: 4cm - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:89
+#, no-wrap
+msgid "Layout: width of the note about green borders"
+msgstr "="
+
 #. type: text
-#: clash/the_fractured_kingdoms.typ:86
+#: clash/the_fractured_kingdoms.typ:89
 #, no-wrap
 msgid "Green borders mean adjacent Tiles."
 msgstr "Les Bordures Vertes indiquent des Tuiles adjacentes."

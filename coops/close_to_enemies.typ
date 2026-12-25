@@ -5,7 +5,7 @@
   image: "images/skills/ballistics.png",
 ) <close-to-enemies>
 
-#show: closer.with(pl: 90%, fr: 90%, cs: 90%, de: 85%)
+#show: closer.with(per-language(100%, "text spacing"))
 
 #columns(2, fill-page: false)[
   *Author:* Kelghor
@@ -104,7 +104,7 @@
 
   - The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row).
 
-  #per-language(none, de: colbreak())
+  #per-language(none, "break before 'After drawing an enemy'")
 
   - After drawing an enemy army, a Player may discard one enemy Unit Card and draw a new Unit of the same Tier.
   - The combat does not cost :movement:.
@@ -112,17 +112,17 @@
 ]
 
 // The German text is longer and shares its last page with the maps, which are smaller for that.
-#per-language(pagebreak(), de: none)
+#per-language(pagebreak(), "break before the maps")
 
-#map("close_to_enemies_p1.png", width: per-language(9cm, de: 7.2cm), at: (10.5cm, per-language(4.61cm, de: 7.99cm, ru: 5.0cm)), caption: [1-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_p1.png", width: per-language(9cm, "width of the picture close_to_enemies_p1"), at: (10.5cm, per-language(4.61cm, "y of the picture close_to_enemies_p1")), caption: [1-PLAYER SCENARIO | EXAMPLE])
 
-#map("close_to_enemies_p2.png", width: per-language(13.5cm, de: 9.9cm), at: (10.5cm, per-language(10.78cm, de: 13.26cm, pl: 11.1cm, fr: 11.17cm, cs: 11.17cm, ru: 11.87cm)), caption: [2-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_p2.png", width: per-language(13.5cm, "width of the picture close_to_enemies_p2"), at: (10.5cm, per-language(10.78cm, "y of the picture close_to_enemies_p2")), caption: [2-PLAYER SCENARIO | EXAMPLE])
 
-#v(per-language(14.56cm, de: 11.5cm))
+#v(per-language(14.56cm, "space below the maps"))
 
 #game-table(
   title: [Enemy Clan Armies],
-  height: per-language(9.17cm, fr: 8.66cm, cs: 8.66cm, de: 8.4cm),
+  height: per-language(9.17cm, "height of the army table"),
   columns: (20%, 1fr, 1fr, 1fr, 1fr),
   header: ([], [Easy], [Normal], [Hard], [Impossible]),
   heights: 1.2cm,

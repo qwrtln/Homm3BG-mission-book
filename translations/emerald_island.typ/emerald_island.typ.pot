@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -268,10 +268,31 @@ msgstr ""
 msgid "Capture a Mine or Settlement that is already Flagged."
 msgstr ""
 
+#. In English: 18.49cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:79
+#, no-wrap
+msgid "Layout: y of the picture ammo_cart"
+msgstr ""
+
+#. In English: 12.24cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:81
+#, no-wrap
+msgid "Layout: y of the picture emerald-1"
+msgstr ""
+
 #. type: text
 #: coops/emerald_island.typ:81
 #, no-wrap
 msgid "1-PLAYER SCENARIO"
+msgstr ""
+
+#. In English: 12.24cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:82
+#, no-wrap
+msgid "Layout: y of the picture emerald-2"
 msgstr ""
 
 #. type: text
@@ -280,10 +301,24 @@ msgstr ""
 msgid "2-PLAYER SCENARIO"
 msgstr ""
 
+#. In English: 20.87cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:83
+#, no-wrap
+msgid "Layout: y of the picture emerald-3"
+msgstr ""
+
 #. type: text
 #: coops/emerald_island.typ:83
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
+msgstr ""
+
+#. In English: 21.08cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:84
+#, no-wrap
+msgid "Layout: y of the picture emerald-4"
 msgstr ""
 
 #. type: text

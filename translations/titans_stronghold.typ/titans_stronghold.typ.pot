@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,6 +26,13 @@ msgstr ""
 #: coops/titans_stronghold.typ:5
 #, no-wrap
 msgid "Titans' Stronghold"
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: coops/titans_stronghold.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
 msgstr ""
 
 #. type: text
@@ -184,6 +191,34 @@ msgstr ""
 msgid "There are undefeated Units left in the Titans' Stronghold at the end of Round 16 (15 on Impossible difficulty)."
 msgstr ""
 
+#. In English: 11cm - write = for the same value
+#. type: layout
+#: coops/titans_stronghold.typ:66
+#, no-wrap
+msgid "Layout: x of the picture shackles_of_war"
+msgstr ""
+
+#. In English: 25.56cm - write = for the same value
+#. type: layout
+#: coops/titans_stronghold.typ:66
+#, no-wrap
+msgid "Layout: y of the picture shackles_of_war"
+msgstr ""
+
+#. In English: 6.38cm - write = for the same value
+#. type: layout
+#: coops/titans_stronghold.typ:66
+#, no-wrap
+msgid "Layout: width of the picture shackles_of_war"
+msgstr ""
+
+#. In English: false - write = for the same value
+#. type: layout
+#: coops/titans_stronghold.typ:66
+#, no-wrap
+msgid "Layout: whether the picture shackles_of_war is mirrored"
+msgstr ""
+
 #. type: text
 #: coops/titans_stronghold.typ:70
 #, no-wrap
@@ -308,6 +343,13 @@ msgstr ""
 #: coops/titans_stronghold.typ:97
 #, no-wrap
 msgid "Capture a Mine or Settlement that is already controlled."
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: coops/titans_stronghold.typ:101
+#, no-wrap
+msgid "Layout: width of the picture dimension_door"
 msgstr ""
 
 #. type: text

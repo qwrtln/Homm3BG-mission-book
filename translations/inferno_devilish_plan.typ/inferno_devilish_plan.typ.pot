@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -251,6 +251,20 @@ msgstr ""
 msgid "*Abilities:* Archery (always Basic effect)"
 msgstr ""
 
+#. In English: 50% - write = for the same value
+#. type: layout
+#: campaigns/inferno_devilish_plan.typ:70
+#, no-wrap
+msgid "Layout: width of the picture slayer"
+msgstr ""
+
+#. In English: none - write = for the same value
+#. type: layout
+#: campaigns/inferno_devilish_plan.typ:74
+#, no-wrap
+msgid "Layout: break before 'Map Setup'"
+msgstr ""
+
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:76
 #, no-wrap
@@ -375,6 +389,13 @@ msgstr ""
 #: campaigns/inferno_devilish_plan.typ:109
 #, no-wrap
 msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of Round 13."
+msgstr ""
+
+#. In English: 25.32cm - write = for the same value
+#. type: layout
+#: campaigns/inferno_devilish_plan.typ:111
+#, no-wrap
+msgid "Layout: y of the picture fire_magic"
 msgstr ""
 
 #. type: text
@@ -509,6 +530,13 @@ msgstr ""
 msgid "If your Hero Visits an Obelisk, you may Search (2) the Ability Deck, the Artifact Deck, or the Spell Deck."
 msgstr ""
 
+#. In English: 27.78% - write = for the same value
+#. type: layout
+#: campaigns/inferno_devilish_plan.typ:154
+#, no-wrap
+msgid "Layout: x of the Inferno label on the map"
+msgstr ""
+
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:154
 #, no-wrap
@@ -519,6 +547,13 @@ msgstr ""
 #: campaigns/inferno_devilish_plan.typ:160
 #, no-wrap
 msgid "The Story"
+msgstr ""
+
+#. In English: 17.27cm - write = for the same value
+#. type: layout
+#: campaigns/inferno_devilish_plan.typ:164
+#, no-wrap
+msgid "Layout: y of the picture efreet"
 msgstr ""
 
 #. type: text

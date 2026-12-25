@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2026-03-23 23:03+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -29,320 +29,355 @@ msgstr "Tryb Kooperacyjny"
 msgid "Wandering Dragons"
 msgstr "Wędrowne Smoki"
 
+#. In English: 100% - write = for the same value
+#. type: layout
+#: coops/wandering_dragons.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
+msgstr "="
+
 #. type: text
-#: coops/wandering_dragons.typ:10
+#: coops/wandering_dragons.typ:12
 #, no-wrap
 msgid "*Authors:* Niilo Salonen, Juhani Salonen"
 msgstr "*Autorzy:* Niilo Salonen, Juhani Salonen"
 
 #. type: text
-#: coops/wandering_dragons.typ:12
+#: coops/wandering_dragons.typ:14
 #, no-wrap
 msgid "_The dragons of this region have grown increasingly erratic and dangerous. You and your allies have decided that the time has come to end their threat once and for all. Beware, however -- some dragons have strayed from the Dragon Utopia and now roam the land. They will strike without hesitation if they feel threatened. Your mission is to slay all dragons in the area, both those guarding the Utopia and those wandering free._"
 msgstr "_Smoki w tym regionie stają się coraz bardziej niebezpieczne. Razem z sojusznikami postanowiliście raz na zawsze położyć kres temu zagrożeniu. Uważajcie jednak -- niektóre smoki oddaliły się od Smoczej Utopii i teraz błąkają się po krainie. Zaatakują bez wahania, jeśli poczują się zagrożone. Waszą misją jest wytępienie wszystkich smoków w okolicy, zarówno tych strzegących Utopii, jak i tych wędrujących poza jej murami._"
 
 #. type: text
-#: coops/wandering_dragons.typ:18
+#: coops/wandering_dragons.typ:20
 #, no-wrap
 msgid "Scenario Length"
 msgstr "Długość Scenariusza"
 
 #. type: text
-#: coops/wandering_dragons.typ:20
+#: coops/wandering_dragons.typ:22
 #, no-wrap
 msgid "10 Rounds"
 msgstr "10 Rund"
 
 #. type: text
-#: coops/wandering_dragons.typ:22
+#: coops/wandering_dragons.typ:24
 #, no-wrap
 msgid "Player Setup"
 msgstr "Przygotowanie Graczy"
 
 #. type: text
-#: coops/wandering_dragons.typ:24
+#: coops/wandering_dragons.typ:26
 #, no-wrap
 msgid "*Player Count:* 2 or 3"
 msgstr "*Liczba Graczy:* 2 lub 3"
 
 #. type: text
-#: coops/wandering_dragons.typ:26
+#: coops/wandering_dragons.typ:28
 #, no-wrap
 msgid "*Starting Resources:* 6~:gold:, 2~:building_materials:"
 msgstr "*Zasoby Początkowe:* 6~:gold:, 2~:building_materials:"
 
 #. type: text
-#: coops/wandering_dragons.typ:28
+#: coops/wandering_dragons.typ:30
 #, no-wrap
 msgid "*Starting Income:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 msgstr "*Początkowy Przychód:* 10~:gold:, 2~:building_materials:, 1~:valuables:"
 
 #. type: text
-#: coops/wandering_dragons.typ:30
+#: coops/wandering_dragons.typ:32
 #, no-wrap
 msgid "*Starting Units:*"
 msgstr "*Jednostki Początkowe:*"
 
 #. type: text
-#: coops/wandering_dragons.typ:31
+#: coops/wandering_dragons.typ:33
 #, no-wrap
 msgid "2 × A \"Few\" of the cheapest :bronze: Units"
 msgstr "2 × „Garstka” najtańszych :bronze: Jednostek"
 
 #. type: text
-#: coops/wandering_dragons.typ:33
+#: coops/wandering_dragons.typ:35
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling, Citadel"
 msgstr "*Budynki Początkowe:* :bronze: Siedlisko, Cytadela"
 
 #. type: text
-#: coops/wandering_dragons.typ:35
+#: coops/wandering_dragons.typ:37
 #, no-wrap
 msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile."
 msgstr "*Pula Kafelków Mapy:* Każdy gracz losuje 1 Daleki (II--III) Kafelek Mapy"
 
 #. type: text
-#: coops/wandering_dragons.typ:37
+#: coops/wandering_dragons.typ:39
 #, no-wrap
 msgid "Map Setup"
 msgstr "Przygotowanie Mapy"
 
 #. type: text
-#: coops/wandering_dragons.typ:39
+#: coops/wandering_dragons.typ:41
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
 msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza (_G_ oznacza liczbę graczy):"
 
 #. type: text
-#: coops/wandering_dragons.typ:40
+#: coops/wandering_dragons.typ:42
 #, no-wrap
 msgid "P × Starting (I) Map Tiles"
 msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
-#: coops/wandering_dragons.typ:41
+#: coops/wandering_dragons.typ:43
 #, no-wrap
 msgid "P × Far (II--III) Map Tiles"
 msgstr "G × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
-#: coops/wandering_dragons.typ:42
+#: coops/wandering_dragons.typ:44
 #, no-wrap
 msgid "2P × Near (IV--V) Map Tiles"
 msgstr "2G × Bliskich (IV--V) Kafelków Mapy"
 
 #. type: text
-#: coops/wandering_dragons.typ:43
+#: coops/wandering_dragons.typ:45
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile with Dragon Utopia"
 msgstr "1 × Centralny (VI--VII) Kafelek Mapy ze Smoczą Utopią"
 
 #. type: text
-#: coops/wandering_dragons.typ:45
+#: coops/wandering_dragons.typ:47
 #, no-wrap
 msgid "Victory Conditions"
 msgstr "Warunki Zwycięstwa"
 
 #. type: text
-#: coops/wandering_dragons.typ:47
+#: coops/wandering_dragons.typ:49
 #, no-wrap
 msgid "Defeat the wandering dragons and flag the Dragon Utopia."
 msgstr "Pokonaj wędrowne smoki i oflaguj Smoczą Utopię."
 
 #. type: text
-#: coops/wandering_dragons.typ:49
+#: coops/wandering_dragons.typ:51
 #, no-wrap
 msgid "Timed Events"
 msgstr "Wydarzenia Czasowe"
 
 #. type: text
-#: coops/wandering_dragons.typ:51
+#: coops/wandering_dragons.typ:53
 #, no-wrap
 msgid "*4th Round:*"
 msgstr "*4. Runda:*"
 
 #. type: text
-#: coops/wandering_dragons.typ:52
+#: coops/wandering_dragons.typ:54
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr "Usuń wszystkie Czarne Kostki z każdego Młyna Wodnego i Wiatraka na mapie."
 
 #. type: text
-#: coops/wandering_dragons.typ:53
+#: coops/wandering_dragons.typ:55
 #, no-wrap
 msgid "The wandering dragons gain +1 to the movement dice roll this Round (see Additional Rules below)."
 msgstr "Wędrowne smoki otrzymują +1 do rzutu na ruch w tej Rundzie (patrz Dodatkowe Zasady poniżej)."
 
 #. type: text
-#: coops/wandering_dragons.typ:55
+#: coops/wandering_dragons.typ:57
 #, no-wrap
 msgid "*8th Round:*"
 msgstr "*8. Runda:*"
 
 #. type: text
-#: coops/wandering_dragons.typ:56
+#: coops/wandering_dragons.typ:58
 #, no-wrap
 msgid "Repeat events of the 4th Round."
 msgstr "Powtórz wydarzenia z Rundy 4."
 
 #. type: text
-#: coops/wandering_dragons.typ:58
+#: coops/wandering_dragons.typ:60
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Dodatkowe Zasady"
 
 #. type: text
-#: coops/wandering_dragons.typ:60
+#: coops/wandering_dragons.typ:62
 #, no-wrap
 msgid "Randomly draw the following Neutral dragon Unit Cards into two *Dragon Decks*: Dragon Utopia (DU) and wandering dragons (WD):"
 msgstr "Losowo dobierz następujące karty Jednostek Neutralnych smoków do dwóch *Talii Smoków*: Smoczej Utopii (SU) i wędrownych #box[smoków]~(WS):"
 
 #. type: text
-#: coops/wandering_dragons.typ:62
+#: coops/wandering_dragons.typ:64
 #, no-wrap
 msgid "*Easy:*"
 msgstr "*Łatwy:*"
 
 #. type: text
-#: coops/wandering_dragons.typ:63
+#: coops/wandering_dragons.typ:65
 #, no-wrap
 msgid "DU: 2 × :azure:"
 msgstr "SU: 2 × :azure:"
 
 #. type: text
-#: coops/wandering_dragons.typ:64
+#: coops/wandering_dragons.typ:66
 #, no-wrap
 msgid "WD: 2 × :golden: (+1~:golden: if 3 players)"
 msgstr "WS: 2 × :golden: (+1~:golden: przy 3 graczach)"
 
 #. type: text
-#: coops/wandering_dragons.typ:66
+#: coops/wandering_dragons.typ:68
 #, no-wrap
 msgid "*Normal:*"
 msgstr "*Normalny:*"
 
 #. type: text
-#: coops/wandering_dragons.typ:67
+#: coops/wandering_dragons.typ:69
 #, no-wrap
 msgid "DU: 2 × :azure:, 1 × :golden:"
 msgstr "SU: 2 × :azure:, 1 × :golden:"
 
 #. type: text
-#: coops/wandering_dragons.typ:68
+#: coops/wandering_dragons.typ:70
 #, no-wrap
 msgid "WD: 1 × :azure:, 1 × :golden: (+1~:golden: if 3 players)"
 msgstr "WS: 1 × :azure:, 1 × :golden: (+1~:golden: przy 3 graczach)"
 
 #. type: text
-#: coops/wandering_dragons.typ:70
+#: coops/wandering_dragons.typ:72
 #, no-wrap
 msgid "*Hard:*"
 msgstr "*Trudny:*"
 
 #. type: text
-#: coops/wandering_dragons.typ:71
+#: coops/wandering_dragons.typ:73
 #, no-wrap
 msgid "DU: 3 × :azure:"
 msgstr "SU: 3 × :azure:"
 
 #. type: text
-#: coops/wandering_dragons.typ:72
+#: coops/wandering_dragons.typ:74
 #, no-wrap
 msgid "WD: 1 × :azure:, 2 × :golden: (+1~:golden: if 3 players)"
 msgstr "WS: 1 × :azure:, 2 × :golden: (+1~:golden: przy 3 graczach)"
 
 #. type: text
-#: coops/wandering_dragons.typ:74
+#: coops/wandering_dragons.typ:76
 #, no-wrap
 msgid "*Impossible:*"
 msgstr "*Niemożliwy:*"
 
 #. type: text
-#: coops/wandering_dragons.typ:75
+#: coops/wandering_dragons.typ:77
 #, no-wrap
 msgid "DU: 3 × :azure:, 1 × :golden:"
 msgstr "SU: 3 × :azure:, 1 × :golden:"
 
 #. type: text
-#: coops/wandering_dragons.typ:76
+#: coops/wandering_dragons.typ:78
 #, no-wrap
 msgid "WD: 2 × :azure:, 1 × :golden: (+1~:golden: if 3 players)"
 msgstr "WS: 2 × :azure:, 1 × :golden: (+1~:golden: przy 3 graczach)"
 
 #. type: text
-#: coops/wandering_dragons.typ:80
+#: coops/wandering_dragons.typ:82
 #, no-wrap
 msgid "The WD start at the center of the undiscovered Center Map Tile and are marked with a :morale_negative: token."
 msgstr "WS zaczynają na środkowym polu nieodkrytego Centralnego Kafelka Mapy i są oznaczone żetonem :morale_negative:."
 
 #. type: text
-#: coops/wandering_dragons.typ:81
+#: coops/wandering_dragons.typ:83
 #, no-wrap
 msgid "The WD *do not discover* Map Tiles they move through."
 msgstr "WS *nie odkrywają* Kafelków Mapy, przez które się przemieszczają."
 
 #. type: text
-#: coops/wandering_dragons.typ:82
+#: coops/wandering_dragons.typ:84
 #, no-wrap
 msgid "The WD move at the end of every Round. Roll 2 Attack Dice and add 1 to the result. On a result of:"
 msgstr "WS poruszają się na końcu każdej Rundy. Rzuć 2 Kości Ataku i dodaj 1 do wyniku. Przy wyniku:"
 
 #. type: text
-#: coops/wandering_dragons.typ:83
+#: coops/wandering_dragons.typ:85
 #, no-wrap
 msgid "*1 or more*, the WD move that amount of Fields toward the player asset (Hero, Town, or Settlement) that is closest to them."
 msgstr "*1 i więcej* WS przemieszczają się o tyle Pól w kierunku obiektu gracza (Bohatera, Miasta lub Osady), który jest najbliżej."
 
 #. type: text
-#: coops/wandering_dragons.typ:84
+#: coops/wandering_dragons.typ:86
 #, no-wrap
 msgid "*0*, the WD stay in place."
 msgstr "*0* WS pozostają na miejscu."
 
 #. type: text
-#: coops/wandering_dragons.typ:85
+#: coops/wandering_dragons.typ:87
 #, no-wrap
 msgid "*--1*, the WD move one Field toward the DU."
 msgstr "*--1* WS przemieszczają się o jedno Pole w kierunku SU."
 
 #. type: text
-#: coops/wandering_dragons.typ:89
+#: coops/wandering_dragons.typ:91
 #, no-wrap
 msgid "If two or more player assets are equidistant, the WD prioritize 1)~Heroes, 2)~Towns and 3)~Settlements. If this does not resolve which direction the WD should move, roll a die to determine the target."
 msgstr "Jeśli dwa lub więcej obiektów gracza jest w równej odległości, WS preferują: 1)~Bohaterów, 2)~Miasta i 3)~Osady. Jeśli to nie rozstrzyga, w którym kierunku WS powinny się poruszyć, rzuć kością, aby określić cel."
 
 #. type: text
-#: coops/wandering_dragons.typ:91
+#: coops/wandering_dragons.typ:93
 #, no-wrap
 msgid "The WD attack if they reach a Field with a Hero, a Town, or a Settlement with a Hero. In this case, the battle is fought until the end without a chance for retreat. If the WD reach a Settlement without a Hero in it, remove the Faction Cube from it."
 msgstr "WS atakują, jeśli dotrą do Pola z Bohaterem, Miastem lub Osadą z Bohaterem. W takim przypadku walka toczy się do końca bez możliwości wycofania się. Jeśli WS dotrą do Osady bez Bohatera, usuń z niej Kostkę Frakcji."
 
 #. type: text
-#: coops/wandering_dragons.typ:94
+#: coops/wandering_dragons.typ:96
 #, no-wrap
 msgid "The WD may move through Blocked Fields but cannot end their movement on one."
 msgstr "WS mogą poruszać się przez Zablokowane Pola, ale nie mogą na nich zakończyć ruchu."
 
 #. type: text
-#: coops/wandering_dragons.typ:95
+#: coops/wandering_dragons.typ:97
 #, no-wrap
 msgid "The player who defeats the WD gains :morale_positive:."
 msgstr "Gracz, który pokona WS, otrzymuje :morale_positive:."
 
 #. type: text
-#: coops/wandering_dragons.typ:96
+#: coops/wandering_dragons.typ:98
 #, no-wrap
 msgid "*Obelisk:* Roll :treasure: and :resource: and resolve both."
 msgstr "*Obelisk:* Rzuć :treasure: i :resource: i rozpatrz oba wyniki."
 
+#. In English: 20.16cm - write = for the same value
+#. type: layout
+#: coops/wandering_dragons.typ:101
+#, no-wrap
+msgid "Layout: y of the picture fireball"
+msgstr "="
+
+#. In English: 15.49cm - write = for the same value
+#. type: layout
+#: coops/wandering_dragons.typ:103
+#, no-wrap
+msgid "Layout: y of the picture wandering_dragons_2p"
+msgstr "="
+
 #. type: text
-#: coops/wandering_dragons.typ:102
+#: coops/wandering_dragons.typ:104
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr "SCENARIUSZ 2-OSOBOWY"
 
+#. In English: 21.99cm - write = for the same value
+#. type: layout
+#: coops/wandering_dragons.typ:107
+#, no-wrap
+msgid "Layout: y of the picture wandering_dragons_3p"
+msgstr "="
+
+#. In English: 95.2% - write = for the same value
+#. type: layout
+#: coops/wandering_dragons.typ:108
+#, no-wrap
+msgid "Layout: x of the 3-player map caption"
+msgstr "="
+
 #. type: text
-#: coops/wandering_dragons.typ:106
+#: coops/wandering_dragons.typ:108
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
 msgstr "SCENARIUSZ 3-OSOBOWY"

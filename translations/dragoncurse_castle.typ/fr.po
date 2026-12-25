@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-09-30 11:56+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-06-24 15:27+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -100,6 +100,13 @@ msgstr "2 × Unités «Quelques» :bronze: les moins chères"
 #, no-wrap
 msgid "*Town Buildings:* :bronze: Dwelling"
 msgstr "*Bâtiments de Départ:* Demeure :bronze:"
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: clash/dragoncurse_castle.typ:38
+#, no-wrap
+msgid "Layout: width of the picture vision"
+msgstr "="
 
 #. type: text
 #: clash/dragoncurse_castle.typ:42
@@ -238,3 +245,10 @@ msgstr "Transporter temporairement son armée, pour 8~:gold:, quand la Ville Al�
 #, no-wrap
 msgid "The first player to Visit the Dragon Utopia (after defeating the defending :azure: Unit(s)) draws Cards from the Neutral Units :azure: Deck until a Dragon not associated with any Faction is drawn. The player may immediately Recruit that Dragon for free."
 msgstr "Le premier Joueur à Visiter les Terres Désolées (après avoir battu les Unités :azure:), piochez du Deck d'Unités Neutres :azure: jusqu'à piocher un Dragon non associé à une Faction. Le Joueur peut immédiatement le Recruter gratuitement."
+
+#. In English: 21.48cm - write = for the same value
+#. type: layout
+#: clash/dragoncurse_castle.typ:89
+#, no-wrap
+msgid "Layout: y of the picture dragoncurse-castle"
+msgstr "="

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-06-22 00:57+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -268,6 +268,20 @@ msgstr "_Opcjonalnie:_ Na początku każdej Rundy rzuć dwie Kości Ataku i zast
 msgid "Battlefield Conditions"
 msgstr "Warunki Pola Bitwy"
 
+#. In English: 16.31cm - write = for the same value
+#. type: layout
+#: clash/trial_by_combat.typ:79
+#, no-wrap
+msgid "Layout: height of the Battlefield Conditions table"
+msgstr "15.3cm"
+
+#. In English: (1.4cm, 1.4cm, 1.4cm, 1.4cm, 1.0cm, 1.4cm, 1.8cm, 1.4cm, 1.4cm) - write = for the same value
+#. type: layout
+#: clash/trial_by_combat.typ:81
+#, no-wrap
+msgid "Layout: row heights of the Battlefield Conditions table"
+msgstr "(1.3cm, 1.3cm, 1.3cm, 1.3cm, 0.8cm, 1.3cm, 1.7cm, 1.3cm, 1.3cm)"
+
 #. type: text
 #: clash/trial_by_combat.typ:82
 #, no-wrap
@@ -322,26 +336,33 @@ msgstr "Wiatr w plecy – Jednostki :unit_flying-yellow: poruszają się o jedno
 msgid "Perfect Conditions – All :unit_ranged-yellow: Units gain advantage."
 msgstr "Idealne warunki – Jednostki :unit_ranged-yellow: atakują z ułatwieniem."
 
+#. In English: none - write = for the same value
+#. type: layout
+#: clash/trial_by_combat.typ:93
+#, no-wrap
+msgid "Layout: space below the Battlefield Conditions table"
+msgstr "v(-13pt)"
+
 #. type: text
-#: clash/trial_by_combat.typ:97
+#: clash/trial_by_combat.typ:99
 #, no-wrap
 msgid "After winning a Neutral Combat, you may sacrifice 2~:bronze: Units to gain 1~:silver: Unit you defeated."
 msgstr "Po wygraniu Walki z Jednostkami Neutralnymi możesz poświęcić 2 Jednostki :bronze:, aby otrzymać 1 Jednostkę :silver:, którą pokonałeś."
 
 #. type: text
-#: clash/trial_by_combat.typ:98
+#: clash/trial_by_combat.typ:100
 #, no-wrap
 msgid "When a Main Hero is defeated, at the start of that player's next turn, they may Empower any Statistic Card from their M&M Deck, and Search (2) the :silver: Neutral Deck."
 msgstr "Gdy Bohater Główny zostanie pokonany, na początku następnej tury tego gracza może on wzmocnić dowolną Kartę Statystyk ze swojej Talii M&M i Przeszukać (2) Talię Jednostek :silver: Neutralnych."
 
 #. type: text
-#: clash/trial_by_combat.typ:102
+#: clash/trial_by_combat.typ:104
 #, no-wrap
 msgid "2/4-PLAYER SCENARIO"
 msgstr "SCENARIUSZ 2/4-OSOBOWY"
 
 #. type: text
-#: clash/trial_by_combat.typ:106
+#: clash/trial_by_combat.typ:108
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
 msgstr "SCENARIUSZ 3-OSOBOWY"

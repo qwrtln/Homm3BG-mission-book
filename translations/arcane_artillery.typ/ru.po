@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 23:12+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2026-08-22 17:01+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -25,7 +25,7 @@ msgid "Clash Scenario"
 msgstr "Кооперативный сценарий"
 
 #. type: text
-#: clash/arcane_artillery.typ:5 clash/arcane_artillery.typ:95
+#: clash/arcane_artillery.typ:5 clash/arcane_artillery.typ:97
 #, fuzzy, no-wrap
 #| msgid "Sentinels"
 msgid "Arcane Artillery"
@@ -137,287 +137,301 @@ msgid "If playing Alliance mode, alternate starting Tile placement such that all
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:42
+#: clash/arcane_artillery.typ:44
 #, fuzzy, no-wrap
 #| msgid "2 × Starting (I) Map Tile"
 msgid "*For a 2-player Scenario:*"
 msgstr "2 × Стартовый (I) фрагмент карты"
 
 #. type: text
-#: clash/arcane_artillery.typ:43
+#: clash/arcane_artillery.typ:45
 #, fuzzy, no-wrap
 #| msgid "4 × Far (II--III) Map Tile"
 msgid "2 × Starting (I) Map Tiles"
 msgstr "4 × Дальний (II--III) фрагмент карты"
 
 #. type: text
-#: clash/arcane_artillery.typ:44
+#: clash/arcane_artillery.typ:46
 #, fuzzy, no-wrap
 #| msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
 msgid "4 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
 msgstr "4 × Ближний (IV--V) фрагмент карты с полем Обелиска"
 
 #. type: text
-#: clash/arcane_artillery.typ:45 clash/arcane_artillery.typ:50
+#: clash/arcane_artillery.typ:47 clash/arcane_artillery.typ:52
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:47
+#: clash/arcane_artillery.typ:49
 #, fuzzy, no-wrap
 #| msgid "2 × Starting (I) Map Tile"
 msgid "*For a 3-6 player Scenario:*"
 msgstr "2 × Стартовый (I) фрагмент карты"
 
 #. type: text
-#: clash/arcane_artillery.typ:48
+#: clash/arcane_artillery.typ:50
 #, fuzzy, no-wrap
 #| msgid "4 × Far (II--III) Map Tile"
 msgid "P × Starting (I) Map Tiles"
 msgstr "4 × Дальний (II--III) фрагмент карты"
 
 #. type: text
-#: clash/arcane_artillery.typ:49
+#: clash/arcane_artillery.typ:51
 #, fuzzy, no-wrap
 #| msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
 msgid "6 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
 msgstr "4 × Ближний (IV--V) фрагмент карты с полем Обелиска"
 
 #. type: text
-#: clash/arcane_artillery.typ:52
+#: clash/arcane_artillery.typ:54
 #, fuzzy, no-wrap
 #| msgid "Victory Conditions"
 msgid "Victory Conditions"
 msgstr "Условия победы"
 
 #. type: text
-#: clash/arcane_artillery.typ:54
+#: clash/arcane_artillery.typ:56
 #, no-wrap
 msgid "First player to flag Dragon Utopia wins the Scenario."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:56
+#: clash/arcane_artillery.typ:58
 #, fuzzy, no-wrap
 #| msgid "Defeat Conditions"
 msgid "Defeat Conditions"
 msgstr "Условия поражения"
 
 #. type: text
-#: clash/arcane_artillery.typ:58
+#: clash/arcane_artillery.typ:60
 #, no-wrap
 msgid "At the end of the 12th Round, if the Dragon Utopia is not flagged by any player, all players lose the Scenario."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:62
+#: clash/arcane_artillery.typ:64
 #, no-wrap
 msgid "Timed Events"
 msgstr "События по раундам"
 
 #. type: text
-#: clash/arcane_artillery.typ:64
+#: clash/arcane_artillery.typ:66
 #, no-wrap
 msgid "*1st Round:*"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:65
+#: clash/arcane_artillery.typ:67
 #, no-wrap
 msgid "1st player gains :morale_negative: Token (for Necropolis, −1 to hand size :hand: this turn)."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:66
+#: clash/arcane_artillery.typ:68
 #, no-wrap
 msgid "2nd player gains +1~:movement:."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:67
+#: clash/arcane_artillery.typ:69
 #, no-wrap
 msgid "All the remaining players gain +1~:movement:, and :morale_positive: Token (for Necropolis, +1 to hand size :hand: this turn)."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:69
+#: clash/arcane_artillery.typ:71
 #, fuzzy, no-wrap
 #| msgid "*9th Round:*"
 msgid "*6th Round:*"
 msgstr "*Раунд 9:*"
 
 #. type: text
-#: clash/arcane_artillery.typ:70
+#: clash/arcane_artillery.typ:72
 #, fuzzy, no-wrap
 #| msgid "Repeat the Timed Events of Round 6."
 msgid "Remove all Black Cubes from the map."
 msgstr "Повторите события раунда 6."
 
 #. type: text
-#: clash/arcane_artillery.typ:72
+#: clash/arcane_artillery.typ:74
 #, no-wrap
 msgid "Additional Rules"
 msgstr "Дополнительные правила"
 
 #. type: text
-#: clash/arcane_artillery.typ:74
+#: clash/arcane_artillery.typ:76
 #, no-wrap
 msgid "During this Scenario:"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:75
+#: clash/arcane_artillery.typ:77
 #, no-wrap
 msgid "Heroes cannot enter starting Tiles other than their own."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:76
+#: clash/arcane_artillery.typ:78
 #, no-wrap
 msgid "A player may not use the Diplomacy Card to skip Combat on the Dragon Utopia Field."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:77
+#: clash/arcane_artillery.typ:79
 #, no-wrap
 msgid "Arcane Spikes are represented by Cubes not used by any player's Faction."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:78
+#: clash/arcane_artillery.typ:80
 #, no-wrap
 msgid "Each Obelisk can only be flagged by one player at a time."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:79
+#: clash/arcane_artillery.typ:81
 #, no-wrap
 msgid "Whenever an Obelisk is visited for the first time, the visiting player gains one Arcane Spike."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:80
+#: clash/arcane_artillery.typ:82
 #, no-wrap
 msgid "At the start of their turn, a player gains Arcane Spikes equal to the number of Obelisks they control."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:81
+#: clash/arcane_artillery.typ:83
 #, no-wrap
 msgid "_In Alliance Mode, add a Gold Unit for each extra alliance member to the Dragon Utopia fight (+1 when 2-people teams, +2 when 3-people teams)._"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:89
+#: clash/arcane_artillery.typ:91
 #, no-wrap
 msgid "*Players can spend Arcane Spikes during Combat to cast:*"
 msgstr ""
 
+#. In English: 8.15cm - write = for the same value
+#. type: layout
+#: clash/arcane_artillery.typ:95
+#, no-wrap
+msgid "Layout: height of the spell table"
+msgstr "="
+
+#. In English: 1.8cm - write = for the same value
+#. type: layout
+#: clash/arcane_artillery.typ:98
+#, no-wrap
+msgid "Layout: row heights of the spell table"
+msgstr "="
+
 #. type: text
-#: clash/arcane_artillery.typ:97
+#: clash/arcane_artillery.typ:99
 #, no-wrap
 msgid "1 Spike"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:97
+#: clash/arcane_artillery.typ:99
 #, no-wrap
 msgid ":activation-yellow: Deal 1~:damage-yellow: to \\ the target Unit."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:98
+#: clash/arcane_artillery.typ:100
 #, no-wrap
 msgid "2 Spikes"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:99
+#: clash/arcane_artillery.typ:101
 #, no-wrap
 msgid ":ongoing-yellow: As above, plus #box[reduce] the Unit's :defense-yellow: by 1 #box[until] the end of Combat."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:100
+#: clash/arcane_artillery.typ:102
 #, no-wrap
 msgid "3 Spikes"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:101
+#: clash/arcane_artillery.typ:103
 #, no-wrap
 msgid ":ongoing-yellow: As above, plus the Unit has its special ability negated until the end of Combat."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:104
+#: clash/arcane_artillery.typ:106
 #, no-wrap
 msgid "*Additionally:*"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:105
+#: clash/arcane_artillery.typ:107
 #, no-wrap
 msgid "Arcane Artillery is considered to be a Spell of every school of magic of :empower: 0."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:106
+#: clash/arcane_artillery.typ:108
 #, no-wrap
 msgid "Arcane Artillery does not count toward your combat Round Spell limit."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:107
+#: clash/arcane_artillery.typ:109
 #, no-wrap
 msgid "Arcane Artillery ignores Units' Special Abilities."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:108
+#: clash/arcane_artillery.typ:110
 #, no-wrap
 msgid "Players can cast Arcane Artillery during combat involving opponent's Heroes *during the Neutral Unit's activation*."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:109
+#: clash/arcane_artillery.typ:111
 #, no-wrap
 msgid "Each player can cast only *one Arcane Artillery per combat Round*."
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:110
+#: clash/arcane_artillery.typ:112
 #, no-wrap
 msgid "_In Alliance Mode, allies can cast Arcane Artillery on allied Unit's activation._"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:117
+#: clash/arcane_artillery.typ:119
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:118
+#: clash/arcane_artillery.typ:120
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:119
+#: clash/arcane_artillery.typ:121
 #, no-wrap
 msgid "4-PLAYER SCENARIO"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:120
+#: clash/arcane_artillery.typ:122
 #, no-wrap
 msgid "5-PLAYER SCENARIO"
 msgstr ""
 
 #. type: text
-#: clash/arcane_artillery.typ:121
+#: clash/arcane_artillery.typ:123
 #, no-wrap
 msgid "6-PLAYER SCENARIO"
 msgstr ""

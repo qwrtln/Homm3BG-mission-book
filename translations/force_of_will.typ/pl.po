@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2024-10-29 15:06+0000\n"
 "Last-Translator: krazanas <krazi321@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -150,6 +150,13 @@ msgstr "4 × Dalekie (II--III) Kafelki Mapy"
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
 msgstr "1 × Centralny (VI--VII) Kafelek Mapy, który musi zawierać Smoczą Utopię"
+
+#. In English: next-column(spread: true) - write = for the same value
+#. type: layout
+#: clash/force_of_will.typ:48
+#, no-wrap
+msgid "Layout: break before 'For a 3-player Scenario:'"
+msgstr "="
 
 #. type: text
 #: clash/force_of_will.typ:50
@@ -301,11 +308,25 @@ msgstr "Umieść do 4 swoich Kart Jednostek dowolnie na środkowym rzędzie Plan
 msgid "The enemy player controlling the Neutral Units places each Neutral Unit in each of the 4 corners of the Combat Board."
 msgstr "Gracz kontrolujący Neutralne Jednostki umieszcza każdą z nich w jednym z 4 rogów Planszy Walki."
 
+#. In English: 9.71cm - write = for the same value
+#. type: layout
+#: clash/force_of_will.typ:89
+#, no-wrap
+msgid "Layout: y of the picture force-of-will-2p"
+msgstr "9.2cm"
+
 #. type: text
 #: clash/force_of_will.typ:90
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr "SCENARIUSZ 2-OSOBOWY"
+
+#. In English: 20.71cm - write = for the same value
+#. type: layout
+#: clash/force_of_will.typ:93
+#, no-wrap
+msgid "Layout: y of the picture force-of-will-3p"
+msgstr "20.2cm"
 
 #. type: text
 #: clash/force_of_will.typ:94

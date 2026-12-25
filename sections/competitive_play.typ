@@ -2,7 +2,7 @@
 
 #chapter(title: [Competitive Play], image: "images/spells/haste.png") <competitive-play>
 
-#show: closer.with(pl: 90%, fr: 90%)
+#show: closer.with(per-language(100%, "text spacing"))
 
 #v(11.5pt)
 

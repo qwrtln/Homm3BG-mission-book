@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,6 +26,13 @@ msgstr ""
 #: campaigns/castle_sicilian_dragon.typ:5
 #, no-wrap
 msgid "2\\. Sicilian Dragon"
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: campaigns/castle_sicilian_dragon.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
 msgstr ""
 
 #. type: text
@@ -382,6 +389,13 @@ msgstr ""
 msgid "When fighting the enemy at their Town, they have a Citadel. Don't forget to add the walls and arrow tower to make the battle a siege."
 msgstr ""
 
+#. In English: 20.46cm - write = for the same value
+#. type: layout
+#: campaigns/castle_sicilian_dragon.typ:119
+#, no-wrap
+msgid "Layout: y of the picture castle_sicilian_dragon"
+msgstr ""
+
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:124
 #, no-wrap
@@ -574,6 +588,13 @@ msgstr ""
 msgid "\"This is foolish,\" Rion sighed. \"We don't need to fight this hard; Vhidhax is not your father, Catherine…\""
 msgstr ""
 
+#. In English: none - write = for the same value
+#. type: layout
+#: campaigns/castle_sicilian_dragon.typ:227
+#, no-wrap
+msgid "Layout: break before 'Remove Archangels from your'"
+msgstr ""
+
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:229
 #, no-wrap
@@ -590,4 +611,11 @@ msgstr ""
 #: campaigns/castle_sicilian_dragon.typ:231
 #, no-wrap
 msgid "Reset your Hero per the normal campaign rules."
+msgstr ""
+
+#. In English: 2em - write = for the same value
+#. type: layout
+#: campaigns/castle_sicilian_dragon.typ:233
+#, no-wrap
+msgid "Layout: space above the last picture"
 msgstr ""

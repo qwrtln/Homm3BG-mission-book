@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -138,6 +138,13 @@ msgstr ""
 msgid "Central Map Tile(s)"
 msgstr ""
 
+#. In English: 9.68cm - write = for the same value
+#. type: layout
+#: sections/random_scenario.typ:53
+#, no-wrap
+msgid "Layout: height of the center table"
+msgstr ""
+
 #. type: text
 #: sections/random_scenario.typ:56
 #, no-wrap
@@ -228,6 +235,13 @@ msgstr ""
 msgid "Starting Conditions"
 msgstr ""
 
+#. In English: 12% - write = for the same value
+#. type: layout
+#: sections/random_scenario.typ:100
+#, no-wrap
+msgid "Layout: width of the first column of the starting table"
+msgstr ""
+
 #. type: text
 #: sections/random_scenario.typ:101
 #, no-wrap
@@ -244,6 +258,13 @@ msgstr ""
 #: sections/random_scenario.typ:101
 #, no-wrap
 msgid "Generous"
+msgstr ""
+
+#. In English: (1.8cm, 1.4cm) - write = for the same value
+#. type: layout
+#: sections/random_scenario.typ:102
+#, no-wrap
+msgid "Layout: row heights of the starting table"
 msgstr ""
 
 #. type: text

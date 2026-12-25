@@ -6,7 +6,7 @@
   image: "images/spells/fire_wall.png",
 ) <inferno-deal-with-the-devil>
 
-#show: closer.with(fr: 85%)
+#show: closer.with(per-language(100%, "text spacing"))
 
 #columns(2, fill-page: false)[
   *Author:* Tm335
@@ -157,7 +157,7 @@
 
 #backdrop("art/inferno.png", x: 10.5cm, y: 18.31cm, width: 17.85cm, opacity: 17%)
 
-#map("inferno_deal_with_the_devil.png", width: 18cm, at: (10.5cm, per-language(18.49cm, pl: 18.62cm, fr: 20.36cm, cs: 15.96cm, ru: 18.11cm)))[
+#map("inferno_deal_with_the_devil.png", width: 18cm, at: (10.5cm, per-language(18.49cm, "y of the picture inferno_deal_with_the_devil")))[
   #label(8.33%, 5.64%)[S4]
   #label(38.89%, 5.29%)[\#F4]
   #label(70%, 23.35%)[F17]
@@ -203,7 +203,7 @@
     title: [AI Hero Setup],
     title-gap: 7.6pt,
     height: 19.11cm,
-    columns: per-language((12%, 25%, 1fr, 28%), fr: (12%, 27%, 1fr, 27%)),
+    columns: per-language((12%, 25%, 1fr, 28%), "column widths of the table"),
     header: ([Enemy], [Units], [AI Deck], [Artifacts/Abilities]),
     heights: (2.8cm, 2.8cm, 2.8cm, 2.8cm, 4.4cm),
     align-dark: left,

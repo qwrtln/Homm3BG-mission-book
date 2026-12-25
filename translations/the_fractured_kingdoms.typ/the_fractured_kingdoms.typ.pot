@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,6 +26,20 @@ msgstr ""
 #: clash/the_fractured_kingdoms.typ:5
 #, no-wrap
 msgid "The Fractured Kingdoms"
+msgstr ""
+
+#. In English: 1 - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:7
+#, no-wrap
+msgid "Layout: lines in the title"
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:10
+#, no-wrap
+msgid "Layout: text spacing"
 msgstr ""
 
 #. type: text
@@ -238,6 +252,13 @@ msgstr ""
 msgid "5 VP for bringing the Grail to your Faction Town OR 3 VP for being in possession of the Grail at the end of the game"
 msgstr ""
 
+#. In English: next-column(spread: true) - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:74
+#, no-wrap
+msgid "Layout: break before 'Optional Rules'"
+msgstr ""
+
 #. type: text
 #: clash/the_fractured_kingdoms.typ:76
 #, no-wrap
@@ -260,6 +281,20 @@ msgstr ""
 #: clash/the_fractured_kingdoms.typ:82
 #, no-wrap
 msgid "Heroes can destroy monoliths by paying 1~:movement:. Flip a destroyed monolith to the :movement_token_red: side up."
+msgstr ""
+
+#. In English: 18.01cm - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:88
+#, no-wrap
+msgid "Layout: y of the picture the_fractured_kingdoms"
+msgstr ""
+
+#. In English: 4cm - write = for the same value
+#. type: layout
+#: clash/the_fractured_kingdoms.typ:89
+#, no-wrap
+msgid "Layout: width of the note about green borders"
 msgstr ""
 
 #. type: text

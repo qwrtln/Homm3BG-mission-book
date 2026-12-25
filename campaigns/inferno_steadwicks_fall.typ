@@ -6,7 +6,7 @@
   image: "images/spells/fire_wall.png",
 ) <inferno-steadwicks-fall>
 
-#show: closer.with(pl: 90%, fr: 90%)
+#show: closer.with(per-language(100%, "text spacing"))
 
 #columns(2)[
   *Author:* Tm335
@@ -143,7 +143,7 @@
   *15th Round:*
   - Read "Second Warning" section.
 
-  #per-language(none, pl: next-column(spread: true))
+  #per-language(none, "break before '16th Round:'")
 
   *16th Round:*
   - Read "The Ending" section *at the end of the Round*.
@@ -229,5 +229,5 @@
   #label(11.11%, 5.58%)[S3]
   #label(41.67%, 9.02%)[Rampart \ Map Tiles]
   #label(68.89%, 90.02%)[Necropolis \ Map Tiles]
-  #label(11.11%, per-language(54.25%, cs: 59.6%))[Castle \ Map Tiles]
+  #label(11.11%, per-language(54.25%, "y of the Castle label on the map"))[Castle \ Map Tiles]
 ]

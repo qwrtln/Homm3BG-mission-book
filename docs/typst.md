@@ -112,15 +112,30 @@ A number after the name changes the size: `:might-12:`.
 
 A translation is often longer than the English text.
 It must still take as many pages, and look like the page before the change.
-Two commands help. Both go into the English file, because translations are made from it:
+The English file marks the values that a translation can change, and gives each a name:
 
-- `#show: closer.with(pl: 80%, fr: 90%)`, below `#scenario(...)`, puts paragraphs, list items and headings closer together in these languages.
-- `per-language(20cm, de: 18.5cm)` can stand in place of any value. German gets 18.5 cm, all others 20 cm.
+- `per-language(20cm, "y of the map")` can stand in place of any value. English gets 20 cm.
+- `#show: closer.with(per-language(100%, "text spacing"))`, below `#scenario(...)`, lets a translation put paragraphs, list items and headings closer together.
+- `#per-language(none, "break before the maps")` lets a translation add a break. Leave an empty line before and after it. Otherwise it ends up in the text to translate.
+
+Every name can be used once in a file.
+If the value you need is not marked yet, mark it in the English file and run `tools/translate.sh`.
+
+The value itself goes into the `.po` file of your language, never into the English file.
+Look for the strings that start with `Layout:`. A comment shows the English value:
+
+```
+#. In English: 20cm - write = for the same value
+msgid "Layout: y of the map"
+msgstr "18.5cm"
+```
+
+- Write `=` to take the English value. An empty string does the same, but counts as not translated.
+- Write a length (`18.5cm`), a share (`80%`), a list (`(1.4cm, 1.8cm)`), `none`, or a break: `colbreak()`, `next-column(spread: true)`, `pagebreak()`, `v(-13pt)`.
+- If a value can't be used, `tools/translate.sh` says so and the book takes the English one.
 
 A map or a picture that stands at another place in one language does so on purpose.
-Don't make all languages follow English.
-
-Leave an empty line before and after a line such as `#per-language(none, de: colbreak())`. Otherwise it ends up in the text to translate.
+A new English value changes only the languages that have `=`.
 
 ## Bringing over a LaTeX scenario
 

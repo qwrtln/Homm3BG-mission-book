@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -412,10 +412,24 @@ msgstr ""
 msgid "When a player retreats, the enemy army draws up to a minimum of 4 Units and takes these as starting Units to the next fight."
 msgstr ""
 
+#. In English: 7.51cm - write = for the same value
+#. type: layout
+#: coops/sentinels.typ:118
+#, no-wrap
+msgid "Layout: y of the picture sentinels"
+msgstr ""
+
 #. type: text
 #: coops/sentinels.typ:125
 #, no-wrap
 msgid "Strength of Enemy Armies"
+msgstr ""
+
+#. In English: 15% - write = for the same value
+#. type: layout
+#: coops/sentinels.typ:127
+#, no-wrap
+msgid "Layout: width of the first table column"
 msgstr ""
 
 #. type: text

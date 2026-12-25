@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-22 23:19+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-05-05 14:05+0000\n"
 "Last-Translator: Jakub Klus <jakub.klus@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -29,6 +29,13 @@ msgstr "Kooperativní Scénář"
 #, no-wrap
 msgid "Close to Enemies"
 msgstr "V Blízkosti Nepřátel"
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:8
+#, no-wrap
+msgid "Layout: text spacing"
+msgstr "90%"
 
 #. type: text
 #: coops/close_to_enemies.typ:11
@@ -396,6 +403,13 @@ msgstr "Obránci Osady"
 msgid "The strength of Settlement Defenders is determined by the _Enemy Clan Armies_ table (last row)."
 msgstr "Síla Obránců Osady je určena tabulkou _Armády Nepřátelských Klanů_."
 
+#. In English: none - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:107
+#, no-wrap
+msgid "Layout: break before 'After drawing an enemy'"
+msgstr "="
+
 #. type: text
 #: coops/close_to_enemies.typ:109
 #, no-wrap
@@ -414,11 +428,46 @@ msgstr "Souboj nestojí žádné :movement:."
 msgid "After winning a combat, gain 2~:experience:."
 msgstr "Po vyhraném souboji získáš 2~:experience:."
 
+#. In English: pagebreak() - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:115
+#, no-wrap
+msgid "Layout: break before the maps"
+msgstr "="
+
+#. In English: 9cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:117
+#, no-wrap
+msgid "Layout: width of the picture close_to_enemies_p1"
+msgstr "="
+
+#. In English: 4.61cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:117
+#, no-wrap
+msgid "Layout: y of the picture close_to_enemies_p1"
+msgstr "="
+
 #. type: text
 #: coops/close_to_enemies.typ:117
 #, no-wrap
 msgid "1-PLAYER SCENARIO | EXAMPLE"
 msgstr "SCÉNÁŘ PRO 1 HRÁČE | PŘÍKLAD"
+
+#. In English: 13.5cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:119
+#, no-wrap
+msgid "Layout: width of the picture close_to_enemies_p2"
+msgstr "="
+
+#. In English: 10.78cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:119
+#, no-wrap
+msgid "Layout: y of the picture close_to_enemies_p2"
+msgstr "11.17cm"
 
 #. type: text
 #: coops/close_to_enemies.typ:119
@@ -426,11 +475,25 @@ msgstr "SCÉNÁŘ PRO 1 HRÁČE | PŘÍKLAD"
 msgid "2-PLAYER SCENARIO | EXAMPLE"
 msgstr "SCÉNÁŘ PRO 2 HRÁČE | PŘÍKLAD"
 
+#. In English: 14.56cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:121
+#, no-wrap
+msgid "Layout: space below the maps"
+msgstr "="
+
 #. type: text
 #: coops/close_to_enemies.typ:124
 #, no-wrap
 msgid "Enemy Clan Armies"
 msgstr "Armády Nepřátelských Klanů"
+
+#. In English: 9.17cm - write = for the same value
+#. type: layout
+#: coops/close_to_enemies.typ:125
+#, no-wrap
+msgid "Layout: height of the army table"
+msgstr "8.66cm"
 
 #. type: text
 #: coops/close_to_enemies.typ:127

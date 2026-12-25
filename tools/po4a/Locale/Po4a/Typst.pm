@@ -7,6 +7,8 @@
 #     #map("chain_link.png", caption: [MAP LAYOUT])  gives  MAP LAYOUT
 #   * A command in the middle of a sentence stays in the sentence, so that the
 #     translator can move it:  Pay 2~:gold: to #link(<the-hunt>)[start the hunt].
+#   * A value that a translation can change,  per-language(20cm, "y of the map"),  gives
+#     Layout: y of the map.  The translated file gets the value from the .po file in its place.
 #   * Text in "quotes" inside a command (file names, addresses), comments and
 #     strings without a single letter, such as  5~:gold:  are left alone.
 #
@@ -115,10 +117,49 @@ sub code {
             $i = $j;
             next;
         }
+        elsif ($c eq 'p' && substr($$t, $i, 13) eq 'per-language(' && substr($$t, $i - 1, 1) !~ /[\w-]/) {
+            $j = $self->group_end($i + 12);
+            $out .= $self->layout($i, $j);
+            $i = $j;
+            next;
+        }
         $out .= substr($$t, $i, $j - $i);
         $i = $j;
     }
     return $out;
+}
+
+# The value that a translation has for  per-language(value, "name").
+sub layout {
+    my ($self, $i, $end) = @_;
+    my $source = substr($self->{typst}{text}, $i, $end - $i);
+    my $line   = 1 + (substr($self->{typst}{text}, 0, $i) =~ tr/\n//);
+    my $where  = "$self->{typst}{file}:$line";
+    my ($english, $name) = $source =~ /^per-language\(\s*(.*?),\s*"([^"]+)"\s*,?\s*\)$/s
+        or die wrap_mod("po4a::typst", "%s: write per-language(value, \"name\")", $where);
+    die wrap_mod("po4a::typst", "%s: two values have the name \"%s\"", $where, $name) if $self->{typst}{names}{$name}++;
+    $english =~ s/\s+/ /g;
+    my $string = "Layout: $name";
+    my $value  = $self->translate($string, $where, 'layout', wrap => 0,
+        comment => "In English: $english - write = for the same value");
+    return $english if $value eq $string || $value =~ /^\s*=?\s*$/;
+    return $value if is_layout($value);
+    warn wrap_mod("po4a::typst", "%s: the translation has a value that can't be used, so the English one is: %s",
+        $where, encode('UTF-8', $value));
+    return $english;
+}
+
+# Whether a translation holds nothing but lengths, numbers, breaks and the like, or a picture.
+sub is_layout {
+    my ($value) = @_;
+    return 1 if $value =~ m{^"[\w/.-]+"$};
+    return $value =~ /^(?<value>
+        -?\d+(?:\.\d+)?(?:cm|mm|pt|em|fr|%)?
+        | none | auto | true | false
+        | (?:colbreak|next-column|pagebreak)\((?:(?:weak|spread):[ ](?:true|false))?\)
+        | [vh]\((?&value)\)
+        | \((?&value)(?:,[ ]*(?&value))*,?\)
+    )$/x;
 }
 
 # Translates text from $i to $end: headings, paragraphs, lists and commands.

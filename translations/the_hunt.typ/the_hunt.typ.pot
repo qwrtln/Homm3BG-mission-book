@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,6 +26,13 @@ msgstr ""
 #: clash/the_hunt.typ:5
 #, no-wrap
 msgid "The Hunt"
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: clash/the_hunt.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
 msgstr ""
 
 #. type: text
@@ -377,6 +384,13 @@ msgstr ""
 msgid "Buffs and enhancements cast on player's Units remain effective."
 msgstr ""
 
+#. In English: 4.59cm - write = for the same value
+#. type: layout
+#: clash/the_hunt.typ:136
+#, no-wrap
+msgid "Layout: height of the first table"
+msgstr ""
+
 #. type: text
 #: clash/the_hunt.typ:138 clash/the_hunt.typ:182 clash/the_hunt.typ:231
 #: clash/the_hunt.typ:281
@@ -638,6 +652,13 @@ msgstr ""
 #: clash/the_hunt.typ:270
 #, no-wrap
 msgid "Dendroids' Ability: Each Dendroid holds a key to the Faerie Dragon's power. After the second Dendroid dies, start removing one Spell from the Faerie Dragon's spellbook, beginning with the third Spell. Decrease the dragon's Spell Empowerment :empower: by one (starting from its maximum) upon vanquishing the #plain(\"2nd\"), #plain(\"3rd\"), and #plain(\"4th\") Dendroids. When there are no Dendroids left, the dragon loses the ability to cast Spells."
+msgstr ""
+
+#. In English: 4.08cm - write = for the same value
+#. type: layout
+#: clash/the_hunt.typ:279
+#, no-wrap
+msgid "Layout: height of the second table"
 msgstr ""
 
 #. type: text

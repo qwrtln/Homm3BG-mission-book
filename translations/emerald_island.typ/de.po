@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-07-16 18:04+0200\n"
 "Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -270,26 +270,61 @@ msgstr "Andere Helden angreifen."
 msgid "Capture a Mine or Settlement that is already Flagged."
 msgstr "Minen oder Siedlungen einnehmen, die bereits eingenommen wurden."
 
+#. In English: 18.49cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:79
+#, no-wrap
+msgid "Layout: y of the picture ammo_cart"
+msgstr "20.23cm"
+
+#. In English: 12.24cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:81
+#, no-wrap
+msgid "Layout: y of the picture emerald-1"
+msgstr "13.4cm"
+
 #. type: text
-#: coops/emerald_island.typ:84
+#: coops/emerald_island.typ:81
 #, no-wrap
 msgid "1-PLAYER SCENARIO"
 msgstr "1-SPIELER-SZENARIO"
 
+#. In English: 12.24cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:82
+#, no-wrap
+msgid "Layout: y of the picture emerald-2"
+msgstr "13.4cm"
+
 #. type: text
-#: coops/emerald_island.typ:85
+#: coops/emerald_island.typ:82
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr "2-SPIELER-SZENARIO"
 
+#. In English: 20.87cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:83
+#, no-wrap
+msgid "Layout: y of the picture emerald-3"
+msgstr "21.45cm"
+
 #. type: text
-#: coops/emerald_island.typ:86
+#: coops/emerald_island.typ:83
 #, no-wrap
 msgid "3-PLAYER SCENARIO"
 msgstr "3-SPIELER-SZENARIO"
 
+#. In English: 21.08cm - write = for the same value
+#. type: layout
+#: coops/emerald_island.typ:84
+#, no-wrap
+msgid "Layout: y of the picture emerald-4"
+msgstr "21.66cm"
+
 #. type: text
-#: coops/emerald_island.typ:87
+#: coops/emerald_island.typ:84
 #, no-wrap
 msgid "4-PLAYER SCENARIO"
 msgstr "4-SPIELER-SZENARIO"

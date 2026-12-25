@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 22:18+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,6 +26,13 @@ msgstr ""
 #: coops/the_ambushed_accord.typ:5
 #, no-wrap
 msgid "The Ambushed Accord"
+msgstr ""
+
+#. In English: 100% - write = for the same value
+#. type: layout
+#: coops/the_ambushed_accord.typ:9
+#, no-wrap
+msgid "Layout: text spacing"
 msgstr ""
 
 #. type: text
@@ -304,6 +311,13 @@ msgstr ""
 msgid "Difficulty Settings"
 msgstr ""
 
+#. In English: 11.21cm - write = for the same value
+#. type: layout
+#: coops/the_ambushed_accord.typ:100
+#, no-wrap
+msgid "Layout: height of the table"
+msgstr ""
+
 #. type: text
 #: coops/the_ambushed_accord.typ:103
 #, no-wrap
@@ -314,6 +328,13 @@ msgstr ""
 #: coops/the_ambushed_accord.typ:103
 #, no-wrap
 msgid "Changes to #box[Timed] Event Fights"
+msgstr ""
+
+#. In English: (1.6cm, 1.6cm, 2.2cm, 1.8cm) - write = for the same value
+#. type: layout
+#: coops/the_ambushed_accord.typ:105
+#, no-wrap
+msgid "Layout: row heights of the table"
 msgstr ""
 
 #. type: text
@@ -368,6 +389,13 @@ msgstr ""
 #: coops/the_ambushed_accord.typ:112
 #, no-wrap
 msgid "See Naval-Battles Mission Book for details."
+msgstr ""
+
+#. In English: 23.8cm - write = for the same value
+#. type: layout
+#: coops/the_ambushed_accord.typ:115
+#, no-wrap
+msgid "Layout: y of the picture the_ambushed_accord_px"
 msgstr ""
 
 #. type: text

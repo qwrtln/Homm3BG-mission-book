@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-06-22 00:57+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -336,6 +336,13 @@ msgstr ""
 #, no-wrap
 msgid "The Settlement on F3 does not have neutral enemies"
 msgstr ""
+
+#. In English: 21.59cm - write = for the same value
+#. type: layout
+#: campaigns/castle_greek_gift.typ:108
+#, no-wrap
+msgid "Layout: y of the picture castle_greek_gift"
+msgstr "21.03cm"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:115

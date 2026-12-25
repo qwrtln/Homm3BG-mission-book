@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-11-26 11:43+0000\n"
+"POT-Creation-Date: 2026-12-25 22:23+0000\n"
 "PO-Revision-Date: 2025-06-30 13:27+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -148,6 +148,13 @@ msgstr "4 × Tuiles Lointaines (II--III)"
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia Field"
 msgstr "1 × Tuile Centrale (VI--VII), avec une Case Terres Désolées"
+
+#. In English: next-column(spread: true) - write = for the same value
+#. type: layout
+#: clash/force_of_will.typ:48
+#, no-wrap
+msgid "Layout: break before 'For a 3-player Scenario:'"
+msgstr "none"
 
 #. type: text
 #: clash/force_of_will.typ:50
@@ -299,11 +306,25 @@ msgstr "Placez jusqu'à 4 de vos Unités librement sur la ligne centrale du Plat
 msgid "The enemy player controlling the Neutral Units places each Neutral Unit in each of the 4 corners of the Combat Board."
 msgstr "Le Joueur ennemi contrôlant les Unités Neutres place chaque Unité Neutre sur un des 4 coins du Plateau de Combat."
 
+#. In English: 9.71cm - write = for the same value
+#. type: layout
+#: clash/force_of_will.typ:89
+#, no-wrap
+msgid "Layout: y of the picture force-of-will-2p"
+msgstr "8.18cm"
+
 #. type: text
 #: clash/force_of_will.typ:90
 #, no-wrap
 msgid "2-PLAYER SCENARIO"
 msgstr "SCÉNARIO POUR 2 JOUEURS"
+
+#. In English: 20.71cm - write = for the same value
+#. type: layout
+#: clash/force_of_will.typ:93
+#, no-wrap
+msgid "Layout: y of the picture force-of-will-3p"
+msgstr "19.18cm"
 
 #. type: text
 #: clash/force_of_will.typ:94

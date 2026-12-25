@@ -4,10 +4,10 @@
   type: [Castle Campaign − The Queen's Gambit],
   title: [3\. Two Knights Defense],
   image: "images/heroes/catherine.png",
-  lines: per-language(1, pl: 2, fr: 2),
+  lines: per-language(1, "lines in the title"),
 ) <castle-two-knights-defense>
 
-#show: closer.with(pl: 95%, fr: 90%)
+#show: closer.with(per-language(100%, "text spacing"))
 
 #columns(2)[
   *Author:* Tyson Heckert
@@ -104,7 +104,7 @@
   - The enemy army follows the normal AI movement rules, stopping to capture Settlements and Mines, with its ultimate goal to reach the Dragon Utopia.
   - If the enemy army reaches the Dragon Utopia before you do, flip the "Pack" side of Dread Knights to "Few" and add a "Pack" of Ghost Dragons.
 
-  #map("castle_two_knights_defense.png", width: 14.7cm, at: (10cm, per-language(19.33cm, pl: 19.84cm, fr: 19.84cm, cs: 19.84cm)))
+  #map("castle_two_knights_defense.png", width: 14.7cm, at: (10cm, per-language(19.33cm, "y of the picture castle_two_knights_defense")))
 ]
 
 #pagebreak()
@@ -162,7 +162,7 @@
   - #text(dark-red)[If the enemy army reached the Dragon Utopia before being defeated, read "A Queen's Lament"]
   - #text(dark-red)[If you reached the Dragon Utopia and defeated the dragons within before defeating the enemy, read "A Queen's Fury"]
 
-  #per-language(none, pl: colbreak())
+  #per-language(none, "break before 'A Queen's Fury'")
 
   *A Queen's Fury*
 
@@ -201,7 +201,7 @@
   Catherine drew her sword and reared her own steed high, presenting herself before her remaining forces with the dragon silhouetted behind her.
   After a rousing speech that stirred the hearts of man and beast alike, she galloped to the rear lines to turn the formation toward home.
 
-  #per-language(none, cs: colbreak())
+  #per-language(none, "break before 'A Queen's Lament'")
 
   *A Queen's Lament*
 
