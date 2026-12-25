@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [The Battle for Treasure Island],
-  image: "images/berserk.png",
+  image: "images/azure_dragon.png",
   lines: 2,
 ) <treasure-island>
 
