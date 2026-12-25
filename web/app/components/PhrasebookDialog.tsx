@@ -1,11 +1,10 @@
-import glyphs from "virtual:glyphs";
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type Language, scenarioLanguage } from "../../shared/languages.ts";
 import { belongsUnder } from "../../shared/phrase-place.ts";
-import { type Phrase, phraseRuns, phraseSections, searchPhrases } from "../../shared/phrasebook.ts";
+import { type Phrase, phraseSections, searchPhrases } from "../../shared/phrasebook.ts";
+import { categoryOfPath } from "../../shared/scenario-name.ts";
 import { SCENARIO_TEXT } from "../../shared/scenario-text/index.ts";
 import { eventTarget, ruleTarget } from "../../shared/wizard-fields.ts";
-import { REPO } from "../modules/config.ts";
 import { cursorSection, insertPhrase, loadPhrases, placeOf } from "../modules/phrasebook.ts";
 import { insertWizardPhrase } from "../modules/wizard.ts";
 import { dialogClosed, type StoreState, useAppStore } from "../store.ts";
@@ -13,48 +12,13 @@ import { Button } from "./ui/Button.tsx";
 import { Dialog, DialogActions, DialogTitle } from "./ui/Dialog.tsx";
 import { ListSelect } from "./ui/ListSelect.tsx";
 import { TextInput } from "./ui/TextInput.tsx";
+import { Wording } from "./Wording.tsx";
 
 /** The most results drawn at once. */
 const MAX_ROWS = 30;
 
 const HINT = 'Type a word or two, such as "obelisk" or "treasure die". Or choose a section.';
 const HINT_TRANSLATED = "Type a word or two in the scenario's language. Or choose a section.";
-
-/** The two glyphs lib/book.typ draws from pictures outside assets/glyphs/. */
-const PICTURE_GLYPHS = new Set(["hp", "population_token"]);
-
-const glyphUrl = (name: string): string =>
-  PICTURE_GLYPHS.has(name)
-    ? `${REPO}/assets/images/${name}.png`
-    : `${REPO}/assets/glyphs/${encodeURIComponent(name)}.svg`;
-
-/** A glyph in running text. The dark theme draws its yellow variant, where it has one. */
-function InlineGlyph({ name }: { name: string }) {
-  const dark = glyphs.names.includes(`${name}-yellow`) ? `${name}-yellow` : null;
-  const size = "h-[1.1em] w-[1.1em] object-contain align-text-bottom";
-  return (
-    <>
-      <img className={`${size} inline${dark ? " dark:hidden" : ""}`} src={glyphUrl(name)} alt={`:${name}:`} />
-      {dark && <img className={`${size} hidden dark:inline`} src={glyphUrl(dark)} alt={`:${name}:`} />}
-    </>
-  );
-}
-
-/** A phrase as the book prints it, near enough to choose by. */
-function Wording({ text }: { text: string }) {
-  return (
-    <span className="block whitespace-pre-line">
-      {phraseRuns(text).map((run, index) => {
-        // The runs of one text never move, so their place is their identity.
-        const key = index;
-        if ("glyph" in run) return <InlineGlyph key={key} name={run.glyph} />;
-        if ("break" in run) return <br key={key} />;
-        if (run.bold) return <strong key={key}>{run.italic ? <em>{run.text}</em> : run.text}</strong>;
-        return run.italic ? <em key={key}>{run.text}</em> : <span key={key}>{run.text}</span>;
-      })}
-    </span>
-  );
-}
 
 /** Where a phrase comes from: its first two scenarios, and how many more. */
 function sourceLine({ section, scenarios }: Phrase): string {
@@ -67,6 +31,8 @@ function sourceLine({ section, scenarios }: Phrase): string {
 function wizardField({ phrasebookTarget, wizard }: StoreState): string {
   if (phrasebookTarget === "events") return `Round ${eventTarget(wizard.fields)}`;
   if (phrasebookTarget === "rules") return `Rule ${(ruleTarget(wizard.fields.rules) ?? 0) + 1}`;
+  if (phrasebookTarget === "victory") return "Victory conditions";
+  if (phrasebookTarget === "defeat") return "Defeat conditions";
   return "";
 }
 
@@ -95,6 +61,10 @@ export function PhrasebookDialog() {
   });
   const target = useAppStore((s) => s.phrasebookTarget);
   const field = useAppStore(wizardField);
+  // The wording of the scenario's own game mode comes first in the results.
+  const category = useAppStore((s) =>
+    s.phrasebookTarget === "editor" ? categoryOfPath(s.chosenPath ?? "") : s.wizard.fields.category,
+  );
   const [loaded, setLoaded] = useState<{ language: Language; phrases: Phrase[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
@@ -144,8 +114,8 @@ export function PhrasebookDialog() {
   const phrases = loaded !== null && loaded.language === language ? loaded.phrases : null;
   const sections = useMemo(() => phraseSections(phrases ?? []), [phrases]);
   const results = useMemo(
-    () => (query.trim() || section ? searchPhrases(phrases ?? [], query, section) : []),
-    [phrases, query, section],
+    () => (query.trim() || section ? searchPhrases(phrases ?? [], query, section, category) : []),
+    [phrases, query, section, category],
   );
   const shown = results.slice(0, MAX_ROWS);
   const hidden = results.length - shown.length;

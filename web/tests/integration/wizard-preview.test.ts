@@ -6,10 +6,17 @@
 import type { Page } from "@playwright/test";
 
 import { withScenarioLanguage } from "../../shared/languages.ts";
+import { phraseRuns } from "../../shared/phrasebook.ts";
 import { SCENARIO_TEXT, templatePath } from "../../shared/scenario-text/index.ts";
 import { editorText, setEditorText } from "../helpers/editor.ts";
 import { BUILT_STATUS, expect, OPEN_ROW, openCreate, test } from "./fixtures.ts";
 import { enterWorkspace, failCompiles, forgetEngineCalls, holdCompiles, SCENARIO_NAME } from "./workspace.ts";
+
+/** A chip's text on screen, where a glyph is a picture. */
+const drawn = (chip: string): string =>
+  phraseRuns(chip)
+    .map((run) => ("text" in run ? run.text : ""))
+    .join("");
 
 const PREVIEW = "draft-scenarios/clash/wizard_preview";
 const UP_TO_DATE = "Preview up to date.";
@@ -435,8 +442,8 @@ test("the wizard writes in the scenario language, and follows a change of it", a
     expect((await lastLanguageCompile(page))?.text).toContain(polish.untitled);
     await previewBuilt(page);
     await expect(units).toHaveValue(polish.defaultUnits);
-    await expect(page.locator("#wizard-chips .wizard-chip")).toHaveText([...polish.eventChips]);
-    await expect(page.locator("#wizard-rule-chips .wizard-chip")).toHaveText([...polish.ruleChips]);
+    await expect(page.locator("#wizard-chips .wizard-chip")).toHaveText(polish.eventChips.map(drawn));
+    await expect(page.locator("#wizard-rule-chips .wizard-chip")).toHaveText(polish.ruleChips.map(drawn));
   });
 
   await test.step("typed units survive a change of language", async () => {

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import test from "node:test";
 
 import { phrasebook } from "../../phrasebook-index.ts";
@@ -75,10 +77,15 @@ test("an identical wording is one phrase with every scenario that uses it", () =
   ]);
 });
 
-test("a campaign's Timed Events are left out, its other sections stay", () => {
+test("the Timed Events of a campaign or a mechanic of its own are left out, the other sections stay", () => {
   const source = "#scenario(title: [A])\n== Timed Events\n- Event.\n== Additional Rules\n- Rule.\n";
   const found = (path: string) => mergePhrases([{ path, source }]).map((phrase) => phrase.text);
   assert.deepEqual(found("campaigns/a.typ"), ["- Rule."]);
+  for (const name of ["close_to_enemies", "sentinels", "the_ambushed_accord"]) {
+    assert.deepEqual(found(`coops/${name}.typ`), ["- Rule."]);
+    // A renamed scenario would bring its events back.
+    assert.ok(existsSync(join(repoRoot, `coops/${name}.typ`)), name);
+  }
   assert.deepEqual(found("clash/a.typ"), ["- Event.", "- Rule."]);
 });
 
@@ -120,6 +127,32 @@ test("search: every word starts a word, better matches first, a section narrows"
   assert.deepEqual(texts("obelisk dragon"), []);
   assert.deepEqual(texts("", "Timed Events"), ["- Gain 1~:building_materials:."]);
   assert.deepEqual(phraseSections(phrases), ["Additional Rules", "Timed Events"]);
+});
+
+test("search: the scenario's own category comes first, campaign wording last, typed or not", () => {
+  const phrase = (text: string, ...paths: string[]) => ({
+    text,
+    item: true,
+    section: "Additional Rules",
+    scenarios: paths.map((path) => ({ title: path, path })),
+  });
+  const phrases = [
+    phrase("- Flag the Obelisk.", "clash/a.typ"),
+    phrase("- Flag one Obelisk.", "campaigns/b.typ"),
+    phrase("- Once, the Obelisk was a flag.", "coops/c.typ"),
+    phrase("- Flag every Obelisk.", "clash/a.typ", "coops/c.typ"),
+  ];
+  const order = (query: string, category: string | null) =>
+    searchPhrases(phrases, query, "", category).map((found) => phrases.indexOf(found));
+  assert.deepEqual(order("", "coops"), [2, 3, 0, 1]);
+  assert.deepEqual(order("", "clash"), [0, 3, 2, 1]);
+  assert.deepEqual(order("", "campaigns"), [1, 0, 2, 3]);
+  // The book has no Alliance scenarios.
+  assert.deepEqual(order("", "alliances"), [0, 2, 3, 1]);
+  assert.deepEqual(order("", null), [0, 2, 3, 1]);
+  assert.equal(order("flag obelisk", "clash").at(-1), 1);
+  // Among a category's own, the better match still wins.
+  assert.deepEqual(order("flag obelisk", "coops").slice(0, 2), [3, 2]);
 });
 
 test("markup draws as bold, italic, glyphs and nested lines", () => {

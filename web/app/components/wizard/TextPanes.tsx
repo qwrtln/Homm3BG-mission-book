@@ -1,5 +1,6 @@
-import { updateFields } from "../../modules/wizard.ts";
+import { openWizardPhrasebook, updateFields } from "../../modules/wizard.ts";
 import { useAppStore } from "../../store.ts";
+import { Button } from "../ui/Button.tsx";
 import { Glyph } from "./Glyph.tsx";
 import { Pane, type PaneProps } from "./Pane.tsx";
 
@@ -59,7 +60,10 @@ export function ConditionsPane({ hidden }: PaneProps) {
   return (
     <Pane id="conditions" hidden={hidden}>
       <h3>Victory and defeat</h3>
-      <p className="hint">How the Scenario is won, and how it is lost. A blank line starts a new paragraph.</p>
+      <p className="hint">
+        How the Scenario is won, and how it is lost. A blank line starts a new paragraph. Glyphs such as{" "}
+        <code>{":gold:"}</code> are kept as typed.
+      </p>
       <div className="wizard-field">
         <label htmlFor="wizard-victory">Victory conditions</label>
         <textarea
@@ -69,6 +73,9 @@ export function ConditionsPane({ hidden }: PaneProps) {
           value={victory}
           onChange={(event) => updateFields({ victory: event.target.value })}
         />
+        <Button id="wizard-victory-phrasebook" variant="link" onClick={() => openWizardPhrasebook("victory")}>
+          Choose from the phrasebook…
+        </Button>
       </div>
       <div className="wizard-field">
         <label htmlFor="wizard-defeat">Defeat conditions</label>
@@ -79,6 +86,9 @@ export function ConditionsPane({ hidden }: PaneProps) {
           value={defeat}
           onChange={(event) => updateFields({ defeat: event.target.value })}
         />
+        <Button id="wizard-defeat-phrasebook" variant="link" onClick={() => openWizardPhrasebook("defeat")}>
+          Choose from the phrasebook…
+        </Button>
       </div>
     </Pane>
   );

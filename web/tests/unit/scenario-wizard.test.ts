@@ -453,3 +453,14 @@ test("a suggestion goes to the focused or first picked Round, and the first empt
   assert.equal(ruleTarget(["a", "b", "c"]), 3);
   assert.equal(ruleTarget(Array<string>(8).fill("a")), undefined);
 });
+
+test("victory and defeat keep the book's markup and glyphs", () => {
+  const text = fillScenarioTemplate(template, {
+    name: "A",
+    category: "clash",
+    victory: "Gain 10~:gold:. _That player wins._",
+    defeat: "*4--6 players:* All lose. #panic()",
+  });
+  assert.ok(text.includes("== Victory Conditions\n\n  Gain 10~:gold:. _That player wins._\n"));
+  assert.ok(text.includes("== Defeat Conditions\n\n  *4--6 players:* All lose. \\#panic()\n"));
+});

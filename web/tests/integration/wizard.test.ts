@@ -874,6 +874,11 @@ test("inspiration chips land in Timed Events by click or drag, once a Round is p
       page.locator("#wizard-event-rounds").getByRole("button", { name: `Round ${n}`, exact: true });
 
     await expect(page.locator("#wizard-chips .wizard-chip")).toHaveCount(3);
+    // The chips draw their glyphs; the fields get the names.
+    const glyph = page.locator("#wizard-chips .wizard-chip").nth(2).getByAltText(":artifact:").first();
+    await expect(glyph).toBeVisible();
+    expect(await glyph.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator("#wizard-chips")).not.toContainText(":");
     await chip.click();
     await expect(hint).toHaveText("Pick a Round first.");
 
@@ -1329,6 +1334,66 @@ test("the map editor link opens in a new tab from the wizard's hint and the popo
   await expect(popoverLink).toHaveCSS("color", accent);
 
   expect(errors, "the page reported errors checking the map editor link").toEqual([]);
+});
+
+test("the phrasebook lists the chosen game mode's own wording first", async ({ app }) => {
+  const { page, errors } = app;
+  await reachSetup(page);
+  const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+  const first = dialog.getByRole("listbox", { name: "Results" }).getByRole("option").first();
+  await moveTo(page, "conditions");
+  const wording: string[] = [];
+  for (const [mode, category] of [
+    ["Clash", "clash"],
+    ["Coop", "coops"],
+  ]) {
+    while (!(await page.locator("#wizard-category").isVisible())) await page.locator("#wizard-back").click();
+    await page.locator("#wizard-category").getByLabel(mode).check();
+    await moveTo(page, "conditions");
+    expect(await page.evaluate(() => window.__state?.wizard.fields.category)).toBe(category);
+    await page.locator("#wizard-victory-phrasebook").click();
+    await expect(first).toBeVisible();
+    wording.push((await first.textContent()) ?? "");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  }
+  expect(wording[0]).toContain("Arcane Artillery");
+  expect(wording[1]).toContain("Close to Enemies");
+  expect(errors, "the page reported errors listing by game mode").toEqual([]);
+});
+
+test("the phrasebook writes victory and defeat conditions as paragraphs, with their glyphs and markup", async ({
+  app,
+}) => {
+  const { page, errors } = app;
+  await reachSetup(page);
+  const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+  const results = dialog.getByRole("listbox", { name: "Results" }).getByRole("option");
+  await runSetup(page, {
+    conditions: async () => {
+      const victory = page.locator("#wizard-victory");
+      await victory.fill("My own condition.");
+      await page.locator("#wizard-victory-phrasebook").click();
+      await expect(dialog.locator("#phrasebook-section")).toHaveText("Victory Conditions");
+      await expect(results.first()).toContainText("Add to Victory conditions");
+      await dialog.locator("#phrasebook-search").fill("flagged all 6 obelisks");
+      await results.first().click();
+      await expect(victory).toHaveValue(/^My own condition\.\n\nOne player has flagged all 6 Obelisks\. _That .*_$/);
+      await expect(victory).toBeFocused();
+
+      await page.locator("#wizard-defeat-phrasebook").click();
+      await expect(dialog.locator("#phrasebook-section")).toHaveText("Defeat Conditions");
+      await dialog.locator("#phrasebook-search").fill("surrendering costs");
+      await expect(results.first()).toContainText("Add to Defeat conditions");
+      await results.first().click();
+      await expect(page.locator("#wizard-defeat")).toHaveValue(/^You lose .*10~:gold:/);
+      await expect(page.locator("#wizard-defeat")).toBeFocused();
+    },
+  });
+  const text = await editorText(page);
+  expect(text).toMatch(/== Victory Conditions\n\n {2}My own condition\.\n\n {2}One player .* _That .*_\n/);
+  expect(text).toMatch(/== Defeat Conditions\n\n {2}You lose .*10~:gold:/);
+  expect(errors, "the page reported errors picking conditions").toEqual([]);
 });
 
 test("the phrasebook button writes into the pane's fields, on the pane's section", async ({ app }) => {

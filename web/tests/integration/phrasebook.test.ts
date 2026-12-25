@@ -6,8 +6,8 @@ import type { Page } from "@playwright/test";
 import { editorBox, editorCursor, editorText, flashedLines, setEditorText } from "../helpers/editor.ts";
 import { BUILT_STATUS, chooseFromMenu, expect, test } from "./fixtures.ts";
 
-async function openWorkspace(page: Page): Promise<void> {
-  await page.locator("#scratch-clash").click();
+async function openWorkspace(page: Page, category = "clash"): Promise<void> {
+  await page.locator(`#scratch-${category}`).click();
   await page.locator("#scenario-name").fill("phrasebook probe");
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
@@ -164,6 +164,26 @@ test("a Polish scenario gets Polish wording only, and an English one English aga
   await expect(results.filter({ hasText: "Polska zasada." })).toHaveCount(0);
 });
 
+for (const { mode, first, last } of [
+  { mode: "clash", first: "Arcane Artillery", last: "Steadwick" },
+  { mode: "coop", first: "Close to Enemies", last: "Steadwick" },
+  { mode: "campaign", first: "Greek Gift", last: "Wandering Dragons" },
+]) {
+  test(`in the editor, a ${mode} scenario gets its own game mode's wording first`, async ({ app }) => {
+    const { page, errors } = app;
+    await openWorkspace(page, mode);
+    await setEditorText(page, "== Victory Conditions\n\n...\n");
+    await cursorTo(page, 2);
+    await chooseFromMenu(page, "phrasebook-open");
+    const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+    const results = dialog.getByRole("listbox", { name: "Results" }).getByRole("option");
+    await expect(dialog.locator("#phrasebook-section")).toHaveText("Victory Conditions");
+    await expect(results.first()).toContainText(first);
+    await expect(results.last()).toContainText(last);
+    expect(errors, "the page reported errors").toEqual([]);
+  });
+}
+
 test("a .tex draft offers no phrasebook", async ({ app }) => {
   const { page } = app;
   await page.evaluate(() => {
@@ -203,7 +223,9 @@ test("a Polish wizard opens the Polish section, and leaves a parked scenario alo
   await page.locator("#wizard-rule-chips-phrasebook").click();
   const dialog = page.getByRole("dialog", { name: "Phrasebook" });
   await expect(dialog.locator("#phrasebook-section")).toHaveText("Dodatkowe Zasady");
-  await dialog.getByRole("listbox", { name: "Results" }).getByRole("option").first().click();
+  // Only the list items carry the stub's Polish.
+  const results = dialog.getByRole("listbox", { name: "Results" }).getByRole("option");
+  await results.filter({ hasText: "Polska zasada." }).first().click();
   await expect(page.getByLabel("Rule 1", { exact: true })).toHaveValue(/Polska zasada\./);
   expect(await editorText(page)).toBe(parked);
   expect(errors, "the page reported errors").toEqual([]);

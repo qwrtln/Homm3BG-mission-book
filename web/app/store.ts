@@ -53,8 +53,11 @@ export interface SaveState {
 /** The dialogs the header opens. */
 export type DialogName = "about" | "help" | "feedback" | "upload" | "signin" | "token" | "phrasebook";
 
-/** What the phrasebook writes into: the open editor, or a field of one of the start wizard's panes. */
-export type PhrasebookTarget = "editor" | "events" | "rules";
+/** The start wizard's fields that take a phrase, named as the headings of shared/scenario-text/ are. */
+export type WizardPhraseField = "victory" | "defeat" | "events" | "rules";
+
+/** What the phrasebook writes into: the open editor, or a field of the start wizard. */
+export type PhrasebookTarget = "editor" | WizardPhraseField;
 
 /** What a confirmation asks, as confirmAction() takes it. */
 export interface ConfirmOptions {
