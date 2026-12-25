@@ -37,8 +37,16 @@ export function setEditorText(page: Page, text: string): Promise<void> {
   return page.evaluate((text) => window.__editor?.setText(text), text);
 }
 
+/**
+ * Focuses the editor, and waits until the browser has reported its selection.
+ * Right after setEditorText(), that late report puts the cursor back at the
+ * start, over whatever a test selects in the meantime.
+ */
 export function focusEditor(page: Page): Promise<void> {
-  return page.evaluate(() => window.__editor?.focus());
+  return page.evaluate(async () => {
+    window.__editor?.focus();
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
 }
 
 export function editorHasFocus(page: Page): Promise<boolean> {
