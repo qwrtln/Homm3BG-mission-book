@@ -129,20 +129,20 @@ msgstr "*Scénář pro 2 hráče:*"
 #. type: text
 #: clash/force_of_will.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Startovní (I) Dílek Mapy"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Startovní (I) Dílky Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:44
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
-msgstr "2 × Blízký (IV--V) Dílek Mapy"
+msgid "2 × Near (IV--V) Map Tiles"
+msgstr "2 × Blízké (IV--V) Dílky Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile"
-msgstr "4 × Vzdálený (II--III) Dílek Mapy"
+msgid "4 × Far (II--III) Map Tiles"
+msgstr "4 × Vzdálené (II--III) Dílky Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:46 clash/force_of_will.typ:54
@@ -159,20 +159,20 @@ msgstr "*Scénář pro 3 hráče:*"
 #. type: text
 #: clash/force_of_will.typ:51
 #, no-wrap
-msgid "3 × Starting (I) Map Tile"
-msgstr "3 × Startovní (I) Dílek Mapy"
+msgid "3 × Starting (I) Map Tiles"
+msgstr "3 × Startovní (I) Dílky Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:52
 #, no-wrap
-msgid "3 × Near (IV--V) Map Tile"
-msgstr "3 × Blízký (IV--V) Dílek Mapy"
+msgid "3 × Near (IV--V) Map Tiles"
+msgstr "3 × Blízké (IV--V) Dílky Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:53
 #, no-wrap
-msgid "6 × Far (II--III) Map Tile"
-msgstr "6 × Vzdálený (II--III) Dílek Mapy"
+msgid "6 × Far (II--III) Map Tiles"
+msgstr "6 × Vzdálených (II--III) Dílků Mapy"
 
 #. type: text
 #: clash/force_of_will.typ:56

@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -175,7 +175,7 @@ msgstr ""
 #. type: text
 #: campaigns/castle_greek_gift.typ:56
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
+msgid "*3 × Far (II--III) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -187,7 +187,7 @@ msgstr ""
 #. type: text
 #: campaigns/castle_greek_gift.typ:59
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
+msgid "*2 × Near (IV--V) Map Tiles*"
 msgstr ""
 
 #. type: text

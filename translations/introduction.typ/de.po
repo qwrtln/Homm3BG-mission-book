@@ -41,7 +41,7 @@ msgstr "Spieldauer"
 #: sections/introduction.typ:13
 #, no-wrap
 msgid "You can estimate your *minimal* play time using the following formula:"
-msgstr "Ihr könnt eure#strong[minimale] Spielzeit mit der folgenden Formel abschätzen:"
+msgstr "Ihr könnt eure *minimale* Spielzeit mit der folgenden Formel abschätzen:"
 
 #. type: text
 #: sections/introduction.typ:15

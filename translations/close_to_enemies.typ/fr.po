@@ -122,13 +122,13 @@ msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: coops/close_to_enemies.typ:39
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
 #: coops/close_to_enemies.typ:40
 #, no-wrap
-msgid "4P × Far (II--III) Map Tile of the same terrain as player's Town, one of which must contain a Settlement"
+msgid "4P × Far (II--III) Map Tiles of the same terrain as player's Town, one of which must contain a Settlement"
 msgstr "4J × Tuiles Lointaines (II--III) du même terrain que la Ville des Joueurs, une doit avoir une Enclave"
 
 #. type: text

@@ -46,10 +46,10 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - P × Starting (I) Map Tile
-  - 2P × Far (II--III) Map Tile
-  - 2P × Near (IV--V) Map Tile
-  - (P + 1) × Center (VI--VII) Map Tile
+  - P × Starting (I) Map Tiles
+  - 2P × Far (II--III) Map Tiles
+  - 2P × Near (IV--V) Map Tiles
+  - (P + 1) × Center (VI--VII) Map Tiles
 
   *NOTE:* If you don’t have enough VI--VII Tiles, you can
   use another Tile near I Tiles. The center of this
@@ -70,7 +70,7 @@
   == Timed Events
 
   *4th, 8th and 12th Rounds:*
-  - Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map.
+  - Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map.
 
   #next-column()
 

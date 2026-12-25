@@ -296,7 +296,7 @@ msgstr "Prenez les Tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:78
 #, no-wrap
-msgid "*2 × Starting (I) Map Tile*"
+msgid "*2 × Starting (I) Map Tiles*"
 msgstr "*2 × Tuiles de Départ (I):*"
 
 #. type: text
@@ -314,7 +314,7 @@ msgstr "1 × Château (S3)"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:82
 #, no-wrap
-msgid "*6 × Far (II--III) Map Tile*"
+msgid "*6 × Far (II--III) Map Tiles*"
 msgstr "*6 × Tuiles Lointaines (II--III)*"
 
 #. type: text
@@ -356,7 +356,7 @@ msgstr "1 × Nécropole (parmi: F4, \\#F6, F7)"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:90
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
+msgid "*4 × Near (IV--V) Map Tiles*"
 msgstr "*4 × Tuiles Proches (IV--V)*"
 
 #. type: text

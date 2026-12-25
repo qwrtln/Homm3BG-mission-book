@@ -104,7 +104,7 @@ msgstr "1 × Tuile de Départ (I)"
 #. type: text
 #: sections/random_scenario.typ:38 sections/random_scenario.typ:42 sections/random_scenario.typ:47
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
+msgid "2 × Far (II--III) Map Tiles"
 msgstr "2 × Tuiles Lointaines (II--III)"
 
 #. type: text
@@ -128,7 +128,7 @@ msgstr "*Grand Plateau (XL):* 16 Manches et donnez à chaque Joueur:"
 #. type: text
 #: sections/random_scenario.typ:48
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
+msgid "2 × Near (IV--V) Map Tiles"
 msgstr "2 × Tuiles Proches (IV--V)"
 
 #. type: text
@@ -351,13 +351,13 @@ msgstr "Les Héros gagnent +1~:movement:."
 #: sections/random_scenario.typ:134
 #, no-wrap
 msgid "*6th and 9th Rounds:*"
-msgstr "*Manches 6 et 9:*"
+msgstr "*Manches 6 et 9 :*"
 
 #. type: text
 #: sections/random_scenario.typ:135
 #, no-wrap
 msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
-msgstr "Retirez les Cubes Noirs de chaque Moulin à Eau et Moulin à Vent sur le Plateau."
+msgstr "Retirez tous les Cubes Noirs des Moulins à Eau et Moulins à Vent sur le plateau."
 
 #. type: text
 #: sections/random_scenario.typ:137

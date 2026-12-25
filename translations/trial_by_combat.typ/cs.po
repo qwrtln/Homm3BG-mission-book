@@ -124,7 +124,7 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #: clash/trial_by_combat.typ:35
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr "H × Startovní (I) Dílek Mapy"
 
 #. type: text
@@ -151,14 +151,14 @@ msgstr "1 × Středový (VI--VII) Dílek Mapy, který musí obsahovat Pole Drač
 #. type: text
 #: clash/trial_by_combat.typ:39
 #, no-wrap
-msgid "1 × Center Map Tile. The center Field is \"The Hill\""
+msgid "1 × Center (VI--VII) Map Tile. The center Field is \"The Hill\""
 msgstr ""
 
 #. type: text
 #: clash/trial_by_combat.typ:41
 #, no-wrap
-msgid "Victory Condition"
-msgstr ""
+msgid "Victory Conditions"
+msgstr "Podmínky Vítězství"
 
 #. type: text
 #: clash/trial_by_combat.typ:43
@@ -212,7 +212,7 @@ msgstr "*8. Kolo:*"
 #: clash/trial_by_combat.typ:54
 #, fuzzy, no-wrap
 #| msgid "Repeat the event of Round 4."
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, Camp Fire and Pandora's Box."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, Mystical Garden, Camp Fire, and Pandora's Box on the map."
 msgstr "Zopakujte Událost 4. Kola."
 
 #. type: text

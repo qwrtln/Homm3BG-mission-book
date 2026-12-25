@@ -55,12 +55,12 @@
 
   Take the following Map Tiles and set them up as shown in the Scenario map layout:
 
-  *3 × Starting (I) Map Tile*
+  *3 × Starting (I) Map Tiles*
   - 1 × Inferno (S6)
   - 1 × Castle (S3)
   - 1 × Rampart (S4)
 
-  *7 × Far (II--III) Map Tile*
+  *7 × Far (II--III) Map Tiles*
   - 3 × Inferno (F16, F17, F18)
   - 3 × Castle (F3, \#F4, F6)
   - 1 × Rampart (F12)

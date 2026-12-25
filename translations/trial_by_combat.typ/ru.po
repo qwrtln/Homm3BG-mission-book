@@ -120,7 +120,7 @@ msgstr ""
 #. type: text
 #: clash/trial_by_combat.typ:35
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -144,14 +144,14 @@ msgstr ""
 #. type: text
 #: clash/trial_by_combat.typ:39
 #, no-wrap
-msgid "1 × Center Map Tile. The center Field is \"The Hill\""
+msgid "1 × Center (VI--VII) Map Tile. The center Field is \"The Hill\""
 msgstr ""
 
 #. type: text
 #: clash/trial_by_combat.typ:41
 #, no-wrap
-msgid "Victory Condition"
-msgstr ""
+msgid "Victory Conditions"
+msgstr "Условия победы"
 
 #. type: text
 #: clash/trial_by_combat.typ:43
@@ -198,7 +198,7 @@ msgstr ""
 #. type: text
 #: clash/trial_by_combat.typ:54
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, Camp Fire and Pandora's Box."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, Mystical Garden, Camp Fire, and Pandora's Box on the map."
 msgstr ""
 
 #. type: text

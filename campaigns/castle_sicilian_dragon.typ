@@ -57,10 +57,10 @@
   *1 × Starting (I) Map Tile*
   - 1 × Necropolis (S1)
 
-  *3 × Far (II--III) Map Tile*
+  *3 × Far (II--III) Map Tiles*
   - 3 × random Tiles from Necropolis or Dungeon (F1, F2, F4, F5, F7, F8)
 
-  *4 × Near (IV--V) Map Tile*
+  *4 × Near (IV--V) Map Tiles*
   - 2 × Necropolis (N1, N4)
   - 2 × Dungeon (N2, N5)
 

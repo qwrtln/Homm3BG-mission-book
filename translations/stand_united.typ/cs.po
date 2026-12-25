@@ -123,20 +123,20 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: coops/stand_united.typ:37
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "H × Startovní (I) Dílek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "H × Startovních (I) Dílků Mapy"
 
 #. type: text
 #: coops/stand_united.typ:38
 #, no-wrap
-msgid "P × Far (II--III) Map Tile"
-msgstr "H × Vzdálený (II--III) Dílek Mapy"
+msgid "P × Far (II--III) Map Tiles"
+msgstr "H × Vzdálených (II--III) Dílků Mapy"
 
 #. type: text
 #: coops/stand_united.typ:39
 #, no-wrap
-msgid "P × Near (IV--V) Map Tile, all of which must contain an Obelisk"
-msgstr "H × Blízký (IV--V) Dílek Mapy, všechny musí obsahovat pole Obelisk"
+msgid "P × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
+msgstr "H × Blízkých (IV--V) Dílků Mapy, všechny musí obsahovat pole Obelisk"
 
 #. type: text
 #: coops/stand_united.typ:40

@@ -38,10 +38,10 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - _P_ × Starting (I) Map Tile
-  - _P_ × Far (II--III) Map Tile, each containing settlements
-  - (_P_ + 1) × Near (IV--V) Map Tile: N1 and _P_ containing an Obelisk
-  - 2 × Center (VI--VII) Map Tile (C2 and \#C1#footnote[If you do not have the Tower expansion, you may use C1 instead of \#C1, with two changes: the _Dragon Utopia_ is treated as a Settlement, and the _Warrior's Tomb_ is protected by Neutral Units instead of the Shrine. All special rules related to \#C1 should then be applied to C1.])
+  - P × Starting (I) Map Tiles
+  - P × Far (II--III) Map Tiles, each containing settlements
+  - (P + 1) × Near (IV--V) Map Tiles: N1 and _P_ containing an Obelisk
+  - 2 × Center (VI--VII) Map Tiles (C2 and \#C1#footnote[If you do not have the Tower expansion, you may use C1 instead of \#C1, with two changes: the _Dragon Utopia_ is treated as a Settlement, and the _Warrior's Tomb_ is protected by Neutral Units instead of the Shrine. All special rules related to \#C1 should then be applied to C1.])
 
   == Additional Rules
 

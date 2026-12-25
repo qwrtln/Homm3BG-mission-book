@@ -158,8 +158,8 @@ msgstr "Prenez les Tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:56
 #, no-wrap
-msgid "*3 × Starting (I) Map Tile*"
-msgstr "*3 × Tuile de Départ (I)*"
+msgid "*3 × Starting (I) Map Tiles*"
+msgstr "*3 × Tuiles de Départ (I)*"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:57
@@ -182,7 +182,7 @@ msgstr "1 × Rempart (S4)"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:61
 #, no-wrap
-msgid "*7 × Far (II--III) Map Tile*"
+msgid "*7 × Far (II--III) Map Tiles*"
 msgstr "*7 × Tuiles Lointaines (II--III)*"
 
 #. type: text

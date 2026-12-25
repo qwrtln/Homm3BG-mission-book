@@ -115,32 +115,32 @@ msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: clash/astral_run.typ:35
 #, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
-msgstr "_J_ × tuiles de Départ (I)"
+msgid "P × Starting (I) Map Tiles"
+msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
 #: clash/astral_run.typ:36
 #, no-wrap
-msgid "2#emph[P] × Far (II--III) Map Tiles"
-msgstr "2#emph[J] × tuiles Lointaines (II--III)"
+msgid "2P × Far (II--III) Map Tiles"
+msgstr "2J × Tuiles Lointaines (II--III)"
 
 #. type: text
 #: clash/astral_run.typ:37
 #, no-wrap
-msgid "_P_ × Near (IV--V) Map Tiles"
-msgstr "_J_ × tuiles Proches (IV--V)"
+msgid "P × Near (IV--V) Map Tiles"
+msgstr "J × Tuiles Proches (IV--V)"
 
 #. type: text
 #: clash/astral_run.typ:38
 #, no-wrap
 msgid "6 × Near (IV--V) Map Tiles with an Obelisk"
-msgstr "6 × tuiles Proches (IV--V) avec un Obélisque"
+msgstr "6 × Tuiles Proches (IV--V) avec un Obélisque"
 
 #. type: text
 #: clash/astral_run.typ:39
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile"
-msgstr "1 × tuile Centrale (VI--VII)"
+msgstr "1 × Tuile Centrale (VI--VII)"
 
 #. type: text
 #: clash/astral_run.typ:41
@@ -217,8 +217,8 @@ msgstr "*Manche 4 :*"
 #. type: text
 #: clash/astral_run.typ:58
 #, no-wrap
-msgid "Remove all Black Cubes from the Map, except those on Learning Stones."
-msgstr "Retirez tous les cubes noirs du plateau, sauf ceux sur les Pierres d'Apprentissage."
+msgid "Remove all Black Cubes from the map except those on Learning Stones."
+msgstr "Retirez tous les Cubes Noirs du plateau, sauf ceux sur les Pierres de Savoir."
 
 #. type: text
 #: clash/astral_run.typ:60

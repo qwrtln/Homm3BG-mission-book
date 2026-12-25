@@ -177,8 +177,8 @@ msgstr "1 × Zamek (S3)"
 #. type: text
 #: campaigns/castle_greek_gift.typ:56
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
-msgstr "*3 × Daleki (II--III) Kafelek Mapy*"
+msgid "*3 × Far (II--III) Map Tiles*"
+msgstr "*3 × Dalekie (II--III) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:57
@@ -189,8 +189,8 @@ msgstr "3 × Zamek (F3, F6, F9)"
 #. type: text
 #: campaigns/castle_greek_gift.typ:59
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
-msgstr "*2 × Bliski (IV--V) Kafelek Mapy*"
+msgid "*2 × Near (IV--V) Map Tiles*"
+msgstr "*2 × Bliskie (IV--V) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/castle_greek_gift.typ:60

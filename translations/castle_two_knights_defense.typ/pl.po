@@ -171,8 +171,8 @@ msgstr "1 × Nekropolia (S1)"
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:55
 #, no-wrap
-msgid "*2 × Far (II--III) Map Tile*"
-msgstr "*2 × Daleki (II--III) Kafelek Mapy*"
+msgid "*2 × Far (II--III) Map Tiles*"
+msgstr "*2 × Dalekie (II--III) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:56
@@ -183,8 +183,8 @@ msgstr "2 × losowe Kafelki Nekropolii lub Lochu (F1, F2, F4, F5, F7, F8)"
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:58
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
-msgstr "*4 × Bliski (IV--V) Kafelek Mapy*"
+msgid "*4 × Near (IV--V) Map Tiles*"
+msgstr "*4 × Bliskie (IV--V) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/castle_two_knights_defense.typ:59

@@ -116,32 +116,32 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: coops/wandering_dragons.typ:40
 #, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
-msgstr "_G_ × Początkowy (I) Kafelek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
 #: coops/wandering_dragons.typ:41
 #, no-wrap
-msgid "_P_ × Far (II–III) Map Tiles"
-msgstr "_G_ × Daleki (II--III) Kafelek Mapy"
+msgid "P × Far (II--III) Map Tiles"
+msgstr "G × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
 #: coops/wandering_dragons.typ:42
 #, no-wrap
-msgid "2#emph[P] × Near (IV–V) Map Tiles"
-msgstr "2#emph[G] × Bliski (IV--V) Kafelek Mapy"
+msgid "2P × Near (IV--V) Map Tiles"
+msgstr "2G × Bliskich (IV--V) Kafelków Mapy"
 
 #. type: text
 #: coops/wandering_dragons.typ:43
 #, no-wrap
-msgid "1 × Center (VI–VII) Map Tile with Dragon Utopia"
+msgid "1 × Center (VI--VII) Map Tile with Dragon Utopia"
 msgstr "1 × Centralny (VI--VII) Kafelek Mapy ze Smoczą Utopią"
 
 #. type: text
 #: coops/wandering_dragons.typ:45
 #, no-wrap
 msgid "Victory Conditions"
-msgstr "Warunki zwycięstwa"
+msgstr "Warunki Zwycięstwa"
 
 #. type: text
 #: coops/wandering_dragons.typ:47
@@ -164,7 +164,7 @@ msgstr "*4. Runda:*"
 #. type: text
 #: coops/wandering_dragons.typ:52
 #, no-wrap
-msgid "Remove all Black Cubes from all Water Wheels and Windmills on the map."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr "Usuń wszystkie Czarne Kostki z każdego Młyna Wodnego i Wiatraka na mapie."
 
 #. type: text

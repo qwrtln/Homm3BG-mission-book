@@ -36,7 +36,7 @@
   - 8 × Far (II--III) Map Tiles
   - 5 × Near (IV--V) Map Tiles
 
-  == Victory Condition
+  == Victory Conditions
 
   When a player captures their 6th mine or settlement, all players -- including that player -- take one final turn. After those turns, or at the end of Round 10 (whichever comes first), the game ends. The player controlling the most mines and/or settlements wins. In case of a tie, the tied player with most :gold: wins.
 
@@ -45,8 +45,8 @@
   *2nd Round:*
   - Each Player may Empower one Statistic Card from their Hand.
 
-  *3rd, 5th and 7th Round:*
-  - Remove all Black Cubes from the Map except from Learning Stones.
+  *3rd, 5th and 7th Rounds:*
+  - Remove all Black Cubes from the map except those on Learning Stones.
 
   == Additional Rules
 

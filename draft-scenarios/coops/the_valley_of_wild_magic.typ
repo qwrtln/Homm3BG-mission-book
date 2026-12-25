@@ -37,9 +37,9 @@
   == Map Setup
 
   Take the following Map Tiles (_P_ stands for the number of players):
-  - _P_ × Starting (I) Map Tile
-  - 2#emph[P] × Far (II--III) Map Tile
-  - 7 × Near (IV--V) Map Tile, _P_ of which must contain an Obelisk.
+  - P × Starting (I) Map Tiles
+  - 2P × Far (II--III) Map Tiles
+  - 7 × Near (IV--V) Map Tiles, _P_ of which must contain an Obelisk.
     If not enough are available, treat Witch Huts as Obelisks.
     The remaining 7 − _P_ are random.
 

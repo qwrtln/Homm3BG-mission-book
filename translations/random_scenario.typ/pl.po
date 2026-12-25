@@ -105,8 +105,8 @@ msgstr "1 × Początkowy (I) Kafelek Mapy"
 #: sections/random_scenario.typ:38 sections/random_scenario.typ:42
 #: sections/random_scenario.typ:47
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
-msgstr "2 × Daleki (II--III) Kafelek Mapy"
+msgid "2 × Far (II--III) Map Tiles"
+msgstr "2 × Dalekie (II--III) Kafelki Mapy"
 
 #. type: text
 #: sections/random_scenario.typ:40
@@ -129,8 +129,8 @@ msgstr "*Duża (XL):* 16 Rund, rozdaj każdemu graczowi:"
 #. type: text
 #: sections/random_scenario.typ:48
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
-msgstr "2 × Bliski (IV--V) Kafelek Mapy"
+msgid "2 × Near (IV--V) Map Tiles"
+msgstr "2 × Bliskie (IV--V) Kafelki Mapy"
 
 #. type: text
 #: sections/random_scenario.typ:51
@@ -352,7 +352,7 @@ msgstr "Wszyscy Bohaterowie otrzymują +1~:movement:."
 #: sections/random_scenario.typ:134
 #, no-wrap
 msgid "*6th and 9th Rounds:*"
-msgstr "*6. i 9. Rundy:*"
+msgstr "*Rundy 6. i 9.:*"
 
 #. type: text
 #: sections/random_scenario.typ:135

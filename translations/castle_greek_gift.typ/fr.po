@@ -176,7 +176,7 @@ msgstr "1 × Château (S3)"
 #. type: text
 #: campaigns/castle_greek_gift.typ:56
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
+msgid "*3 × Far (II--III) Map Tiles*"
 msgstr "*3 × Tuiles Lointaines (II--III)*"
 
 #. type: text
@@ -188,7 +188,7 @@ msgstr "3 × Château (F3, F6, F9)"
 #. type: text
 #: campaigns/castle_greek_gift.typ:59
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
+msgid "*2 × Near (IV--V) Map Tiles*"
 msgstr "*2 × Tuiles Proches (IV--V)*"
 
 #. type: text

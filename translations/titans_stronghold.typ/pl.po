@@ -135,26 +135,26 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: coops/titans_stronghold.typ:47
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "G × Początkowy (I) Kafelek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
 #: coops/titans_stronghold.typ:48
 #, no-wrap
-msgid "2P × Far (II--III) Map Tile"
-msgstr "2G × Daleki (II--III) Kafelek Mapy"
+msgid "2P × Far (II--III) Map Tiles"
+msgstr "2G × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
 #: coops/titans_stronghold.typ:49
 #, no-wrap
-msgid "2P × Near (IV--V) Map Tile"
-msgstr "2G × Bliski (IV--V) Kafelek Mapy"
+msgid "2P × Near (IV--V) Map Tiles"
+msgstr "2G × Bliskich (IV--V) Kafelków Mapy"
 
 #. type: text
 #: coops/titans_stronghold.typ:50
 #, no-wrap
-msgid "(P + 1) × Center (VI--VII) Map Tile"
-msgstr "(G + 1) × Centralny (VI--VII) Kafelek Mapy"
+msgid "(P + 1) × Center (VI--VII) Map Tiles"
+msgstr "(G + 1) × Centralnych (VI--VII) Kafelków Mapy"
 
 #. type: text
 #: coops/titans_stronghold.typ:52
@@ -201,8 +201,8 @@ msgstr "*Rundy 4., 8. i 12.:*"
 #. type: text
 #: coops/titans_stronghold.typ:69
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
-msgstr "Usuń wszystkie Czarne Kostki z każdego Wiatraka, Młyna Wodnego i Mistycznego Ogródu na mapie."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
+msgstr "Usuń wszystkie Czarne Kostki z każdego Młyna Wodnego, Wiatraka i Mistycznego Ogrodu na mapie."
 
 #. type: text
 #: coops/titans_stronghold.typ:73

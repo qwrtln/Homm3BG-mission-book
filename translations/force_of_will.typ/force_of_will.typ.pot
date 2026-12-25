@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 22:14+0100\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -127,19 +127,19 @@ msgstr ""
 #. type: text
 #: clash/force_of_will.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/force_of_will.typ:44
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
+msgid "2 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/force_of_will.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile"
+msgid "4 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -157,19 +157,19 @@ msgstr ""
 #. type: text
 #: clash/force_of_will.typ:51
 #, no-wrap
-msgid "3 × Starting (I) Map Tile"
+msgid "3 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/force_of_will.typ:52
 #, no-wrap
-msgid "3 × Near (IV--V) Map Tile"
+msgid "3 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/force_of_will.typ:53
 #, no-wrap
-msgid "6 × Far (II--III) Map Tile"
+msgid "6 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text

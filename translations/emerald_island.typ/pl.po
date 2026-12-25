@@ -129,14 +129,14 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: coops/emerald_island.typ:41
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "G × Początkowy (I) Kafelek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
 #: coops/emerald_island.typ:42
 #, no-wrap
-msgid "4P × Far (II--III) Map Tile"
-msgstr "4G × Daleki (II--III) Kafelek Mapy"
+msgid "4P × Far (II--III) Map Tiles"
+msgstr "4G × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
 #: coops/emerald_island.typ:44

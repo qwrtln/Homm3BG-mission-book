@@ -30,13 +30,13 @@
 
   *Town Buildings:* :bronze: Dwelling
 
-  *Map Tile Pool:* Each player takes 2 random Far (II–III) and 2 random Near (IV–V) Map Tiles (one with Obelisk and one without).
+  *Map Tile Pool:* Each player takes 2 random Far (II--III) and 2 random Near (IV--V) Map Tiles (one with Obelisk and one without).
 
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - P × Starting (I) Map Tile
-  - 6 × Center (VI–VII) Map Tile
+  - P × Starting (I) Map Tiles
+  - 6 × Center (VI--VII) Map Tiles
   - \#F10 Far Map Tile
 
   == Victory Conditions
@@ -50,13 +50,13 @@
   == Timed Events
 
   *4th Round:*
-  - Remove all Black Cubes.
+  - Remove all Black Cubes from the map.
 
   *8th Round:*
-  - Remove all Black Cubes.
+  - Remove all Black Cubes from the map.
 
   *12th Round:*
-  - Remove all Black Cubes.
+  - Remove all Black Cubes from the map.
 
   == Additional Rules
 

@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -127,13 +127,13 @@ msgstr ""
 #. type: text
 #: coops/emerald_island.typ:41
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: coops/emerald_island.typ:42
 #, no-wrap
-msgid "4P × Far (II--III) Map Tile"
+msgid "4P × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text

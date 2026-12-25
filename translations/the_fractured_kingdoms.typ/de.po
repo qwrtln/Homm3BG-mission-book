@@ -113,25 +113,25 @@ msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der A
 #. type: text
 #: clash/the_fractured_kingdoms.typ:34
 #, no-wrap
-msgid "5 × Starting (I) Map Tile; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
+msgid "5 × Starting (I) Map Tiles; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
 msgstr ""
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:35
 #, no-wrap
-msgid "10 × Near (IV--V) Map Tile"
+msgid "10 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:36
 #, no-wrap
-msgid "10 × Far (II--III) Map Tile"
+msgid "10 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:37
 #, no-wrap
-msgid "5 × Center (VI--VII) Map Tile"
+msgid "5 × Center (VI--VII) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -173,7 +173,7 @@ msgstr ""
 #. type: text
 #: clash/the_fractured_kingdoms.typ:49
 #, no-wrap
-msgid "Remove all Black Cubes from every Water Wheel and Windmill."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr ""
 
 #. type: text

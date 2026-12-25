@@ -191,20 +191,20 @@ msgstr "Возьмите следующие фрагменты карты и р�
 #: clash/arcane_artillery.typ:43 clash/dragoncurse_castle.typ:45
 #: clash/the_hunt.typ:42
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Стартовый (I) фрагмент карты"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Стартовых (I) фрагмента карты"
 
 #. type: text
 #: coops/sentinels.typ:46 clash/force_of_will.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile"
-msgstr "4 × Дальний (II--III) фрагмент карты"
+msgid "4 × Far (II--III) Map Tiles"
+msgstr "4 × Дальних (II--III) фрагмента карты"
 
 #. type: text
 #: coops/sentinels.typ:47
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
-msgstr "4 × Ближний (IV--V) фрагмент карты с полем Обелиска"
+msgid "4 × Near (IV--V) Map Tiles with the Obelisk Field"
+msgstr "4 × Ближних (IV--V) фрагмента карты с полем Обелиска"
 
 #. type: text
 #: coops/sentinels.typ:49 coops/titans_stronghold.typ:56
@@ -288,8 +288,8 @@ msgstr "*Раунд 6:*"
 #. type: text
 #: coops/sentinels.typ:62 coops/titans_stronghold.typ:69
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
-msgstr "Уберите все чёрные кубики с каждой Мельницы, Водяной мельницы, Мистического сада на карте."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
+msgstr "Уберите все чёрные кубики с каждой Водяной мельницы, Мельницы и Мистического сада на карте."
 
 #. type: text
 #: coops/sentinels.typ:63 coops/sentinels.typ:66 coops/sentinels.typ:72

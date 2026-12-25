@@ -177,8 +177,8 @@ msgstr "1 × Nekropole (S1)"
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:58
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
-msgstr "*3 × Vzdálený (II--III) Dílek Mapy*"
+msgid "*3 × Far (II--III) Map Tiles*"
+msgstr "*3 × Vzdálené (II--III) Dílky Mapy*"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:59
@@ -189,8 +189,8 @@ msgstr "3 × Náhodný Dílek Nekropole nebo Kobky (F1, F2, F3, F4, F5, F7, F8)"
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:61
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
-msgstr "*4 × Blízký (IV--V) Dílek Mapy*"
+msgid "*4 × Near (IV--V) Map Tiles*"
+msgstr "*4 × Blízké (IV--V) Dílky Mapy*"
 
 #. type: text
 #: campaigns/castle_sicilian_dragon.typ:62

@@ -36,15 +36,15 @@
   - Search (3) the Ability Deck
   - A "Few" :bronze: Units of the second highest Recruitment cost
 
-  *Map Tile Pool:* Each player takes one random Far (II–III) Map Tile.
+  *Map Tile Pool:* Each player takes one random Far (II--III) Map Tile.
 
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
   - 4 × Starting (I) Map Tiles
-  - 2 × Far (II–III) Map Tiles
-  - 4 × Near (IV–V) Map Tiles
-  - 3 × Center (VI–VII) Map Tiles (one with a Dragon Utopia, one with a Grail)
+  - 2 × Far (II--III) Map Tiles
+  - 4 × Near (IV--V) Map Tiles
+  - 3 × Center (VI--VII) Map Tiles (one with a Dragon Utopia, one with a Grail)
 
   == Victory Conditions
 
@@ -54,7 +54,7 @@
   == Timed Events
 
   *4th Round:*
-  - Remove all Black Cubes from the Map.
+  - Remove all Black Cubes from the map.
 
   *6th and 9th Rounds:*
   - All players may trade resources or artifacts with one other player.

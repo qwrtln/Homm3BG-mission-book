@@ -178,7 +178,7 @@ msgstr ""
 #. type: text
 #: campaigns/castle_greek_gift.typ:56
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
+msgid "*3 × Far (II--III) Map Tiles*"
 msgstr ""
 
 #. type: text
@@ -190,7 +190,7 @@ msgstr ""
 #. type: text
 #: campaigns/castle_greek_gift.typ:59
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
+msgid "*2 × Near (IV--V) Map Tiles*"
 msgstr ""
 
 #. type: text

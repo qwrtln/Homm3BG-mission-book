@@ -122,20 +122,20 @@ msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: coops/stand_united.typ:37
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "J × Tuile de Départ (I)"
+msgid "P × Starting (I) Map Tiles"
+msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
 #: coops/stand_united.typ:38
 #, no-wrap
-msgid "P × Far (II--III) Map Tile"
-msgstr "J × Tuile Lointaine (II--III)"
+msgid "P × Far (II--III) Map Tiles"
+msgstr "J × Tuiles Lointaines (II--III)"
 
 #. type: text
 #: coops/stand_united.typ:39
 #, no-wrap
-msgid "P × Near (IV--V) Map Tile, all of which must contain an Obelisk"
-msgstr "J × Tuile Proche (IV--V), chacune avec un Obélisque"
+msgid "P × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
+msgstr "J × Tuiles Proches (IV--V), chacune avec un Obélisque"
 
 #. type: text
 #: coops/stand_united.typ:40

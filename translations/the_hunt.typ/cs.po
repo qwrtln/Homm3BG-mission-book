@@ -135,20 +135,20 @@ msgstr "*Scénář pro 2 hráče:*"
 #. type: text
 #: clash/the_hunt.typ:42
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Startovní (I) Dílek Mapy"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Startovní (I) Dílky Mapy"
 
 #. type: text
 #: clash/the_hunt.typ:43
 #, no-wrap
-msgid "2 × Far (II--III) Map Tile"
-msgstr "2 × Vzdálený (II--III) Dílek Mapy"
+msgid "2 × Far (II--III) Map Tiles"
+msgstr "2 × Vzdálené (II--III) Dílky Mapy"
 
 #. type: text
 #: clash/the_hunt.typ:44
 #, no-wrap
-msgid "2 × Near (IV--V) Map Tile"
-msgstr "2 × Blízký (IV--V) Dílek Mapy"
+msgid "2 × Near (IV--V) Map Tiles"
+msgstr "2 × Blízké (IV--V) Dílky Mapy"
 
 #. type: text
 #: clash/the_hunt.typ:45 clash/the_hunt.typ:53
@@ -165,20 +165,20 @@ msgstr "*Scénář pro 3 hráče:*"
 #. type: text
 #: clash/the_hunt.typ:50
 #, no-wrap
-msgid "3 × Starting (I) Map Tile"
-msgstr "3 × Startovní (I) Dílek Mapy"
+msgid "3 × Starting (I) Map Tiles"
+msgstr "3 × Startovní (I) Dílky Mapy"
 
 #. type: text
 #: clash/the_hunt.typ:51
 #, no-wrap
-msgid "3 × Far (II--III) Map Tile"
-msgstr "3 × Blízký (IV--V) Dílek Mapy"
+msgid "3 × Far (II--III) Map Tiles"
+msgstr "3 × Vzdálené (II--III) Dílky Mapy"
 
 #. type: text
 #: clash/the_hunt.typ:52
 #, no-wrap
-msgid "3 × Near (IV--V) Map Tile"
-msgstr "3 × Vzdálený (II--III) Dílek Mapy"
+msgid "3 × Near (IV--V) Map Tiles"
+msgstr "3 × Blízké (IV--V) Dílky Mapy"
 
 #. type: text
 #: clash/the_hunt.typ:55
@@ -219,7 +219,7 @@ msgstr "*4., 8. a 12. Kolo:*"
 #. type: text
 #: clash/the_hunt.typ:66
 #, no-wrap
-msgid "Remove all Black Cubes from all the Water Wheels, Windmills and Mystical Gardens on the map."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr "Odstraňte všechny Černé Kostičky ze všech Vodních Kol, Větrných Mlýnů a Mystických Zahrad na mapě."
 
 #. type: text

@@ -31,18 +31,18 @@
   - Citadel and lose 4~:gold:, *or* \
     Mage Guild and gain 2~:valuables:.
 
-  *Map Tile Pool:* Each player takes 3 Far (II–III) Map Tiles.
+  *Map Tile Pool:* Each player takes 3 Far (II--III) Map Tiles.
 
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - P × Starting (I) Map Tile
-  - 2P × Near (IV–V) Map Tiles
-  - 1 × Center (VI–VII) Map Tile with a Dragon Utopia
-  - P × Center (VI–VII) Map Tiles
+  - P × Starting (I) Map Tiles
+  - 2P × Near (IV--V) Map Tiles
+  - 1 × Center (VI--VII) Map Tile with a Dragon Utopia
+  - P × Center (VI--VII) Map Tiles
 
   *Additionally, for 4 players:*
-  - 1 × Center (VI–VII) Map Tile with a Dragon Utopia
+  - 1 × Center (VI--VII) Map Tile with a Dragon Utopia
 
   == Victory Conditions
 
@@ -60,10 +60,10 @@
   - Each player may Search~(3) their M&M Deck after drawing Cards to their :hand: Limit.
 
   *4th Round:*
-  - Remove all Black Cubes from the Map.
+  - Remove all Black Cubes from the map.
 
   *8th Round:*
-  - Remove all Black Cubes from the Map.
+  - Remove all Black Cubes from the map.
 
   *End of 10th Round:*
   - Player(s) whose Main Hero has the least :experience: roll and resolve :resource: twice.

@@ -300,8 +300,8 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:78
 #, no-wrap
-msgid "*2 × Starting (I) Map Tile*"
-msgstr "*2 × Początkowy (I) Kafelek Mapy*"
+msgid "*2 × Starting (I) Map Tiles*"
+msgstr "*2 × Początkowe (I) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:79
@@ -318,8 +318,8 @@ msgstr "1 × Zamek (S3)"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:82
 #, no-wrap
-msgid "*6 × Far (II--III) Map Tile*"
-msgstr "*3 × Daleki (II--III) Kafelek Mapy*"
+msgid "*6 × Far (II--III) Map Tiles*"
+msgstr "*6 × Dalekich (II--III) Kafelków Mapy*"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:83
@@ -360,8 +360,8 @@ msgstr "1 × Nekropolia (wybierz z: F4, \\#F6, F7)"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:90
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
-msgstr "*2 × Bliski (IV--V) Kafelek Mapy*"
+msgid "*4 × Near (IV--V) Map Tiles*"
+msgstr "*4 × Bliskie (IV--V) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:91

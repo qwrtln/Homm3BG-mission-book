@@ -42,9 +42,9 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
-  - 2 × Starting (I) Map Tile
-  - 4 × Far (II--III) Map Tile
-  - 4 × Near (IV--V) Map Tile with the Obelisk Field
+  - 2 × Starting (I) Map Tiles
+  - 4 × Far (II--III) Map Tiles
+  - 4 × Near (IV--V) Map Tiles with the Obelisk Field
 
   == Victory Conditions
 
@@ -59,7 +59,7 @@
   == Timed Events
 
   *6th Round:*
-  - Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map.
+  - Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map.
   - Spawn an enemy army following the rules outlined below.
 
   *7th and 8th Rounds:*

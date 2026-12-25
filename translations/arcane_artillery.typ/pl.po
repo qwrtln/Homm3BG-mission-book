@@ -110,7 +110,7 @@ msgstr "*Budynki Początkowe:* :bronze: Siedlisko"
 #. type: text
 #: clash/arcane_artillery.typ:35
 #, no-wrap
-msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must contain a Settlement"
+msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, which must contain a Settlement"
 msgstr "*Pula Kafelków Mapy:* Każdy gracz bierze 1 losowy Daleki (II--III) Kafelek Mapy z~Osadą"
 
 #. type: text
@@ -122,8 +122,8 @@ msgstr "Przygotowanie Mapy"
 #. type: text
 #: clash/arcane_artillery.typ:39
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
-msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza:"
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
+msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza (_G_ oznacza liczbę graczy):"
 
 #. type: text
 #: clash/arcane_artillery.typ:40
@@ -140,14 +140,14 @@ msgstr "*Dla Scenariusza dwuosobowego:*"
 #. type: text
 #: clash/arcane_artillery.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 × Początkowy (I) Kafelek Mapy"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Początkowe (I) Kafelki Mapy"
 
 #. type: text
 #: clash/arcane_artillery.typ:44
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
-msgstr "4 × Bliski (IV--V) Kafelek Mapy zawierający Obelisk. Jeśli nie masz tylu, traktuj Chatki Czarownicy jak Obeliski"
+msgid "4 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgstr "4 × Bliskie (IV--V) Kafelki Mapy zawierające Obelisk. Jeśli nie masz tylu, traktuj Chatki Czarownicy jak Obeliski"
 
 #. type: text
 #: clash/arcane_artillery.typ:45 clash/arcane_artillery.typ:50
@@ -164,14 +164,14 @@ msgstr "*Dla Scenariusza 3--6-osobowego:*"
 #. type: text
 #: clash/arcane_artillery.typ:48
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "P × Początkowy (I) Kafelek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
 #: clash/arcane_artillery.typ:49
 #, no-wrap
-msgid "6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
-msgstr "6 × Bliski (IV--V) Kafelek Mapy zawierający Obelisk. Jeśli nie masz tylu, traktuj Chatki Czarownicy jak Obeliski"
+msgid "6 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgstr "6 × Bliskich (IV--V) Kafelków Mapy zawierających Obelisk. Jeśli nie masz tylu, traktuj Chatki Czarownicy jak Obeliski"
 
 #. type: text
 #: clash/arcane_artillery.typ:52
@@ -236,8 +236,8 @@ msgstr "*6. Runda:*"
 #. type: text
 #: clash/arcane_artillery.typ:70
 #, no-wrap
-msgid "Remove all Black Cubes from every Tile."
-msgstr "Usuń wszystkie Czarne Kostki z każdego Kafelka."
+msgid "Remove all Black Cubes from the map."
+msgstr "Usuń z~mapy wszystkie Czarne Kostki."
 
 #. type: text
 #: clash/arcane_artillery.typ:72

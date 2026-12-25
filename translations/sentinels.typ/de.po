@@ -133,20 +133,20 @@ msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der K
 #. type: text
 #: coops/sentinels.typ:45 clash/bloody_grail.typ:41 clash/force_of_will.typ:43 clash/arcane_artillery.typ:43 clash/dragoncurse_castle.typ:45 clash/the_hunt.typ:42
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
-msgstr "2 Startgebiete (I)"
+msgid "2 × Starting (I) Map Tiles"
+msgstr "2 × Startgebiete (I)"
 
 #. type: text
 #: coops/sentinels.typ:46 clash/force_of_will.typ:45
 #, no-wrap
-msgid "4 × Far (II--III) Map Tile"
-msgstr "4 Ferne Gebiete (II--III)"
+msgid "4 × Far (II--III) Map Tiles"
+msgstr "4 × Ferne Gebiete (II--III)"
 
 #. type: text
 #: coops/sentinels.typ:47
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
-msgstr "4 Nahe Gebiete (IV--V) mit Obelisk"
+msgid "4 × Near (IV--V) Map Tiles with the Obelisk Field"
+msgstr "4 × Nahe Gebiete (IV--V) mit Obelisk"
 
 #. type: text
 #: coops/sentinels.typ:49 coops/titans_stronghold.typ:56 coops/emerald_island.typ:44 coops/wandering_dragons.typ:45 coops/close_to_enemies.typ:52 coops/stand_united.typ:50 coops/the_ambushed_accord.typ:46 clash/bloody_grail.typ:54 clash/astral_run.typ:41 clash/chain_link.typ:42 clash/force_of_will.typ:56 clash/the_fractured_kingdoms.typ:39 clash/arcane_artillery.typ:52 clash/mystical_foreland.typ:44 clash/dragoncurse_castle.typ:50 clash/the_hunt.typ:55 campaigns/castle_greek_gift.typ:68 campaigns/castle_sicilian_dragon.typ:76 campaigns/castle_two_knights_defense.typ:72 campaigns/inferno_devilish_plan.typ:100 campaigns/inferno_steadwicks_fall.typ:109 campaigns/inferno_deal_with_the_devil.typ:77
@@ -193,7 +193,7 @@ msgstr "*6. Runde:*"
 #. type: text
 #: coops/sentinels.typ:62 coops/titans_stronghold.typ:69
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr "Entfernt alle Statusmarker von allen Wasserrädern, Windmühlen und Mystischen Gärten auf der Abenteuerkarte."
 
 #. type: text
@@ -206,7 +206,7 @@ msgstr "Erschafft eine feindliche Armee mithilfe der untenstehenden Regeln."
 #: coops/sentinels.typ:65
 #, no-wrap
 msgid "*7th and 8th Rounds:*"
-msgstr "*7. und 8. Runde:*"
+msgstr "*Runden 7 und 8:*"
 
 #. type: text
 #: coops/sentinels.typ:68 clash/mystical_foreland.typ:64 campaigns/inferno_devilish_plan.typ:122

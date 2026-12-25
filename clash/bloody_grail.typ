@@ -40,15 +40,15 @@
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
 
   *For a 2-player Scenario:*
-  - 2 × Starting (I) Map Tile
-  - 4 × Near (IV--V) Map Tile, all of which must contain an Obelisk
-  - 4 × Far (II--III) Map Tile, 2 of which must contain a Settlement
+  - 2 × Starting (I) Map Tiles
+  - 4 × Near (IV--V) Map Tiles, all of which must contain an Obelisk
+  - 4 × Far (II--III) Map Tiles, 2 of which must contain a Settlement
   - 1 × Center (VI--VII) Map Tile, which must contain the Grail Field
 
   *For a 4-player Scenario:*
-  - 4 × Starting (I) Map Tile
-  - 6 × Near (IV--V) Map Tile, 4 of which must contain an Obelisk
-  - 8 × Far (II--III) Map Tile, 4 of which must contain a Settlement
+  - 4 × Starting (I) Map Tiles
+  - 6 × Near (IV--V) Map Tiles, 4 of which must contain an Obelisk
+  - 8 × Far (II--III) Map Tiles, 4 of which must contain a Settlement
   - 1 × Center (VI--VII) Map Tile, which must contain the Grail Field
 
   *NOTE:* Before placing the Near Tiles, separate them into 2 piles (with and without an Obelisk). Place them alternately so that the Tiles with an Obelisk are not placed adjacent to each other.

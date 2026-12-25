@@ -129,14 +129,14 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: coops/emerald_island.typ:41
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "H × Startovní (I) Dílek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "H × Startovních (I) Dílků Mapy"
 
 #. type: text
 #: coops/emerald_island.typ:42
 #, no-wrap
-msgid "4P × Far (II--III) Map Tile"
-msgstr "4H × Vzdálený (II--III) Dílek Mapy"
+msgid "4P × Far (II--III) Map Tiles"
+msgstr "4H × Vzdálených (II--III) Dílků Mapy"
 
 #. type: text
 #: coops/emerald_island.typ:44

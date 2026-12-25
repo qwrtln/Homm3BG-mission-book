@@ -137,21 +137,21 @@ msgstr "F × Startgebiete (I)"
 #: clash/the_hunt.typ:42
 #, fuzzy, no-wrap
 #| msgid "2P × Far (II--III) Map Tile"
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr "2F × Ferne Gebiete (II--III)"
 
 #. type: text
 #: clash/the_hunt.typ:43
 #, fuzzy, no-wrap
 #| msgid "2P × Near (IV--V) Map Tile"
-msgid "2 × Far (II--III) Map Tile"
+msgid "2 × Far (II--III) Map Tiles"
 msgstr "2F × Nahe Gebiete (IV--V)"
 
 #. type: text
 #: clash/the_hunt.typ:44
 #, fuzzy, no-wrap
 #| msgid "(P + 1) × Center (VI--VII) Map Tile"
-msgid "2 × Near (IV--V) Map Tile"
+msgid "2 × Near (IV--V) Map Tiles"
 msgstr "(F + 1) × Zentrale Gebiete (VI--VII)"
 
 #. type: text
@@ -169,19 +169,19 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:50
 #, no-wrap
-msgid "3 × Starting (I) Map Tile"
+msgid "3 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_hunt.typ:51
 #, no-wrap
-msgid "3 × Far (II--III) Map Tile"
+msgid "3 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_hunt.typ:52
 #, no-wrap
-msgid "3 × Near (IV--V) Map Tile"
+msgid "3 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -223,7 +223,7 @@ msgstr ""
 #. type: text
 #: clash/the_hunt.typ:66
 #, no-wrap
-msgid "Remove all Black Cubes from all the Water Wheels, Windmills and Mystical Gardens on the map."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
 msgstr ""
 
 #. type: text

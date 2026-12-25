@@ -299,8 +299,8 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:78
 #, no-wrap
-msgid "*2 × Starting (I) Map Tile*"
-msgstr "*2 × Startovní (I) Dílek Mapy*"
+msgid "*2 × Starting (I) Map Tiles*"
+msgstr "*2 × Startovní (I) Dílky Mapy*"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:79
@@ -317,8 +317,8 @@ msgstr "1 × Hrad (S3)"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:82
 #, no-wrap
-msgid "*6 × Far (II--III) Map Tile*"
-msgstr "*6 × Vzdálený (II--III) Dílek Mapy*"
+msgid "*6 × Far (II--III) Map Tiles*"
+msgstr "*6 × Vzdálených (II--III) Dílků Mapy*"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:83
@@ -359,8 +359,8 @@ msgstr "1 × Nekropole (vyberte z: F4, \\#F6, F7)"
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:90
 #, no-wrap
-msgid "*4 × Near (IV--V) Map Tile*"
-msgstr "*4 × Blízký (IV--V) Dílek Mapy*"
+msgid "*4 × Near (IV--V) Map Tiles*"
+msgstr "*4 × Blízké (IV--V) Dílky Mapy*"
 
 #. type: text
 #: campaigns/inferno_steadwicks_fall.typ:91

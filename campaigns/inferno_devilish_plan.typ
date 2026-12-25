@@ -77,15 +77,15 @@
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
 
-  *2 × Starting (I) Map Tile*
+  *2 × Starting (I) Map Tiles*
   - 1 × Inferno (S6)
   - 1 × Rampart (S4)
 
-  *3 × Far (II--III) Map Tile*
+  *3 × Far (II--III) Map Tiles*
   - #box[2 × Inferno (choose from: F16--F18, \#F10)]
   - 1 × Rampart (choose from: F10--F12)
 
-  *2 × Near (IV--V) Map Tile*
+  *2 × Near (IV--V) Map Tiles*
   - 2 × Rampart (N7, N8)
 
   *1 × Center (VI--VII) Map Tile*
@@ -106,7 +106,7 @@
 
   You lose if any of the following occur:
   - You lose one Combat encounter.
-  - You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of the Round 13.
+  - You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of Round 13.
 
   #backdrop("art/fire_magic.png", x: 5cm, y: per-language(25.32cm, cs: 25.43cm), width: 3.82cm, opacity: 20%)
 

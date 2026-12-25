@@ -34,10 +34,10 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
-  - 5 × Starting (I) Map Tile; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout
-  - 10 × Near (IV--V) Map Tile
-  - 10 × Far (II--III) Map Tile
-  - 5 × Center (VI--VII) Map Tile
+  - 5 × Starting (I) Map Tiles; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout
+  - 10 × Near (IV--V) Map Tiles
+  - 10 × Far (II--III) Map Tiles
+  - 5 × Center (VI--VII) Map Tiles
 
   == Victory Conditions
 
@@ -49,7 +49,7 @@
   - All yellow borders on the Starting (I) Map Tiles are ignored until the end of the game.
 
   *6th, 9th and 12th Rounds:*
-  - Remove all Black Cubes from every Water Wheel and Windmill.
+  - Remove all Black Cubes from every Water Wheel and Windmill on the map.
 
   == Additional Rules
 

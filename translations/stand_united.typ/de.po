@@ -120,24 +120,24 @@ msgstr "Vorbereitung der Karte"
 #: coops/stand_united.typ:36
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_F_ steht für die Fraktionsanzahl):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt (_F_ steht für die Fraktionsanzahl):"
 
 #. type: text
 #: coops/stand_united.typ:37
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: coops/stand_united.typ:38
 #, no-wrap
-msgid "P × Far (II--III) Map Tile"
+msgid "P × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: coops/stand_united.typ:39
 #, no-wrap
-msgid "P × Near (IV--V) Map Tile, all of which must contain an Obelisk"
+msgid "P × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
 msgstr ""
 
 #. type: text

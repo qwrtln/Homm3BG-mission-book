@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -109,25 +109,25 @@ msgstr ""
 #. type: text
 #: clash/the_fractured_kingdoms.typ:37
 #, no-wrap
-msgid "5 × Starting (I) Map Tile; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
+msgid "5 × Starting (I) Map Tiles; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout"
 msgstr ""
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:38
 #, no-wrap
-msgid "10 × Near (IV--V) Map Tile"
+msgid "10 × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:39
 #, no-wrap
-msgid "10 × Far (II--III) Map Tile"
+msgid "10 × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/the_fractured_kingdoms.typ:40
 #, no-wrap
-msgid "5 × Center (VI--VII) Map Tile"
+msgid "5 × Center (VI--VII) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -169,7 +169,7 @@ msgstr ""
 #. type: text
 #: clash/the_fractured_kingdoms.typ:52
 #, no-wrap
-msgid "Remove all Black Cubes from every Water Wheel and Windmill."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr ""
 
 #. type: text

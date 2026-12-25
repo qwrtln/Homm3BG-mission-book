@@ -118,18 +118,18 @@ msgstr "Vorbereitung der Karte"
 #: coops/close_to_enemies.typ:38
 #, no-wrap
 msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
-msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt: (_F_ steht für die Fraktionsanzahl):"
+msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Abenteuerkarte gezeigt (_F_ steht für die Fraktionsanzahl):"
 
 #. type: text
 #: coops/close_to_enemies.typ:39
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "F × Startgebiete (1)"
+msgid "P × Starting (I) Map Tiles"
+msgstr "F × Startgebiete (I)"
 
 #. type: text
 #: coops/close_to_enemies.typ:40
 #, no-wrap
-msgid "4P × Far (II--III) Map Tile of the same terrain as player's Town, one of which must contain a Settlement"
+msgid "4P × Far (II--III) Map Tiles of the same terrain as player's Town, one of which must contain a Settlement"
 msgstr "4F × Ferne Gebiete (II--III) mit dem gleichen Terrain wie eure Städte, je eines davon muss eine Siedlung enthalten"
 
 #. type: text

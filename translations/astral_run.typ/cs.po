@@ -120,21 +120,21 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #: clash/astral_run.typ:35
 #, fuzzy, no-wrap
 #| msgid "P × Starting (I) Map Tile"
-msgid "_P_ × Starting (I) Map Tiles"
+msgid "P × Starting (I) Map Tiles"
 msgstr "H × Startovní (I) Dílek Mapy"
 
 #. type: text
 #: clash/astral_run.typ:36
 #, fuzzy, no-wrap
 #| msgid "2P × Far (II--III) Map Tile"
-msgid "2#emph[P] × Far (II--III) Map Tiles"
+msgid "2P × Far (II--III) Map Tiles"
 msgstr "2H × Vzdálený (II--III) Dílek Mapy"
 
 #. type: text
 #: clash/astral_run.typ:37
 #, fuzzy, no-wrap
 #| msgid "2P × Near (IV--V) Map Tile"
-msgid "_P_ × Near (IV--V) Map Tiles"
+msgid "P × Near (IV--V) Map Tiles"
 msgstr "2H × Blízký (IV--V) Dílek Mapy"
 
 #. type: text
@@ -232,7 +232,7 @@ msgstr "*4. Kolo:*"
 #: clash/astral_run.typ:58
 #, fuzzy, no-wrap
 #| msgid "Roll a :resource: and resolve the result."
-msgid "Remove all Black Cubes from the Map, except those on Learning Stones."
+msgid "Remove all Black Cubes from the map except those on Learning Stones."
 msgstr "Hodtě :resource: a vyhodnoťte výsledek."
 
 #. type: text

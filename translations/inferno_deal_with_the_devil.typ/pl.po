@@ -161,8 +161,8 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:56
 #, no-wrap
-msgid "*3 × Starting (I) Map Tile*"
-msgstr "*3 × Początkowy (I) Kafelek Mapy*"
+msgid "*3 × Starting (I) Map Tiles*"
+msgstr "*3 × Początkowe (I) Kafelki Mapy*"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:57
@@ -185,8 +185,8 @@ msgstr "1 × Bastion (S4)"
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:61
 #, no-wrap
-msgid "*7 × Far (II--III) Map Tile*"
-msgstr "*7 × Daleki (II--III) Kafelek Mapy*"
+msgid "*7 × Far (II--III) Map Tiles*"
+msgstr "*7 × Dalekich (II--III) Kafelków Mapy*"
 
 #. type: text
 #: campaigns/inferno_deal_with_the_devil.typ:62

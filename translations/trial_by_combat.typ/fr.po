@@ -116,7 +116,7 @@ msgstr "Prenez les tuiles suivantes et disposez-les comme indiqué sur le schém
 #. type: text
 #: clash/trial_by_combat.typ:35
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr "J × Tuiles de Départ (I)"
 
 #. type: text
@@ -129,7 +129,7 @@ msgstr "2J × Tuiles Lointaines (II--III)"
 #: clash/trial_by_combat.typ:37
 #, no-wrap
 msgid "P × Near (IV--V) Map Tiles with Obelisk adjacent to Center Map Tile"
-msgstr "J × Tuiles Proches (IV--V) avec Obélisque adjacente à la Tuile Centrale"
+msgstr "J × Tuiles Proches (IV--V) avec Obélisque adjacentes à la Tuile Centrale"
 
 #. type: text
 #: clash/trial_by_combat.typ:38
@@ -140,13 +140,13 @@ msgstr "J × Tuiles Proches (IV--V) sans Obélisque"
 #. type: text
 #: clash/trial_by_combat.typ:39
 #, no-wrap
-msgid "1 × Center Map Tile. The center Field is \"The Hill\""
+msgid "1 × Center (VI--VII) Map Tile. The center Field is \"The Hill\""
 msgstr "1 × Tuile Centrale (VI--VII). La Case centrale est «La Colline»"
 
 #. type: text
 #: clash/trial_by_combat.typ:41
 #, no-wrap
-msgid "Victory Condition"
+msgid "Victory Conditions"
 msgstr "Conditions de Victoire"
 
 #. type: text
@@ -194,8 +194,8 @@ msgstr "*Manche 4:*"
 #. type: text
 #: clash/trial_by_combat.typ:54
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, Mystical Garden, Camp Fire and Pandora's Box."
-msgstr "Retirez les Cubes Noirs des Moulins à Vent, Moulins à Eau, Jardins Mystiques, Feux de Camp et Boîtes de Pandore."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, Mystical Garden, Camp Fire, and Pandora's Box on the map."
+msgstr "Retirez tous les Cubes Noirs des Moulins à Eau, Moulins à Vent, Jardins Mystiques, Feux de Camp et Boîtes de Pandore sur le plateau."
 
 #. type: text
 #: clash/trial_by_combat.typ:56

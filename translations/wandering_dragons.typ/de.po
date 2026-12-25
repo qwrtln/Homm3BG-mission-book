@@ -120,27 +120,27 @@ msgstr "Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der A
 #: coops/wandering_dragons.typ:40
 #, fuzzy, no-wrap
 #| msgid "2 × Starting (I) Map Tile"
-msgid "_P_ × Starting (I) Map Tiles"
+msgid "P × Starting (I) Map Tiles"
 msgstr "2 Startgebiete (I)"
 
 #. type: text
 #: coops/wandering_dragons.typ:41
 #, fuzzy, no-wrap
 #| msgid "4 × Far (II--III) Map Tile"
-msgid "_P_ × Far (II–III) Map Tiles"
+msgid "P × Far (II--III) Map Tiles"
 msgstr "4 Ferne Gebiete (II--III)"
 
 #. type: text
 #: coops/wandering_dragons.typ:42
 #, fuzzy, no-wrap
 #| msgid "4 × Near (IV--V) Map Tile with the Obelisk Field"
-msgid "2#emph[P] × Near (IV–V) Map Tiles"
+msgid "2P × Near (IV--V) Map Tiles"
 msgstr "4 Nahe Gebiete (IV--V) mit Obelisk"
 
 #. type: text
 #: coops/wandering_dragons.typ:43
 #, no-wrap
-msgid "1 × Center (VI–VII) Map Tile with Dragon Utopia"
+msgid "1 × Center (VI--VII) Map Tile with Dragon Utopia"
 msgstr ""
 
 #. type: text
@@ -171,7 +171,7 @@ msgstr ""
 #. type: text
 #: coops/wandering_dragons.typ:52
 #, no-wrap
-msgid "Remove all Black Cubes from all Water Wheels and Windmills on the map."
+msgid "Remove all Black Cubes from every Water Wheel and Windmill on the map."
 msgstr ""
 
 #. type: text

@@ -116,25 +116,25 @@ msgstr "Prenez les Tuiles suivantes et disposez-les comme indiqué sur le schém
 #: clash/chain_link.typ:35
 #, no-wrap
 msgid "2 × Starting (I) Map Tiles"
-msgstr "2 × tuiles de Départ (I)"
+msgstr "2 × Tuiles de Départ (I)"
 
 #. type: text
 #: clash/chain_link.typ:36
 #, no-wrap
 msgid "4 × Far (II--III) Map Tiles, 2 of which must contain a Settlement"
-msgstr "4 × tuiles Lointaines (II--III), dont 2 avec une Enclave"
+msgstr "4 × Tuiles Lointaines (II--III), dont 2 avec une Enclave"
 
 #. type: text
 #: clash/chain_link.typ:37
 #, no-wrap
 msgid "4 × Near (IV--V) Map Tiles: 2 with an Obelisk, 2 with a Settlement"
-msgstr "4 × tuiles Proches (IV--V) : 2 avec un Obélisque, 2 avec une Enclave"
+msgstr "4 × Tuiles Proches (IV--V) : 2 avec un Obélisque, 2 avec une Enclave"
 
 #. type: text
 #: clash/chain_link.typ:38
 #, no-wrap
 msgid "1 × Center (VI--VII) Map Tile with a Grail"
-msgstr "1 × tuile Centrale (VI--VII) avec un Graal"
+msgstr "1 × Tuile Centrale (VI--VII) avec un Graal"
 
 #. type: text
 #: clash/chain_link.typ:40
@@ -175,7 +175,7 @@ msgstr "Événements programmés"
 #. type: text
 #: clash/chain_link.typ:52
 #, no-wrap
-msgid "*2nd, 6th, and 10th Round:*"
+msgid "*2nd, 6th and 10th Rounds:*"
 msgstr "*Manches 2, 6 et 10 :*"
 
 #. type: text

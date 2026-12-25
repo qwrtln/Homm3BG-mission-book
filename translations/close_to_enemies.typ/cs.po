@@ -123,14 +123,14 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: coops/close_to_enemies.typ:39
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "H × Startovní (I) Dílek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "H × Startovních (I) Dílků Mapy"
 
 #. type: text
 #: coops/close_to_enemies.typ:40
 #, no-wrap
-msgid "4P × Far (II--III) Map Tile of the same terrain as player's Town, one of which must contain a Settlement"
-msgstr "4H × Vzdálený (II--III) Dílek Mapy se stejným terénem jako má hráčův Startovní (I) Dílek Mapy, jeden z dílků musí obsahovat Osadu"
+msgid "4P × Far (II--III) Map Tiles of the same terrain as player's Town, one of which must contain a Settlement"
+msgstr "4H × Vzdálených (II--III) Dílků Mapy se stejným terénem jako má hráčův Startovní (I) Dílek Mapy, jeden z dílků musí obsahovat Osadu"
 
 #. type: text
 #: coops/close_to_enemies.typ:42

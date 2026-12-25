@@ -34,22 +34,22 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - _P_ × Starting (I) Map Tiles
-  - 3#emph[P] × Far (II--III) Map Tiles
-  - _P_ × Near (IV--V) Map Tiles (with Obelisk)
+  - P × Starting (I) Map Tiles
+  - 3P × Far (II--III) Map Tiles
+  - P × Near (IV--V) Map Tiles (with Obelisk)
   - 6 × Near (IV--V) Map Tiles (without Obelisk)
   - 1 × Center (VI--VII) Map Tile
 
   == Victory Points
 
-  At the end of the Round 12, the player with the most Victory Points (VP) wins. In case of a tie draw Cards to your :hand: Limit and engage in a final Combat -- the winner is the victor. Players get VPs for:
+  At the end of Round 12, the player with the most Victory Points (VP) wins. In case of a tie draw Cards to your :hand: Limit and engage in a final Combat -- the winner is the victor. Players get VPs for:
   - 4 VPs for the first player to flag the Center VII Field.
   - 2 VPs for each enemy Main Hero defeated.
   - 1 VP for each flagged Obelisk.
 
   == Timed Events
 
-  *1st and 2nd Round:*
+  *1st and 2nd Rounds:*
   - All Secondary Heroes gain +1~:movement:.
 
   *3rd Round:*

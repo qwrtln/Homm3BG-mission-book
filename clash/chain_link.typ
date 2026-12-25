@@ -49,7 +49,7 @@
 
   == Timed Events
 
-  *2nd, 6th, and 10th Round:*
+  *2nd, 6th and 10th Rounds:*
   - The 2nd player gains 1~:movement:
 
   == Additional Rules

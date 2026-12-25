@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:55+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -109,7 +109,7 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:35
 #, no-wrap
-msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, it must contain a Settlement"
+msgid "*Map Tile Pool:* Each player takes 1 random Far (II--III) Map Tile, which must contain a Settlement"
 msgstr ""
 
 #. type: text
@@ -121,7 +121,7 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:39
 #, no-wrap
-msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout:"
+msgid "Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):"
 msgstr ""
 
 #. type: text
@@ -139,13 +139,13 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:43
 #, no-wrap
-msgid "2 × Starting (I) Map Tile"
+msgid "2 × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/arcane_artillery.typ:44
 #, no-wrap
-msgid "4 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgid "4 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
 msgstr ""
 
 #. type: text
@@ -163,13 +163,13 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:48
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
+msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/arcane_artillery.typ:49
 #, no-wrap
-msgid "6 × Near (IV--V) Map Tile that contains an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
+msgid "6 × Near (IV--V) Map Tiles that contain an Obelisk. If not enough are available, treat Witch Huts as Obelisks"
 msgstr ""
 
 #. type: text
@@ -235,7 +235,7 @@ msgstr ""
 #. type: text
 #: clash/arcane_artillery.typ:70
 #, no-wrap
-msgid "Remove all Black Cubes from every Tile."
+msgid "Remove all Black Cubes from the map."
 msgstr ""
 
 #. type: text

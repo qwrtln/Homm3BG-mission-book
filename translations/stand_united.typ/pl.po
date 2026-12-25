@@ -121,20 +121,20 @@ msgstr "Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Sce
 #. type: text
 #: coops/stand_united.typ:37
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "G × Początkowy (I) Kafelek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "G × Początkowych (I) Kafelków Mapy"
 
 #. type: text
 #: coops/stand_united.typ:38
 #, no-wrap
-msgid "P × Far (II--III) Map Tile"
-msgstr "G × Daleki (II--III) Kafelek Mapy"
+msgid "P × Far (II--III) Map Tiles"
+msgstr "G × Dalekich (II--III) Kafelków Mapy"
 
 #. type: text
 #: coops/stand_united.typ:39
 #, no-wrap
-msgid "P × Near (IV--V) Map Tile, all of which must contain an Obelisk"
-msgstr "G × Bliski (IV--V) Kafelek Mapy, wszystkie muszą zawierać Obelisk"
+msgid "P × Near (IV--V) Map Tiles, all of which must contain an Obelisk"
+msgstr "G × Bliskich (IV--V) Kafelków Mapy, wszystkie muszą zawierać Obelisk"
 
 #. type: text
 #: coops/stand_united.typ:40

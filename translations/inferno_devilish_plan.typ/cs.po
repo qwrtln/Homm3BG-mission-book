@@ -268,8 +268,8 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:79
 #, no-wrap
-msgid "*2 × Starting (I) Map Tile*"
-msgstr "*2 × Startovní (I) Dílek Mapy*"
+msgid "*2 × Starting (I) Map Tiles*"
+msgstr "*2 × Startovní (I) Dílky Mapy*"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:80
@@ -286,8 +286,8 @@ msgstr "1 × Bašta (S4)"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:83
 #, no-wrap
-msgid "*3 × Far (II--III) Map Tile*"
-msgstr "*3 × Vzdálený (II--III) Dílek Mapy*"
+msgid "*3 × Far (II--III) Map Tiles*"
+msgstr "*3 × Vzdálené (II--III) Dílky Mapy*"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:84
@@ -304,8 +304,8 @@ msgstr "1 × Bašta (vyberte z: F10--F12)"
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:87
 #, no-wrap
-msgid "*2 × Near (IV--V) Map Tile*"
-msgstr "*2 × Blízký (IV--V) Dílek Mapy*"
+msgid "*2 × Near (IV--V) Map Tiles*"
+msgstr "*2 × Blízké (IV--V) Dílky Mapy*"
 
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:88
@@ -376,7 +376,7 @@ msgstr "You Prohrajete Souboj při setkání."
 #. type: text
 #: campaigns/inferno_devilish_plan.typ:108
 #, no-wrap
-msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of the Round 13."
+msgid "You fail to defeat the Enemy Hero and the Gold Dragons Armies by the end of Round 13."
 msgstr "Neporazíte Nepřátelského Hrdinu a Armádu Zlatých Draků do konce 13. Kola."
 
 #. type: text

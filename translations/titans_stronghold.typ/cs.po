@@ -135,26 +135,26 @@ msgstr "Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno v
 #. type: text
 #: coops/titans_stronghold.typ:47
 #, no-wrap
-msgid "P × Starting (I) Map Tile"
-msgstr "H × Startovní (I) Dílek Mapy"
+msgid "P × Starting (I) Map Tiles"
+msgstr "H × Startovních (I) Dílků Mapy"
 
 #. type: text
 #: coops/titans_stronghold.typ:48
 #, no-wrap
-msgid "2P × Far (II--III) Map Tile"
-msgstr "2H × Vzdálený (II--III) Dílek Mapy"
+msgid "2P × Far (II--III) Map Tiles"
+msgstr "2H × Vzdálených (II--III) Dílků Mapy"
 
 #. type: text
 #: coops/titans_stronghold.typ:49
 #, no-wrap
-msgid "2P × Near (IV--V) Map Tile"
-msgstr "2H × Blízký (IV--V) Dílek Mapy"
+msgid "2P × Near (IV--V) Map Tiles"
+msgstr "2H × Blízkých (IV--V) Dílků Mapy"
 
 #. type: text
 #: coops/titans_stronghold.typ:50
 #, no-wrap
-msgid "(P + 1) × Center (VI--VII) Map Tile"
-msgstr "(H+1) × Středový (VI--VII) Dílek Mapy"
+msgid "(P + 1) × Center (VI--VII) Map Tiles"
+msgstr "(H + 1) × Středových (VI--VII) Dílků Mapy"
 
 #. type: text
 #: coops/titans_stronghold.typ:52
@@ -201,8 +201,8 @@ msgstr "*4., 8. a 12. Kolo:*"
 #. type: text
 #: coops/titans_stronghold.typ:69
 #, no-wrap
-msgid "Remove all Black Cubes from every Windmill, Water Wheel, and Mystical Garden on the map."
-msgstr "Odstraňte všechny Černé Kostičky ze všech Větrných Mlýnů, Vodních Kol a Mystických Zahrad na mapě."
+msgid "Remove all Black Cubes from every Water Wheel, Windmill, and Mystical Garden on the map."
+msgstr "Odstraňte všechny Černé Kostičky ze všech Vodních Kol, Větrných Mlýnů a Mystických Zahrad na mapě."
 
 #. type: text
 #: coops/titans_stronghold.typ:73

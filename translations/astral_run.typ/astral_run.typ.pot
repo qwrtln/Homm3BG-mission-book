@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-25 21:50+0000\n"
+"POT-Creation-Date: 2026-12-25 22:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -115,19 +115,19 @@ msgstr ""
 #. type: text
 #: clash/astral_run.typ:35
 #, no-wrap
-msgid "_P_ × Starting (I) Map Tiles"
+msgid "P × Starting (I) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/astral_run.typ:36
 #, no-wrap
-msgid "2#emph[P] × Far (II--III) Map Tiles"
+msgid "2P × Far (II--III) Map Tiles"
 msgstr ""
 
 #. type: text
 #: clash/astral_run.typ:37
 #, no-wrap
-msgid "_P_ × Near (IV--V) Map Tiles"
+msgid "P × Near (IV--V) Map Tiles"
 msgstr ""
 
 #. type: text
@@ -217,7 +217,7 @@ msgstr ""
 #. type: text
 #: clash/astral_run.typ:58
 #, no-wrap
-msgid "Remove all Black Cubes from the Map, except those on Learning Stones."
+msgid "Remove all Black Cubes from the map except those on Learning Stones."
 msgstr ""
 
 #. type: text

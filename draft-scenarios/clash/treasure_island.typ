@@ -41,9 +41,9 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - P × Starting (I) Map Tile
-  - (P + 1) × Near (IV--V) Map Tile, all of which must contain an Obelisk
-  - (2P + 5) × Far (II--III) Map Tile
+  - P × Starting (I) Map Tiles
+  - (P + 1) × Near (IV--V) Map Tiles, all of which must contain an Obelisk
+  - (2P + 5) × Far (II--III) Map Tiles
   - 1 × Center (VI--VII) Map Tile, which must contain the Dragon Utopia
 
   *NOTE:* The only island without a Starting (I) Map Tile is Treasure Island. The central Tile of Treasure Island begins the game face up as shown in the Scenario map layout - it should be a Near (IV--V) Map Tile with an Obelisk in the center (ignore the Map Tile shown in the diagram).
@@ -61,7 +61,7 @@
   == Timed Events
 
   *4th Round:*
-  - Remove all Black Cubes from every Water Wheel, Windmill, Mystical Gardens, and Fountains of Youth on the map.
+  - Remove all Black Cubes from every Water Wheel, Windmill, Mystical Garden, and Fountain of Youth on the map.
 
   *6th Round:*
   - If any Near (IV--V) Map Tiles are face down, reveal them. Players whose Starting (I) Map Tile is closest to each Near (IV--V) Map Tile may choose its orientation.

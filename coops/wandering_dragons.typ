@@ -39,10 +39,10 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout (_P_ stands for the number of players):
-  - _P_ × Starting (I) Map Tiles
-  - _P_ × Far (II–III) Map Tiles
-  - 2#emph[P] × Near (IV–V) Map Tiles
-  - 1 × Center (VI–VII) Map Tile with Dragon Utopia
+  - P × Starting (I) Map Tiles
+  - P × Far (II--III) Map Tiles
+  - 2P × Near (IV--V) Map Tiles
+  - 1 × Center (VI--VII) Map Tile with Dragon Utopia
 
   == Victory Conditions
 
@@ -51,7 +51,7 @@
   == Timed Events
 
   *4th Round:*
-  - Remove all Black Cubes from all Water Wheels and Windmills on the map.
+  - Remove all Black Cubes from every Water Wheel and Windmill on the map.
   - The wandering dragons gain +1 to the movement dice roll this Round (see Additional Rules below).
 
   *8th Round:*

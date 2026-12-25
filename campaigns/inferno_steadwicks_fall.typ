@@ -77,11 +77,11 @@
 
   Take the following Map Tiles and set them up as shown in the Scenario map layout:
 
-  *2 × Starting (I) Map Tile*
+  *2 × Starting (I) Map Tiles*
   - 1 × Inferno (S6)
   - 1 × Castle (S3)
 
-  *6 × Far (II--III) Map Tile*
+  *6 × Far (II--III) Map Tiles*
   - 1 × Castle (F3)
   - 1 × Rampart (F10)
   - 1 × Dungeon (F2)
@@ -89,7 +89,7 @@
   - 1 × Rampart (choose from: F11, F12)
   - 1 × Necropolis (choose from: F4, \#F6, F7)
 
-  *4 × Near (IV--V) Map Tile*
+  *4 × Near (IV--V) Map Tiles*
   - 2 × Castle (N3, choose from: \#N3, N6)
   - 1 × Rampart (N8)
   - 1 × Necropolis (N4)
