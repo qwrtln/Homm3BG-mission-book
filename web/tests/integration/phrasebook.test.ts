@@ -41,7 +41,7 @@ test("search, filter and insert, from the menu and by key", async ({ app }) => {
   });
 
   await test.step("words and a section narrow the results, and Enter inserts on an empty line", async () => {
-    await search.fill("remove black cubes every tile");
+    await search.fill("remove black cubes windmill");
     const section = dialog.locator("#phrasebook-section");
     const list = dialog.getByRole("listbox", { name: "Section" });
     await section.press("ArrowDown");
