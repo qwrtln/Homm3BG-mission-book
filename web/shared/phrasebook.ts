@@ -29,8 +29,13 @@ export type Run = { glyph: string } | { text: string; bold: boolean; italic: boo
 /** Sections that hold flavor text rather than rules. */
 const STORY_HEADING = /\bstor(y|ies)\b/i;
 
-/** The section of a campaign that tells its story Round by Round, in wording of no use to another scenario. */
-const CAMPAIGN_EVENTS = "Timed Events";
+const TIMED_EVENTS = "Timed Events";
+
+/** Scenarios whose Timed Events run a mechanic of their own, such as waves of enemies: of no use to another one. */
+const OWN_EVENTS = new Set(["coops/close_to_enemies.typ", "coops/sentinels.typ", "coops/the_ambushed_accord.typ"]);
+
+/** Whether a scenario's Timed Events stay out. A campaign's tell its story Round by Round. */
+const eventsLeftOut = (path: string): boolean => path.startsWith("campaigns/") || OWN_EVENTS.has(path);
 
 /** Headings that name the same section under another spelling. */
 const SECTION_NAMES: Record<string, string> = { "Victory Condition": "Victory Conditions" };
@@ -218,10 +223,10 @@ export interface PhraseScenario {
 
 /**
  * The phrases of several scenarios in one language, an identical wording in
- * one section listed once with every scenario using it. A campaign's Timed
- * Events are left out. A translation has the headings of its English source in
- * the same order, so that source says which section is which; one whose
- * headings do not match adds nothing.
+ * one section listed once with every scenario using it. The Timed Events of a
+ * campaign, and of a scenario in OWN_EVENTS, are left out. A translation has
+ * the headings of its English source in the same order, so that source says
+ * which section is which; one whose headings do not match adds nothing.
  */
 export function mergePhrases(scenarios: PhraseScenario[]): Phrase[] {
   const merged = new Map<string, Phrase>();
@@ -241,7 +246,7 @@ export function mergePhrases(scenarios: PhraseScenario[]): Phrase[] {
     }
     const title = markupToText(headerArgument(source, "title")?.content ?? "") || path;
     for (const phrase of phrasesUnder(lines, headings)) {
-      if (path.startsWith("campaigns/") && phrase.section === CAMPAIGN_EVENTS) continue;
+      if (phrase.section === TIMED_EVENTS && eventsLeftOut(path)) continue;
       const key = `${phrase.section}\n${phrase.text.replace(/\s+/g, " ")}`;
       let found = merged.get(key);
       if (!found) {

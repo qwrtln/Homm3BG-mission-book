@@ -51,7 +51,14 @@ import {
   usesTiles,
   type WizardFields,
 } from "../../shared/wizard-fields.ts";
-import { initialWizard, openDialog, store, type UploadPanelState, type WizardState } from "../store.ts";
+import {
+  initialWizard,
+  openDialog,
+  store,
+  type UploadPanelState,
+  type WizardPhraseField,
+  type WizardState,
+} from "../store.ts";
 import { CATEGORY_LABELS } from "./config.ts";
 import { sanitizeFilename } from "./dom.ts";
 import { loadDraft } from "./drafts.ts";
@@ -640,19 +647,31 @@ export function clickRuleChip(index: number): void {
   if (target !== undefined) fillRule(target, words().ruleChips[index]);
 }
 
-/** Opens the phrasebook for a pane's fields, when there is a field to write into. */
-export function openWizardPhrasebook(pane: "events" | "rules"): void {
-  if ((pane === "events" ? needEventTarget() : needRuleTarget()) === undefined) return;
-  store.setState({ phrasebookTarget: pane });
+/** Opens the phrasebook for a field, when there is one to write into. */
+export function openWizardPhrasebook(field: WizardPhraseField): void {
+  if (field === "events" && needEventTarget() === undefined) return;
+  if (field === "rules" && needRuleTarget() === undefined) return;
+  store.setState({ phrasebookTarget: field });
   openDialog("phrasebook");
 }
 
-/** Writes a phrase from the phrasebook into the pane's target field, and focuses it. */
-export function insertWizardPhrase(pane: "events" | "rules", phrase: Phrase): void {
+/** Adds a condition as a paragraph of its own, as the book sets them. */
+function addCondition(field: "victory" | "defeat", text: string): void {
+  updateFields((fields) => {
+    const before = fields[field].trimEnd();
+    return { [field]: before ? `${before}\n\n${text}` : text };
+  });
+}
+
+/** Writes a phrase from the phrasebook into the wizard's field, and focuses it. */
+export function insertWizardPhrase(field: WizardPhraseField, phrase: Phrase): void {
   const text = phraseLine(phrase.text);
   let id: string;
   // The field must be on screen before it can take the focus.
-  if (pane === "events") {
+  if (field === "victory" || field === "defeat") {
+    flushSync(() => addCondition(field, text));
+    id = `wizard-${field}`;
+  } else if (field === "events") {
     const round = needEventTarget();
     if (round === undefined) return;
     flushSync(() => appendEventText(round, text));

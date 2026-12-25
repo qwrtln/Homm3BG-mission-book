@@ -1,4 +1,5 @@
 import { Button } from "../ui/Button.tsx";
+import { Wording } from "../Wording.tsx";
 import { Group } from "./Group.tsx";
 
 export interface ChipsProps {
@@ -30,7 +31,7 @@ export function Chips({ id, labelledBy, describedBy, chips, onClick, more }: Chi
           }}
           onClick={() => onClick(i)}
         >
-          {text}
+          <Wording text={text} />
         </button>
       ))}
       <Button id={more.id} variant="link" onClick={more.onClick}>

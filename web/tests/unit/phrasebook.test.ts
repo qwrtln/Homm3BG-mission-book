@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import test from "node:test";
 
 import { phrasebook } from "../../phrasebook-index.ts";
@@ -75,10 +77,15 @@ test("an identical wording is one phrase with every scenario that uses it", () =
   ]);
 });
 
-test("a campaign's Timed Events are left out, its other sections stay", () => {
+test("the Timed Events of a campaign or a mechanic of its own are left out, the other sections stay", () => {
   const source = "#scenario(title: [A])\n== Timed Events\n- Event.\n== Additional Rules\n- Rule.\n";
   const found = (path: string) => mergePhrases([{ path, source }]).map((phrase) => phrase.text);
   assert.deepEqual(found("campaigns/a.typ"), ["- Rule."]);
+  for (const name of ["close_to_enemies", "sentinels", "the_ambushed_accord"]) {
+    assert.deepEqual(found(`coops/${name}.typ`), ["- Rule."]);
+    // A renamed scenario would bring its events back.
+    assert.ok(existsSync(join(repoRoot, `coops/${name}.typ`)), name);
+  }
   assert.deepEqual(found("clash/a.typ"), ["- Event.", "- Rule."]);
 });
 

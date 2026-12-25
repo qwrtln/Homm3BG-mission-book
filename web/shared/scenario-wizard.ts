@@ -427,10 +427,10 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
     }
   }
 
-  const victory = prose(answers.victory ?? "", "full");
+  const victory = prose(answers.victory ?? "", "keep-markup");
   if (victory) fill("victory", `== ${headings.victory}\n\n  ${victory}`);
 
-  const defeat = prose(answers.defeat ?? "", "full");
+  const defeat = prose(answers.defeat ?? "", "keep-markup");
   if (defeat) fill("defeat", `== ${headings.defeat}\n\n  ${defeat}`);
 
   const events = [...(answers.timedEvents ?? [])]
