@@ -755,8 +755,8 @@
 
   /* --- Wizard preview -----------------------------------------------------
      The welcome screen and, beside it, the workspace slot with only its PDF
-     pane. .previewing is the preview; .preview-out is the hidden slot just
-     after it, which keeps the layout while it slides out. The slot's PDF pane
+     pane. .previewing is the preview; .preview-out is the slot just after it,
+     which slides out and stays there, taking no room. The slot's PDF pane
      sits where the editor's default split puts it, so it does not move when the
      scenario is made. It has its full width from the first frame: pdf/view.ts
      refits the pages on every width change, so only margins move here. */
@@ -765,6 +765,9 @@
   .content:has(> #workspace:is(.previewing, .preview-out)) > .welcome { min-width: 0; min-height: 0; }
   /* The column takes its final width at once, so its text wraps anew only once. */
   .content:has(> #workspace.previewing) .welcome-inner { max-width: min(36rem, calc(50vw - 3.5rem)); }
+  /* A change of visibility waits for the end of its transition in every browser;
+     one of display does not (Firefox). */
+  #workspace.preview-out { visibility: hidden; margin-right: calc((100% + var(--divider)) / -2); }
   :is(.previewing, .preview-out) :is(#editor-pane, #pane-divider) { display: none; }
   /* Stands where the hidden divider stood, and draws its rule. */
   :is(.previewing, .preview-out) main::before {
@@ -774,9 +777,8 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     #workspace:is(.previewing, .preview-out) {
-      transition: margin 0.25s ease-out, flex-basis 0.25s ease-out, display 0.25s allow-discrete;
+      transition: margin 0.25s ease-out, flex-basis 0.25s ease-out, visibility 0.25s;
     }
-    #workspace.preview-out { margin-right: calc((100% + var(--divider)) / -2); }
     @starting-style {
       #workspace.previewing { margin-right: calc((100% + var(--divider)) / -2); }
     }
@@ -800,7 +802,8 @@
     /* Room below a short step, so that the wizard's head still scrolls to the top. */
     .content:has(> #workspace.previewing) .wizard { min-height: 50dvh; }
     #workspace:is(.previewing, .preview-out) { flex: 0 0 45%; border-top: 1px solid var(--line); }
-    #workspace.preview-out { margin-right: 0; flex-basis: 0%; }
+    /* The margin takes back the height of the border. */
+    #workspace.preview-out { margin: -1px 0 0; flex-basis: 0%; }
     :is(.previewing, .preview-out) main { overflow: hidden; }
     :is(.previewing, .preview-out) main::before { display: none; }
     :is(.previewing, .preview-out) #pdf-pane { min-height: 0; }

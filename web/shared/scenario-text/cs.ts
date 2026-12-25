@@ -55,7 +55,12 @@ export const cs: ScenarioText = {
     buildings: "*Městské Budovy:*",
     tilePool: "*Dílky Mapy na ruce:*",
   },
-  headings: { victory: "Podmínky Vítězství", defeat: "Podmínky Porážky", rules: "Dodatečná Pravidla" },
+  headings: {
+    victory: "Podmínky Vítězství",
+    defeat: "Podmínky Porážky",
+    events: "Časované Události",
+    rules: "Dodatečná Pravidla",
+  },
   none: "Žádné",
   untitled: "Scénář bez názvu",
   buildings: {

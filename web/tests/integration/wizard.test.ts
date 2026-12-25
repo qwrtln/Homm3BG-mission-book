@@ -1330,3 +1330,73 @@ test("the map editor link opens in a new tab from the wizard's hint and the popo
 
   expect(errors, "the page reported errors checking the map editor link").toEqual([]);
 });
+
+test("the phrasebook button writes into the pane's fields, on the pane's section", async ({ app }) => {
+  const { page, errors } = app;
+  await reachSetup(page);
+  await moveTo(page, "events");
+  const dialog = page.getByRole("dialog", { name: "Phrasebook" });
+  const section = dialog.locator("#phrasebook-section");
+  const search = dialog.locator("#phrasebook-search");
+  const results = dialog.getByRole("listbox", { name: "Results" }).getByRole("option");
+
+  await test.step("Timed Events needs a Round first", async () => {
+    await page.locator("#wizard-chips-phrasebook").click();
+    await expect(page.locator("#wizard-chips-hint")).toHaveText("Pick a Round first.");
+    await expect(dialog).toBeHidden();
+  });
+
+  await test.step("it opens on Timed Events and adds a line to the target Round", async () => {
+    const rounds = page.locator("#wizard-event-rounds");
+    await rounds.getByRole("button", { name: "Round 3", exact: true }).click();
+    const field = page.getByLabel("Round 3 events, one per line");
+    await field.fill("Existing line");
+    await page.locator("#wizard-chips-phrasebook").click();
+    await expect(section).toHaveText("Timed Events");
+    await expect(results.first()).toContainText("Add to Round 3");
+    await search.fill("cubes");
+    await search.press("Enter");
+    await expect(dialog).toBeHidden();
+    await expect(field).toHaveValue(/^Existing line\n[^-\n][^\n]*$/);
+    await expect(field).toBeFocused();
+  });
+
+  await test.step("cancelling returns the focus to the button", async () => {
+    await page.locator("#wizard-chips-phrasebook").click();
+    await expect(search).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("#wizard-chips-phrasebook")).toBeFocused();
+  });
+
+  await test.step("it opens on Additional Rules and fills the empty field, then a new one", async () => {
+    await moveTo(page, "rules");
+    await page.getByLabel("Rule 1", { exact: true }).fill("My own rule");
+    await page.locator("#wizard-rule-chips-phrasebook").click();
+    await expect(section).toHaveText("Additional Rules");
+    // The other pane's search is gone.
+    await expect(search).toHaveValue("");
+    await expect(results.first()).toContainText("Add to Rule 2");
+    await search.press("Enter");
+    await expect(page.getByLabel("Rule 2", { exact: true })).toHaveValue(/^[^-]/);
+    await expect(page.getByLabel("Rule 2", { exact: true })).toBeFocused();
+    await page.getByLabel("Rule 3", { exact: true }).fill("Third");
+    await page.locator("#wizard-rule-chips-phrasebook").click();
+    await expect(results.first()).toContainText("Add to Rule 4");
+    await results.first().click();
+    await expect(page.getByLabel("Rule 4", { exact: true })).toHaveValue(/^[^-]/);
+    await expect(page.getByLabel("Rule 4", { exact: true })).toBeFocused();
+  });
+
+  await test.step("with every field full it does not open", async () => {
+    for (let n = 5; n <= 8; n++) await page.locator("#wizard-rules-add").click();
+    for (let n = 5; n <= 8; n++) await page.getByLabel(`Rule ${n}`, { exact: true }).fill(`Rule ${n}`);
+    await page.locator("#wizard-rule-chips-phrasebook").click();
+    await expect(page.locator("#wizard-rule-chips-hint")).toHaveText(
+      "Every field holds a rule. Clear one, or add the rest in the editor.",
+    );
+    await expect(dialog).toBeHidden();
+  });
+
+  expect(errors, "the page reported errors using the phrasebook from the wizard").toEqual([]);
+});

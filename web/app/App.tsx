@@ -28,11 +28,13 @@ function WorkspaceSlot() {
   const preview = useAppStore(previewShown);
   const entrance = useAppStore((s) => s.workspaceEntrance);
   const hidden = !shown && !preview;
-  // A closing preview must keep its layout while it slides out, and only a
-  // preview slides: leaving the workspace for the welcome screen does not.
+  // A closing preview slides out, and only a preview does: leaving the workspace
+  // for the welcome screen does not. The slot then stays laid out, off screen and
+  // invisible, as not every browser can hold back `display: none` for the exit.
   const [previewWasLast, setPreviewWasLast] = useState(false);
   if (!hidden && previewWasLast !== preview) setPreviewWasLast(preview);
-  const className = preview ? "previewing" : hidden && previewWasLast ? "preview-out" : undefined;
+  const leaving = hidden && previewWasLast;
+  const className = preview ? "previewing" : leaving ? "preview-out" : undefined;
   const slot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,7 +46,7 @@ function WorkspaceSlot() {
   }, [entrance]);
 
   return (
-    <div id="workspace" ref={slot} className={className} hidden={hidden}>
+    <div id="workspace" ref={slot} className={className} hidden={hidden && !leaving} inert={leaving}>
       <Workspace />
     </div>
   );

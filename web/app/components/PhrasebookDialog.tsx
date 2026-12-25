@@ -1,10 +1,14 @@
 import glyphs from "virtual:glyphs";
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { type Language, scenarioLanguage } from "../../shared/languages.ts";
+import { belongsUnder } from "../../shared/phrase-place.ts";
 import { type Phrase, phraseRuns, phraseSections, searchPhrases } from "../../shared/phrasebook.ts";
+import { SCENARIO_TEXT } from "../../shared/scenario-text/index.ts";
+import { eventTarget, ruleTarget } from "../../shared/wizard-fields.ts";
 import { REPO } from "../modules/config.ts";
 import { cursorSection, insertPhrase, loadPhrases, placeOf } from "../modules/phrasebook.ts";
-import { dialogClosed, useAppStore } from "../store.ts";
+import { insertWizardPhrase } from "../modules/wizard.ts";
+import { dialogClosed, type StoreState, useAppStore } from "../store.ts";
 import { Button } from "./ui/Button.tsx";
 import { Dialog, DialogActions, DialogTitle } from "./ui/Dialog.tsx";
 import { ListSelect } from "./ui/ListSelect.tsx";
@@ -59,8 +63,16 @@ function sourceLine({ section, scenarios }: Phrase): string {
   return `${section} · ${titles.join(", ")}${more > 0 ? ` and ${more} more` : ""}`;
 }
 
+/** The name of the wizard field a pick goes to, "" when the dialog writes into the editor. */
+function wizardField({ phrasebookTarget, wizard }: StoreState): string {
+  if (phrasebookTarget === "events") return `Round ${eventTarget(wizard.fields)}`;
+  if (phrasebookTarget === "rules") return `Rule ${(ruleTarget(wizard.fields.rules) ?? 0) + 1}`;
+  return "";
+}
+
 /** What picking a phrase does, said before it is picked. */
-function actionLabel(phrase: Phrase): string {
+function actionLabel(phrase: Phrase, field: string): string {
+  if (field) return `Add to ${field}`;
   const { section, line } = placeOf(phrase);
   return section === null ? `Insert at line ${line}` : `Add to ${section}`;
 }
@@ -70,11 +82,19 @@ function actionLabel(phrase: Phrase): string {
  * scenario. It opens on the section the cursor is in. The search box keeps the
  * focus: the arrow keys move the marked result, Enter or a click writes it into
  * its section of the scenario and closes the dialog.
+ *
+ * Opened from the start wizard, it is in the wizard's language, opens on the
+ * pane's section and writes into the pane's field.
  */
 export function PhrasebookDialog() {
   const open = useAppStore((s) => s.dialogs.phrasebook);
   // Read while the dialog is open only: the text cannot change under it.
-  const language = useAppStore((s) => (s.dialogs.phrasebook ? scenarioLanguage(s.editorText) : null));
+  const language = useAppStore((s) => {
+    if (!s.dialogs.phrasebook) return null;
+    return s.phrasebookTarget === "editor" ? scenarioLanguage(s.editorText) : s.scenarioLanguage;
+  });
+  const target = useAppStore((s) => s.phrasebookTarget);
+  const field = useAppStore(wizardField);
   const [loaded, setLoaded] = useState<{ language: Language; phrases: Phrase[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
@@ -96,7 +116,11 @@ export function PhrasebookDialog() {
       (phrases) => {
         if (!current) return;
         setLoaded({ language, phrases });
-        setSection(cursorSection(phrases));
+        if (target === "editor") setSection(cursorSection(phrases));
+        else {
+          const heading = SCENARIO_TEXT[language].headings[target];
+          setSection(phrases.find((phrase) => belongsUnder(phrase, heading))?.section ?? "");
+        }
       },
       () => {
         if (current) setFailed(true);
@@ -105,15 +129,16 @@ export function PhrasebookDialog() {
     return () => {
       current = false;
     };
-  }, [language]);
+  }, [language, target]);
 
-  // The last search means nothing in another language.
-  const searched = useRef<Language | null>(null);
+  // The last search means nothing in another language, nor for another pane of the wizard.
+  const searched = useRef<string | null>(null);
   useEffect(() => {
     if (language === null) return;
-    if (searched.current !== null && searched.current !== language) setQuery("");
-    searched.current = language;
-  }, [language]);
+    const now = `${language} ${target}`;
+    if (searched.current !== null && searched.current !== now) setQuery("");
+    searched.current = now;
+  }, [language, target]);
 
   // Another language's phrases never show, not even while the right ones load.
   const phrases = loaded !== null && loaded.language === language ? loaded.phrases : null;
@@ -148,7 +173,9 @@ export function PhrasebookDialog() {
     dialogClosed("phrasebook");
     const phrase = picked.current;
     picked.current = null;
-    if (phrase) insertPhrase(phrase);
+    if (!phrase) return;
+    if (target === "editor") insertPhrase(phrase);
+    else insertWizardPhrase(target, phrase);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
@@ -233,7 +260,7 @@ export function PhrasebookDialog() {
                 <Wording text={phrase.text} />
                 <span className="flex flex-wrap justify-between gap-x-3 text-small">
                   <span className="text-muted">{sourceLine(phrase)}</span>
-                  <span className="ml-auto font-bold text-accent">{actionLabel(phrase)}</span>
+                  <span className="ml-auto font-bold text-accent">{actionLabel(phrase, field)}</span>
                 </span>
               </span>
             </div>

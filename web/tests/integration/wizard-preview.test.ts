@@ -226,6 +226,72 @@ test.describe("with motion", () => {
 
     expect(errors, "the page reported errors while creating from the preview").toEqual([]);
   });
+
+  for (const { layout, viewport, axis } of [
+    { layout: "side by side", viewport: { width: 1280, height: 720 }, axis: "left" },
+    { layout: "stacked", viewport: { width: 390, height: 844 }, axis: "top" },
+  ] as const) {
+    test(`the preview eases out ${layout}, with its pages, and can be called back`, async ({ app }) => {
+      const { page, errors } = app;
+      await page.setViewportSize(viewport);
+      await openPreview(page);
+      // Chromium can hold `display: none` back until a transition ends, Firefox
+      // cannot: the exit must not rest on that. Slowed down, so that a loaded
+      // machine still draws frames on the way.
+      await page.addStyleTag({
+        content: "#workspace { transition-behavior: normal !important; transition-duration: 1s !important; }",
+      });
+      // Where the pane stands once the entrance is over.
+      await page.waitForFunction(() => document.querySelector("#workspace")?.getAnimations().length === 0);
+
+      // Clicks away, and reads the pane in every frame until it is out of sight.
+      const frames = await page.evaluate(
+        (side) =>
+          new Promise<{ at: number; pages: number }[]>((resolve) => {
+            const workspace = document.querySelector("#workspace") as HTMLElement;
+            const pane = document.querySelector("#pdf-pane") as HTMLElement;
+            const seen: { at: number; pages: number }[] = [];
+            const look = () => {
+              const box = pane.getBoundingClientRect();
+              const shown = box.width > 0 && getComputedStyle(workspace).visibility === "visible";
+              if (!shown) return resolve(seen);
+              seen.push({ at: box[side], pages: pane.querySelectorAll("canvas.pdf-page").length });
+              requestAnimationFrame(look);
+            };
+            look();
+            document.querySelector<HTMLElement>("#start-copy")?.click();
+          }),
+        axis,
+      );
+      const places = frames.map((frame) => frame.at);
+      const between = new Set(places.filter((at) => at > places[0] + 1));
+      expect(between.size, `the pane vanished instead of leaving: ${places.join(" ")}`).toBeGreaterThan(5);
+      expect(places, "the pane turned back").toEqual([...places].sort((a, b) => a - b));
+      expect(Math.min(...frames.map((frame) => frame.pages)), "the pages left before the pane").toBe(3);
+
+      // Gone, it takes no room and no clicks.
+      await expect(page.locator("#workspace")).toBeHidden();
+      const room = await page.evaluate(() => {
+        const welcome = document.querySelector("#welcome") as HTMLElement;
+        const content = welcome.parentElement as HTMLElement;
+        return [content.clientWidth - welcome.offsetWidth, content.clientHeight - welcome.offsetHeight];
+      });
+      expect(room, "the closed preview still takes room").toEqual([0, 0]);
+
+      // Called back halfway out, it returns and stays.
+      await page.locator("#start-wizard").click();
+      await previewBuilt(page);
+      await page.evaluate(() => document.querySelector<HTMLElement>("#start-copy")?.click());
+      await expect(page.locator("#workspace")).toHaveClass("preview-out");
+      await page.evaluate(() => document.querySelector<HTMLElement>("#start-wizard")?.click());
+      await expect(page.locator("#workspace")).toHaveClass("previewing");
+      await page.waitForFunction(() => document.querySelector("#workspace")?.getAnimations().length === 0);
+      await expect(page.locator("#pdf-pane")).toBeInViewport({ ratio: 0.99 });
+      await expect(page.locator(PAGES)).toHaveCount(3);
+
+      expect(errors, "the page reported errors while the preview left").toEqual([]);
+    });
+  }
 });
 
 test("a scenario left open behind the welcome screen survives the preview, and deleting it leaves the preview working", async ({

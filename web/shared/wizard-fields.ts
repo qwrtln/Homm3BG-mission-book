@@ -210,3 +210,23 @@ export function retiled(typed: string, from: TileMode, to: TileMode): string {
   const current = stepperNumber(typed, tileRange(from).unit) ?? min;
   return stepperText(Math.min(max, Math.max(min, current)), unit);
 }
+
+/** The Round a picked suggestion goes to: the last-focused one, else the first picked; undefined when none is picked. */
+export function eventTarget({
+  selectedRounds,
+  focusedEventRound,
+}: Pick<WizardFields, "selectedRounds" | "focusedEventRound">): number | undefined {
+  if (focusedEventRound !== null && selectedRounds.includes(focusedEventRound)) return focusedEventRound;
+  return [...selectedRounds].sort((a, b) => a - b)[0];
+}
+
+/**
+ * The rule field a picked suggestion goes to: the first empty one, else a new
+ * one, at `rules.length`; undefined when every field holds a rule and there
+ * is room for no more.
+ */
+export function ruleTarget(rules: readonly string[]): number | undefined {
+  const empty = rules.findIndex((rule) => rule.trim() === "");
+  if (empty !== -1) return empty;
+  return rules.length < MAX_RULE_FIELDS ? rules.length : undefined;
+}

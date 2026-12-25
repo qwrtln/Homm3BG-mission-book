@@ -71,6 +71,9 @@ English.
   copy tells its sections apart, so no list of translated headings is needed.
   `shared/phrase-place.ts` picks the place of an inserted phrase: its own section,
   at the cursor when the cursor is there.
+- The start wizard opens the phrasebook too (`store.phrasebookTarget`): in the
+  wizard's language, on the pane's section, writing one line into a field
+  (`insertWizardPhrase()`), never into the editor.
 - The contradiction warnings and the capital-letter check know English only.
 
 ## Tests

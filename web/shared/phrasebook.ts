@@ -195,6 +195,18 @@ function phrasesUnder(lines: string[], headings: string[]): Omit<Phrase, "scenar
   return phrases;
 }
 
+/**
+ * A phrase as one line for a wizard field: no list marker, since the wizard
+ * adds its own, and wrapped lines and nested items joined by spaces.
+ */
+export function phraseLine(text: string): string {
+  return text
+    .split("\n")
+    .map((line) => line.replace(ITEM, "").trim())
+    .filter(Boolean)
+    .join(" ");
+}
+
 /** A scenario to take phrases from. */
 export interface PhraseScenario {
   /** the English source's path */

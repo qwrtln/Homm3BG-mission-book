@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { SCENARIO_TEXT } from "../../../shared/scenario-text/index.ts";
 import { MAX_RULE_FIELDS } from "../../../shared/wizard-fields.ts";
-import { addRuleField, clickRuleChip, putRuleChip, setRule } from "../../modules/wizard.ts";
+import { addRuleField, clickRuleChip, openWizardPhrasebook, putRuleChip, setRule } from "../../modules/wizard.ts";
 import { useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
 import { Chips } from "./Chips.tsx";
@@ -40,6 +40,7 @@ export function RulesPane({ hidden }: PaneProps) {
           describedBy="wizard-rule-chips-hint"
           chips={chips}
           onClick={clickRuleChip}
+          more={{ id: "wizard-rule-chips-phrasebook", onClick: () => openWizardPhrasebook("rules") }}
         />
         <p className="wizard-status" id="wizard-rule-chips-hint">
           {hint}

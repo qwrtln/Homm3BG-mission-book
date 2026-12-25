@@ -219,6 +219,7 @@ export class TemplateAnchorError extends Error {
  * Keep-markup mode leaves `*bold*`, `_italic_`, `:glyph:` names and `\`
  * escapes as typed, escapes the signs that would start code or a label, and
  * escapes a `*` or `_` left without its partner, which would stop the build.
+ * The book's `#plain("2nd")`, which the phrasebook offers, stays a command.
  * It also joins a number to the glyph after it with `~`, as the book writes it.
  *
  * @param text what the contributor typed
@@ -226,7 +227,7 @@ export class TemplateAnchorError extends Error {
 export function escapeTypst(text: string, mode: "full" | "keep-markup"): string {
   if (mode === "full") return escapeMarkup(text);
   let out = text
-    .replace(/\\.|[#$<>@`[\]]/g, (match) => (match.length > 1 ? match : `\\${match}`))
+    .replace(/\\.|#plain\("[\p{L}\p{N}]*"\)|[#$<>@`[\]]/gu, (match) => (match.length > 1 ? match : `\\${match}`))
     .replace(/(?<!:)\/(?=[/*](?!\s|$))/g, "\\/")
     // And `*/` would end a comment that never began.
     .replace(/(?<=\*)\//g, "\\/")

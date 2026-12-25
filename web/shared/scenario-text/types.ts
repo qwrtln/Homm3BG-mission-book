@@ -37,8 +37,8 @@ export interface ScenarioText {
   labels: Readonly<
     Record<"author" | "playerCount" | "resources" | "income" | "startingUnits" | "buildings" | "tilePool", string>
   >;
-  /** The == headings the wizard rewrites, without the signs. */
-  headings: Readonly<Record<"victory" | "defeat" | "rules", string>>;
+  /** The == headings of the sections the wizard writes into, without the signs. */
+  headings: Readonly<Record<"victory" | "defeat" | "events" | "rules", string>>;
   /** The word for an empty list of Town Buildings or Resources. */
   none: string;
   /** The name of a wizard run without one. */

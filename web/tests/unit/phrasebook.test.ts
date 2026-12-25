@@ -2,7 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { phrasebook } from "../../phrasebook-index.ts";
-import { extractPhrases, mergePhrases, phraseRuns, phraseSections, searchPhrases } from "../../shared/phrasebook.ts";
+import {
+  extractPhrases,
+  mergePhrases,
+  phraseLine,
+  phraseRuns,
+  phraseSections,
+  searchPhrases,
+} from "../../shared/phrasebook.ts";
 import { repoRoot } from "../helpers/repo.ts";
 
 const SOURCE = `#import "/lib/book.typ": *
@@ -145,4 +152,13 @@ test("the real book gives many phrases, with no layout left in them", () => {
     for (const { path } of scenarios) assert.match(path, /^(clash|coops|campaigns)\/[^/]+\.typ$/);
   }
   assert.ok(searchPhrases(phrases, "remove black cubes", "Timed Events").length > 0);
+});
+
+test("a phrase becomes one line for a wizard field, without list markers", () => {
+  assert.equal(phraseLine("- Gain 1~:gold:."), "Gain 1~:gold:.");
+  assert.equal(
+    phraseLine('- Choose one,\n  then stop:\n\n  - the #plain("2nd") Field\n    + or +1~:movement:.'),
+    'Choose one, then stop: the #plain("2nd") Field or +1~:movement:.',
+  );
+  assert.equal(phraseLine("A paragraph\nwrapped."), "A paragraph wrapped.");
 });
