@@ -61,7 +61,7 @@
   --sheet: #ffffff;
   --backdrop: rgba(1, 4, 9, 0.5);
   /* Marks a change on the parchment of a PDF page. */
-  --change-mark: #1fb35a;
+  --change-mark: #f0b000;
 }
 html[data-theme="dark"] {
   --ink: #e6edf3;

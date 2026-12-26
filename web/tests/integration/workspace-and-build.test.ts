@@ -660,8 +660,8 @@ test("a rebuild briefly marks on the pages where the changed words landed", asyn
       layerOpacity: Number(getComputedStyle(layer).opacity),
     };
   });
-  const green = "rgb(31, 179, 90)";
-  expect(look).toMatchObject({ background: green, shadow: `${green} 0px 0px 0px 2px`, border: "0px", opacity: "1" });
+  const yellow = "rgb(240, 176, 0)";
+  expect(look).toMatchObject({ background: yellow, shadow: `${yellow} 0px 0px 0px 2px`, border: "0px", opacity: "1" });
   expect(look.layer).toBe("pdf-changes");
   expect(look.layerOpacity).toBeGreaterThan(0);
   expect(look.layerOpacity).toBeLessThan(1);
