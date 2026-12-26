@@ -21,6 +21,10 @@ and the styling is Tailwind; see `web/app/CLAUDE.md`. All source is TypeScript.
   Opening a Typst scenario starts one (`buildOpened()` in
   `modules/workspace.ts`), and picking one in the welcome screen compiles the
   repository's copy and throws it away, to fill the caches.
+- The compiler's WASM is kept in the Cache API under its hashed address
+  (`shared/wasm-cache.ts`): GitHub Pages gives every file a new ETag on each
+  deploy, so the HTTP cache alone downloads it again. The dev server's address
+  has no hash, so nothing is kept there.
 - The worker fetches the book's files from `../repo/` when the compiler asks
   for them. The editor text and the uploads shadow files of the same path.
 - Typst has no opacity for pictures, and the book's SVG stand-in is encoded
