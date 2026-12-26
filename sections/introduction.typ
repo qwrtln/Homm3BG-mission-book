@@ -90,7 +90,13 @@
 
   #v(1fr)
 
-  #align(right, picture("art/hourglass.png", width: 90%, opacity: 20%))
+  == Write Your Own Scenario
+
+  Have an idea for a Scenario?
+  Write it in the Scenario Builder: it runs in your web browser, and there is nothing to install.
+  When it is ready, send it to us, and it can join the Draft Scenarios.
+
+  #qr-codes(width: 100pt, ("builder.png", link("https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr")[https:/\/qwrtln.github.io/ \ Homm3BG-mission-book/builder/]))
 
   #v(1fr)
 ]

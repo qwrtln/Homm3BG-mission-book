@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:58+0000\n"
+"POT-Creation-Date: 2026-12-26 22:39+0000\n"
 "PO-Revision-Date: 2025-03-29 17:21+0000\n"
 "Last-Translator: Vojtěch Růžička <kelghor@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -211,13 +211,25 @@ msgid "More often than not, it's not worth holding onto a Card for too long. It'
 msgstr ""
 
 #. type: command
-#: sections/introduction.typ:91 sections/introduction.typ:95
+#: sections/introduction.typ:91 sections/introduction.typ:101
 #, no-wrap
 msgid "#v(1fr)"
 msgstr "#v(1fr)"
 
-#. type: command
+#. type: text
 #: sections/introduction.typ:93
 #, no-wrap
-msgid "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
-msgstr "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
+msgid "Write Your Own Scenario"
+msgstr "Napište vlastní Scénář"
+
+#. type: text
+#: sections/introduction.typ:95
+#, no-wrap
+msgid "Have an idea for a Scenario? Write it in the Scenario Builder: it runs in your web browser, and there is nothing to install. When it is ready, send it to us, and it can join the Draft Scenarios."
+msgstr "Máte nápad na Scénář? Sepište ho v~Editoru Scénářů: běží ve webovém prohlížeči a~není potřeba nic instalovat. Až bude hotový, pošlete nám ho a~může se zařadit mezi Draft Scenarios."
+
+#. type: command
+#: sections/introduction.typ:99
+#, no-wrap
+msgid "#qr-codes(width: 100pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
+msgstr "#qr-codes(width: 100pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"

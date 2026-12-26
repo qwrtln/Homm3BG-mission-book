@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Homm 3BG-mission-book\n"
-"POT-Creation-Date: 2026-12-25 22:58+0000\n"
+"POT-Creation-Date: 2026-12-26 22:39+0000\n"
 "PO-Revision-Date: 2024-10-29 15:06+0000\n"
 "Last-Translator: krazanas <krazi321@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -205,13 +205,25 @@ msgid "More often than not, it's not worth holding onto a Card for too long. It'
 msgstr "Na ogół nie opłaca się zbyt długo trzymać Karty na ręce. Lepiej szybko przechodzić przez Talię, niż przez wiele Rund trzymać specjalną Kartę w~oczekiwaniu na najlepszą okazję."
 
 #. type: command
-#: sections/introduction.typ:91 sections/introduction.typ:95
+#: sections/introduction.typ:91 sections/introduction.typ:101
 #, no-wrap
 msgid "#v(1fr)"
 msgstr "#v(1fr)"
 
-#. type: command
+#. type: text
 #: sections/introduction.typ:93
 #, no-wrap
-msgid "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
-msgstr "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
+msgid "Write Your Own Scenario"
+msgstr "Stwórz własny Scenariusz"
+
+#. type: text
+#: sections/introduction.typ:95
+#, no-wrap
+msgid "Have an idea for a Scenario? Write it in the Scenario Builder: it runs in your web browser, and there is nothing to install. When it is ready, send it to us, and it can join the Draft Scenarios."
+msgstr "Masz pomysł na Scenariusz? Spisz go w~Kreatorze Scenariuszy: działa w~przeglądarce i~niczego nie trzeba instalować. Kiedy będzie gotowy, wyślij go do nas, a~może trafić do książeczki Draft Scenarios."
+
+#. type: command
+#: sections/introduction.typ:99
+#, no-wrap
+msgid "#qr-codes(width: 100pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
+msgstr "#qr-codes(width: 100pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
