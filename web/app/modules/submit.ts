@@ -1,7 +1,7 @@
 // The "Before you open a pull request" dialog: what still stands between the
-// scenario and a pull request. The rules
-// themselves live in shared/submit-gates.ts and the dialog is
-// components/workspace/SubmitDialog.tsx; this module asks it and waits for the answer.
+// scenario and a pull request. The rules themselves live in
+// shared/submit-gates.ts and the dialog is components/workspace/SubmitDialog.tsx;
+// this module asks it and waits for the answer.
 
 import { scenarioLanguage } from "../../shared/languages.ts";
 import { type Blocker, submitBlockers } from "../../shared/submit-gates.ts";

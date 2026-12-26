@@ -362,6 +362,53 @@ test.describe("the reminder after a contributor's save", () => {
     await expect(reminder(page)).toBeHidden();
   });
 
+  test("stays away, and leaves Open PR hidden, when another scenario was opened during the save", async ({ app }) => {
+    const { page } = app;
+    await signInAs(page, { reminder: true });
+    await openBlankClash(page);
+    let release: () => void = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let ended: () => void = () => {};
+    const saved = new Promise<void>((resolve) => {
+      ended = resolve;
+    });
+    // Registered after the GitHub stub, so it runs first: holds the last request of the save.
+    await page.route(/\/git\/refs\/heads\//, async (route) => {
+      if (route.request().method() !== "PATCH") return route.fallback();
+      await held;
+      await route.fallback();
+      ended();
+    });
+    await page.locator("#github-save").click();
+    await expect(page.locator("#status-text")).toContainText("Saving");
+
+    await page.locator("#back-to-welcome").click();
+    await page.locator("#scratch-clash").click();
+    await page.locator("#scenario-name").fill("Another Probe");
+    await page.locator("#go").click();
+    await expect(page.locator("#scenario-title")).toHaveText("Another Probe");
+    await expect(page.locator("#status-text")).toHaveText(BUILT_STATUS);
+    release();
+    await saved;
+    await expect(page.locator("#github-save")).toBeEnabled();
+
+    await expect(reminder(page)).toBeHidden();
+    await expect(page.locator("#github-open-pr")).toBeHidden();
+    expect(await page.evaluate(() => window.__lastSaveTarget?.())).toBeNull();
+  });
+
+  test("stays away when GitHub already has a pull request for the branch", async ({ app }) => {
+    const { page } = app;
+    await signInAs(page, { reminder: true });
+    await page.route(/\/pulls\?/, (route) => route.fulfill({ status: 200, json: [{ html_url: PR_URL, number: 7 }] }));
+    await openBlankClash(page);
+    await page.locator("#github-save").click();
+    await expect(page.locator("#github-pr-link")).toBeVisible();
+    await expect(reminder(page)).toBeHidden();
+  });
+
   test("stays away from a scenario in another language", async ({ app }) => {
     const { page } = app;
     await signInAs(page, { reminder: true });

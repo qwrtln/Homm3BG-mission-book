@@ -77,6 +77,13 @@ export function stopPullRequestRecheck(): void {
   disarmRecheck?.();
 }
 
+/** After a contributor's save: suggests a pull request, unless GitHub already has one for the branch. */
+async function remindToSubmit(saved: SaveTarget): Promise<void> {
+  if (saved.isMember) return;
+  if (store.getState().prUrl === null) await checkExistingPullRequest();
+  offerSubmitReminder(saved);
+}
+
 /** Save: pushes the open scenario to its branch. Opening a PR is a separate action, below. */
 export async function saveToGithub(): Promise<void> {
   const sourcePath = store.getState().chosenPath;
@@ -94,10 +101,15 @@ export async function saveToGithub(): Promise<void> {
   });
   syncCategoryControl();
   setStatus("Saving…", { spinning: true });
+  // Opening another scenario, or signing out, replaces this set. The save then
+  // still lands on its branch, but the open scenario is not the saved one.
+  const uploadsAtStart = githubSaveState.committedUploads;
+  const superseded = (): boolean => githubSaveState.committedUploads !== uploadsAtStart;
   try {
     let context = getGithubContext();
     if (!context) {
       context = await discoverGithubContext(token);
+      if (superseded()) return;
       setGithubContext(context);
     }
     const savedText = requireEditor().getText();
@@ -115,6 +127,7 @@ export async function saveToGithub(): Promise<void> {
       mode: githubSaveState.edit ? "edit" : "new",
       startOver: githubSaveState.edit?.startOver ?? false,
     });
+    if (superseded()) return;
     // The reset happened with this save; from here on the branch is built upon.
     if (githubSaveState.edit) githubSaveState.edit.startOver = false;
     githubSaveState.lastSaveTarget = saved;
@@ -133,7 +146,7 @@ export async function saveToGithub(): Promise<void> {
     }
     store.setState({ openPrVisible: true });
     setStatus(`Saved to ${saved.owner}/${saved.repo}@${saved.branch}.`, { tone: "ok" });
-    offerSubmitReminder(saved);
+    void remindToSubmit(saved);
   } catch (error) {
     setStatus(githubFailure(error, "Save failed"), { tone: "bad" });
   } finally {
