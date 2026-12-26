@@ -6,8 +6,10 @@ import test from "node:test";
 
 import {
   anchorScrollTop,
+  centrePages,
   drawOrder,
   easeInOutCubic,
+  revealScroll,
   scrollAnchor,
   stackPages,
   ZOOM_STEPS,
@@ -91,4 +93,35 @@ test("the eased scroll starts and ends slow, and is halfway at half time", () =>
   assert.equal(easeInOutCubic(1), 1);
   assert.ok(easeInOutCubic(0.1) < 0.01);
   assert.ok(easeInOutCubic(0.9) > 0.99);
+});
+
+test("pages are centred, in content as wide as the pane or the widest page", () => {
+  assert.deepEqual(centrePages([376], 12, 401), { lefts: [12.5], width: 401 });
+  assert.deepEqual(centrePages([800, 600], 12, 400), { lefts: [12, 112], width: 824 });
+});
+
+test("a change in view, or none, moves nothing", () => {
+  const view = { left: 100, top: 100, width: 400, height: 300 };
+  assert.equal(revealScroll([], view), null);
+  assert.equal(revealScroll([{ left: 100, top: 100, width: 400, height: 20 }], view), null);
+  // Wider than the view, with its start at the view's side.
+  assert.equal(revealScroll([{ left: 116, top: 200, width: 900, height: 20 }], view), null);
+});
+
+test("a change out of view moves only the direction it is out in", () => {
+  const view = { left: 100, top: 100, width: 400, height: 300 };
+  const to = (left: number, top: number, width = 50) => revealScroll([{ left, top, width, height: 20 }], view);
+  assert.deepEqual(to(200, 900), { left: 100, top: 800 });
+  assert.deepEqual(to(700, 200), { left: 366, top: 100 });
+  assert.deepEqual(to(40, 200), { left: 24, top: 100 });
+  assert.deepEqual(to(5, 200), { left: 0, top: 100 });
+  assert.deepEqual(to(700, 900), { left: 366, top: 800 });
+  // Wider than the view: its start, with the margin.
+  assert.deepEqual(to(700, 200, 900), { left: 684, top: 100 });
+});
+
+test("of changes on one line, the view goes to the nearer side", () => {
+  const view = { left: 300, top: 0, width: 200, height: 300 };
+  const places = [900, 200].map((left) => ({ left, top: 50, width: 50, height: 20 }));
+  assert.deepEqual(revealScroll(places, view), { left: 184, top: 0 });
 });
