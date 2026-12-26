@@ -6,6 +6,7 @@
 import { flushSync } from "react-dom";
 import { isLatexDraft } from "../../shared/build-plan.ts";
 import { mapLine } from "../../shared/line-diff.ts";
+import type { PlacedMap } from "../../shared/map-place.ts";
 import { changedRects, type PageRect } from "../../shared/page-diff.ts";
 import { sourceLine, type TextRun } from "../../shared/page-match.ts";
 import {
@@ -22,6 +23,7 @@ import {
 import { buildKeyLabel, LATEX_DRAFT_NOTICE } from "../modules/dom.ts";
 import { getEditor, requireEditor } from "../modules/editor-api.ts";
 import { type BuildErrorState, type PdfPaneContent, previewShown, store, type WorkspaceState } from "../store.ts";
+import { attachMapDrag, type MapDrag } from "./map-drag.ts";
 import { pageText } from "./page-text.ts";
 import { layOutPages, markChanges, PAGE_MARGIN, type PageSize, pageBoxes, type Sheet } from "./pages.ts";
 import { dropPaneWorker, openDocument, type PdfDocument, type PdfLoadingTask } from "./pdfjs.ts";
@@ -55,6 +57,8 @@ interface ShownDocument {
   source: string;
   path: string | null;
   text: Map<number, Promise<TextRun[]>>;
+  /** where the compiler put the pinned maps */
+  maps: readonly PlacedMap[];
 }
 
 /** Null for a placeholder. */
@@ -76,6 +80,35 @@ let loadTicket = 0;
 let renderTicket = 0;
 
 let errorSeq = 0;
+
+/** What moves a map in the source once the reader dragged it on a page. */
+export interface MapMover {
+  movable(maps: readonly PlacedMap[], index: number): boolean;
+  drop(maps: readonly PlacedMap[], index: number, page: number, box: PageRect): void;
+  captionMovable(maps: readonly PlacedMap[], index: number, caption: number): boolean;
+  dropCaption(maps: readonly PlacedMap[], index: number, caption: number, box: PageRect): void;
+  open(maps: readonly PlacedMap[], index: number): void;
+}
+
+// Set by modules/map-move.ts, which imports the build and so this module.
+let mover: MapMover | null = null;
+let mapDrag: MapDrag | null = null;
+
+/** Says what moves the maps. */
+export function setMapMover(value: MapMover): void {
+  mover = value;
+}
+
+/** Puts the maps' handles back over the pages as they are. */
+export function refreshMaps(): void {
+  mapDrag?.refresh();
+}
+
+/** Whether the pages show the scenario open in the editor. */
+function showsOpenScenario(): boolean {
+  const state = store.getState();
+  return shown !== null && shown.path !== null && shown.path === state.chosenPath && !previewShown(state);
+}
 
 function requirePane(): PaneElements {
   if (pane === null) throw new Error("The PDF pane is not mounted yet.");
@@ -114,6 +147,7 @@ function stretchPages(paneWidth: number): void {
   });
   body.scrollTop = anchorScrollTop(pageBoxes(pages), anchor);
   body.scrollLeft = across * body.scrollWidth - body.clientWidth / 2;
+  refreshMaps();
 }
 
 /** What the PDF pane says with nothing built yet. */
@@ -164,11 +198,25 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
   });
   observer.observe(body);
   pages.addEventListener("dblclick", jumpFromPage);
+  mapDrag = attachMapDrag({
+    body,
+    container: () => pages.querySelector<HTMLElement>(".pdf-pages"),
+    sizes: () => drawnSizes,
+    maps: () => shown?.maps ?? [],
+    movable: (index) => showsOpenScenario() && shown !== null && (mover?.movable(shown.maps, index) ?? false),
+    captionMovable: (index, caption) => shown !== null && (mover?.captionMovable(shown.maps, index, caption) ?? false),
+    onCaptionDrop: (index, caption, box) => shown && mover?.dropCaption(shown.maps, index, caption, box),
+    runs: (page) => (shown ? readText(shown, page) : Promise.resolve([])),
+    onDrop: (index, page, box) => shown && mover?.drop(shown.maps, index, page, box),
+    onOpen: (index) => shown && mover?.open(shown.maps, index),
+  });
 
   return () => {
     observer.disconnect();
     body.removeEventListener("scroll", onScroll);
     pages.removeEventListener("dblclick", jumpFromPage);
+    mapDrag?.detach();
+    mapDrag = null;
     clearTimeout(settle);
     pane = null;
   };
@@ -304,7 +352,7 @@ export function jumpToLine(line: number): void {
  *   makes the PDF stale
  * @param options path is the scenario the PDF shows, which names the download;
  *   it defaults to the one in the editor. uploads is the uploadsSignature the
- *   build compiled with. before is the last build's text: what changed since is
+ *   build compiled with. maps is where the pinned maps stand. before is the last build's text: what changed since is
  *   marked briefly, from the moment the pages show. onText takes this
  *   document's text, which is the next build's before
  */
@@ -314,11 +362,13 @@ export async function showPdf(
   {
     path = store.getState().chosenPath,
     uploads,
+    maps = [],
     before,
     onText,
   }: {
     path?: string | null;
     uploads: string;
+    maps?: readonly PlacedMap[];
     before?: TextRun[][];
     onText?: (text: TextRun[][]) => void;
   },
@@ -343,7 +393,7 @@ export async function showPdf(
     }
     // The old pages are already drawn, so the old document can go now.
     shown?.task.destroy();
-    shown = { task, doc, pageCount: doc.numPages, source, path, text: new Map() };
+    shown = { task, doc, pageCount: doc.numPages, source, path, text: new Map(), maps };
     const current = shown;
     const text = documentText(current).then((read) => {
       onText?.(read);
@@ -550,6 +600,8 @@ async function renderPages(
   drawnSizes = sheets.map((sheet) => sheet.size);
   body.scrollTop = anchorScrollTop(pageBoxes(container), anchor);
   body.scrollLeft = across * body.scrollWidth - body.clientWidth / 2;
+
+  refreshMaps();
 
   const scrolled = moveTo === null ? Promise.resolve() : scrollEased(body, moveTo, ticket);
 

@@ -13,7 +13,8 @@
 //
 // A test that needs a particular result (a failed build, given diagnostics)
 // sets globalThis.__stubCompileResult to a function; every compile then
-// answers with what it returns for the request: { pdf, diagnostics }.
+// answers with what it returns for the request: { pdf, diagnostics, maps }.
+// Without maps the reply has none to drag: [].
 //
 // globalThis.__stubEngine is the running worker; its reply() sends the page any
 // message the real one could.
@@ -93,8 +94,8 @@
       const result =
         typeof globalThis.__stubCompileResult === "function"
           ? await globalThis.__stubCompileResult(request)
-          : { pdf: fakePdfBytes(), diagnostics: [] };
-      this.reply({ type: "compiled", id: request.id, ...result });
+          : { pdf: fakePdfBytes(), diagnostics: [], maps: [] };
+      this.reply({ type: "compiled", id: request.id, maps: [], ...result });
     }
 
     terminate() {

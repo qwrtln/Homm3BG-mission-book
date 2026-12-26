@@ -29,7 +29,7 @@ import { previewShown, store } from "../store.ts";
 import { basenameNoExt, LATEX_DRAFT_NOTICE } from "./dom.ts";
 import { offerDownloadCallout } from "./download-callout.ts";
 import { requireEditor } from "./editor-api.ts";
-import { type CompileJob, compile, engineReady, ensureEngine, restartEngine } from "./engine.ts";
+import { type CompileJob, type CompileResult, compile, engineReady, ensureEngine, restartEngine } from "./engine.ts";
 import { setBuilding, setBuildPhase, setStatus } from "./status.ts";
 
 // client-zip is imported lazily, by the first project download or PNG export of
@@ -183,6 +183,24 @@ export async function runBuild({ quiet = false }: BuildOptions = {}): Promise<vo
   }
 }
 
+/** The compiler's job for one scenario's text and uploads. */
+function jobFor(path: string, text: string, uploads: ReadonlyMap<string, Uint8Array>): CompileJob {
+  const plan = planBuild(path, scenarioLanguage(text));
+  const files: CompileJob["files"] = [...uploads]
+    .filter(([upload]) => upload !== plan.source)
+    .map(([upload, content]) => ({ path: upload, content }));
+  files.push({ path: plan.source, content: text });
+  return { ...plan, files };
+}
+
+/** Compiles the open scenario with another text, and shows nothing of it. Null with no scenario open. */
+export async function compileText(text: string): Promise<CompileResult | null> {
+  const { chosenPath, uploadedFiles } = store.getState();
+  if (!chosenPath) return null;
+  await ensureEngine();
+  return compile(jobFor(chosenPath, text, uploadedFiles));
+}
+
 /** Shows that a build runs. The last PDF stays readable meanwhile; with none, the pane says why it waits. */
 function showProgress(): void {
   if (!store.getState().building) setBuilding(true);
@@ -233,19 +251,15 @@ async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
 
     if (build.dropped) return;
     if (store.getState().building) showProgress();
-    const plan = planBuild(chosenPath, scenarioLanguage(source));
-    const files: CompileJob["files"] = [...uploads]
-      .filter(([path]) => path !== plan.source)
-      .map(([path, content]) => ({ path, content }));
-    files.push({ path: plan.source, content: source });
+    const job = jobFor(chosenPath, source, uploads);
 
     // Only the worker can end a compile, so a stop from here on ends it.
     signal.addEventListener("abort", restartEngine, { once: true });
-    const result = await untilAborted(compile({ ...plan, files }), signal);
+    const result = await untilAborted(compile(job), signal);
     signal.removeEventListener("abort", restartEngine);
 
     if (build.dropped) return;
-    const diagnostics = atScenarioPath(result.diagnostics, plan.source, chosenPath);
+    const diagnostics = atScenarioPath(result.diagnostics, job.source, chosenPath);
 
     if (result.pdf) {
       store.setState({ buildError: null });
@@ -255,6 +269,7 @@ async function buildOnce({ quiet = false }: BuildOptions): Promise<void> {
         // The editor's builds take the path open when the pages arrive; the preview has its own.
         path: preview ? chosenPath : undefined,
         uploads: inputs.uploads,
+        maps: result.maps,
         before: textByScenario.get(chosenPath),
         onText: (text) => textByScenario.set(chosenPath, text),
       });

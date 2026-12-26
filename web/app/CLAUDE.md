@@ -112,11 +112,14 @@ or the deploy allow-list names it.
   puts a scenario in the editor calls `dropBuild()` before it replaces
   `chosenPath`, and `buildOpened()` as its last step. `pdf/` holds the pdf.js side:
   `pdfjs.ts` (lazy load), `pages.ts` (canvas drawing, change marks, PNG export),
-  `page-text.ts` (a page's text runs, for the double-click jump)
+  `page-text.ts` (a page's text runs, for the double-click jump),
+  `map-drag.ts` (the handles over the maps, and the drag)
   and `view.ts` (which document the pane shows, redraws, zoom). The pages are
   drawn into a host element React never gives children. The stale-PDF notice
   is derived at render: `showsStale()` in `modules/status.ts` compares
   `editorText` with the PDF's source and `editCount` with `statusEditCount`.
+- `modules/map-move.ts` writes a dragged map into the editor and builds. `pdf/view.ts`
+  reaches it through `setMapMover()`, since it imports the build and so the view.
 - A new dialog or region goes in `components/` and is rendered by `App.tsx`.
 
 ## Styles
