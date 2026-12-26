@@ -1,26 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CHECKLIST_ITEMS, pullRequestBody, submitBlockers, submitRequirements } from "../../shared/submit-checklist.ts";
+import { mustBeBuilt, submitBlockers } from "../../shared/submit-gates.ts";
 
-// --- the items --------------------------------------------------------------
+// --- mustBeBuilt --------------------------------------------------------------
 
-test("the checklist holds the four items in order, frozen", () => {
-  assert.deepEqual(
-    CHECKLIST_ITEMS.map((item) => item.id),
-    ["playtested", "proofread", "official-terms", "layout-checked"],
-  );
-  assert.ok(Object.isFrozen(CHECKLIST_ITEMS));
-  assert.ok(CHECKLIST_ITEMS.every((item) => Object.isFrozen(item)));
-});
-
-// --- submitRequirements -------------------------------------------------------
-
-test("a new scenario needs the checklist and the gates", () => {
-  assert.deepEqual(submitRequirements({ mode: "new" }), { checklist: true, gates: true });
-});
-
-test("an in-place edit needs neither", () => {
-  assert.deepEqual(submitRequirements({ mode: "edit" }), { checklist: false, gates: false });
+test("only a new Typst scenario must be saved and built first", () => {
+  assert.equal(mustBeBuilt({ mode: "new" }), true);
+  assert.equal(mustBeBuilt({ mode: "new", latex: true }), false);
+  assert.equal(mustBeBuilt({ mode: "edit" }), false);
 });
 
 // --- submitBlockers -----------------------------------------------------------
@@ -73,26 +60,4 @@ test("blockers come in the order unsaved, unbuilt, building", () => {
     "unbuilt",
     "building",
   ]);
-});
-
-// --- pullRequestBody ----------------------------------------------------------
-
-test("with no items the body is the fixed line alone", () => {
-  assert.equal(pullRequestBody([]), "Edited in the browser mission book editor.");
-});
-
-test("with the four items the body lists each ticked, then the fixed line", () => {
-  assert.equal(
-    pullRequestBody(CHECKLIST_ITEMS),
-    [
-      "### Pre-submit checklist",
-      "",
-      "- [x] **Playtested:** I have played this scenario at least once, with the Player Count it lists.",
-      "- [x] **Proofread:** I have proofread all the text: flavor text, setup, rules and victory conditions.",
-      "- [x] **Official terms:** I use official game terms exactly as the rulebooks write them, e.g. *Quick Combat*, not *Quick Fight*.",
-      "- [x] **Layout checked:** I read through the compiled PDF preview. The layout, map and icons look right.",
-      "",
-      "Edited in the browser mission book editor.",
-    ].join("\n"),
-  );
 });

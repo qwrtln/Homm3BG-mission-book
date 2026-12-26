@@ -1,14 +1,14 @@
 // Tier 2. The gate in front of "Open PR": a new scenario must be saved and
-// built from its saved text, and whoever opens the pull request, project
-// member or not, ticks the pre-submit checklist first. The engine is stubbed and GitHub is
+// built from its saved text. Then the reminder that follows a contributor's
+// save. The engine is stubbed and GitHub is
 // faked, as in github.test.ts and member-modes.test.ts; the sign-in is a
 // token seeded into localStorage.
 
 import type { Locator, Page } from "@playwright/test";
 
-import { UPSTREAM_OWNER, UPSTREAM_REPO } from "../../shared/github-contrib.ts";
-import { CHECKLIST_ITEMS, pullRequestBody } from "../../shared/submit-checklist.ts";
+import { PULL_REQUEST_BODY, UPSTREAM_OWNER, UPSTREAM_REPO } from "../../shared/github-contrib.ts";
 import { editorBox, editorText, setEditorText } from "../helpers/editor.ts";
+import { muteSubmitReminder } from "../stubs/install-stubs.ts";
 import { BUILT_STATUS, engineCalls, expect, type GithubRoute, openScenarioList, test } from "./fixtures.ts";
 import { holdCompiles, stopOpeningBuild } from "./workspace.ts";
 
@@ -21,6 +21,7 @@ interface RecordedRequest {
 const TOKEN_KEY = "github_token";
 const TOKEN = "gh-tier2-token";
 const LOGIN = "octotester";
+const BRANCH = `scenario-editor/${LOGIN}/submit-probe`;
 const UPSTREAM_PATH = `/repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`;
 const PR_URL = `https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/pull/7`;
 
@@ -72,7 +73,9 @@ function routes(list: GithubRoute[]): [GithubRoute[], { scope: "test"; option: t
   return [list, { scope: "test", option: true }];
 }
 
-async function signInAs(page: Page): Promise<void> {
+/** Signs in. The reminder after a save stays away unless the test asks for it. */
+async function signInAs(page: Page, { reminder = false } = {}): Promise<void> {
+  if (!reminder) await muteSubmitReminder(page, BRANCH);
   await page.addInitScript(([key, token]) => localStorage.setItem(key, token), [TOKEN_KEY, TOKEN]);
   await page.reload();
   await expect(page.locator("#github-status")).not.toHaveAttribute("hidden");
@@ -102,7 +105,7 @@ function createdPulls(seen: RecordedRequest[]): { title: string; body: string }[
 /** Picks the blank Clash template, names it and presses "Open editor". */
 async function pickBlankClash(page: Page): Promise<void> {
   await page.locator("#scratch-clash").click();
-  await page.locator("#scenario-name").fill("Checklist Probe");
+  await page.locator("#scenario-name").fill("Submit Probe");
   await page.locator("#go").click();
   await expect(page.locator("#workspace")).toBeVisible();
 }
@@ -137,14 +140,6 @@ async function edit(page: Page): Promise<void> {
   await expect(page.locator("#unsaved-note")).toBeVisible();
 }
 
-function boxes(page: Page): Locator {
-  return page.locator("#submit-checklist input[type=checkbox]");
-}
-
-async function tickAll(page: Page): Promise<void> {
-  for (const box of await boxes(page).all()) await box.check();
-}
-
 /**
  * Clicks Open PR and waits for the dialog.
  *
@@ -171,7 +166,7 @@ async function expectBlockers(page: Page, expected: string[]): Promise<void> {
 test.describe("a contributor opening a new scenario's pull request", () => {
   test.use({ githubRoutes: routes([...identityRoutes({ push: false }), ...SAVE_AND_PR_ROUTES]) });
 
-  test("saved but never built: the build condition is listed and the checklist cannot be ticked", async ({ app }) => {
+  test("saved but never built: the build condition is listed and nothing can be confirmed", async ({ app }) => {
     const { page } = app;
     await signInAs(page);
     await openUnbuiltClash(page);
@@ -179,12 +174,10 @@ test.describe("a contributor opening a new scenario's pull request", () => {
 
     await openDialog(page);
     await expectBlockers(page, [UNBUILT]);
-    await expect(boxes(page)).toHaveCount(CHECKLIST_ITEMS.length);
-    for (const box of await boxes(page).all()) await expect(box).toBeDisabled();
     await expect(page.locator("#submit-confirm")).toBeDisabled();
   });
 
-  test("built then edited: save, then build, then only the ticks remain", async ({ app }) => {
+  test("built then edited: save, then build, then the pull request opens without a dialog", async ({ app }) => {
     const { page } = app;
     await signInAs(page);
     await openBlankClash(page);
@@ -193,8 +186,6 @@ test.describe("a contributor opening a new scenario's pull request", () => {
 
     await openDialog(page);
     await expectBlockers(page, [UNSAVED]);
-    // Built but not saved is not enough: the checklist stays locked.
-    for (const box of await boxes(page).all()) await expect(box).toBeDisabled();
     await page.locator("#submit-cancel").click();
 
     await save(page);
@@ -203,11 +194,13 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     await page.locator("#submit-cancel").click();
 
     await build(page);
-    await openDialog(page);
-    await expectBlockers(page, []);
-    await expect(page.locator("#submit-confirm")).toBeDisabled();
-    await tickAll(page);
-    await expect(page.locator("#submit-confirm")).toBeEnabled();
+    const seen = recordGithubRequests(page);
+    await page.locator("#github-open-pr").click();
+    await expect(page.locator("#github-pr-link")).toBeVisible();
+    await expect(page.locator("#submit-dialog")).toBeHidden();
+    const pulls = createdPulls(seen);
+    expect(pulls).toHaveLength(1);
+    expect(pulls[0].body).toBe(PULL_REQUEST_BODY);
   });
 
   test("an upload changed and saved after the build: the build condition is listed", async ({ app }) => {
@@ -247,7 +240,6 @@ test.describe("a contributor opening a new scenario's pull request", () => {
 
     await openDialog(page);
     await expectBlockers(page, [UNBUILT, BUILDING]);
-    await expect(boxes(page).first()).toBeDisabled();
     await expect(page.locator("#submit-confirm")).toBeDisabled();
 
     await page.evaluate(() => {
@@ -255,8 +247,11 @@ test.describe("a contributor opening a new scenario's pull request", () => {
       globalThis.__releaseCompileHold?.();
     });
     await expectBlockers(page, []);
-    await tickAll(page);
-    await expect(page.locator("#submit-confirm")).toBeEnabled();
+    await expect(page.locator("#submit-title")).toHaveText("Ready to open a pull request");
+    const seen = recordGithubRequests(page);
+    await page.locator("#submit-confirm").click();
+    await expect(page.locator("#github-pr-link")).toBeVisible();
+    expect(createdPulls(seen)).toHaveLength(1);
   });
 
   test("a scenario in another language saves, but gets no pull request until it is in English", async ({ app }) => {
@@ -271,7 +266,6 @@ test.describe("a contributor opening a new scenario's pull request", () => {
 
     await openDialog(page);
     await expect(page.locator("#submit-blockers li")).toHaveText([FOREIGN]);
-    await expect(page.locator("#submit-checklist")).toBeHidden();
     await expect(page.locator("#submit-confirm")).toBeDisabled();
     await page.locator("#submit-cancel").click();
     expect(createdPulls(seen)).toEqual([]);
@@ -306,74 +300,95 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     await expectBlockers(page, [UNBUILT]);
   });
 
-  test("all met: Cancel unticks every box again, and ticked by keyboard the pull request carries the checklist", async ({
-    app,
-  }) => {
+  test("Escape cancels and hands focus back to Open PR", async ({ app }) => {
     const { page } = app;
     await signInAs(page);
-    await openBlankClash(page);
+    await openUnbuiltClash(page);
     await save(page);
     const seen = recordGithubRequests(page);
 
-    // Cancel, then reopen: every box is unticked again.
     await openDialog(page);
-    await tickAll(page);
-    await page.locator("#submit-cancel").click();
-    await expect(page.locator("#submit-dialog")).toBeHidden();
-    await openDialog(page);
-    for (const box of await boxes(page).all()) await expect(box).not.toBeChecked();
-    await expect(page.locator("#submit-confirm")).toBeDisabled();
-
-    // Escape cancels too, and hands focus back to Open PR.
+    await expect(page.locator("#submit-cancel")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(page.locator("#submit-dialog")).toBeHidden();
     await expect(page.locator("#github-open-pr")).toBeFocused();
     expect(createdPulls(seen)).toEqual([]);
-    await expect(page.locator("#status-text")).not.toContainText("PR");
+  });
+});
 
-    await openDialog(page);
-    await expectBlockers(page, []);
-    await expect(page.locator("#submit-cancel")).toBeFocused();
-    // Tab reaches every box, and Space ticks it.
-    await boxes(page).first().focus();
-    for (let i = 0; i < CHECKLIST_ITEMS.length; i += 1) {
-      await expect(boxes(page).nth(i)).toBeFocused();
-      await page.keyboard.press("Space");
-      await expect(boxes(page).nth(i)).toBeChecked();
-      await page.keyboard.press("Tab");
-    }
-    await expect(page.locator("#submit-dialog em").first()).toHaveText("Quick Combat");
-    await page.locator("#submit-confirm").click();
+test.describe("the reminder after a contributor's save", () => {
+  test.use({ githubRoutes: routes([...identityRoutes({ push: false }), ...SAVE_AND_PR_ROUTES]) });
 
-    await expect(page.locator("#submit-dialog")).toBeHidden();
+  const reminder = (page: Page): Locator => page.getByRole("dialog", { name: "Saved. Send it in?" });
+
+  test("shows once a day for a scenario, and Not yet leaves its word in the status bar", async ({ app }) => {
+    const { page } = app;
+    await signInAs(page, { reminder: true });
+    await openBlankClash(page);
+    await page.locator("#github-save").click();
+    await expect(reminder(page)).toBeVisible();
+    await page.locator("#reminder-later").click();
+    await expect(reminder(page)).toBeHidden();
+    await expect(page.locator("#status-text")).toHaveText("Saved. Not sent yet.");
+    await expect(page.locator("#github-open-pr")).toBeVisible();
+
+    await edit(page);
+    await save(page);
+    await expect(reminder(page)).toBeHidden();
+
+    // A day later it is due again.
+    await page.evaluate((branch) => {
+      const shown = Date.now() - 24 * 60 * 60 * 1000;
+      localStorage.setItem("wasm-scenario-builder:submit-reminder", JSON.stringify({ [branch]: shown }));
+    }, BRANCH);
+    await edit(page);
+    await page.locator("#github-save").click();
+    await expect(reminder(page)).toBeVisible();
+  });
+
+  test("Open pull request in it opens the pull request, and later saves stay quiet", async ({ app }) => {
+    const { page } = app;
+    await signInAs(page, { reminder: true });
+    await openBlankClash(page);
+    const seen = recordGithubRequests(page);
+    await page.locator("#github-save").click();
+    await page.locator("#reminder-open-pr").click();
     await expect(page.locator("#github-pr-link")).toBeVisible();
-    const pulls = createdPulls(seen);
-    expect(pulls).toHaveLength(1);
-    expect(pulls[0].body).toBe(pullRequestBody(CHECKLIST_ITEMS));
+    expect(createdPulls(seen)).toHaveLength(1);
+
+    await page.evaluate(() => localStorage.removeItem("wasm-scenario-builder:submit-reminder"));
+    await edit(page);
+    await save(page);
+    await expect(reminder(page)).toBeHidden();
+  });
+
+  test("stays away from a scenario in another language", async ({ app }) => {
+    const { page } = app;
+    await signInAs(page, { reminder: true });
+    await openBlankClash(page);
+    const english = await editorText(page);
+    await setEditorText(page, english.replace("#scenario(", '#set text(lang: "pl")\n\n#scenario('));
+    await save(page);
+    await expect(reminder(page)).toBeHidden();
   });
 });
 
 test.describe("a member opening a new scenario's pull request", () => {
   test.use({ githubRoutes: routes([...identityRoutes({ push: true }), ...SAVE_AND_PR_ROUTES]) });
 
-  test("saved and built: the checklist is asked for, and the pull request carries it", async ({ app }) => {
+  test("saved and built: no reminder and no dialog, and the pull request opens", async ({ app }) => {
     const { page } = app;
-    await signInAs(page);
+    await signInAs(page, { reminder: true });
     await openBlankClash(page);
     await save(page);
+    await expect(page.locator("#submit-reminder")).toBeHidden();
     const seen = recordGithubRequests(page);
 
-    await openDialog(page);
-    await expectBlockers(page, []);
-    await expect(boxes(page)).toHaveCount(CHECKLIST_ITEMS.length);
-    await expect(page.locator("#submit-confirm")).toBeDisabled();
-    await tickAll(page);
-    await page.locator("#submit-confirm").click();
+    await page.locator("#github-open-pr").click();
 
     await expect(page.locator("#github-pr-link")).toBeVisible();
-    const pulls = createdPulls(seen);
-    expect(pulls).toHaveLength(1);
-    expect(pulls[0].body).toBe(pullRequestBody(CHECKLIST_ITEMS));
+    await expect(page.locator("#submit-dialog")).toBeHidden();
+    expect(createdPulls(seen)).toHaveLength(1);
   });
 });
 

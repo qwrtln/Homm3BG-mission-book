@@ -1,6 +1,5 @@
 import { toLatin } from "./latin-letters.ts";
 import { isScenarioFile, withoutExtension } from "./scenario-name.ts";
-import { pullRequestBody } from "./submit-checklist.ts";
 
 export const UPSTREAM_OWNER = "qwrtln";
 export const UPSTREAM_REPO = "Homm3BG-mission-book";
@@ -972,6 +971,9 @@ export function pullRequestTitle(mode: "new" | "edit", scenarioName: string): st
   return mode === "edit" ? `Update ${scenarioName}` : `New scenario: ${scenarioName}`;
 }
 
+/** The description of every pull request the builder opens. */
+export const PULL_REQUEST_BODY = "Edited in the browser mission book editor.";
+
 /**
  * The github.com compare page that opens a pull request with its title and
  * body filled in, for a token that may not create one through the API.
@@ -1006,9 +1008,6 @@ export function compareUrl({
  * head.
  *
  * An existing pull request is returned as it is; its body is not updated.
- *
- * @param request.body the pull request description; defaults to the fixed
- *   line with no checklist
  */
 export async function ensurePullRequest(
   token: string,
@@ -1018,8 +1017,7 @@ export async function ensurePullRequest(
     scenarioName,
     isMember,
     mode = "new",
-    body = pullRequestBody([]),
-  }: { owner: string; branch: string; scenarioName: string; isMember: boolean; mode?: "new" | "edit"; body?: string },
+  }: { owner: string; branch: string; scenarioName: string; isMember: boolean; mode?: "new" | "edit" },
 ): Promise<GithubPullRequest> {
   const upstream = await getUpstreamRepo(token);
   const base = upstream.default_branch;
@@ -1035,7 +1033,7 @@ export async function ensurePullRequest(
       title: pullRequestTitle(mode, scenarioName),
       head,
       base,
-      body,
+      body: PULL_REQUEST_BODY,
     }),
   });
 }
