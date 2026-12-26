@@ -231,5 +231,5 @@ msgstr "Есть идея сценария? Запишите её в конст�
 #. type: command
 #: sections/introduction.typ:99
 #, no-wrap
-msgid "#qr-codes(width: 100pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
-msgstr "#qr-codes(width: 98pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
+msgid "#qr-codes(width: 100pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=link\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
+msgstr "#qr-codes(width: 98pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=link\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
