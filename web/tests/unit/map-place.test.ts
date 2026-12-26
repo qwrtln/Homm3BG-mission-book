@@ -16,6 +16,8 @@ import {
 const CM = 72 / 2.54;
 const box = { left: 2 * CM, top: 3 * CM, width: 8 * CM, height: 4 * CM };
 const boxed = "width: 8cm, at: (6cm, 5cm)";
+/** The place on the page of a map 9 cm wide. */
+const was = { ...box, width: 9 * CM, height: 4.5 * CM };
 
 const placed = (name: string): PlacedMap => ({ name, page: 1, captions: [], ...box });
 
@@ -85,11 +87,18 @@ test("counts unmovable maps of the name", () => {
 
 test("writes the box and nothing else", () => {
   const [command] = mapCommands(TWO);
-  const after = withBox(TWO, command, box);
+  const after = withBox(TWO, command, box, was);
   assert.equal(after, TWO.replace("width: 9cm, at: (6cm, 7cm)", boxed));
   const edit = singleEdit(TWO, after);
   assert.equal(TWO.slice(0, edit.from) + edit.insert + TWO.slice(edit.to), after);
   assert.ok(edit.insert.length < 30 && edit.to - edit.from < 30);
+});
+
+test("a move keeps a width written since the PDF, a resize writes its own", () => {
+  const [command] = mapCommands(MAP);
+  // The PDF still shows the map 8 cm wide.
+  assert.equal(withBox(MAP, command, box, { ...box, left: 0 }), MAP.replace("(6cm, 7cm)", "(6cm, 5cm)"));
+  assert.equal(withBox(MAP, command, box, { ...box, width: 5 * CM }), MAP.replace("width: 9cm, at: (6cm, 7cm)", boxed));
 });
 
 test("singleEdit copes with repeats and no change", () => {
@@ -109,7 +118,7 @@ test("a map alone on its page moves back to the end of the columns, its page gon
   const {
     sources: [first],
     pageGone,
-  } = movedTo(source, mapCommands(source)[0], box, "earlier");
+  } = movedTo(source, mapCommands(source)[0], box, was, "earlier");
   assert.equal(pageGone, true);
   assert.ok(!first.includes("#pagebreak()"));
   assert.ok(!first.includes("#backdrop("));
@@ -117,9 +126,38 @@ test("a map alone on its page moves back to the end of the columns, its page gon
   assert.ok(first.includes("\n    #caption-at(50%, 112%)[ONE]\n  ]\n\n]"));
 });
 
+test("a page goes too when the map was alone in its columns", () => {
+  const source = `One.\n\n#pagebreak()\n\n#columns(2)[\n  ${MAP}\n]\n\n#pagebreak()\n\nTwo.\n`;
+  for (const way of ["earlier", "later"] as const) {
+    const { sources, pageGone } = movedTo(source, mapCommands(source)[0], box, was, way);
+    assert.equal(pageGone, true);
+    assert.ok(sources.length > 0);
+    for (const result of sources) {
+      assert.ok(!result.includes("#columns("), result);
+      assert.equal(result.split("#pagebreak()").length, 2, result);
+    }
+  }
+});
+
+test("columns with something else in them stay with their page", () => {
+  const source = `One.\n\n#pagebreak()\n\n#columns(2)[\n  Text.\n\n  ${MAP}\n]\n`;
+  const { sources, pageGone } = movedTo(source, mapCommands(source)[0], box, was, "earlier");
+  assert.equal(pageGone, false);
+  for (const result of sources) assert.ok(result.includes("Text."), result);
+});
+
+test("a map moves back to the end of plain text, before the break or where it was", () => {
+  const moved = MAP.replace("width: 9cm, at: (6cm, 7cm)", boxed);
+  for (const after of ["", "\n#pagebreak()\n\nLast.\n"]) {
+    const source = `Text.\n\n#pagebreak()\n\n${MAP}\n${after}`;
+    const { sources } = movedTo(source, mapCommands(source)[0], box, was, "earlier");
+    assert.equal(sources[0], `Text.\n\n${moved}\n${after}`);
+  }
+});
+
 test("a page with something else on it stays", () => {
   const [command] = mapCommands(TWO);
-  const { sources, pageGone } = movedTo(TWO, command, box, "earlier");
+  const { sources, pageGone } = movedTo(TWO, command, box, was, "earlier");
   assert.equal(pageGone, false);
   assert.ok(sources.length > 0);
   for (const result of sources) {
@@ -132,7 +170,7 @@ test("a page with something else on it stays", () => {
 test("moves later, out of the columns and before what follows", () => {
   const source = `#columns(2)[\n  ${MAP}\n\n  == One\n\n  - item\n]\n\n#pagebreak()\n\nEnd.\n`;
   const [command] = mapCommands(source);
-  const results = movedTo(source, command, box, "later").sources;
+  const results = movedTo(source, command, box, was, "later").sources;
   const moved = MAP.replace("width: 9cm, at: (6cm, 7cm)", boxed);
   assert.ok(results[0].includes(`  - item\n\n  ${moved}\n\n]`));
   assert.ok(results.at(-1)?.endsWith(`End.\n\n${moved}\n`));
@@ -144,7 +182,7 @@ test("a page at the end or between two others goes with its backdrop", () => {
     const source = page(`// kept\n#backdrop("art/x.png")\n\n${MAP}\n${after}`);
     const [command] = mapCommands(source);
     for (const result of ["earlier", "later"].flatMap(
-      (way) => movedTo(source, command, box, way as "earlier" | "later").sources,
+      (way) => movedTo(source, command, box, was, way as "earlier" | "later").sources,
     )) {
       assert.ok(!result.includes("#backdrop("), result);
       assert.ok(result.includes("// kept"));
@@ -155,7 +193,7 @@ test("a page at the end or between two others goes with its backdrop", () => {
 
 test("gives at most 20 places", () => {
   const source = `${MAP}\n\n${"== H\n\nText.\n\n".repeat(30)}`;
-  assert.equal(movedTo(source, mapCommands(source)[0], box, "later").sources.length, 20);
+  assert.equal(movedTo(source, mapCommands(source)[0], box, was, "later").sources.length, 20);
 });
 
 test("reads the maps and captions the book reports", () => {

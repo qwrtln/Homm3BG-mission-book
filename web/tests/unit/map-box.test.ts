@@ -6,6 +6,7 @@ import {
   boxAt,
   captionNear,
   edgeSpeed,
+  landed,
   nearestSpan,
   othersText,
   overText,
@@ -13,6 +14,7 @@ import {
   resizedToColumn,
   snapped,
   tagText,
+  within,
 } from "../../shared/map-box.ts";
 import type { TextRun } from "../../shared/page-match.ts";
 
@@ -141,4 +143,20 @@ test("the tag names the page only when it is another one", () => {
   const map = { name: "a.png", page: 2, left: 0, top: 0, width: 72, height: 72, captions: [] };
   assert.equal(tagText(map, 2, 72), "2.54 cm");
   assert.equal(tagText(map, 3, 72), "2.54 cm, page 3");
+});
+
+test("a map landed when its middle is where it was dropped, whatever its size", () => {
+  const map = { name: "a.png", page: 2, captions: [], ...at(300, 400) };
+  assert.ok(landed([map], "a.png", 2, at(300.5, 400, 90, 45)));
+  assert.ok(!landed([map], "a.png", 2, at(302, 400)));
+  assert.ok(!landed([map], "a.png", 1, at(300, 400)));
+  assert.ok(!landed([map], "b.png", 2, at(300, 400)));
+});
+
+test("a caption beside a map or across its edge is not within it", () => {
+  const map = at(300, 400);
+  assert.ok(within(at(300, 440, 60, 10), map));
+  assert.ok(!within(at(390, 410, 60, 10), map), "over the right edge");
+  assert.ok(!within(at(300, 450, 60, 10), map), "over the bottom edge");
+  assert.ok(!within(at(300, 470, 60, 10), map), "below");
 });

@@ -6,7 +6,7 @@ import type { Locator, Page } from "@playwright/test";
 
 import { editorText, setEditorText } from "../helpers/editor.ts";
 import { BUILT_STATUS, expect, test } from "./fixtures.ts";
-import { enterWorkspace, failCompiles } from "./workspace.ts";
+import { enterWorkspace, failCompiles, holdCompiles } from "./workspace.ts";
 
 const CM = 72 / 2.54;
 /** The stub's pages are this wide, in points. */
@@ -174,4 +174,32 @@ test("a build that fails after a drop leaves the map to drag again", async ({ ap
   await expect(page.locator(".map-ghost")).toHaveCount(0);
   await expect(maps(page)).toHaveCount(1);
   expect(errors, "the page reported errors around the failed build").toEqual([]);
+});
+
+test("a map dropped while a build runs stays where it was dropped", async ({ app }) => {
+  const { page, errors } = app;
+  await enterWorkspace(page);
+  await placeMapsFromSource(page);
+  const source = '#map("a.png", width: 4cm, at: (4cm, 4cm))\n';
+  await buildSource(page, source, 1);
+  const release = await holdCompiles(page);
+  await setEditorText(page, `${source}\nMore.\n`);
+  await page.locator("#build").click();
+  await expect(page.locator("#build")).toHaveText("Stop");
+
+  await dragBy(page, maps(page), [0.5, 0.5], 2, 3);
+  await expect.poll(async () => (await numbers(page))[1]).toBeCloseTo(6, 0);
+  // No old handles come back while the builds wait.
+  await expect(page.locator(".map-ghost")).toHaveCount(1);
+  await expect(maps(page)).toHaveCount(0);
+
+  await release();
+  await expect(maps(page)).toHaveCount(1);
+  await expect(page.locator(".map-ghost")).toHaveCount(0);
+  const cm = await scale(page);
+  const sheet = await page.locator("#pdf-body canvas.pdf-page").first().boundingBox();
+  const map = await maps(page).boundingBox();
+  if (!sheet || !map) throw new Error("No map is shown.");
+  expect((map.x + map.width / 2 - sheet.x) / cm).toBeCloseTo(6, 0);
+  expect(errors, "the page reported errors around the drop").toEqual([]);
 });

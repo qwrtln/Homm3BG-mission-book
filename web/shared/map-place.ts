@@ -93,7 +93,7 @@ interface Call {
 interface Parsed {
   /** the source with every comment blanked out, offsets and line breaks kept */
   code: string;
-  /** #map, #pagebreak and #backdrop, and map() calls in code, in source order */
+  /** the RECORDED commands, and map() calls in code, in source order */
   calls: Call[];
   /** the offsets of the "[" and "]" of every #columns body */
   columns: Span[];
@@ -104,7 +104,7 @@ interface Parsed {
 const IDENTIFIER = /[\p{L}_][\p{L}\p{N}_-]*/uy;
 const STRING = /"(?:[^"\\\n]|\\.)*"/y;
 const STATEMENTS = new Set(["let", "set", "show", "if", "for", "while", "context", "import", "include", "return"]);
-const RECORDED = new Set(["map", "pagebreak", "backdrop", "caption-at"]);
+const RECORDED = new Set(["map", "pagebreak", "backdrop", "columns", "caption-at"]);
 
 function matchAt(pattern: RegExp, source: string, at: number): string | null {
   pattern.lastIndex = at;
@@ -369,13 +369,21 @@ function rewritten(source: string, edits: [Span, string][]): string {
 
 const centimetres = (points: number) => `${Number(((points * 2.54) / 72).toFixed(2))}cm`;
 
-/** Rewrites width and at in place, in cm; everything else stays byte for byte. */
-export function withBox(source: string, command: MapCommand, box: PageRect): string {
-  return rewritten(source, [
-    [command.width, centimetres(box.width)],
+/** A width that differs less than this from the old one is the same, in PDF points. */
+const SAME_WIDTH = 0.01;
+
+/**
+ * Rewrites `at` in place, in cm, and the width when the box has another one than
+ * the map had on the page (`was`): a move must not undo a width written since
+ * the PDF. Everything else stays byte for byte.
+ */
+export function withBox(source: string, command: MapCommand, box: PageRect, was: PageRect): string {
+  const edits: [Span, string][] = [
     [command.x, centimetres(box.left + box.width / 2)],
     [command.y, centimetres(box.top + box.height / 2)],
-  ]);
+  ];
+  if (Math.abs(box.width - was.width) > SAME_WIDTH) edits.push([command.width, centimetres(box.width)]);
+  return rewritten(source, edits);
 }
 
 /**
@@ -428,22 +436,26 @@ function without(source: string, from: number, to: number): { text: string; at: 
   return { text: head + gap + tail, at: head.length };
 }
 
-/** Takes away the page at an offset when only comments and backdrops are left on it; `gone` says whether it did. */
+/** Takes away the page at an offset when only comments, backdrops and empty columns are left on it; `gone` says whether it did. */
 function withoutEmptyPage(source: string, at: number): { text: string; at: number; gone: boolean } {
   const { code, calls } = parse(source);
   const breaks = calls.filter((call) => call.name === "pagebreak" && call.inside === "top");
   const opening = breaks.filter((call) => call.to <= at).at(-1);
   if (!opening) return { text: source, at, gone: false };
   const end = breaks.find((call) => call.from >= at)?.from ?? source.length;
-  const backdrops = calls.filter((call) => call.name === "backdrop" && call.from >= opening.to && call.to <= end);
+  const emptied = (call: Call) =>
+    call.name === "columns" && call.inside === "top" && /\[\s*\]$/.test(code.slice(call.from, call.to));
+  const idle = calls.filter(
+    (call) => (call.name === "backdrop" || emptied(call)) && call.from >= opening.to && call.to <= end,
+  );
   let rest = "";
   let last = opening.to;
-  for (const backdrop of backdrops) {
-    rest += code.slice(last, backdrop.from);
-    last = backdrop.to;
+  for (const call of idle) {
+    rest += code.slice(last, call.from);
+    last = call.to;
   }
   if ((rest + code.slice(last, end)).trim() !== "") return { text: source, at, gone: false };
-  const left = [opening, ...backdrops].reduceRight(({ text }, call) => without(text, call.from, call.to), {
+  const left = [opening, ...idle].reduceRight(({ text }, call) => without(text, call.from, call.to), {
     text: source,
     at,
   });
@@ -487,9 +499,19 @@ export interface Moves {
   pageGone: boolean;
 }
 
-/** The source with the command, its box written, moved to other places. */
-export function movedTo(source: string, command: MapCommand, box: PageRect, direction: "earlier" | "later"): Moves {
-  const boxed = withBox(source, command, box);
+/**
+ * The source with the command, its box written, moved to other places.
+ *
+ * @param was the map's box on the page before the move
+ */
+export function movedTo(
+  source: string,
+  command: MapCommand,
+  box: PageRect,
+  was: PageRect,
+  direction: "earlier" | "later",
+): Moves {
+  const boxed = withBox(source, command, box, was);
   const end = command.to + boxed.length - source.length;
   const indent = (/[ \t]*/y.exec(source.slice(lineStart(source, command.from))) as RegExpExecArray)[0];
   const block = boxed
@@ -505,8 +527,10 @@ export function movedTo(source: string, command: MapCommand, box: PageRect, dire
   const rank = ({ at, afterColumns }: { at: number; afterColumns: number | null }) =>
     sign < 0 && afterColumns !== null ? afterColumns - 0.5 : at;
   const bare = (text: string) => text.replace(/\s+/g, "");
+  // Blank lines between the old place and a spot do not put that spot after it.
+  const before = (at: number) => at <= left.at || left.text.slice(left.at, at).trim() === "";
   const results = places(left.text)
-    .filter(({ at }) => (at - left.at) * sign >= 0)
+    .filter(({ at }) => (sign < 0 ? before(at) : at >= left.at))
     .sort((a, b) => (rank(a) - rank(b)) * sign)
     .map(({ at }) => {
       const inColumns = columns.some(([open, close]) => at > open && at <= close);

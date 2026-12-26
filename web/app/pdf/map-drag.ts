@@ -20,6 +20,7 @@ import {
   samePlace,
   snapped,
   tagText,
+  within,
 } from "../../shared/map-box.ts";
 import type { PlacedMap } from "../../shared/map-place.ts";
 import type { PageRect } from "../../shared/page-diff.ts";
@@ -66,7 +67,7 @@ interface Drag {
   map: PlacedMap;
   mapCount: number;
   /** what moves: the map, or one of its captions with its number */
-  item: PlacedMap;
+  item: PageRect;
   caption: number | null;
   /** null drags the item; a corner resizes the map */
   corner: Corner | null;
@@ -211,7 +212,7 @@ export function attachMapDrag(host: MapDragHost): MapDrag {
     const corner = CORNERS.find((name) => name === grip) ?? null;
     const rect = page.getBoundingClientRect();
     const ratio = rect.width / size.width;
-    const item: PlacedMap = caption === null ? map : { ...map, ...map.captions[caption] };
+    const item: PageRect = caption === null ? map : map.captions[caption];
     const grabbed = {
       x: item.left + item.width * (corner === null ? 0.5 : corner.endsWith("e") ? 1 : 0),
       y: item.top + item.height * (corner === null ? 0.5 : corner.startsWith("s") ? 1 : 0),
@@ -297,8 +298,8 @@ export function attachMapDrag(host: MapDragHost): MapDrag {
     if (caption === null) {
       const ratio = page.offsetWidth / size.width;
       for (const words of map.captions) {
-        // Over the map it is in the map's own picture already.
-        if (words.top < map.top + map.height && words.top + words.height > map.top) continue;
+        // The map's own picture has it already.
+        if (within(words, map)) continue;
         const cut = cutMap(page, size, words);
         cut.className = "map-words";
         cut.style.width = `${words.width * ratio}px`;
@@ -431,7 +432,7 @@ export function attachMapDrag(host: MapDragHost): MapDrag {
     const size = host.sizes()[page - 1];
     if (sheet && size) place(current.ghost.box, sheet, size, box);
     current.ghost.landing.hidden = true;
-    if (samePlace(current.item, page, box)) {
+    if (samePlace({ ...current.item, page: current.map.page }, page, box)) {
       cancel();
       return;
     }

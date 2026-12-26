@@ -1,6 +1,7 @@
 // What a map dragged or resized on the PDF does to the source: one edit in
 // the editor, which one undo takes back, and a build.
 
+import { landed } from "../../shared/map-box.ts";
 import {
   captionMovable,
   commandFor,
@@ -13,23 +14,9 @@ import {
 import type { PageRect } from "../../shared/page-diff.ts";
 import { type MapMover, refreshMaps, setMapMover } from "../pdf/view.ts";
 import { store } from "../store.ts";
-import { compileText, runBuild } from "./build.ts";
+import { compileText, dropBuild, runBuild } from "./build.ts";
 import { getEditor } from "./editor-api.ts";
 import { setStatus } from "./status.ts";
-
-/** How far a map may land from where it was dropped, in PDF points: `at` is rounded to 0.1 mm. */
-const TOLERANCE = 1;
-
-/** Whether the compiler put a map of this name in the box on the page. */
-function landed(maps: readonly PlacedMap[], name: string, page: number, box: PageRect): boolean {
-  return maps.some(
-    (map) =>
-      map.name === name &&
-      map.page === page &&
-      Math.abs(map.left - box.left) < TOLERANCE &&
-      Math.abs(map.top - box.top) < TOLERANCE,
-  );
-}
 
 /** The 1-based line an offset is on. */
 function lineAt(text: string, offset: number): number {
@@ -52,9 +39,9 @@ async function moved(
   const command = commandFor(text, maps, index);
   if (!command) return CHANGED;
   const from = maps[index];
-  if (page === from.page) return { text: withBox(text, command, box) };
+  if (page === from.page) return { text: withBox(text, command, box, from) };
   const later = page > from.page;
-  const { sources, pageGone } = movedTo(text, command, box, later ? "later" : "earlier");
+  const { sources, pageGone } = movedTo(text, command, box, from, later ? "later" : "earlier");
   const wanted = later && pageGone ? page - 1 : page;
   // Only the compiler knows which page a place in the source is on, so ask it.
   for (const candidate of sources) {
@@ -83,6 +70,8 @@ async function apply(name: string, move: (text: string) => Move | Promise<Move>)
   editor.insertBlock(from, to, insert);
   const place = after.indexOf(`"${name}"`, Math.max(0, from - 200));
   editor.flashLine(lineAt(after, place < 0 ? from : place));
+  // Its pages would show the map in its old place again.
+  dropBuild();
   await runBuild({ quiet: true });
   // New pages have put the handles back already. A failed build keeps the old pages, without them.
   refreshMaps();
