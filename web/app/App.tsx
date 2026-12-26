@@ -9,6 +9,7 @@ import { Header } from "./components/header/Header.tsx";
 import { LatexNoticeDialog } from "./components/LatexNoticeDialog.tsx";
 import { MapEditorDialog } from "./components/MapEditorDialog.tsx";
 import { PhrasebookDialog } from "./components/PhrasebookDialog.tsx";
+import { ScenarioSentDialog } from "./components/ScenarioSentDialog.tsx";
 import { SignInDialog } from "./components/SignInDialog.tsx";
 import { SubmitReminderDialog } from "./components/SubmitReminderDialog.tsx";
 import { Toaster } from "./components/Toaster.tsx";
@@ -79,6 +80,7 @@ export function App() {
         <LatexNoticeDialog />
         <SubmitDialog />
         <SubmitReminderDialog />
+        <ScenarioSentDialog />
         <SignInDialog />
         <TokenDialog />
         <Toaster />

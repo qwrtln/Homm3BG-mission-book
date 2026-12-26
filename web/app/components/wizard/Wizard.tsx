@@ -1,5 +1,5 @@
 import { type ComponentType, useEffect, useRef } from "react";
-import { advanceWizard, backWizard, PANES, wizardNav } from "../../modules/wizard.ts";
+import { advanceWizard, backWizard, PANES, showPicker, wizardNav } from "../../modules/wizard.ts";
 import { useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
 import { BasicsPane } from "./BasicsPane.tsx";
@@ -51,9 +51,9 @@ export function Wizard() {
   // A shown pane takes focus: its first field, or else its first button (a
   // stepper's − button comes before its field, so fields are looked for first).
   // Opening the wizard does not scroll: the author stays where they clicked the
-  // start card. A later pane scrolls its field into view. Where the preview
-  // stacks, the wizard has little height: a later pane scrolls to the wizard's
-  // head instead, and Welcome.tsx does so at the opening.
+  // start card. Any other pane scrolls to the wizard's head, so the questions
+  // stand in one place. Where the preview stacks, Welcome.tsx does so at the
+  // opening too.
   const wasOpen = useRef(false);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `current` is no input of the effect, but a new pane means new fields to focus
   useEffect(() => {
@@ -62,10 +62,9 @@ export function Wizard() {
     if (!open) return;
     const root = panes.current?.querySelector<HTMLElement>(".wizard-pane:not([hidden])");
     const first = root?.querySelector<HTMLElement>("input, select, textarea") ?? root?.querySelector("button");
-    const stacked = matchMedia(STACKED).matches;
-    first?.focus({ preventScroll: opening || stacked });
+    first?.focus({ preventScroll: true });
     const scroller = panes.current?.closest<HTMLElement>(".welcome");
-    if (opening || !stacked || !scroller) return;
+    if (opening || !scroller) return;
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     scroller.scrollBy({ top: headOffset(scroller), behavior });
   }, [open, current]);
@@ -90,6 +89,11 @@ export function Wizard() {
         {nav.hint}
       </p>
       <div className="wizard-nav">
+        {current > 0 && (
+          <Button id="wizard-leave" variant="link" className="mr-auto" onClick={showPicker}>
+            Start another way
+          </Button>
+        )}
         <span className="wizard-nav-end">
           <Button id="wizard-back" disabled={nav.backDisabled} onClick={backWizard}>
             Back

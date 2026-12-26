@@ -196,6 +196,16 @@
     @keyframes arrow-draw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
     @keyframes arrow-show { from { opacity: 0; } to { opacity: 1; } }
   }
+  /* The thanks for a new pull request: the first page as a picture, cut below its header, and treasure falling over it once. */
+  .sent-page { display: block; width: 13.75rem; height: 9rem; margin: 0.25rem auto 1.25rem; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow-dialog); rotate: -2deg; }
+  .treasure-rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .treasure-rain span { position: absolute; top: -2rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sent-page { animation: sent-page-in 0.45s ease-out both; }
+    .treasure-rain span { animation: treasure-fall 2s ease-in both; }
+    @keyframes sent-page-in { from { opacity: 0; rotate: 8deg; scale: 1.25; } }
+    @keyframes treasure-fall { from { top: -2rem; } to { top: 105%; rotate: var(--turn); } }
+  }
   .mode-label { margin: 0 0 0.5rem; color: var(--muted); }
   .resume-drafts[hidden] { display: none; }
   .resume-drafts { margin-bottom: 1.5rem; }
@@ -317,6 +327,7 @@
   /* While the wizard shows, the copy-or-blank steps make way for it. The resume list stays. */
   .wizard[hidden], .wizard-pane[hidden] { display: none; }
   .welcome.wizard-open :is(.pick-step, .name-step, .go-row) { display: none; }
+  .welcome.wizard-under-way :is(.welcome-intro, .welcome-top, #new-heading, #welcome-start, #language-choice) { display: none; }
 
   .wizard-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
   .wizard-step { margin: 0; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }

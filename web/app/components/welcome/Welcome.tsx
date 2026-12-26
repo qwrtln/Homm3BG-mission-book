@@ -59,6 +59,8 @@ export function Welcome() {
   const workspaceShown = useAppStore((s) => s.workspaceShown);
   const leaving = useAppStore((s) => s.welcomeLeaving);
   const wizardOpen = useAppStore((s) => s.wizard.open);
+  // Past the first step the wizard has the screen to itself: the start is chosen.
+  const wizardUnderWay = useAppStore((s) => s.wizard.open && s.wizard.current > 0);
   const resumeVisible = useAppStore((s) => s.resume.visible);
   const createOpen = useAppStore((s) => s.createOpen);
   const opening = useAppStore((s) => (s.opening?.slow ? `Opening ${s.opening.label}…` : ""));
@@ -82,6 +84,8 @@ export function Welcome() {
     const padding = parseFloat(getComputedStyle(scroller).paddingTop);
     let added = 0;
     const hold = () => {
+      // Past the wizard's first step the card is off the screen, with no place to hold.
+      if (!held.card.getClientRects().length) return;
       const off = held.card.getBoundingClientRect().top - held.top;
       const before = scroller.scrollTop;
       scroller.scrollTop += off;
@@ -104,11 +108,16 @@ export function Welcome() {
       scroller.removeEventListener("touchstart", release);
     };
   }, [wizardOpen]);
+  // The room made above the text belongs to the start card, which has gone.
+  useLayoutEffect(() => {
+    if (wizardUnderWay && screen.current) screen.current.style.paddingTop = "";
+  }, [wizardUnderWay]);
   const drops = useFileDrops(openDroppedProject);
   const className = [
     "welcome",
     leaving && "leaving",
     wizardOpen && "wizard-open",
+    wizardUnderWay && "wizard-under-way",
     // Inward, as the screen's own edges would cut an outline drawn around it.
     !wizardOpen && drops.over && "drop-target -outline-offset-8",
   ]

@@ -455,10 +455,13 @@ test("the wizard writes in the scenario language, and follows a change of it", a
     await page.locator("#wizard-next").click();
     await page.locator("#wizard-next").click();
     await units.fill("My own Unit");
-    await choose("en");
-    await expect(units).toHaveValue("My own Unit");
-    await choose("pl");
-    await expect(units).toHaveValue("My own Unit");
+    // The language stands beside the start cards, a step out of the wizard.
+    for (const language of ["en", "pl"]) {
+      await page.locator("#wizard-leave").click();
+      await choose(language);
+      await page.locator("#start-wizard").click();
+      await expect(units).toHaveValue("My own Unit");
+    }
   });
 
   await test.step("the created scenario names Polish", async () => {

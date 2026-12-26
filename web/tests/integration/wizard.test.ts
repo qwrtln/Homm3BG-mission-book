@@ -382,13 +382,36 @@ test("a reload after creating reopens the generated text from the local draft", 
   expect(errors, "the page reported errors while reopening the generated text").toEqual([]);
 });
 
+test("past its first step the wizard has the screen to itself, and one button leads back out", async ({ app }) => {
+  const { page } = app;
+  await openWizard(page);
+  await expect(page.locator("#start-choice")).toBeVisible();
+  await expect(page.locator("#wizard-leave")).toHaveCount(0);
+  await answerBasics(page);
+  for (const gone of [".welcome-intro", "#new-heading", "#start-choice", "#language-choice"]) {
+    await expect(page.locator(gone)).toBeHidden();
+  }
+  await expect(page.locator(".wizard-head")).toBeInViewport();
+  await expect(page.locator("#wizard-next")).toBeInViewport();
+
+  await page.locator("#wizard-leave").click();
+  await expect(page.locator("#wizard")).toBeHidden();
+  await expect(page.locator("#start-choice")).toBeVisible();
+  await expect(page.locator("#language-choice")).toBeVisible();
+
+  // The wizard comes back where it was left.
+  await page.locator("#start-wizard").click();
+  await expect(page.locator("#wizard-step")).toHaveText("Step 2 of 12");
+  await expect(page.locator(".wizard-head")).toBeInViewport();
+});
+
 test("switching back to copy or blank keeps the wizard's answers", async ({ app }) => {
   const { page, errors } = app;
   await openWizard(page);
   await answerBasics(page, { author: "Someone" });
   await page.locator("#wizard-lore").fill("Kept lore.");
 
-  await page.locator("#start-copy").click();
+  await page.locator("#wizard-leave").click();
   await expect(page.locator("#confirm-dialog")).toBeHidden();
   await expect(page.locator("#wizard")).toBeHidden();
 

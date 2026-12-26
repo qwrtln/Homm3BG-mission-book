@@ -356,6 +356,13 @@ test.describe("the reminder after a contributor's save", () => {
     await expect(page.locator("#github-pr-link")).toBeVisible();
     expect(createdPulls(seen)).toHaveLength(1);
 
+    const sent = page.getByRole("dialog", { name: "Your scenario is on its way!" });
+    await expect(sent).toBeVisible();
+    await expect(sent.locator(".sent-page")).toBeVisible();
+    await expect(sent.getByRole("link", { name: "on GitHub" })).toHaveAttribute("href", PR_URL);
+    await page.locator("#sent-close").click();
+    await expect(sent).toBeHidden();
+
     await page.evaluate(() => localStorage.removeItem("wasm-scenario-builder:submit-reminder"));
     await edit(page);
     await save(page);
@@ -435,6 +442,7 @@ test.describe("a member opening a new scenario's pull request", () => {
 
     await expect(page.locator("#github-pr-link")).toBeVisible();
     await expect(page.locator("#submit-dialog")).toBeHidden();
+    await expect(page.locator("#scenario-sent")).toBeHidden();
     expect(createdPulls(seen)).toHaveLength(1);
   });
 });
