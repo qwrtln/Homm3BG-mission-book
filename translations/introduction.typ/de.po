@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-25 22:58+0000\n"
+"POT-Creation-Date: 2026-12-26 22:39+0000\n"
 "PO-Revision-Date: 2025-06-24 15:03+0200\n"
 "Last-Translator: Andreas Beck <a-beck@gmx.net>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/homm3bg-fan-made-"
@@ -208,13 +208,25 @@ msgid "More often than not, it's not worth holding onto a Card for too long. It'
 msgstr ""
 
 #. type: command
-#: sections/introduction.typ:91 sections/introduction.typ:95
+#: sections/introduction.typ:91 sections/introduction.typ:101
 #, no-wrap
 msgid "#v(1fr)"
 msgstr "#v(1fr)"
 
-#. type: command
+#. type: text
 #: sections/introduction.typ:93
 #, no-wrap
-msgid "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
-msgstr "#align(right, picture(\"art/hourglass.png\", width: 90%, opacity: 20%))"
+msgid "Write Your Own Scenario"
+msgstr "Schreibt euer eigenes Szenario"
+
+#. type: text
+#: sections/introduction.typ:95
+#, no-wrap
+msgid "Have an idea for a Scenario? Write it in the Scenario Builder: it runs in your web browser, and there is nothing to install. When it is ready, send it to us, and it can join the Draft Scenarios."
+msgstr "Ihr habt eine Idee für ein Szenario? Schreibt es im Szenario-Editor: Er läuft im Browser, ohne Installation. Wenn es fertig ist, schickt es uns, dann kann es zu den Draft Scenarios kommen."
+
+#. type: command
+#: sections/introduction.typ:99
+#, no-wrap
+msgid "#qr-codes(width: 100pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
+msgstr "#qr-codes(width: 98pt, (\"builder.png\", link(\"https://qwrtln.github.io/Homm3BG-mission-book/builder/?utm_source=book&utm_medium=qr\")[https:/\\/qwrtln.github.io/ \\ Homm3BG-mission-book/builder/]))"
