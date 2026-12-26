@@ -10,6 +10,7 @@ import { encodePng, type Faded, fadedPictures } from "../../shared/faded.ts";
 import { isLanguage, translatedPath } from "../../shared/languages.ts";
 import { type PlacedMap, placedMaps } from "../../shared/map-place.ts";
 import { addedFiles, COMMON_FILES, namedAssets } from "../../shared/prefetch.ts";
+import { type CompilerCacheDeps, dropKept, fetchKept } from "../../shared/wasm-cache.ts";
 
 /** What the page sends: first where the book is, then one job per build. */
 export type EngineRequest =
@@ -68,6 +69,10 @@ function report(change: Partial<DownloadProgress>): void {
   Object.assign(progress, change);
   worker.postMessage({ type: "progress", ...progress });
 }
+
+const compilerUrl = new URL(wasmUrl, import.meta.url).href;
+// The dev server's address for the compiler has no hash, so a copy could be out of date.
+const compilerCaches: CompilerCacheDeps["caches"] = import.meta.env.DEV ? undefined : self.caches;
 
 /** The compiler's download, reporting each percent that arrives. */
 function counted(response: Response): Response {
@@ -157,7 +162,7 @@ function read(path: string): Uint8Array | null {
 
 async function start(): Promise<TypstCompiler> {
   // Asked for first: it is the largest download, and need not wait for the fonts.
-  const wasm = fetch(wasmUrl).then(counted);
+  const wasm = fetchKept(compilerUrl, { caches: compilerCaches, fetch: (url) => fetch(url) }).then(counted);
   wasm.catch(() => {}); // getModule reports the failure
   const fonts = await Promise.all(
     FONT_FILES.map(async (name) => {
@@ -167,19 +172,25 @@ async function start(): Promise<TypstCompiler> {
     }),
   );
   const compiler = createTypstCompiler();
-  await compiler.init({
-    getModule: () => wasm,
-    beforeBuild: [
-      // No asset download: the book brings every font it names.
-      loadFonts(fonts, { assets: false }),
-      withAccessModel({
-        getMTime: (path: string) => (read(path) ? new Date(0) : undefined),
-        isFile: (path: string) => read(path) !== null,
-        getRealPath: (path: string) => path,
-        readAll: (path: string) => read(path) ?? undefined,
-      }),
-    ],
-  });
+  try {
+    await compiler.init({
+      getModule: () => wasm,
+      beforeBuild: [
+        // No asset download: the book brings every font it names.
+        loadFonts(fonts, { assets: false }),
+        withAccessModel({
+          getMTime: (path: string) => (read(path) ? new Date(0) : undefined),
+          isFile: (path: string) => read(path) !== null,
+          getRealPath: (path: string) => path,
+          readAll: (path: string) => read(path) ?? undefined,
+        }),
+      ],
+    });
+  } catch (error) {
+    // The kept copy may be the reason: the next start downloads it again.
+    await dropKept(compilerUrl, compilerCaches);
+    throw error;
+  }
   return compiler;
 }
 
