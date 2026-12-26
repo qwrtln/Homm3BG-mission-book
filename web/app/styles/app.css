@@ -634,8 +634,8 @@
     box-shadow: 0 1px 4px var(--shadow);
   }
   /* What the last build changed, marked over the pages and fading out. Pages
-     are parchment in either theme, so the colour is fixed, and green: yellow
-     blends into the parchment and blue reads as selected text. The marks are opaque
+     are parchment in either theme, so the colour is fixed: a yellow dark
+     enough to stand out from it. The marks are opaque
      and the layer holding them carries the transparency, so overlapping marks
      read as one shape of one shade. pdf/pages.ts removes the layer when its
      animation ends. */
