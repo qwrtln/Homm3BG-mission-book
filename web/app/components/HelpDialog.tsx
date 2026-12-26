@@ -63,6 +63,10 @@ export function HelpDialog() {
       <section>
         <h3 className="mt-5 mb-1 text-body font-bold">PDF preview</h3>
         <p>Double-click a spot on a page to move the editor to its source line.</p>
+        <p>
+          Drag a map to move it, also to another page, or pull a corner to resize it. A caption moves on its own. Hold
+          Alt to switch off the pull of the column edges, and press Escape to leave the map where it was.
+        </p>
         <p>The PDF rebuilds as soon as you stop typing. Switch this off under More actions, Build as you type.</p>
       </section>
       <DialogActions>

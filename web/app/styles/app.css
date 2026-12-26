@@ -646,6 +646,90 @@
     /* Shown whole, then gone, with no fade between. */
     .pdf-changes { animation-timing-function: steps(1, end); }
   }
+  /* The maps the reader can drag, in one layer over the pages (pdf/map-drag.ts).
+     Only the boxes take the pointer. A faint outline shows where they are. */
+  .map-drag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: clip;
+    pointer-events: none;
+    /* The boxes of two maps can overlap: every caption is above every map, every corner above both. */
+    isolation: isolate;
+  }
+  .map-handle {
+    position: absolute;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    outline: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .map-handle:hover,
+  .map-handle:focus,
+  .map-held { outline: 2px dashed var(--accent); }
+  .map-caption { z-index: 1; outline-offset: 3px; }
+  /* The words are only a few pixels high. */
+  .map-caption::before { content: ""; position: absolute; inset: -5px; }
+  .map-corner {
+    position: absolute;
+    z-index: 2;
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border: 2px solid var(--accent);
+    background: var(--sheet);
+    opacity: 0;
+  }
+  .map-handle:hover .map-corner,
+  .map-handle:focus .map-corner { opacity: 1; }
+  /* No hover to reveal them by. */
+  @media (hover: none) {
+    .map-corner { opacity: 1; }
+  }
+  .map-corner-nw { top: -6px; left: -6px; cursor: nwse-resize; }
+  .map-corner-ne { top: -6px; right: -6px; cursor: nesw-resize; }
+  .map-corner-sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+  .map-corner-se { right: -6px; bottom: -6px; cursor: nwse-resize; }
+  .map-dim {
+    position: absolute;
+    background: var(--sheet);
+    opacity: 0.65;
+  }
+  .map-ghost {
+    position: absolute;
+    z-index: 3;
+    outline: 2px solid var(--accent);
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+  .map-ghost canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0.85;
+  }
+  .map-ghost .map-words { position: absolute; transform: translate(-50%, -50%); }
+  /* Where a drop puts a map that hangs over the edge of its page. */
+  .map-landing {
+    position: absolute;
+    outline: 2px dashed var(--accent);
+    outline-offset: -2px;
+  }
+  .map-landing[hidden] { display: none; }
+  .map-over-text { outline-color: var(--bad); }
+  .map-tag:empty { display: none; }
+  .map-tag {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 0 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
   /* A build in progress: a thin bar on the pane's top edge, leaving the PDF under it readable. */
   .build-progress {
     position: absolute;

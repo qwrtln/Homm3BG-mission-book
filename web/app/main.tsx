@@ -8,6 +8,7 @@ import { initCategory } from "./modules/category.ts";
 import { ensureEngine } from "./modules/engine.ts";
 import { loadEntries } from "./modules/entries.ts";
 import { listRecords, loadRecord, saveText, saveUploads, setBaseSha } from "./modules/local-store.ts";
+import { initMapMove } from "./modules/map-move.ts";
 import { initScenarioLanguage } from "./modules/scenario-language.ts";
 import { initShortcuts } from "./modules/shortcuts.ts";
 import { setStatus } from "./modules/status.ts";
@@ -35,6 +36,7 @@ initUploads();
 initShortcuts();
 initAutoBuild();
 initWizardPreview();
+initMapMove();
 const githubReady = initGithub();
 
 const entriesReady = loadEntries()

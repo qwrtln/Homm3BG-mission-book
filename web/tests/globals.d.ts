@@ -20,6 +20,8 @@ interface StubCompileOptions {
 interface StubCompileResult {
   pdf: Uint8Array | null;
   diagnostics: { path: string; range: string; severity: string; message: string }[];
+  /** where the pinned maps stand; none without it */
+  maps?: import("../shared/map-place.ts").PlacedMap[];
   /** the compiler broke down, or a download failed: the page starts a new one */
   stale?: boolean;
 }
