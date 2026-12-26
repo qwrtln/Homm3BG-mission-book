@@ -5,6 +5,7 @@
 
 import type { Page } from "@playwright/test";
 import { UPSTREAM_OWNER, UPSTREAM_REPO } from "../../shared/github-contrib.ts";
+import { muteSubmitReminder } from "../stubs/install-stubs.ts";
 import { expect, type GithubRoute, test } from "./fixtures.ts";
 
 const TOKEN_KEY = "github_token";
@@ -241,6 +242,8 @@ test.describe("a token user opening the pull request", () => {
     // The compare page is a real site; keep the test off the network.
     await page.context().route("https://github.com/**", (route) => route.fulfill({ status: 200, body: "stub" }));
 
+    await muteSubmitReminder(page, `scenario-editor/${LOGIN}/compare-probe`);
+    await page.reload();
     await openTokenDialog(page);
     await page.locator("#token-input").fill(TOKEN);
     await page.locator("#token-submit").click();
@@ -255,10 +258,8 @@ test.describe("a token user opening the pull request", () => {
     await page.locator("#build").click();
     await expect(page.locator("#status-text")).toHaveText(/^Built /);
 
-    await page.locator("#github-open-pr").click();
-    for (const box of await page.locator("#submit-checklist input[type=checkbox]").all()) await box.check();
     const popup = page.context().waitForEvent("page");
-    await page.locator("#submit-confirm").click();
+    await page.locator("#github-open-pr").click();
     const opened = await popup;
 
     const url = new URL(opened.url());

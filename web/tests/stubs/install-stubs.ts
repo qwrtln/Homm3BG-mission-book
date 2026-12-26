@@ -136,6 +136,22 @@ export async function muteDownloadCallout(page: Page): Promise<void> {
 }
 
 /**
+ * Marks the dialog that follows a contributor's save as just shown before the
+ * page loads, so it stays away.
+ * @param page - the page to set up.
+ * @param branch - the branch the test saves to.
+ */
+export async function muteSubmitReminder(page: Page, branch: string): Promise<void> {
+  await page.addInitScript((name) => {
+    try {
+      localStorage.setItem("wasm-scenario-builder:submit-reminder", JSON.stringify({ [name]: Date.now() }));
+    } catch {
+      /* blocked storage: the app's default applies */
+    }
+  }, branch);
+}
+
+/**
  * Checks whether a route matches a paused request's method and URL.
  * @param route - the candidate route.
  * @param method - the request's HTTP method, upper-cased.

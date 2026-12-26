@@ -5,7 +5,6 @@ import type { DownloadProgress } from "../shared/download-progress.ts";
 import type { Language } from "../shared/languages.ts";
 import type { WelcomeEntry } from "../shared/local-drafts.ts";
 import type { WizardAnswers } from "../shared/scenario-wizard.ts";
-import type { ChecklistItem } from "../shared/submit-checklist.ts";
 import type { Baseline } from "../shared/unsaved.ts";
 import { initialWizardFields, type WizardFields } from "../shared/wizard-fields.ts";
 
@@ -136,6 +135,8 @@ export interface UiState extends HeaderState {
   toast: ToastNotice | null;
   /** What was downloaded before the dialog that asks for feedback; null means it is closed. */
   downloadCallout: "pdf" | "project" | null;
+  /** Whether the dialog that follows a save and suggests a pull request is open. */
+  submitReminder: boolean;
 }
 
 /**
@@ -333,10 +334,9 @@ export interface BuildErrorState {
   log: string;
 }
 
-/** An open "Before you open a pull request" dialog: whether it asks for the checklist, and the promise's resolver. */
+/** An open "Before you open a pull request" dialog, as its promise's resolver. */
 export interface SubmitRequest {
-  checklist: boolean;
-  resolve: (ticked: ChecklistItem[] | null) => void;
+  resolve: (confirmed: boolean) => void;
 }
 
 /**
@@ -453,6 +453,7 @@ export function initialState(): StoreState {
     confirm: null,
     toast: null,
     downloadCallout: null,
+    submitReminder: false,
 
     scenarioLanguage: "en",
     loadingLanguages: [],

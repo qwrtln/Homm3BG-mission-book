@@ -6,11 +6,12 @@ import {
   discoverGithubContext,
   ensurePullRequest,
   findPullRequest,
+  PULL_REQUEST_BODY,
   pullRequestTitle,
   saveScenarioToRepo,
 } from "../../shared/github-contrib.ts";
 import { gitBlobSha } from "../../shared/local-drafts.ts";
-import { pullRequestBody, submitRequirements } from "../../shared/submit-checklist.ts";
+import { mustBeBuilt } from "../../shared/submit-gates.ts";
 import { uploadsSignature } from "../../shared/unsaved.ts";
 import { syncCategoryControl } from "../modules/category.ts";
 import { isDirty, markClean } from "../modules/dirty.ts";
@@ -19,6 +20,7 @@ import { githubSaveState } from "../modules/github-save-state.ts";
 import { clearUploads, setBaseSha } from "../modules/local-store.ts";
 import { setStatus } from "../modules/status.ts";
 import { askToSubmit, currentSubmitBlockers, isForeign } from "../modules/submit.ts";
+import { offerSubmitReminder } from "../modules/submit-reminder.ts";
 import { store } from "../store.ts";
 import { getGithubContext, githubFailure, setGithubContext } from "./context.ts";
 
@@ -75,6 +77,13 @@ export function stopPullRequestRecheck(): void {
   disarmRecheck?.();
 }
 
+/** After a contributor's save: suggests a pull request, unless GitHub already has one for the branch. */
+async function remindToSubmit(saved: SaveTarget): Promise<void> {
+  if (saved.isMember) return;
+  if (store.getState().prUrl === null) await checkExistingPullRequest();
+  offerSubmitReminder(saved);
+}
+
 /** Save: pushes the open scenario to its branch. Opening a PR is a separate action, below. */
 export async function saveToGithub(): Promise<void> {
   const sourcePath = store.getState().chosenPath;
@@ -92,10 +101,15 @@ export async function saveToGithub(): Promise<void> {
   });
   syncCategoryControl();
   setStatus("Saving…", { spinning: true });
+  // Opening another scenario, or signing out, replaces this set. The save then
+  // still lands on its branch, but the open scenario is not the saved one.
+  const uploadsAtStart = githubSaveState.committedUploads;
+  const superseded = (): boolean => githubSaveState.committedUploads !== uploadsAtStart;
   try {
     let context = getGithubContext();
     if (!context) {
       context = await discoverGithubContext(token);
+      if (superseded()) return;
       setGithubContext(context);
     }
     const savedText = requireEditor().getText();
@@ -113,6 +127,7 @@ export async function saveToGithub(): Promise<void> {
       mode: githubSaveState.edit ? "edit" : "new",
       startOver: githubSaveState.edit?.startOver ?? false,
     });
+    if (superseded()) return;
     // The reset happened with this save; from here on the branch is built upon.
     if (githubSaveState.edit) githubSaveState.edit.startOver = false;
     githubSaveState.lastSaveTarget = saved;
@@ -131,6 +146,7 @@ export async function saveToGithub(): Promise<void> {
     }
     store.setState({ openPrVisible: true });
     setStatus(`Saved to ${saved.owner}/${saved.repo}@${saved.branch}.`, { tone: "ok" });
+    void remindToSubmit(saved);
   } catch (error) {
     setStatus(githubFailure(error, "Save failed"), { tone: "bad" });
   } finally {
@@ -146,15 +162,9 @@ export async function openPullRequest(): Promise<void> {
   const token = getToken();
   if (!token) return;
   const mode = githubSaveState.edit ? "edit" : "new";
-  const { checklist, gates } = submitRequirements({ mode, latex: isLatexDraft(store.getState().chosenPath) });
-  let body = pullRequestBody([]);
-  // A new scenario always gets the dialog, for the checklist. One that is not in English
-  // gets it whatever the mode, and the dialog lets it no further.
-  if (isForeign() || (gates && (checklist || currentSubmitBlockers().length > 0))) {
-    const items = await askToSubmit({ checklist });
-    if (items === null) return;
-    body = pullRequestBody(items);
-  }
+  const gated = mustBeBuilt({ mode, latex: isLatexDraft(store.getState().chosenPath) });
+  // One that is not in English gets the dialog whatever the mode, and the dialog lets it no further.
+  if ((isForeign() || (gated && currentSubmitBlockers().length > 0)) && !(await askToSubmit())) return;
   if (getSignInMethod() === "token") {
     // Straight from the click: no await since the dialog, so the popup keeps
     // its user activation. "noopener" makes window.open return null, so a
@@ -169,7 +179,7 @@ export async function openPullRequest(): Promise<void> {
       owner: target.owner,
       branch: target.branch,
       title: pullRequestTitle(mode, store.getState().chosenTitle),
-      body,
+      body: PULL_REQUEST_BODY,
     });
     window.open(url, "_blank", "noopener");
     setStatus("Finish the pull request on GitHub.");
@@ -183,7 +193,6 @@ export async function openPullRequest(): Promise<void> {
       ...target,
       scenarioName: store.getState().chosenTitle,
       mode,
-      body,
     });
     store.setState({ prUrl: pr.html_url, openPrVisible: false });
     setStatus(`PR open at ${pr.html_url}.`, { tone: "ok" });

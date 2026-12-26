@@ -23,6 +23,7 @@
 import { devices, type Page } from "@playwright/test";
 import { editorBox } from "../helpers/editor.ts";
 import { seedLocalRecord } from "../helpers/local-store.ts";
+import { muteSubmitReminder } from "../stubs/install-stubs.ts";
 import { BUILT_STATUS, chooseFromMenu, expect, type GithubRoute, OPEN_ROW, test } from "./fixtures.ts";
 
 test.use({ ...devices["Pixel 7"] });
@@ -224,6 +225,10 @@ test.describe("signed in", () => {
   }) => {
     const { page } = app;
     await page.addInitScript(() => localStorage.setItem("github_token", "gh-tier2-token"));
+    await muteSubmitReminder(
+      page,
+      "scenario-editor/octotester/the-unbearably-long-siege-of-the-crimson-citadel-at-dawn",
+    );
     await page.reload();
     await openLongScenario(page);
 

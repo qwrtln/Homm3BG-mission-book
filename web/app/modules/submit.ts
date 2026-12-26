@@ -1,10 +1,10 @@
 // The "Before you open a pull request" dialog: what still stands between the
-// scenario and a pull request, and the contributor's checklist. The rules
-// themselves live in shared/submit-checklist.ts and the dialog is
-// components/workspace/SubmitDialog.tsx; this module asks it and waits for the answer.
+// scenario and a pull request. The rules themselves live in
+// shared/submit-gates.ts and the dialog is components/workspace/SubmitDialog.tsx;
+// this module asks it and waits for the answer.
 
 import { scenarioLanguage } from "../../shared/languages.ts";
-import { type Blocker, type ChecklistItem, submitBlockers } from "../../shared/submit-checklist.ts";
+import { type Blocker, submitBlockers } from "../../shared/submit-gates.ts";
 import { builtFingerprint } from "../pdf/view.ts";
 import { store } from "../store.ts";
 import { isDirty } from "./dirty.ts";
@@ -38,24 +38,22 @@ export function isForeign(): boolean {
 }
 
 /**
- * Shows the dialog and waits for the answer. Every opening starts with every
- * box unticked; the ticks are never kept. A second question while one is open
- * answers the first with Cancel.
+ * Shows the dialog and waits for the answer. A second question while one is
+ * open answers the first with Cancel.
  *
- * @param options checklist: show the boxes, and require every one ticked
- * @returns the ticked items (empty without a checklist) on confirm; null on Cancel or Escape
+ * @returns true on confirm, false on Cancel or Escape
  */
-export function askToSubmit({ checklist }: { checklist: boolean }): Promise<ChecklistItem[] | null> {
-  store.getState().submit?.resolve(null);
+export function askToSubmit(): Promise<boolean> {
+  store.getState().submit?.resolve(false);
   return new Promise((resolve) => {
-    store.setState({ submit: { checklist, resolve } });
+    store.setState({ submit: { resolve } });
   });
 }
 
 /** Answers the open dialog and removes it. */
-export function answerSubmit(ticked: ChecklistItem[] | null): void {
+export function answerSubmit(confirmed: boolean): void {
   const { submit } = store.getState();
   if (submit === null) return;
   store.setState({ submit: null });
-  submit.resolve(ticked);
+  submit.resolve(confirmed);
 }

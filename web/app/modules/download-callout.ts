@@ -3,39 +3,20 @@
 
 import { CALLOUT_NEVER, calloutDue } from "../../shared/download-callout.ts";
 import { store } from "../store.ts";
+import { rememberedSetting } from "./remembered-setting.ts";
 
-export const DOWNLOAD_CALLOUT_KEY = "wasm-scenario-builder:download-callout";
+const callout = rememberedSetting("wasm-scenario-builder:download-callout");
 
 /** Lets the browser's own download notice come first. */
 const DELAY_MS = 1000;
-
-// What was remembered last, for a browser that blocks storage.
-let remembered: string | null = null;
-
-function recall(): string | null {
-  try {
-    return localStorage.getItem(DOWNLOAD_CALLOUT_KEY) ?? remembered;
-  } catch {
-    return remembered;
-  }
-}
-
-function remember(value: string): void {
-  remembered = value;
-  try {
-    localStorage.setItem(DOWNLOAD_CALLOUT_KEY, value);
-  } catch {
-    // Private mode or blocked storage: it holds for this visit only.
-  }
-}
 
 /** Shows the dialog shortly after a finished download, when it is due. */
 export function offerDownloadCallout(downloaded: "pdf" | "project"): void {
   setTimeout(() => {
     const { workspaceShown, isMember } = store.getState();
-    if (!workspaceShown || isMember || !calloutDue(recall(), Date.now())) return;
+    if (!workspaceShown || isMember || !calloutDue(callout.recall(), Date.now())) return;
     if (document.querySelector("dialog[open]")) return;
-    remember(String(Date.now()));
+    callout.remember(String(Date.now()));
     store.setState({ downloadCallout: downloaded });
   }, DELAY_MS);
 }
@@ -47,6 +28,6 @@ export function closeDownloadCallout(): void {
 
 /** Closes the dialog for good in this browser. */
 export function dismissDownloadCallout(): void {
-  remember(CALLOUT_NEVER);
+  callout.remember(CALLOUT_NEVER);
   closeDownloadCallout();
 }

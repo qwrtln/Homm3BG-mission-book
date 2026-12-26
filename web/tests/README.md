@@ -113,6 +113,10 @@ to `raw.githubusercontent.com` as a page error. `turnAutoBuildOff` stores
 build starts after an edit unless the test turns it on. `muteDownloadCallout`
 keeps the feedback dialog that follows a download away in the same manner.
 
+A contributor's first save opens a dialog that suggests a pull request. A test
+that goes on after such a save calls `muteSubmitReminder` with the branch it
+saves to, before the page loads.
+
 ### Opening builds
 
 Opening a scenario starts a build, so the workspace ends on "Built 3 pages in
