@@ -21,7 +21,8 @@ const COLUMNS: (readonly [from: number, to: number])[] = [
 ];
 /** Between the last text and a map under it. */
 const GAP = 12;
-const CAPTION = 26;
+/** Kept free under a map for its caption. */
+const CAPTION_ROOM = 26;
 const SMALLEST_SPACE = 80;
 
 /** The strip along the body's top and bottom edge that scrolls it, in px. */
@@ -143,8 +144,29 @@ export function middleDistance(a: PageRect, b: PageRect): number {
   return Math.hypot(a.left + a.width / 2 - b.left - b.width / 2, a.top + a.height / 2 - b.top - b.height / 2);
 }
 
-/** Whether a drop leaves the map where and as it was. */
-export function samePlace(map: PlacedMap, page: number, box: PageRect): boolean {
+/** How far a map may land from where it was dropped, in PDF points: `at` is rounded to 0.1 mm. */
+const LANDED_PT = 1;
+
+/**
+ * Whether the compiler put a map of this name on the page with its middle where
+ * the box has it. The size may differ: the source can hold a newer width.
+ */
+export function landed(maps: readonly PlacedMap[], name: string, page: number, box: PageRect): boolean {
+  return maps.some((map) => map.name === name && map.page === page && middleDistance(map, box) < LANDED_PT);
+}
+
+/** Whether a box lies in another one with no part outside. */
+export function within(box: PageRect, outer: PageRect): boolean {
+  return (
+    box.left >= outer.left &&
+    box.top >= outer.top &&
+    box.left + box.width <= outer.left + outer.width &&
+    box.top + box.height <= outer.top + outer.height
+  );
+}
+
+/** Whether a drop leaves the map, or its caption, where and as it was. */
+export function samePlace(map: PageRect & { page: number }, page: number, box: PageRect): boolean {
   return (
     page === map.page &&
     Math.abs(box.left - map.left) < SAME_PT &&
@@ -185,7 +207,7 @@ export function snapped(box: PageRect, runs: readonly TextRun[], others: readonl
     .map(({ bottom }) => bottom);
   const last = bottoms.length ? Math.max(...bottoms) : TOP - GAP;
   const start = last + GAP;
-  const space = BOTTOM - CAPTION - start;
+  const space = BOTTOM - CAPTION_ROOM - start;
   if (middle.y <= last || middle.y > BOTTOM || space < SMALLEST_SPACE) return null;
   const scale = Math.min(1, (to - from) / box.width, space / box.height);
   const width = box.width * scale;
@@ -205,7 +227,7 @@ export function overText(box: PageRect, runs: readonly TextRun[]): boolean {
 /** The runs that are not the map's own labels or caption, for a map standing at `own` on this page. */
 function runsOutside(runs: readonly TextRun[], own: PageRect): TextRun[] {
   // A caption written as a label hangs a little further down on a tall map.
-  const bottom = own.top + own.height + Math.max(CAPTION, own.height * 0.15);
+  const bottom = own.top + own.height + Math.max(CAPTION_ROOM, own.height * 0.15);
   return runs.filter((run) => {
     const x = run.x + run.width / 2;
     const y = run.y - run.height * 0.375;

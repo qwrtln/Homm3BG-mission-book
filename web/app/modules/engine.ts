@@ -17,7 +17,16 @@ interface Engine {
   /** set once the compiler can compile */
   started: boolean;
   /** what waits for the running compile, by its id */
-  pending: Map<number, { resolve: (result: CompileResult) => void; reject: (error: Error) => void }>;
+  pending: Map<number, Waiting>;
+  /** Ends the worker, and with it whatever waits for it. */
+  end(message: string): void;
+}
+
+/** A compile that was asked for and has no answer yet. */
+interface Waiting {
+  request: Extract<EngineRequest, { type: "compile" }>;
+  resolve: (result: CompileResult) => void;
+  reject: (error: Error) => void;
 }
 
 let engine: Engine | null = null;
@@ -28,9 +37,10 @@ let warmed: string | null = null;
 function startEngine(): Engine {
   // Vite bundles the worker from this exact expression; the tests stand in for it by its name.
   const worker = new Worker(new URL("../engine/typst-worker.ts", import.meta.url), { type: "module", name: "typst" });
-  const started: Engine = { worker, ready: Promise.resolve(), started: false, pending: new Map() };
+  const started: Engine = { worker, ready: Promise.resolve(), started: false, pending: new Map(), end: () => {} };
+  let notReady: (error: Error) => void = () => {};
   store.setState({ download: null }); // the last worker's counts are not this one's
-  const fail = (message: string): Error => {
+  const fail = (message: string): void => {
     const error = new Error(message);
     worker.terminate();
     if (engine === started) {
@@ -39,9 +49,11 @@ function startEngine(): Engine {
     }
     for (const waiting of started.pending.values()) waiting.reject(error);
     started.pending.clear();
-    return error;
+    notReady(error); // does nothing once it is ready
   };
+  started.end = fail;
   started.ready = new Promise<void>((resolve, reject) => {
+    notReady = reject;
     worker.onmessage = ({ data }: MessageEvent<EngineReply>) => {
       if (data.type === "ready") {
         started.started = true;
@@ -50,7 +62,7 @@ function startEngine(): Engine {
         const { type, ...download } = data;
         store.setState({ download });
       } else if (data.type === "failed") {
-        reject(fail(`The compiler did not start: ${data.message}`));
+        fail(`The compiler did not start: ${data.message}`);
       } else if (data.type === "spoiled") {
         // A build already waiting gets its own answer, which says the same.
         if (engine === started && !started.pending.size) restartEngine();
@@ -58,10 +70,16 @@ function startEngine(): Engine {
         started.pending.get(data.id)?.resolve(data);
         started.pending.delete(data.id);
         // A download failed in this worker, or its compiler broke: start a new one.
-        if (data.stale) restartEngine();
+        if (data.stale) {
+          // What waits behind it is not at fault: the new worker compiles it.
+          const waiting = [...started.pending.values()];
+          started.pending.clear();
+          restartEngine();
+          for (const each of waiting) send(each);
+        }
       }
     };
-    worker.onerror = (event) => reject(fail(event.message || "The compiler could not be loaded."));
+    worker.onerror = (event) => fail(event.message || "The compiler could not be loaded.");
   });
   worker.postMessage({
     type: "init",
@@ -96,24 +114,27 @@ export function warmCompiler(path: string): void {
   engine?.worker.postMessage({ type: "warm", ...planBuild(path) } satisfies EngineRequest);
 }
 
-/** Compiles one job. Call after ensureEngine(). */
+/** Gives a compile to the running worker, which takes it once it has started. */
+function send(waiting: Waiting): void {
+  if (!engine) {
+    waiting.reject(new Error("The compiler is not running."));
+    return;
+  }
+  engine.pending.set(waiting.request.id, waiting);
+  engine.worker.postMessage(waiting.request);
+}
+
+/** Compiles one job. Call after ensureEngine(). Rejects when the worker ends before it answers. */
 export function compile(job: CompileJob): Promise<CompileResult> {
-  const running = engine;
-  if (!running) return Promise.reject(new Error("The compiler is not running."));
   const id = (nextId += 1);
-  return new Promise((resolve, reject) => {
-    running.pending.set(id, { resolve, reject });
-    running.worker.postMessage({ type: "compile", id, ...job } satisfies EngineRequest);
-  });
+  return new Promise((resolve, reject) => send({ request: { type: "compile", id, ...job }, resolve, reject }));
 }
 
 /**
  * Throws the compiler away mid-compile, so it stops using the CPU, and starts
- * a fresh one warming for the next Build.
+ * a fresh one warming for the next Build. Every compile that waits is rejected.
  */
 export function restartEngine(): void {
-  engine?.worker.terminate();
-  engine = null;
-  warmed = null;
+  engine?.end("The compiler was stopped.");
   ensureEngine().catch(() => {}); // errors surface at the next Build, as on page load
 }

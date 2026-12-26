@@ -85,6 +85,8 @@ interface BuildInputs {
 let running: { controller: AbortController; dropped: boolean } | null = null;
 // The build to run after it. At most one: it reads the editor when it starts.
 let next: BuildOptions | null = null;
+// Settles once the running build and the one after it have ended.
+let builds: Promise<void> = Promise.resolve();
 // What the last build that started was made from, whatever came of it.
 let lastInputs: BuildInputs | null = null;
 
@@ -160,6 +162,8 @@ export function dropBuild(): void {
  * Compiles whatever is in the editor, with the uploads. stopBuild() ends it
  * early. While a build runs, this one waits for its end; pressing Build again
  * during a build that shows does nothing.
+ *
+ * @returns once no build is left to run, this one or one it waits behind
  */
 export async function runBuild({ quiet = false }: BuildOptions = {}): Promise<void> {
   const { building } = store.getState();
@@ -173,9 +177,15 @@ export async function runBuild({ quiet = false }: BuildOptions = {}): Promise<vo
     if (building && !quiet && !running.dropped) return;
     next = { quiet: quiet && (next?.quiet ?? true) };
     if (!quiet && !building) showProgress();
-    return;
+    return builds;
   }
   next = { quiet };
+  builds = buildAll();
+  return builds;
+}
+
+/** Runs the next build, and whichever is asked for meanwhile. */
+async function buildAll(): Promise<void> {
   while (next) {
     const options: BuildOptions = next;
     next = null;
