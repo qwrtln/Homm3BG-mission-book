@@ -11,10 +11,12 @@ import { changedRects, type PageRect } from "../../shared/page-diff.ts";
 import { sourceLine, type TextRun } from "../../shared/page-match.ts";
 import {
   anchorScrollTop,
+  centrePages,
   drawOrder,
   easeInOutCubic,
   type PdfAnchor,
-  revealScrollTop,
+  revealScroll,
+  type ScrollPosition,
   scrollAnchor,
   stackPages,
   ZOOM_STEPS,
@@ -467,16 +469,20 @@ function readerPlace(): { anchor: PdfAnchor; across: number } {
 }
 
 /**
- * Scrolls the pane to `top`, easing in and out. Stops where it is when the
+ * Scrolls the pane to `to`, easing in and out. Stops where it is when the
  * reader takes over or a newer render starts; jumps for reduced motion.
  */
-function scrollEased(body: HTMLElement, top: number, ticket: number): Promise<void> {
+function scrollEased(body: HTMLElement, to: ScrollPosition, ticket: number): Promise<void> {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    body.scrollTop = top;
+    body.scrollTop = to.top;
+    body.scrollLeft = to.left;
     return Promise.resolve();
   }
-  const from = body.scrollTop;
-  const by = Math.min(top, body.scrollHeight - body.clientHeight) - from;
+  const from = { left: body.scrollLeft, top: body.scrollTop };
+  const by = {
+    left: Math.min(to.left, body.scrollWidth - body.clientWidth) - from.left,
+    top: Math.min(to.top, body.scrollHeight - body.clientHeight) - from.top,
+  };
   const taken = new AbortController();
   for (const type of ["wheel", "pointerdown", "touchstart", "keydown"]) {
     body.addEventListener(type, () => taken.abort(), { signal: taken.signal, passive: true });
@@ -487,7 +493,10 @@ function scrollEased(body: HTMLElement, top: number, ticket: number): Promise<vo
       start ??= now;
       const t = Math.min((now - start) / SCROLL_MS, 1);
       if (!taken.signal.aborted && ticket === renderTicket) {
-        body.scrollTop = from + by * easeInOutCubic(t);
+        const share = easeInOutCubic(t);
+        body.scrollTop = from.top + by.top * share;
+        // Left alone when there is no way to go: the reader's place keeps its fraction of a pixel.
+        if (by.left !== 0) body.scrollLeft = from.left + by.left * share;
         if (t < 1) {
           requestAnimationFrame(step);
           return;
@@ -565,21 +574,40 @@ async function renderPages(
 
   const marks = (await changes)?.marks;
   if (ticket !== renderTicket) return dropped;
+  const across = centrePages(
+    sheets.map((sheet) => sheet.width),
+    PAGE_MARGIN,
+    paneWidth,
+  );
   const places = [...(marks ?? [])].flatMap(([number, rects]) => {
     const { top, height } = boxes[number - 1];
     const ratio = height / sheets[number - 1].size.height;
-    return rects.map((rect) => ({ top: top + rect.top * ratio, height: rect.height * ratio }));
+    const left = across.lefts[number - 1];
+    return rects.map((rect) => ({
+      left: left + rect.left * ratio,
+      top: top + rect.top * ratio,
+      width: rect.width * ratio,
+      height: rect.height * ratio,
+    }));
   });
+  /** The reader's sideways scroll on the new pages: the pane's middle stays put. */
+  const readerLeft = () => {
+    const left = readerPlace().across * across.width - paneWidth / 2;
+    return Math.min(Math.max(left, 0), across.width - paneWidth);
+  };
   /** Where to scroll for the changes; null keeps the reader's place. */
-  const reveal = () => (paneWidth > 0 ? revealScrollTop(places, readerTop(), body.clientHeight) : null);
+  const reveal = () =>
+    paneWidth > 0
+      ? revealScroll(places, { left: readerLeft(), top: readerTop(), width: paneWidth, height: body.clientHeight })
+      : null;
   const target = reveal();
-  if (target !== null && !(await drawView(target))) return dropped;
+  if (target !== null && !(await drawView(target.top))) return dropped;
 
   // Read the place only now: the reader may have scrolled while this drew.
-  const { anchor, across } = readerPlace();
+  const place = readerPlace();
   const moveTo = reveal();
   const old = [...host.querySelectorAll<HTMLCanvasElement>(".pdf-page")];
-  const { order } = drawOrder(boxes, moveTo ?? readerTop(), body.clientHeight);
+  const { order } = drawOrder(boxes, moveTo?.top ?? readerTop(), body.clientHeight);
   const later = order.filter((index) => !drawn.has(index));
   const container = document.createElement("div");
   container.className = "pdf-pages";
@@ -598,8 +626,8 @@ async function renderPages(
   drawnWidth = paneWidth;
   drawnZoom = zoom;
   drawnSizes = sheets.map((sheet) => sheet.size);
-  body.scrollTop = anchorScrollTop(pageBoxes(container), anchor);
-  body.scrollLeft = across * body.scrollWidth - body.clientWidth / 2;
+  body.scrollTop = anchorScrollTop(pageBoxes(container), place.anchor);
+  body.scrollLeft = place.across * body.scrollWidth - body.clientWidth / 2;
 
   refreshMaps();
 

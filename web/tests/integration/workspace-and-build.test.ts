@@ -531,6 +531,72 @@ test.describe("with motion", () => {
     expect(await scrollTop()).toBeGreaterThan(500);
     expect(errors).toEqual([]);
   });
+
+  test("zoomed in, a rebuild also moves the viewer sideways to a change, only as far as needed", async ({ app }) => {
+    const { page, errors } = app;
+    // Two columns on one page: both lines are in view vertically.
+    const words = (left: string, right: string): Word[][] => [
+      [
+        { str: `Left ${left}`, x: 20, y: 60 },
+        { str: `Right ${right}`, x: 220, y: 60 },
+      ],
+    ];
+    const body = page.locator("#pdf-body");
+    const scrollLeft = () => body.evaluate((element) => element.scrollLeft);
+    const rebuild = async (pages: Word[][]) => {
+      await compileToText(page, pages);
+      await page.evaluate(() => {
+        for (const canvas of document.querySelectorAll<HTMLElement>("#pdf-body canvas")) canvas.dataset.old = "";
+      });
+      await page.locator("#build").click();
+      await expect(page.locator("#pdf-body canvas[data-old]")).toHaveCount(0);
+    };
+    // The space between the change mark and each side of the pane, in px.
+    const gaps = async () => {
+      await expect(page.locator("#pdf-body .pdf-change")).toHaveCount(1);
+      return body.evaluate((element) => {
+        const mark = (element.querySelector(".pdf-change") as HTMLElement).getBoundingClientRect();
+        const left = mark.left - element.getBoundingClientRect().left - element.clientLeft;
+        return { left, right: element.clientWidth - left - mark.width };
+      });
+    };
+    await compileToText(page, words("one", "one"));
+    await enterWorkspace(page, { wait: false });
+    await expect(page.locator("#status-text")).toHaveText(/^Built 1 page/);
+    for (let i = 0; i < 3; i += 1) await page.locator("#pdf-zoom-in").click();
+    await expect(page.locator("#pdf-zoom-level")).toHaveText("200%");
+    await expect.poll(() => body.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeGreaterThan(200);
+    await body.evaluate((element) => element.scrollTo(0, 0));
+
+    // The right column changes: just far enough to show it, with a small margin.
+    await rebuild(words("one", "two"));
+    let gap = await gaps();
+    expect(gap.right).toBeGreaterThan(4);
+    expect(gap.right).toBeLessThan(40);
+    expect(await body.evaluate((element) => element.scrollTop)).toBe(0);
+
+    // A change in view sideways moves nothing. "tow" is as wide as "two".
+    const there = await scrollLeft();
+    await rebuild(words("one", "tow"));
+    await gaps();
+    expect(await scrollLeft()).toBe(there);
+
+    // And back to the left column.
+    await body.evaluate((element) => element.scrollTo(element.scrollWidth, 0));
+    await rebuild(words("two", "tow"));
+    gap = await gaps();
+    expect(gap.left).toBeGreaterThan(4);
+    expect(gap.left).toBeLessThan(40);
+
+    // A mark wider than the pane shows its start.
+    await body.evaluate((element) => element.scrollTo(element.scrollWidth, 0));
+    await rebuild(words("W".repeat(24), "tow"));
+    gap = await gaps();
+    expect(gap.right).toBeLessThan(0);
+    expect(gap.left).toBeGreaterThan(4);
+    expect(gap.left).toBeLessThan(40);
+    expect(errors).toEqual([]);
+  });
 });
 
 test("a rebuild briefly marks on the pages where the changed words landed", async ({ app }) => {

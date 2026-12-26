@@ -66,21 +66,66 @@ export function drawOrder(
 }
 
 /**
- * Where to scroll so that one of these places shows: the one nearest to the
- * view, a third of the way down it.
+ * Where the pages stand sideways, as the pane lays them out: each centred, in
+ * content as wide as the pane, or as the widest page and its margins.
  *
- * @param places in the same px as the scroll position
+ * @returns each page's left edge, and the content's width
+ */
+export function centrePages(
+  widths: readonly number[],
+  margin: number,
+  paneWidth: number,
+): { lefts: number[]; width: number } {
+  const width = Math.max(paneWidth, ...widths.map((page) => page + 2 * margin));
+  return { lefts: widths.map((page) => (width - page) / 2), width };
+}
+
+/** A box in the scrolled content, in px. */
+export interface Place extends PageBox {
+  left: number;
+  width: number;
+}
+
+export interface ScrollPosition {
+  left: number;
+  top: number;
+}
+
+/** Space left between the view's side and a place scrolled to sideways, in px. */
+const SIDE_MARGIN = 16;
+
+/**
+ * Where to scroll so that one of these places shows: the one nearest to the
+ * view. Out of view up or down, it comes a third of the way down. Out of view
+ * sideways, the view moves only as far as shows it with a small margin, or its
+ * start when it is wider than the view. A direction it shows in already stays.
+ *
+ * @param places in the same px as the view
  * @returns null when there is nothing to scroll for: no place, or one that shows already
  */
-export function revealScrollTop(places: readonly PageBox[], scrollTop: number, viewHeight: number): number | null {
-  const bottom = scrollTop + viewHeight;
-  let nearest: { top: number; distance: number } | null = null;
-  for (const { top, height } of places) {
-    const distance = Math.max(scrollTop - top, top + height - bottom);
-    if (distance <= 0) return null;
-    if (!nearest || distance < nearest.distance) nearest = { top, distance };
+export function revealScroll(places: readonly Place[], view: Place): ScrollPosition | null {
+  const right = view.left + view.width;
+  const bottom = view.top + view.height;
+  let nearest: { place: Place; down: number; across: number } | null = null;
+  for (const place of places) {
+    const down = Math.max(view.top - place.top, place.top + place.height - bottom, 0);
+    // Of a place wider than the view, the start has to show, at the view's side.
+    const need = Math.min(place.width, view.width - SIDE_MARGIN);
+    const across = Math.max(view.left - place.left, place.left + need - right, 0);
+    if (down === 0 && across === 0) return null;
+    if (!nearest || down < nearest.down || (down === nearest.down && across < nearest.across))
+      nearest = { place, down, across };
   }
-  return nearest && Math.max(nearest.top - viewHeight / 3, 0);
+  if (!nearest) return null;
+  const { place, down, across } = nearest;
+  const start = place.left - SIDE_MARGIN;
+  let left = view.left;
+  if (across > 0)
+    left = place.left < view.left ? start : Math.min(start, place.left + place.width + SIDE_MARGIN - view.width);
+  return {
+    left: Math.max(left, 0),
+    top: down > 0 ? Math.max(place.top - view.height / 3, 0) : view.top,
+  };
 }
 
 /** Slow, fast, slow: how far along a move is at share `t` of its time, both 0 to 1. */
