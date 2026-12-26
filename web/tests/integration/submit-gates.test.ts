@@ -126,7 +126,8 @@ async function openUnbuiltClash(page: Page): Promise<void> {
 async function save(page: Page): Promise<void> {
   await page.locator("#github-save").click();
   await expect(page.locator("#status-text")).toContainText("Saved to ");
-  await expect(page.locator("#github-open-pr")).toBeVisible();
+  // One of the two, never both: a pull request to open, or the open one.
+  await expect(page.locator("#github-open-pr, #github-pr-link")).toBeVisible();
 }
 
 async function build(page: Page): Promise<void> {
@@ -444,6 +445,12 @@ test.describe("a member opening a new scenario's pull request", () => {
     await expect(page.locator("#submit-dialog")).toBeHidden();
     await expect(page.locator("#scenario-sent")).toBeHidden();
     expect(createdPulls(seen)).toHaveLength(1);
+
+    // A later save goes to the same pull request, so there is none to open.
+    await edit(page);
+    await save(page);
+    await expect(page.locator("#github-pr-link")).toBeVisible();
+    await expect(page.locator("#github-open-pr")).toBeHidden();
   });
 });
 

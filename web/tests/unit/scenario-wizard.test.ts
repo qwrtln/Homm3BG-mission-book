@@ -8,9 +8,9 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-
 import { withScenarioTitle } from "../../shared/build-plan.ts";
 import { LANGUAGE_CODES } from "../../shared/languages.ts";
+import { mapCommands } from "../../shared/map-place.ts";
 import { DRAFT_CATEGORIES, withScenarioKind } from "../../shared/scenario-name.ts";
 import { SCENARIO_TEXT, templatePath } from "../../shared/scenario-text/index.ts";
 import {
@@ -264,11 +264,11 @@ test("with every field answered, each answer lands in its section", () => {
       .trimEnd()
       .endsWith(
         lines(
-          "#v(3em)",
-          '#map("iron_pass_2p.png", width: 12.6cm, caption: [2-PLAYER SCENARIO])',
+          "#pagebreak()",
+          '#map("iron_pass_2p.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [2-PLAYER SCENARIO])',
           "",
-          "#v(3em)",
-          '#map("iron_pass_3-4p.png", width: 12.6cm, caption: [3/4-PLAYER SCENARIO])',
+          "#pagebreak()",
+          '#map("iron_pass_3-4p.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [3/4-PLAYER SCENARIO])',
         ),
       ),
   );
@@ -367,8 +367,25 @@ test("a map for every player count is captioned as the Scenario map layout", () 
     category: "clash",
     maps: [{ path: "assets/maps/iron_pass.png", counts: [] }],
   });
-  assert.ok(output.includes("]\n\n#v(3em)\n"), "the map comes after the columns");
-  assert.ok(output.includes('#map("iron_pass.png", width: 12.6cm, caption: [SCENARIO MAP LAYOUT])'));
+  assert.ok(output.includes("]\n\n#pagebreak()\n"), "the map comes after the columns");
+  assert.ok(
+    output.includes('#map("iron_pass.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [SCENARIO MAP LAYOUT])'),
+  );
+});
+
+test("every map the wizard writes can be dragged on the PDF", () => {
+  const output = fillScenarioTemplate(template, {
+    name: "Iron Pass",
+    category: "clash",
+    maps: [
+      { path: "assets/maps/iron_pass_2p.png", counts: [2] },
+      { path: "assets/maps/iron_pass_3p.png", counts: [3] },
+    ],
+  });
+  assert.deepEqual(
+    mapCommands(output).map(({ name }) => name),
+    ["iron_pass_2p.png", "iron_pass_3p.png"],
+  );
 });
 
 test("no buildings ticked writes None", () => {

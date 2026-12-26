@@ -1,8 +1,8 @@
 import { openWizardPhrasebook, updateFields } from "../../modules/wizard.ts";
 import { useAppStore } from "../../store.ts";
-import { Button } from "../ui/Button.tsx";
 import { Glyph } from "./Glyph.tsx";
 import { Pane, type PaneProps } from "./Pane.tsx";
+import { PhrasebookButton } from "./PhrasebookButton.tsx";
 
 /** Pane 2: the flavor text. */
 export function LorePane({ hidden }: PaneProps) {
@@ -47,9 +47,7 @@ export function UnitsPane({ hidden }: PaneProps) {
           value={units}
           onChange={(event) => updateFields({ units: event.target.value })}
         />
-        <Button id="wizard-units-phrasebook" variant="link" onClick={() => openWizardPhrasebook("units")}>
-          Choose from the phrasebook…
-        </Button>
+        <PhrasebookButton id="wizard-units-phrasebook" onClick={() => openWizardPhrasebook("units")} />
       </div>
     </Pane>
   );
@@ -76,9 +74,7 @@ export function ConditionsPane({ hidden }: PaneProps) {
           value={victory}
           onChange={(event) => updateFields({ victory: event.target.value })}
         />
-        <Button id="wizard-victory-phrasebook" variant="link" onClick={() => openWizardPhrasebook("victory")}>
-          Choose from the phrasebook…
-        </Button>
+        <PhrasebookButton id="wizard-victory-phrasebook" onClick={() => openWizardPhrasebook("victory")} />
       </div>
       <div className="wizard-field">
         <label htmlFor="wizard-defeat">Defeat conditions</label>
@@ -89,9 +85,7 @@ export function ConditionsPane({ hidden }: PaneProps) {
           value={defeat}
           onChange={(event) => updateFields({ defeat: event.target.value })}
         />
-        <Button id="wizard-defeat-phrasebook" variant="link" onClick={() => openWizardPhrasebook("defeat")}>
-          Choose from the phrasebook…
-        </Button>
+        <PhrasebookButton id="wizard-defeat-phrasebook" onClick={() => openWizardPhrasebook("defeat")} />
       </div>
     </Pane>
   );

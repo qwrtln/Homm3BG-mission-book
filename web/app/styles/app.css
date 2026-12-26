@@ -438,7 +438,7 @@
   .wizard-stepper input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 
   .wizard-hint { margin: 0.4rem 0 0; min-height: 1.2em; color: var(--muted); font-size: 0.85rem; }
-  .wizard-nav { display: flex; justify-content: flex-end; align-items: center; gap: 0.75rem; margin-top: 0.8rem; }
+  .wizard-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.75rem; margin-top: 0.8rem; }
   .wizard-nav-end { display: inline-flex; gap: 0.5rem; }
   .wizard-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #wizard-next { white-space: nowrap; min-width: 7rem; }
@@ -634,7 +634,8 @@
     box-shadow: 0 1px 4px var(--shadow);
   }
   /* What the last build changed, marked over the pages and fading out. Pages
-     are white in either theme, so the colour is fixed. The marks are opaque
+     are parchment in either theme, so the colour is fixed, and green: yellow
+     blends into the parchment and blue reads as selected text. The marks are opaque
      and the layer holding them carries the transparency, so overlapping marks
      read as one shape of one shade. pdf/pages.ts removes the layer when its
      animation ends. */
@@ -648,6 +649,9 @@
   .pdf-change {
     position: absolute;
     background: var(--change-mark);
+    border-radius: 5px;
+    /* Room around the words, so that the round corners do not cut into them. */
+    box-shadow: 0 0 0 2px var(--change-mark);
   }
   @keyframes pdf-change-fade {
     0%, 50% { opacity: 0.4; }

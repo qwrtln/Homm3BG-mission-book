@@ -1097,11 +1097,11 @@ test("uploaded maps appear in the wizard, the popover, and as captioned #map blo
   expect(
     text.endsWith(
       [
-        "#v(3em)",
-        `#map("${SLUG}_2p.png", width: 12.6cm, caption: [2-PLAYER SCENARIO])`,
+        "#pagebreak()",
+        `#map("${SLUG}_2p.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [2-PLAYER SCENARIO])`,
         "",
-        "#v(3em)",
-        `#map("${SLUG}_3-4p.png", width: 12.6cm, caption: [3/4-PLAYER SCENARIO])`,
+        "#pagebreak()",
+        `#map("${SLUG}_3-4p.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [3/4-PLAYER SCENARIO])`,
         "",
       ].join("\n"),
     ),
@@ -1455,8 +1455,8 @@ test("map captions: a layout for every player count gets the Scenario layout cap
     },
   });
   const text = await editorText(page);
-  expect(text).toContain(`#map("${SLUG}.png", width: 12.6cm, caption: [SCENARIO MAP LAYOUT])`);
-  expect(text).toContain(`#map("${SLUG}_2-3p.png", width: 12.6cm, caption: [2/3-PLAYER SCENARIO])`);
+  expect(text).toContain(`#map("${SLUG}.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [SCENARIO MAP LAYOUT])`);
+  expect(text).toContain(`#map("${SLUG}_2-3p.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [2/3-PLAYER SCENARIO])`);
 
   expect(errors, "the page reported errors on map captions").toEqual([]);
 });

@@ -579,7 +579,7 @@ test("a rebuild briefly marks on the pages where the changed words landed", asyn
   expect(placed.left).toBeLessThan(150);
   expect(Math.abs(placed.bottom - 102)).toBeLessThan(8);
 
-  // One shape: opaque marks with no frame, in one layer that alone is see-through,
+  // One shape: opaque marks, their rim in the same colour, in one layer that alone is see-through,
   // so where marks overlap the shade stays the same.
   const look = await page.evaluate(() => {
     const mark = document.querySelector("#pdf-body .pdf-change") as HTMLElement;
@@ -594,7 +594,8 @@ test("a rebuild briefly marks on the pages where the changed words landed", asyn
       layerOpacity: Number(getComputedStyle(layer).opacity),
     };
   });
-  expect(look).toMatchObject({ background: "rgb(255, 200, 0)", shadow: "none", border: "0px", opacity: "1" });
+  const green = "rgb(31, 179, 90)";
+  expect(look).toMatchObject({ background: green, shadow: `${green} 0px 0px 0px 2px`, border: "0px", opacity: "1" });
   expect(look.layer).toBe("pdf-changes");
   expect(look.layerOpacity).toBeGreaterThan(0);
   expect(look.layerOpacity).toBeLessThan(1);

@@ -1,6 +1,7 @@
 import { type ComponentType, useEffect, useRef } from "react";
 import { advanceWizard, backWizard, PANES, showPicker, wizardNav } from "../../modules/wizard.ts";
 import { useAppStore } from "../../store.ts";
+import { ChevronLeftIcon } from "../header/icons.tsx";
 import { Button } from "../ui/Button.tsx";
 import { BasicsPane } from "./BasicsPane.tsx";
 import { EventsPane } from "./EventsPane.tsx";
@@ -90,7 +91,8 @@ export function Wizard() {
       </p>
       <div className="wizard-nav">
         {current > 0 && (
-          <Button id="wizard-leave" variant="link" className="mr-auto" onClick={showPicker}>
+          <Button id="wizard-leave" variant="withIcon" className="mr-auto whitespace-nowrap" onClick={showPicker}>
+            <ChevronLeftIcon />
             Start another way
           </Button>
         )}

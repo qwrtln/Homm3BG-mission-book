@@ -451,8 +451,9 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
   if (answers.maps?.length) {
     const blocks = answers.maps.map((map) =>
       [
-        "#v(3em)",
-        `#map("${relativeTo(map.path, "assets/maps", "assets/maps")}", width: 12.6cm, caption: [${words.mapCaption(sortedCounts(map.counts))}])`,
+        // Pinned, so that it can be dragged on the PDF, and on a page of its own, so that it covers no text.
+        "#pagebreak()",
+        `#map("${relativeTo(map.path, "assets/maps", "assets/maps")}", width: 12.6cm, at: (10.5cm, 14cm), caption: [${words.mapCaption(sortedCounts(map.counts))}])`,
       ].join("\n"),
     );
     fill("maps", blocks.join("\n\n"));

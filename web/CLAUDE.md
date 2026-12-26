@@ -45,7 +45,8 @@ and the styling is Tailwind; see `web/app/CLAUDE.md`. All source is TypeScript.
   metadata. The worker queries it with each build, `placedMaps()` in
   `shared/map-place.ts` checks it, and the `compiled` reply carries it as `maps`
   for dragging on the PDF. Change both ends together. Only a `#map` with a literal
-  `at` and width, at top level or directly in `#columns`, can be dragged.
+  `at` and width, at top level or directly in `#columns`, can be dragged,
+  so the wizard writes its maps that way, each on a page of its own.
 - `shared/map-box.ts` copies the page's margins and columns from `lib/book.typ`.
 - A `.tex` path is a draft from before the book moved to Typst. It opens, saves
   and downloads. It does not build, and `LatexNoticeDialog` says so.

@@ -150,7 +150,7 @@ export async function saveToGithub(): Promise<void> {
     } catch {
       /* the save landed; a missing baseline only leaves the entry reading "unsaved" */
     }
-    store.setState({ openPrVisible: true });
+    store.setState(({ prUrl }) => ({ openPrVisible: prUrl === null }));
     setStatus(`Saved to ${saved.owner}/${saved.repo}@${saved.branch}.`, { tone: "ok" });
     void remindToSubmit(saved);
   } catch (error) {
