@@ -114,16 +114,19 @@
 
 // Puts something at a fixed place on the page, whatever the text around it does.
 // x and y are the middle of it, measured from the top left corner of the page.
-#let on-page(x: 50%, y: 50%, body) = context {
+// `report` gets the page, corner and size of what was put there, and adds to the output.
+#let on-page(x: 50%, y: 50%, report: none, body) = context {
   let here-at = here().position()
   let size = measure(body)
   let to-length(value, total) = if type(value) == ratio { value * total } else { value }
+  let (middle-x, middle-y) = (to-length(x, page.width), to-length(y, page.height))
   place(
-    dx: to-length(x, page.width) - here-at.x - size.width / 2,
-    dy: to-length(y, page.height) - here-at.y - size.height / 2,
+    dx: middle-x - here-at.x - size.width / 2,
+    dy: middle-y - here-at.y - size.height / 2,
     // The box keeps pictures that are wider than the text from being cut.
     box(width: size.width, height: size.height, body),
   )
+  if report != none { report(here-at.page, middle-x - size.width / 2, middle-y - size.height / 2, size) }
 }
 
 // A faint picture behind a whole page.
@@ -173,23 +176,38 @@
 // A Scenario map from assets/maps/. `at` pins it to a place on the page:
 //   #map("sentinels.png", width: 8.4cm, at: (15cm, 20cm))
 // caption-x: where the middle of the caption is, if not below the middle of the map.
+// caption-y: where the top of the caption is, if not right below the map: a percentage of its height.
 // Labels go in brackets after it, see #label.
-#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, caption-x: 50%, shift: 0pt, ..labels) = {
+#let map(name, width: 100%, at: none, caption: none, caption-size: body-size, caption-x: 50%, caption-y: none, shift: 0pt, ..labels) = {
   let picture = image(map-folder + name, width: 100%)
   let drawing = context block(
     width: width, breakable: false,
     // Arrows drawn on the map need to know its height.
     height: if std.type(width) == length { measure(picture, width: width).height } else { auto },
-    picture + labels.pos().join(),
+    picture + place([#metadata("map") <map-place>]) + labels.pos().join(),
   )
   let title = text(font: font-for(caption-size), size: caption-size, weight: "bold", caption)
   if at == none {
     align(center, if caption == none { move(dx: shift, drawing) } else { stack(spacing: 0.6em, move(dx: shift, drawing), align(center, title)) })
   } else {
+    let caption-top = if caption-y == none { 100% + 0.6em } else { caption-y }
+    // A percentage of a side, a length or a sum of the two, in points.
+    let along(value, side) = { let whole = 0% + 0pt + value; (whole.ratio * side + whole.length).to-absolute().pt() }
     // The caption hangs below the map, so that `at` is the middle of the map itself.
-    on-page(x: at.at(0), y: at.at(1), {
+    // Where the map stands, for the builder, which lets the reader drag it.
+    let report(page, left, top, size) = [#metadata((
+      name: name, page: page,
+      left: left.to-absolute().pt(), top: top.to-absolute().pt(),
+      width: size.width.pt(), height: size.height.pt(),
+      caption: if caption != none {
+        let hanging = measure(title)
+        // The middle of its top edge, from the map's corner.
+        (x: along(caption-x, size.width), top: along(caption-top, size.height), width: hanging.width.pt(), height: hanging.height.pt())
+      },
+    )) <map-place>]
+    on-page(x: at.at(0), y: at.at(1), report: report, {
       drawing
-      if caption != none { place(top + left, dx: caption-x, dy: 100% + 0.6em, place(top + center, context box(width: measure(title).width, title))) }
+      if caption != none { place(top + left, dx: caption-x, dy: caption-top, place(top + center, context box(width: measure(title).width, title))) }
     })
   }
 }
@@ -209,7 +227,14 @@
 )
 
 // The same in small black letters: the name of a map that does not fit right below it.
-#let caption-at(x, y, size: 9.96pt, weight: "bold", body) = label(x, y, color: black, size: size, weight: weight, body)
+#let caption-at(x, y, size: 9.96pt, weight: "bold", body) = {
+  label(x, y, color: black, size: size, weight: weight, body)
+  // Its place for the builder, as #map does for its own.
+  if type(x) == ratio and type(y) == ratio { place(context {
+    let written = measure(text(font: font-for(size), size: size, weight: weight, top-edge: "cap-height", bottom-edge: "baseline", body))
+    [#metadata((x: x / 1%, y: y / 1%, width: written.width.pt(), height: written.height.pt())) <map-place>]
+  }) }
+}
 
 // The name of a place on a map: small blue letters on a dark patch.
 #let tag(x, y, body) = label(x, y, color: if mono { white } else { sky-blue }, size: 9.96pt, background: rgb(0, 0, 0, if mono { 50% } else { 30% }), body)
