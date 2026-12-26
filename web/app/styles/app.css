@@ -196,6 +196,16 @@
     @keyframes arrow-draw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
     @keyframes arrow-show { from { opacity: 0; } to { opacity: 1; } }
   }
+  /* The thanks for a new pull request: the first page as a picture, cut below its header, and treasure falling over it once. */
+  .sent-page { display: block; width: 13.75rem; height: 9rem; margin: 0.25rem auto 1.25rem; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow-dialog); rotate: -2deg; }
+  .treasure-rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .treasure-rain span { position: absolute; top: -2rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sent-page { animation: sent-page-in 0.45s ease-out both; }
+    .treasure-rain span { animation: treasure-fall 2s ease-in both; }
+    @keyframes sent-page-in { from { opacity: 0; rotate: 8deg; scale: 1.25; } }
+    @keyframes treasure-fall { from { top: -2rem; } to { top: 105%; rotate: var(--turn); } }
+  }
   .mode-label { margin: 0 0 0.5rem; color: var(--muted); }
   .resume-drafts[hidden] { display: none; }
   .resume-drafts { margin-bottom: 1.5rem; }
@@ -317,6 +327,7 @@
   /* While the wizard shows, the copy-or-blank steps make way for it. The resume list stays. */
   .wizard[hidden], .wizard-pane[hidden] { display: none; }
   .welcome.wizard-open :is(.pick-step, .name-step, .go-row) { display: none; }
+  .welcome.wizard-under-way :is(.welcome-intro, .welcome-top, #new-heading, #welcome-start, #language-choice) { display: none; }
 
   .wizard-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
   .wizard-step { margin: 0; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
@@ -427,7 +438,7 @@
   .wizard-stepper input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 
   .wizard-hint { margin: 0.4rem 0 0; min-height: 1.2em; color: var(--muted); font-size: 0.85rem; }
-  .wizard-nav { display: flex; justify-content: flex-end; align-items: center; gap: 0.75rem; margin-top: 0.8rem; }
+  .wizard-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.75rem; margin-top: 0.8rem; }
   .wizard-nav-end { display: inline-flex; gap: 0.5rem; }
   .wizard-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #wizard-next { white-space: nowrap; min-width: 7rem; }
@@ -623,7 +634,8 @@
     box-shadow: 0 1px 4px var(--shadow);
   }
   /* What the last build changed, marked over the pages and fading out. Pages
-     are white in either theme, so the colour is fixed. The marks are opaque
+     are parchment in either theme, so the colour is fixed, and green: yellow
+     blends into the parchment and blue reads as selected text. The marks are opaque
      and the layer holding them carries the transparency, so overlapping marks
      read as one shape of one shade. pdf/pages.ts removes the layer when its
      animation ends. */
@@ -637,6 +649,9 @@
   .pdf-change {
     position: absolute;
     background: var(--change-mark);
+    border-radius: 5px;
+    /* Room around the words, so that the round corners do not cut into them. */
+    box-shadow: 0 0 0 2px var(--change-mark);
   }
   @keyframes pdf-change-fade {
     0%, 50% { opacity: 0.4; }

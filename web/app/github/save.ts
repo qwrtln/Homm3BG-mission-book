@@ -18,6 +18,7 @@ import { isDirty, markClean } from "../modules/dirty.ts";
 import { requireEditor } from "../modules/editor-api.ts";
 import { githubSaveState } from "../modules/github-save-state.ts";
 import { clearUploads, setBaseSha } from "../modules/local-store.ts";
+import { celebratePullRequest } from "../modules/scenario-sent.ts";
 import { setStatus } from "../modules/status.ts";
 import { askToSubmit, currentSubmitBlockers, isForeign } from "../modules/submit.ts";
 import { offerSubmitReminder } from "../modules/submit-reminder.ts";
@@ -65,7 +66,12 @@ function armRecheck(armed: SaveTarget): void {
       return;
     }
     void checkExistingPullRequest().then(() => {
-      if (store.getState().prUrl !== null) stop();
+      const { prUrl } = store.getState();
+      if (prUrl === null) return;
+      // Only the first check to find it says so, and only over its own scenario.
+      const first = disarmRecheck === stop && githubSaveState.lastSaveTarget?.branch === armed.branch;
+      stop();
+      if (first) celebratePullRequest(prUrl);
     });
   };
   disarmRecheck = stop;
@@ -144,7 +150,7 @@ export async function saveToGithub(): Promise<void> {
     } catch {
       /* the save landed; a missing baseline only leaves the entry reading "unsaved" */
     }
-    store.setState({ openPrVisible: true });
+    store.setState(({ prUrl }) => ({ openPrVisible: prUrl === null }));
     setStatus(`Saved to ${saved.owner}/${saved.repo}@${saved.branch}.`, { tone: "ok" });
     void remindToSubmit(saved);
   } catch (error) {
@@ -196,6 +202,7 @@ export async function openPullRequest(): Promise<void> {
     });
     store.setState({ prUrl: pr.html_url, openPrVisible: false });
     setStatus(`PR open at ${pr.html_url}.`, { tone: "ok" });
+    celebratePullRequest(pr.html_url);
   } catch (error) {
     setStatus(githubFailure(error, "Could not open the PR"), { tone: "bad" });
   } finally {

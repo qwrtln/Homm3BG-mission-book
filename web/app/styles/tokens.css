@@ -60,8 +60,8 @@
   --on-emphasis: #ffffff;
   --sheet: #ffffff;
   --backdrop: rgba(1, 4, 9, 0.5);
-  /* Marks a change on the white PDF sheet. */
-  --change-mark: rgb(255, 200, 0);
+  /* Marks a change on the parchment of a PDF page. */
+  --change-mark: #1fb35a;
 }
 html[data-theme="dark"] {
   --ink: #e6edf3;

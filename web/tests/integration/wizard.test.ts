@@ -382,13 +382,36 @@ test("a reload after creating reopens the generated text from the local draft", 
   expect(errors, "the page reported errors while reopening the generated text").toEqual([]);
 });
 
+test("past its first step the wizard has the screen to itself, and one button leads back out", async ({ app }) => {
+  const { page } = app;
+  await openWizard(page);
+  await expect(page.locator("#start-choice")).toBeVisible();
+  await expect(page.locator("#wizard-leave")).toHaveCount(0);
+  await answerBasics(page);
+  for (const gone of [".welcome-intro", "#new-heading", "#start-choice", "#language-choice"]) {
+    await expect(page.locator(gone)).toBeHidden();
+  }
+  await expect(page.locator(".wizard-head")).toBeInViewport();
+  await expect(page.locator("#wizard-next")).toBeInViewport();
+
+  await page.locator("#wizard-leave").click();
+  await expect(page.locator("#wizard")).toBeHidden();
+  await expect(page.locator("#start-choice")).toBeVisible();
+  await expect(page.locator("#language-choice")).toBeVisible();
+
+  // The wizard comes back where it was left.
+  await page.locator("#start-wizard").click();
+  await expect(page.locator("#wizard-step")).toHaveText("Step 2 of 12");
+  await expect(page.locator(".wizard-head")).toBeInViewport();
+});
+
 test("switching back to copy or blank keeps the wizard's answers", async ({ app }) => {
   const { page, errors } = app;
   await openWizard(page);
   await answerBasics(page, { author: "Someone" });
   await page.locator("#wizard-lore").fill("Kept lore.");
 
-  await page.locator("#start-copy").click();
+  await page.locator("#wizard-leave").click();
   await expect(page.locator("#confirm-dialog")).toBeHidden();
   await expect(page.locator("#wizard")).toBeHidden();
 
@@ -1074,11 +1097,11 @@ test("uploaded maps appear in the wizard, the popover, and as captioned #map blo
   expect(
     text.endsWith(
       [
-        "#v(3em)",
-        `#map("${SLUG}_2p.png", width: 12.6cm, caption: [2-PLAYER SCENARIO])`,
+        "#pagebreak()",
+        `#map("${SLUG}_2p.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [2-PLAYER SCENARIO])`,
         "",
-        "#v(3em)",
-        `#map("${SLUG}_3-4p.png", width: 12.6cm, caption: [3/4-PLAYER SCENARIO])`,
+        "#pagebreak()",
+        `#map("${SLUG}_3-4p.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [3/4-PLAYER SCENARIO])`,
         "",
       ].join("\n"),
     ),
@@ -1432,8 +1455,8 @@ test("map captions: a layout for every player count gets the Scenario layout cap
     },
   });
   const text = await editorText(page);
-  expect(text).toContain(`#map("${SLUG}.png", width: 12.6cm, caption: [SCENARIO MAP LAYOUT])`);
-  expect(text).toContain(`#map("${SLUG}_2-3p.png", width: 12.6cm, caption: [2/3-PLAYER SCENARIO])`);
+  expect(text).toContain(`#map("${SLUG}.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [SCENARIO MAP LAYOUT])`);
+  expect(text).toContain(`#map("${SLUG}_2-3p.png", width: 12.6cm, at: (10.5cm, 14cm), caption: [2/3-PLAYER SCENARIO])`);
 
   expect(errors, "the page reported errors on map captions").toEqual([]);
 });

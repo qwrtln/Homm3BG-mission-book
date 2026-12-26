@@ -137,6 +137,8 @@ export interface UiState extends HeaderState {
   downloadCallout: "pdf" | "project" | null;
   /** Whether the dialog that follows a save and suggests a pull request is open. */
   submitReminder: boolean;
+  /** The dialog that follows a contributor's new pull request: its address, and a picture of the first page. */
+  scenarioSent: { prUrl: string; page: string | null } | null;
 }
 
 /**
@@ -454,6 +456,7 @@ export function initialState(): StoreState {
     toast: null,
     downloadCallout: null,
     submitReminder: false,
+    scenarioSent: null,
 
     scenarioLanguage: "en",
     loadingLanguages: [],

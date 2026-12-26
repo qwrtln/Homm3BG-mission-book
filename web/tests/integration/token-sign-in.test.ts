@@ -281,6 +281,7 @@ test.describe("a token user opening the pull request", () => {
     );
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     await expect(page.locator("#github-pr-link")).toBeVisible();
+    await expect(page.locator("#scenario-sent")).toBeVisible();
     await expect(page.locator("#github-open-pr")).toBeHidden();
     expect(posts).toEqual([]);
   });

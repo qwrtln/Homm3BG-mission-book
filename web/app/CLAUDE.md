@@ -93,6 +93,9 @@ or the deploy allow-list names it.
   `shared/header-pictures.ts` lists: `assets/images/skills/` and `spells/`, and in a
   second tab `heroes/`. It loads a picture only
   when its tab is open and the list scrolls near it. To offer another picture, add the file and its name.
+- From its second step on, the wizard has the welcome screen to itself: the intro,
+  the start cards and the language choice hide (`.wizard-under-way`), and "Start
+  another way" leads back to them with the answers kept.
 - While the wizard is open, a PDF preview of its answers stands beside it. It
   reuses the workspace's PDF pane and the build pipeline; there is no second
   pane. `previewShown()` in `store.ts` says whether it is on screen, and
