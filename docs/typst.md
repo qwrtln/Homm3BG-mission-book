@@ -77,6 +77,7 @@ A number after the name changes the size: `:might-12:`.
 
 - The file is in `assets/maps/`.
 - `at` is the place of the middle of the map, from the left and from the top of the page. Without it the map stands below the text.
+- `caption` stands below the map. `caption-x: 30%` moves its middle to the side, and `caption-y: 104%` puts its top at that part of the map's height.
 - What stands in `[...]` is drawn on the map. Its places are percentages of the width and the height of the map.
     - `#label` writes a word, `#tag` small blue letters on a dark patch, `#field-name` small golden letters on a dark Tile.
     - `#pointer` draws an arrow through the points you give.
