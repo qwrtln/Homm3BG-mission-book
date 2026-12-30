@@ -29,6 +29,7 @@
   #add("draft-scenarios/clash/king_of_the_hill")
   #add("draft-scenarios/clash/rise_from_exile")
   #add("draft-scenarios/clash/controlled_chaos")
+  #add("draft-scenarios/clash/three_monoliths")
 
   #scenario-group([Alliances], "layout/alliance.png")
   #add("draft-scenarios/alliances/gold_rush")
