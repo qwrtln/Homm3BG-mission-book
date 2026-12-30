@@ -67,7 +67,7 @@
   - At the start of a battle against another Hero, the Grail holder may draw 1 Card from the Might & Magic Deck
   - If the Grail holder loses a battle against another Hero, he gives the Grail to the winner
   - If the Grail holder loses or retreats from a battle against neutral Units, he must leave the Grail token on that Field
-  - When a player's main Hero is defeated and returns to their town, that Hero gains +1 MP on their next turn
+  - When a player's main Hero is defeated and returns to their town, that Hero gains +1 :movement: on their next turn
 ]
 
 #map("arena_4p.png", width: 15.6cm, at: (10.5cm, 16cm), caption: [4-PLAYER SCENARIO])
