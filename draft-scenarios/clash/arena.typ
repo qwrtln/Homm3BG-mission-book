@@ -3,7 +3,7 @@
 #scenario(
   type: [Clash Scenario],
   title: [Arena],
-  image: "images/spells/bloodlust.png",
+  image: "images/skills/offense.png",
 ) <your-scenario>
 
 #columns(2)[
