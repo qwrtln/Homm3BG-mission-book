@@ -1,8 +1,11 @@
 // What the editor offers while a contributor types an image path. A scenario
-// names an image in three places, each from its own root: the header's
+// names an image in four places, each from its own root: the header's
 // `image:` under assets/, `#map(...)` under assets/maps/, and `#picture(...)`
-// under assets/. Only files uploaded in this session are offered; the
-// repository's own images are already referenced by the scenarios using them.
+// and `#backdrop(...)` under assets/. Offered are the files uploaded in this
+// session and the book's art; its other images are already referenced by the
+// scenarios using them.
+
+import { ART_DIR } from "./art.ts";
 
 const IMAGES = "assets/images/";
 const MAPS = "assets/maps/";
@@ -12,13 +15,15 @@ const ARGUMENTS = [
   { kind: "header", pattern: /\bimage:\s*"([^"]*)$/ },
   { kind: "map", pattern: /\bmap\(\s*"([^"]*)$/ },
   { kind: "picture", pattern: /\bpicture\(\s*"([^"]*)$/ },
+  { kind: "backdrop", pattern: /\bbackdrop\(\s*"([^"]*)$/ },
 ] as const;
 
 /** The folders each argument takes files from, and the root its path starts at. */
 const SOURCES = {
   header: { folders: [IMAGES], root: "assets/" },
   map: { folders: [MAPS], root: MAPS },
-  picture: { folders: [MAPS, IMAGES], root: "assets/" },
+  picture: { folders: [MAPS, IMAGES, ART_DIR], root: "assets/" },
+  backdrop: { folders: [ART_DIR], root: "assets/" },
 } as const;
 
 /** Where the cursor sits inside an image argument, if it does. */
@@ -57,10 +62,15 @@ export function completionContext(line: string, ch: number): CompletionContext |
  * A path already typed out in full is not offered again.
  *
  * @param uploadedPaths repository paths of every upload
+ * @param bookArt names of the book's own pictures in assets/art/
  */
-export function imageCompletions(uploadedPaths: Iterable<string>, context: CompletionContext): string[] {
+export function imageCompletions(
+  uploadedPaths: Iterable<string>,
+  context: CompletionContext,
+  bookArt: readonly string[] = [],
+): string[] {
   const { folders, root } = SOURCES[context.kind];
-  const uploaded = [...uploadedPaths];
+  const uploaded = [...new Set([...uploadedPaths, ...bookArt.map((name) => ART_DIR + name)])];
   const typed = context.typed.toLowerCase();
   const starting: string[] = [];
   const containing: string[] = [];

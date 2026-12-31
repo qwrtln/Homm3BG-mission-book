@@ -33,7 +33,8 @@ test("a project moves to another browser unchanged", async ({ app, browser, base
     { name: "a_2p.png", mimeType: "image/png", buffer: PIXEL },
     { name: "b_3-4p.png", mimeType: "image/png", buffer: PIXEL },
   ]);
-  await expect.poll(async () => (await openScenario(page)).files.length).toBe(3);
+  await page.locator("#upload-art").setInputFiles({ name: "c.png", mimeType: "image/png", buffer: PIXEL });
+  await expect.poll(async () => (await openScenario(page)).files.length).toBe(4);
   await page.keyboard.press("Escape");
   const before = await openScenario(page);
 

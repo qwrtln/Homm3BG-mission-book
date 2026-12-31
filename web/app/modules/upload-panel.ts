@@ -1,4 +1,4 @@
-// One header image and up to MAX_MAP_FILES map layouts, each shown as a card
+// One header image, up to MAX_MAP_FILES map layouts and any art, each shown as a card
 // (components/uploads/UploadPanel.tsx) with its preview, the name it is staged
 // under (renamable) and, for a map, the player counts it is for. The editor's
 // upload dialog and the start wizard's panes each draw one of these, from their
@@ -8,6 +8,8 @@
 // This module is the model: the component calls its actions on a click or a
 // keystroke, and every action stages the files at once, before it returns.
 
+import bookArt from "virtual:art";
+import { ART_DIR, artName, isGray } from "../../shared/art.ts";
 import { checkImage, type ImageKind, shrunkSize } from "../../shared/image-check.ts";
 import {
   fileExtension,
@@ -26,6 +28,7 @@ import {
   withExtension,
 } from "../../shared/upload-names.ts";
 import {
+  type ArtUpload,
   type MapUpload,
   type PendingUpload,
   store,
@@ -362,17 +365,119 @@ export function commitMapCode(id: UploadPanelId, index: number): void {
   if (code !== null) updateMap(id, index, { mapCode: code });
 }
 
+// --- the art ----------------------------------------------------------------------------
+
+/** The names no upload but the one of this id may take: the book's, and the other staged art. */
+function takenArt(id: UploadPanelId, uploadId?: number): string[] {
+  const own = panel(id).art.find((item) => item.id === uploadId)?.path;
+  const staging = [...staged(id).keys()].filter((path) => path.startsWith(ART_DIR) && path !== own);
+  return [...bookArt, ...staging.map((path) => path.slice(ART_DIR.length))];
+}
+
+function newArtUpload(bytes: Uint8Array, originalName: string, name: string): ArtUpload {
+  return {
+    ...newUpload("art", bytes, originalName),
+    path: `${ART_DIR}${name}`,
+    name,
+    sourceName: name,
+    colored: false,
+  };
+}
+
+function updateArt(id: UploadPanelId, uploadId: number, change: Partial<ArtUpload>): void {
+  patch(id, { art: panel(id).art.map((item) => (item.id === uploadId ? { ...item, ...change } : item)) });
+}
+
+/** Looks at a small copy of the picture and marks one that has color. */
+async function checkColor(id: UploadPanelId, uploadId: number): Promise<void> {
+  const upload = panel(id).art.find((item) => item.id === uploadId);
+  if (!upload) return;
+  try {
+    const bitmap = await createImageBitmap(imageBlob(upload.bytes, upload.originalName));
+    const { width, height } = shrunkSize(bitmap, 200);
+    const context = new OffscreenCanvas(width, height).getContext("2d");
+    context?.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close();
+    if (context) updateArt(id, uploadId, { colored: !isGray(context.getImageData(0, 0, width, height).data) });
+  } catch {
+    // Not a picture: the size check says so.
+  }
+}
+
+/** Takes pictures, picked or dropped. One that Typst cannot include adds none of them. */
+export async function addArtFiles(id: UploadPanelId, files: File[]): Promise<void> {
+  if (!files.length) return;
+  const wrong = files.filter((file) => !HEADER_EXTENSIONS.includes(fileExtension(file.name)));
+  if (wrong.length) {
+    const names = wrong.map((file) => file.name).join(", ");
+    const verb = wrong.length === 1 ? "is" : "are";
+    patch(id, {
+      artStatus: { kind: "text", text: `${names} ${verb} not PNG or JPG. None were added — pick again.` },
+    });
+    return;
+  }
+  const read = await Promise.all(files.map(async (file) => ({ file, bytes: await readAsUint8Array(file) })));
+  const added: ArtUpload[] = [];
+  for (const { file, bytes } of read) {
+    const item = newArtUpload(bytes, file.name, artName(file.name, takenArt(id)));
+    staged(id).set(`${ART_DIR}${item.name}`, bytes);
+    added.push(item);
+  }
+  patch(id, { art: [...panel(id).art, ...added], artStatus: HINT });
+  config(id).onChange();
+  config(id).notify?.(
+    added.length === 1 ? `Picture uploaded as ${added[0].name}.` : `${added.length} pictures uploaded.`,
+  );
+  for (const item of added) void checkColor(id, item.id);
+}
+
+/** The rename box was typed in: stages the picture under the closest free name. */
+export function renameArtUpload(id: UploadPanelId, uploadId: number, text: string): void {
+  const item = panel(id).art.find((upload) => upload.id === uploadId);
+  if (!item?.path) return;
+  const extension = fileExtension(item.originalName);
+  const wanted = withExtension(sanitizeUploadName(text || item.originalName), extension);
+  const path = `${ART_DIR}${artName(wanted, takenArt(id, uploadId))}`;
+  staged(id).delete(item.path);
+  staged(id).set(path, item.bytes);
+  updateArt(id, uploadId, { name: text, path });
+  config(id).onChange();
+}
+
+/**
+ * Leaving the rename box shows the name as it is staged.
+ *
+ * @returns the old and new name when the source has to follow, else null
+ */
+export function commitArtUpload(id: UploadPanelId, uploadId: number): { from: string; to: string } | null {
+  const item = panel(id).art.find((upload) => upload.id === uploadId);
+  if (!item?.path) return null;
+  const name = item.path.slice(ART_DIR.length);
+  updateArt(id, uploadId, { name, sourceName: name });
+  return name === item.sourceName ? null : { from: item.sourceName, to: name };
+}
+
+export function removeArt(id: UploadPanelId, uploadId: number): void {
+  const item = panel(id).art.find((upload) => upload.id === uploadId);
+  if (!item) return;
+  if (item.path) staged(id).delete(item.path);
+  releasePreview(item);
+  patch(id, { art: panel(id).art.filter((upload) => upload !== item), artStatus: HINT });
+  config(id).onChange();
+}
+
 // --- shrinking an image larger than print needs -----------------------------------------
 
 /** The panel's upload of this id, or undefined once it was removed or replaced. */
 function findUpload(id: UploadPanelId, uploadId: number): PendingUpload | undefined {
-  const { header, maps } = panel(id);
-  return header?.id === uploadId ? header : maps.find((item) => item.id === uploadId);
+  const { header, maps, art } = panel(id);
+  return header?.id === uploadId ? header : [...maps, ...art].find((item) => item.id === uploadId);
 }
 
 function updateUpload(id: UploadPanelId, uploadId: number, change: Partial<PendingUpload>): void {
-  const { header, maps } = panel(id);
+  const { header, maps, art } = panel(id);
   if (header?.id === uploadId) patch(id, { header: { ...header, ...change } });
+  else if (art.some((item) => item.id === uploadId)) updateArt(id, uploadId, change);
   else patch(id, { maps: maps.map((item) => (item.id === uploadId ? { ...item, ...change } : item)) });
 }
 
@@ -424,20 +529,29 @@ export async function shrinkUpload(id: UploadPanelId, uploadId: number): Promise
   const isHeader = panel(id).header?.id === uploadId;
   const preview = URL.createObjectURL(imageBlob(bytes, upload.originalName));
   releasePreview(upload);
-  const check = checkImage(isHeader ? "header" : "map", bytes);
+  const isArt = panel(id).art.some((item) => item.id === uploadId);
+  const check = checkImage(isHeader ? "header" : isArt ? "art" : "map", bytes);
   updateUpload(id, uploadId, { bytes, preview, check, shrink: "idle" });
   if (isHeader) restageHeader(id);
-  else restageMaps(id);
+  else if (!isArt) restageMaps(id);
+  else if (upload.path) {
+    staged(id).set(upload.path, bytes);
+    config(id).onChange();
+  }
 }
 
 // --- what the owning module asks of a panel -------------------------------------------
 
 /** Drops every file and empties the controls. */
 export function resetUploadPanel(id: UploadPanelId): void {
-  const { header, maps } = panel(id);
+  const { header, maps, art } = panel(id);
   const files = staged(id);
   if (header?.path) files.delete(header.path);
   for (const item of maps) unstageMap(files, item);
+  for (const item of art) {
+    if (item.path) files.delete(item.path);
+    releasePreview(item);
+  }
   releasePreview(header);
   for (const item of maps) releasePreview(item);
   patch(id, {
@@ -446,6 +560,8 @@ export function resetUploadPanel(id: UploadPanelId): void {
     headerStatus: HINT,
     maps: [],
     mapsStatus: HINT,
+    art: [],
+    artStatus: HINT,
   });
 }
 
@@ -456,6 +572,14 @@ export function restoreUploadPanel(id: UploadPanelId, committed: { path: string;
   const maps = committed.filter((f) => f.path.startsWith(MAPS_DIR));
   const mapFiles = committed.filter((f) => f.path.startsWith(MAP_FILES_DIR));
   const [header, ...extraImages] = images;
+  const art = committed
+    .filter((f) => f.path.startsWith(ART_DIR))
+    .map((f) => {
+      files.set(f.path, f.bytes);
+      return newArtUpload(f.bytes, f.path.slice(ART_DIR.length), f.path.slice(ART_DIR.length));
+    });
+  patch(id, { art });
+  for (const item of art) void checkColor(id, item.id);
   if (header) {
     const originalName = header.path.slice(IMAGES_DIR.length);
     patch(id, { header: newUpload("header", header.bytes, originalName), headerName: originalName });

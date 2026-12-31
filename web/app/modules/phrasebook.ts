@@ -8,7 +8,7 @@ import { mergePhrases, type Phrase, type PhraseScenario } from "../../shared/phr
 import { openDialog, store } from "../store.ts";
 import { requireEditor } from "./editor-api.ts";
 import { fetchRepoText } from "./files.ts";
-import { showToast } from "./toast.ts";
+import { offerUndo } from "./undo-toast.ts";
 
 const loading = new Map<Language, Promise<Phrase[]>>();
 
@@ -73,19 +73,5 @@ export function insertPhrase(phrase: Phrase): void {
   const { section, from, to, insert, line } = placeOf(phrase);
   editor.insertBlock(from, to, insert);
   editor.flashLine(line);
-  const written = editor.getText();
-  const added = section === null ? `Inserted at line ${line}.` : `Added to ${section}.`;
-  const hide = showToast(added, "ok", {
-    label: "Undo",
-    run() {
-      editor.undo();
-      editor.focus();
-    },
-  });
-  // Undo takes back the last step, so it goes once another edit is the last one.
-  const stop = store.subscribe(({ editorText, toast }) => {
-    if (editorText === written && toast?.message === added) return;
-    stop();
-    hide();
-  });
+  offerUndo(editor, section === null ? `Inserted at line ${line}.` : `Added to ${section}.`);
 }

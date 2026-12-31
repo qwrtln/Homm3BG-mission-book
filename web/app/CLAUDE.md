@@ -83,6 +83,10 @@ or the deploy allow-list names it.
   or valid. `components/uploads/` renders one `UploadPanel` in the Maps & images
   dialog and in the wizard's panes, from `store.uploadPanels`; its actions stage
   files at once, in `modules/upload-panel.ts`.
+- Art is in the Maps & images dialog only, not the wizard: `uploads/ArtField.tsx`
+  stages uploads in `assets/art/` and `ArtDialog` offers the book's own
+  (`virtual:art`). `shared/art.ts` holds the two commands and where each goes;
+  `modules/art.ts` writes them. An upload never takes a name the book has.
 - `HeaderPictureDialog` serves the wizard and the Maps & images dialog
   (`store.headerPictureTarget`). In the dialog a pick is an edit of the source's
   `image:` argument (`modules/header-picture.ts`), and the picked card is read back

@@ -1,5 +1,6 @@
 import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { headerPictureIn, headerPictureLabel } from "../../../shared/header-pictures.ts";
+import type { ImageKind } from "../../../shared/image-check.ts";
 import { headerArgument } from "../../../shared/typst-source.ts";
 import { MAX_MAP_FILES, MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
 import { REPO } from "../../modules/config.ts";
@@ -43,7 +44,7 @@ export interface UploadPanelProps {
 }
 
 /** A field's status line: its hint, or why the last pick was refused. */
-function Status({
+export function Status({
   id,
   className,
   status,
@@ -73,13 +74,17 @@ function fileSize(bytes: number): string {
 }
 
 /** What the image check says about an upload; nothing when the image is fine. */
-function checkText(kind: "header" | "map", { check }: PendingUpload): string {
+function checkText(kind: ImageKind, { check }: PendingUpload): string {
   if (check.verdict === "ok") return "";
   if (check.verdict === "unreadable")
     return "This file cannot be read as an image. Export it again and add the new file.";
   const size = `${check.size.width} × ${check.size.height} px`;
   if (check.verdict === "large") return `${size}, ${fileSize(check.bytes)}. More than print needs.`;
-  const [thing, fix] = kind === "map" ? ["A map", "export it"] : ["A header", "use one"];
+  const [thing, fix] = {
+    map: ["A map", "export it"],
+    header: ["A header", "use one"],
+    art: ["A picture", "use one"],
+  }[kind];
   return `${size}. ${thing} this small prints blurry: ${fix} at least ${check.minWidth} px wide.`;
 }
 
@@ -94,7 +99,7 @@ const SHRINK_NOTES = {
  * The card's line on the image's size, with the button that shrinks a large
  * one. The wording carries the warning, so it does not rest on color.
  */
-function ImageCheckLine({
+export function ImageCheckLine({
   panel,
   upload,
   kind,
@@ -103,7 +108,7 @@ function ImageCheckLine({
 }: {
   panel: UploadPanelId;
   upload: PendingUpload;
-  kind: "header" | "map";
+  kind: ImageKind;
   /** Names the image in the button's accessible name. */
   target: string;
   /** Takes the focus when a shrink takes the button away. */

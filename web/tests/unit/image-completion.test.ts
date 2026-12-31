@@ -73,3 +73,14 @@ test("a path typed out in full is not offered again", () => {
   assert.ok(context);
   assert.deepEqual(imageCompletions(UPLOADED, context), []);
 });
+
+test("art is offered to #picture and #backdrop, uploads before the book's", () => {
+  const offered = (marked: string) => {
+    const context = contextAt(marked);
+    assert.ok(context);
+    return imageCompletions(["assets/art/mine.png"], context, ["bless.png"]);
+  };
+  assert.deepEqual(offered('#backdrop("|'), ["art/bless.png", "art/mine.png"]);
+  assert.deepEqual(offered('#picture("art/mi|'), ["art/mine.png"]);
+  assert.deepEqual(offered('#map("|'), []);
+});

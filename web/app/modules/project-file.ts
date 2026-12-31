@@ -1,3 +1,4 @@
+import bookArt from "virtual:art";
 import { readProject } from "../../shared/project-file.ts";
 import { store } from "../store.ts";
 import { confirmReplaceDraft } from "./recovery.ts";
@@ -18,7 +19,7 @@ export async function openProjectFile(file: File): Promise<void> {
   store.setState({ projectError: null });
   try {
     if (file.size > MAX_BYTES) throw new Error("This file is over 100 MB, too large for a project file.");
-    const { name, category, source, uploads } = await readProject(new Uint8Array(await file.arrayBuffer()));
+    const { name, category, source, uploads } = await readProject(new Uint8Array(await file.arrayBuffer()), bookArt);
     if (!(await confirmReplaceDraft(newScenarioPath(name, category), name, source, uploads))) return;
     await commitGeneratedEntry(name, category, source, uploads);
   } catch (error) {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { inflateSync } from "node:zlib";
 
-import { encodePng, fadedPictures } from "../../shared/faded.ts";
+import { encodePng, fadedCache, fadedPictures } from "../../shared/faded.ts";
 
 test("finds backdrops, with the book's default strength, and faded pictures", () => {
   const text = [
@@ -42,4 +42,17 @@ test("the PNG holds the pixels as given, faint ones included", async () => {
   const data = png.indexOf("IDAT");
   const rows = inflateSync(png.subarray(data + 4, data + 4 + png.readUInt32BE(data - 4)));
   assert.deepEqual([...rows], [0, ...pixels.slice(0, 8), 0, ...pixels.slice(8)]);
+});
+
+test("a faded copy is made again only when the picture's bytes change", async () => {
+  let made = 0;
+  const faded = fadedCache(async (source) => {
+    made++;
+    return source.slice();
+  });
+  const first = await faded("20/art/a.png", Uint8Array.of(1), 20);
+  assert.equal(await faded("20/art/a.png", Uint8Array.of(1), 20), first);
+  assert.deepEqual(await faded("20/art/a.png", Uint8Array.of(2), 20), Uint8Array.of(2));
+  assert.equal(await faded("20/art/b.png", null, 20), null);
+  assert.equal(made, 2);
 });

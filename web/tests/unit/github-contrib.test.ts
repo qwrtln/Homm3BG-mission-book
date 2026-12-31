@@ -903,6 +903,7 @@ test("a resumable draft carries its header, map images and map-editor files, and
       "scenario-editor/octocat/valley": [
         "draft-scenarios/clash/valley.typ",
         "assets/images/valley.png",
+        "assets/art/valley_dragon.png",
         "assets/maps/valley_2p.png",
         "assets/map-files/valley_2p.map",
         "README.md",
@@ -915,7 +916,12 @@ test("a resumable draft carries its header, map images and map-editor files, and
 
   assert.deepEqual(
     drafts[0].assets.map((asset) => asset.path),
-    ["assets/images/valley.png", "assets/maps/valley_2p.png", "assets/map-files/valley_2p.map"],
+    [
+      "assets/images/valley.png",
+      "assets/art/valley_dragon.png",
+      "assets/maps/valley_2p.png",
+      "assets/map-files/valley_2p.map",
+    ],
   );
 });
 

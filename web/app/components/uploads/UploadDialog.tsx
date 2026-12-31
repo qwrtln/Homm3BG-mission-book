@@ -3,6 +3,7 @@ import { dialogClosed, useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
 import { Dialog, DialogTitle } from "../ui/Dialog.tsx";
 import { Link } from "../ui/Link.tsx";
+import { ArtField } from "./ArtField.tsx";
 import { UploadPanel } from "./UploadPanel.tsx";
 
 /**
@@ -31,6 +32,7 @@ export function UploadDialog() {
             </>
           }
         />
+        <ArtField hint="Faint pictures that fill empty space. An upload keeps its own name; a gray PNG with a clear background looks best." />
         <div className="flex justify-end">
           <Button id="upload-done" variant="primary" type="submit" value="done">
             Done

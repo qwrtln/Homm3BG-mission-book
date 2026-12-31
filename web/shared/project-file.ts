@@ -1,7 +1,8 @@
-// A scenario taken out of the browser as a zip: its source, images and maps at
+// A scenario taken out of the browser as a zip: its source, images, art and maps at
 // their repository paths, so it can also be unpacked over a clone. The uploads
 // of an opened zip can end up in a pull request, so each one is checked.
 
+import { ART_DIR } from "./art.ts";
 import { sanitizeFilename } from "./dom-strings.ts";
 import { imageSize } from "./image-check.ts";
 import { DRAFT_CATEGORIES, scenarioTitle, validateScenarioName } from "./scenario-name.ts";
@@ -39,6 +40,7 @@ const SYSTEM_FILES = [".DS_Store", "Thumbs.db", "desktop.ini"];
 
 const UPLOAD_DIRS: { dir: string; extensions: string[] }[] = [
   { dir: IMAGES_DIR, extensions: HEADER_EXTENSIONS },
+  { dir: ART_DIR, extensions: HEADER_EXTENSIONS },
   { dir: MAPS_DIR, extensions: [MAP_EXTENSION] },
   { dir: MAP_FILES_DIR, extensions: [MAP_FILE_EXTENSION] },
 ];
@@ -103,8 +105,10 @@ function checkedUpload(path: string, dir: string, extensions: string[], bytes: U
 /**
  * The scenario and uploads a project zip holds. Rejects with an Error whose
  * message is for the contributor.
+ *
+ * @param bookArt names of the book's own pictures, which no upload may replace
  */
-export async function readProject(archive: Uint8Array): Promise<Project> {
+export async function readProject(archive: Uint8Array, bookArt: readonly string[] = []): Promise<Project> {
   const entries = (await readZip(archive)).filter(({ path }) => !isLeftover(path));
 
   const seen = new Set<string>();
@@ -133,7 +137,12 @@ export async function readProject(archive: Uint8Array): Promise<Project> {
     if (!entry.path.startsWith(prefix)) continue;
     const relative = entry.path.slice(prefix.length);
     const place = UPLOAD_DIRS.find(({ dir }) => relative.startsWith(dir) && !relative.slice(dir.length).includes("/"));
-    if (place) uploads.push(checkedUpload(relative, place.dir, place.extensions, entry.bytes));
+    if (!place) continue;
+    const name = relative.slice(place.dir.length);
+    if (place.dir === ART_DIR && bookArt.some((taken) => taken.toLowerCase() === name.toLowerCase())) {
+      throw new Error(`"${relative}": the book already has a picture with this name. Rename it in the zip.`);
+    }
+    uploads.push(checkedUpload(relative, place.dir, place.extensions, entry.bytes));
   }
   uploads.sort((a, b) => byPath(a.path, b.path));
 

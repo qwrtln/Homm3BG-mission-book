@@ -1,3 +1,4 @@
+import bookArt from "virtual:art";
 import glyphs from "virtual:glyphs";
 import {
   acceptCompletion,
@@ -80,7 +81,7 @@ function offerAt(context: CompletionContext): CompletionResult | null {
   const image = completionContext(line.text, ch);
   if (image) {
     const typed = image.typed.toLowerCase();
-    const options = imageCompletions(store.getState().uploadedFiles.keys(), image).map((path) => {
+    const options = imageCompletions(store.getState().uploadedFiles.keys(), image, bookArt).map((path) => {
       const at = typed ? path.toLowerCase().indexOf(typed) : -1;
       return suggestion(path, path, {
         marked: at < 0 ? [] : Array.from(typed, (_, i) => at + i),

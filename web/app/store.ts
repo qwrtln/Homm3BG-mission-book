@@ -50,7 +50,16 @@ export interface SaveState {
 }
 
 /** The dialogs the header opens. */
-export type DialogName = "about" | "help" | "feedback" | "upload" | "signin" | "token" | "phrasebook" | "headerpicture";
+export type DialogName =
+  | "about"
+  | "help"
+  | "feedback"
+  | "upload"
+  | "signin"
+  | "token"
+  | "phrasebook"
+  | "headerpicture"
+  | "art";
 
 /** The start wizard's fields that take a phrase. All but "units" are named as the headings of shared/scenario-text/ are. */
 export type WizardPhraseField = "units" | "victory" | "defeat" | "events" | "rules";
@@ -255,6 +264,16 @@ export interface MapUpload extends PendingUpload {
   mapFilePath: string | null;
 }
 
+/** A picture of the contributor's own, staged in assets/art/. */
+export interface ArtUpload extends PendingUpload {
+  /** The rename box's text. The staged name can differ: made safe, and free. */
+  name: string;
+  /** The name the source may refer to: the staged one as of the last time the box was left. */
+  sourceName: string;
+  /** Whether it has color, which the book's faint art has not. */
+  colored: boolean;
+}
+
 /** What a field's status line says: its hint, or why the last pick was refused. Anything but the hint reads as a problem. */
 export type UploadStatus = { kind: "hint" } | { kind: "text"; text: string } | { kind: "mapCode" };
 
@@ -268,6 +287,9 @@ export interface UploadPanelState {
   headerStatus: UploadStatus;
   maps: MapUpload[];
   mapsStatus: UploadStatus;
+  /** The pictures for assets/art/; the wizard adds none. */
+  art: ArtUpload[];
+  artStatus: UploadStatus;
 }
 
 /** The "Draw a map" dialog: the map editor in an iframe. `modules/map-editor.ts` writes it. */
@@ -380,6 +402,8 @@ export function initialUploadPanel(): UploadPanelState {
     headerStatus: { kind: "hint" },
     maps: [],
     mapsStatus: { kind: "hint" },
+    art: [],
+    artStatus: { kind: "hint" },
   };
 }
 
@@ -449,6 +473,7 @@ export function initialState(): StoreState {
       token: false,
       phrasebook: false,
       headerpicture: false,
+      art: false,
     },
     phrasebookTarget: "editor",
     headerPictureTarget: "wizard",

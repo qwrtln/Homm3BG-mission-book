@@ -91,6 +91,25 @@ function glyphs(): Plugin {
   };
 }
 
+/** The module the art picker's list of the book's pictures comes from. */
+const ART_MODULE = "virtual:art";
+
+/** Builds the names in assets/art/ into the app. The pictures stay out of the bundle. */
+function art(): Plugin {
+  const resolved = `\0${ART_MODULE}`;
+  return {
+    name: "art",
+    resolveId(id) {
+      return id === ART_MODULE ? resolved : null;
+    },
+    load(id) {
+      if (id !== resolved) return null;
+      const names = readdirSync(join(REPO_ROOT, "assets/art")).filter((name) => /\.(png|jpe?g)$/i.test(name));
+      return `export default ${JSON.stringify(names.sort())};`;
+    },
+  };
+}
+
 /** The module the phrasebook dialog's phrases come from. */
 const PHRASEBOOK_MODULE = "virtual:phrasebook";
 
@@ -246,7 +265,7 @@ export default defineConfig(({ command }) => ({
   // The dev server mounts the page where the tests and serve.sh expect it. The
   // build uses relative URLs, so the same files work under /builder/.
   base: command === "serve" ? "/web/app/" : "./",
-  plugins: [react(), tailwindcss(), outOfBundleAssets(), glyphs(), phrases(), translations(), licenseNotices()],
+  plugins: [react(), tailwindcss(), outOfBundleAssets(), glyphs(), art(), phrases(), translations(), licenseNotices()],
   // The compiler is a module worker that loads its WASM glue lazily.
   worker: { format: "es" },
   // Pre-bundling would move the WASM glue away from the file it names.

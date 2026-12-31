@@ -89,6 +89,10 @@ A number after the name changes the size: `:might-12:`.
 - `#backdrop("art/bless.png", x: 10cm, y: 20cm, width: 12cm)` stands behind the text, faint. `mirrored: true` turns it left to right.
 - `#framed(picture("art/efreet.png"))` has the golden frame.
 
+The pictures are in `assets/art/`. In the [Scenario Builder](scenarios.md), "Maps & images" shows them.
+There you can also upload your own, and insert either kind of command.
+A new picture must have its own name, so that it does not replace one the book has.
+
 ## Tables
 
 ```typst

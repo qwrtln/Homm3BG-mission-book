@@ -411,7 +411,9 @@ export async function findBranchDraft(
   const sourceFile = scenarios.find((f) => f.filename.endsWith(".typ")) ?? scenarios[0];
   if (!sourceFile) return null;
   const assets = files
-    .filter((f) => ["assets/images/", "assets/maps/", "assets/map-files/"].some((dir) => f.filename.startsWith(dir)))
+    .filter((f) =>
+      ["assets/images/", "assets/art/", "assets/maps/", "assets/map-files/"].some((dir) => f.filename.startsWith(dir)),
+    )
     .map((f) => ({ path: f.filename, sha: f.sha }));
   return {
     branch,
