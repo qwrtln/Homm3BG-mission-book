@@ -413,10 +413,10 @@ function BookMapCard({ map, full }: { map: BookMap; full: boolean }) {
             <Button
               size="compact"
               disabled={full}
-              aria-label={`Edit a copy of ${map.name}`}
+              aria-label={`Edit this map, ${map.name}`}
               onClick={() => void editBookMapCopy(map.name, map.layout as string)}
             >
-              Edit a copy
+              Edit this map
             </Button>
           )}
           <Button
