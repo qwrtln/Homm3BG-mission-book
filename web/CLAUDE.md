@@ -183,9 +183,11 @@ then tests `web/dist/`.
 - Add a browser library with `npm install`, import it, and let the bundler
   place it. Lazy `import()` keeps a rarely used one (pdf.js, client-zip) out of
   the first load. Do not vendor it by hand.
-- `web/vite.config.ts` has eight plugins, `react` and `tailwindcss` plus six of
+- `web/vite.config.ts` has nine plugins, `react` and `tailwindcss` plus seven of
   its own: `out-of-bundle-assets` (dev only, serves `../repo/` from disk),
-  `art` (builds `virtual:art`, the file names in `assets/art/`),
+  `art` (builds `virtual:art`, the file names in `assets/art/`), `book-maps`
+  (builds `virtual:book-maps`, the file names in `assets/maps/`, each with its
+  saved layout's),
   `glyphs` (builds `virtual:glyphs`, the glyph names and use counts, from
   `glyph-usage.ts`), `phrasebook` (builds `virtual:phrasebook`, the rule wording
   of the Mission Book's scenarios, from `phrasebook-index.ts`; the dialog loads it

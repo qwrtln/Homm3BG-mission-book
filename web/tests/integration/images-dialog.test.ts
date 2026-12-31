@@ -131,10 +131,10 @@ test("a double-click on an uploaded map opens its card, also of a map that canno
   await placeMaps(page, [
     { name: dragged, top: 180 },
     { name: fixed, top: 240 },
-    { name: "book.png", top: 300 },
+    { name: "mystical_foreland.png", top: 300 },
   ]);
   // A map inside #if has no handle: the source cannot move it.
-  await build(page, source([map(dragged, 8), `#if true [${map(fixed, 10)}]`, map("book.png", 12)]));
+  await build(page, source([map(dragged, 8), `#if true [${map(fixed, 10)}]`, map("mystical_foreland.png", 12)]));
   await expect(page.locator(".map-handle")).toHaveCount(2);
 
   const dialog = page.locator("#upload-dialog");
@@ -167,9 +167,21 @@ test("a double-click on an uploaded map opens its card, also of a map that canno
     await page.locator("#upload-done").click();
   });
 
-  await test.step("a map of the book goes to its line in the source, as before", async () => {
+  await test.step("a map of the book has a card of its own", async () => {
     await page.locator(".map-handle").nth(1).dblclick();
-    await expect.poll(async () => (await editorCursor(page)).line).toBe(4);
+    const book = dialog.locator('.upload-book-map[data-map="mystical_foreland.png"]');
+    await expect(book).toBeFocused();
+    await expect(book).toHaveAttribute("data-marked", "true");
+    await expect(book).toBeInViewport({ ratio: 0.9 });
+    await expect(dialog.locator("[data-marked]")).toHaveCount(1);
+    await page.locator("#upload-done").click();
+  });
+
+  await test.step("a name that is neither goes to its line in the source", async () => {
+    await placeMaps(page, [{ name: "nowhere.png", top: 180 }]);
+    await build(page, source([map("nowhere.png", 8)]));
+    await page.locator(".map-handle").first().dblclick();
+    await expect.poll(async () => (await editorCursor(page)).line).toBe(2);
     await expect(dialog).toBeHidden();
   });
 

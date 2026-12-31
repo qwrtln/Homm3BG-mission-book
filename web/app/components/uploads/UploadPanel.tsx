@@ -2,10 +2,11 @@ import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { headerPictureIn, headerPictureLabel } from "../../../shared/header-pictures.ts";
 import type { ImageKind } from "../../../shared/image-check.ts";
 import { headerArgument } from "../../../shared/typst-source.ts";
-import { MAX_MAP_FILES, MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
+import { MAPS_DIR, MAX_MAP_FILES, MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
+import { type BookMap, bookMapsIn, followMapNames, replaceBookMap } from "../../modules/book-map.ts";
 import { REPO } from "../../modules/config.ts";
 import { openHeaderPictures } from "../../modules/header-picture.ts";
-import { openMapEditor } from "../../modules/map-editor.ts";
+import { editBookMapCopy, openMapEditor } from "../../modules/map-editor.ts";
 import {
   addHeaderFile,
   addMapFiles,
@@ -321,7 +322,10 @@ function MapRow({
           aria-label={`Target filename for layout ${n}`}
           value={mapRenameValue(panel, item)}
           onChange={(event) => renameMap(panel, index, event.target.value)}
-          onBlur={() => commitMapName(panel, index)}
+          onBlur={() => {
+            commitMapName(panel, index);
+            if (panel === "dialog") followMapNames();
+          }}
         />
         <ImageCheckLine panel={panel} upload={item} kind="map" target={`layout ${n}`} fallback={rename} />
         <fieldset className="upload-players">
@@ -334,7 +338,10 @@ function MapRow({
               value={count}
               label={String(count)}
               checked={item.counts.includes(count)}
-              onChange={(event) => toggleMapCount(panel, index, count, event.target.checked)}
+              onChange={(event) => {
+                toggleMapCount(panel, index, count, event.target.checked);
+                if (panel === "dialog") followMapNames();
+              }}
             />
           ))}
         </fieldset>
@@ -369,6 +376,78 @@ function MapRow({
         )}
       </div>
       <img className="upload-preview" src={item.preview} alt={`Layout ${n} preview`} />
+    </div>
+  );
+}
+
+/** A map of the book that the scenario shows. Nothing is staged for it, so it can only be swapped for one that is. */
+function BookMapCard({ map, full }: { map: BookMap; full: boolean }) {
+  const marked = useAppStore((s) => s.imagesFocus?.kind === "book-map" && s.imagesFocus.name === map.name);
+  const input = useRef<HTMLInputElement>(null);
+  const reason = full
+    ? `${MAX_MAP_FILES} layouts is the limit. Remove one first.`
+    : map.layout === null
+      ? "No saved layout to edit."
+      : "";
+
+  return (
+    <div className="upload-card upload-book-map" data-map={map.name} {...markProps(marked)}>
+      <div className="upload-card-body">
+        <div className="upload-card-head">
+          <span className="upload-card-title">Book map</span>
+          <span className="orig-name">{map.name}</span>
+        </div>
+        <input
+          ref={input}
+          type="file"
+          accept=".png,image/png"
+          hidden
+          onChange={(event) => {
+            const [file] = event.target.files ?? [];
+            event.target.value = "";
+            void replaceBookMap(map.name, file);
+          }}
+        />
+        <div className="flex flex-wrap gap-2">
+          {map.layout !== null && (
+            <Button
+              size="compact"
+              disabled={full}
+              aria-label={`Edit a copy of ${map.name}`}
+              onClick={() => void editBookMapCopy(map.name, map.layout as string)}
+            >
+              Edit a copy
+            </Button>
+          )}
+          <Button
+            size="compact"
+            disabled={full}
+            aria-label={`Replace with a PNG, ${map.name}`}
+            onClick={() => input.current?.click()}
+          >
+            Replace with a PNG
+          </Button>
+        </div>
+        {reason && <span className="upload-status">{reason}</span>}
+      </div>
+      <img className="upload-preview" src={`${REPO}/${MAPS_DIR}${map.name}`} alt={map.name} loading="lazy" />
+    </div>
+  );
+}
+
+/** The book's maps the open scenario shows, in the dialog only. */
+function BookMaps() {
+  // Read only while the dialog is open: every edit of the source would parse it again.
+  const source = useAppStore((s) => (s.dialogs.upload ? s.editorText : ""));
+  const path = useAppStore((s) => s.chosenPath);
+  const uploads = useAppStore((s) => s.uploadPanels.dialog.maps);
+  const maps = bookMapsIn(path, source, uploads);
+  if (!maps.length) return null;
+  return (
+    <div className="upload-rename-list" id="upload-book-maps">
+      {maps.map((map) => (
+        <BookMapCard key={map.name} map={map} full={uploads.length >= MAX_MAP_FILES} />
+      ))}
     </div>
   );
 }
@@ -416,6 +495,7 @@ function MapsField({ panel, mapsHint, mapCodes }: { panel: UploadPanelId; mapsHi
         </Button>
       </div>
       <Status id={`${prefix}-maps-status`} className={status} status={mapsStatus} hint={mapsHint} />
+      {panel === "dialog" && <BookMaps />}
     </div>
   );
 }

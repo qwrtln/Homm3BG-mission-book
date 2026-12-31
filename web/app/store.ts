@@ -65,7 +65,7 @@ export type DialogName =
 export type ImagesTab = "maps" | "header" | "art";
 
 /** The card a double-click on the PDF asks the Maps & images dialog to show. */
-export type ImagesFocus = { kind: "map"; id: number } | { kind: "header" };
+export type ImagesFocus = { kind: "map"; id: number } | { kind: "book-map"; name: string } | { kind: "header" };
 
 /** The start wizard's fields that take a phrase. All but "units" are named as the headings of shared/scenario-text/ are. */
 export type WizardPhraseField = "units" | "victory" | "defeat" | "events" | "rules";
@@ -270,6 +270,10 @@ export interface MapUpload extends PendingUpload {
   customName: string | null;
   /** What the rename box shows while it has focus; null shows the staged name. */
   renameText: string | null;
+  /** The file name the source's #map commands know it by; null until it is first staged. */
+  sourceName: string | null;
+  /** Made from one of the book's maps: it never takes the name of one. */
+  ofBook: boolean;
   mapCode: string;
   mapFilePath: string | null;
 }
@@ -307,6 +311,8 @@ export interface MapEditorState {
   panel: UploadPanelId;
   /** The layout being edited (PendingUpload.id), or null for a new one. */
   uploadId: number | null;
+  /** The book's map this is a copy of, which the scenario switches from; null otherwise. */
+  copyOf: string | null;
   /** The save string to open; "" for an empty map. */
   map: string;
   phase: "loading" | "ready" | "exporting";
@@ -560,7 +566,7 @@ export function openDialog(name: DialogName): void {
 
 /** Opens the Maps & images dialog on one card, in the card's tab. */
 export function openImagesAt(focus: ImagesFocus): void {
-  store.setState({ imagesTab: focus.kind === "map" ? "maps" : "header", imagesFocus: focus });
+  store.setState({ imagesTab: focus.kind === "header" ? "header" : "maps", imagesFocus: focus });
   openDialog("upload");
 }
 

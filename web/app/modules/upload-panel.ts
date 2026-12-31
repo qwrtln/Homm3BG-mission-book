@@ -9,7 +9,9 @@
 // keystroke, and every action stages the files at once, before it returns.
 
 import bookArt from "virtual:art";
+import bookMaps from "virtual:book-maps";
 import { ART_DIR, artName, isGray } from "../../shared/art.ts";
+import { freeMapName } from "../../shared/book-maps.ts";
 import { checkImage, type ImageKind, shrunkSize } from "../../shared/image-check.ts";
 import {
   fileExtension,
@@ -128,6 +130,8 @@ function newMapUpload(bytes: Uint8Array, originalName: string): MapUpload {
     renameText: null,
     mapCode: "",
     mapFilePath: null,
+    sourceName: null,
+    ofBook: false,
   };
 }
 
@@ -208,7 +212,8 @@ export function removeHeader(id: UploadPanelId): void {
  */
 function mapTargetName(id: UploadPanelId, item: MapUpload): string {
   const name = item.customName ?? mapImageName(config(id).slug(), item.counts);
-  return withExtension(sanitizeUploadName(name), MAP_EXTENSION);
+  const target = withExtension(sanitizeUploadName(name), MAP_EXTENSION);
+  return item.ofBook ? freeMapName(target, Object.keys(bookMaps)) : target;
 }
 
 /** @returns the name a map row's rename box shows */
@@ -247,7 +252,7 @@ function restageMaps(id: UploadPanelId): void {
       mapFilePath = `${MAP_FILES_DIR}${withExtension(name, MAP_FILE_EXTENSION)}`;
       files.set(mapFilePath, encoder.encode(mapFileContents(code)));
     }
-    return { ...item, path, mapFilePath };
+    return { ...item, path, mapFilePath, sourceName: item.sourceName ?? name };
   });
   const mapsStatus: UploadStatus = collision
     ? { kind: "text", text: MAPS_COLLIDE }
@@ -294,6 +299,45 @@ export function addDrawnMap(id: UploadPanelId, png: Uint8Array, mapCode: string)
   patch(id, { maps: [...panel(id).maps, item] });
   restageMaps(id);
   config(id).notify?.("Map added to the scenario's images.");
+}
+
+/**
+ * Stages a map made from one of the book's, with that one's player counts and a
+ * name neither the book nor another layout has.
+ *
+ * @returns the file name it is staged under
+ */
+export function addMapCopy(id: UploadPanelId, png: Uint8Array, mapCode: string, bookName: string): string {
+  const item: MapUpload = { ...newMapUpload(png, bookName), mapCode, ofBook: true };
+  const others = panel(id).maps.map((other) => mapTargetName(id, other));
+  const name = mapTargetName(id, item);
+  const free = freeMapName(name, [...Object.keys(bookMaps), ...others]);
+  if (free !== name) item.customName = free;
+  patch(id, { maps: [...panel(id).maps, item] });
+  restageMaps(id);
+  return free;
+}
+
+/**
+ * The layouts staged under another name than the source knows, once that name
+ * is theirs alone. They count as known from here on.
+ *
+ * @returns the names the source has to change
+ */
+export function takeMapRenames(id: UploadPanelId): { from: string; to: string }[] {
+  const { maps } = panel(id);
+  const paths = maps.map((item) => item.path);
+  const renames: { from: string; to: string }[] = [];
+  const next = maps.map((item) => {
+    const name = item.path?.slice(MAPS_DIR.length);
+    if (!name || !item.sourceName || name === item.sourceName) return item;
+    if (paths.indexOf(item.path) !== paths.lastIndexOf(item.path)) return item;
+    // Another layout still has the old name: the commands are its.
+    if (!paths.includes(`${MAPS_DIR}${item.sourceName}`)) renames.push({ from: item.sourceName, to: name });
+    return { ...item, sourceName: name };
+  });
+  patch(id, { maps: next });
+  return renames;
 }
 
 /** New image and save string for a layout; keeps its id, name and player counts. */

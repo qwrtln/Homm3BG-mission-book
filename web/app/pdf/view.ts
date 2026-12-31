@@ -23,6 +23,7 @@ import {
   ZOOM_STEPS,
   zoomStep,
 } from "../../shared/pdf-viewport.ts";
+import { bookMapsIn } from "../modules/book-map.ts";
 import { buildKeyLabel, LATEX_DRAFT_NOTICE } from "../modules/dom.ts";
 import { getEditor, requireEditor } from "../modules/editor-api.ts";
 import {
@@ -237,11 +238,16 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
   };
 }
 
-/** Opens the dialog on the card of a map; false for a picture of the book, which has none. */
+/** Opens the dialog on the card of a map, uploaded or the book's; false when it has none. */
 function openMapCard(name: string): boolean {
-  const id = cardForMap(store.getState().uploadPanels.dialog.maps, name);
+  const { uploadPanels, chosenPath, editorText } = store.getState();
+  const { maps } = uploadPanels.dialog;
+  const id = cardForMap(maps, name);
   if (id !== null) openImagesAt({ kind: "map", id });
-  return id !== null;
+  else if (bookMapsIn(chosenPath, editorText, maps).some((map) => map.name === name)) {
+    openImagesAt({ kind: "book-map", name });
+  } else return false;
+  return true;
 }
 
 /** The page a mouse event is on, 0-based, and the spot on it in PDF points; null off the pages. */

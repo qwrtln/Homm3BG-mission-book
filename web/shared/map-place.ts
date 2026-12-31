@@ -360,6 +360,52 @@ export function commandFor(source: string, maps: readonly PlacedMap[], index: nu
   return written[nth]?.command ?? null;
 }
 
+/** A #map or map() call whose file name is a literal. */
+interface NamedCall {
+  name: string;
+  /** the name between its quotes */
+  span: Span;
+  call: Call;
+  code: string;
+}
+
+function namedCalls(source: string): NamedCall[] {
+  const { code, calls } = parse(source);
+  return calls.flatMap((call) => {
+    if (call.name !== "map" || call.cuts.length < 2) return [];
+    const { text, start } = argument(code, call.cuts, 0);
+    if (!/^"[^"\\]*"$/.test(text)) return [];
+    return [{ name: text.slice(1, -1), span: [start + 1, start + text.length - 1] as const, call, code }];
+  });
+}
+
+/** Whether a call draws something on its map: a positional argument after the name, or a content block with text. */
+function drawsOnMap({ call, code }: NamedCall): boolean {
+  const positional = call.cuts.slice(1, -1).some((_, index) => {
+    const { text } = argument(code, call.cuts, index + 1);
+    return text !== "" && !/^[\w-]+\s*:/.test(text);
+  });
+  const block = code.slice((call.cuts.at(-1) as number) + 1, call.to).trim();
+  return positional || (block !== "" && block.slice(1, -1).trim() !== "");
+}
+
+/** Every file name the source's maps show, once, in source order; comments aside. */
+export function namedMaps(source: string): { name: string; labelled: boolean }[] {
+  const found = new Map<string, boolean>();
+  for (const map of namedCalls(source)) found.set(map.name, found.get(map.name) === true || drawsOnMap(map));
+  return [...found].map(([name, labelled]) => ({ name, labelled }));
+}
+
+/** The source with every map of the file `from` showing `to`. */
+export function withMapName(source: string, from: string, to: string): string {
+  return rewritten(
+    source,
+    namedCalls(source)
+      .filter(({ name }) => name === from)
+      .map(({ span }): [Span, string] => [span, to]),
+  );
+}
+
 /** The source with each span replaced; the spans do not overlap. */
 function rewritten(source: string, edits: [Span, string][]): string {
   return edits

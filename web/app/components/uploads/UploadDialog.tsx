@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { followMapNames } from "../../modules/book-map.ts";
 import { MAP_EDITOR_URL } from "../../modules/config.ts";
 import { dialogClosed, type ImagesTab, store, useAppStore } from "../../store.ts";
 import { Button } from "../ui/Button.tsx";
@@ -52,6 +53,7 @@ export function UploadDialog() {
       open={open}
       onClose={() => {
         store.setState({ imagesFocus: null });
+        followMapNames(); // a name box can close with the dialog, with no blur
         dialogClosed("upload");
       }}
     >

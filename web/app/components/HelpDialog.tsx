@@ -64,8 +64,8 @@ export function HelpDialog() {
         <h3 className="mt-5 mb-1 text-body font-bold">PDF preview</h3>
         <p>Double-click a spot on a page to move the editor to its source line.</p>
         <p>
-          Double-click the header picture, or a map you added, to open it under Maps & images. On a map of the book, the
-          double-click goes to its source line.
+          Double-click the header picture or a map to open it under Maps & images. A map of the book has a card there
+          too: edit a copy of it, or replace it with a PNG.
         </p>
         <p>
           Drag a map to move it, also to another page, or pull a corner to resize it. A caption moves on its own. Hold

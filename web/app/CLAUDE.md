@@ -132,10 +132,18 @@ or the deploy allow-list names it.
   `editorText` with the PDF's source and `editCount` with `statusEditCount`.
 - A double-click on a page (`pdf/view.ts`) opens the Maps & images dialog on the
   header picture, or on a map that has a card: an upload staged under the name in
-  its `#map`. Anywhere else, a book map included, it goes to the source.
+  its `#map`, or a book map (`assets/maps/`) the source names. Anywhere else it
+  goes to the source.
   `shared/pdf-targets.ts` holds the hit test and the header picture's box, which
   copies `banner()` of `lib/book.typ`: change both together. Only pinned maps
   (with `at`) have a box.
+- A book map's card can only swap it for an upload: a copy drawn from its saved
+  layout (`editBookMapCopy()` in `modules/map-editor.ts`) or a PNG.
+  `modules/book-map.ts` stages it under a name `assets/maps/` lacks and writes
+  that name into the `#map` commands; the book's files stay untouched. It also
+  makes the source follow an upload's new name, when the name box is left or a
+  player count ticked. `shared/book-maps.ts` pairs pictures with
+  `assets/map-files/`, by name only.
 - `modules/map-move.ts` writes a dragged map into the editor and builds. `pdf/view.ts`
   reaches it through `setMapMover()`, since it imports the build and so the view.
 - A new dialog or region goes in `components/` and is rendered by `App.tsx`.
