@@ -14,6 +14,8 @@ import { expect, test } from "./fixtures.ts";
 
 const NAME = "Wizard Probe";
 const SLUG = "wizard_probe";
+/** The answers of the panes whose part goes when they are skipped. */
+const SKIPPED = { tilePool: null, defeat: null, timedEvents: null, rules: null };
 
 /**
  * One repository file, through the static server's /web/repo/ alias.
@@ -299,6 +301,7 @@ test("creating after panes 1-3 opens the editor at #/drafts/<category>/<file> wi
   await expect(page.locator("#scenario-category")).toHaveValue("alliances");
 
   const expected = fillScenarioTemplate(await repoFile(page, templatePath("wizard", "en")), {
+    ...SKIPPED,
     name: NAME,
     category: "alliances",
     author: "Tier Two",
@@ -811,6 +814,7 @@ test("skipping panes 5 and 8 leaves their template text unchanged, skipping pane
 
   const template = await repoFile(page, templatePath("wizard", "en"));
   const expected = fillScenarioTemplate(template, {
+    ...SKIPPED,
     name: NAME,
     category: "clash",
     rounds: 12,
@@ -1169,6 +1173,7 @@ test("uploaded maps appear in the wizard, the popover, and as captioned #map blo
   });
 
   const expected = fillScenarioTemplate(await repoFile(page, templatePath("wizard", "en")), {
+    ...SKIPPED,
     name: NAME,
     category: "clash",
     rounds: 12,
