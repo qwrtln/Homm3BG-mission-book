@@ -84,7 +84,7 @@
 
   #v(1fr)
 
-  #map("dragon-valley-2p.png", width: 78%, caption: [2-PLAYER SCENARIO])
+  #map("dragon_valley_2p.png", width: 78%, caption: [2-PLAYER SCENARIO])
 
   #next-column()
 
@@ -93,9 +93,9 @@
 
   #v(1fr)
 
-  #map("dragon-valley-3p.png", width: 78%, caption: [3-PLAYER SCENARIO])
+  #map("dragon_valley_3p.png", width: 78%, caption: [3-PLAYER SCENARIO])
 
   #v(1fr)
 
-  #map("dragon-valley-4p.png", width: 115%, shift: -12pt, caption: [4-PLAYER SCENARIO])
+  #map("dragon_valley_4p.png", width: 115%, shift: -12pt, caption: [4-PLAYER SCENARIO])
 ]

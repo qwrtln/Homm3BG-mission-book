@@ -423,20 +423,20 @@ msgstr "Po vyhraném souboji získáš 2~:experience:."
 #. type: command
 #: coops/close_to_enemies.typ:111
 #, no-wrap
-msgid "#pagebreak() // before: #map(\"close_to_enemies_p1.png\", width: 9..."
+msgid "#pagebreak() // before: #map(\"close_to_enemies_1p.png\", width: 9..."
 msgstr "#pagebreak()"
 
 #. type: command
 #: coops/close_to_enemies.typ:113
 #, no-wrap
-msgid "#map(\"close_to_enemies_p1.png\", width: 9cm, at: (10.5cm, 4.61cm), caption: [1-PLAYER SCENARIO | EXAMPLE])"
-msgstr "#map(\"close_to_enemies_p1.png\", width: 9cm, at: (10.5cm, 4.61cm), caption: [SCÉNÁŘ PRO 1 HRÁČE | PŘÍKLAD])"
+msgid "#map(\"close_to_enemies_1p.png\", width: 9cm, at: (10.5cm, 4.61cm), caption: [1-PLAYER SCENARIO | EXAMPLE])"
+msgstr "#map(\"close_to_enemies_1p.png\", width: 9cm, at: (10.5cm, 4.61cm), caption: [SCÉNÁŘ PRO 1 HRÁČE | PŘÍKLAD])"
 
 #. type: command
 #: coops/close_to_enemies.typ:115
 #, no-wrap
-msgid "#map(\"close_to_enemies_p2.png\", width: 13.5cm, at: (10.5cm, 10.78cm), caption: [2-PLAYER SCENARIO | EXAMPLE])"
-msgstr "#map(\"close_to_enemies_p2.png\", width: 13.5cm, at: (10.5cm, 11.17cm), caption: [SCÉNÁŘ PRO 2 HRÁČE | PŘÍKLAD])"
+msgid "#map(\"close_to_enemies_2p.png\", width: 13.5cm, at: (10.5cm, 10.78cm), caption: [2-PLAYER SCENARIO | EXAMPLE])"
+msgstr "#map(\"close_to_enemies_2p.png\", width: 13.5cm, at: (10.5cm, 11.17cm), caption: [SCÉNÁŘ PRO 2 HRÁČE | PŘÍKLAD])"
 
 #. type: command
 #: coops/close_to_enemies.typ:117
@@ -499,20 +499,20 @@ msgstr ""
 #. type: command
 #: coops/close_to_enemies.typ:143
 #, no-wrap
-msgid "#pagebreak() // before: #map(\"close_to_enemies_p3.png\", width: 1..."
+msgid "#pagebreak() // before: #map(\"close_to_enemies_3p.png\", width: 1..."
 msgstr "#pagebreak()"
 
 #. type: command
 #: coops/close_to_enemies.typ:145
 #, no-wrap
-msgid "#map(\"close_to_enemies_p3.png\", width: 15.75cm, at: (10.5cm, 8.28cm), caption: [3-PLAYER SCENARIO | EXAMPLE])"
-msgstr "#map(\"close_to_enemies_p3.png\", width: 15.75cm, at: (10.5cm, 8.28cm), caption: [SCÉNÁŘ PRO 3 HRÁČE | PŘÍKLAD])"
+msgid "#map(\"close_to_enemies_3p.png\", width: 15.75cm, at: (10.5cm, 8.28cm), caption: [3-PLAYER SCENARIO | EXAMPLE])"
+msgstr "#map(\"close_to_enemies_3p.png\", width: 15.75cm, at: (10.5cm, 8.28cm), caption: [SCÉNÁŘ PRO 3 HRÁČE | PŘÍKLAD])"
 
 #. type: command
 #: coops/close_to_enemies.typ:147
 #, no-wrap
-msgid "#map(\"close_to_enemies_p4.png\", width: 17.85cm, at: (10.5cm, 20.59cm), caption: [4-PLAYER SCENARIO | EXAMPLE])"
-msgstr "#map(\"close_to_enemies_p4.png\", width: 17.85cm, at: (10.5cm, 20.59cm), caption: [SCÉNÁŘ PRO 4 HRÁČE | PŘÍKLAD])"
+msgid "#map(\"close_to_enemies_4p.png\", width: 17.85cm, at: (10.5cm, 20.59cm), caption: [4-PLAYER SCENARIO | EXAMPLE])"
+msgstr "#map(\"close_to_enemies_4p.png\", width: 17.85cm, at: (10.5cm, 20.59cm), caption: [SCÉNÁŘ PRO 4 HRÁČE | PŘÍKLAD])"
 
 #. type: command
 #: coops/close_to_enemies.typ:149
@@ -529,11 +529,11 @@ msgstr "#backdrop(\"art/ballista.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, op
 #. type: command
 #: coops/close_to_enemies.typ:153
 #, no-wrap
-msgid "#map(\"close_to_enemies_p5.png\", width: 15.75cm, at: (10.5cm, 8.22cm), caption: [5-PLAYER SCENARIO | EXAMPLE])"
-msgstr "#map(\"close_to_enemies_p5.png\", width: 15.75cm, at: (10.5cm, 8.22cm), caption: [SCÉNÁŘ PRO 5 HRÁČŮ | PŘÍKLAD])"
+msgid "#map(\"close_to_enemies_5p.png\", width: 15.75cm, at: (10.5cm, 8.22cm), caption: [5-PLAYER SCENARIO | EXAMPLE])"
+msgstr "#map(\"close_to_enemies_5p.png\", width: 15.75cm, at: (10.5cm, 8.22cm), caption: [SCÉNÁŘ PRO 5 HRÁČŮ | PŘÍKLAD])"
 
 #. type: command
 #: coops/close_to_enemies.typ:155
 #, no-wrap
-msgid "#map(\"close_to_enemies_p6.png\", width: 15.75cm, at: (10.5cm, 19.08cm), caption: [6-PLAYER SCENARIO | EXAMPLE])"
-msgstr "#map(\"close_to_enemies_p6.png\", width: 15.75cm, at: (10.5cm, 19.08cm), caption: [SCÉNÁŘ PRO 6 HRÁČŮ | PŘÍKLAD])"
+msgid "#map(\"close_to_enemies_6p.png\", width: 15.75cm, at: (10.5cm, 19.08cm), caption: [6-PLAYER SCENARIO | EXAMPLE])"
+msgstr "#map(\"close_to_enemies_6p.png\", width: 15.75cm, at: (10.5cm, 19.08cm), caption: [SCÉNÁŘ PRO 6 HRÁČŮ | PŘÍKLAD])"

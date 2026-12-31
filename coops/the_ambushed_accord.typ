@@ -110,7 +110,7 @@
   #marked-note[See Naval-Battles Mission Book for details.]
 ]
 
-#map("the_ambushed_accord_px.png", width: 6.41cm, at: (10.5cm, 23.8cm))[
+#map("the_ambushed_accord_2-6p.png", width: 6.41cm, at: (10.5cm, 23.8cm))[
   #label(74.95%, 65.5%, color: sky-blue, size: 9.96pt)[P1]
   #label(81.18%, 34.48%, color: sky-blue, size: 9.96pt)[P2]
   #label(56.23%, 12.74%, color: sky-blue, size: 9.96pt)[P3]

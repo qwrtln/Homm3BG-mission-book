@@ -59,7 +59,7 @@ jobs:
             for word in "${WORDS[@]}" "Attack Die"
             do
               # Not words of the book: lines of code (#let, #if, #import), and
-              # commands, which have a bracket: tile("center-tile.png").
+              # commands, which have a bracket: tile("random_scenario_center_tile.png").
               PATTERN="\s$word(s|es)?\b(?!\()"
               # Both words take a capital, the plural is Dice, and ~ may part them.
               if [[ $word == "Attack Die" ]]; then

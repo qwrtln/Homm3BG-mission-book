@@ -91,7 +91,7 @@
   - In a 2-player game when a player gains VPs for controlling the Hill, that player also has to place 1~:damage: to their most expensive Unit.
 ]
 
-#map("king_of_the_hill-3p.png", width: 9cm, at: (15cm, 21.61cm))[
+#map("king_of_the_hill_3p.png", width: 9cm, at: (15cm, 21.61cm))[
   #blocked-field(52%, 34.87%, 90deg, size: 0.8cm)
   #blocked-field(28%, 65.37%, 90deg, size: 0.8cm)
   #blocked-field(64.22%, 72.75%, 90deg, size: 0.8cm)
@@ -100,7 +100,7 @@
   #caption-at(48.89%, 116.55%, size: 11.96pt)[3-PLAYER SCENARIO]
 ]
 
-#map("king_of_the_hill-2p.png", width: 9cm, at: (6.1cm, 21.41cm))[
+#map("king_of_the_hill_2p.png", width: 9cm, at: (6.1cm, 21.41cm))[
   #blocked-field(71.11%, 37.97%, 90deg, size: 0.8cm)
   #blocked-field(28.89%, 53.89%, 90deg, size: 0.8cm)
   #label(74.44%, 95.13%)[C1/C3]

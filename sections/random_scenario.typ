@@ -56,9 +56,9 @@
     header: ([], [Free-for-All], [King of the Hill], [Capture the Grail]),
     header-height: 1.4cm,
     heights: (1.8cm, 2.2cm, 1.8cm),
-    [S], tile("near-tile.png"), tile("center-tile.png") + [with a Dragon Utopia #box[(C1 or C3)]], tile("center-tile.png") + [with a \ Grail \ #box[(C2 or C4)]],
-    [M], tile("medium.png", width: 56pt), above, above,
-    [XL], tile("center-tile.png"), above, above,
+    [S], tile("random_scenario_near_tile.png"), tile("random_scenario_center_tile.png") + [with a Dragon Utopia #box[(C1 or C3)]], tile("random_scenario_center_tile.png") + [with a \ Grail \ #box[(C2 or C4)]],
+    [M], tile("random_scenario_medium.png", width: 56pt), above, above,
+    [XL], tile("random_scenario_center_tile.png"), above, above,
   )
 ]
 

@@ -306,20 +306,20 @@ msgstr ""
 #. type: command
 #: clash/the_hunt.typ:88
 #, no-wrap
-msgid "#next-column(spread: true) // before: #map(\"the-hunt-2.png\", width: 100%, capt..."
+msgid "#next-column(spread: true) // before: #map(\"the_hunt_2p.png\", width: 100%, cap..."
 msgstr ""
 
 #. type: command
 #: clash/the_hunt.typ:90
 #, no-wrap
-msgid "#map(\"the-hunt-2.png\", width: 100%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)"
+msgid "#map(\"the_hunt_2p.png\", width: 100%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)"
 msgstr ""
 
 #. type: command
 #: clash/the_hunt.typ:92
 #, no-wrap
 msgid ""
-"#map(\"the-hunt-3.png\", width: 12.23cm, at: (11cm, 20.34cm))[\n"
+"#map(\"the_hunt_3p.png\", width: 12.23cm, at: (11cm, 20.34cm))[\n"
 "  #caption-at(50%, 104.08%)[3-PLAYER SCENARIO]\n"
 "]"
 msgstr ""

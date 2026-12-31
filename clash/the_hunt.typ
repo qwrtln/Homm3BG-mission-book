@@ -87,9 +87,9 @@
 
   #next-column(spread: true)
 
-  #map("the-hunt-2.png", width: 100%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)
+  #map("the_hunt_2p.png", width: 100%, caption: [2-PLAYER SCENARIO], caption-size: 9.96pt)
 
-  #map("the-hunt-3.png", width: 12.23cm, at: (11cm, 20.34cm))[
+  #map("the_hunt_3p.png", width: 12.23cm, at: (11cm, 20.34cm))[
     #caption-at(50%, 104.08%)[3-PLAYER SCENARIO]
   ]
 ]
