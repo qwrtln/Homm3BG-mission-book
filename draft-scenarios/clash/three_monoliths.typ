@@ -52,11 +52,13 @@
   - Every flagged Mine on IV--V Tiles: 3 VP
   - First win against a given rival's Main Hero: 3 VP
 
-  On a tie, the player with more IV--V Mines wins; if still tied, the one with more Obelisks wins.
+  On a tie, the player with more IV--V Mines wins.
+  If still tied, the one with more Obelisks wins.
 
   == Additional Rules
 
-  - Roll two Attack Dice to determine Player 1; the remaining players are numbered in a counterclockwise direction.
+  - Roll two Attack Dice to determine Player~1.
+    The remaining players are numbered in a counterclockwise direction.
   - The first player changes every Round: Player 1 starts Round 1, Player 2 starts Round 2, and so on in player order.
 
   #backdrop("art/wyvern.png", x: 15.2cm, y: 24.1cm, width: 6.4cm, opacity: 15%, mirrored: true)
@@ -65,12 +67,13 @@
 
   == Dragon Utopia
 
-  - Place the Dragon Utopia Creature Bank Token right in the center of the map; do not use a second Token of this type as a Creature Bank in this Scenario.
+  - Place the Dragon Utopia Creature Bank Token right in the center of the map.
+    Do not use a second Token of this type as a Creature Bank in this Scenario.
   - Dragon Utopia:
-    - has no Difficulty Level.
-    - does not provide any :experience:.
-    - needs :movement: to extend the Combat.
-    - is guarded by 2~×~:golden:, 1~×~:silver:, 1~×~:bronze: Units.
+    - has no Difficulty Level
+    - does not provide any :experience:
+    - needs :movement: to extend the Combat
+    - is guarded by 2~×~:golden:, 1~×~:silver:, 1~×~:bronze: Units
   - Every player visiting Dragon Utopia for the first time must fight the guards.
 ]
 
