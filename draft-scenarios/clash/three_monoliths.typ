@@ -33,7 +33,7 @@
   == Map Setup
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
-  - 3 × Starting (I) Map Tiles
+  - 3 × Starting (I) Map Tiles; *rotate them* so that their *blocked Fields* match the ones marked in the Scenario map layout
   - 6 × Far (II--III) Map Tiles
   - 3 × Near (IV--V) Map Tiles with Obelisks
   - 3 × Near (IV--V) Subterranean Map Tiles
@@ -77,6 +77,21 @@
 #backdrop("art/two_way_monolith.png", x: 15.8cm, y: 7.4cm, width: 11.1cm, opacity: 7%)
 
 #map("three_monoliths_3p.png", width: 15.6cm, at: (10.5cm, 18.8cm), caption: [SCENARIO MAP LAYOUT])[
+  #closed-edge((14.8%, 21.6%), (18.5%, 19.5%), (22.2%, 21.6%), (25.9%, 19.5%), (29.6%, 21.6%))
+  #closed-edge((77.8%, 28.1%), (77.8%, 32.5%), (74.1%, 34.6%), (74.1%, 39.0%), (70.4%, 41.2%))
+  #closed-edge((33.3%, 67.0%), (33.3%, 71.4%), (37.0%, 73.5%), (37.0%, 77.9%), (40.7%, 80.1%))
+  #monolith-exit(22.2%, 17.4%, green)
+  #monolith-entrance(66.7%, 56.3%, green)
+  #monolith-exit(77.8%, 36.8%, sky-blue)
+  #monolith-entrance(22.2%, 56.3%, sky-blue)
+  #monolith-exit(33.3%, 75.7%, inferno-red)
+  #monolith-entrance(44.4%, 17.4%, inferno-red)
+  #monolith-entrance(60.6%, 85.4%, green)
+  #monolith-entrance(69.1%, 85.4%, sky-blue)
+  #monolith-entrance(77.6%, 85.4%, inferno-red)
+  #monolith-exit(60.6%, 94.9%, green)
+  #monolith-exit(69.1%, 94.9%, sky-blue)
+  #monolith-exit(77.6%, 94.9%, inferno-red)
   #label(88%, 85.4%, size: 10pt)[Entrance]
   #label(85.2%, 94.9%, size: 10pt)[Exit]
 ]

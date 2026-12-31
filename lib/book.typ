@@ -280,6 +280,38 @@
 ))
 #let green-border(x, y, angle) = on-field(x, y, angle, line(length: 0.6cm, stroke: (paint: green, thickness: 5pt, cap: "round")))
 
+// A ring around a Monolith on a map. The entrance and the exit of a pair share a color, and the entrance is filled with short dashes.
+#let monolith-ring(x, y, color, size, dashed) = on-field(x, y, 0deg, box(width: 0.866 * size, height: size, {
+  let corners = ((0, 0.25), (0.433, 0), (0.866, 0.25), (0.866, 0.75), (0.433, 1), (0, 0.75))
+  let at(point) = point.map(part => part * size)
+  // Each row of dashes is a line where x + y stays the same. It ends in the middle of the ring, which covers its ends.
+  if dashed { for row in range(1, 15) {
+    let sum = 0.25 + row * 0.095
+    let ends = ()
+    for (a, b) in corners.zip(corners.slice(1) + corners.slice(0, 1)) {
+      let (from, to) = (a.sum() - sum, b.sum() - sum)
+      if from * to < 0 { ends.push(at(a.zip(b).map(((m, n)) => m + (n - m) * from / (from - to)))) }
+    }
+    if ends.len() == 2 {
+      let (start, end) = ends.sorted(key: point => point.first())
+      // The dashes of one row stand a little further along than those of the row before.
+      let phase = (start.first() - start.last()) * 0.707 + row * 0.8pt
+      place(line(start: start, end: end, stroke: (paint: color.transparentize(40%), thickness: 0.9pt, dash: (array: (2.1pt, 1.7pt), phase: phase))))
+    }
+  } }
+  place(polygon(stroke: 2.4pt + color, ..corners.map(at)))
+}))
+#let monolith-entrance(x, y, color, size: 1.27cm) = monolith-ring(x, y, color, size, true)
+#let monolith-exit(x, y, color, size: 1.27cm) = monolith-ring(x, y, color, size, false)
+// The yellow edge of a Tile that Heroes can't cross, along some points.
+#let closed-edge(start, ..points) = place(top + left, layout(area => {
+  let at(point) = (point.at(0) * area.width, point.at(1) * area.height)
+  place(curve(
+    stroke: (paint: rgb("#ffee80"), thickness: 2.4pt, cap: "round", join: "round"),
+    curve.move(at(start)), ..points.pos().map(point => curve.line(at(point))),
+  ))
+}))
+
 // ---------------------------------------------------------------- Banners
 // A line in the table of contents without a heading of its own.
 #let toc-entry(body) = place(hide[#heading(level: 1, outlined: true, bookmarked: true, offset: 0, body) <campaign>])
