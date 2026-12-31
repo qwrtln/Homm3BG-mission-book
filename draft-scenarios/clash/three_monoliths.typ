@@ -4,12 +4,13 @@
   type: [Clash Scenario],
   title: [Three Monoliths],
   image: "images/skills/scouting.png",
-) <your-scenario>
+) <three-monoliths>
 
 #columns(2)[
   *Author:* arn
 
-  _Three rival lords share a land where magic gates hurl travelers to the far side of the map and tunnels lead to an ancient Dragon Utopia. Whoever gathers the most glory in twelve weeks, or defeats both rivals in battle, rules them all._
+  _Three rival lords share a land where magic gates hurl travelers to the far side of the map and tunnels lead to an ancient Dragon Utopia.
+  Whoever gathers the most glory in twelve weeks, or defeats both rivals in battle, rules them all._
 
   == Scenario Length
 
@@ -33,39 +34,49 @@
 
   Take the following Map Tiles and arrange them as shown in the Scenario map layout:
   - 3 × Starting (I) Map Tiles
-  - 3 × Far (II--III) Map Tiles
+  - 6 × Far (II--III) Map Tiles
   - 3 × Near (IV--V) Map Tiles with Obelisks
-  - 3 x Near (IV--V) Subterranean Map Tiles
+  - 3 × Near (IV--V) Subterranean Map Tiles
+
+  #next-column(spread: true)
+
   == Victory Conditions
 
-  A player wins immediately by defeating each of the two rivals’ main Heroes at least once, in attack or in defense. Otherwise, after Round 12, the player with the most victory points wins:
+  A player wins immediately by defeating each of the two rivals' Main Heroes at least once, in attack or in defense.
+  Otherwise, after Round 12, the player with the most Victory Points (VP) wins.
 
-  1. Center Dragon Utopia : *7 / 6 / 5 VP* for the *1st / 2nd / 3rd* player to claim it (players who claim it in the same Round score the same)
-  
-  2. Flagged Obelisk: *4 VP* each
+  == Victory Points
 
-  3. Mine on a IV-V Tile you hold a flag on at game end: *3 VP* each
+  - Center Dragon Utopia: 7 / 6 / 5 VP for the 1st / 2nd / 3rd player to claim it (players who claim it in the same Round score the same)
+  - Flagged Obelisk: 4 VP each
+  - Every flagged Mine on IV--V Tiles: 3 VP
+  - First win against a given rival's Main Hero: 3 VP
 
-  4. First win against a given rival’s main Hero: *3 VP*
-
-  On a tie, the player with more IV-V mines wins; if still tied, the one with more obelisks wins.
+  On a tie, the player with more IV--V Mines wins; if still tied, the one with more Obelisks wins.
 
   == Additional Rules
 
-  - The first player changes every Round: Player 1 starts Round 1, Player 2 starts Round 2, and so on in player order
-  - Roll two attack dice to determine Player 1, the remaining players are numbered in a counterclockwise direction
-  - Place the Dragon Utopia Creature Bank token right in the centre of the map; do not use a second token of this type as a creature bank in this Scenario
+  - Roll two Attack Dice to determine Player 1; the remaining players are numbered in a counterclockwise direction.
+  - The first player changes every Round: Player 1 starts Round 1, Player 2 starts Round 2, and so on in player order.
+
+  #backdrop("art/wyvern.png", x: 15.2cm, y: 24.1cm, width: 6.4cm, opacity: 15%, mirrored: true)
+
+  #next-column()
+
+  == Dragon Utopia
+
+  - Place the Dragon Utopia Creature Bank Token right in the center of the map; do not use a second Token of this type as a Creature Bank in this Scenario.
   - Dragon Utopia:
-
-    - has no Level
-
-    - does not provide any experience
-
-    - needs MP to extend the battle
-
-    - is guarded by 2x :golden:, 1x :silver:, 1x :bronze: Units
-  - Every player visiting Utopia for the first time must fight the guards
+    - has no Difficulty Level.
+    - does not provide any :experience:.
+    - needs :movement: to extend the Combat.
+    - is guarded by 2~×~:golden:, 1~×~:silver:, 1~×~:bronze: Units.
+  - Every player visiting Dragon Utopia for the first time must fight the guards.
 ]
 
-#pagebreak()
-#map("three_monoliths_3p.png", width: 15.6cm, at: (10.5cm, 10cm), caption: [3-PLAYER SCENARIO])
+#backdrop("art/two_way_monolith.png", x: 15.8cm, y: 7.4cm, width: 11.1cm, opacity: 7%)
+
+#map("three_monoliths_3p.png", width: 15.6cm, at: (10.5cm, 18.8cm), caption: [SCENARIO MAP LAYOUT])[
+  #label(88%, 85.4%, size: 10pt)[Entrance]
+  #label(85.2%, 94.9%, size: 10pt)[Exit]
+]

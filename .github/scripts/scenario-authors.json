@@ -160,5 +160,11 @@
       "Inferno: 3. Deal with the Devil"
     ],
     "on_discord": false
+  },
+  "arn3th": {
+    "scenarios": [
+      "Three Monoliths"
+    ],
+    "on_discord": false
   }
 }
