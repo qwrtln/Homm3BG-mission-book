@@ -26,7 +26,12 @@ export function UploadDialog() {
 
   // After the Dialog's own effect, which shows it: a closed dialog takes no focus.
   useEffect(() => {
-    if (!open || !focus) return;
+    if (!open) return;
+    if (!focus) {
+      // The first choice on the Maps tab. Behind another tab it is hidden and takes no focus.
+      body.current?.querySelector<HTMLElement>("#upload-maps-draw")?.focus();
+      return;
+    }
     const card = body.current?.querySelector<HTMLElement>("[data-marked]");
     card?.focus({ preventScroll: true });
     card?.scrollIntoView({ block: "nearest" });
