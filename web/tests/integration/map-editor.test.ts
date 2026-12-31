@@ -3,10 +3,11 @@
 
 import type { FrameLocator, Page } from "@playwright/test";
 
+import { MAP_EDITOR_URL } from "../../app/modules/upload-panel.ts";
 import { expect, test } from "./fixtures.ts";
 import { enterWorkspace } from "./workspace.ts";
 
-const EDITOR = "https://zedero.github.io/homm3boardgame/**";
+const EDITOR = `${MAP_EDITOR_URL}**`;
 
 /**
  * Says "ready", shows what it was told to load, "draws" on a button and answers

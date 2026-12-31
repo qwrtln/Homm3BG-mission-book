@@ -6,6 +6,7 @@
 
 import type { Page } from "@playwright/test";
 
+import { MAP_EDITOR_URL } from "../../app/modules/upload-panel.ts";
 import { templatePath } from "../../shared/scenario-text/index.ts";
 import { fillScenarioTemplate } from "../../shared/scenario-wizard.ts";
 import { editorText, setEditorText } from "../helpers/editor.ts";
@@ -13,7 +14,6 @@ import { expect, test } from "./fixtures.ts";
 
 const NAME = "Wizard Probe";
 const SLUG = "wizard_probe";
-const MAP_EDITOR = "https://zedero.github.io/homm3boardgame/";
 
 /**
  * One repository file, through the static server's /web/repo/ alias.
@@ -167,8 +167,8 @@ test("the start choice switches between copy or blank and the wizard", async ({ 
   await expect(page.locator("#wizard-header")).toBeHidden();
   await expect(page.locator("#wizard-header-add")).toBeVisible();
   await expect(page.locator("#wizard-back")).toBeDisabled();
-  // Nothing is preselected.
-  await expect(page.locator("#wizard-category input:checked")).toHaveCount(0);
+  // Clash is preselected.
+  await expect(page.locator("#wizard-category input:checked")).toHaveValue("clash");
   await expect(page.locator("#wizard-category legend")).toHaveText("Game mode");
   // Campaign is not in the wizard.
   await expect(page.locator("#wizard-category input")).toHaveCount(3);
@@ -181,7 +181,7 @@ test("the start choice switches between copy or blank and the wizard", async ({ 
   expect(errors, "the page reported errors while switching the start choice").toEqual([]);
 });
 
-test("pane 1 needs a valid name and a game mode, and refuses a name with a local draft", async ({ app }) => {
+test("pane 1 needs a valid name, and refuses a name with a local draft", async ({ app }) => {
   const { page, errors } = app;
   await page.evaluate(
     (path) => localStorage.setItem(`wasm-scenario-builder:draft:${path}`, "% an earlier draft\n"),
@@ -200,8 +200,7 @@ test("pane 1 needs a valid name and a game mode, and refuses a name with a local
 
   await page.locator("#wizard-name").fill(NAME);
   await expect(error).toBeHidden();
-  await expect(next, "a name without a game mode was accepted").toBeDisabled();
-  await expect(page.locator("#wizard-hint")).toHaveText("Choose a game mode to continue.");
+  await expect(next, "a name was not enough with the preselected game mode").toBeEnabled();
 
   // The same name already has a draft under Coop.
   await page.locator("#wizard-category").getByLabel("Coop").check();
@@ -580,19 +579,14 @@ test("the buildings pane needs no tick; ticked buildings follow the fixed order 
   expect(errors, "the page reported errors on the buildings pane").toEqual([]);
 });
 
-test("tile pool Yes with 2 Far writes the random Far sentence", async ({ app }) => {
+test("tile pool with 2 Far writes the random Far sentence", async ({ app }) => {
   const { page, errors } = app;
   const next = page.locator("#wizard-next");
   await reachSetup(page);
   await runSetup(page, {
     pool: async () => {
       await expect(next).toHaveText("Skip");
-      await expect(page.locator("#wizard-pool-counts")).toBeHidden();
-      await page.locator("#wizard-pool").getByLabel("Yes").check();
       await expect(page.locator("#wizard-pool-counts")).toBeVisible();
-      // Yes with no Map Tiles is no answer.
-      await expect(next).toBeDisabled();
-      await expect(page.locator("#wizard-hint")).toHaveText("Set how many Map Tiles each player takes, or choose No.");
       await page.locator("#wizard-pool-far").fill("7");
       await expect(next).toBeDisabled();
       await page.locator("#wizard-pool-far").fill("1");
@@ -607,15 +601,19 @@ test("tile pool Yes with 2 Far writes the random Far sentence", async ({ app }) 
   expect(errors, "the page reported errors on the tile pool pane").toEqual([]);
 });
 
-test("tile pool No removes the line; map setup writes one item per non-zero tile type", async ({ app }) => {
+test("tile pool of zero is skipped and removes the line; map setup writes one item per non-zero tile type", async ({
+  app,
+}) => {
   const { page, errors } = app;
   const next = page.locator("#wizard-next");
   await reachSetup(page);
   await runSetup(page, {
     pool: async () => {
-      await page.locator("#wizard-pool").getByLabel("No").check();
+      await page.locator("#wizard-pool-far").fill("1");
       await expect(next).toHaveText("Next");
-      await expect(page.locator("#wizard-pool-counts")).toBeHidden();
+      await page.locator("#wizard-pool-far").fill("0");
+      await expect(next).toHaveText("Skip");
+      await expect(next).toBeEnabled();
     },
     map: async () => {
       await expect(next).toHaveText("Skip");
@@ -717,6 +715,93 @@ test("map setup accepts a fixed count or a multiple of the players, and explains
   expect(errors, "the page reported errors on the map setup pane").toEqual([]);
 });
 
+test("Sea and Subterranean counts raise their count, follow it down, and are written", async ({ app }) => {
+  const { page, errors } = app;
+  const next = page.locator("#wizard-next");
+  await reachSetup(page);
+  await runSetup(page, {
+    pool: async () => {
+      const under = page.locator("#wizard-pool-near-subterranean");
+      // There at once, and working from a count of 0.
+      await expect(page.locator("#wizard-pool-near-sea")).toBeVisible();
+      await page.getByRole("button", { name: "Increase Subterranean Near (IV–V) Map Tiles" }).click();
+      await expect(page.locator("#wizard-pool-near")).toHaveValue("1");
+      await under.fill("3");
+      await expect(page.locator("#wizard-pool-near")).toHaveValue("3");
+      // A lower count takes them along; raised again, they are back.
+      await page.locator("#wizard-pool-near").fill("1");
+      await expect(under).toHaveValue("1");
+      await page.locator("#wizard-pool-near").fill("3");
+      await page.getByRole("button", { name: "Decrease Subterranean Near (IV–V) Map Tiles" }).click();
+      await expect(under).toHaveValue("2");
+      await page.locator("#wizard-pool-far").fill("1");
+      await expect(page.locator("#wizard-pool-counts .wizard-terrains")).toHaveCount(1);
+      await expect(next).toBeEnabled();
+    },
+    map: async () => {
+      await page.locator("#wizard-map-starting").fill("2");
+      await page.locator("#wizard-map-far").fill("2");
+      // Only Near and Center Tiles come as Sea and Subterranean ones.
+      await expect(page.locator("#wizard-map .wizard-terrains")).toHaveCount(2);
+      await page.locator("#wizard-map-center").fill("2");
+      await page.locator("#wizard-map-center-subterranean").fill("2");
+
+      const near = page.locator('.wizard-count[data-tile="near"]');
+      const sea = page.locator("#wizard-map-near-sea");
+      const under = page.locator("#wizard-map-near-subterranean");
+      await page.locator("#wizard-map-near").fill("2");
+      await sea.fill("2");
+      await under.fill("2");
+      await expect(page.locator("#wizard-map-near")).toHaveValue("4");
+      // The numbers change to multiples of the players along with their count.
+      await near.getByRole("button", { name: "× Players" }).click();
+      await expect(sea).toHaveValue("2P");
+      await page.locator("#wizard-map-near").fill("3P");
+      await expect(under).toHaveValue("P");
+      await expect(next).toBeEnabled();
+    },
+  });
+  const text = await editorText(page);
+  expect(text).toContain(
+    "Each player takes 1 random Far (II--III) Map Tile and 3 random Near (IV--V) Map Tiles, 2 of which must be Subterranean\n",
+  );
+  expect(text).toContain(
+    [
+      "  - 2 × Starting (I) Map Tiles",
+      "  - 2 × Far (II--III) Map Tiles",
+      "  - 3P × Near (IV--V) Map Tiles, 2P of which must be Sea and P Subterranean",
+      "  - 2 × Subterranean Center (VI--VII) Map Tiles",
+    ].join("\n"),
+  );
+
+  expect(errors, "the page reported errors on the Map Tile counts").toEqual([]);
+});
+
+test("the preview shows an optional part's placeholder until its pane is skipped", async ({ app }) => {
+  const { page, errors } = app;
+  // The scenario's text in the last build the preview asked for.
+  const previewed = () =>
+    page.evaluate(() => {
+      const last = (globalThis.__stubEngineCalls ?? []).filter((call) => call.method === "Worker.compile").at(-1);
+      return JSON.stringify(last?.args[0] ?? "");
+    });
+  await reachSetup(page);
+  for (const [pane, after, part] of [
+    ["pool", "map", "*Map Tile Pool:*"],
+    ["conditions", "events", "== Defeat Conditions"],
+    ["events", "rules", "== Timed Events"],
+    ["rules", "maps", "== Additional Rules"],
+  ]) {
+    await moveTo(page, pane);
+    await expect(page.locator("#wizard-next")).toHaveText("Skip");
+    await expect.poll(previewed).toContain(part);
+    await moveTo(page, after);
+    await expect.poll(previewed).not.toContain(part);
+  }
+
+  expect(errors, "the page reported errors on the skipped panes").toEqual([]);
+});
+
 test("skipping panes 5 and 8 leaves their template text unchanged, skipping pane 7 drops its line; pane 4's defaults are written", async ({
   app,
 }) => {
@@ -745,12 +830,14 @@ test("skipping panes 5 and 8 leaves their template text unchanged, skipping pane
   ]) {
     expect(text, `a skipped pane changed ${placeholder}`).toContain(placeholder);
   }
-  expect(text, "a skipped Map Tile Pool pane still mentions the pool").not.toContain("Map Tile Pool");
+  for (const gone of ["Map Tile Pool", "Defeat Conditions", "Timed Events", "Additional Rules"]) {
+    expect(text, `a skipped pane still mentions ${gone}`).not.toContain(gone);
+  }
 
   expect(errors, "the page reported errors while skipping the setup panes").toEqual([]);
 });
 
-test("victory and defeat bodies replace the placeholders; an empty one keeps ...", async ({ app }) => {
+test("victory replaces its placeholder; an empty defeat leaves no section", async ({ app }) => {
   const { page, errors } = app;
   const next = page.locator("#wizard-next");
   await reachSetup(page);
@@ -771,7 +858,7 @@ test("victory and defeat bodies replace the placeholders; an empty one keeps ...
   expect(text).toContain(
     '== Victory Conditions\n\n  Hold the "Obelisk" for 2 Rounds.\n\n  Or take 100% of the Towns.\n',
   );
-  expect(text, "an empty defeat field changed its placeholder").toContain("== Defeat Conditions\n\n  ...\n");
+  expect(text, "an empty defeat field left its section").not.toContain("Defeat Conditions");
 
   expect(errors, "the page reported errors on the victory and defeat pane").toEqual([]);
 });
@@ -788,6 +875,7 @@ test("timed events list Rounds 2 to the chosen length, and only picked Rounds ar
   await page.locator("#wizard-next").click();
   await runSetup(page, {
     events: async () => {
+      await expect(next).toHaveText("Skip");
       const roundButtons = page.locator("#wizard-event-rounds button");
       await expect(roundButtons).toHaveCount(5);
       expect(await roundButtons.evaluateAll((buttons) => buttons.map((b) => b.textContent))).toEqual([
@@ -972,6 +1060,7 @@ test("additional rules start at three fields, grow to eight, then show the limit
   await reachSetup(page);
   await runSetup(page, {
     rules: async () => {
+      await expect(next).toHaveText("Skip");
       const fields = page.locator("#wizard-rules textarea");
       await expect(fields).toHaveCount(3);
       await expect(page.getByLabel("Rule 1", { exact: true })).toBeVisible();
@@ -1164,7 +1253,6 @@ test("a full run through all twelve panes produces a file with no answered place
       await page.getByLabel("Citadel").check();
     },
     pool: async () => {
-      await page.locator("#wizard-pool").getByLabel("Yes").check();
       await page.locator("#wizard-pool-near").fill("1");
     },
     map: async () => {
@@ -1466,7 +1554,7 @@ test("the map editor link opens in a new tab from the wizard's hint and the popo
   await reachSetup(page);
   await moveTo(page, "maps");
   const wizardLink = page.locator("#wizard-pane-maps .hint a");
-  await expect(wizardLink).toHaveAttribute("href", MAP_EDITOR);
+  await expect(wizardLink).toHaveAttribute("href", MAP_EDITOR_URL);
   await expect(wizardLink).toHaveAttribute("target", "_blank");
   await expect(wizardLink).toHaveAttribute("rel", "noopener");
   const color = await wizardLink.evaluate((a) => getComputedStyle(a).color);
@@ -1476,7 +1564,7 @@ test("the map editor link opens in a new tab from the wizard's hint and the popo
   await expect(page.locator("#editor-pane")).toBeVisible();
   await page.locator("#upload-open").click();
   const popoverLink = page.locator("#upload-maps-status a");
-  await expect(popoverLink).toHaveAttribute("href", MAP_EDITOR);
+  await expect(popoverLink).toHaveAttribute("href", MAP_EDITOR_URL);
   await expect(popoverLink).toHaveAttribute("target", "_blank");
   await expect(popoverLink).toHaveAttribute("rel", "noopener");
   // Drawn in the accent, like the wizard's link, not the browser's default link blue.

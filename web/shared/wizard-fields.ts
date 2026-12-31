@@ -4,8 +4,11 @@
 // into answers and drives the panes; the Typst itself is scenario-wizard.ts's.
 
 import type { Language } from "./languages.ts";
-import { SCENARIO_TEXT } from "./scenario-text/index.ts";
-import { INCOME_TRACK, MAX_PER_PLAYER, type TileCount } from "./scenario-wizard.ts";
+import { SCENARIO_TEXT, type Terrain } from "./scenario-text/index.ts";
+import { INCOME_TRACK, type KindTerrains, MAX_PER_PLAYER, type TileCount } from "./scenario-wizard.ts";
+
+/** The game mode a new scenario starts with: the one most scenarios have. */
+export const DEFAULT_CATEGORY = "clash";
 
 export const FIRST_ROUND = 4;
 export const LAST_ROUND = 16;
@@ -44,13 +47,27 @@ export type TileKey = (typeof TILE_KEYS)[number];
 export type TileMode = "fixed" | "perplayer";
 
 /**
+ * The terrains a kind of Map Tile comes in with a back of its own. The game has
+ * Sea and Subterranean Tiles among the Near and Center ones only.
+ */
+export const KIND_TERRAINS: Readonly<Record<TileKey, readonly Terrain[]>> = {
+  starting: [],
+  far: [],
+  near: ["sea", "subterranean"],
+  center: ["sea", "subterranean"],
+};
+
+/** What a kind's Sea and Subterranean fields hold, as typed. Read them with terrainNumbers(). */
+export type TerrainTexts = Partial<Record<Terrain, string>>;
+
+/**
  * Every field of every pane, as typed. A number field holds its text, so an
  * empty one and a half-typed one stay distinguishable from a 0.
  */
 export interface WizardFields {
   name: string;
-  /** The checked game mode; null until one is. */
-  category: string | null;
+  /** The checked game mode. */
+  category: string;
   author: string;
   /** The repository path of a header picture picked from the book's own; null when none is, or one is uploaded. */
   headerPick: string | null;
@@ -63,11 +80,12 @@ export interface WizardFields {
   units: string;
   /** The ticked BUILDINGS keys. */
   buildings: string[];
-  pool: "yes" | "no" | null;
   poolFar: string;
   poolNear: string;
+  poolTerrains: Partial<Record<TileKey, TerrainTexts>>;
   mapCounts: Record<TileKey, string>;
   mapModes: Record<TileKey, TileMode>;
+  mapTerrains: Partial<Record<TileKey, TerrainTexts>>;
   victory: string;
   defeat: string;
   /** The Rounds picked to have events. */
@@ -94,7 +112,7 @@ export function relanguagedUnits(units: string, from: Language, to: Language): s
 export function initialWizardFields(language: Language = "en"): WizardFields {
   return {
     name: "",
-    category: null,
+    category: DEFAULT_CATEGORY,
     author: "",
     headerPick: null,
     lore: "",
@@ -113,11 +131,12 @@ export function initialWizardFields(language: Language = "en"): WizardFields {
     },
     units: SCENARIO_TEXT[language].defaultUnits,
     buildings: [],
-    pool: null,
     poolFar: "",
     poolNear: "",
+    poolTerrains: {},
     mapCounts: { starting: "", far: "", near: "", center: "" },
     mapModes: { starting: "fixed", far: "fixed", near: "fixed", center: "fixed" },
+    mapTerrains: {},
     victory: "",
     defeat: "",
     selectedRounds: [],
@@ -148,7 +167,7 @@ export function stepperNumber(typed: string, unit: StepperUnit): number | null {
 
 /** @returns n as the stepper shows it: "P", "2P" with the "P" unit, else the number */
 export function stepperText(n: number, unit: StepperUnit): string {
-  if (unit !== "P") return String(n);
+  if (unit !== "P" || n === 0) return String(n);
   return n === 1 ? "P" : `${n}P`;
 }
 
@@ -204,6 +223,11 @@ export function usesTiles(count: TileCount): boolean {
   return typeof count === "object" ? count.perPlayer > 0 : count > 0;
 }
 
+/** @returns the count's number, in its own unit */
+export function tileTotal(count: TileCount): number {
+  return typeof count === "object" ? count.perPlayer : count;
+}
+
 /**
  * A Map Setup field's text once its mode changes: the number it held, held to
  * the new mode's range and written in its unit.
@@ -212,6 +236,70 @@ export function retiled(typed: string, from: TileMode, to: TileMode): string {
   const { min, max, unit } = tileRange(to);
   const current = stepperNumber(typed, tileRange(from).unit) ?? min;
   return stepperText(Math.min(max, Math.max(min, current)), unit);
+}
+
+/**
+ * How many of `total` Map Tiles are of each terrain. The fields keep what was
+ * typed when the count goes down, and this holds them to what is left, so Sea
+ * and Subterranean together never pass the count.
+ */
+export function terrainNumbers(typed: TerrainTexts, total: number): Record<Terrain, number> {
+  const sea = Math.min(stepperNumber(typed.sea ?? "", "P") ?? 0, total);
+  return { sea, subterranean: Math.min(stepperNumber(typed.subterranean ?? "", "P") ?? 0, total - sea) };
+}
+
+/** @returns what a terrain's field shows: its text, or the number that is left of it */
+export function terrainText(typed: TerrainTexts, terrain: Terrain, total: number, unit: StepperUnit): string {
+  const text = typed[terrain] ?? "";
+  const n = terrainNumbers(typed, total)[terrain];
+  return text === "" || stepperNumber(text, unit) === n ? text : stepperText(n, unit);
+}
+
+/**
+ * A kind's terrain fields once `text` is put in one of them. More than the
+ * count has room for raises the count, up to `max`; `count` is then its new text.
+ *
+ * @returns null when the text is no number, which changes nothing
+ */
+export function withTerrain(
+  typed: TerrainTexts,
+  terrain: Terrain,
+  text: string,
+  { total, max, unit }: { total: number; max: number; unit: StepperUnit },
+): { typed: TerrainTexts; count?: string } | null {
+  const n = stepperNumber(text, unit);
+  if (n === null && text.trim() !== "") return null;
+  const other = terrain === "sea" ? "subterranean" : "sea";
+  const others = terrainNumbers(typed, total)[other];
+  const held = Math.min(n ?? 0, max - others);
+  return {
+    typed: {
+      [other]: terrainText(typed, other, total, unit),
+      [terrain]: held === (n ?? 0) ? text.trim() : stepperText(held, unit),
+    },
+    ...(held + others > total ? { count: stepperText(held + others, unit) } : {}),
+  };
+}
+
+/** A kind's terrain fields once its count's mode changes: the same numbers in the new unit. */
+export function retiledTerrains(typed: TerrainTexts = {}, to: TileMode): TerrainTexts {
+  const texts = Object.entries(typed).map(([terrain, text]) => {
+    const n = stepperNumber(text, "P");
+    return [terrain, n === null ? "" : stepperText(n, tileRange(to).unit)];
+  });
+  return Object.fromEntries(texts);
+}
+
+/** The terrains of every kind's count, for the answers; undefined when no Map Tile is Sea or Subterranean. */
+export function terrainsIn(
+  typed: Partial<Record<TileKey, TerrainTexts>>,
+  counts: Partial<Record<TileKey, TileCount>>,
+): KindTerrains | undefined {
+  const kinds = TILE_KEYS.filter((key) => KIND_TERRAINS[key].length).map(
+    (key) => [key, terrainNumbers(typed[key] ?? {}, tileTotal(counts[key] ?? 0))] as const,
+  );
+  const used = kinds.filter(([, { sea, subterranean }]) => sea + subterranean > 0);
+  return used.length ? Object.fromEntries(used) : undefined;
 }
 
 /** The Round a picked suggestion goes to: the last-focused one, else the first picked; undefined when none is picked. */

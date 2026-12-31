@@ -62,8 +62,8 @@ export function ConditionsPane({ hidden }: PaneProps) {
     <Pane id="conditions" hidden={hidden}>
       <h3>Victory and defeat</h3>
       <p className="hint">
-        How the Scenario is won, and how it is lost. A blank line starts a new paragraph. Glyphs such as{" "}
-        <code>{":gold:"}</code> are kept as typed.
+        How the Scenario is won, and how it is lost. Leave the defeat conditions empty if there are none. A blank line
+        starts a new paragraph. Glyphs such as <code>{":gold:"}</code> are kept as typed.
       </p>
       <div className="wizard-field">
         <label htmlFor="wizard-victory">Victory conditions</label>

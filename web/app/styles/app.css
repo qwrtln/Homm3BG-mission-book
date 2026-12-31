@@ -400,10 +400,25 @@
   /* Town buildings: the Dwellings and the Citadel in one column, the rest in the other. */
   .wizard-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.45rem 1rem; }
   .wizard-check-column { display: flex; flex-direction: column; gap: 0.45rem; }
-  .wizard-counts { display: flex; flex-direction: column; gap: 0.45rem; margin: 0 0 1.1rem; }
+  /* Map Tile counts: a group per kind. Every stepper ends at the groups' right edge, in one column. */
+  .wizard-counts { container-type: inline-size; display: flex; flex-direction: column; gap: 0.45rem; margin: 0 0 1.1rem; }
   .wizard-counts[hidden] { display: none; }
-  .wizard-count { display: flex; align-items: center; gap: 0.75rem; font-size: 0.92rem; flex-wrap: wrap; }
+  .wizard-count { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.75rem; max-width: 22rem; font-size: 0.92rem; }
+  .wizard-count[data-tile] { max-width: 28rem; }
   .wizard-count > label { min-width: 9rem; }
+  .wizard-count > .wizard-stepper { margin-left: auto; }
+  /* How many of the count are Sea and Subterranean: set in from it, and closer to it than to the next one. */
+  .wizard-terrains { --indent: clamp(1.5rem, 7cqw, 2.5rem); flex: 0 0 calc(100% - var(--indent)); display: flex; flex-direction: column; gap: 0.45rem; margin: 0 0 0.8rem var(--indent); padding-left: 0.6rem; border-left: 2px solid var(--line); }
+  .wizard-terrain { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .wizard-terrain > label { color: var(--muted); }
+  /* No room for a kind in one row: its name goes above its mode and count, and a line parts the kinds. */
+  @container (max-width: 28rem) {
+    .wizard-count { max-width: none; }
+    .wizard-count + .wizard-count { margin-top: 0.45rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+    .wizard-count > label { font-weight: 600; }
+    .wizard-count[data-tile] > label { flex: 0 0 100%; }
+    .wizard-terrains { margin-bottom: 0; }
+  }
 
   /* Pane 8's per-tile mode toggle: Fixed count, or a multiple of the players. */
   .wizard-tile-mode { flex-wrap: nowrap; }

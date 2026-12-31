@@ -2,21 +2,32 @@ import { BUILDINGS, INCOME_TRACK } from "../../../shared/scenario-wizard.ts";
 import {
   MAX_POOL_TILES,
   MAX_RESOURCE,
+  numberIn,
+  numberOk,
   RESOURCE_LABELS,
   RESOURCES,
   TILE_KEYS,
   type TileKey,
+  tileCountIn,
   tileRange,
+  tileTotal,
 } from "../../../shared/wizard-fields.ts";
 import { FIRST_COLUMN, setTileMode, tileCountBad, toggleBuilding, updateFields } from "../../modules/wizard.ts";
 import { useAppStore } from "../../store.ts";
 import { Checkbox } from "../ui/Checkbox.tsx";
-import { RadioGroup } from "../ui/RadioGroup.tsx";
 import { Select } from "../ui/Select.tsx";
 import { Glyph } from "./Glyph.tsx";
 import { Group } from "./Group.tsx";
 import { Pane, type PaneProps } from "./Pane.tsx";
 import { Stepper } from "./Stepper.tsx";
+import { TerrainCounts } from "./TerrainCounts.tsx";
+
+const TILE_LABELS: Record<TileKey, string> = {
+  starting: "Starting (I)",
+  far: "Far (II–III)",
+  near: "Near (IV–V)",
+  center: "Center (VI–VII)",
+};
 
 /** Pane 4: a select per resource on its income track, and a stepped number field per resource for what a player starts with. */
 export function ResourcesPane({ hidden }: PaneProps) {
@@ -119,37 +130,24 @@ export function BuildingsPane({ hidden }: PaneProps) {
   );
 }
 
-/** Pane 7: whether each player takes random Map Tiles, and how many of each kind. */
+/** Pane 7: how many random Map Tiles of each kind a player takes; none is no pool. */
 export function PoolPane({ hidden }: PaneProps) {
   const fields = useAppStore((s) => s.wizard.fields);
   const counts = [
-    { id: "wizard-pool-far", label: "Far (II–III)", value: fields.poolFar, key: "poolFar" },
-    { id: "wizard-pool-near", label: "Near (IV–V)", value: fields.poolNear, key: "poolNear" },
+    { id: "wizard-pool-far", kind: "far", value: fields.poolFar, key: "poolFar" },
+    { id: "wizard-pool-near", kind: "near", value: fields.poolNear, key: "poolNear" },
   ] as const;
 
   return (
     <Pane id="pool" hidden={hidden}>
       <h3>Map tile pool</h3>
-      <p className="hint">Whether each player takes random Map Tiles to place during the game.</p>
-      <fieldset className="wizard-choice" id="wizard-pool">
-        <legend>Map tile pool</legend>
-        <RadioGroup
-          label="Map tile pool"
-          name="wizard-pool"
-          options={[
-            { value: "yes", label: "Yes" },
-            { value: "no", label: "No" },
-          ]}
-          value={fields.pool ?? ""}
-          onChange={(pool) => updateFields({ pool: pool === "yes" ? "yes" : "no" })}
-        />
-      </fieldset>
-      <div className="wizard-counts" id="wizard-pool-counts" hidden={fields.pool !== "yes"}>
+      <p className="hint">How many random Map Tiles each player takes to place during the game.</p>
+      <div className="wizard-counts" id="wizard-pool-counts">
         {counts.map((count) => (
           <div key={count.id} className="wizard-count">
-            <label htmlFor={count.id}>{count.label}</label>
+            <label htmlFor={count.id}>{TILE_LABELS[count.kind]}</label>
             <Stepper
-              label={`${count.label} Map Tiles`}
+              label={`${TILE_LABELS[count.kind]} Map Tiles`}
               min={0}
               max={MAX_POOL_TILES}
               type="number"
@@ -159,19 +157,23 @@ export function PoolPane({ hidden }: PaneProps) {
               value={count.value}
               onChange={(text) => updateFields({ [count.key]: text })}
             />
+            <TerrainCounts
+              id={count.id}
+              kind={count.kind}
+              label={TILE_LABELS[count.kind]}
+              total={numberOk(count.value, 0, MAX_POOL_TILES) ? (numberIn(count.value) ?? 0) : 0}
+              max={MAX_POOL_TILES}
+              typed={fields.poolTerrains[count.kind]}
+              onChange={(typed, text = count.value) =>
+                updateFields({ [count.key]: text, poolTerrains: { ...fields.poolTerrains, [count.kind]: typed } })
+              }
+            />
           </div>
         ))}
       </div>
     </Pane>
   );
 }
-
-const TILE_LABELS: Record<TileKey, string> = {
-  starting: "Starting (I)",
-  far: "Far (II–III)",
-  near: "Near (IV–V)",
-  center: "Center (VI–VII)",
-};
 
 /** Pane 8: how many Map Tiles of each type the map is built from, fixed or a multiple of the players. */
 export function MapPane({ hidden }: PaneProps) {
@@ -226,6 +228,21 @@ export function MapPane({ hidden }: PaneProps) {
                 aria-invalid={tileCountBad(fields, key) ? "true" : "false"}
                 value={fields.mapCounts[key]}
                 onChange={(text) => updateFields({ mapCounts: { ...fields.mapCounts, [key]: text } })}
+              />
+              <TerrainCounts
+                id={`wizard-map-${key}`}
+                kind={key}
+                label={TILE_LABELS[key]}
+                total={tileTotal(tileCountIn(fields.mapCounts[key], mode) ?? 0)}
+                max={max}
+                unit={unit}
+                typed={fields.mapTerrains[key]}
+                onChange={(typed, text = fields.mapCounts[key]) =>
+                  updateFields({
+                    mapCounts: { ...fields.mapCounts, [key]: text },
+                    mapTerrains: { ...fields.mapTerrains, [key]: typed },
+                  })
+                }
               />
             </div>
           );

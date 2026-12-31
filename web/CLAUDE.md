@@ -330,7 +330,9 @@ frame and `components/MapEditorDialog.tsx` draws it. The other end is
 `?embed=<origin>` in an iframe: change the protocol on both sides together.
 
 - `mapEditorBase()` picks the address: `VITE_MAP_EDITOR_URL`, else the hosted
-  site. To work on both sides, run the editor with
+  site, `MAP_EDITOR_URL` in `modules/upload-panel.ts`: for now the fork
+  github.com/qwrtln/homm3boardgame, not the original. To work on both sides,
+  run the editor with
   `npx nx serve --no-cloud --port 4200 '--headers.Access-Control-Allow-Origin=*'`
   and the builder with `VITE_MAP_EDITOR_URL=http://localhost:4200/ web/serve.sh`.
 - Never add `allow-same-origin` to the iframe's `sandbox`. The editor is

@@ -34,8 +34,13 @@ import {
   type UploadStatus,
 } from "../store.ts";
 
-/** The map editor contributors export their map images from. */
-export const MAP_EDITOR_URL = "https://zedero.github.io/homm3boardgame/";
+/**
+ * The map editor contributors draw and export their map images in.
+ *
+ * For now this is qwrtln's fork, which is ahead of the original. To go back,
+ * put in "https://zedero.github.io/homm3boardgame/".
+ */
+export const MAP_EDITOR_URL = "https://qwrtln.github.io/homm3boardgame/";
 
 const MAPS_COLLIDE = "Two layouts share the same name — tick the player counts each one is for, or rename one.";
 const HINT: UploadStatus = { kind: "hint" };
