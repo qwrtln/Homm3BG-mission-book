@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { mapEditorFrameUrl } from "../../shared/map-editor.ts";
+import { MAP_EDITOR_URL } from "../modules/config.ts";
 import { attachMapEditorFrame, closeMapEditor, mapEditorBase, requestMap } from "../modules/map-editor.ts";
-import { MAP_EDITOR_URL } from "../modules/upload-panel.ts";
 import { type MapEditorState, useAppStore } from "../store.ts";
 import { Button } from "./ui/Button.tsx";
 import { Dialog, DialogTitle } from "./ui/Dialog.tsx";

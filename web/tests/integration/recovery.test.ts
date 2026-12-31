@@ -133,6 +133,8 @@ test("a staged upload is in the IndexedDB record immediately after staging", asy
   await expect(readLocalRecord(page, path)).resolves.toMatchObject({ uploads: null });
 
   await page.locator("#upload-open").click();
+
+  await page.locator("#upload-panel-tab-header").click();
   await page.locator("#upload-header").setInputFiles(fakeImage("header.png"));
   await expect(page.locator("#upload-header-card")).toBeVisible();
 
@@ -147,6 +149,8 @@ test("a header image staged on a local-only draft is staged again after a reload
   const path = await chosenPath(page);
 
   await page.locator("#upload-open").click();
+
+  await page.locator("#upload-panel-tab-header").click();
   await page.locator("#upload-header").setInputFiles(fakeImage("header.png"));
   await expect(page.locator("#upload-header-card")).toBeVisible();
   await expect.poll(async () => (await readLocalRecord(page, path)).uploads?.length ?? 0).toBe(1);
@@ -165,6 +169,8 @@ test.describe("category move carries the stored record to the new path", () => {
     const old = await chosenPath(page);
 
     await page.locator("#upload-open").click();
+
+    await page.locator("#upload-panel-tab-header").click();
     await page.locator("#upload-header").setInputFiles(fakeImage("header.png"));
     await expect(page.locator("#upload-header-card")).toBeVisible();
     await page.locator("#upload-done").click();
@@ -264,6 +270,8 @@ test.describe("a successful GitHub save", () => {
     const path = await chosenPath(page);
 
     await page.locator("#upload-open").click();
+
+    await page.locator("#upload-panel-tab-header").click();
     await page.locator("#upload-header").setInputFiles(fakeImage("header.png"));
     await expect(page.locator("#upload-header-card")).toBeVisible();
     await page.locator("#upload-done").click();
@@ -288,6 +296,8 @@ test.describe("signing out", () => {
     const path = await chosenPath(page);
 
     await page.locator("#upload-open").click();
+
+    await page.locator("#upload-panel-tab-header").click();
     await page.locator("#upload-header").setInputFiles(fakeImage("header.png"));
     await expect(page.locator("#upload-header-card")).toBeVisible();
     await page.locator("#upload-done").click();

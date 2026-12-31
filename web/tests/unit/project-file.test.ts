@@ -102,3 +102,10 @@ test("refuses path traversal, a path twice and a source that is not UTF-8", asyn
 test("refuses what is not a zip", async () => {
   await assert.rejects(readProject(text("hello")), /not a readable zip/);
 });
+
+test("takes art, and refuses a picture that would replace one of the book's", async () => {
+  const art = { path: "assets/art/mine.jpg", bytes: JPEG };
+  assert.deepEqual((await read(scenario(), art)).uploads, [art]);
+  const archive = await zipOf([scenario(), { path: "assets/art/Bless.png", bytes: PNG }]);
+  await assert.rejects(readProject(archive, ["bless.png"]), /assets\/art\/Bless\.png.*already has/);
+});

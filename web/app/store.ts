@@ -50,7 +50,22 @@ export interface SaveState {
 }
 
 /** The dialogs the header opens. */
-export type DialogName = "about" | "help" | "feedback" | "upload" | "signin" | "token" | "phrasebook" | "headerpicture";
+export type DialogName =
+  | "about"
+  | "help"
+  | "feedback"
+  | "upload"
+  | "signin"
+  | "token"
+  | "phrasebook"
+  | "headerpicture"
+  | "art";
+
+/** The tabs of the Maps & images dialog. */
+export type ImagesTab = "maps" | "header" | "art";
+
+/** The card a double-click on the PDF asks the Maps & images dialog to show. */
+export type ImagesFocus = { kind: "map"; id: number } | { kind: "book-map"; name: string } | { kind: "header" };
 
 /** The start wizard's fields that take a phrase. All but "units" are named as the headings of shared/scenario-text/ are. */
 export type WizardPhraseField = "units" | "victory" | "defeat" | "events" | "rules";
@@ -129,6 +144,10 @@ export interface UiState extends HeaderState {
   dialogs: Record<DialogName, boolean>;
   /** Set by whatever opens the phrasebook. */
   phrasebookTarget: PhrasebookTarget;
+  /** The tab of the Maps & images dialog: Maps at first, then the one last shown. */
+  imagesTab: ImagesTab;
+  /** The card the open Maps & images dialog marks and focuses; null when the header's button opened it. */
+  imagesFocus: ImagesFocus | null;
   /** Whose header image the picker sets: the start wizard's, or the open scenario's ("dialog"). Set by whatever opens it. */
   headerPictureTarget: UploadPanelId;
   confirm: ConfirmRequest | null;
@@ -251,8 +270,22 @@ export interface MapUpload extends PendingUpload {
   customName: string | null;
   /** What the rename box shows while it has focus; null shows the staged name. */
   renameText: string | null;
+  /** The file name the source's #map commands know it by; null until it is first staged. */
+  sourceName: string | null;
+  /** Made from one of the book's maps: it never takes the name of one. */
+  ofBook: boolean;
   mapCode: string;
   mapFilePath: string | null;
+}
+
+/** A picture of the contributor's own, staged in assets/art/. */
+export interface ArtUpload extends PendingUpload {
+  /** The rename box's text. The staged name can differ: made safe, and free. */
+  name: string;
+  /** The name the source may refer to: the staged one as of the last time the box was left. */
+  sourceName: string;
+  /** Whether it has color, which the book's faint art has not. */
+  colored: boolean;
 }
 
 /** What a field's status line says: its hint, or why the last pick was refused. Anything but the hint reads as a problem. */
@@ -268,6 +301,9 @@ export interface UploadPanelState {
   headerStatus: UploadStatus;
   maps: MapUpload[];
   mapsStatus: UploadStatus;
+  /** The pictures for assets/art/; the wizard adds none. */
+  art: ArtUpload[];
+  artStatus: UploadStatus;
 }
 
 /** The "Draw a map" dialog: the map editor in an iframe. `modules/map-editor.ts` writes it. */
@@ -275,6 +311,8 @@ export interface MapEditorState {
   panel: UploadPanelId;
   /** The layout being edited (PendingUpload.id), or null for a new one. */
   uploadId: number | null;
+  /** The book's map this is a copy of, which the scenario switches from; null otherwise. */
+  copyOf: string | null;
   /** The save string to open; "" for an empty map. */
   map: string;
   phase: "loading" | "ready" | "exporting";
@@ -380,6 +418,8 @@ export function initialUploadPanel(): UploadPanelState {
     headerStatus: { kind: "hint" },
     maps: [],
     mapsStatus: { kind: "hint" },
+    art: [],
+    artStatus: { kind: "hint" },
   };
 }
 
@@ -449,8 +489,11 @@ export function initialState(): StoreState {
       token: false,
       phrasebook: false,
       headerpicture: false,
+      art: false,
     },
     phrasebookTarget: "editor",
+    imagesTab: "maps",
+    imagesFocus: null,
     headerPictureTarget: "wizard",
     confirm: null,
     toast: null,
@@ -519,6 +562,12 @@ export function setResume(patch: Partial<ResumeState>): void {
 /** Opens one of the menu's dialogs. */
 export function openDialog(name: DialogName): void {
   store.setState((state) => ({ dialogs: { ...state.dialogs, [name]: true } }));
+}
+
+/** Opens the Maps & images dialog on one card, in the card's tab. */
+export function openImagesAt(focus: ImagesFocus): void {
+  store.setState({ imagesTab: focus.kind === "header" ? "header" : "maps", imagesFocus: focus });
+  openDialog("upload");
 }
 
 /** Marks a dialog closed, when the dialog closed itself. */

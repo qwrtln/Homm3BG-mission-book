@@ -83,6 +83,15 @@ or the deploy allow-list names it.
   or valid. `components/uploads/` renders one `UploadPanel` in the Maps & images
   dialog and in the wizard's panes, from `store.uploadPanels`; its actions stage
   files at once, in `modules/upload-panel.ts`.
+- The Maps & images dialog has a tab for each kind: Maps, Header image and Art.
+  All three stay in the page, the shown one aside `hidden`, so ids hold and a
+  test can set a file on any hidden input. `store.imagesTab` is the tab last
+  used. A double-click on the PDF calls `openImagesAt()` with the card to focus
+  and mark (`store.imagesFocus`).
+- Art is in the Maps & images dialog only, not the wizard: `uploads/ArtField.tsx`
+  stages uploads in `assets/art/` and `ArtDialog` offers the book's own
+  (`virtual:art`). `shared/art.ts` holds the two commands and where each goes;
+  `modules/art.ts` writes them. An upload never takes a name the book has.
 - `HeaderPictureDialog` serves the wizard and the Maps & images dialog
   (`store.headerPictureTarget`). In the dialog a pick is an edit of the source's
   `image:` argument (`modules/header-picture.ts`), and the picked card is read back
@@ -121,6 +130,20 @@ or the deploy allow-list names it.
   drawn into a host element React never gives children. The stale-PDF notice
   is derived at render: `showsStale()` in `modules/status.ts` compares
   `editorText` with the PDF's source and `editCount` with `statusEditCount`.
+- A double-click on a page (`pdf/view.ts`) opens the Maps & images dialog on the
+  header picture, or on a map that has a card: an upload staged under the name in
+  its `#map`, or a book map (`assets/maps/`) the source names. Anywhere else it
+  goes to the source.
+  `shared/pdf-targets.ts` holds the hit test and the header picture's box, which
+  copies `banner()` of `lib/book.typ`: change both together. Only pinned maps
+  (with `at`) have a box.
+- A book map's card can only swap it for an upload: a copy drawn from its saved
+  layout (`editBookMapCopy()` in `modules/map-editor.ts`) or a PNG.
+  `modules/book-map.ts` stages it under a name `assets/maps/` lacks and writes
+  that name into the `#map` commands; the book's files stay untouched. It also
+  makes the source follow an upload's new name, when the name box is left or a
+  player count ticked. `shared/book-maps.ts` pairs pictures with
+  `assets/map-files/`, by name only.
 - `modules/map-move.ts` writes a dragged map into the editor and builds. `pdf/view.ts`
   reaches it through `setMapMover()`, since it imports the build and so the view.
 - A new dialog or region goes in `components/` and is rendered by `App.tsx`.

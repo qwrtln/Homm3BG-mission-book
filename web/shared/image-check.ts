@@ -1,7 +1,7 @@
 // Says whether an uploaded image will print well, from the file's own header
 // bytes. It only advises: no upload is refused for what is found here.
 
-export type ImageKind = "header" | "map";
+export type ImageKind = "header" | "map" | "art";
 
 export interface ImageSize {
   width: number;
@@ -23,9 +23,15 @@ export const HEADER_MAX_WIDTH = 1200;
 export const MAP_MIN_WIDTH = 744;
 export const MAP_MAX_WIDTH = 2480;
 
+// In the text, art is inserted at 60% of a column, about 5.4 cm: under 320 px
+// that is below 150 dpi. Behind the page it is too faint for that to matter.
+export const ART_MIN_WIDTH = 320;
+export const ART_MAX_WIDTH = 2480;
+
 const LIMITS: Record<ImageKind, { min: number; max: number }> = {
   header: { min: HEADER_MIN_WIDTH, max: HEADER_MAX_WIDTH },
   map: { min: MAP_MIN_WIDTH, max: MAP_MAX_WIDTH },
+  art: { min: ART_MIN_WIDTH, max: ART_MAX_WIDTH },
 };
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];

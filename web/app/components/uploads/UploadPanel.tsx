@@ -1,10 +1,12 @@
 import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { headerPictureIn, headerPictureLabel } from "../../../shared/header-pictures.ts";
+import type { ImageKind } from "../../../shared/image-check.ts";
 import { headerArgument } from "../../../shared/typst-source.ts";
-import { MAX_MAP_FILES, MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
+import { MAPS_DIR, MAX_MAP_FILES, MAX_PLAYERS, normalizeMapCode } from "../../../shared/upload-names.ts";
+import { type BookMap, bookMapsIn, followMapNames, replaceBookMap } from "../../modules/book-map.ts";
 import { REPO } from "../../modules/config.ts";
 import { openHeaderPictures } from "../../modules/header-picture.ts";
-import { openMapEditor } from "../../modules/map-editor.ts";
+import { editBookMapCopy, openMapEditor } from "../../modules/map-editor.ts";
 import {
   addHeaderFile,
   addMapFiles,
@@ -43,7 +45,7 @@ export interface UploadPanelProps {
 }
 
 /** A field's status line: its hint, or why the last pick was refused. */
-function Status({
+export function Status({
   id,
   className,
   status,
@@ -73,13 +75,17 @@ function fileSize(bytes: number): string {
 }
 
 /** What the image check says about an upload; nothing when the image is fine. */
-function checkText(kind: "header" | "map", { check }: PendingUpload): string {
+function checkText(kind: ImageKind, { check }: PendingUpload): string {
   if (check.verdict === "ok") return "";
   if (check.verdict === "unreadable")
     return "This file cannot be read as an image. Export it again and add the new file.";
   const size = `${check.size.width} × ${check.size.height} px`;
   if (check.verdict === "large") return `${size}, ${fileSize(check.bytes)}. More than print needs.`;
-  const [thing, fix] = kind === "map" ? ["A map", "export it"] : ["A header", "use one"];
+  const [thing, fix] = {
+    map: ["A map", "export it"],
+    header: ["A header", "use one"],
+    art: ["A picture", "use one"],
+  }[kind];
   return `${size}. ${thing} this small prints blurry: ${fix} at least ${check.minWidth} px wide.`;
 }
 
@@ -94,7 +100,7 @@ const SHRINK_NOTES = {
  * The card's line on the image's size, with the button that shrinks a large
  * one. The wording carries the warning, so it does not rest on color.
  */
-function ImageCheckLine({
+export function ImageCheckLine({
   panel,
   upload,
   kind,
@@ -103,7 +109,7 @@ function ImageCheckLine({
 }: {
   panel: UploadPanelId;
   upload: PendingUpload;
-  kind: "header" | "map";
+  kind: ImageKind;
   /** Names the image in the button's accessible name. */
   target: string;
   /** Takes the focus when a shrink takes the button away. */
@@ -146,10 +152,15 @@ function ImageCheckLine({
   );
 }
 
+/** What marks the card a double-click on the PDF asked for, and lets it take the focus. */
+function markProps(marked: boolean) {
+  return marked ? { "data-marked": true, tabIndex: -1 } : {};
+}
+
 /** The card for a header picture picked from the book's own. A scenario always names one, so only the wizard's can be removed. */
-function PickedPicture({ panel, path }: { panel: UploadPanelId; path: string }) {
+function PickedPicture({ panel, path, marked }: { panel: UploadPanelId; path: string; marked: boolean }) {
   return (
-    <div className="upload-card" id={`${LOOK[panel].prefix}-header-picked`}>
+    <div className="upload-card" id={`${LOOK[panel].prefix}-header-picked`} {...markProps(marked)}>
       <div className="upload-card-body">
         <div className="upload-card-head">
           <span className="upload-card-title">Header</span>
@@ -181,6 +192,7 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
   // The picker writes into the header's image argument, which an old .tex draft lacks.
   const pickable = useAppStore((s) => panel === "wizard" || headerArgument(s.editorText, "image") !== null);
   const headerStatus = useAppStore((s) => s.uploadPanels[panel].headerStatus);
+  const asked = useAppStore((s) => panel === "dialog" && s.imagesFocus?.kind === "header");
   const input = useRef<HTMLInputElement>(null);
   const rename = useRef<HTMLInputElement>(null);
   const drops = useFileDrops((files) => void addHeaderFile(panel, files[0]));
@@ -201,7 +213,12 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
           void addHeaderFile(panel, file);
         }}
       />
-      <div className="upload-card" id={`${prefix}-header-card`} hidden={header === null}>
+      <div
+        className="upload-card"
+        id={`${prefix}-header-card`}
+        hidden={header === null}
+        {...markProps(asked && !picked)}
+      >
         <div className="upload-card-body">
           <div className="upload-card-head">
             <span className="upload-card-title">Header</span>
@@ -249,7 +266,7 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
           src={header?.preview}
         />
       </div>
-      {picked && <PickedPicture panel={panel} path={picked} />}
+      {picked && <PickedPicture panel={panel} path={picked} marked={asked} />}
       <div className="flex flex-wrap gap-2">
         {pickable && (
           <Button id={`${prefix}-header-pick`} onClick={() => openHeaderPictures(panel)}>
@@ -278,11 +295,12 @@ function MapRow({
   mapCodes: boolean;
 }) {
   const n = index + 1;
+  const marked = useAppStore((s) => s.imagesFocus?.kind === "map" && s.imagesFocus.id === item.id);
   const badCode = normalizeMapCode(item.mapCode) === null;
   const rename = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="upload-card upload-map" data-index={index}>
+    <div className="upload-card upload-map" data-index={index} {...markProps(marked)}>
       <div className="upload-card-body">
         <div className="upload-card-head">
           <span className="upload-card-title">Layout {n}</span>
@@ -304,7 +322,10 @@ function MapRow({
           aria-label={`Target filename for layout ${n}`}
           value={mapRenameValue(panel, item)}
           onChange={(event) => renameMap(panel, index, event.target.value)}
-          onBlur={() => commitMapName(panel, index)}
+          onBlur={() => {
+            commitMapName(panel, index);
+            if (panel === "dialog") followMapNames();
+          }}
         />
         <ImageCheckLine panel={panel} upload={item} kind="map" target={`layout ${n}`} fallback={rename} />
         <fieldset className="upload-players">
@@ -317,7 +338,10 @@ function MapRow({
               value={count}
               label={String(count)}
               checked={item.counts.includes(count)}
-              onChange={(event) => toggleMapCount(panel, index, count, event.target.checked)}
+              onChange={(event) => {
+                toggleMapCount(panel, index, count, event.target.checked);
+                if (panel === "dialog") followMapNames();
+              }}
             />
           ))}
         </fieldset>
@@ -352,6 +376,78 @@ function MapRow({
         )}
       </div>
       <img className="upload-preview" src={item.preview} alt={`Layout ${n} preview`} />
+    </div>
+  );
+}
+
+/** A map of the book that the scenario shows. Nothing is staged for it, so it can only be swapped for one that is. */
+function BookMapCard({ map, full }: { map: BookMap; full: boolean }) {
+  const marked = useAppStore((s) => s.imagesFocus?.kind === "book-map" && s.imagesFocus.name === map.name);
+  const input = useRef<HTMLInputElement>(null);
+  const reason = full
+    ? `${MAX_MAP_FILES} layouts is the limit. Remove one first.`
+    : map.layout === null
+      ? "No saved layout to edit."
+      : "";
+
+  return (
+    <div className="upload-card upload-book-map" data-map={map.name} {...markProps(marked)}>
+      <div className="upload-card-body">
+        <div className="upload-card-head">
+          <span className="upload-card-title">Book map</span>
+          <span className="orig-name">{map.name}</span>
+        </div>
+        <input
+          ref={input}
+          type="file"
+          accept=".png,image/png"
+          hidden
+          onChange={(event) => {
+            const [file] = event.target.files ?? [];
+            event.target.value = "";
+            void replaceBookMap(map.name, file);
+          }}
+        />
+        <div className="flex flex-wrap gap-2">
+          {map.layout !== null && (
+            <Button
+              size="compact"
+              disabled={full}
+              aria-label={`Edit a copy of ${map.name}`}
+              onClick={() => void editBookMapCopy(map.name, map.layout as string)}
+            >
+              Edit a copy
+            </Button>
+          )}
+          <Button
+            size="compact"
+            disabled={full}
+            aria-label={`Replace with a PNG, ${map.name}`}
+            onClick={() => input.current?.click()}
+          >
+            Replace with a PNG
+          </Button>
+        </div>
+        {reason && <span className="upload-status">{reason}</span>}
+      </div>
+      <img className="upload-preview" src={`${REPO}/${MAPS_DIR}${map.name}`} alt={map.name} loading="lazy" />
+    </div>
+  );
+}
+
+/** The book's maps the open scenario shows, in the dialog only. */
+function BookMaps() {
+  // Read only while the dialog is open: every edit of the source would parse it again.
+  const source = useAppStore((s) => (s.dialogs.upload ? s.editorText : ""));
+  const path = useAppStore((s) => s.chosenPath);
+  const uploads = useAppStore((s) => s.uploadPanels.dialog.maps);
+  const maps = bookMapsIn(path, source, uploads);
+  if (!maps.length) return null;
+  return (
+    <div className="upload-rename-list" id="upload-book-maps">
+      {maps.map((map) => (
+        <BookMapCard key={map.name} map={map} full={uploads.length >= MAX_MAP_FILES} />
+      ))}
     </div>
   );
 }
@@ -399,6 +495,7 @@ function MapsField({ panel, mapsHint, mapCodes }: { panel: UploadPanelId; mapsHi
         </Button>
       </div>
       <Status id={`${prefix}-maps-status`} className={status} status={mapsStatus} hint={mapsHint} />
+      {panel === "dialog" && <BookMaps />}
     </div>
   );
 }

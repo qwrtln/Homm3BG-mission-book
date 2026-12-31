@@ -3,7 +3,7 @@
 
 import type { FrameLocator, Page } from "@playwright/test";
 
-import { MAP_EDITOR_URL } from "../../app/modules/upload-panel.ts";
+import { MAP_EDITOR_URL } from "../../app/modules/config.ts";
 import { expect, test } from "./fixtures.ts";
 import { enterWorkspace } from "./workspace.ts";
 

@@ -14,6 +14,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { glyphCatalog } from "./glyph-usage.ts";
 import { phrasebook } from "./phrasebook-index.ts";
+import { layoutPairs } from "./shared/book-maps.ts";
 import { translatedScenarios } from "./translations-index.ts";
 
 const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -87,6 +88,45 @@ function glyphs(): Plugin {
     },
     load(id) {
       return id === resolved ? `export default ${JSON.stringify(glyphCatalog(REPO_ROOT))};` : null;
+    },
+  };
+}
+
+/** The module the art picker's list of the book's pictures comes from. */
+const ART_MODULE = "virtual:art";
+
+/** Builds the names in assets/art/ into the app. The pictures stay out of the bundle. */
+function art(): Plugin {
+  const resolved = `\0${ART_MODULE}`;
+  return {
+    name: "art",
+    resolveId(id) {
+      return id === ART_MODULE ? resolved : null;
+    },
+    load(id) {
+      if (id !== resolved) return null;
+      const names = readdirSync(join(REPO_ROOT, "assets/art")).filter((name) => /\.(png|jpe?g)$/i.test(name));
+      return `export default ${JSON.stringify(names.sort())};`;
+    },
+  };
+}
+
+/** The module the list of the book's maps comes from. */
+const BOOK_MAPS_MODULE = "virtual:book-maps";
+
+/** Builds the names in assets/maps/ into the app, each with its saved layout's. The files stay out of the bundle. */
+function bookMaps(): Plugin {
+  const resolved = `\0${BOOK_MAPS_MODULE}`;
+  return {
+    name: "book-maps",
+    resolveId(id) {
+      return id === BOOK_MAPS_MODULE ? resolved : null;
+    },
+    load(id) {
+      if (id !== resolved) return null;
+      const images = readdirSync(join(REPO_ROOT, "assets/maps")).filter((name) => /\.png$/i.test(name));
+      const pairs = layoutPairs(images.sort(), readdirSync(join(REPO_ROOT, "assets/map-files")));
+      return `export default ${JSON.stringify(pairs)};`;
     },
   };
 }
@@ -246,7 +286,17 @@ export default defineConfig(({ command }) => ({
   // The dev server mounts the page where the tests and serve.sh expect it. The
   // build uses relative URLs, so the same files work under /builder/.
   base: command === "serve" ? "/web/app/" : "./",
-  plugins: [react(), tailwindcss(), outOfBundleAssets(), glyphs(), phrases(), translations(), licenseNotices()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    outOfBundleAssets(),
+    glyphs(),
+    art(),
+    bookMaps(),
+    phrases(),
+    translations(),
+    licenseNotices(),
+  ],
   // The compiler is a module worker that loads its WASM glue lazily.
   worker: { format: "es" },
   // Pre-bundling would move the WASM glue away from the file it names.

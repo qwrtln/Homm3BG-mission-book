@@ -5,7 +5,7 @@ export type DialogSize = "sm" | "md" | "lg" | "full";
 const SIZES: Record<DialogSize, string> = {
   sm: "max-w-[min(26rem,calc(100vw-2rem))] px-6 py-5",
   md: "max-w-[min(30rem,calc(100vw-2rem))] px-6 py-5",
-  lg: "max-w-[min(38rem,calc(100vw-2rem))] px-6 py-5",
+  lg: "w-full max-w-[min(38rem,calc(100vw-2rem))] px-6 py-5",
   /** The whole screen but a margin. `open:` keeps a closed dialog hidden. */
   full: "h-[calc(100dvh-2rem)] max-h-none w-[calc(100vw-2rem)] max-w-none flex-col p-3 open:flex",
 };

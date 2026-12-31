@@ -211,6 +211,8 @@ test.describe("a contributor opening a new scenario's pull request", () => {
     await save(page);
 
     await page.locator("#upload-open").click();
+
+    await page.locator("#upload-panel-tab-header").click();
     await page.locator("#upload-header").setInputFiles({
       name: "cover.png",
       mimeType: "image/png",

@@ -6,7 +6,7 @@ import { loadFonts, withAccessModel } from "@myriaddreamin/typst.ts/options.init
 import wasmUrl from "@myriaddreamin/typst-ts-web-compiler/pkg/typst_ts_web_compiler_bg.wasm?url";
 import { type Diagnostic, FONT_FILES } from "../../shared/build-plan.ts";
 import { type DownloadProgress, WASM_BYTES } from "../../shared/download-progress.ts";
-import { encodePng, type Faded, fadedPictures } from "../../shared/faded.ts";
+import { encodePng, fadedCache, fadedPictures } from "../../shared/faded.ts";
 import { isLanguage, translatedPath } from "../../shared/languages.ts";
 import { type PlacedMap, placedMaps } from "../../shared/map-place.ts";
 import { addedFiles, COMMON_FILES, namedAssets } from "../../shared/prefetch.ts";
@@ -196,12 +196,10 @@ async function start(): Promise<TypstCompiler> {
 
 let compiler: Promise<TypstCompiler> | null = null;
 
-// Faded copies by the path the book looks for them at; null when one can't be made.
-const faded = new Map<string, Uint8Array | null>();
+// Faded copies by the path the book looks for them at.
+const faded = fadedCache(fade);
 
-async function fade({ path, opacity }: Faded): Promise<Uint8Array | null> {
-  const source = read(`/assets/${path}`);
-  if (!source) return null;
+async function fade(source: Uint8Array, opacity: number): Promise<Uint8Array | null> {
   const bitmap = await createImageBitmap(new Blob([source as Uint8Array<ArrayBuffer>]), {
     premultiplyAlpha: "none",
     colorSpaceConversion: "none",
@@ -215,16 +213,12 @@ async function fade({ path, opacity }: Faded): Promise<Uint8Array | null> {
 }
 
 /** Maps the faded pictures the scenario asks for and names them to the book. */
-async function mapFaded(typst: TypstCompiler, text: string, replaced: Set<string>): Promise<string> {
+async function mapFaded(typst: TypstCompiler, text: string, uploads: Map<string, Uint8Array>): Promise<string> {
   const ready: string[] = [];
   for (const picture of fadedPictures(text)) {
-    if (replaced.has(`assets/${picture.path}`)) continue; // an upload stands in for it
     const key = `${picture.opacity}/${picture.path}`;
-    let bytes = faded.get(key);
-    if (bytes === undefined) {
-      bytes = await fade(picture).catch(() => null); // the book's own fading then holds
-      faded.set(key, bytes);
-    }
+    const source = uploads.get(`assets/${picture.path}`) ?? read(`/assets/${picture.path}`);
+    const bytes = await faded(key, source, picture.opacity);
     if (!bytes) continue;
     typst.mapShadow(`/cache/faded/${key}`, bytes);
     ready.push(key);
@@ -257,7 +251,9 @@ async function compilePdf(
   }
   const shadow = shadows.find(({ path }) => path === scenario)?.content ?? read(`/${scenario}`) ?? "";
   const text = typeof shadow === "string" ? shadow : new TextDecoder().decode(shadow);
-  const ready = await mapFaded(typst, text, new Set(shadows.map(({ path }) => path)));
+  const uploads = new Map<string, Uint8Array>();
+  for (const { path, content } of shadows) if (typeof content !== "string") uploads.set(path, content);
+  const ready = await mapFaded(typst, text, uploads);
   // One world, so that the maps can be asked of the document the PDF is made from.
   const result = await typst.runWithWorld(
     { mainFilePath: `/${main}`, root: "/", inputs: { ...inputs, faded: ready } },

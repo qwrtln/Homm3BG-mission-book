@@ -34,11 +34,11 @@ function closing(source: string, open: number): number {
 
 /**
  * The named argument of the source's first `#scenario(...)` call that is not
- * commented out: a content block `[..]` or a string `".."`.
+ * commented out: a content block `[..]`, a string `".."` or a whole number.
  *
  * @returns null when the call or the argument is absent or unfinished
  */
-export function headerArgument(source: string, name: "type" | "title" | "image"): Argument | null {
+export function headerArgument(source: string, name: "type" | "title" | "image" | "lines"): Argument | null {
   const code = withoutComments(source);
   const call = /#scenario\(/.exec(code);
   if (!call) return null;
@@ -59,6 +59,8 @@ export function headerArgument(source: string, name: "type" | "title" | "image")
     } else if (depth === 0 && code.startsWith(`${name}:`, at) && !/[\w-]/.test(code[at - 1])) {
       let start = at + name.length + 1;
       while (/\s/.test(code[start] ?? "")) start++;
+      const number = /^\d+/.exec(code.slice(start));
+      if (number) return { content: number[0], from: start, to: start + number[0].length };
       let end = -1;
       if (code[start] === "[") end = closing(code, start);
       else if (code[start] === '"') {

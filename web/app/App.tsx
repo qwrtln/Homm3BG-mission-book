@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AboutDialog } from "./components/AboutDialog.tsx";
+import { ArtDialog } from "./components/ArtDialog.tsx";
 import { ConfirmDialog } from "./components/ConfirmDialog.tsx";
 import { DownloadCalloutDialog } from "./components/DownloadCalloutDialog.tsx";
 import { FeedbackDialog } from "./components/FeedbackDialog.tsx";
@@ -75,6 +76,7 @@ export function App() {
         <FeedbackDialog />
         <DownloadCalloutDialog />
         <UploadDialog />
+        <ArtDialog />
         <MapEditorDialog />
         <ConfirmDialog />
         <LatexNoticeDialog />

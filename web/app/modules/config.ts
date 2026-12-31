@@ -4,6 +4,14 @@ import { templatePath } from "../../shared/scenario-text/index.ts";
 // REPO only ever resolves on this page, never inside the worker, so a plain relative path is safe.
 export const REPO = "../repo";
 
+/**
+ * The map editor contributors draw and export their map images in.
+ *
+ * For now this is qwrtln's fork, which is ahead of the original. To go back,
+ * put in "https://zedero.github.io/homm3boardgame/".
+ */
+export const MAP_EDITOR_URL = "https://qwrtln.github.io/homm3boardgame/";
+
 // Each template is itself a scenario, so it builds like one.
 export const TEMPLATES: Record<"scenario" | "campaign", { path: string; title: string }> = {
   scenario: { path: "templates/default.typ", title: "Blank scenario" },

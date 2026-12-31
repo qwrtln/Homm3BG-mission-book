@@ -1,5 +1,5 @@
 import { MAX_MAP_FILES } from "../../../shared/upload-names.ts";
-import { MAP_EDITOR_URL } from "../../modules/upload-panel.ts";
+import { MAP_EDITOR_URL } from "../../modules/config.ts";
 import { Link } from "../ui/Link.tsx";
 import { UploadPanel } from "../uploads/UploadPanel.tsx";
 import { Pane, type PaneProps } from "./Pane.tsx";

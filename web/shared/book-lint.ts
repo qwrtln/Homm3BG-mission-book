@@ -14,6 +14,7 @@ const BOOK_TERMS = [
   "grail",
   "hero",
   "level",
+  "obelisk",
   "round",
   "scenario",
   "tile",
@@ -24,11 +25,18 @@ const BOOK_TERMS = [
 const SPACE = "[\\t-\\r\\p{Z}]";
 const TRAILING_SPACE = new RegExp(`${SPACE}+$`, "u");
 
+/** What may stand between the two words of a term: whitespace, or Typst's hard space. */
+const GAP = `(?:${SPACE}|~)+`;
+/** "attack die" or "attack dice" with either word, or both, in lower case. */
+const ATTACK_DIE = `(?:attack${GAP}[Dd]|Attack${GAP}d)(?:ie|ice)`;
+
 /** A book term after whitespace, in any plural, that no bracket follows: `tile(` is a command. */
 const UNCAPITALIZED = new RegExp(
-  `(?<=${SPACE})(?:${BOOK_TERMS.join("|")})(?:s|es)?(?![\\p{L}\\p{M}\\p{N}\\p{Pc}])(?!\\()`,
+  `(?<=${SPACE})(?:(?:${BOOK_TERMS.join("|")})(?:s|es)?|${ATTACK_DIE})(?![\\p{L}\\p{M}\\p{N}\\p{Pc}])(?!\\()`,
   "gu",
 );
+/** The first letter of a word of a term, when it is in lower case. */
+const LOWER_INITIAL = /(?<![a-z])[a-z]/gi;
 /** Lines of code, which CI does not read for capitals. */
 const CODE_LINE = /^#(?:let|if|import) /;
 /** CI takes these only at the very end of a line. */
@@ -38,8 +46,14 @@ const NO_HARD_SPACE = "// no-check-hard-space";
 const NUMBER_SPACE_GLYPH = /(?<=[0-9]) (?=:[a-z][a-z0-9_-]*:)/g;
 const ROMAN_HYPHEN = /(?<=\([IVX]+)-(?=[IVX]+\))/g;
 
-function finding(rule: string, message: string, label: string, at: [number, number], change: TextChange): Finding {
-  return { from: at[0], to: at[1], severity: "error", rule, message, fix: { label, changes: [change] } };
+function finding(
+  rule: string,
+  message: string,
+  label: string,
+  at: [number, number],
+  ...changes: TextChange[]
+): Finding {
+  return { from: at[0], to: at[1], severity: "error", rule, message, fix: { label, changes } };
 }
 
 /** The findings of one line, which starts at `start` in the source. */
@@ -73,14 +87,18 @@ function lintLine(line: string, start: number): Finding[] {
     for (const term of line.matchAll(UNCAPITALIZED)) {
       const from = start + term.index;
       const word = term[0];
-      const capital = word[0].toUpperCase();
+      // One change for each letter: what stands between two words stays.
+      const changes = [...word.matchAll(LOWER_INITIAL)]
+        .filter(([letter]) => letter !== letter.toUpperCase())
+        .map((match) => ({ from: from + match.index, to: from + match.index + 1, insert: match[0].toUpperCase() }));
+      const fixedWord = word.replace(LOWER_INITIAL, (letter) => letter.toUpperCase());
       found.push(
         finding(
           "book-caps",
           `"${word}" is a book term. Write it with a capital letter.`,
-          `Write "${capital}${word.slice(1)}"`,
+          `Write "${fixedWord}"`,
           [from, from + word.length],
-          { from, to: from + 1, insert: capital },
+          ...changes,
         ),
       );
     }

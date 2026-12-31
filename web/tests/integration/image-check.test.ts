@@ -155,6 +155,7 @@ test("a large map is shrunk on request, keeping its name and player counts", asy
 test("a JPEG turned by EXIF is shrunk as the preview shows it", async ({ app }) => {
   const { page, errors } = app;
   await openUploads(page);
+  await page.locator("#upload-panel-tab-header").click();
   const card = page.locator("#upload-header-card");
 
   await page.locator("#upload-header").setInputFiles(file("h.jpg", await turnedJpeg(page, 400, 1600, 6), "image/jpeg"));
@@ -169,6 +170,7 @@ test("a JPEG turned by EXIF is shrunk as the preview shows it", async ({ app }) 
 test("a shrink that fails or saves nothing keeps the original and says so", async ({ app }) => {
   const { page } = app;
   await openUploads(page);
+  await page.locator("#upload-panel-tab-header").click();
   const card = page.locator("#upload-header-card");
   const path = `assets/images/${SLUG}.png`;
 

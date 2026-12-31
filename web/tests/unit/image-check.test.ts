@@ -151,3 +151,8 @@ test("shrinking keeps the proportions, never enlarges and leaves at least 1 px",
   assert.deepEqual(shrunkSize({ width: 100, height: 50 }, 1200), { width: 100, height: 50 });
   assert.deepEqual(shrunkSize({ width: 100000, height: 1 }, 1200), { width: 1200, height: 1 });
 });
+
+test("art is small under 320 px and large over 2480 px", () => {
+  const verdict = (width: number) => checkImage("art", png(width, 100)).verdict;
+  assert.deepEqual([verdict(319), verdict(320), verdict(2480), verdict(2481)], ["small", "ok", "ok", "large"]);
+});
