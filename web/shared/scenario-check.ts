@@ -175,6 +175,13 @@ function playerCount(lines: Line[]): PlayerCount | null {
   return null;
 }
 
+/** The counts of the Player Count line as written, such as "2--4", or null when it is not understood. */
+export function playerCountText(source: string): string | null {
+  const code = withoutComments(source);
+  const players = playerCount(splitLines(code));
+  return players && code.slice(players.from, players.from + players.length);
+}
+
 // "For a 2-player Scenario:", "For 2-6 players:", "Additionally, for 4 players:".
 const SETUP_HEADING = new RegExp(
   String.raw`^(additionally,\s+)?for\s+(?:an?\s+)?(${COUNTS})(?:-|\s*)players?(?:\s+(?:scenario|game))?\s*:?$`,

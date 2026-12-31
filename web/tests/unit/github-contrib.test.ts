@@ -125,6 +125,8 @@ interface GithubFakeOptions {
   failingCompares?: string[];
   /** open pull requests */
   pulls?: PullRequest[];
+  /** answer this status to every read of README.md */
+  readmeStatus?: number;
   /** status for a ref creation from the all-zero sha (the write probe); 422 when unset */
   probeStatus?: number;
   /** answer every call 401, as for a revoked token */
@@ -243,6 +245,7 @@ function createGithubFake(options: GithubFakeOptions = {}): GithubFake {
     if ((match = path.match(/^\/repos\/[^/]+\/[^/]+\/contents\/(.+)$/)) && method === "GET") {
       const filePath = match[1];
       const ref = new URLSearchParams(query).get("ref");
+      if (filePath === "README.md" && options.readmeStatus) return json({ message: "boom" }, options.readmeStatus);
       const ofUpstream = path.startsWith(`/repos/${UPSTREAM_OWNER}/`) && !options.push;
       if (ref !== null && !branches.has(ref)) return notFound();
       const source = ofUpstream ? upstream : ref !== null ? branchFiles.get(ref) : base;
@@ -1193,10 +1196,12 @@ test("a member's new branch is made from upstream's tip with the same requests a
   await saveDragon({ isMember: true, fork: null });
 
   assert.deepEqual(
-    fake.calls.slice(0, 6).map((call) => `${call.method} ${call.path}${call.query && `?${call.query}`}`),
+    fake.calls.slice(0, 8).map((call) => `${call.method} ${call.path}${call.query && `?${call.query}`}`),
     [
       `GET ${UPSTREAM}/contents/${DRAFT_BOOK}?ref=${encodeURIComponent(NEW_BRANCH)}`,
       `GET ${UPSTREAM}/contents/${DRAFT_BOOK}`,
+      `GET ${UPSTREAM}/contents/README.md?ref=${encodeURIComponent(NEW_BRANCH)}`,
+      `GET ${UPSTREAM}/contents/README.md`,
       `GET ${UPSTREAM}/git/ref/heads/${encodeURIComponent(NEW_BRANCH)}`,
       `GET ${UPSTREAM}`,
       `GET ${UPSTREAM}/git/ref/heads/main`,
@@ -1246,6 +1251,96 @@ test("a removed upload in a fork goes back to upstream's copy", async () => {
 
   assert.equal(fake.fileOn(NEW_BRANCH, "assets/images/crusader.png"), "upstream's");
 });
+
+// --- the README row --------------------------------------------------------
+
+const README_SOURCE = `#### Draft Scenarios
+<table>
+    <tbody>
+    </tbody>
+</table>
+`;
+const DRAGON = "draft-scenarios/clash/dragon-valley.typ";
+const DRAGON_SOURCE = "#scenario(\n  title: [Dragon Valley],\n)\n\n*Player Count:* 2--4\n";
+
+function saveNamed(sourceText: string, overrides: Partial<Parameters<typeof saveScenarioToRepo>[1]> = {}) {
+  return saveScenarioToRepo("t", {
+    scenarioName: "Dragon Valley",
+    sourcePath: DRAGON,
+    sourceText,
+    uploadedFiles: new Map(),
+    context: context(),
+    ...overrides,
+  });
+}
+
+function fakeWith(options: GithubFakeOptions = {}): GithubFake {
+  const fake = createGithubFake({ files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE, "README.md": README_SOURCE }, ...options });
+  setHttpClient(fake.client);
+  return fake;
+}
+
+test("the commit that adds the drafts.typ entry adds the README row, and a later save updates it", async () => {
+  const fake = fakeWith();
+
+  const first = await saveNamed(DRAGON_SOURCE);
+
+  assert.deepEqual(
+    lastCommitFiles(fake).map((file) => file.path),
+    [DRAGON, DRAFT_BOOK, "README.md"],
+  );
+  assert.match(fake.fileOn(first.branch, "README.md") ?? "", /<td>⚔️ Dragon Valley \(2-4\)<\/td>/);
+
+  await saveNamed(`${DRAGON_SOURCE}more`, { branch: first.branch });
+  assert.deepEqual(
+    lastCommitFiles(fake).map((file) => file.path),
+    [DRAGON],
+  );
+
+  await saveNamed(DRAGON_SOURCE.replace("2--4", "3"), { branch: first.branch });
+  const readme = fake.fileOn(first.branch, "README.md") ?? "";
+  assert.equal(readme.split("en-dragon-valley-color/").length - 1, 1);
+  assert.match(readme, /Dragon Valley \(3\)/);
+});
+
+test("the README row goes into upstream's copy when the branch has none", async () => {
+  const fake = staleFake({
+    files: { [DRAFT_BOOK]: UPSTREAM_BOOK, "README.md": README_SOURCE },
+    forkFiles: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE },
+  });
+
+  await saveDragon();
+
+  assert.match(fake.fileOn(NEW_BRANCH, "README.md") ?? "", /en-dragon-valley-color/);
+});
+
+test("an edit in place does not read or write the README", async () => {
+  const fake = fakeWith({ push: true });
+
+  await saveNamed(DRAGON_SOURCE, { mode: "edit", context: context({ isMember: true, fork: null }) });
+
+  assert.equal(
+    fake.calls.some((call) => call.path.endsWith("/README.md")),
+    false,
+  );
+});
+
+for (const [name, options] of [
+  ["a README that answers 500", { readmeStatus: 500 }],
+  ["no README", { files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE } }],
+  ["a README without the table", { files: { [DRAFT_BOOK]: DRAFT_BOOK_SOURCE, "README.md": "# Book\n" } }],
+] as const) {
+  test(`${name} does not stop the save`, async () => {
+    const fake = fakeWith(options);
+
+    await saveNamed(DRAGON_SOURCE);
+
+    assert.deepEqual(
+      lastCommitFiles(fake).map((file) => file.path),
+      [DRAGON, DRAFT_BOOK],
+    );
+  });
+}
 
 // --- ensurePullRequest ---------------------------------------------------
 

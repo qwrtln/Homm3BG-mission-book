@@ -1,4 +1,5 @@
 import { toLatin } from "./latin-letters.ts";
+import { withReadmeRow } from "./readme-row.ts";
 import { isScenarioFile, withoutExtension } from "./scenario-name.ts";
 
 export const UPSTREAM_OWNER = "qwrtln";
@@ -826,6 +827,9 @@ export async function deleteWorkBranch(
 /** The book file that adds the draft scenarios. */
 const DRAFT_BOOK = "draft-scenarios/drafts.typ";
 
+/** The file whose table lists every scenario. */
+const README = "README.md";
+
 /**
  * The draft book's text with a scenario added: after the last scenario of its
  * category, else before the sections that close the book.
@@ -867,6 +871,37 @@ async function ensureDraftEntry(
 }
 
 /**
+ * Adds or updates a draft's row in README.md, with the same limits as its
+ * drafts.typ entry. A README that cannot be read does not stop the save: the
+ * pull request's checks ask for the row anyway.
+ *
+ * @returns null when no edit is needed or possible
+ */
+async function ensureReadmeRow(
+  token: string,
+  {
+    owner,
+    repo,
+    branch,
+    sourcePath,
+    sourceText,
+    scenarioName,
+  }: { owner: string; repo: string; branch: string; sourcePath: string; sourceText: string; scenarioName: string },
+): Promise<CommitFile | null> {
+  if (!sourcePath.startsWith("draft-scenarios/") || !sourcePath.endsWith(".typ")) return null;
+  let current: string | null;
+  try {
+    current =
+      (await getRepoFile(token, owner, repo, README, branch)) ??
+      (await getRepoFile(token, UPSTREAM_OWNER, UPSTREAM_REPO, README));
+  } catch {
+    return null;
+  }
+  const content = current == null ? null : withReadmeRow(current, sourcePath, sourceText, scenarioName);
+  return content === null ? null : { path: README, content };
+}
+
+/**
  * Commits to the upstream repo directly for a collaborator, or to the
  * caller's fork otherwise. Fork is created lazily here on first save. This
  * is a plain push — it never opens or touches a PR; see ensurePullRequest.
@@ -881,7 +916,7 @@ async function ensureDraftEntry(
  * @param request.branch the branch a resumed or already-saved draft lives
  *   on; overrides the name-derived one
  * @param request.mode "edit" changes the file at sourcePath in place: an
- *   updates/ branch, drafts.typ untouched
+ *   updates/ branch, drafts.typ and README.md untouched
  * @param request.startOver edit mode only: discard the branch's earlier
  *   work and commit onto the default branch
  */
@@ -931,6 +966,8 @@ export async function saveScenarioToRepo(
   if (!editing) {
     const entryFile = await ensureDraftEntry(token, { owner, repo, branch, sourcePath });
     if (entryFile) files.push(entryFile);
+    const readmeFile = await ensureReadmeRow(token, { owner, repo, branch, sourcePath, sourceText, scenarioName });
+    if (readmeFile) files.push(readmeFile);
   }
 
   const message = `${editing ? "Edit" : "Update"} ${scenarioName}`;
