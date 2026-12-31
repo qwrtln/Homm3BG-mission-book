@@ -1,4 +1,5 @@
-import type { ScenarioText, TileKind } from "./types.ts";
+import { joinKinds, terrainSplit } from "./terrain.ts";
+import type { ScenarioText, Terrain, TileAmount, TileKind, TileTerrains } from "./types.ts";
 
 type Forms = readonly [string, string];
 
@@ -10,6 +11,23 @@ const TILES: Readonly<Record<TileKind, Forms>> = {
   near: ["Tuile Proche (IV--V)", "Tuiles Proches (IV--V)"],
   center: ["Tuile Centrale (VI--VII)", "Tuiles Centrales (VI--VII)"],
 };
+
+/** "2", or "2J" for a multiple of the player count. */
+const amount = (count: TileAmount): string =>
+  typeof count === "object" ? `${count.perPlayer === 1 ? "" : count.perPlayer}J` : `${count}`;
+
+const TERRAINS: Readonly<Record<Terrain, string>> = { sea: "Mer", subterranean: "Souterrain" };
+
+/** The Map Tiles of a count, without the number, and how many of them are Sea or Subterranean. */
+function tilesOf(count: TileAmount, kind: TileKind, terrains?: TileTerrains): string {
+  const { whole, parts } = terrainSplit(count, terrains);
+  const tiles = typeof count === "object" ? TILES[kind][1] : plural(count, TILES[kind]);
+  if (whole) return tiles.replace(/^Tuiles?/, (noun) => `${noun} ${TERRAINS[whole]}`);
+  const ofWhich = parts.map(
+    ({ terrain, count: n }) => `${n === 1 ? "une Tuile" : `${amount(n)} Tuiles`} ${TERRAINS[terrain]}`,
+  );
+  return ofWhich.length ? `${tiles}, dont ${ofWhich.join(" et ")}` : tiles;
+}
 
 export const fr: ScenarioText = {
   kinds: { clash: "Scénario Affrontement", coops: "Scénario Coopératif", alliances: "Scénario Alliance" },
@@ -84,20 +102,19 @@ export const fr: ScenarioText = {
   ],
   rounds: (count) => `${count} ${plural(count, ["manche", "manches"])}`,
   either: (items) => `${items.slice(0, -1).join(", ")} ou ${items[items.length - 1]}`,
-  tilePool: (far, near) => {
+  tilePool: (far, near, terrains) => {
     const parts: string[] = [];
-    if (far > 0) parts.push(`${far} ${plural(far, TILES.far)}`);
-    if (near > 0) parts.push(`${near} ${plural(near, TILES.near)}`);
-    return `Chaque Joueur prend ${parts.join(" et ")} au hasard`;
+    if (far > 0) parts.push(`${far} ${tilesOf(far, "far", terrains?.far)}`);
+    if (near > 0) parts.push(`${near} ${tilesOf(near, "near", terrains?.near)}`);
+    const tiles = joinKinds(parts, "et");
+    // Moved up as in the book, so that it does not end the "dont" clause.
+    return tiles.includes(", dont ")
+      ? `Chaque Joueur prend au hasard ${tiles}`
+      : `Chaque Joueur prend ${tiles} au hasard`;
   },
   mapSetupIntro: (perPlayer) =>
     `Prenez les Tuiles suivantes et disposez-les comme indiqué sur le schéma du Scénario${perPlayer ? " (J représente le nombre de joueurs)" : ""} :`,
-  tiles: (count, kind) => {
-    if (typeof count === "object") {
-      return `${count.perPlayer === 1 ? "" : count.perPlayer}J × ${TILES[kind][1]}`;
-    }
-    return `${count} × ${plural(count, TILES[kind])}`;
-  },
+  tiles: (count, kind, terrains) => `${amount(count)} × ${tilesOf(count, kind, terrains)}`,
   eventHeading: (round) => `*Manche ${round}:*`,
   mapCaption: (counts) => {
     if (!counts.length) return "SCHÉMA DU SCÉNARIO";

@@ -1,4 +1,5 @@
-import type { ScenarioText, TileKind } from "./types.ts";
+import { joinKinds, terrainSplit } from "./terrain.ts";
+import type { ScenarioText, Terrain, TileAmount, TileKind, TileTerrains } from "./types.ts";
 
 type Forms = readonly [string, string, string];
 
@@ -18,6 +19,28 @@ const TILES: Readonly<Record<TileKind, Forms>> = {
     "Centralnych (VI--VII) Kafelków Mapy",
   ],
 };
+
+/** "2", or "2G" for a multiple of the player count. */
+const amount = (count: TileAmount): string =>
+  typeof count === "object" ? `${count.perPlayer === 1 ? "" : count.perPlayer}G` : `${count}`;
+
+/** A multiple of the player count takes the form of many. */
+const form = (count: TileAmount, forms: Forms): string => (typeof count === "object" ? forms[2] : plural(count, forms));
+
+const TERRAINS: Readonly<Record<Terrain, string>> = { sea: "Morza", subterranean: "Podziemi" };
+
+/** The Map Tiles of a count, without the number, and how many of them are Sea or Subterranean. */
+function tilesOf(count: TileAmount, kind: TileKind, terrains?: TileTerrains): string {
+  const { whole, parts } = terrainSplit(count, terrains);
+  const tiles = form(count, TILES[kind]);
+  if (whole) return tiles.replace("Mapy", TERRAINS[whole]);
+  const ofWhich = parts.map(({ terrain, count: n }) =>
+    n === 1
+      ? `jeden musi być Kafelkiem ${TERRAINS[terrain]}`
+      : `${amount(n)} ${form(n, ["musi", "muszą", "musi"])} być Kafelkami ${TERRAINS[terrain]}`,
+  );
+  return ofWhich.length ? `${tiles}, z których ${ofWhich.join(", a ")}` : tiles;
+}
 
 export const pl: ScenarioText = {
   kinds: { clash: "Tryb Starcia", coops: "Tryb Kooperacyjny", alliances: "Tryb Sojuszu" },
@@ -90,20 +113,15 @@ export const pl: ScenarioText = {
   ],
   rounds: (count) => `${count} ${plural(count, ["Runda", "Rundy", "Rund"])}`,
   either: (items) => `${items.slice(0, -1).join(", ")} lub ${items[items.length - 1]}`,
-  tilePool: (far, near) => {
+  tilePool: (far, near, terrains) => {
     const parts: string[] = [];
-    if (far > 0) parts.push(`${far} ${plural(far, TILES.far)}`);
-    if (near > 0) parts.push(`${near} ${plural(near, TILES.near)}`);
-    return `Każdy gracz losuje ${parts.join(" i ")}`;
+    if (far > 0) parts.push(`${far} ${tilesOf(far, "far", terrains?.far)}`);
+    if (near > 0) parts.push(`${near} ${tilesOf(near, "near", terrains?.near)}`);
+    return `Każdy gracz losuje ${joinKinds(parts, "i")}`;
   },
   mapSetupIntro: (perPlayer) =>
     `Weź następujące Kafelki Mapy i ułóż je zgodnie z układem mapy Scenariusza${perPlayer ? " (G oznacza liczbę graczy)" : ""}:`,
-  tiles: (count, kind) => {
-    if (typeof count === "object") {
-      return `${count.perPlayer === 1 ? "" : count.perPlayer}G × ${TILES[kind][2]}`;
-    }
-    return `${count} × ${plural(count, TILES[kind])}`;
-  },
+  tiles: (count, kind, terrains) => `${amount(count)} × ${tilesOf(count, kind, terrains)}`,
   eventHeading: (round) => `*${round}. Runda:*`,
   mapCaption: (counts) => (counts.length ? `SCENARIUSZ ${counts.join("/")}-OSOBOWY` : "UKŁAD MAPY SCENARIUSZA"),
 };

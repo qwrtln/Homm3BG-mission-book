@@ -1,4 +1,5 @@
-import type { ScenarioText, TileKind } from "./types.ts";
+import { joinKinds, terrainSplit } from "./terrain.ts";
+import type { ScenarioText, Terrain, TileAmount, TileKind, TileTerrains } from "./types.ts";
 
 type Forms = readonly [string, string, string];
 
@@ -14,6 +15,30 @@ const TILES: Readonly<Record<TileKind, Forms>> = {
   near: ["Blízký (IV--V) Dílek Mapy", "Blízké (IV--V) Dílky Mapy", "Blízkých (IV--V) Dílků Mapy"],
   center: ["Středový (VI--VII) Dílek Mapy", "Středové (VI--VII) Dílky Mapy", "Středových (VI--VII) Dílků Mapy"],
 };
+
+/** "2", or "2H" for a multiple of the player count. */
+const amount = (count: TileAmount): string =>
+  typeof count === "object" ? `${count.perPlayer === 1 ? "" : count.perPlayer}H` : `${count}`;
+
+/** A multiple of the player count takes the form of many. */
+const form = (count: TileAmount, forms: Forms): string => (typeof count === "object" ? forms[2] : plural(count, forms));
+
+const TERRAINS: Readonly<Record<Terrain, Forms>> = {
+  sea: ["Mořský", "Mořské", "Mořských"],
+  subterranean: ["Podzemní", "Podzemní", "Podzemních"],
+};
+
+/** The Map Tiles of a count, without the number, and how many of them are Sea or Subterranean. */
+function tilesOf(count: TileAmount, kind: TileKind, terrains?: TileTerrains): string {
+  const { whole, parts } = terrainSplit(count, terrains);
+  const tiles = form(count, TILES[kind]);
+  if (whole) return tiles.replace("Díl", `${form(count, TERRAINS[whole])} Díl`);
+  const ofWhich = parts.map((part, i) => {
+    const number = part.count === 1 ? "jeden" : amount(part.count);
+    return `${number}${i ? "" : " musí být"} ${form(part.count, TERRAINS[part.terrain])}`;
+  });
+  return ofWhich.length ? `${tiles}, z nichž ${ofWhich.join(" a ")}` : tiles;
+}
 
 export const cs: ScenarioText = {
   kinds: { clash: "Střet", coops: "Kooperativní Scénář", alliances: "Scénář Aliance" },
@@ -86,21 +111,16 @@ export const cs: ScenarioText = {
   ],
   rounds: (count) => `${count} ${plural(count, ["Kolo", "Kola", "Kol"])}`,
   either: (items) => `${items.slice(0, -1).join(", ")} nebo ${items[items.length - 1]}`,
-  tilePool: (far, near) => {
+  tilePool: (far, near, terrains) => {
     const random: Forms = ["náhodný", "náhodné", "náhodných"];
     const parts: string[] = [];
-    if (far > 0) parts.push(`${far} ${plural(far, random)} ${plural(far, TILES.far)}`);
-    if (near > 0) parts.push(`${near} ${plural(near, random)} ${plural(near, TILES.near)}`);
-    return `Každý hráč si vezme ${parts.join(" a ")}`;
+    if (far > 0) parts.push(`${far} ${plural(far, random)} ${tilesOf(far, "far", terrains?.far)}`);
+    if (near > 0) parts.push(`${near} ${plural(near, random)} ${tilesOf(near, "near", terrains?.near)}`);
+    return `Každý hráč si vezme ${joinKinds(parts, "a")}`;
   },
   mapSetupIntro: (perPlayer) =>
     `Vezměte následující Dílky Mapy a uspořádejte je, jak je uvedeno ve Scénáři${perPlayer ? " (H znamená počet hráčů)" : ""}:`,
-  tiles: (count, kind) => {
-    if (typeof count === "object") {
-      return `${count.perPlayer === 1 ? "" : count.perPlayer}H × ${TILES[kind][2]}`;
-    }
-    return `${count} × ${plural(count, TILES[kind])}`;
-  },
+  tiles: (count, kind, terrains) => `${amount(count)} × ${tilesOf(count, kind, terrains)}`,
   eventHeading: (round) => `*${round}. Kolo:*`,
   mapCaption: (counts) => {
     const last = counts.at(-1);

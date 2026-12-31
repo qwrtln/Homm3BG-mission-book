@@ -27,7 +27,7 @@ export function BasicsPane({ hidden }: PaneProps) {
           label="Game mode"
           name="wizard-category"
           options={CATEGORY_OPTIONS}
-          value={fields.category ?? ""}
+          value={fields.category}
           onChange={(category) => updateFields({ category })}
         />
       </fieldset>

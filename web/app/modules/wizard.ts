@@ -22,13 +22,16 @@ import {
   fillScenarioTemplate,
   MAX_PER_PLAYER,
   type MapSetup,
+  OPTIONAL_PARTS,
   type ResourceValues,
+  type TilePool,
   type TimedEvent,
   type WizardAnswers,
 } from "../../shared/scenario-wizard.ts";
 import {
   CHIPS_HINT,
   CHIPS_NEED_ROUND,
+  DEFAULT_CATEGORY,
   eventTarget,
   FIRST_EVENT_ROUND,
   initialWizardFields,
@@ -43,10 +46,12 @@ import {
   RULE_CHIPS_HINT,
   relanguagedUnits,
   retiled,
+  retiledTerrains,
   ruleTarget,
   TILE_KEYS,
   type TileKey,
   type TileMode,
+  terrainsIn,
   tileCountIn,
   usesTiles,
   type WizardFields,
@@ -117,7 +122,7 @@ export interface WizardPane {
 export function nameProblem(fields: WizardFields): string {
   const check = validateScenarioName(fields.name);
   if (!check.valid) return check.message;
-  if (fields.category && loadDraft(newScenarioPath(fields.name, fields.category)) !== null) {
+  if (loadDraft(newScenarioPath(fields.name, fields.category)) !== null) {
     return `You already have a local draft with this name under ${CATEGORY_LABELS[fields.category]}. Open it from the list, or pick another name.`;
   }
   return "";
@@ -128,13 +133,16 @@ const basicsPane: WizardPane = {
   required: true,
   read: ({ fields, headerPath }) => ({
     name: fields.name.trim(),
-    category: fields.category ?? undefined,
+    category: fields.category,
     author: fields.author.trim() || undefined,
     headerImage: headerPath ?? undefined,
   }),
   answered: ({ fields, headerPath }) =>
-    fields.name.trim() !== "" || fields.category !== null || fields.author.trim() !== "" || headerPath !== null,
-  valid: ({ fields }) => nameProblem(fields) === "" && fields.category !== null,
+    fields.name.trim() !== "" ||
+    fields.category !== DEFAULT_CATEGORY ||
+    fields.author.trim() !== "" ||
+    headerPath !== null,
+  valid: ({ fields }) => nameProblem(fields) === "",
 };
 
 // --- pane 2: lore ---------------------------------------------------------------
@@ -222,27 +230,28 @@ const buildingsPane: WizardPane = {
 // --- pane 7: map tile pool -------------------------------------------------------------
 
 /** @returns the two counts, an empty one as 0 */
-function poolCounts(fields: WizardFields): { far: number; near: number } {
-  return { far: numberIn(fields.poolFar) ?? 0, near: numberIn(fields.poolNear) ?? 0 };
+function poolCounts(fields: WizardFields): TilePool {
+  const counts = { far: numberIn(fields.poolFar) ?? 0, near: numberIn(fields.poolNear) ?? 0 };
+  return { ...counts, terrains: terrainsIn(fields.poolTerrains, counts) };
 }
 
 function poolCountsOk(fields: WizardFields): boolean {
   return numberOk(fields.poolFar, 0, MAX_POOL_TILES) && numberOk(fields.poolNear, 0, MAX_POOL_TILES);
 }
 
+function hasPool(fields: WizardFields): boolean {
+  const { far, near } = poolCounts(fields);
+  return far > 0 || near > 0;
+}
+
 const poolPane: WizardPane = {
   id: "pool",
   required: false,
   read: ({ fields }) => ({
-    tilePool: fields.pool === "no" ? false : fields.pool === "yes" ? poolCounts(fields) : undefined,
+    tilePool: hasPool(fields) ? poolCounts(fields) : undefined,
   }),
-  answered: ({ fields }) => fields.pool !== null,
-  valid: ({ fields }) => {
-    if (fields.pool !== "yes") return true;
-    if (!poolCountsOk(fields)) return false;
-    const { far, near } = poolCounts(fields);
-    return far > 0 || near > 0;
-  },
+  answered: ({ fields }) => hasPool(fields),
+  valid: ({ fields }) => poolCountsOk(fields),
 };
 
 // --- pane 8: map setup -----------------------------------------------------------------
@@ -252,7 +261,8 @@ function mapCounts(fields: WizardFields): MapSetup {
   const [starting, far, near, center] = TILE_KEYS.map(
     (key) => tileCountIn(fields.mapCounts[key], fields.mapModes[key]) ?? 0,
   );
-  return { starting, far, near, center };
+  const counts = { starting, far, near, center };
+  return { ...counts, terrains: terrainsIn(fields.mapTerrains, counts) };
 }
 
 /** @returns whether Map Setup field `key` holds neither a valid fixed count nor a valid multiplier */
@@ -264,7 +274,10 @@ const mapPane: WizardPane = {
   id: "map",
   required: false,
   read: (context) => ({ mapSetup: mapPane.answered(context) ? mapCounts(context.fields) : undefined }),
-  answered: ({ fields }) => Object.values(mapCounts(fields)).some(usesTiles),
+  answered: ({ fields }) => {
+    const counts = mapCounts(fields);
+    return TILE_KEYS.some((key) => usesTiles(counts[key]));
+  },
   valid: ({ fields }) => !TILE_KEYS.some((key) => tileCountBad(fields, key)),
 };
 
@@ -377,11 +390,20 @@ function filled(fields: Partial<WizardAnswers>): Partial<WizardAnswers> {
 /**
  * Takes a pane's answers into a copy of the answers object, or drops its
  * fields when it is skipped.
+ *
+ * @param passed whether the contributor went on from the pane: an optional
+ *   part left empty is then taken out, and until then its placeholder shows
  */
-function recorded(pane: WizardPane, answers: Partial<WizardAnswers>, context: PaneContext): Partial<WizardAnswers> {
+function recorded(
+  pane: WizardPane,
+  answers: Partial<WizardAnswers>,
+  context: PaneContext,
+  passed: boolean,
+): Partial<WizardAnswers> {
   const fields = pane.read(context);
   const next = { ...answers };
   for (const key of Object.keys(fields) as (keyof WizardAnswers)[]) delete next[key];
+  if (passed) for (const part of OPTIONAL_PARTS) if (part in fields) next[part] = null;
   if (pane.required || pane.answered(context)) Object.assign(next, filled(fields));
   return next;
 }
@@ -398,10 +420,10 @@ export function previewAnswers(): WizardAnswers {
   const { wizard } = store.getState();
   const context = currentContext();
   let answers = { ...wizard.answers };
-  for (const pane of PANES.slice(0, wizard.furthest + 1)) {
+  for (const [index, pane] of PANES.slice(0, wizard.furthest + 1).entries()) {
     const keys = Object.keys(pane.read(context)) as (keyof WizardAnswers)[];
     if (pane.valid(context)) {
-      answers = recorded(pane, answers, context);
+      answers = recorded(pane, answers, context, index < wizard.furthest);
       lastGood.set(pane.id, Object.fromEntries(keys.filter((k) => k in answers).map((k) => [k, answers[k]])));
       continue;
     }
@@ -417,7 +439,6 @@ export function previewAnswers(): WizardAnswers {
     delete answers.headerImage;
     Object.assign(answers, filled(typed), {
       name: typed.name || words().untitled,
-      category: typed.category ?? "clash",
     });
   }
   return answers as WizardAnswers;
@@ -459,8 +480,7 @@ function blockedHint(pane: WizardPane, context: PaneContext): string {
   if (pane === basicsPane) {
     const problem = nameProblem(fields);
     if (problem && fields.name.trim() === "") return problem;
-    if (problem) return "Pick a name that works to continue.";
-    return "Choose a game mode to continue.";
+    return "Pick a name that works to continue.";
   }
   if (pane === lengthPane) return "Choose how many Rounds the Scenario lasts.";
   if (pane === mapPane) {
@@ -468,7 +488,6 @@ function blockedHint(pane: WizardPane, context: PaneContext): string {
   }
   const bad = badNumber(pane, fields);
   if (bad) return `Use a whole number from ${bad.min} to ${bad.max}.`;
-  if (pane === poolPane) return "Set how many Map Tiles each player takes, or choose No.";
   return "";
 }
 
@@ -565,6 +584,7 @@ export function setTileMode(key: TileKey, mode: TileMode): void {
   updateFields((fields) => ({
     mapModes: { ...fields.mapModes, [key]: mode },
     mapCounts: { ...fields.mapCounts, [key]: retiled(fields.mapCounts[key], fields.mapModes[key], mode) },
+    mapTerrains: { ...fields.mapTerrains, [key]: retiledTerrains(fields.mapTerrains[key], mode) },
   }));
 }
 
@@ -775,7 +795,7 @@ export function advanceWizard(): void {
   const pane = PANES[wizard.current];
   const context = currentContext();
   if (wizard.creating || !pane.valid(context)) return;
-  const answers = recorded(pane, wizard.answers, context);
+  const answers = recorded(pane, wizard.answers, context, true);
   lastGood.delete(pane.id); // the store's answers are the newer ones now
   if (wizard.current === PANES.length - 1) {
     setWizard({ answers });

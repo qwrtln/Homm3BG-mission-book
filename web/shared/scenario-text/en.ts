@@ -1,4 +1,5 @@
-import type { ScenarioText, TileKind } from "./types.ts";
+import { joinKinds, terrainSplit } from "./terrain.ts";
+import type { ScenarioText, Terrain, TileAmount, TileKind, TileTerrains } from "./types.ts";
 
 const TILES: Readonly<Record<TileKind, string>> = {
   starting: "Starting (I)",
@@ -7,12 +8,28 @@ const TILES: Readonly<Record<TileKind, string>> = {
   center: "Center (VI--VII)",
 };
 
-const plural = (n: number): string => (n === 1 ? "" : "s");
-
 /** @returns "1st", "2nd", "3rd", "4th", "11th", "21st" */
 function ordinal(number: number): string {
   const suffix = number % 100 >= 11 && number % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][number % 10] ?? "th");
   return `${number}${suffix}`;
+}
+
+/** "2", or "2P" for a multiple of the player count. */
+const amount = (count: TileAmount): string =>
+  typeof count === "object" ? `${count.perPlayer === 1 ? "" : count.perPlayer}P` : `${count}`;
+
+const TERRAINS: Readonly<Record<Terrain, string>> = { sea: "Sea", subterranean: "Subterranean" };
+
+/** The Map Tiles of a count, without the number, and how many of them are Sea or Subterranean. */
+function tilesOf(count: TileAmount, kind: TileKind, terrains?: TileTerrains): string {
+  const { whole, parts } = terrainSplit(count, terrains);
+  const tiles = `${TILES[kind]} Map Tile${count === 1 ? "" : "s"}`;
+  if (whole) return `${TERRAINS[whole]} ${tiles}`;
+  const ofWhich = parts.map((part, i) => {
+    const number = part.count === 1 ? "one" : amount(part.count);
+    return `${number}${i ? "" : " of which must be"} ${TERRAINS[part.terrain]}`;
+  });
+  return ofWhich.length ? `${tiles}, ${ofWhich.join(" and ")}` : tiles;
 }
 
 export const en: ScenarioText = {
@@ -86,20 +103,15 @@ export const en: ScenarioText = {
   ],
   rounds: (count) => `${count} Rounds`,
   either: (items) => `${items.slice(0, -1).join(", ")} or ${items[items.length - 1]}`,
-  tilePool: (far, near) => {
+  tilePool: (far, near, terrains) => {
     const parts: string[] = [];
-    if (far > 0) parts.push(`${far} random Far (II--III) Map Tile${plural(far)}`);
-    if (near > 0) parts.push(`${near} random Near (IV--V) Map Tile${plural(near)}`);
-    return `Each player takes ${parts.join(" and ")}`;
+    if (far > 0) parts.push(`${far} random ${tilesOf(far, "far", terrains?.far)}`);
+    if (near > 0) parts.push(`${near} random ${tilesOf(near, "near", terrains?.near)}`);
+    return `Each player takes ${joinKinds(parts, "and")}`;
   },
   mapSetupIntro: (perPlayer) =>
     `Take the following Map Tiles and arrange them as shown in the Scenario map layout${perPlayer ? " (P stands for the number of players)" : ""}:`,
-  tiles: (count, kind) => {
-    if (typeof count === "object") {
-      return `${count.perPlayer === 1 ? "" : count.perPlayer}P × ${TILES[kind]} Map Tiles`;
-    }
-    return `${count} × ${TILES[kind]} Map Tile${plural(count)}`;
-  },
+  tiles: (count, kind, terrains) => `${amount(count)} × ${tilesOf(count, kind, terrains)}`,
   eventHeading: (round) => `*${ordinal(round)} Round:*`,
   mapCaption: (counts) => (counts.length ? `${counts.join("/")}-PLAYER SCENARIO` : "SCENARIO MAP LAYOUT"),
 };

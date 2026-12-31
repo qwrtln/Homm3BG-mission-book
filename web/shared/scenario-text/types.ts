@@ -7,6 +7,12 @@ export type TileKind = "starting" | "far" | "near" | "center";
 /** A Map Setup count: a fixed number, or a multiple of the player count P. */
 export type TileAmount = number | { perPlayer: number };
 
+/** The terrains whose Map Tiles have a back of their own. */
+export type Terrain = "sea" | "subterranean";
+
+/** How many of a count's Map Tiles are of each terrain, in the unit of the count. */
+export type TileTerrains = Readonly<Partial<Record<Terrain, number>>>;
+
 /**
  * The text of the wizard template that each answer replaces, exactly as that
  * language's wizard.typ holds it.
@@ -68,11 +74,11 @@ export interface ScenarioText {
   /** Joins the last two player counts: "2 or 3", "1, 2 or 4". `items` has two or more. */
   either: (items: readonly string[]) => string;
   /** The Map Tile Pool after its label. At least one count is above 0. */
-  tilePool: (far: number, near: number) => string;
+  tilePool: (far: number, near: number, terrains?: Readonly<Partial<Record<TileKind, TileTerrains>>>) => string;
   /** The line above the Map Setup list; with `perPlayer` it explains P. */
   mapSetupIntro: (perPlayer: boolean) => string;
-  /** One Map Setup item: "2 × Far (II--III) Map Tiles", "2P × ...". */
-  tiles: (count: TileAmount, kind: TileKind) => string;
+  /** One Map Setup item: "2 × Far (II--III) Map Tiles", "2P × ...", and how many are Sea or Subterranean. */
+  tiles: (count: TileAmount, kind: TileKind, terrains?: TileTerrains) => string;
   /** A Timed Events label: "*2nd Round:*". */
   eventHeading: (round: number) => string;
   /** The caption under a map; sorted counts, none for a map that serves all. */

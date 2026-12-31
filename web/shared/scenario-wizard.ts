@@ -6,7 +6,13 @@
 import { withScenarioTitle } from "./build-plan.ts";
 import { type Language, scenarioLanguage } from "./languages.ts";
 import { DRAFT_CATEGORIES, withScenarioKind } from "./scenario-name.ts";
-import { SCENARIO_TEXT, type ScenarioText, type TemplateAnchors, type TileKind } from "./scenario-text/index.ts";
+import {
+  SCENARIO_TEXT,
+  type ScenarioText,
+  type TemplateAnchors,
+  type TileKind,
+  type TileTerrains,
+} from "./scenario-text/index.ts";
 import { escapeMarkup, headerArgument, withHeaderArgument } from "./typst-source.ts";
 
 /** One value per resource. null means the contributor left it unset. */
@@ -16,11 +22,18 @@ export interface ResourceValues {
   valuables: number | null;
 }
 
+/**
+ * How many Map Tiles of a kind are Sea and Subterranean ones, in the unit of
+ * the kind's count and never more than it. A kind left out has none.
+ */
+export type KindTerrains = Partial<Record<TileKind, TileTerrains>>;
+
 export interface TilePool {
   /** random Far (II--III) Map Tiles each player takes */
   far: number;
   /** random Near (IV--V) Map Tiles each player takes */
   near: number;
+  terrains?: KindTerrains;
 }
 
 /**
@@ -39,6 +52,7 @@ export interface MapSetup {
   near: TileCount;
   /** Center (VI--VII) Map Tiles */
   center: TileCount;
+  terrains?: KindTerrains;
 }
 
 /**
@@ -60,8 +74,8 @@ export interface TimedEvent {
 
 /**
  * Everything the wizard asked. An absent field means its pane was skipped,
- * and that part of the template stays as it is. The one exception is the Map
- * Tile Pool: a skipped pane drops its line, as No does.
+ * and that part of the template stays as it is. A null, or an empty value,
+ * takes one of the OPTIONAL_PARTS out.
  */
 export interface WizardAnswers {
   /** the scenario's title, already valid per validateScenarioName */
@@ -82,18 +96,20 @@ export interface WizardAnswers {
   startingUnits?: string;
   /** keys of BUILDINGS */
   buildings?: string[];
-  /** absent, null or false: no Map Tile Pool line */
-  tilePool?: TilePool | false | null;
+  tilePool?: TilePool | null;
   /** a per-player count writes kP and explains P in the intro line */
   mapSetup?: MapSetup;
   victory?: string;
-  defeat?: string;
-  timedEvents?: TimedEvent[];
+  defeat?: string | null;
+  timedEvents?: TimedEvent[] | null;
   /** one Additional Rule each; Typst markup kept */
-  rules?: string[];
+  rules?: string[] | null;
   /** one captioned block each, in order */
   maps?: MapImage[];
 }
+
+/** The parts a scenario need not have. */
+export const OPTIONAL_PARTS = ["tilePool", "defeat", "timedEvents", "rules"] as const;
 
 /**
  * The categories the wizard offers. A campaign's template differs, so
@@ -345,7 +361,7 @@ function itemize(items: string[]): string {
 /**
  * Fills a wizard.typ template with the wizard's answers, in the language the
  * template names. Each answered field replaces its placeholder; a skipped one
- * leaves the template text exactly as it was. The title and the category's kind
+ * leaves the template text as it was, or takes it out (see WizardAnswers). The title and the category's kind
  * are always set.
  *
  * @param template the text of a language's wizard.typ
@@ -363,6 +379,11 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
   let text = template;
   const fill = (field: keyof TemplateAnchors, replacement: string) => {
     text = replaceAnchor(text, field, anchors[field], replacement);
+  };
+
+  /** Takes a part out with the blank line before it. */
+  const drop = (field: keyof TemplateAnchors, part: string = anchors[field]) => {
+    text = replaceAnchor(text, field, `\n\n  ${part}`, "");
   };
 
   if (answers.headerImage) {
@@ -402,17 +423,15 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
     fill("buildings", `${labels.buildings} ${list}`);
   }
 
-  if (!answers.tilePool) {
-    // Skipped or No: the line goes, and the blank line after it too, so one
-    // blank line stays between its neighbors.
-    text = replaceAnchor(text, "tilePool", `${anchors.tilePool}\n\n  `, "");
+  if (answers.tilePool === null) {
+    drop("tilePool");
   } else if (answers.tilePool) {
-    const { far, near } = answers.tilePool;
-    if (far > 0 || near > 0) fill("tilePool", `${labels.tilePool} ${words.tilePool(far, near)}`);
+    const { far, near, terrains } = answers.tilePool;
+    if (far > 0 || near > 0) fill("tilePool", `${labels.tilePool} ${words.tilePool(far, near, terrains)}`);
   }
 
   if (answers.mapSetup) {
-    const { starting, far, near, center } = answers.mapSetup;
+    const { starting, far, near, center, terrains } = answers.mapSetup;
     const counts: [TileCount, TileKind][] = [
       [starting, "starting"],
       [far, "far"],
@@ -422,7 +441,7 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
     const used = counts.filter(([count]) => usesTiles(count));
     if (used.length) {
       const intro = words.mapSetupIntro(used.some(([count]) => typeof count === "object"));
-      const items = used.map(([count, kind]) => words.tiles(count, kind));
+      const items = used.map(([count, kind]) => words.tiles(count, kind, terrains?.[kind]));
       fill("mapSetup", `${intro}\n${itemize(items)}`);
     }
   }
@@ -432,6 +451,7 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
 
   const defeat = prose(answers.defeat ?? "", "keep-markup");
   if (defeat) fill("defeat", `== ${headings.defeat}\n\n  ${defeat}`);
+  else if (answers.defeat !== undefined) drop("defeat");
 
   const events = [...(answers.timedEvents ?? [])]
     .sort((a, b) => a.round - b.round)
@@ -443,10 +463,13 @@ export function fillScenarioTemplate(template: string, answers: WizardAnswers): 
   if (events.length) {
     const blocks = events.map((event) => `${words.eventHeading(event.round)}\n${itemize(event.lines)}`);
     fill("timedEvents", blocks.join("\n\n  "));
+  } else if (answers.timedEvents !== undefined) {
+    drop("timedEvents", `== ${headings.events}\n\n  ${anchors.timedEvents}`);
   }
 
   const rules = (answers.rules ?? []).map((rule) => prose(rule, "keep-markup")).filter(Boolean);
   if (rules.length) fill("rules", `== ${headings.rules}\n\n${itemize(rules)}`);
+  else if (answers.rules !== undefined) drop("rules");
 
   if (answers.maps?.length) {
     const blocks = answers.maps.map((map) =>

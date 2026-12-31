@@ -9,7 +9,7 @@ import { pl } from "./pl.ts";
 import { ru } from "./ru.ts";
 import type { ScenarioText } from "./types.ts";
 
-export type { ScenarioText, TemplateAnchors, TileAmount, TileKind } from "./types.ts";
+export type { ScenarioText, TemplateAnchors, Terrain, TileAmount, TileKind, TileTerrains } from "./types.ts";
 
 export const SCENARIO_TEXT: Readonly<Record<Language, ScenarioText>> = { en, pl, cs, fr, de, ru };
 
