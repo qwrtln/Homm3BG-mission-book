@@ -6,7 +6,7 @@
 
 import type { Page } from "@playwright/test";
 
-import { MAP_EDITOR_URL } from "../../app/modules/upload-panel.ts";
+import { MAP_EDITOR_URL } from "../../app/modules/config.ts";
 import { templatePath } from "../../shared/scenario-text/index.ts";
 import { fillScenarioTemplate } from "../../shared/scenario-wizard.ts";
 import { editorText, setEditorText } from "../helpers/editor.ts";

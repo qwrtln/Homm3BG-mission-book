@@ -8,8 +8,9 @@ import { MAP_MAX_WIDTH } from "../../shared/image-check.ts";
 import { parseMapEditorMessage } from "../../shared/map-editor.ts";
 import { MAX_MAP_FILES, normalizeMapCode } from "../../shared/upload-names.ts";
 import { type MapEditorState, store, type UploadPanelId } from "../store.ts";
+import { MAP_EDITOR_URL } from "./config.ts";
 import { confirmAction } from "./dom.ts";
-import { addDrawnMap, MAP_EDITOR_URL, replaceDrawnMap } from "./upload-panel.ts";
+import { addDrawnMap, replaceDrawnMap } from "./upload-panel.ts";
 
 const LOAD_TIMEOUT_MS = 20_000;
 
