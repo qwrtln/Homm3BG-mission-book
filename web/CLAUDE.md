@@ -301,8 +301,9 @@ mounts and held in a ref.
   inserts a newline instead of picking.
 - Problems: `components/editor/diagnostics.ts` shows the findings of
   `shared/book-lint.ts` (the `.typ` rules of `lint-files.yaml`: change both
-  together) and `shared/scenario-check.ts` (contradictions, warnings only)
-  beside the failed build's error. CodeMirror keeps one list of diagnostics, so
+  together), `shared/scenario-check.ts` (contradictions, warnings only) and
+  `shared/map-check.ts` (a `#map` with no file, and the name that was meant; when
+  a book map gets a new name, add the old one to `RENAMED_MAPS` there) beside the failed build's error. CodeMirror keeps one list of diagnostics, so
   only that file calls `setDiagnostics`.
 - Docs: https://codemirror.net/docs/
 

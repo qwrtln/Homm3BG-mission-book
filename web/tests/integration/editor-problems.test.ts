@@ -8,6 +8,11 @@ import { enterWorkspace, failCompiles } from "./workspace.ts";
 
 const problems = (page: Page) => page.evaluate(() => (window.__editor as NonNullable<Window["__editor"]>).problems());
 
+const PIXEL = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
 const rulesShown = async (page: Page) => (await problems(page)).map((problem) => problem.rule);
 
 test("a finding shows, its fix repairs the text, and it lives beside a build error", async ({ app }) => {
@@ -71,6 +76,33 @@ test("a finding shows, its fix repairs the text, and it lives beside a build err
   });
 
   expect(errors, "the page reported errors with problems shown").toEqual([]);
+});
+
+test("a map with no file offers the name that was meant, and an upload settles it", async ({ app }) => {
+  const { page, errors } = app;
+  await enterWorkspace(page);
+  const tooltip = page.locator(".cm-tooltip-lint");
+  const found = [{ line: 1, rule: "map-not-found", severity: "error" }];
+
+  await test.step("an old name of a book map is replaced by its new one", async () => {
+    await setEditorText(page, '#map("medium.png", width: 9cm)\n');
+    await expect.poll(() => problems(page)).toEqual(found);
+    await page.locator(".cm-lintRange-error").hover();
+    await expect(tooltip).toContainText("Perhaps you meant");
+    await tooltip.locator("button", { hasText: "random_scenario_medium.png" }).click();
+    expect(await editorText(page)).toBe('#map("random_scenario_medium.png", width: 9cm)\n');
+    await expect.poll(() => problems(page)).toEqual([]);
+  });
+
+  await test.step("the problem goes when the map is uploaded, with no edit", async () => {
+    await setEditorText(page, '#map("tier_two_probe_2p.png", width: 9cm)\n');
+    await expect.poll(() => problems(page)).toEqual(found);
+    await page.locator("#upload-open").click();
+    await page.locator("#upload-maps").setInputFiles({ name: "any_2p.png", mimeType: "image/png", buffer: PIXEL });
+    await expect.poll(() => problems(page)).toEqual([]);
+  });
+
+  expect(errors).toEqual([]);
 });
 
 test("an old .tex draft shows no problems", async ({ app }) => {

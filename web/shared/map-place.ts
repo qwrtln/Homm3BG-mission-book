@@ -396,6 +396,11 @@ export function namedMaps(source: string): { name: string; labelled: boolean }[]
   return [...found].map(([name, labelled]) => ({ name, labelled }));
 }
 
+/** Where each map's file name stands between its quotes, in source order; comments aside. */
+export function mapNameSpans(source: string): { name: string; from: number; to: number }[] {
+  return namedCalls(source).map(({ name, span: [from, to] }) => ({ name, from, to }));
+}
+
 /** The source with every map of the file `from` showing `to`. */
 export function withMapName(source: string, from: string, to: string): string {
   return rewritten(
