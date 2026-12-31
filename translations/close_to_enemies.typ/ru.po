@@ -417,31 +417,45 @@ msgstr ""
 #. type: command
 #: coops/close_to_enemies.typ:111
 #, no-wrap
-msgid "#pagebreak() // before: #map(\"close_to_enemies_1p.png\", width: 9..."
+msgid "#pagebreak() // before: #map(\"close_to_enemies_1p.png\", width: 4..."
 msgstr "#pagebreak()"
 
 # Some text in this command is still in English.
 #. type: command
 #: coops/close_to_enemies.typ:113
 #, no-wrap
-msgid "#map(\"close_to_enemies_1p.png\", width: 9cm, at: (10.5cm, 4.61cm), caption: [1-PLAYER SCENARIO | EXAMPLE])"
-msgstr "#map(\"close_to_enemies_1p.png\", width: 9cm, at: (10.5cm, 5.0cm), caption: [1-PLAYER SCENARIO | EXAMPLE])"
+msgid "#map(\"close_to_enemies_1p.png\", width: 4.07cm, at: (8.08cm, 4.62cm), caption: [1-PLAYER SCENARIO])"
+msgstr "#map(\"close_to_enemies_1p.png\", width: 4.07cm, at: (8.08cm, 5.01cm), caption: [1-PLAYER SCENARIO])"
 
 # Some text in this command is still in English.
 #. type: command
 #: coops/close_to_enemies.typ:115
 #, no-wrap
-msgid "#map(\"close_to_enemies_2p.png\", width: 13.5cm, at: (10.5cm, 10.78cm), caption: [2-PLAYER SCENARIO | EXAMPLE])"
-msgstr "#map(\"close_to_enemies_2p.png\", width: 13.5cm, at: (10.5cm, 11.87cm), caption: [2-PLAYER SCENARIO | EXAMPLE])"
+msgid "#map(\"close_to_enemies_example_1p.png\", width: 4.07cm, at: (12.92cm, 4.62cm), caption: [EXAMPLE])"
+msgstr "#map(\"close_to_enemies_example_1p.png\", width: 4.07cm, at: (12.92cm, 5.01cm), caption: [EXAMPLE])"
 
+# Some text in this command is still in English.
 #. type: command
 #: coops/close_to_enemies.typ:117
+#, no-wrap
+msgid "#map(\"close_to_enemies_2p.png\", width: 6.61cm, at: (7.12cm, 10.77cm), caption: [2-PLAYER SCENARIO])"
+msgstr "#map(\"close_to_enemies_2p.png\", width: 6.61cm, at: (7.12cm, 11.86cm), caption: [2-PLAYER SCENARIO])"
+
+# Some text in this command is still in English.
+#. type: command
+#: coops/close_to_enemies.typ:119
+#, no-wrap
+msgid "#map(\"close_to_enemies_example_2p.png\", width: 6.61cm, at: (13.93cm, 10.77cm), caption: [EXAMPLE])"
+msgstr "#map(\"close_to_enemies_example_2p.png\", width: 6.61cm, at: (13.93cm, 11.86cm), caption: [EXAMPLE])"
+
+#. type: command
+#: coops/close_to_enemies.typ:121
 #, no-wrap
 msgid "#v(14.56cm)"
 msgstr "#v(14.56cm)"
 
 #. type: command
-#: coops/close_to_enemies.typ:119
+#: coops/close_to_enemies.typ:123
 #, no-wrap
 msgid ""
 "#game-table(\n"
@@ -470,43 +484,67 @@ msgid ""
 msgstr ""
 
 #. type: command
-#: coops/close_to_enemies.typ:143
-#, no-wrap
-msgid "#pagebreak() // before: #map(\"close_to_enemies_3p.png\", width: 1..."
-msgstr "#pagebreak()"
-
-#. type: command
-#: coops/close_to_enemies.typ:145
-#, no-wrap
-msgid "#map(\"close_to_enemies_3p.png\", width: 15.75cm, at: (10.5cm, 8.28cm), caption: [3-PLAYER SCENARIO | EXAMPLE])"
-msgstr ""
-
-#. type: command
 #: coops/close_to_enemies.typ:147
 #, no-wrap
-msgid "#map(\"close_to_enemies_4p.png\", width: 17.85cm, at: (10.5cm, 20.59cm), caption: [4-PLAYER SCENARIO | EXAMPLE])"
-msgstr ""
+msgid "#pagebreak() // before: #map(\"close_to_enemies_3p.png\", width: 7..."
+msgstr "#pagebreak()"
 
 #. type: command
 #: coops/close_to_enemies.typ:149
 #, no-wrap
-msgid "#pagebreak() // before: #backdrop(\"art/ballista.png\", x: 10.5cm,..."
-msgstr "#pagebreak()"
+msgid "#map(\"close_to_enemies_3p.png\", width: 7.52cm, at: (6.39cm, 8.28cm), caption: [3-PLAYER SCENARIO])"
+msgstr ""
 
 #. type: command
 #: coops/close_to_enemies.typ:151
 #, no-wrap
-msgid "#backdrop(\"art/ballista.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)"
-msgstr "#backdrop(\"art/ballista.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)"
+msgid "#map(\"close_to_enemies_example_3p.png\", width: 7.52cm, at: (14.56cm, 8.28cm), caption: [EXAMPLE])"
+msgstr ""
 
 #. type: command
 #: coops/close_to_enemies.typ:153
 #, no-wrap
-msgid "#map(\"close_to_enemies_5p.png\", width: 15.75cm, at: (10.5cm, 8.22cm), caption: [5-PLAYER SCENARIO | EXAMPLE])"
+msgid "#map(\"close_to_enemies_4p.png\", width: 9.59cm, at: (6.38cm, 20.47cm), caption: [4-PLAYER SCENARIO], caption-y: 104.2% + 0.6em)"
 msgstr ""
 
 #. type: command
 #: coops/close_to_enemies.typ:155
 #, no-wrap
-msgid "#map(\"close_to_enemies_6p.png\", width: 15.75cm, at: (10.5cm, 19.08cm), caption: [6-PLAYER SCENARIO | EXAMPLE])"
+msgid "#map(\"close_to_enemies_example_4p.png\", width: 9.28cm, at: (14.78cm, 20.81cm), caption: [EXAMPLE])"
+msgstr ""
+
+#. type: command
+#: coops/close_to_enemies.typ:157
+#, no-wrap
+msgid "#pagebreak() // before: #backdrop(\"art/ballista.png\", x: 10.5cm,..."
+msgstr "#pagebreak()"
+
+#. type: command
+#: coops/close_to_enemies.typ:159
+#, no-wrap
+msgid "#backdrop(\"art/ballista.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)"
+msgstr "#backdrop(\"art/ballista.png\", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)"
+
+#. type: command
+#: coops/close_to_enemies.typ:161
+#, no-wrap
+msgid "#map(\"close_to_enemies_5p.png\", width: 8.54cm, at: (6.92cm, 8.23cm), caption: [5-PLAYER SCENARIO])"
+msgstr ""
+
+#. type: command
+#: coops/close_to_enemies.typ:163
+#, no-wrap
+msgid "#map(\"close_to_enemies_example_5p.png\", width: 8.49cm, at: (14.13cm, 8.22cm), caption: [EXAMPLE])"
+msgstr ""
+
+#. type: command
+#: coops/close_to_enemies.typ:165
+#, no-wrap
+msgid "#map(\"close_to_enemies_6p.png\", width: 7.65cm, at: (6.45cm, 19.09cm), caption: [6-PLAYER SCENARIO])"
+msgstr ""
+
+#. type: command
+#: coops/close_to_enemies.typ:167
+#, no-wrap
+msgid "#map(\"close_to_enemies_example_6p.png\", width: 7.62cm, at: (14.51cm, 19.05cm), caption: [EXAMPLE])"
 msgstr ""
