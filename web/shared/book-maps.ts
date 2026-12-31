@@ -5,8 +5,8 @@
 
 import { fileExtension, MAP_FILE_EXTENSION, withExtension } from "./upload-names.ts";
 
-/** A picture's or layout's name as the two are compared: no extension, case or separators. */
-const bare = (name: string): string =>
+/** A picture's or layout's name as two are compared: no extension, case or separators. */
+export const bareMapName = (name: string): string =>
   name
     .slice(0, name.length - fileExtension(name).length)
     .toLowerCase()
@@ -21,7 +21,7 @@ export function layoutPairs(images: readonly string[], files: readonly string[])
   const layouts = files.filter((file) => fileExtension(file) === MAP_FILE_EXTENSION);
   return Object.fromEntries(
     images.map((image) => {
-      const found = layouts.filter((layout) => bare(layout) === bare(image));
+      const found = layouts.filter((layout) => bareMapName(layout) === bareMapName(image));
       return [image, found.length === 1 ? found[0] : null];
     }),
   );

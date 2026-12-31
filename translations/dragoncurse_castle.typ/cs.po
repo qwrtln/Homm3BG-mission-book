@@ -289,5 +289,5 @@ msgstr "#align(center, picture(\"images/spells/earthquake.png\", width: 100%, op
 #. type: command
 #: clash/dragoncurse_castle.typ:89
 #, no-wrap
-msgid "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 21.48cm))"
-msgstr "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 22.03cm))"
+msgid "#map(\"dragoncurse_castle.png\", width: 14.7cm, at: (10cm, 21.48cm))"
+msgstr "#map(\"dragoncurse_castle.png\", width: 14.7cm, at: (10cm, 22.03cm))"

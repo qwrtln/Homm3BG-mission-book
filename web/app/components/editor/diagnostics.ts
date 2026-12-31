@@ -1,8 +1,9 @@
-// The editor's problems: what breaks the repository's lint rules and what
-// contradicts itself in the scenario, checked after a pause in typing, beside
+// The editor's problems: what breaks the repository's lint rules, what
+// contradicts itself in the scenario and which maps have no file, checked after a pause in typing, beside
 // the failed build's error. CodeMirror keeps one list of diagnostics, so every
 // write of it goes through here.
 
+import bookMaps from "virtual:book-maps";
 import { isolateHistory } from "@codemirror/commands";
 import { forEachDiagnostic, lintGutter, setDiagnostics } from "@codemirror/lint";
 import { type EditorState, type Extension, Transaction } from "@codemirror/state";
@@ -10,13 +11,21 @@ import { type EditorView, ViewPlugin, type ViewUpdate } from "@codemirror/view";
 import { lintBook } from "../../../shared/book-lint.ts";
 import { isLatexDraft } from "../../../shared/build-plan.ts";
 import type { Finding, TextChange } from "../../../shared/finding.ts";
+import { checkMaps } from "../../../shared/map-check.ts";
 import { checkScenario } from "../../../shared/scenario-check.ts";
+import { MAPS_DIR } from "../../../shared/upload-names.ts";
 import type { EditorError } from "../../modules/editor-api.ts";
 import { store } from "../../store.ts";
 import { buildDiagnostic, errorEffect, errorLineMark, type RuleDiagnostic } from "./error-line.ts";
 
 /** The pause in typing after which the text is checked. */
 const PAUSE_MS = 500;
+
+/** The file names a #map can use: the book's maps and the uploads. */
+function mapFiles(): string[] {
+  const uploads = [...store.getState().uploadedFiles.keys()].filter((path) => path.startsWith(MAPS_DIR));
+  return [...Object.keys(bookMaps), ...uploads.map((path) => path.slice(MAPS_DIR.length))];
+}
 
 /**
  * The findings the editor shows. Trailing whitespace on the cursor's line is
@@ -26,7 +35,7 @@ function findingsOf(state: EditorState): Finding[] {
   if (isLatexDraft(store.getState().chosenPath)) return [];
   const text = state.doc.toString();
   const cursorLine = state.doc.lineAt(state.selection.main.head).number;
-  return [...lintBook(text), ...checkScenario(text)].filter(
+  return [...lintBook(text), ...checkScenario(text), ...checkMaps(text, mapFiles())].filter(
     (found) => found.rule !== "trailing-whitespace" || state.doc.lineAt(found.from).number !== cursorLine,
   );
 }

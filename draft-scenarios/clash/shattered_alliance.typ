@@ -80,7 +80,7 @@
 
   #v(1fr)
 
-  #map("shattered_alliance-6p.png", width: 100%, caption: [SCENARIO MAP LAYOUT])
+  #map("shattered_alliance_6p.png", width: 100%, caption: [SCENARIO MAP LAYOUT])
 
   #v(1fr)
 
@@ -97,7 +97,7 @@
   #v(1fr)
   #v(17pt)
 
-  #map("shattered_alliance_alt-6p.png", width: 105%, shift: 6pt, caption: [ALTERNATIVE MAP LAYOUT])
+  #map("shattered_alliance_alt_6p.png", width: 105%, shift: 6pt, caption: [ALTERNATIVE MAP LAYOUT])
 
   #v(1fr)
 ]

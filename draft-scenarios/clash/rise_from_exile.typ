@@ -95,7 +95,7 @@
   - After winning a Combat against another player's Main Hero, you may Search (3) :artifact:, then draw Cards up to your :hand: Limit.
 ]
 
-#map("rise-from-exile.png", width: 9cm, at: (6.1cm, 21.79cm))[
+#map("rise_from_exile_2_4p.png", width: 9cm, at: (6.1cm, 21.79cm))[
   #label(16.67%, 22.96%, color: sky-blue)[S]
   #label(91.89%, 38.7%, color: sky-blue)[S]
   #label(8.56%, 69.58%, color: sky-blue)[S]
@@ -103,7 +103,7 @@
   #caption-at(51.11%, 112.46%, size: 11.96pt)[2- or 4-PLAYER SCENARIO]
 ]
 
-#map("rise-from-exile-6p.png", width: 8.1cm, at: (15cm, 21.99cm))[
+#map("rise_from_exile_3_5-6p.png", width: 8.1cm, at: (15cm, 21.99cm))[
   #label(16.67%, 25.67%, color: sky-blue)[S]
   #label(91.85%, 39.59%, color: sky-blue)[S]
   #label(41.85%, 95.99%, color: sky-blue)[S]
@@ -153,7 +153,7 @@
   - When Leveling Up, you may choose which of your Heroes' next Specialty Card to add to your Deck.
 ]
 
-#map("rise-from-exile-short.png", width: 9cm, at: (15.5cm, 22.65cm))[
+#map("rise_from_exile_short.png", width: 9cm, at: (15.5cm, 22.65cm))[
   #label(10.55%, 25.71%, color: sky-blue)[S]
   #label(90%, 31.54%, color: sky-blue)[S]
   #label(45.11%, 94.58%, color: sky-blue)[S]

@@ -56,7 +56,7 @@
 
   #v(1fr)
 
-  #map("blood_ore.png", width: 93%, caption: [SCENARIO MAP LAYOUT])
+  #map("blood_for_ore.png", width: 93%, caption: [SCENARIO MAP LAYOUT])
 
   #v(1fr)
 ]

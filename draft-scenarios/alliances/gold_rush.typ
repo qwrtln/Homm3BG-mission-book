@@ -117,7 +117,7 @@
 
   #place(dy: 39pt, picture("art/elemental_conflux.png", width: 100%, opacity: 20%))
 
-  #map("gold_rush-solo.png", width: 5.1cm, at: (15.25cm, 5.14cm))[
+  #map("gold_rush_solo.png", width: 5.1cm, at: (15.25cm, 5.14cm))[
     #label(69.61%, 73.38%, color: sky-blue)[N1]
     #label(74.9%, 42.19%, color: sky-blue)[\#C1]
     #label(80.59%, 9.05%, color: sky-blue)[C2]
@@ -126,7 +126,7 @@
 
   #v(1fr)
 
-  #map("gold_rush-1v1.png", width: 7.82cm, at: (15.25cm, 12.58cm))[
+  #map("gold_rush_1v1.png", width: 7.82cm, at: (15.25cm, 12.58cm))[
     #label(46.81%, 73.26%, color: sky-blue)[N1]
     #label(50%, 42.36%, color: sky-blue)[\#C1]
     #label(54.48%, 8.98%, color: sky-blue)[C2]
@@ -135,7 +135,7 @@
 
   #v(1fr)
 
-  #map("gold_rush-2v2.png", width: 8.5cm, at: (15.39cm, 21.36cm))[
+  #map("gold_rush_2v2.png", width: 8.5cm, at: (15.39cm, 21.36cm))[
     #label(50.35%, 44%, color: sky-blue)[N1]
     #caption-at(50%, 108.57%)[2v2 VARIANT]
   ]

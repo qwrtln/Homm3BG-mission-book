@@ -13,10 +13,10 @@
 // One step of the example: a picture with arrows on it and its number below.
 // x is the middle of the picture and y its lower edge, measured from the corner of the drawing.
 #let step(number, x, y, ..arrows) = {
-  let file = if number == 9 { "finish" } else if number > 6 { "far-" + str(number - 6) } else { str(number) }
+  let file = if number == 9 { "finish" } else if number > 6 { "far_" + str(number - 6) } else { str(number) }
   let width = 128.5pt
   place(top + left, dx: x - width / 2, dy: y, place(bottom + left, block(width: width, {
-    picture("maps/free-for-all-xl-" + file + ".png", width: 100%)
+    picture("maps/random_scenario_free_for_all_xl_" + file + ".png", width: 100%)
     for body in arrows.pos() { body }
   })))
   place(top + left, dx: x - width / 2, dy: y + 10.5pt, box(width: width, align(center, text(

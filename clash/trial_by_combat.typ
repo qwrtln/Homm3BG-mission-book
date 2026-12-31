@@ -99,9 +99,9 @@
 
   #v(1fr)
 
-  #map("trial_by_combat-2.4p.png", width: 100%, caption: [2/4-PLAYER SCENARIO])
+  #map("trial_by_combat_2_4p.png", width: 100%, caption: [2/4-PLAYER SCENARIO])
 
   #v(1fr)
 
-  #map("trial_by_combat-3p.png", width: 100%, caption: [3-PLAYER SCENARIO])
+  #map("trial_by_combat_3p.png", width: 100%, caption: [3-PLAYER SCENARIO])
 ]

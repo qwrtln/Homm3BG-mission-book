@@ -13,7 +13,7 @@ const SLUG = "tier_two_probe";
 /** Has a saved layout in assets/map-files/. */
 const BOOK = "mystical_foreland.png";
 /** Has none. */
-const BARE = "center-tile.png";
+const BARE = "the_fractured_kingdoms.png";
 
 const PIXEL = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
@@ -84,7 +84,7 @@ test("the book's maps have cards, and a copy of one takes its place", async ({ a
   });
 
   await test.step("without a saved layout there is nothing to edit", async () => {
-    await expect(card(page, BARE).getByRole("button", { name: /Edit a copy/ })).toHaveCount(0);
+    await expect(card(page, BARE).getByRole("button", { name: /Edit this map/ })).toHaveCount(0);
     await expect(card(page, BARE)).toContainText("No saved layout");
     await expect(card(page, BARE).getByRole("button", { name: /Replace with a PNG/ })).toBeEnabled();
   });
@@ -92,7 +92,7 @@ test("the book's maps have cards, and a copy of one takes its place", async ({ a
   await test.step("a layout that does not load changes nothing", async () => {
     await page.route("**/repo/assets/map-files/**", (route) => route.fulfill({ status: 404, body: "" }));
     await card(page, BOOK)
-      .getByRole("button", { name: /Edit a copy/ })
+      .getByRole("button", { name: /Edit this map/ })
       .click();
     await expect(page.locator("#toast")).toContainText("could not be loaded");
     await expect(page.locator("#map-editor-dialog")).toBeHidden();
@@ -101,7 +101,7 @@ test("the book's maps have cards, and a copy of one takes its place", async ({ a
 
   await test.step("closing the map editor changes nothing", async () => {
     await card(page, BOOK)
-      .getByRole("button", { name: /Edit a copy/ })
+      .getByRole("button", { name: /Edit this map/ })
       .click();
     await expect(loaded).toHaveText(/^[A-Za-z0-9+/]+={0,2}$/);
     await page.locator("#map-editor-cancel").click();
@@ -112,7 +112,7 @@ test("the book's maps have cards, and a copy of one takes its place", async ({ a
 
   await test.step("using the copy stages it and switches every command", async () => {
     await card(page, BOOK)
-      .getByRole("button", { name: /Edit a copy/ })
+      .getByRole("button", { name: /Edit this map/ })
       .click();
     await expect(loaded).not.toHaveText("");
     await page.locator("#map-editor-use").click();
@@ -158,7 +158,7 @@ test("a PNG of one's own takes a book map's place, up to the limit", async ({ ap
 
   await test.step("a full list disables both buttons and says why", async () => {
     await page.locator("#upload-maps").setInputFiles([1, 2, 3, 4, 5].map((n) => png(`m_${n}p.png`)));
-    await expect(card(page, BOOK).getByRole("button", { name: /Edit a copy/ })).toBeDisabled();
+    await expect(card(page, BOOK).getByRole("button", { name: /Edit this map/ })).toBeDisabled();
     await expect(card(page, BOOK).getByRole("button", { name: /Replace with a PNG/ })).toBeDisabled();
     await expect(card(page, BOOK)).toContainText("limit");
   });
