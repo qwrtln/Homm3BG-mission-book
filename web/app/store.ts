@@ -61,6 +61,12 @@ export type DialogName =
   | "headerpicture"
   | "art";
 
+/** The tabs of the Maps & images dialog. */
+export type ImagesTab = "maps" | "header" | "art";
+
+/** The card a double-click on the PDF asks the Maps & images dialog to show. */
+export type ImagesFocus = { kind: "map"; id: number } | { kind: "header" };
+
 /** The start wizard's fields that take a phrase. All but "units" are named as the headings of shared/scenario-text/ are. */
 export type WizardPhraseField = "units" | "victory" | "defeat" | "events" | "rules";
 
@@ -138,6 +144,10 @@ export interface UiState extends HeaderState {
   dialogs: Record<DialogName, boolean>;
   /** Set by whatever opens the phrasebook. */
   phrasebookTarget: PhrasebookTarget;
+  /** The tab of the Maps & images dialog: Maps at first, then the one last shown. */
+  imagesTab: ImagesTab;
+  /** The card the open Maps & images dialog marks and focuses; null when the header's button opened it. */
+  imagesFocus: ImagesFocus | null;
   /** Whose header image the picker sets: the start wizard's, or the open scenario's ("dialog"). Set by whatever opens it. */
   headerPictureTarget: UploadPanelId;
   confirm: ConfirmRequest | null;
@@ -476,6 +486,8 @@ export function initialState(): StoreState {
       art: false,
     },
     phrasebookTarget: "editor",
+    imagesTab: "maps",
+    imagesFocus: null,
     headerPictureTarget: "wizard",
     confirm: null,
     toast: null,
@@ -544,6 +556,12 @@ export function setResume(patch: Partial<ResumeState>): void {
 /** Opens one of the menu's dialogs. */
 export function openDialog(name: DialogName): void {
   store.setState((state) => ({ dialogs: { ...state.dialogs, [name]: true } }));
+}
+
+/** Opens the Maps & images dialog on one card, in the card's tab. */
+export function openImagesAt(focus: ImagesFocus): void {
+  store.setState({ imagesTab: focus.kind === "map" ? "maps" : "header", imagesFocus: focus });
+  openDialog("upload");
 }
 
 /** Marks a dialog closed, when the dialog closed itself. */

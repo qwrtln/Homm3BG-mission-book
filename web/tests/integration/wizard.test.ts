@@ -354,6 +354,7 @@ test("the header image appears in the upload popover and the generated title ima
 
   await page.locator("#upload-open").click();
   await expect(page.locator("#upload-dialog")).toBeVisible();
+  await page.locator("#upload-panel-tab-header").click();
   await expect(page.locator("#upload-header-card")).toBeVisible();
   // The popover names the staged file by its target name: the one the heading references.
   await expect(page.locator("#upload-header-name")).toHaveValue(`${SLUG}.png`);
@@ -1473,6 +1474,7 @@ test("the Maps & images dialog offers the picker too, and writes the choice into
   await page.locator("#go").click();
   await expect(page.locator("#editor-pane")).toBeVisible();
   await page.locator("#upload-open").click();
+  await page.locator("#upload-panel-tab-header").click();
   const uploads = page.locator("#upload-dialog");
   const pictures = page.locator("#header-picture-dialog");
   const picked = page.locator("#upload-header-picked");
@@ -1524,6 +1526,7 @@ test("a file dropped on the upload popover's own header and map fields stages it
   await expect(page.locator("#editor-pane")).toBeVisible();
   await page.locator("#upload-open").click();
   await expect(page.locator("#upload-dialog")).toBeVisible();
+  await page.locator("#upload-panel-tab-header").click();
 
   await dropFiles(page, "#upload-header-field", [{ name: "Cover.png" }]);
   await expect(page.locator("#upload-header-card")).toBeVisible();

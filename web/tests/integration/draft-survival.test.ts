@@ -113,6 +113,7 @@ async function typeAndStageHeader(page: Page, path: string, line: string): Promi
   await page.keyboard.type(line);
   const typed = await editorText(page);
   await page.locator("#upload-open").click();
+  await page.locator("#upload-panel-tab-header").click();
   await page.locator("#upload-header").setInputFiles(fakeImage("header.png"));
   await expect(page.locator("#upload-header-card")).toBeVisible();
 
@@ -153,6 +154,8 @@ test("a crash after typing and staging a header comes back through the welcome l
     await expect(b).toHaveURL(/#\/drafts\/clash\/crash_welcome_probe$/);
 
     await b.locator("#upload-open").click();
+
+    await b.locator("#upload-panel-tab-header").click();
     await expect(b.locator("#upload-header-card")).toBeVisible();
     // The restore keeps the staged bytes under the target name; the picked
     // file name ("header.png") is not stored, so the card names the target.
@@ -187,6 +190,8 @@ test("a crash then a tab restore of the draft address reopens the draft", async 
     await expect(b).toHaveURL(/#\/drafts\/clash\/crash_tab_probe$/);
 
     await b.locator("#upload-open").click();
+
+    await b.locator("#upload-panel-tab-header").click();
     await expect(b.locator("#upload-header-card")).toBeVisible();
     // As in the welcome-list test: the card names the target, not "header.png".
     await expect(b.locator("#upload-header-card")).toContainText("crash_tab_probe.png");
@@ -338,6 +343,7 @@ test.describe("the sign-in round trip", () => {
 
       // Stage the header first; it is the "just before" upload. No wait on the record.
       await page.locator("#upload-open").click();
+      await page.locator("#upload-panel-tab-header").click();
       await page.locator("#upload-header").setInputFiles(fakeImage("header.png"));
       await expect(page.locator("#upload-header-card")).toBeVisible();
       await page.keyboard.press("Escape");
@@ -364,6 +370,7 @@ test.describe("the sign-in round trip", () => {
       await expect(page.locator("#workspace")).toBeVisible();
       await expect.poll(() => editorText(page)).toBe(typed);
       await page.locator("#upload-open").click();
+      await page.locator("#upload-panel-tab-header").click();
       await expect(page.locator("#upload-header-card")).toBeVisible();
       // The restore keeps the bytes under the target name, not "header.png".
       await expect(page.locator("#upload-header-card")).toContainText("sign_in_probe.png");
@@ -387,6 +394,7 @@ test.describe("the sign-in round trip", () => {
     await page.keyboard.type("% token marker 8e20\n");
     const typed = await editorText(page);
     await page.locator("#upload-open").click();
+    await page.locator("#upload-panel-tab-header").click();
     await page.locator("#upload-header").setInputFiles(fakeImage("header.png"));
     await expect(page.locator("#upload-header-card")).toBeVisible();
     await page.keyboard.press("Escape");
@@ -402,6 +410,7 @@ test.describe("the sign-in round trip", () => {
     await expect(page.locator("#workspace")).toBeVisible();
     expect(await editorText(page)).toBe(typed);
     await page.locator("#upload-open").click();
+    await page.locator("#upload-panel-tab-header").click();
     await expect(page.locator("#upload-header-card")).toBeVisible();
     // The app's write probe is answered 422 by design; the browser logs that as a console error.
     expect(errors.filter((e) => !e.includes("status of 422"))).toEqual([]);

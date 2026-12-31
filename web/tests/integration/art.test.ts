@@ -32,6 +32,7 @@ test("an upload and a picture of the book are staged, inserted and undone", asyn
 
   await test.step("an upload never takes the name of one of the book's pictures", async () => {
     await page.locator("#upload-open").click();
+    await page.locator("#upload-panel-tab-art").click();
     await page.locator("#upload-art").setInputFiles([png("mine.png"), png("bless.png")]);
     await expect(cards).toHaveCount(2);
     expect(await stagedPaths(page)).toEqual(["assets/art/bless_2.png", "assets/art/mine.png"]);
@@ -95,6 +96,7 @@ test("an upload and a picture of the book are staged, inserted and undone", asyn
     await page.reload();
     await expect(page.locator("#workspace")).toBeVisible();
     await page.locator("#upload-open").click();
+    await page.locator("#upload-panel-tab-art").click();
     await expect(cards).toHaveCount(1);
     await expect(cards.getByRole("textbox")).toHaveValue("dragon.png");
   });

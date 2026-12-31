@@ -41,6 +41,8 @@ test("the project zip holds the source and the uploads, also after a failed buil
   });
 
   await page.locator("#upload-open").click();
+
+  await page.locator("#upload-panel-tab-header").click();
   await page.locator("#upload-header").setInputFiles({ name: "probe.png", mimeType: "image/png", buffer: IMAGE });
   await expect(page.locator("#upload-header-card")).toBeVisible();
   await page.keyboard.press("Escape");

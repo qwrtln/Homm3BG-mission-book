@@ -9,6 +9,7 @@ import { mapLine } from "../../shared/line-diff.ts";
 import type { PlacedMap } from "../../shared/map-place.ts";
 import { changedRects, type PageRect } from "../../shared/page-diff.ts";
 import { sourceLine, type TextRun } from "../../shared/page-match.ts";
+import { cardForMap, headerLines, mapAt, onHeaderPicture, type Point } from "../../shared/pdf-targets.ts";
 import {
   anchorScrollTop,
   centrePages,
@@ -24,7 +25,14 @@ import {
 } from "../../shared/pdf-viewport.ts";
 import { buildKeyLabel, LATEX_DRAFT_NOTICE } from "../modules/dom.ts";
 import { getEditor, requireEditor } from "../modules/editor-api.ts";
-import { type BuildErrorState, type PdfPaneContent, previewShown, store, type WorkspaceState } from "../store.ts";
+import {
+  type BuildErrorState,
+  openImagesAt,
+  type PdfPaneContent,
+  previewShown,
+  store,
+  type WorkspaceState,
+} from "../store.ts";
 import { attachMapDrag, type MapDrag } from "./map-drag.ts";
 import { pageText } from "./page-text.ts";
 import { layOutPages, markChanges, PAGE_MARGIN, type PageSize, pageBoxes, type Sheet } from "./pages.ts";
@@ -200,6 +208,7 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
   });
   observer.observe(body);
   pages.addEventListener("dblclick", jumpFromPage);
+  pages.addEventListener("pointermove", hintAtHeader);
   mapDrag = attachMapDrag({
     body,
     container: () => pages.querySelector<HTMLElement>(".pdf-pages"),
@@ -210,13 +219,17 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
     onCaptionDrop: (index, caption, box) => shown && mover?.dropCaption(shown.maps, index, caption, box),
     runs: (page) => (shown ? readText(shown, page) : Promise.resolve([])),
     onDrop: (index, page, box) => shown && mover?.drop(shown.maps, index, page, box),
-    onOpen: (index) => shown && mover?.open(shown.maps, index),
+    onOpen: (index) => {
+      if (!shown || !showsOpenScenario() || openMapCard(shown.maps[index].name)) return;
+      mover?.open(shown.maps, index);
+    },
   });
 
   return () => {
     observer.disconnect();
     body.removeEventListener("scroll", onScroll);
     pages.removeEventListener("dblclick", jumpFromPage);
+    pages.removeEventListener("pointermove", hintAtHeader);
     mapDrag?.detach();
     mapDrag = null;
     clearTimeout(settle);
@@ -224,30 +237,67 @@ export function attachPdfPane(body: HTMLElement, pages: HTMLElement): () => void
   };
 }
 
-/**
- * A double-click on a page moves the editor to the source line that holds the
- * words under the pointer and flashes it. Silent when the shown PDF is not the
- * open scenario's, or the words are in no line.
- */
-async function jumpFromPage(event: MouseEvent): Promise<void> {
-  const current = shown;
-  const target = event.target;
-  if (!current || !(target instanceof HTMLElement) || !target.classList.contains("pdf-page")) return;
-  // The document's own source and path, not the store's: a newer build sets
-  // those before its document replaces this one.
-  const { source, path } = current;
-  // A preview has no source to go to, even beside a scenario of the same path.
-  if (previewShown(store.getState())) return;
-  if (path === null || path !== store.getState().chosenPath || !getEditor()) return;
-  const index = [...requirePane().pages.querySelectorAll(".pdf-page")].indexOf(target);
-  const size = drawnSizes[index];
-  if (!size) return;
+/** Opens the dialog on the card of a map; false for a picture of the book, which has none. */
+function openMapCard(name: string): boolean {
+  const id = cardForMap(store.getState().uploadPanels.dialog.maps, name);
+  if (id !== null) openImagesAt({ kind: "map", id });
+  return id !== null;
+}
 
-  const rect = target.getBoundingClientRect();
+/** The page a mouse event is on, 0-based, and the spot on it in PDF points; null off the pages. */
+function spotAt(event: MouseEvent): { canvas: HTMLElement; index: number; point: Point } | null {
+  const canvas = event.target;
+  if (!(canvas instanceof HTMLElement) || !canvas.classList.contains("pdf-page")) return null;
+  const index = [...requirePane().pages.querySelectorAll(".pdf-page")].indexOf(canvas);
+  const size = drawnSizes[index];
+  if (!size) return null;
+  const rect = canvas.getBoundingClientRect();
   const point = {
     x: ((event.clientX - rect.left) * size.width) / rect.width,
     y: ((event.clientY - rect.top) * size.height) / rect.height,
   };
+  return { canvas, index, point };
+}
+
+/** Whether a spot of the shown document is on its header picture. */
+function onHeader(document: ShownDocument, index: number, point: Point): boolean {
+  const lines = index === 0 ? headerLines(document.source) : null;
+  return lines !== null && onHeaderPicture(point, lines);
+}
+
+/** Shows that the header picture can be double-clicked. */
+function hintAtHeader(event: MouseEvent): void {
+  const spot = spotAt(event);
+  if (!spot) return;
+  const hint = shown !== null && showsOpenScenario() && onHeader(shown, spot.index, spot.point);
+  spot.canvas.style.cursor = hint ? "pointer" : "";
+  spot.canvas.title = hint ? "Double-click to change the header image" : "";
+}
+
+/**
+ * A double-click on the header picture, or on a map that has a card, opens the
+ * Maps & images dialog on it. Anywhere else it moves the editor to the source
+ * line that holds the words under the pointer and flashes it. Silent when the
+ * shown PDF is not the open scenario's, or the words are in no line.
+ */
+async function jumpFromPage(event: MouseEvent): Promise<void> {
+  const current = shown;
+  const spot = spotAt(event);
+  if (!current || !spot) return;
+  // The document's own source and path, not the store's: a newer build sets
+  // those before its document replaces this one.
+  const { source, path } = current;
+  // A preview has no source to go to, even beside a scenario of the same path.
+  if (!showsOpenScenario() || !getEditor()) return;
+  const { index, point } = spot;
+  if (onHeader(current, index, point)) {
+    openImagesAt({ kind: "header" });
+    return;
+  }
+  // A map that cannot be dragged has no handle over it, so the page takes the click.
+  const map = mapAt(current.maps, index + 1, point);
+  if (map !== null && openMapCard(current.maps[map].name)) return;
+
   let built: number | null;
   try {
     built = sourceLine(source, await readText(current, index + 1), point);

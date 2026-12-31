@@ -151,10 +151,15 @@ export function ImageCheckLine({
   );
 }
 
+/** What marks the card a double-click on the PDF asked for, and lets it take the focus. */
+function markProps(marked: boolean) {
+  return marked ? { "data-marked": true, tabIndex: -1 } : {};
+}
+
 /** The card for a header picture picked from the book's own. A scenario always names one, so only the wizard's can be removed. */
-function PickedPicture({ panel, path }: { panel: UploadPanelId; path: string }) {
+function PickedPicture({ panel, path, marked }: { panel: UploadPanelId; path: string; marked: boolean }) {
   return (
-    <div className="upload-card" id={`${LOOK[panel].prefix}-header-picked`}>
+    <div className="upload-card" id={`${LOOK[panel].prefix}-header-picked`} {...markProps(marked)}>
       <div className="upload-card-body">
         <div className="upload-card-head">
           <span className="upload-card-title">Header</span>
@@ -186,6 +191,7 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
   // The picker writes into the header's image argument, which an old .tex draft lacks.
   const pickable = useAppStore((s) => panel === "wizard" || headerArgument(s.editorText, "image") !== null);
   const headerStatus = useAppStore((s) => s.uploadPanels[panel].headerStatus);
+  const asked = useAppStore((s) => panel === "dialog" && s.imagesFocus?.kind === "header");
   const input = useRef<HTMLInputElement>(null);
   const rename = useRef<HTMLInputElement>(null);
   const drops = useFileDrops((files) => void addHeaderFile(panel, files[0]));
@@ -206,7 +212,12 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
           void addHeaderFile(panel, file);
         }}
       />
-      <div className="upload-card" id={`${prefix}-header-card`} hidden={header === null}>
+      <div
+        className="upload-card"
+        id={`${prefix}-header-card`}
+        hidden={header === null}
+        {...markProps(asked && !picked)}
+      >
         <div className="upload-card-body">
           <div className="upload-card-head">
             <span className="upload-card-title">Header</span>
@@ -254,7 +265,7 @@ function HeaderField({ panel, headerHint }: { panel: UploadPanelId; headerHint: 
           src={header?.preview}
         />
       </div>
-      {picked && <PickedPicture panel={panel} path={picked} />}
+      {picked && <PickedPicture panel={panel} path={picked} marked={asked} />}
       <div className="flex flex-wrap gap-2">
         {pickable && (
           <Button id={`${prefix}-header-pick`} onClick={() => openHeaderPictures(panel)}>
@@ -283,11 +294,12 @@ function MapRow({
   mapCodes: boolean;
 }) {
   const n = index + 1;
+  const marked = useAppStore((s) => s.imagesFocus?.kind === "map" && s.imagesFocus.id === item.id);
   const badCode = normalizeMapCode(item.mapCode) === null;
   const rename = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="upload-card upload-map" data-index={index}>
+    <div className="upload-card upload-map" data-index={index} {...markProps(marked)}>
       <div className="upload-card-body">
         <div className="upload-card-head">
           <span className="upload-card-title">Layout {n}</span>

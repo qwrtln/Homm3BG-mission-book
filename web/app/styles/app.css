@@ -495,7 +495,13 @@
      The upload panel's fields: components/uploads/UploadPanel.tsx draws them in
      the Maps & images dialog and in the wizard's panes. */
 
-  .upload-field { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  .upload-field { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  /* The Maps & images dialog's tabs: each scrolls by itself, with room around
+     for the outlines, and its field takes the whole tab for a drop. The tab
+     names the field, so the field's own label is for screen readers only. */
+  .images-tab { height: 100%; overflow-y: auto; box-sizing: border-box; padding: 0.4rem; }
+  .images-tab > .upload-field { min-height: 100%; }
+  .images-tab > .upload-field > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* A drop zone (the popover's own fields, and the wizard's header and maps
      fields) while a dragged file is over it. */
   .drop-target { outline: 2px dashed var(--accent); outline-offset: 4px; border-radius: 4px; }
@@ -531,6 +537,8 @@
     border-radius: 4px;
     background: var(--paper);
   }
+  /* The card a double-click on the PDF asked for. */
+  .upload-card[data-marked] { outline: 2px solid var(--accent); outline-offset: 1px; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); }
   .upload-card-body { display: flex; flex-direction: column; gap: 0.4rem; flex: 1 1 auto; min-width: 0; }
   .upload-card-head { display: flex; align-items: center; gap: 0.5rem; }
   .upload-card-title { font-weight: 600; }
