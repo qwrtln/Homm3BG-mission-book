@@ -1,6 +1,7 @@
 // Pure logic around the Typst build: which scenarios the two books hold, what
 // to compile, and how to read what the compiler answers. No DOM, no engine.
 
+import { sanitizeFilename } from "./dom-strings.ts";
 import { type Language, parseTranslatedPath, translatedPath } from "./languages.ts";
 import { isScenarioFile } from "./scenario-name.ts";
 import { escapeMarkup, headerArgument, markupToText, withHeaderArgument, withoutComments } from "./typst-source.ts";
@@ -62,12 +63,26 @@ export function scenarioHeading(source: string): { kind: string; title: string }
 }
 
 /**
- * Puts a contributor's own name into the header's title.
+ * Puts a contributor's own name into the header's title, and into the header's
+ * label, which `#link()` uses: the file name with `-` for `_`. The label is the
+ * one after the first line that starts with `)` below the title; a header
+ * without one gets none.
  *
  * @returns the source unchanged when it declares no title
  */
 export function withScenarioTitle(source: string, title: string): string {
-  return withHeaderArgument(source, "title", escapeMarkup(title));
+  const titled = withHeaderArgument(source, "title", escapeMarkup(title));
+  const argument = headerArgument(titled, "title");
+  if (!argument) return source;
+  const close = /^\)[ \t]*/gm;
+  close.lastIndex = argument.to;
+  const code = withoutComments(titled);
+  if (!close.exec(code)) return titled;
+  const label = /<[\w.:-]+>/y;
+  label.lastIndex = close.lastIndex;
+  if (!label.exec(code)) return titled;
+  const name = sanitizeFilename(title).replace(/_/g, "-");
+  return `${titled.slice(0, close.lastIndex)}<${name}>${titled.slice(label.lastIndex)}`;
 }
 
 /** What to hand the compiler for one scenario. */

@@ -155,15 +155,15 @@ function changedLines(output: string): string[] {
   return after.filter((line, i) => line !== before[i]);
 }
 
-test("with only a name and category, only the title and kind change", () => {
+test("with only a name and category, only the title, label and kind change", () => {
   const output = fillScenarioTemplate(template, { name: "Iron Pass", category: "clash" });
   assert.equal(output, withScenarioKind(withScenarioTitle(template, "Iron Pass"), "clash"));
-  assert.deepEqual(changedLines(output), ["  type: [Clash Scenario],", "  title: [Iron Pass],"]);
+  assert.deepEqual(changedLines(output), ["  type: [Clash Scenario],", "  title: [Iron Pass],", ") <iron-pass>"]);
 });
 
 test("with rounds as well, only the length line changes besides", () => {
   const output = fillScenarioTemplate(template, { name: "Iron Pass", category: "coops", rounds: 12 });
-  assert.deepEqual(changedLines(output), ["  title: [Iron Pass],", "  12 Rounds"]);
+  assert.deepEqual(changedLines(output), ["  title: [Iron Pass],", ") <iron-pass>", "  12 Rounds"]);
 });
 
 /** Every field answered. Printed by PRINT_SCENARIO=1, see the header. */
