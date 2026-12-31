@@ -41,9 +41,9 @@ test("the book's own folders pair up", (t) => {
   const layouts = Object.values(pairs).filter((layout) => layout !== null);
   assert.equal(new Set(layouts).size, layouts.length, "one layout went to two pictures");
   assert.equal(pairs["mystical_foreland.png"], "mystical_foreland.map");
-  assert.equal(pairs["arcane_artillery_2p.png"], "arcane_artillery-2p.map");
-  assert.equal(pairs["chain_link.png"], "chain-link.map");
-  assert.equal(pairs["trial_by_combat-2.4p.png"], "trial_by_combat-2.4p.map");
+  assert.equal(pairs["arcane_artillery_2p.png"], "arcane_artillery_2p.map");
+  assert.equal(pairs["chain_link.png"], "chain_link.map");
+  assert.equal(pairs["trial_by_combat_2_4p.png"], "trial_by_combat_2_4p.map");
   const without = Object.keys(pairs).filter((name) => pairs[name] === null);
   t.diagnostic(`Pictures without a layout (${without.length}): ${without.sort().join(", ")}`);
 });

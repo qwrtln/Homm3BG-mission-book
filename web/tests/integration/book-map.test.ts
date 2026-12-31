@@ -13,7 +13,7 @@ const SLUG = "tier_two_probe";
 /** Has a saved layout in assets/map-files/. */
 const BOOK = "mystical_foreland.png";
 /** Has none. */
-const BARE = "center-tile.png";
+const BARE = "the_fractured_kingdoms.png";
 
 const PIXEL = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
