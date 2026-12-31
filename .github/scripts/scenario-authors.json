@@ -165,6 +165,7 @@
     "scenarios": [
       "Three Monoliths"
     ],
-    "on_discord": false
+    "on_discord": true,
+    "discord_id": "689206036875444359"
   }
 }
