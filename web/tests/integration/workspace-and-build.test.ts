@@ -978,6 +978,7 @@ test("the uploads dialog opens from the header, closes, and names the header aft
 
   await open.click();
   await expect(dialog).toBeVisible();
+  await page.locator("#upload-panel-tab-header").click();
 
   // The status never shows where in the repository a file goes.
   await expect(page.locator("#upload-header-status")).not.toContainText("assets/");

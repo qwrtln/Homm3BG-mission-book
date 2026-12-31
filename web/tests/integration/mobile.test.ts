@@ -126,6 +126,20 @@ test("the wizard has no horizontal page scroll on pane 1 or the map-tiles pane",
   }
   await expect(page.locator("#wizard-pane-map")).toBeVisible();
   await expect(page.locator("#wizard-pane-map .wizard-count").first()).toBeVisible();
+  // Each kind is a group: its name, below it the mode and the count, then its
+  // Sea and Subterranean counts. The steppers stand in one column.
+  await page.locator('.wizard-count[data-tile="near"]').getByRole("button", { name: "× Players" }).click();
+  const near = page.locator('.wizard-count[data-tile="near"]');
+  const [name, mode, stepper] = await Promise.all(
+    ["> label", "> .wizard-tile-mode", "> .wizard-stepper"].map((part) => near.locator(part).boundingBox()),
+  );
+  expect(mode?.y).toBeGreaterThanOrEqual((name?.y ?? 0) + (name?.height ?? 0));
+  expect(stepper?.y, "the count wrapped away from its mode").toBeLessThan((mode?.y ?? 0) + (mode?.height ?? 0));
+  const ends = await page
+    .locator("#wizard-map .wizard-stepper")
+    .evaluateAll((steppers) => steppers.map((e) => Math.round(e.getBoundingClientRect().right)));
+  expect(ends).toHaveLength(8);
+  expect(new Set(ends).size, `steppers end at ${ends}`).toBe(1);
   await expectNoHorizontalScroll(page);
 });
 

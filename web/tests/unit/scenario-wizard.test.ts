@@ -20,10 +20,23 @@ import {
   formatPlayerCount,
   INCOME_TRACK,
   MAX_PER_PLAYER,
+  OPTIONAL_PARTS,
   TemplateAnchorError,
   WIZARD_CATEGORIES,
 } from "../../shared/scenario-wizard.ts";
-import { eventTarget, initialWizardFields, relanguagedUnits, ruleTarget } from "../../shared/wizard-fields.ts";
+import {
+  eventTarget,
+  initialWizardFields,
+  relanguagedUnits,
+  retiledTerrains,
+  ruleTarget,
+  stepped,
+  stepperText,
+  terrainNumbers,
+  terrainsIn,
+  terrainText,
+  withTerrain,
+} from "../../shared/wizard-fields.ts";
 import { readRepoFile, repoRoot } from "../helpers/repo.ts";
 
 const template = readRepoFile(templatePath("wizard", "en"));
@@ -120,10 +133,15 @@ test("player counts are sorted and deduplicated", () => {
 
 // --- fillScenarioTemplate -------------------------------------------------------
 
-// A skipped Map Tile Pool pane drops the line, as No does, so every other
-// comparison starts from the template without it.
-const POOL_LINE = "*Map Tile Pool:* Each player takes X [random] Near/Far Map (A--B) Tiles ...\n\n  ";
-const poolless = template.replace(POOL_LINE, "");
+// What a null takes out: the Map Tile Pool line, and the three sections a
+// scenario need not have.
+const OPTIONAL_TEXTS = [
+  "\n\n  *Map Tile Pool:* Each player takes X [random] Near/Far Map (A--B) Tiles ...",
+  "\n\n  == Defeat Conditions\n\n  ...",
+  "\n\n  == Timed Events\n\n  *2nd Round:*\n  - ...\n  - ...",
+  "\n\n  == Additional Rules\n\n  - ...",
+];
+const bare = OPTIONAL_TEXTS.reduce((text, part) => text.replace(part, ""), template);
 
 /**
  * The template's lines that differ from `output`'s, compared line by line.
@@ -131,22 +149,21 @@ const poolless = template.replace(POOL_LINE, "");
  * @param output the filled template
  */
 function changedLines(output: string): string[] {
-  const before = poolless.split("\n");
+  const before = template.split("\n");
   const after = output.split("\n");
   assert.equal(after.length, before.length, "the line count changed");
   return after.filter((line, i) => line !== before[i]);
 }
 
-test("with only a name and category, only the title and kind change, and the Map Tile Pool line goes", () => {
+test("with only a name and category, only the title, label and kind change", () => {
   const output = fillScenarioTemplate(template, { name: "Iron Pass", category: "clash" });
-  assert.ok(template.includes(POOL_LINE));
-  assert.equal(output, withScenarioKind(withScenarioTitle(poolless, "Iron Pass"), "clash"));
-  assert.deepEqual(changedLines(output), ["  type: [Clash Scenario],", "  title: [Iron Pass],"]);
+  assert.equal(output, withScenarioKind(withScenarioTitle(template, "Iron Pass"), "clash"));
+  assert.deepEqual(changedLines(output), ["  type: [Clash Scenario],", "  title: [Iron Pass],", ") <iron-pass>"]);
 });
 
 test("with rounds as well, only the length line changes besides", () => {
   const output = fillScenarioTemplate(template, { name: "Iron Pass", category: "coops", rounds: 12 });
-  assert.deepEqual(changedLines(output), ["  title: [Iron Pass],", "  12 Rounds"]);
+  assert.deepEqual(changedLines(output), ["  title: [Iron Pass],", ") <iron-pass>", "  12 Rounds"]);
 });
 
 /** Every field answered. Printed by PRINT_SCENARIO=1, see the header. */
@@ -303,11 +320,92 @@ test("Starting Resources of all 0 write None", () => {
   assert.ok(output.includes("*Starting Resources:* None\n"));
 });
 
-test("tilePool false or skipped removes the Map Tile Pool line and keeps one blank line", () => {
-  const output = fillScenarioTemplate(template, { name: "Iron Pass", category: "clash", tilePool: false });
-  assert.equal(fillScenarioTemplate(template, { name: "Iron Pass", category: "clash" }), output);
+test("a null takes each optional part out, and nothing else", () => {
+  for (const part of OPTIONAL_TEXTS) assert.ok(template.includes(part), part);
+  const nulls = Object.fromEntries(OPTIONAL_PARTS.map((part) => [part, null]));
+  const output = fillScenarioTemplate(template, { name: "Iron Pass", category: "clash", ...nulls });
+  assert.equal(output, withScenarioKind(withScenarioTitle(bare, "Iron Pass"), "clash"));
+});
+
+test("tilePool null removes the Map Tile Pool line and keeps one blank line", () => {
+  const output = fillScenarioTemplate(template, { name: "Iron Pass", category: "clash", tilePool: null });
   assert.ok(!output.includes("Map Tile Pool"));
   assert.ok(output.includes("*Town Buildings:* :bronze: Dwelling ...\n\n  == Map Setup"));
+});
+
+// Whitespace counts as empty, whatever sort it is.
+const BLANKS = {
+  none: { defeat: null, timedEvents: null, rules: null },
+  blank: { defeat: " \n\t\u00a0\n ", timedEvents: [{ round: 3, text: " \n " }], rules: ["", " \n\t"] },
+  empty: { defeat: "", timedEvents: [], rules: [] },
+};
+
+for (const language of LANGUAGE_CODES) {
+  const source = readRepoFile(templatePath("wizard", language));
+  const { anchors, headings, eventHeading } = SCENARIO_TEXT[language];
+  const answers = { name: "Iron Pass", category: "clash", ...BLANKS.none };
+
+  for (const [section, anchor] of [
+    ["defeat", anchors.defeat],
+    ["events", anchors.timedEvents],
+    ["rules", anchors.rules],
+  ] as const) {
+    test(`${language}: empty ${section} write no heading, no placeholder and no gap`, () => {
+      const heading = `== ${headings[section]}`;
+      assert.ok(source.includes(heading) && source.includes(anchor), "the template lost the section");
+      const outputs = Object.values(BLANKS).map((blank) => fillScenarioTemplate(source, { ...answers, ...blank }));
+      for (const output of outputs) {
+        assert.equal(output, outputs[0]);
+        assert.ok(!output.includes(heading), heading);
+        assert.ok(!output.includes(anchor), anchor);
+        assert.doesNotMatch(output, /\n[ \t]*\n[ \t]*\n/, "two blank lines in a row");
+        assert.doesNotMatch(output, /\n\s*\n\]/, "a blank line before the end of the columns");
+      }
+    });
+  }
+
+  test(`${language}: one of the three sections alone stands between its neighbors`, () => {
+    const events = fillScenarioTemplate(source, { ...answers, timedEvents: [{ round: 3, text: "x" }] });
+    assert.ok(
+      events.includes(`== ${headings.victory}\n\n  ...\n\n  == ${headings.events}\n\n  ${eventHeading(3)}\n  - x\n]`),
+      events,
+    );
+    const rules = fillScenarioTemplate(source, { ...answers, defeat: "y", rules: ["x"] });
+    assert.ok(rules.includes(`== ${headings.defeat}\n\n  y\n\n  == ${headings.rules}\n\n  - x\n]`), rules);
+  });
+}
+
+test("Sea and Subterranean Map Tiles are written; with neither, nothing changes", () => {
+  const plain = { name: "Iron Pass", category: "clash", tilePool: { far: 2, near: 3 } };
+  const mapSetup = { starting: 2, far: 3, near: { perPlayer: 2 }, center: 3 };
+  const output = fillScenarioTemplate(template, {
+    ...plain,
+    tilePool: { ...plain.tilePool, terrains: { near: { sea: 1, subterranean: 1 } } },
+    mapSetup: { ...mapSetup, terrains: { near: { sea: 1 }, center: { subterranean: 3 } } },
+  });
+  assert.ok(
+    output.includes(
+      "Each player takes 2 random Far (II--III) Map Tiles and 3 random Near (IV--V) Map Tiles, one of which must be Sea and one Subterranean\n",
+    ),
+  );
+  assert.ok(
+    output.includes(
+      lines(
+        "  - 2 × Starting (I) Map Tiles",
+        "  - 3 × Far (II--III) Map Tiles",
+        "  - 2P × Near (IV--V) Map Tiles, P of which must be Sea",
+        "  - 3 × Subterranean Center (VI--VII) Map Tiles",
+      ),
+    ),
+  );
+  assert.equal(
+    fillScenarioTemplate(template, {
+      ...plain,
+      tilePool: { ...plain.tilePool, terrains: {} },
+      mapSetup: { ...mapSetup, terrains: { near: { sea: 0, subterranean: 0 } } },
+    }),
+    fillScenarioTemplate(template, { ...plain, mapSetup }),
+  );
 });
 
 test("a per-player map setup count writes P or kP, always plural, and the intro explains P", () => {
@@ -480,4 +578,50 @@ test("victory and defeat keep the book's markup and glyphs", () => {
   });
   assert.ok(text.includes("== Victory Conditions\n\n  Gain 10~:gold:. _That player wins._\n"));
   assert.ok(text.includes("== Defeat Conditions\n\n  *4--6 players:* All lose. \\#panic()\n"));
+});
+
+test("Sea and Subterranean never pass the count, however it changes", () => {
+  const typed = { sea: "2", subterranean: "3" };
+  assert.deepEqual(terrainNumbers(typed, 5), { sea: 2, subterranean: 3 });
+  // A lower count takes from both; the fields show what is left.
+  for (let total = 0; total <= 5; total++) {
+    const { sea, subterranean } = terrainNumbers(typed, total);
+    assert.ok(sea + subterranean <= total, `${total}`);
+    assert.equal(terrainText(typed, "sea", total, ""), String(sea));
+    assert.equal(terrainText(typed, "subterranean", total, ""), String(subterranean));
+  }
+});
+
+test("a Sea or Subterranean number the count has no room for raises it, up to its maximum", () => {
+  const limits = { total: 3, max: 6, unit: "" } as const;
+  assert.deepEqual(withTerrain({}, "sea", "2", limits), { typed: { sea: "2", subterranean: "" } });
+  const typed = { sea: "2", subterranean: "1" };
+  assert.deepEqual(withTerrain(typed, "sea", "3", limits), { typed: { sea: "3", subterranean: "1" }, count: "4" });
+  assert.deepEqual(withTerrain(typed, "sea", "9", limits), { typed: { sea: "5", subterranean: "1" }, count: "6" });
+  assert.deepEqual(withTerrain({}, "sea", "1", { ...limits, total: 0 })?.count, "1");
+  assert.deepEqual(withTerrain({}, "sea", "P", { total: 0, max: 6, unit: "P" })?.count, "P");
+  // Text that is no number changes nothing, an emptied field is a 0.
+  assert.equal(withTerrain(typed, "sea", "x", limits), null);
+  assert.deepEqual(withTerrain(typed, "sea", "", limits), { typed: { sea: "", subterranean: "1" } });
+});
+
+test("the terrain fields count in multiples of the players when their count does", () => {
+  const typed = { sea: "2P" };
+  assert.equal(terrainText(typed, "sea", 3, "P"), "2P");
+  assert.equal(terrainText(typed, "sea", 1, "P"), "P");
+  assert.equal(stepperText(0, "P"), "0");
+  assert.equal(stepped("P", -1, 0, 3, "P"), "0");
+  assert.equal(terrainText(retiledTerrains(typed, "fixed"), "sea", 3, ""), "2");
+  assert.equal(terrainText(retiledTerrains({ sea: "2" }, "perplayer"), "sea", 3, "P"), "2P");
+});
+
+test("terrains are answered for the Near and Center counts alone, and not at all when there are none", () => {
+  const typed = { near: { sea: "P" }, center: { subterranean: "2" } };
+  assert.deepEqual(terrainsIn(typed, { near: { perPlayer: 2 }, center: 3 }), {
+    near: { sea: 1, subterranean: 0 },
+    center: { sea: 0, subterranean: 2 },
+  });
+  assert.equal(terrainsIn({ near: { subterranean: "0" } }, { near: 3 }), undefined);
+  // The game has no such Tiles, so a number kept for them is ignored.
+  assert.equal(terrainsIn({ far: { subterranean: "2" }, starting: { sea: "1" } }, { far: 3, starting: 2 }), undefined);
 });

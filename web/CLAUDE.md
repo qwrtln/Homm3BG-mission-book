@@ -31,7 +31,8 @@ and the styling is Tailwind; see `web/app/CLAUDE.md`. All source is TypeScript.
   anew on every build. The worker makes faded PNGs itself, in memory, for what
   the scenario fades (`shared/faded.ts`), maps them under `/cache/faded/` and
   names them in the `faded` input. `picture()` in `lib/book.typ` uses those;
-  without the input it fades with the SVG, as every other build does.
+  without the input it fades with the SVG, as every other build does. An upload
+  is faded from its own bytes. Only PNGs are: a JPG with an opacity takes the SVG.
 - A build compiles `main.typ` or `draft-scenarios/drafts.typ` with the
   `scenario` input, as `tools/build.sh -s` does (`planBuild()` in
   `shared/build-plan.ts`).
@@ -182,8 +183,11 @@ then tests `web/dist/`.
 - Add a browser library with `npm install`, import it, and let the bundler
   place it. Lazy `import()` keeps a rarely used one (pdf.js, client-zip) out of
   the first load. Do not vendor it by hand.
-- `web/vite.config.ts` has seven plugins, `react` and `tailwindcss` plus five of
+- `web/vite.config.ts` has nine plugins, `react` and `tailwindcss` plus seven of
   its own: `out-of-bundle-assets` (dev only, serves `../repo/` from disk),
+  `art` (builds `virtual:art`, the file names in `assets/art/`), `book-maps`
+  (builds `virtual:book-maps`, the file names in `assets/maps/`, each with its
+  saved layout's),
   `glyphs` (builds `virtual:glyphs`, the glyph names and use counts, from
   `glyph-usage.ts`), `phrasebook` (builds `virtual:phrasebook`, the rule wording
   of the Mission Book's scenarios, from `phrasebook-index.ts`; the dialog loads it
@@ -297,8 +301,9 @@ mounts and held in a ref.
   inserts a newline instead of picking.
 - Problems: `components/editor/diagnostics.ts` shows the findings of
   `shared/book-lint.ts` (the `.typ` rules of `lint-files.yaml`: change both
-  together) and `shared/scenario-check.ts` (contradictions, warnings only)
-  beside the failed build's error. CodeMirror keeps one list of diagnostics, so
+  together), `shared/scenario-check.ts` (contradictions, warnings only) and
+  `shared/map-check.ts` (a `#map` with no file, and the name that was meant; when
+  a book map gets a new name, add the old one to `RENAMED_MAPS` there) beside the failed build's error. CodeMirror keeps one list of diagnostics, so
   only that file calls `setDiagnostics`.
 - Docs: https://codemirror.net/docs/
 
@@ -330,7 +335,9 @@ frame and `components/MapEditorDialog.tsx` draws it. The other end is
 `?embed=<origin>` in an iframe: change the protocol on both sides together.
 
 - `mapEditorBase()` picks the address: `VITE_MAP_EDITOR_URL`, else the hosted
-  site. To work on both sides, run the editor with
+  site, `MAP_EDITOR_URL` in `modules/upload-panel.ts`: for now the fork
+  github.com/qwrtln/homm3boardgame, not the original. To work on both sides,
+  run the editor with
   `npx nx serve --no-cloud --port 4200 '--headers.Access-Control-Allow-Origin=*'`
   and the builder with `VITE_MAP_EDITOR_URL=http://localhost:4200/ web/serve.sh`.
 - Never add `allow-same-origin` to the iframe's `sandbox`. The editor is
@@ -349,7 +356,9 @@ on the browser's own `DecompressionStream`.
 
 Download > Project (.zip) and "Open a project file" on the welcome screen carry
 a scenario between browsers with no sign-in. `shared/project-file.ts` holds the
-format: the source and its uploads at their repository paths.
+format: the source and its uploads at their repository paths. Uploads go to
+`assets/images/`, `art/`, `maps/` and `map-files/`; `shared/github-contrib.ts`
+lists the same folders when it resumes a draft.
 
 - An opened zip is untrusted, and its files can end up in a pull request. Every
   check on it stays in those two modules.

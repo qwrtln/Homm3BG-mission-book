@@ -282,5 +282,5 @@ msgstr ""
 #. type: command
 #: clash/dragoncurse_castle.typ:89
 #, no-wrap
-msgid "#map(\"dragoncurse-castle.png\", width: 14.7cm, at: (10cm, 21.48cm))"
+msgid "#map(\"dragoncurse_castle.png\", width: 14.7cm, at: (10cm, 21.48cm))"
 msgstr ""

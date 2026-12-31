@@ -6,11 +6,13 @@ import {
   commandFor,
   mapCommands,
   movedTo,
+  namedMaps,
   type PlacedMap,
   placedMaps,
   singleEdit,
   withBox,
   withCaption,
+  withMapName,
 } from "../../shared/map-place.ts";
 
 const CM = 72 / 2.54;
@@ -255,5 +257,43 @@ test("moves the caption argument, adding what places it", () => {
   assert.equal(
     moved(", caption: [A], caption-x: 43%, caption-y: 1%"),
     command(", caption: [A], caption-x: 25%, caption-y: 120%"),
+  );
+});
+
+test("namedMaps lists each name once, in code too, and says whether labels are drawn on it", () => {
+  const source = [
+    '#map("a.png", width: 4cm, caption: [A])',
+    '// #map("commented.png")',
+    "#if true [",
+    '  #map("b.png", width: 50%)[ #tag(1%, 2%)[X] ]',
+    "]",
+    '#map("c.png")[',
+    "  // nothing here",
+    "]",
+    '#map("a.png", width: 3cm, label(1%, 2%)[Y])',
+    '`#map("raw.png")`',
+  ].join("\n");
+  assert.deepEqual(namedMaps(source), [
+    { name: "a.png", labelled: true },
+    { name: "b.png", labelled: true },
+    { name: "c.png", labelled: false },
+  ]);
+});
+
+test("withMapName changes the name of every command of that file, and nothing else", () => {
+  const source = [
+    '#map("a.png", width: 4cm, at: (1cm, 2cm), caption: [a.png])',
+    '// #map("a.png")',
+    '#columns(2)[#map( "a.png" )]',
+    '#map("aa.png")',
+  ].join("\n");
+  assert.equal(
+    withMapName(source, "a.png", "mine.png"),
+    [
+      '#map("mine.png", width: 4cm, at: (1cm, 2cm), caption: [a.png])',
+      '// #map("a.png")',
+      '#columns(2)[#map( "mine.png" )]',
+      '#map("aa.png")',
+    ].join("\n"),
   );
 });

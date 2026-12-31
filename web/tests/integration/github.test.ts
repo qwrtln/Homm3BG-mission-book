@@ -460,6 +460,7 @@ test.describe("a non-member whose fork has fallen behind", () => {
     permissions: { push: false },
   });
   const book = '#book[\n  #add("draft-scenarios/sections/coop_campaign_rules")\n]\n';
+  const readme = "#### Draft Scenarios\n<table>\n<tbody>\n</tbody>\n</table>\n";
 
   test.use({
     githubRoutes: routes([
@@ -468,6 +469,7 @@ test.describe("a non-member whose fork has fallen behind", () => {
       { method: "GET", path: FORK, body: repo(LOGIN) },
       { method: "GET", path: `${FORK}/branches`, body: [] },
       { method: "GET", path: `${UPSTREAM}/contents/draft-scenarios/drafts.typ`, body: { content: btoa(book) } },
+      { method: "GET", path: `${UPSTREAM}/contents/README.md`, body: { content: btoa(readme) } },
       // The fork predates the draft book, and the new branch does not exist.
       { method: "GET", path: /\/contents\//, status: 404, body: { message: "Not Found" } },
       { method: "GET", path: `${UPSTREAM}/git/ref/heads/${DEFAULT_BRANCH}`, body: { object: { sha: "upstream-sha" } } },
@@ -506,9 +508,9 @@ test.describe("a non-member whose fork has fallen behind", () => {
     const ref = requests.find((r) => r.method === "POST" && r.url.endsWith("/git/refs"));
     expect(JSON.parse(ref?.body ?? "{}").sha).toBe("upstream-sha");
     const tree = requests.find((r) => r.method === "POST" && r.url.endsWith("/git/trees"));
-    expect((JSON.parse(tree?.body ?? "{}") as { tree: TreeEntry[] }).tree.map((entry) => entry.path)).toContain(
-      "draft-scenarios/drafts.typ",
-    );
+    const paths = (JSON.parse(tree?.body ?? "{}") as { tree: TreeEntry[] }).tree.map((entry) => entry.path);
+    expect(paths).toContain("draft-scenarios/drafts.typ");
+    expect(paths).toContain("README.md");
   });
 
   test("when GitHub refuses every way, says to sync the fork and keeps the text", async ({ app }) => {

@@ -400,10 +400,25 @@
   /* Town buildings: the Dwellings and the Citadel in one column, the rest in the other. */
   .wizard-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.45rem 1rem; }
   .wizard-check-column { display: flex; flex-direction: column; gap: 0.45rem; }
-  .wizard-counts { display: flex; flex-direction: column; gap: 0.45rem; margin: 0 0 1.1rem; }
+  /* Map Tile counts: a group per kind. Every stepper ends at the groups' right edge, in one column. */
+  .wizard-counts { container-type: inline-size; display: flex; flex-direction: column; gap: 0.45rem; margin: 0 0 1.1rem; }
   .wizard-counts[hidden] { display: none; }
-  .wizard-count { display: flex; align-items: center; gap: 0.75rem; font-size: 0.92rem; flex-wrap: wrap; }
+  .wizard-count { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.75rem; max-width: 22rem; font-size: 0.92rem; }
+  .wizard-count[data-tile] { max-width: 28rem; }
   .wizard-count > label { min-width: 9rem; }
+  .wizard-count > .wizard-stepper { margin-left: auto; }
+  /* How many of the count are Sea and Subterranean: set in from it, and closer to it than to the next one. */
+  .wizard-terrains { --indent: clamp(1.5rem, 7cqw, 2.5rem); flex: 0 0 calc(100% - var(--indent)); display: flex; flex-direction: column; gap: 0.45rem; margin: 0 0 0.8rem var(--indent); padding-left: 0.6rem; border-left: 2px solid var(--line); }
+  .wizard-terrain { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .wizard-terrain > label { color: var(--muted); }
+  /* No room for a kind in one row: its name goes above its mode and count, and a line parts the kinds. */
+  @container (max-width: 28rem) {
+    .wizard-count { max-width: none; }
+    .wizard-count + .wizard-count { margin-top: 0.45rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+    .wizard-count > label { font-weight: 600; }
+    .wizard-count[data-tile] > label { flex: 0 0 100%; }
+    .wizard-terrains { margin-bottom: 0; }
+  }
 
   /* Pane 8's per-tile mode toggle: Fixed count, or a multiple of the players. */
   .wizard-tile-mode { flex-wrap: nowrap; }
@@ -480,7 +495,13 @@
      The upload panel's fields: components/uploads/UploadPanel.tsx draws them in
      the Maps & images dialog and in the wizard's panes. */
 
-  .upload-field { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  .upload-field { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  /* The Maps & images dialog's tabs: each scrolls by itself, with room around
+     for the outlines, and its field takes the whole tab for a drop. The tab
+     names the field, so the field's own label is for screen readers only. */
+  .images-tab { height: 100%; overflow-y: auto; box-sizing: border-box; padding: 0.4rem; }
+  .images-tab > .upload-field { min-height: 100%; }
+  .images-tab > .upload-field > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* A drop zone (the popover's own fields, and the wizard's header and maps
      fields) while a dragged file is over it. */
   .drop-target { outline: 2px dashed var(--accent); outline-offset: 4px; border-radius: 4px; }
@@ -516,6 +537,8 @@
     border-radius: 4px;
     background: var(--paper);
   }
+  /* The card a double-click on the PDF asked for. */
+  .upload-card[data-marked] { outline: 2px solid var(--accent); outline-offset: 1px; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); }
   .upload-card-body { display: flex; flex-direction: column; gap: 0.4rem; flex: 1 1 auto; min-width: 0; }
   .upload-card-head { display: flex; align-items: center; gap: 0.5rem; }
   .upload-card-title { font-weight: 600; }

@@ -53,14 +53,18 @@ jobs:
         if: always()
         run: |
           ERRORS=0
-          WORDS=("card" "cube" "deck" "faction" "field" "grail" "hero" "level" "round" "scenario" "tile" "unit")
+          WORDS=("card" "cube" "deck" "faction" "field" "grail" "hero" "level" "obelisk" "round" "scenario" "tile" "unit")
           for file in $(git grep -Il '' | grep typ$)
           do
-            for word in ${WORDS[@]}
+            for word in "${WORDS[@]}" "Attack Die"
             do
               # Not words of the book: lines of code (#let, #if, #import), and
-              # commands, which have a bracket: tile("center-tile.png").
+              # commands, which have a bracket: tile("random_scenario_center_tile.png").
               PATTERN="\s$word(s|es)?\b(?!\()"
+              # Both words take a capital, the plural is Dice, and ~ may part them.
+              if [[ $word == "Attack Die" ]]; then
+                PATTERN="\s(attack[\s~]+[Dd]|Attack[\s~]+d)(ie|ice)\b(?!\()"
+              fi
               if grep -v "// no-check-caps$" $file | grep -v -E "^#(let|if|import) " | grep -q -P "$PATTERN"; then
                 echo "---"
                 echo "Found \"$word\" or its plural instead of capitalized form in $file:"

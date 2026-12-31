@@ -172,6 +172,7 @@ export function Editor() {
   const view = useRef<EditorView | null>(null);
   const dark = useAppStore((s) => s.theme) === "dark";
   const path = useAppStore((s) => s.chosenPath);
+  const maps = useAppStore((s) => s.uploadPanels.dialog.maps);
 
   useLayoutEffect(() => {
     if (!host.current) return;
@@ -194,6 +195,11 @@ export function Editor() {
     // Which checks run depends on the path: none on a LaTeX draft.
     refreshProblems(view.current);
   }, [path]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a map added, renamed or removed changes which names are known.
+  useEffect(() => {
+    if (view.current) refreshProblems(view.current);
+  }, [maps]);
 
   useEffect(() => {
     view.current?.dispatch({ effects: themeSlot.reconfigure(editorTheme(dark)) });

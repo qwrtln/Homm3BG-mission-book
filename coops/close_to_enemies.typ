@@ -110,9 +110,13 @@
 // The German text is longer and shares its last page with the maps, which are smaller for that.
 #pagebreak()
 
-#map("close_to_enemies_p1.png", width: 9cm, at: (10.5cm, 4.61cm), caption: [1-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_1p.png", width: 4.07cm, at: (8.08cm, 4.62cm), caption: [1-PLAYER SCENARIO])
 
-#map("close_to_enemies_p2.png", width: 13.5cm, at: (10.5cm, 10.78cm), caption: [2-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_example_1p.png", width: 4.07cm, at: (12.92cm, 4.62cm), caption: [EXAMPLE])
+
+#map("close_to_enemies_2p.png", width: 6.61cm, at: (7.12cm, 10.77cm), caption: [2-PLAYER SCENARIO])
+
+#map("close_to_enemies_example_2p.png", width: 6.61cm, at: (13.93cm, 10.77cm), caption: [EXAMPLE])
 
 #v(14.56cm)
 
@@ -142,14 +146,22 @@
 
 #pagebreak()
 
-#map("close_to_enemies_p3.png", width: 15.75cm, at: (10.5cm, 8.28cm), caption: [3-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_3p.png", width: 7.52cm, at: (6.39cm, 8.28cm), caption: [3-PLAYER SCENARIO])
 
-#map("close_to_enemies_p4.png", width: 17.85cm, at: (10.5cm, 20.59cm), caption: [4-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_example_3p.png", width: 7.52cm, at: (14.56cm, 8.28cm), caption: [EXAMPLE])
+
+#map("close_to_enemies_4p.png", width: 9.59cm, at: (6.38cm, 20.47cm), caption: [4-PLAYER SCENARIO], caption-y: 104.2% + 0.6em)
+
+#map("close_to_enemies_example_4p.png", width: 9.28cm, at: (14.78cm, 20.81cm), caption: [EXAMPLE])
 
 #pagebreak()
 
 #backdrop("art/ballista.png", x: 10.5cm, y: 14.85cm, width: 23.1cm, opacity: 7%)
 
-#map("close_to_enemies_p5.png", width: 15.75cm, at: (10.5cm, 8.22cm), caption: [5-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_5p.png", width: 8.54cm, at: (6.92cm, 8.23cm), caption: [5-PLAYER SCENARIO])
 
-#map("close_to_enemies_p6.png", width: 15.75cm, at: (10.5cm, 19.08cm), caption: [6-PLAYER SCENARIO | EXAMPLE])
+#map("close_to_enemies_example_5p.png", width: 8.49cm, at: (14.13cm, 8.22cm), caption: [EXAMPLE])
+
+#map("close_to_enemies_6p.png", width: 7.65cm, at: (6.45cm, 19.09cm), caption: [6-PLAYER SCENARIO])
+
+#map("close_to_enemies_example_6p.png", width: 7.62cm, at: (14.51cm, 19.05cm), caption: [EXAMPLE])

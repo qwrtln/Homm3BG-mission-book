@@ -316,11 +316,11 @@ msgstr ""
 #: clash/force_of_will.typ:89
 #, no-wrap
 msgid ""
-"#map(\"force-of-will-2p.png\", width: 8.5cm, at: (15.5cm, 9.71cm))[\n"
+"#map(\"force_of_will_2p.png\", width: 8.5cm, at: (15.5cm, 9.71cm))[\n"
 "  #caption-at(50%, 107.34%)[2-PLAYER SCENARIO]\n"
 "]"
 msgstr ""
-"#map(\"force-of-will-2p.png\", width: 8.5cm, at: (15.5cm, 8.18cm))[\n"
+"#map(\"force_of_will_2p.png\", width: 8.5cm, at: (15.5cm, 8.18cm))[\n"
 "  #caption-at(50%, 107.34%)[2-PLAYER SCENARIO]\n"
 "]"
 
@@ -329,10 +329,10 @@ msgstr ""
 #: clash/force_of_will.typ:93
 #, no-wrap
 msgid ""
-"#map(\"force-of-will-3p.png\", width: 11.47cm, at: (8.5cm, 20.71cm))[\n"
+"#map(\"force_of_will_3p.png\", width: 11.47cm, at: (8.5cm, 20.71cm))[\n"
 "  #caption-at(50%, 104.23%)[3-PLAYER SCENARIO]\n"
 "]"
 msgstr ""
-"#map(\"force-of-will-3p.png\", width: 11.47cm, at: (8.5cm, 19.18cm))[\n"
+"#map(\"force_of_will_3p.png\", width: 11.47cm, at: (8.5cm, 19.18cm))[\n"
 "  #caption-at(50%, 104.23%)[3-PLAYER SCENARIO]\n"
 "]"

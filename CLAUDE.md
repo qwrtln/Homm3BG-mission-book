@@ -136,8 +136,9 @@ files. They come over with `tools/tex2typ/convert.py` (`docs/typst.md`,
 `.github/workflows/lint-files.yaml` runs on every pull request and fails on:
 
 - Whitespace that breaks @.editorconfig, in any tracked file.
-- In `.typ` files, an uncapitalized book term: Card, Cube, Deck, Faction,
-  Field, Grail, Hero, Level, Round, Scenario, Tile, Unit. Append
+- In `.typ` files, an uncapitalized book term: Attack Die (plural Attack Dice),
+  Card, Cube, Deck, Faction, Field, Grail, Hero, Level, Obelisk, Round,
+  Scenario, Tile, Unit. Append
   `// no-check-caps` to exempt a line.
 - In `.typ` files, a plain space between a number and a glyph: write
   `2~:gold:`, not `2 :gold:`. Append `// no-check-hard-space` to

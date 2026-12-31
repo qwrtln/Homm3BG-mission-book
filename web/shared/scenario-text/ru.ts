@@ -1,4 +1,5 @@
-import type { ScenarioText, TileKind } from "./types.ts";
+import { joinKinds, terrainSplit } from "./terrain.ts";
+import type { ScenarioText, Terrain, TileAmount, TileKind, TileTerrains } from "./types.ts";
 
 type Forms = readonly [string, string, string];
 
@@ -21,6 +22,30 @@ const TILES: Readonly<Record<TileKind, Forms>> = {
 
 // The book writes these kinds in lower case in a sentence.
 const lower = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
+
+/** "2", or "2И" for a multiple of the player count. */
+const amount = (count: TileAmount): string =>
+  typeof count === "object" ? `${count.perPlayer === 1 ? "" : count.perPlayer}И` : `${count}`;
+
+/** A multiple of the player count takes the form of many. */
+const form = (count: TileAmount, forms: Forms): string => (typeof count === "object" ? forms[2] : plural(count, forms));
+
+/** The adjective before "фрагмент", then its instrumental singular and plural. */
+const TERRAINS: Readonly<Record<Terrain, { forms: Forms; one: string; many: string }>> = {
+  sea: { forms: ["морской", "морских", "морских"], one: "морским", many: "морскими" },
+  subterranean: { forms: ["подземный", "подземных", "подземных"], one: "подземным", many: "подземными" },
+};
+
+/** The Map Tiles of a count, without the number, and how many of them are Sea or Subterranean. */
+function tilesOf(count: TileAmount, kind: TileKind, terrains?: TileTerrains): string {
+  const { whole, parts } = terrainSplit(count, terrains);
+  const tiles = form(count, TILES[kind]);
+  if (whole) return tiles.replace("фрагмент", `${form(count, TERRAINS[whole].forms)} фрагмент`);
+  const ofWhich = parts.map(({ terrain, count: n }) =>
+    n === 1 ? `один должен быть ${TERRAINS[terrain].one}` : `${amount(n)} должны быть ${TERRAINS[terrain].many}`,
+  );
+  return ofWhich.length ? `${tiles}, из которых ${ofWhich.join(", а ")}` : tiles;
+}
 
 export const ru: ScenarioText = {
   kinds: { clash: "Сценарий столкновения", coops: "Кооперативный сценарий", alliances: "Сценарий альянса" },
@@ -93,21 +118,16 @@ export const ru: ScenarioText = {
   ],
   rounds: (count) => `${count} ${plural(count, ["раунд", "раунда", "раундов"])}`,
   either: (items) => `${items.slice(0, -1).join(", ")} или ${items[items.length - 1]}`,
-  tilePool: (far, near) => {
+  tilePool: (far, near, terrains) => {
     const random: Forms = ["случайный", "случайных", "случайных"];
     const parts: string[] = [];
-    if (far > 0) parts.push(`${far} ${plural(far, random)} ${lower(plural(far, TILES.far))}`);
-    if (near > 0) parts.push(`${near} ${plural(near, random)} ${lower(plural(near, TILES.near))}`);
-    return `Каждый игрок берёт ${parts.join(" и ")}`;
+    if (far > 0) parts.push(`${far} ${plural(far, random)} ${lower(tilesOf(far, "far", terrains?.far))}`);
+    if (near > 0) parts.push(`${near} ${plural(near, random)} ${lower(tilesOf(near, "near", terrains?.near))}`);
+    return `Каждый игрок берёт ${joinKinds(parts, "и")}`;
   },
   mapSetupIntro: (perPlayer) =>
     `Возьмите следующие фрагменты карты и расположите по схеме карты сценария${perPlayer ? " (И --- число игроков)" : ""}:`,
-  tiles: (count, kind) => {
-    if (typeof count === "object") {
-      return `${count.perPlayer === 1 ? "" : count.perPlayer}И × ${TILES[kind][2]}`;
-    }
-    return `${count} × ${plural(count, TILES[kind])}`;
-  },
+  tiles: (count, kind, terrains) => `${amount(count)} × ${tilesOf(count, kind, terrains)}`,
   eventHeading: (round) => `*Раунд ${round}:*`,
   mapCaption: (counts) => {
     const last = counts.at(-1);

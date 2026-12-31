@@ -345,11 +345,11 @@ msgstr "Gdy Bohater Główny zostanie pokonany, na początku następnej tury teg
 #. type: command
 #: clash/trial_by_combat.typ:102
 #, no-wrap
-msgid "#map(\"trial_by_combat-2.4p.png\", width: 100%, caption: [2/4-PLAYER SCENARIO])"
-msgstr "#map(\"trial_by_combat-2.4p.png\", width: 100%, caption: [SCENARIUSZ 2/4-OSOBOWY])"
+msgid "#map(\"trial_by_combat_2_4p.png\", width: 100%, caption: [2/4-PLAYER SCENARIO])"
+msgstr "#map(\"trial_by_combat_2_4p.png\", width: 100%, caption: [SCENARIUSZ 2/4-OSOBOWY])"
 
 #. type: command
 #: clash/trial_by_combat.typ:106
 #, no-wrap
-msgid "#map(\"trial_by_combat-3p.png\", width: 100%, caption: [3-PLAYER SCENARIO])"
-msgstr "#map(\"trial_by_combat-3p.png\", width: 100%, caption: [SCENARIUSZ 3-OSOBOWY])"
+msgid "#map(\"trial_by_combat_3p.png\", width: 100%, caption: [3-PLAYER SCENARIO])"
+msgstr "#map(\"trial_by_combat_3p.png\", width: 100%, caption: [SCENARIUSZ 3-OSOBOWY])"

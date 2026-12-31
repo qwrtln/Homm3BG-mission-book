@@ -26,6 +26,27 @@ export function fadedPictures(text: string): Faded[] {
   return found;
 }
 
+const sameBytes = (a: Uint8Array, b: Uint8Array): boolean =>
+  a.length === b.length && a.every((byte, i) => byte === b[i]);
+
+/**
+ * Keeps each faded copy and makes it again only when its picture's bytes
+ * change, as an upload's can. Gives null when there is no picture or no copy.
+ */
+export function fadedCache(
+  make: (source: Uint8Array, opacity: number) => Promise<Uint8Array | null>,
+): (key: string, source: Uint8Array | null, opacity: number) => Promise<Uint8Array | null> {
+  const made = new Map<string, { source: Uint8Array; copy: Uint8Array | null }>();
+  return async (key, source, opacity) => {
+    if (!source) return null;
+    const kept = made.get(key);
+    if (kept && sameBytes(kept.source, source)) return kept.copy;
+    const copy = await make(source, opacity).catch(() => null); // the book's own fading then holds
+    made.set(key, { source, copy });
+    return copy;
+  };
+}
+
 const CRC = Uint32Array.from({ length: 256 }, (_, n) => {
   let c = n;
   for (let i = 0; i < 8; i++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;

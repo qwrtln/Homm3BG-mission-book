@@ -17,7 +17,9 @@ import {
   scenarioHeading,
   withScenarioTitle,
 } from "../../shared/build-plan.ts";
+import { LANGUAGE_CODES } from "../../shared/languages.ts";
 import { escapeMarkup, headerArgument, markupToText, withoutComments } from "../../shared/typst-source.ts";
+import { readRepoFile } from "../helpers/repo.ts";
 
 test("a book's scenarios are what it adds from the category directories, in order", () => {
   const book = `#add("sections/intro")
@@ -51,9 +53,30 @@ test("an argument is found by name, not inside another argument", () => {
 });
 
 test("a new title goes into the header alone, escaped", () => {
-  assert.equal(withScenarioTitle(SOURCE, "Half-Way House"), SOURCE.replace("Bloody Grail]", "Half-Way House]"));
+  const renamed = SOURCE.replace("Bloody Grail]", "Half-Way House]").replace("<bloody-grail>", "<half-way-house>");
+  assert.equal(withScenarioTitle(SOURCE, "Half-Way House"), renamed);
   assert.match(withScenarioTitle(SOURCE, "-x # y"), /title: \[\\-x \\# y\]/);
   assert.equal(withScenarioTitle("no header", "X"), "no header");
+});
+
+test("a new scenario's label is its file name, with - for _", () => {
+  const label = (title: string) => /^\) <(.*)>$/m.exec(withScenarioTitle(SOURCE, title))?.[1];
+  assert.equal(label("Three Monoliths"), "three-monoliths");
+  assert.equal(label("The Queen's Gambit"), "the-queen-s-gambit");
+  assert.equal(label("Żółty Smok"), "zolty-smok");
+  const unlabelled = `${SOURCE.replace(" <bloody-grail>", "")}\n#game-table(\n) <ai-table>\n`;
+  assert.match(withScenarioTitle(unlabelled, "X"), /^\) <ai-table>$/m, "only the header's own label changes");
+});
+
+test("every blank template gets the new scenario's label", () => {
+  for (const language of LANGUAGE_CODES) {
+    for (const name of ["default", "campaign", "wizard"]) {
+      const path = `templates/${language === "en" ? "" : `${language}/`}${name}.typ`;
+      const text = withScenarioTitle(readRepoFile(path), "Three Monoliths");
+      assert.ok(text.includes("\n) <three-monoliths>\n"), path);
+      assert.ok(!text.includes("your-scenario"), path);
+    }
+  }
 });
 
 test("plain text stays plain in markup", () => {

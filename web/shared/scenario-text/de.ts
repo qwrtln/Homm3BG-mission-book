@@ -1,4 +1,5 @@
-import type { ScenarioText, TileKind } from "./types.ts";
+import { joinKinds, terrainSplit } from "./terrain.ts";
+import type { ScenarioText, Terrain, TileAmount, TileKind, TileTerrains } from "./types.ts";
 
 type Forms = readonly [string, string];
 
@@ -10,6 +11,26 @@ const TILES: Readonly<Record<TileKind, Forms>> = {
   near: ["Nahes Gebiet (IV--V)", "Nahe Gebiete (IV--V)"],
   center: ["Zentrales Gebiet (VI--VII)", "Zentrale Gebiete (VI--VII)"],
 };
+
+/** "2", or "2F" for a multiple of the player count. */
+const amount = (count: TileAmount): string =>
+  typeof count === "object" ? `${count.perPlayer === 1 ? "" : count.perPlayer}F` : `${count}`;
+
+const TERRAINS: Readonly<Record<Terrain, string>> = { sea: "Meeresgebiet", subterranean: "Untergrundgebiet" };
+
+/** The Map Tiles of a count, without the number, and how many of them are Sea or Subterranean. */
+function tilesOf(count: TileAmount, kind: TileKind, terrains?: TileTerrains): string {
+  const { whole, parts } = terrainSplit(count, terrains);
+  const tiles = typeof count === "object" ? TILES[kind][1] : plural(count, TILES[kind]);
+  if (whole) return tiles.replace("Gebiet", TERRAINS[whole]);
+  const ofWhich = parts.map(({ terrain, count: n }, i) => {
+    const davon = i ? "" : " davon";
+    return n === 1
+      ? `eines${davon} muss ein ${TERRAINS[terrain]} sein`
+      : `${amount(n)}${davon} müssen ${TERRAINS[terrain]}e sein`;
+  });
+  return ofWhich.length ? `${tiles}, ${ofWhich.join(" und ")}` : tiles;
+}
 
 export const de: ScenarioText = {
   kinds: { clash: "Konfliktmodus", coops: "Kooperatives Szenario", alliances: "Allianzszenario" },
@@ -77,20 +98,15 @@ export const de: ScenarioText = {
   ],
   rounds: (count) => `${count} ${plural(count, ["Runde", "Runden"])}`,
   either: (items) => `${items.slice(0, -1).join(", ")} oder ${items[items.length - 1]}`,
-  tilePool: (far, near) => {
+  tilePool: (far, near, terrains) => {
     const parts: string[] = [];
-    if (far > 0) parts.push(`${far} ${plural(far, TILES.far)}`);
-    if (near > 0) parts.push(`${near} ${plural(near, TILES.near)}`);
-    return `Jeder Spieler erhält zufällig ${parts.join(" und ")}`;
+    if (far > 0) parts.push(`${far} ${tilesOf(far, "far", terrains?.far)}`);
+    if (near > 0) parts.push(`${near} ${tilesOf(near, "near", terrains?.near)}`);
+    return `Jeder Spieler erhält zufällig ${joinKinds(parts, "und")}`;
   },
   mapSetupIntro: (perPlayer) =>
     `Nehmt die folgenden Gebiete und platziert sie wie in der Abbildung der Karte gezeigt${perPlayer ? " (F steht für die Fraktionsanzahl)" : ""}:`,
-  tiles: (count, kind) => {
-    if (typeof count === "object") {
-      return `${count.perPlayer === 1 ? "" : count.perPlayer}F × ${TILES[kind][1]}`;
-    }
-    return `${count} × ${plural(count, TILES[kind])}`;
-  },
+  tiles: (count, kind, terrains) => `${amount(count)} × ${tilesOf(count, kind, terrains)}`,
   eventHeading: (round) => `*${round}. Runde:*`,
   mapCaption: (counts) => (counts.length ? `${counts.join("/")}-SPIELER-SZENARIO` : "KARTENAUFBAU DES SZENARIOS"),
 };

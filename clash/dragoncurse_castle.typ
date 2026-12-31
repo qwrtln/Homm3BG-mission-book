@@ -86,4 +86,4 @@
   #align(center, picture("images/spells/earthquake.png", width: 100%, opacity: 20%))
 ]
 
-#map("dragoncurse-castle.png", width: 14.7cm, at: (10cm, 21.48cm))
+#map("dragoncurse_castle.png", width: 14.7cm, at: (10cm, 21.48cm))
